@@ -1,0 +1,18 @@
+# BEGIN kiri-build-dockerbuildkit0
+# run_id 20261128T052614Z
+# UTC_START 2026-11-28T05:26:14Z
+# CMD DOCKER_BUILDKIT=0 /Users/mac/.kiri/bin/kiri build --tag gamecomposer-g2-buildkit0-diagnostic:local --file /Users/mac/orca/workspaces/game-composer/gc2-hy4-cli/examples/nes/image/Dockerfile /Users/mac/orca/workspaces/game-composer/gc2-hy4-cli/examples/nes/image
+# ENV DOCKER_BUILDKIT=0 (child process only; no global config)
+# HARD_TIMEOUT_SECONDS 180
+# KILL_STRATEGY SIGKILL to child process group on timeout
+# --- FULL COMBINED STDOUT/STDERR LOG BELOW ---
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            BuildKit is currently disabled; enable it by removing the DOCKER_BUILDKIT=0
+            environment-variable.
+
+# --- END LOG ---
+# TIMED_OUT true
+# EXIT -9
+# DURATION_SECONDS 180.007
+# UTC_END 2026-11-28T05:29:14Z
+# END kiri-build-dockerbuildkit0
