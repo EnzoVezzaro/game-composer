@@ -1,0 +1,1856 @@
+{
+  "sourceSessionsSha256": "c42de3694ba87e433f33f02a00119541f25a165f0716a0337e020e7a752551cd",
+  "method": "PNG element screenshots decoded with Pillow; full-frame and interior (6px inset, excludes CSS border) colour counts; exact-RGB consecutive diffs",
+  "sessions": [
+    {
+      "session": 1,
+      "counts": {
+        "pageErrors": 0,
+        "consoleErrors": 0,
+        "httpGe400": 0,
+        "failedRequests": 0,
+        "crashes": 0
+      },
+      "canvasInfo": {
+        "intrinsicWidth": 256,
+        "intrinsicHeight": 240,
+        "cssWidth": 480,
+        "cssHeight": 450
+      },
+      "frames": [
+        {
+          "index": 0,
+          "label": "idle-000",
+          "capturedStartIso": "2026-11-28T06:05:33.597Z",
+          "msSincePlaying": 3,
+          "screenshotSha256": "7faac18ee43ba0ed3e6e6db235c9df194372b9feaa65d7754bfec0caa3510c31",
+          "screenshotMatchesSessionsJson": true,
+          "sha256": "7faac18ee43ba0ed3e6e6db235c9df194372b9feaa65d7754bfec0caa3510c31",
+          "dimensions": {
+            "width": 480,
+            "height": 451
+          },
+          "fullDistinctColors": 3,
+          "interiorDistinctColors": 2,
+          "interiorTopColors": [
+            {
+              "rgb": [
+                188,
+                25,
+                0
+              ],
+              "pixels": 189000,
+              "fraction": 0.91992
+            },
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 16452,
+              "fraction": 0.08008
+            }
+          ],
+          "canvasContentBox": [
+            15,
+            15,
+            465,
+            435
+          ],
+          "canvasContentPixels": 189000,
+          "canvasContentDistinctColors": 1,
+          "canvasContentColors": [
+            {
+              "rgb": [
+                188,
+                25,
+                0
+              ],
+              "pixels": 189000
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "label": "idle-180",
+          "capturedStartIso": "2026-11-28T06:05:33.859Z",
+          "msSincePlaying": 265,
+          "screenshotSha256": "e10607c2cc71970e5a1df0f73e64508f8010e3372201037d64d5dd6292fb5703",
+          "screenshotMatchesSessionsJson": true,
+          "sha256": "e10607c2cc71970e5a1df0f73e64508f8010e3372201037d64d5dd6292fb5703",
+          "dimensions": {
+            "width": 480,
+            "height": 451
+          },
+          "fullDistinctColors": 3,
+          "interiorDistinctColors": 2,
+          "interiorTopColors": [
+            {
+              "rgb": [
+                43,
+                244,
+                3
+              ],
+              "pixels": 189000,
+              "fraction": 0.91992
+            },
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 16452,
+              "fraction": 0.08008
+            }
+          ],
+          "canvasContentBox": [
+            15,
+            15,
+            465,
+            435
+          ],
+          "canvasContentPixels": 189000,
+          "canvasContentDistinctColors": 1,
+          "canvasContentColors": [
+            {
+              "rgb": [
+                43,
+                244,
+                3
+              ],
+              "pixels": 189000
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "label": "idle-360",
+          "capturedStartIso": "2026-11-28T06:05:34.126Z",
+          "msSincePlaying": 532,
+          "screenshotSha256": "e10607c2cc71970e5a1df0f73e64508f8010e3372201037d64d5dd6292fb5703",
+          "screenshotMatchesSessionsJson": true,
+          "sha256": "e10607c2cc71970e5a1df0f73e64508f8010e3372201037d64d5dd6292fb5703",
+          "dimensions": {
+            "width": 480,
+            "height": 451
+          },
+          "fullDistinctColors": 3,
+          "interiorDistinctColors": 2,
+          "interiorTopColors": [
+            {
+              "rgb": [
+                43,
+                244,
+                3
+              ],
+              "pixels": 189000,
+              "fraction": 0.91992
+            },
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 16452,
+              "fraction": 0.08008
+            }
+          ],
+          "canvasContentBox": [
+            15,
+            15,
+            465,
+            435
+          ],
+          "canvasContentPixels": 189000,
+          "canvasContentDistinctColors": 1,
+          "canvasContentColors": [
+            {
+              "rgb": [
+                43,
+                244,
+                3
+              ],
+              "pixels": 189000
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "label": "after-enter-540",
+          "capturedStartIso": "2026-11-28T06:05:34.392Z",
+          "msSincePlaying": 798,
+          "screenshotSha256": "9b617c31a88a8efb0c485af5aa592522e7e1d838c32dc82f31cb5dafb6a2c87b",
+          "screenshotMatchesSessionsJson": true,
+          "sha256": "9b617c31a88a8efb0c485af5aa592522e7e1d838c32dc82f31cb5dafb6a2c87b",
+          "dimensions": {
+            "width": 480,
+            "height": 451
+          },
+          "fullDistinctColors": 3,
+          "interiorDistinctColors": 2,
+          "interiorTopColors": [
+            {
+              "rgb": [
+                34,
+                14,
+                220
+              ],
+              "pixels": 189000,
+              "fraction": 0.91992
+            },
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 16452,
+              "fraction": 0.08008
+            }
+          ],
+          "canvasContentBox": [
+            15,
+            15,
+            465,
+            435
+          ],
+          "canvasContentPixels": 189000,
+          "canvasContentDistinctColors": 1,
+          "canvasContentColors": [
+            {
+              "rgb": [
+                34,
+                14,
+                220
+              ],
+              "pixels": 189000
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "label": "after-enter-720",
+          "capturedStartIso": "2026-11-28T06:05:34.665Z",
+          "msSincePlaying": 1071,
+          "screenshotSha256": "18f43d84aa3340149dde6d4e15e1303edd8cc416e1b28626ba60199cbfa7cf18",
+          "screenshotMatchesSessionsJson": true,
+          "sha256": "18f43d84aa3340149dde6d4e15e1303edd8cc416e1b28626ba60199cbfa7cf18",
+          "dimensions": {
+            "width": 480,
+            "height": 451
+          },
+          "fullDistinctColors": 3,
+          "interiorDistinctColors": 2,
+          "interiorTopColors": [
+            {
+              "rgb": [
+                255,
+                224,
+                0
+              ],
+              "pixels": 189000,
+              "fraction": 0.91992
+            },
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 16452,
+              "fraction": 0.08008
+            }
+          ],
+          "canvasContentBox": [
+            15,
+            15,
+            465,
+            435
+          ],
+          "canvasContentPixels": 189000,
+          "canvasContentDistinctColors": 1,
+          "canvasContentColors": [
+            {
+              "rgb": [
+                255,
+                224,
+                0
+              ],
+              "pixels": 189000
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "label": "arrowdown-held-900",
+          "capturedStartIso": "2026-11-28T06:05:34.931Z",
+          "msSincePlaying": 1337,
+          "screenshotSha256": "7faac18ee43ba0ed3e6e6db235c9df194372b9feaa65d7754bfec0caa3510c31",
+          "screenshotMatchesSessionsJson": true,
+          "sha256": "7faac18ee43ba0ed3e6e6db235c9df194372b9feaa65d7754bfec0caa3510c31",
+          "dimensions": {
+            "width": 480,
+            "height": 451
+          },
+          "fullDistinctColors": 3,
+          "interiorDistinctColors": 2,
+          "interiorTopColors": [
+            {
+              "rgb": [
+                188,
+                25,
+                0
+              ],
+              "pixels": 189000,
+              "fraction": 0.91992
+            },
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 16452,
+              "fraction": 0.08008
+            }
+          ],
+          "canvasContentBox": [
+            15,
+            15,
+            465,
+            435
+          ],
+          "canvasContentPixels": 189000,
+          "canvasContentDistinctColors": 1,
+          "canvasContentColors": [
+            {
+              "rgb": [
+                188,
+                25,
+                0
+              ],
+              "pixels": 189000
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "label": "arrowdown-held-1080",
+          "capturedStartIso": "2026-11-28T06:05:35.197Z",
+          "msSincePlaying": 1603,
+          "screenshotSha256": "e10607c2cc71970e5a1df0f73e64508f8010e3372201037d64d5dd6292fb5703",
+          "screenshotMatchesSessionsJson": true,
+          "sha256": "e10607c2cc71970e5a1df0f73e64508f8010e3372201037d64d5dd6292fb5703",
+          "dimensions": {
+            "width": 480,
+            "height": 451
+          },
+          "fullDistinctColors": 3,
+          "interiorDistinctColors": 2,
+          "interiorTopColors": [
+            {
+              "rgb": [
+                43,
+                244,
+                3
+              ],
+              "pixels": 189000,
+              "fraction": 0.91992
+            },
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 16452,
+              "fraction": 0.08008
+            }
+          ],
+          "canvasContentBox": [
+            15,
+            15,
+            465,
+            435
+          ],
+          "canvasContentPixels": 189000,
+          "canvasContentDistinctColors": 1,
+          "canvasContentColors": [
+            {
+              "rgb": [
+                43,
+                244,
+                3
+              ],
+              "pixels": 189000
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "label": "arrowdown-released-1260",
+          "capturedStartIso": "2026-11-28T06:05:35.461Z",
+          "msSincePlaying": 1867,
+          "screenshotSha256": "9b617c31a88a8efb0c485af5aa592522e7e1d838c32dc82f31cb5dafb6a2c87b",
+          "screenshotMatchesSessionsJson": true,
+          "sha256": "9b617c31a88a8efb0c485af5aa592522e7e1d838c32dc82f31cb5dafb6a2c87b",
+          "dimensions": {
+            "width": 480,
+            "height": 451
+          },
+          "fullDistinctColors": 3,
+          "interiorDistinctColors": 2,
+          "interiorTopColors": [
+            {
+              "rgb": [
+                34,
+                14,
+                220
+              ],
+              "pixels": 189000,
+              "fraction": 0.91992
+            },
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 16452,
+              "fraction": 0.08008
+            }
+          ],
+          "canvasContentBox": [
+            15,
+            15,
+            465,
+            435
+          ],
+          "canvasContentPixels": 189000,
+          "canvasContentDistinctColors": 1,
+          "canvasContentColors": [
+            {
+              "rgb": [
+                34,
+                14,
+                220
+              ],
+              "pixels": 189000
+            }
+          ]
+        },
+        {
+          "index": 8,
+          "label": "x-held-1440",
+          "capturedStartIso": "2026-11-28T06:05:35.730Z",
+          "msSincePlaying": 2136,
+          "screenshotSha256": "9b617c31a88a8efb0c485af5aa592522e7e1d838c32dc82f31cb5dafb6a2c87b",
+          "screenshotMatchesSessionsJson": true,
+          "sha256": "9b617c31a88a8efb0c485af5aa592522e7e1d838c32dc82f31cb5dafb6a2c87b",
+          "dimensions": {
+            "width": 480,
+            "height": 451
+          },
+          "fullDistinctColors": 3,
+          "interiorDistinctColors": 2,
+          "interiorTopColors": [
+            {
+              "rgb": [
+                34,
+                14,
+                220
+              ],
+              "pixels": 189000,
+              "fraction": 0.91992
+            },
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 16452,
+              "fraction": 0.08008
+            }
+          ],
+          "canvasContentBox": [
+            15,
+            15,
+            465,
+            435
+          ],
+          "canvasContentPixels": 189000,
+          "canvasContentDistinctColors": 1,
+          "canvasContentColors": [
+            {
+              "rgb": [
+                34,
+                14,
+                220
+              ],
+              "pixels": 189000
+            }
+          ]
+        },
+        {
+          "index": 9,
+          "label": "x-held-1620",
+          "capturedStartIso": "2026-11-28T06:05:35.993Z",
+          "msSincePlaying": 2399,
+          "screenshotSha256": "9b617c31a88a8efb0c485af5aa592522e7e1d838c32dc82f31cb5dafb6a2c87b",
+          "screenshotMatchesSessionsJson": true,
+          "sha256": "9b617c31a88a8efb0c485af5aa592522e7e1d838c32dc82f31cb5dafb6a2c87b",
+          "dimensions": {
+            "width": 480,
+            "height": 451
+          },
+          "fullDistinctColors": 3,
+          "interiorDistinctColors": 2,
+          "interiorTopColors": [
+            {
+              "rgb": [
+                34,
+                14,
+                220
+              ],
+              "pixels": 189000,
+              "fraction": 0.91992
+            },
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 16452,
+              "fraction": 0.08008
+            }
+          ],
+          "canvasContentBox": [
+            15,
+            15,
+            465,
+            435
+          ],
+          "canvasContentPixels": 189000,
+          "canvasContentDistinctColors": 1,
+          "canvasContentColors": [
+            {
+              "rgb": [
+                34,
+                14,
+                220
+              ],
+              "pixels": 189000
+            }
+          ]
+        },
+        {
+          "index": 10,
+          "label": "x-released-1800",
+          "capturedStartIso": "2026-11-28T06:05:36.248Z",
+          "msSincePlaying": 2654,
+          "screenshotSha256": "18f43d84aa3340149dde6d4e15e1303edd8cc416e1b28626ba60199cbfa7cf18",
+          "screenshotMatchesSessionsJson": true,
+          "sha256": "18f43d84aa3340149dde6d4e15e1303edd8cc416e1b28626ba60199cbfa7cf18",
+          "dimensions": {
+            "width": 480,
+            "height": 451
+          },
+          "fullDistinctColors": 3,
+          "interiorDistinctColors": 2,
+          "interiorTopColors": [
+            {
+              "rgb": [
+                255,
+                224,
+                0
+              ],
+              "pixels": 189000,
+              "fraction": 0.91992
+            },
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 16452,
+              "fraction": 0.08008
+            }
+          ],
+          "canvasContentBox": [
+            15,
+            15,
+            465,
+            435
+          ],
+          "canvasContentPixels": 189000,
+          "canvasContentDistinctColors": 1,
+          "canvasContentColors": [
+            {
+              "rgb": [
+                255,
+                224,
+                0
+              ],
+              "pixels": 189000
+            }
+          ]
+        },
+        {
+          "index": 11,
+          "label": "after-x-1980",
+          "capturedStartIso": "2026-11-28T06:05:36.512Z",
+          "msSincePlaying": 2918,
+          "screenshotSha256": "18f43d84aa3340149dde6d4e15e1303edd8cc416e1b28626ba60199cbfa7cf18",
+          "screenshotMatchesSessionsJson": true,
+          "sha256": "18f43d84aa3340149dde6d4e15e1303edd8cc416e1b28626ba60199cbfa7cf18",
+          "dimensions": {
+            "width": 480,
+            "height": 451
+          },
+          "fullDistinctColors": 3,
+          "interiorDistinctColors": 2,
+          "interiorTopColors": [
+            {
+              "rgb": [
+                255,
+                224,
+                0
+              ],
+              "pixels": 189000,
+              "fraction": 0.91992
+            },
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 16452,
+              "fraction": 0.08008
+            }
+          ],
+          "canvasContentBox": [
+            15,
+            15,
+            465,
+            435
+          ],
+          "canvasContentPixels": 189000,
+          "canvasContentDistinctColors": 1,
+          "canvasContentColors": [
+            {
+              "rgb": [
+                255,
+                224,
+                0
+              ],
+              "pixels": 189000
+            }
+          ]
+        }
+      ],
+      "consecutiveFullFrameDiffs": [
+        {
+          "changedPixels": 189000,
+          "totalPixels": 216480,
+          "changedFraction": 0.87306,
+          "diffBoundingBox": [
+            15,
+            15,
+            465,
+            435
+          ],
+          "from": "idle-000",
+          "to": "idle-180",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 216480,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "from": "idle-180",
+          "to": "idle-360",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 189000,
+          "totalPixels": 216480,
+          "changedFraction": 0.87306,
+          "diffBoundingBox": [
+            15,
+            15,
+            465,
+            435
+          ],
+          "from": "idle-360",
+          "to": "after-enter-540",
+          "inputWindow": true
+        },
+        {
+          "changedPixels": 189000,
+          "totalPixels": 216480,
+          "changedFraction": 0.87306,
+          "diffBoundingBox": [
+            15,
+            15,
+            465,
+            435
+          ],
+          "from": "after-enter-540",
+          "to": "after-enter-720",
+          "inputWindow": true
+        },
+        {
+          "changedPixels": 189000,
+          "totalPixels": 216480,
+          "changedFraction": 0.87306,
+          "diffBoundingBox": [
+            15,
+            15,
+            465,
+            435
+          ],
+          "from": "after-enter-720",
+          "to": "arrowdown-held-900",
+          "inputWindow": true
+        },
+        {
+          "changedPixels": 189000,
+          "totalPixels": 216480,
+          "changedFraction": 0.87306,
+          "diffBoundingBox": [
+            15,
+            15,
+            465,
+            435
+          ],
+          "from": "arrowdown-held-900",
+          "to": "arrowdown-held-1080",
+          "inputWindow": true
+        },
+        {
+          "changedPixels": 189000,
+          "totalPixels": 216480,
+          "changedFraction": 0.87306,
+          "diffBoundingBox": [
+            15,
+            15,
+            465,
+            435
+          ],
+          "from": "arrowdown-held-1080",
+          "to": "arrowdown-released-1260",
+          "inputWindow": true
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 216480,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "from": "arrowdown-released-1260",
+          "to": "x-held-1440",
+          "inputWindow": true
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 216480,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "from": "x-held-1440",
+          "to": "x-held-1620",
+          "inputWindow": true
+        },
+        {
+          "changedPixels": 189000,
+          "totalPixels": 216480,
+          "changedFraction": 0.87306,
+          "diffBoundingBox": [
+            15,
+            15,
+            465,
+            435
+          ],
+          "from": "x-held-1620",
+          "to": "x-released-1800",
+          "inputWindow": true
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 216480,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "from": "x-released-1800",
+          "to": "after-x-1980",
+          "inputWindow": true
+        }
+      ],
+      "consecutiveInteriorDiffs": [
+        {
+          "changedPixels": 189000,
+          "totalPixels": 205452,
+          "changedFraction": 0.919923,
+          "diffBoundingBox": [
+            9,
+            9,
+            459,
+            429
+          ],
+          "from": "idle-000",
+          "to": "idle-180"
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 205452,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "from": "idle-180",
+          "to": "idle-360"
+        },
+        {
+          "changedPixels": 189000,
+          "totalPixels": 205452,
+          "changedFraction": 0.919923,
+          "diffBoundingBox": [
+            9,
+            9,
+            459,
+            429
+          ],
+          "from": "idle-360",
+          "to": "after-enter-540"
+        },
+        {
+          "changedPixels": 189000,
+          "totalPixels": 205452,
+          "changedFraction": 0.919923,
+          "diffBoundingBox": [
+            9,
+            9,
+            459,
+            429
+          ],
+          "from": "after-enter-540",
+          "to": "after-enter-720"
+        },
+        {
+          "changedPixels": 189000,
+          "totalPixels": 205452,
+          "changedFraction": 0.919923,
+          "diffBoundingBox": [
+            9,
+            9,
+            459,
+            429
+          ],
+          "from": "after-enter-720",
+          "to": "arrowdown-held-900"
+        },
+        {
+          "changedPixels": 189000,
+          "totalPixels": 205452,
+          "changedFraction": 0.919923,
+          "diffBoundingBox": [
+            9,
+            9,
+            459,
+            429
+          ],
+          "from": "arrowdown-held-900",
+          "to": "arrowdown-held-1080"
+        },
+        {
+          "changedPixels": 189000,
+          "totalPixels": 205452,
+          "changedFraction": 0.919923,
+          "diffBoundingBox": [
+            9,
+            9,
+            459,
+            429
+          ],
+          "from": "arrowdown-held-1080",
+          "to": "arrowdown-released-1260"
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 205452,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "from": "arrowdown-released-1260",
+          "to": "x-held-1440"
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 205452,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "from": "x-held-1440",
+          "to": "x-held-1620"
+        },
+        {
+          "changedPixels": 189000,
+          "totalPixels": 205452,
+          "changedFraction": 0.919923,
+          "diffBoundingBox": [
+            9,
+            9,
+            459,
+            429
+          ],
+          "from": "x-held-1620",
+          "to": "x-released-1800"
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 205452,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "from": "x-released-1800",
+          "to": "after-x-1980"
+        }
+      ],
+      "maxInteriorDistinctColors": 2,
+      "allFramesSingleInteriorColor": false,
+      "maxCanvasContentDistinctColors": 1,
+      "allFramesSingleCanvasContentColor": true,
+      "zeroDiffTransitions": [
+        "idle-360",
+        "x-held-1440",
+        "x-held-1620",
+        "after-x-1980"
+      ]
+    },
+    {
+      "session": 2,
+      "counts": {
+        "pageErrors": 0,
+        "consoleErrors": 0,
+        "httpGe400": 0,
+        "failedRequests": 0,
+        "crashes": 0
+      },
+      "canvasInfo": {
+        "intrinsicWidth": 256,
+        "intrinsicHeight": 240,
+        "cssWidth": 480,
+        "cssHeight": 450
+      },
+      "frames": [
+        {
+          "index": 0,
+          "label": "idle-000",
+          "capturedStartIso": "2026-11-28T06:05:36.740Z",
+          "msSincePlaying": 6,
+          "screenshotSha256": "7faac18ee43ba0ed3e6e6db235c9df194372b9feaa65d7754bfec0caa3510c31",
+          "screenshotMatchesSessionsJson": true,
+          "sha256": "7faac18ee43ba0ed3e6e6db235c9df194372b9feaa65d7754bfec0caa3510c31",
+          "dimensions": {
+            "width": 480,
+            "height": 451
+          },
+          "fullDistinctColors": 3,
+          "interiorDistinctColors": 2,
+          "interiorTopColors": [
+            {
+              "rgb": [
+                188,
+                25,
+                0
+              ],
+              "pixels": 189000,
+              "fraction": 0.91992
+            },
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 16452,
+              "fraction": 0.08008
+            }
+          ],
+          "canvasContentBox": [
+            15,
+            15,
+            465,
+            435
+          ],
+          "canvasContentPixels": 189000,
+          "canvasContentDistinctColors": 1,
+          "canvasContentColors": [
+            {
+              "rgb": [
+                188,
+                25,
+                0
+              ],
+              "pixels": 189000
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "label": "idle-180",
+          "capturedStartIso": "2026-11-28T06:05:37.001Z",
+          "msSincePlaying": 267,
+          "screenshotSha256": "e10607c2cc71970e5a1df0f73e64508f8010e3372201037d64d5dd6292fb5703",
+          "screenshotMatchesSessionsJson": true,
+          "sha256": "e10607c2cc71970e5a1df0f73e64508f8010e3372201037d64d5dd6292fb5703",
+          "dimensions": {
+            "width": 480,
+            "height": 451
+          },
+          "fullDistinctColors": 3,
+          "interiorDistinctColors": 2,
+          "interiorTopColors": [
+            {
+              "rgb": [
+                43,
+                244,
+                3
+              ],
+              "pixels": 189000,
+              "fraction": 0.91992
+            },
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 16452,
+              "fraction": 0.08008
+            }
+          ],
+          "canvasContentBox": [
+            15,
+            15,
+            465,
+            435
+          ],
+          "canvasContentPixels": 189000,
+          "canvasContentDistinctColors": 1,
+          "canvasContentColors": [
+            {
+              "rgb": [
+                43,
+                244,
+                3
+              ],
+              "pixels": 189000
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "label": "idle-360",
+          "capturedStartIso": "2026-11-28T06:05:37.268Z",
+          "msSincePlaying": 534,
+          "screenshotSha256": "e10607c2cc71970e5a1df0f73e64508f8010e3372201037d64d5dd6292fb5703",
+          "screenshotMatchesSessionsJson": true,
+          "sha256": "e10607c2cc71970e5a1df0f73e64508f8010e3372201037d64d5dd6292fb5703",
+          "dimensions": {
+            "width": 480,
+            "height": 451
+          },
+          "fullDistinctColors": 3,
+          "interiorDistinctColors": 2,
+          "interiorTopColors": [
+            {
+              "rgb": [
+                43,
+                244,
+                3
+              ],
+              "pixels": 189000,
+              "fraction": 0.91992
+            },
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 16452,
+              "fraction": 0.08008
+            }
+          ],
+          "canvasContentBox": [
+            15,
+            15,
+            465,
+            435
+          ],
+          "canvasContentPixels": 189000,
+          "canvasContentDistinctColors": 1,
+          "canvasContentColors": [
+            {
+              "rgb": [
+                43,
+                244,
+                3
+              ],
+              "pixels": 189000
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "label": "after-enter-540",
+          "capturedStartIso": "2026-11-28T06:05:37.538Z",
+          "msSincePlaying": 804,
+          "screenshotSha256": "9b617c31a88a8efb0c485af5aa592522e7e1d838c32dc82f31cb5dafb6a2c87b",
+          "screenshotMatchesSessionsJson": true,
+          "sha256": "9b617c31a88a8efb0c485af5aa592522e7e1d838c32dc82f31cb5dafb6a2c87b",
+          "dimensions": {
+            "width": 480,
+            "height": 451
+          },
+          "fullDistinctColors": 3,
+          "interiorDistinctColors": 2,
+          "interiorTopColors": [
+            {
+              "rgb": [
+                34,
+                14,
+                220
+              ],
+              "pixels": 189000,
+              "fraction": 0.91992
+            },
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 16452,
+              "fraction": 0.08008
+            }
+          ],
+          "canvasContentBox": [
+            15,
+            15,
+            465,
+            435
+          ],
+          "canvasContentPixels": 189000,
+          "canvasContentDistinctColors": 1,
+          "canvasContentColors": [
+            {
+              "rgb": [
+                34,
+                14,
+                220
+              ],
+              "pixels": 189000
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "label": "after-enter-720",
+          "capturedStartIso": "2026-11-28T06:05:37.802Z",
+          "msSincePlaying": 1068,
+          "screenshotSha256": "18f43d84aa3340149dde6d4e15e1303edd8cc416e1b28626ba60199cbfa7cf18",
+          "screenshotMatchesSessionsJson": true,
+          "sha256": "18f43d84aa3340149dde6d4e15e1303edd8cc416e1b28626ba60199cbfa7cf18",
+          "dimensions": {
+            "width": 480,
+            "height": 451
+          },
+          "fullDistinctColors": 3,
+          "interiorDistinctColors": 2,
+          "interiorTopColors": [
+            {
+              "rgb": [
+                255,
+                224,
+                0
+              ],
+              "pixels": 189000,
+              "fraction": 0.91992
+            },
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 16452,
+              "fraction": 0.08008
+            }
+          ],
+          "canvasContentBox": [
+            15,
+            15,
+            465,
+            435
+          ],
+          "canvasContentPixels": 189000,
+          "canvasContentDistinctColors": 1,
+          "canvasContentColors": [
+            {
+              "rgb": [
+                255,
+                224,
+                0
+              ],
+              "pixels": 189000
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "label": "arrowdown-held-900",
+          "capturedStartIso": "2026-11-28T06:05:38.075Z",
+          "msSincePlaying": 1341,
+          "screenshotSha256": "7faac18ee43ba0ed3e6e6db235c9df194372b9feaa65d7754bfec0caa3510c31",
+          "screenshotMatchesSessionsJson": true,
+          "sha256": "7faac18ee43ba0ed3e6e6db235c9df194372b9feaa65d7754bfec0caa3510c31",
+          "dimensions": {
+            "width": 480,
+            "height": 451
+          },
+          "fullDistinctColors": 3,
+          "interiorDistinctColors": 2,
+          "interiorTopColors": [
+            {
+              "rgb": [
+                188,
+                25,
+                0
+              ],
+              "pixels": 189000,
+              "fraction": 0.91992
+            },
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 16452,
+              "fraction": 0.08008
+            }
+          ],
+          "canvasContentBox": [
+            15,
+            15,
+            465,
+            435
+          ],
+          "canvasContentPixels": 189000,
+          "canvasContentDistinctColors": 1,
+          "canvasContentColors": [
+            {
+              "rgb": [
+                188,
+                25,
+                0
+              ],
+              "pixels": 189000
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "label": "arrowdown-held-1080",
+          "capturedStartIso": "2026-11-28T06:05:38.336Z",
+          "msSincePlaying": 1602,
+          "screenshotSha256": "e10607c2cc71970e5a1df0f73e64508f8010e3372201037d64d5dd6292fb5703",
+          "screenshotMatchesSessionsJson": true,
+          "sha256": "e10607c2cc71970e5a1df0f73e64508f8010e3372201037d64d5dd6292fb5703",
+          "dimensions": {
+            "width": 480,
+            "height": 451
+          },
+          "fullDistinctColors": 3,
+          "interiorDistinctColors": 2,
+          "interiorTopColors": [
+            {
+              "rgb": [
+                43,
+                244,
+                3
+              ],
+              "pixels": 189000,
+              "fraction": 0.91992
+            },
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 16452,
+              "fraction": 0.08008
+            }
+          ],
+          "canvasContentBox": [
+            15,
+            15,
+            465,
+            435
+          ],
+          "canvasContentPixels": 189000,
+          "canvasContentDistinctColors": 1,
+          "canvasContentColors": [
+            {
+              "rgb": [
+                43,
+                244,
+                3
+              ],
+              "pixels": 189000
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "label": "arrowdown-released-1260",
+          "capturedStartIso": "2026-11-28T06:05:38.590Z",
+          "msSincePlaying": 1856,
+          "screenshotSha256": "9b617c31a88a8efb0c485af5aa592522e7e1d838c32dc82f31cb5dafb6a2c87b",
+          "screenshotMatchesSessionsJson": true,
+          "sha256": "9b617c31a88a8efb0c485af5aa592522e7e1d838c32dc82f31cb5dafb6a2c87b",
+          "dimensions": {
+            "width": 480,
+            "height": 451
+          },
+          "fullDistinctColors": 3,
+          "interiorDistinctColors": 2,
+          "interiorTopColors": [
+            {
+              "rgb": [
+                34,
+                14,
+                220
+              ],
+              "pixels": 189000,
+              "fraction": 0.91992
+            },
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 16452,
+              "fraction": 0.08008
+            }
+          ],
+          "canvasContentBox": [
+            15,
+            15,
+            465,
+            435
+          ],
+          "canvasContentPixels": 189000,
+          "canvasContentDistinctColors": 1,
+          "canvasContentColors": [
+            {
+              "rgb": [
+                34,
+                14,
+                220
+              ],
+              "pixels": 189000
+            }
+          ]
+        },
+        {
+          "index": 8,
+          "label": "x-held-1440",
+          "capturedStartIso": "2026-11-28T06:05:38.848Z",
+          "msSincePlaying": 2114,
+          "screenshotSha256": "9b617c31a88a8efb0c485af5aa592522e7e1d838c32dc82f31cb5dafb6a2c87b",
+          "screenshotMatchesSessionsJson": true,
+          "sha256": "9b617c31a88a8efb0c485af5aa592522e7e1d838c32dc82f31cb5dafb6a2c87b",
+          "dimensions": {
+            "width": 480,
+            "height": 451
+          },
+          "fullDistinctColors": 3,
+          "interiorDistinctColors": 2,
+          "interiorTopColors": [
+            {
+              "rgb": [
+                34,
+                14,
+                220
+              ],
+              "pixels": 189000,
+              "fraction": 0.91992
+            },
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 16452,
+              "fraction": 0.08008
+            }
+          ],
+          "canvasContentBox": [
+            15,
+            15,
+            465,
+            435
+          ],
+          "canvasContentPixels": 189000,
+          "canvasContentDistinctColors": 1,
+          "canvasContentColors": [
+            {
+              "rgb": [
+                34,
+                14,
+                220
+              ],
+              "pixels": 189000
+            }
+          ]
+        },
+        {
+          "index": 9,
+          "label": "x-held-1620",
+          "capturedStartIso": "2026-11-28T06:05:39.110Z",
+          "msSincePlaying": 2376,
+          "screenshotSha256": "9b617c31a88a8efb0c485af5aa592522e7e1d838c32dc82f31cb5dafb6a2c87b",
+          "screenshotMatchesSessionsJson": true,
+          "sha256": "9b617c31a88a8efb0c485af5aa592522e7e1d838c32dc82f31cb5dafb6a2c87b",
+          "dimensions": {
+            "width": 480,
+            "height": 451
+          },
+          "fullDistinctColors": 3,
+          "interiorDistinctColors": 2,
+          "interiorTopColors": [
+            {
+              "rgb": [
+                34,
+                14,
+                220
+              ],
+              "pixels": 189000,
+              "fraction": 0.91992
+            },
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 16452,
+              "fraction": 0.08008
+            }
+          ],
+          "canvasContentBox": [
+            15,
+            15,
+            465,
+            435
+          ],
+          "canvasContentPixels": 189000,
+          "canvasContentDistinctColors": 1,
+          "canvasContentColors": [
+            {
+              "rgb": [
+                34,
+                14,
+                220
+              ],
+              "pixels": 189000
+            }
+          ]
+        },
+        {
+          "index": 10,
+          "label": "x-released-1800",
+          "capturedStartIso": "2026-11-28T06:05:39.366Z",
+          "msSincePlaying": 2632,
+          "screenshotSha256": "9b617c31a88a8efb0c485af5aa592522e7e1d838c32dc82f31cb5dafb6a2c87b",
+          "screenshotMatchesSessionsJson": true,
+          "sha256": "9b617c31a88a8efb0c485af5aa592522e7e1d838c32dc82f31cb5dafb6a2c87b",
+          "dimensions": {
+            "width": 480,
+            "height": 451
+          },
+          "fullDistinctColors": 3,
+          "interiorDistinctColors": 2,
+          "interiorTopColors": [
+            {
+              "rgb": [
+                34,
+                14,
+                220
+              ],
+              "pixels": 189000,
+              "fraction": 0.91992
+            },
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 16452,
+              "fraction": 0.08008
+            }
+          ],
+          "canvasContentBox": [
+            15,
+            15,
+            465,
+            435
+          ],
+          "canvasContentPixels": 189000,
+          "canvasContentDistinctColors": 1,
+          "canvasContentColors": [
+            {
+              "rgb": [
+                34,
+                14,
+                220
+              ],
+              "pixels": 189000
+            }
+          ]
+        },
+        {
+          "index": 11,
+          "label": "after-x-1980",
+          "capturedStartIso": "2026-11-28T06:05:39.630Z",
+          "msSincePlaying": 2896,
+          "screenshotSha256": "18f43d84aa3340149dde6d4e15e1303edd8cc416e1b28626ba60199cbfa7cf18",
+          "screenshotMatchesSessionsJson": true,
+          "sha256": "18f43d84aa3340149dde6d4e15e1303edd8cc416e1b28626ba60199cbfa7cf18",
+          "dimensions": {
+            "width": 480,
+            "height": 451
+          },
+          "fullDistinctColors": 3,
+          "interiorDistinctColors": 2,
+          "interiorTopColors": [
+            {
+              "rgb": [
+                255,
+                224,
+                0
+              ],
+              "pixels": 189000,
+              "fraction": 0.91992
+            },
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 16452,
+              "fraction": 0.08008
+            }
+          ],
+          "canvasContentBox": [
+            15,
+            15,
+            465,
+            435
+          ],
+          "canvasContentPixels": 189000,
+          "canvasContentDistinctColors": 1,
+          "canvasContentColors": [
+            {
+              "rgb": [
+                255,
+                224,
+                0
+              ],
+              "pixels": 189000
+            }
+          ]
+        }
+      ],
+      "consecutiveFullFrameDiffs": [
+        {
+          "changedPixels": 189000,
+          "totalPixels": 216480,
+          "changedFraction": 0.87306,
+          "diffBoundingBox": [
+            15,
+            15,
+            465,
+            435
+          ],
+          "from": "idle-000",
+          "to": "idle-180",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 216480,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "from": "idle-180",
+          "to": "idle-360",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 189000,
+          "totalPixels": 216480,
+          "changedFraction": 0.87306,
+          "diffBoundingBox": [
+            15,
+            15,
+            465,
+            435
+          ],
+          "from": "idle-360",
+          "to": "after-enter-540",
+          "inputWindow": true
+        },
+        {
+          "changedPixels": 189000,
+          "totalPixels": 216480,
+          "changedFraction": 0.87306,
+          "diffBoundingBox": [
+            15,
+            15,
+            465,
+            435
+          ],
+          "from": "after-enter-540",
+          "to": "after-enter-720",
+          "inputWindow": true
+        },
+        {
+          "changedPixels": 189000,
+          "totalPixels": 216480,
+          "changedFraction": 0.87306,
+          "diffBoundingBox": [
+            15,
+            15,
+            465,
+            435
+          ],
+          "from": "after-enter-720",
+          "to": "arrowdown-held-900",
+          "inputWindow": true
+        },
+        {
+          "changedPixels": 189000,
+          "totalPixels": 216480,
+          "changedFraction": 0.87306,
+          "diffBoundingBox": [
+            15,
+            15,
+            465,
+            435
+          ],
+          "from": "arrowdown-held-900",
+          "to": "arrowdown-held-1080",
+          "inputWindow": true
+        },
+        {
+          "changedPixels": 189000,
+          "totalPixels": 216480,
+          "changedFraction": 0.87306,
+          "diffBoundingBox": [
+            15,
+            15,
+            465,
+            435
+          ],
+          "from": "arrowdown-held-1080",
+          "to": "arrowdown-released-1260",
+          "inputWindow": true
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 216480,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "from": "arrowdown-released-1260",
+          "to": "x-held-1440",
+          "inputWindow": true
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 216480,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "from": "x-held-1440",
+          "to": "x-held-1620",
+          "inputWindow": true
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 216480,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "from": "x-held-1620",
+          "to": "x-released-1800",
+          "inputWindow": true
+        },
+        {
+          "changedPixels": 189000,
+          "totalPixels": 216480,
+          "changedFraction": 0.87306,
+          "diffBoundingBox": [
+            15,
+            15,
+            465,
+            435
+          ],
+          "from": "x-released-1800",
+          "to": "after-x-1980",
+          "inputWindow": true
+        }
+      ],
+      "consecutiveInteriorDiffs": [
+        {
+          "changedPixels": 189000,
+          "totalPixels": 205452,
+          "changedFraction": 0.919923,
+          "diffBoundingBox": [
+            9,
+            9,
+            459,
+            429
+          ],
+          "from": "idle-000",
+          "to": "idle-180"
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 205452,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "from": "idle-180",
+          "to": "idle-360"
+        },
+        {
+          "changedPixels": 189000,
+          "totalPixels": 205452,
+          "changedFraction": 0.919923,
+          "diffBoundingBox": [
+            9,
+            9,
+            459,
+            429
+          ],
+          "from": "idle-360",
+          "to": "after-enter-540"
+        },
+        {
+          "changedPixels": 189000,
+          "totalPixels": 205452,
+          "changedFraction": 0.919923,
+          "diffBoundingBox": [
+            9,
+            9,
+            459,
+            429
+          ],
+          "from": "after-enter-540",
+          "to": "after-enter-720"
+        },
+        {
+          "changedPixels": 189000,
+          "totalPixels": 205452,
+          "changedFraction": 0.919923,
+          "diffBoundingBox": [
+            9,
+            9,
+            459,
+            429
+          ],
+          "from": "after-enter-720",
+          "to": "arrowdown-held-900"
+        },
+        {
+          "changedPixels": 189000,
+          "totalPixels": 205452,
+          "changedFraction": 0.919923,
+          "diffBoundingBox": [
+            9,
+            9,
+            459,
+            429
+          ],
+          "from": "arrowdown-held-900",
+          "to": "arrowdown-held-1080"
+        },
+        {
+          "changedPixels": 189000,
+          "totalPixels": 205452,
+          "changedFraction": 0.919923,
+          "diffBoundingBox": [
+            9,
+            9,
+            459,
+            429
+          ],
+          "from": "arrowdown-held-1080",
+          "to": "arrowdown-released-1260"
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 205452,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "from": "arrowdown-released-1260",
+          "to": "x-held-1440"
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 205452,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "from": "x-held-1440",
+          "to": "x-held-1620"
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 205452,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "from": "x-held-1620",
+          "to": "x-released-1800"
+        },
+        {
+          "changedPixels": 189000,
+          "totalPixels": 205452,
+          "changedFraction": 0.919923,
+          "diffBoundingBox": [
+            9,
+            9,
+            459,
+            429
+          ],
+          "from": "x-released-1800",
+          "to": "after-x-1980"
+        }
+      ],
+      "maxInteriorDistinctColors": 2,
+      "allFramesSingleInteriorColor": false,
+      "maxCanvasContentDistinctColors": 1,
+      "allFramesSingleCanvasContentColor": true,
+      "zeroDiffTransitions": [
+        "idle-360",
+        "x-held-1440",
+        "x-held-1620",
+        "x-released-1800"
+      ]
+    }
+  ]
+}
