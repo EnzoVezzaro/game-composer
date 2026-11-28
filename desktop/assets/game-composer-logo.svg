@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 530 140" width="530" height="140" role="img" aria-labelledby="gc-logo-title gc-logo-desc">
+  <title id="gc-logo-title">Game Composer</title>
+  <desc id="gc-logo-desc">Game Composer logo: a sitting fox whose body is built from stacked container blocks, with an orange head and tail, on a green rounded tile, followed by the words Game Composer.</desc>
+
+  <!-- Icon-only view. Reference as game-composer-logo.svg#mark for small slots. -->
+  <view id="mark" viewBox="10 10 120 120"/>
+  <!-- Full lockup view (same as the root viewBox). -->
+  <view id="lockup" viewBox="0 0 530 140"/>
+
+  <g id="gc-mark" transform="translate(10 10)">
+    <!-- Tile: corner radius matches the 34px/10px brand slot in the desktop rail. -->
+    <rect width="120" height="120" rx="35" fill="#b0f078"/>
+
+    <g transform="translate(0 -5)">
+    <!-- Tail: one sweep curling up the left side, cream tip. -->
+    <path d="M20 94 C6 92 2 74 7 60 C10 52 16 48 22 50 C18 58 18 70 27 78 Z" fill="#f5a85d"/>
+    <path d="M7 60 C10 52 16 48 22 50 C20 54 19 58 19 62 C15 62 11 61 7 60 Z" fill="#f6efe2"/>
+
+    <!-- Body: stacked container blocks (3, 2, 1) forming the back. -->
+    <g fill="#14200f">
+      <rect x="16" y="76" width="24" height="18" rx="3"/>
+      <rect x="42" y="76" width="24" height="18" rx="3"/>
+      <rect x="68" y="76" width="24" height="18" rx="3"/>
+      <rect x="29" y="56" width="24" height="18" rx="3"/>
+      <rect x="55" y="56" width="24" height="18" rx="3"/>
+      <rect x="42" y="36" width="24" height="18" rx="3"/>
+    </g>
+    <!-- Corrugation ridges on each block. -->
+    <g stroke="#b0f078" stroke-width="1.8" stroke-linecap="round" opacity="0.5">
+      <path d="M24 80v10M32 80v10M50 80v10M58 80v10M76 80v10M84 80v10M37 60v10M45 60v10M63 60v10M71 60v10M50 40v10M58 40v10"/>
+    </g>
+    </g>
+
+    <!-- Head: geometric fox face, two ears, pointed chin. -->
+    <g transform="translate(2 -1)">
+      <path d="M66 40 L71 20 L81 33 L89 33 L99 20 L104 40 L100 53 L85 64 L70 53 Z" fill="#f5a85d"/>
+      <path d="M71.5 27 L75 33 L72 36 Z M98.5 27 L95 33 L98 36 Z" fill="#14200f"/>
+      <path d="M73 50 L85 64 L97 50 L85 55 Z" fill="#f6efe2"/>
+      <circle cx="78.5" cy="45" r="2.6" fill="#14200f"/>
+      <circle cx="91.5" cy="45" r="2.6" fill="#14200f"/>
+      <path d="M82 58 L88 58 L85 62 Z" fill="#14200f"/>
+    </g>
+  </g>
+
+  <!-- Wordmark: system UI sans, two-tone to match the desktop accents. -->
+  <text x="152" y="86" font-family="Arial, Helvetica, sans-serif" font-size="46" font-weight="700" letter-spacing="-1">
+    <tspan fill="#ecf0e9">Game</tspan><tspan fill="#b0f078" dx="12">Composer</tspan>
+  </text>
+  <rect x="154" y="100" width="40" height="4" rx="2" fill="#f5a85d"/>
+</svg>
