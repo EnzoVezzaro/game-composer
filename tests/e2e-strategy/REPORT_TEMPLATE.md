@@ -29,6 +29,14 @@
 - Evidence that the artifact loaded and reached the running game state (log/frame/state signal):
 - Raw logs and checksums:
 
+## Browser lifecycle and endpoints
+
+- `GET /status` HTTP status and availability:
+- Browser status transitions and timestamps (Playing/Saved/Restored):
+- Control endpoints exercised (method/path/status):
+- Checkpoint response shape and evidence:
+- Missing endpoint limitations:
+
 ## Input and observed response
 
 - Initial state expected:
