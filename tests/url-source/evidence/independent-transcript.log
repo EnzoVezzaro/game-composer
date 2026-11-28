@@ -1,0 +1,134 @@
+repo=/Users/mac/orca/workspaces/game-composer/gc3-hy4-url
+workdir=/var/folders/lt/lfbc4_451gg2pb0vvbz8lc4m0000gn/T//gc-urlsource.W1ve5V (removed on exit)
+
+$ /tmp/gamecomposer-e2e-venv/bin/python --version
+Python 3.14.7
+EXIT=0
+
+$ git status --short -- examples/snes
+EXIT=0
+
+$ shasum -a 256 examples/snes/gamecomposer.yml
+c1d7c9244417b35ca9085ee0c073dda50de3134bb04a4f058bd652aceebfb0f2  examples/snes/gamecomposer.yml
+EXIT=0
+
+$ env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/Users/mac/orca/workspaces/game-composer/gc3-hy4-url /tmp/gamecomposer-e2e-venv/bin/python -m gamecomposer.cli --file examples/snes/gamecomposer.yml config
+{
+  "apiVersion": "gamecomposer.dev/v0.2",
+  "name": "pocket-bugs-snes",
+  "runtime": {
+    "engine": "kiri"
+  },
+  "services": {
+    "snes": {
+      "console": {
+        "platform": "snes",
+        "model": "SNES-compatible"
+      },
+      "environment": {
+        "os": "linux",
+        "distribution": "alpine",
+        "build": "./image",
+        "command": [
+          "/usr/bin/env"
+        ],
+        "args": [],
+        "workingDir": "/gamecomposer",
+        "env": {}
+      },
+      "emulator": {
+        "source": {
+          "url": "https://cdn.emulatorjs.org/4.2.3/data/loader.js",
+          "sha256": "69e0903bf1e2f62ced78895e7e511fa26e11316f7eb734925c35e919ba1287b2",
+          "maxBytes": 1048576
+        },
+        "executable": "/usr/local/bin/python",
+        "args": [
+          "/opt/player/serve.py",
+          "{game}"
+        ]
+      },
+      "game": {
+        "title": "Pocket Bugs",
+        "platform": "snes",
+        "source": {
+          "url": "https://raw.githubusercontent.com/eoinjordan/snes-studio/6582d92d990ab91bed24064a431c757c576b16f4/web/public/roms/pocket-bugs.sfc",
+          "sha256": "f1e3c67382b2de3a4dc25fffe0f026085977b0ab4169d9b5181b93674a69efad",
+          "maxBytes": 1048576
+        }
+      },
+      "controls": {
+        "gamepads": 1,
+        "mapping": {
+          "a": "south",
+          "b": "east",
+          "x": "west",
+          "y": "north",
+          "start": "start",
+          "select": "back",
+          "dpad": "dpad"
+        }
+      },
+      "resources": {
+        "cpus": 1,
+        "memory": "512MiB"
+      },
+      "storage": {
+        "saves": "./data/saves",
+        "writable": "./data/user"
+      },
+      "network": {
+        "mode": "bridge"
+      },
+      "outputs": {
+        "video": "browser-local",
+        "audio": "browser-local",
+        "port": 8080
+      },
+      "lifecycle": {
+        "restart": "never",
+        "stopGraceSeconds": 3
+      }
+    }
+  }
+}
+EXIT=0
+
+$ env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/Users/mac/orca/workspaces/game-composer/gc3-hy4-url /tmp/gamecomposer-e2e-venv/bin/python tests/url-source/verify_url_source.py --manifest examples/snes/gamecomposer.yml --cache-dir /var/folders/lt/lfbc4_451gg2pb0vvbz8lc4m0000gn/T//gc-urlsource.W1ve5V/cache --json-out /var/folders/lt/lfbc4_451gg2pb0vvbz8lc4m0000gn/T//gc-urlsource.W1ve5V/results.json
+[manifest] path=examples/snes/gamecomposer.yml sha256=c1d7c9244417b35ca9085ee0c073dda50de3134bb04a4f058bd652aceebfb0f2 bytes=1424
+[load] emulator.source.url=https://cdn.emulatorjs.org/4.2.3/data/loader.js sha256=69e0903bf1e2f62ced78895e7e511fa26e11316f7eb734925c35e919ba1287b2 maxBytes=1048576
+[load] game.source.url=https://raw.githubusercontent.com/eoinjordan/snes-studio/6582d92d990ab91bed24064a431c757c576b16f4/web/public/roms/pocket-bugs.sfc sha256=f1e3c67382b2de3a4dc25fffe0f026085977b0ab4169d9b5181b93674a69efad maxBytes=1048576
+[config] exit=0 sources_preserved=2 downloads=0
+[download] emulator sha256=69e0903bf1e2f62ced78895e7e511fa26e11316f7eb734925c35e919ba1287b2 bytes=7594 maxBytes=1048576 cache_path=69e0903bf1e2f62ced78895e7e511fa26e11316f7eb734925c35e919ba1287b2/loader.js
+[cache-hit] emulator cache_path=69e0903bf1e2f62ced78895e7e511fa26e11316f7eb734925c35e919ba1287b2/loader.js network_access=blocked
+[mount] emulator target=/gamecomposer/emulator/loader.js args=type=bind,src=/private/var/folders/lt/lfbc4_451gg2pb0vvbz8lc4m0000gn/T/gc-urlsource.W1ve5V/cache/69e0903bf1e2f62ced78895e7e511fa26e11316f7eb734925c35e919ba1287b2/loader.js,dst=/gamecomposer/emulator/loader.js,readonly
+[download] game sha256=f1e3c67382b2de3a4dc25fffe0f026085977b0ab4169d9b5181b93674a69efad bytes=262144 maxBytes=1048576 cache_path=f1e3c67382b2de3a4dc25fffe0f026085977b0ab4169d9b5181b93674a69efad/pocket-bugs.sfc
+[cache-hit] game cache_path=f1e3c67382b2de3a4dc25fffe0f026085977b0ab4169d9b5181b93674a69efad/pocket-bugs.sfc network_access=blocked
+[mount] game target=/gamecomposer/game/pocket-bugs.sfc args=type=bind,src=/private/var/folders/lt/lfbc4_451gg2pb0vvbz8lc4m0000gn/T/gc-urlsource.W1ve5V/cache/f1e3c67382b2de3a4dc25fffe0f026085977b0ab4169d9b5181b93674a69efad/pocket-bugs.sfc,dst=/gamecomposer/game/pocket-bugs.sfc,readonly
+[negative] wrong-digest exit=error message=SHA-256 mismatch for https://raw.githubusercontent.com/eoinjordan/snes-studio/6582d92d990ab91bed24064a431c757c576b16f4/web/public/roms/pocket-bugs.sfc: expected 0000000000000000000000000000000000000000000000000000000000000000, got f1e3c67382b2de3a4dc25fffe0f026085977b0ab4169d9b5181b93674a69efad
+[negative] maxBytes exit=error message=download exceeds declared maxBytes (1)
+[negative] normalize exit=error message=emulator.source.url must be an HTTPS URL without embedded credentials
+[negative] normalize exit=error message=emulator.source.url must be an HTTPS URL without embedded credentials
+[negative] normalize exit=error message=emulator.source.sha256 is required for URL sources
+[read-only] manifest_sha256=c1d7c9244417b35ca9085ee0c073dda50de3134bb04a4f058bd652aceebfb0f2 unchanged=true example_cache_created=false
+[evidence] json=/private/var/folders/lt/lfbc4_451gg2pb0vvbz8lc4m0000gn/T/gc-urlsource.W1ve5V/results.json
+[verdict] PASS
+EXIT=0
+
+$ git status --short -- examples/snes
+EXIT=0
+
+$ shasum -a 256 examples/snes/gamecomposer.yml
+c1d7c9244417b35ca9085ee0c073dda50de3134bb04a4f058bd652aceebfb0f2  examples/snes/gamecomposer.yml
+EXIT=0
+
+$ git status --short
+A  tests/url-source/README-INDEPENDENT.md
+A  tests/url-source/URL-VERIFICATION-REPORT.md
+A  tests/url-source/evidence/transcript.log
+A  tests/url-source/run-independent-report.sh
+A  tests/url-source/verify_url_source.py
+?? tests/url-source/evidence/independent-transcript.log
+EXIT=0
+
+VERDICT=PASS
