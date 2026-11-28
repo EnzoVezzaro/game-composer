@@ -1,0 +1,42 @@
+apiVersion: gamecomposer.dev/v0.2
+name: local-source-proof
+runtime:
+  engine: kiri
+services:
+  nes:
+    console:
+      platform: nes
+    environment:
+      os: linux
+      image: python:3.12-alpine
+      command: ["/usr/bin/env"]
+      args: []
+      workingDir: /gamecomposer
+      env: {}
+    emulator:
+      source:
+        path: ./assets/emulator.js
+      executable: /usr/local/bin/python
+      args: ["{game}"]
+    game:
+      title: Local fixture game
+      source:
+        path: ./assets/game.nes
+    controls:
+      gamepads: 0
+      mapping: {}
+    resources:
+      cpus: 1
+      memory: 256MiB
+    storage:
+      saves: ./data/saves
+      writable: ./data/user
+    network:
+      mode: bridge
+    outputs:
+      video: browser-local
+      audio: browser-local
+      port: 8080
+    lifecycle:
+      restart: never
+      stopGraceSeconds: 3
