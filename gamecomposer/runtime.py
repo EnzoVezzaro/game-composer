@@ -243,34 +243,77 @@ def _url(info: dict, port: int) -> str | None:
 
 
 def _wait_for_player(url: str, name: str) -> None:
-    """Wait for two consecutive successful responses from the local player."""
+    """Wait for two consecutive successful responses from the local player.
+
+    Every network attempt, body read and sleep is bounded by a single monotonic
+    deadline, so `up` cannot block forever on a hung or endlessly failing
+    player. On timeout the error reports the exact status and body of the last
+    HTTP response observed, plus the last transport error when one occurred.
+    """
     deadline = time.monotonic() + _PLAYER_READY_TIMEOUT
+    last_http: tuple[int | None, str] | None = None
     last_error: Exception | None = None
     consecutive_successes = 0
     opener = urllib.request.build_opener(_NoRedirectHandler())
+
+    def describe(response: object) -> tuple[int | None, str]:
+        """Capture an HTTP status and a bounded diagnostic body verbatim."""
+        status = getattr(response, "status", None)
+        if status is None and hasattr(response, "getcode"):
+            status = response.getcode()
+        try:
+            raw = response.read(8192)  # type: ignore[attr-defined]
+        except (OSError, ValueError):
+            raw = None
+        if raw is None:
+            body = ""
+        elif isinstance(raw, bytes):
+            body = raw.decode("utf-8", errors="replace")
+        else:
+            body = str(raw)
+        return status, body
+
+    def timeout_error() -> RuntimeError_:
+        details = []
+        if last_http is not None:
+            status, body = last_http
+            detail = f"last HTTP {status}"
+            if body:
+                detail += f" body: {body}"
+            details.append(detail)
+        else:
+            details.append("no HTTP response received")
+        if last_error is not None:
+            details.append(f"last error: {last_error}")
+        return RuntimeError_(
+            f"service '{name}' did not become ready at {url}: " + "; ".join(details)
+        )
+
     while True:
         remaining = deadline - time.monotonic()
         if remaining <= 0:
-            raise RuntimeError_(f"service '{name}' did not become ready at {url}: {last_error}")
+            raise timeout_error()
         try:
             with opener.open(url, timeout=min(1.0, remaining)) as response:
-                if 200 <= response.status < 300:
+                status, body = describe(response)
+                last_http = (status, body)
+                last_error = None
+                if status is not None and 200 <= status < 300:
                     consecutive_successes += 1
                     if consecutive_successes >= 2:
                         return
-                    last_error = RuntimeError_("waiting for a second successful response")
                 else:
                     consecutive_successes = 0
-                    last_error = RuntimeError_(f"HTTP {response.status}")
         except urllib.error.HTTPError as exc:
             consecutive_successes = 0
             last_error = exc
+            last_http = (exc.code, describe(exc)[1])
         except (OSError, urllib.error.URLError) as exc:
             consecutive_successes = 0
             last_error = exc
         remaining = deadline - time.monotonic()
         if remaining <= 0:
-            raise RuntimeError_(f"service '{name}' did not become ready at {url}: {last_error}")
+            raise timeout_error()
         time.sleep(min(_PLAYER_READY_INTERVAL, remaining))
 
 
