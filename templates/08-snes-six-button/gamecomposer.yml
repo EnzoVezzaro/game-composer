@@ -1,0 +1,59 @@
+apiVersion: gamecomposer.dev/v0.2
+name: snes-six-button
+runtime:
+  engine: kiri
+
+services:
+  snes:
+    console:
+      platform: snes
+      model: SNES-compatible
+    environment:
+      os: linux
+      distribution: alpine
+      build: ./image
+      command: ["/usr/bin/env"]
+      args: []
+      workingDir: /gamecomposer
+      env: {}
+    emulator:
+      source:
+        url: https://cdn.emulatorjs.org/4.2.3/data/loader.js
+        sha256: 69e0903bf1e2f62ced78895e7e511fa26e11316f7eb734925c35e919ba1287b2
+        maxBytes: 1048576
+      executable: /usr/local/bin/python
+      args:
+        - /opt/player/serve.py
+        - "{game}"
+    game:
+      title: Pocket Bugs
+      platform: snes
+      source:
+        url: https://raw.githubusercontent.com/eoinjordan/snes-studio/6582d92d990ab91bed24064a431c757c576b16f4/web/public/roms/pocket-bugs.sfc
+        sha256: f1e3c67382b2de3a4dc25fffe0f026085977b0ab4169d9b5181b93674a69efad
+        maxBytes: 1048576
+    controls:
+      gamepads: 2
+      mapping:
+        a: south
+        b: east
+        x: west
+        y: north
+        start: start
+        select: back
+        dpad: dpad
+    resources:
+      cpus: 1.5
+      memory: 768MiB
+    storage:
+      saves: ./data/saves
+      writable: ./data/user
+    network:
+      mode: bridge
+    outputs:
+      video: browser-local
+      audio: browser-local
+      port: 8086
+    lifecycle:
+      restart: on-failure
+      stopGraceSeconds: 5

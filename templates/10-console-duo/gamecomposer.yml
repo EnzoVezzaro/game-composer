@@ -1,0 +1,107 @@
+apiVersion: gamecomposer.dev/v0.2
+name: console-duo
+runtime:
+  engine: kiri
+
+services:
+  nes:
+    console:
+      platform: nes
+      model: NES-compatible
+    environment:
+      os: linux
+      distribution: alpine
+      build: ./image-nes
+      command: ["/usr/bin/env"]
+      args: []
+      workingDir: /gamecomposer
+      env: {}
+    emulator:
+      source:
+        url: https://unpkg.com/jsnes@2.1.0/dist/jsnes.min.js
+        sha256: 84946f0dae4bcf3b2dfebe84ad3bfeb1dbcb413bd9b1a69e1f45910a95fd7b41
+        maxBytes: 1048576
+      executable: /usr/local/bin/python
+      args: ["/opt/player/serve.py", "{game}"]
+    game:
+      title: 8-Bit Table Tennis
+      platform: nes
+      source:
+        url: https://github.com/mike42/8bit-table-tennis/releases/download/v1.0/table_tennis_v1.0.nes
+        sha256: 05122457672f95fcf2ee518c3f37e506617725c2d031100b1b1c8b7785068ea3
+        maxBytes: 1048576
+    controls:
+      gamepads: 1
+      mapping:
+        a: south
+        b: east
+        start: start
+        select: back
+        dpad: dpad
+    resources:
+      cpus: 1
+      memory: 256MiB
+    storage:
+      saves: ./data/nes/saves
+      writable: ./data/nes/user
+    network:
+      mode: bridge
+    outputs:
+      video: browser-local
+      audio: browser-local
+      port: 8080
+    lifecycle:
+      restart: never
+      stopGraceSeconds: 3
+  snes:
+    console:
+      platform: snes
+      model: SNES-compatible
+    depends_on: [nes]
+    environment:
+      os: linux
+      distribution: alpine
+      build: ./image-snes
+      command: ["/usr/bin/env"]
+      args: []
+      workingDir: /gamecomposer
+      env: {}
+    emulator:
+      source:
+        url: https://cdn.emulatorjs.org/4.2.3/data/loader.js
+        sha256: 69e0903bf1e2f62ced78895e7e511fa26e11316f7eb734925c35e919ba1287b2
+        maxBytes: 1048576
+      executable: /usr/local/bin/python
+      args: ["/opt/player/serve.py", "{game}"]
+    game:
+      title: Pocket Bugs
+      platform: snes
+      source:
+        url: https://raw.githubusercontent.com/eoinjordan/snes-studio/6582d92d990ab91bed24064a431c757c576b16f4/web/public/roms/pocket-bugs.sfc
+        sha256: f1e3c67382b2de3a4dc25fffe0f026085977b0ab4169d9b5181b93674a69efad
+        maxBytes: 1048576
+    controls:
+      gamepads: 1
+      mapping:
+        a: south
+        b: east
+        x: west
+        y: north
+        start: start
+        select: back
+        dpad: dpad
+    resources:
+      cpus: 1
+      memory: 512MiB
+    storage:
+      saves: ./data/snes/saves
+      writable: ./data/snes/user
+    network:
+      mode: bridge
+    outputs:
+      video: browser-local
+      audio: browser-local
+      port: 8088
+    lifecycle:
+      restart: never
+      stopGraceSeconds: 3

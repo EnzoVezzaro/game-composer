@@ -1,0 +1,6 @@
+# 10-console-duo
+
+Two services in one compose — NES + SNES sandboxes
+
+Run with `gamecompose --file templates/10-console-duo/gamecomposer.yml up`.
+Assets are downloaded and SHA-256 verified from the pinned sources; the Kiri sandbox is provisioned from the local image build context.

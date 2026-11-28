@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Pocket Bugs · Game Composer</title>
+  <style>
+    :root { color-scheme: dark; font: 16px system-ui, sans-serif; background: #10131a; color: #f5f5f5; }
+    body { margin: 0 auto; max-width: 68rem; padding: 1rem; }
+    #game { width: 100%; min-height: 32rem; aspect-ratio: 4 / 3; }
+    #game canvas { display: block; width: 100%; max-width: 100%; height: auto; image-rendering: pixelated; }
+    a { color: #a7c7ff; }
+    .note { color: #c6cad2; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Pocket Bugs</h1>
+    <p class="note">SNES homebrew game. Press <strong>Start Game</strong> to begin; that click also unlocks audio. Then use a browser gamepad or keyboard.</p>
+    <div id="game" aria-label="Pocket Bugs SNES emulator"></div>
+    <p class="note">Game: <a href="https://github.com/eoinjordan/snes-studio">SNES Studio / Pocket Bugs (MIT)</a>. Emulator: <a href="https://emulatorjs.org/">EmulatorJS 4.2.3</a>.</p>
+  </main>
+  <script>
+    EJS_player = '#game';
+    EJS_core = 'snes9x';
+    EJS_gameUrl = '/rom';
+    EJS_gameName = 'Pocket Bugs';
+    EJS_pathtodata = 'https://cdn.emulatorjs.org/4.2.3/data/';
+    // A programmatic start is not a trusted user gesture: Chromium keeps the
+    // AudioContext suspended and the WebGL canvas stays black until a real click.
+    EJS_startOnLoaded = false;
+
+    // Stable mockable input boundary for diagnostics and deterministic tests.
+    // Example: window.__GC_SNES_INPUT__('DPAD_RIGHT', true), then false to release.
+    window.__GC_SNES_INPUT__ = function (buttonName, isPressed) {
+      const buttonIndexes = {
+        BUTTON_2: 0, BUTTON_4: 1, SELECT: 2, START: 3,
+        DPAD_UP: 4, DPAD_DOWN: 5, DPAD_LEFT: 6, DPAD_RIGHT: 7,
+        BUTTON_1: 8, BUTTON_3: 9,
+        LEFT_TOP_SHOULDER: 10, RIGHT_TOP_SHOULDER: 11
+      };
+      const index = Object.prototype.hasOwnProperty.call(buttonIndexes, buttonName)
+        ? buttonIndexes[buttonName] : undefined;
+      const gameManager = window.EJS_emulator && window.EJS_emulator.gameManager;
+      if (index === undefined || !gameManager || typeof gameManager.simulateInput !== 'function') {
+        return false;
+      }
+      gameManager.simulateInput(0, index, isPressed ? 1 : 0);
+      return true;
+    };
+  </script>
+  <script src="/emulator.js"></script>
+</body>
+</html>

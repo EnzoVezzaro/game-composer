@@ -1,0 +1,56 @@
+apiVersion: gamecomposer.dev/v0.2
+name: nes-keyboard-first
+runtime:
+  engine: kiri
+
+services:
+  nes:
+    console:
+      platform: nes
+      model: NES-compatible
+    environment:
+      os: linux
+      distribution: alpine
+      build: ./image
+      command: ["/usr/bin/env"]
+      args: []
+      workingDir: /gamecomposer
+      env: {}
+    emulator:
+      source:
+        url: https://unpkg.com/jsnes@2.1.0/dist/jsnes.min.js
+        sha256: 84946f0dae4bcf3b2dfebe84ad3bfeb1dbcb413bd9b1a69e1f45910a95fd7b41
+        maxBytes: 1048576
+      executable: /usr/local/bin/python
+      args:
+        - /opt/player/serve.py
+        - "{game}"
+    game:
+      title: 8-Bit Table Tennis
+      platform: nes
+      source:
+        url: https://github.com/mike42/8bit-table-tennis/releases/download/v1.0/table_tennis_v1.0.nes
+        sha256: 05122457672f95fcf2ee518c3f37e506617725c2d031100b1b1c8b7785068ea3
+        maxBytes: 1048576
+    controls:
+      gamepads: 0
+      mapping:
+        a: south
+        b: east
+        start: start
+        dpad: dpad
+    resources:
+      cpus: 0.5
+      memory: 128MiB
+    storage:
+      saves: ./data/saves
+      writable: ./data/user
+    network:
+      mode: bridge
+    outputs:
+      video: browser-local
+      audio: browser-local
+      port: 8081
+    lifecycle:
+      restart: never
+      stopGraceSeconds: 2

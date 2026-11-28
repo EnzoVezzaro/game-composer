@@ -1,0 +1,55 @@
+apiVersion: gamecomposer.dev/v0.2
+name: nes-no-network
+runtime:
+  engine: kiri
+
+services:
+  nes:
+    console:
+      platform: nes
+      model: NES-compatible
+    environment:
+      os: linux
+      distribution: alpine
+      build: ./image
+      command: ["/usr/bin/env"]
+      args: []
+      workingDir: /gamecomposer
+      env: {}
+    emulator:
+      source:
+        url: https://unpkg.com/jsnes@2.1.0/dist/jsnes.min.js
+        sha256: 84946f0dae4bcf3b2dfebe84ad3bfeb1dbcb413bd9b1a69e1f45910a95fd7b41
+        maxBytes: 1048576
+      executable: /usr/local/bin/python
+      args:
+        - /opt/player/serve.py
+        - "{game}"
+    game:
+      title: 8-Bit Table Tennis
+      platform: nes
+      source:
+        path: ./assets/table_tennis_v1.0.nes
+    controls:
+      gamepads: 1
+      mapping:
+        a: south
+        b: east
+        start: start
+        select: back
+        dpad: dpad
+    resources:
+      cpus: 1
+      memory: 256MiB
+    storage:
+      saves: ./data/saves
+      writable: ./data/user
+    network:
+      mode: none
+    outputs:
+      video: browser-local
+      audio: browser-local
+      port: 8083
+    lifecycle:
+      restart: never
+      stopGraceSeconds: 3
