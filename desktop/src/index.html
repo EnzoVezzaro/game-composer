@@ -4,59 +4,103 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#101411" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:" />
     <title>Game Composer</title>
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <div class="app-frame">
-      <aside class="rail" aria-label="Workspace navigation">
+      <nav class="rail" id="rail-nav" aria-label="Workspace navigation">
         <div class="brand-mark" aria-hidden="true">GC</div>
-        <div class="rail-divider"></div>
-        <button class="rail-button active" aria-label="Workspace" title="Workspace">⌘</button>
-        <button class="rail-button" aria-label="Build history unavailable" title="Build history unavailable" disabled>◷</button>
-        <div class="rail-bottom"><span class="status-dot"></span></div>
-      </aside>
+        <div class="rail-divider" aria-hidden="true"></div>
+        <button class="rail-button active" type="button" aria-label="Workspace" aria-current="page" title="Workspace"><span aria-hidden="true">⌘</span></button>
+        <button class="rail-button" type="button" aria-label="Build history (unavailable)" title="Build history unavailable" disabled><span aria-hidden="true">◷</span></button>
+        <div class="rail-bottom" aria-hidden="true"><span class="status-dot"></span></div>
+      </nav>
 
-      <main class="workspace">
+      <main class="workspace" id="main-content" tabindex="-1">
         <header class="topbar">
-          <div class="breadcrumb"><span>WORKSPACE</span><span class="slash">/</span><strong id="project-name">No project open</strong></div>
-          <button class="open-button" id="open-project" type="button">Open project</button>
+          <div class="breadcrumb" aria-label="Location"><span>WORKSPACE</span><span class="slash" aria-hidden="true">/</span><strong>Untitled project</strong></div>
+          <div class="connection"><span class="status-dot" aria-hidden="true"></span> LOCAL SHELL</div>
         </header>
 
-        <section class="content" aria-labelledby="page-title">
-          <div class="eyebrow"><span class="eyebrow-line"></span> GAME COMPOSER DESKTOP</div>
+        <div class="content">
+          <div class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> GAME COMPOSER DESKTOP</div>
           <div class="heading-row">
             <div>
               <h1 id="page-title">Your next world<br /><span>starts here.</span></h1>
               <p class="intro">A focused workspace for composing and running game projects.</p>
             </div>
-            <div class="version-chip"><span class="pulse"></span> SDK CONTRACT <b>CONNECTED</b></div>
+            <div class="version-chip" aria-label="Contract status: unverified"><span class="pulse" aria-hidden="true"></span> CONTRACT <b>UNVERIFIED</b></div>
           </div>
 
           <section class="project-card" aria-labelledby="project-heading">
-            <div class="card-topline"><div class="file-icon">YML</div><div class="card-label"><span>PROJECT CONTRACT</span><h2 id="project-heading">gamecomposer.yml</h2></div><span class="empty-tag" id="contract-state">NO PROJECT</span></div>
+            <div class="card-topline">
+              <div class="file-icon" aria-hidden="true">YML</div>
+              <div class="card-label"><span>PROJECT CONTRACT</span><h2 id="project-heading">gamecomposer.yml</h2></div>
+              <span class="empty-tag">NOT CONNECTED</span>
+            </div>
             <div class="card-body">
               <div class="empty-state">
                 <div class="orbit" aria-hidden="true"><div class="orbit-core">✳</div><i></i><i></i></div>
-                <h3 id="project-heading-state">Open a Game Composer project</h3>
-                <p id="adapter-message" role="status">Choose a gamecomposer.yml file. The SDK parses the YAML contract before lifecycle actions are enabled.</p>
-                <div class="adapter-state"><span class="state-dot"></span><span id="project-path">SDK parser ready</span></div>
+                <h3>Waiting for the contract adapter</h3>
+                <p>The schema and SDK contract are still being defined. Once the adapter provides a contract, it is shown here.</p>
+                <div class="adapter-state"><span class="state-dot" aria-hidden="true"></span><span id="adapter-message" role="status">No contract object injected</span></div>
               </div>
-              <div class="code-preview" aria-label="Contract preview unavailable">
-                <div class="code-top"><span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span><span class="code-title">gamecomposer.yml</span><span class="lock">◇</span></div>
-                <pre class="code-lines" id="contract-preview">// Parsed contract appears here</pre>
+              <div class="code-preview" role="img" aria-label="Contract preview unavailable until the adapter is connected">
+                <div class="code-top" aria-hidden="true"><span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span><span class="code-title">gamecomposer.yml</span><span class="lock">◇</span></div>
+                <div class="code-lines" aria-hidden="true"><span>01</span><span class="comment">// Contract preview</span><br /><span>02</span><span class="comment">// appears when the</span><br /><span>03</span><span class="comment">// adapter is connected</span><br /><span>04</span><span class="cursor"></span></div>
               </div>
             </div>
-            <div class="card-footer"><span><span class="tiny-dot"></span> SDK config parser connected</span><span>LIFECYCLE <b id="sdk-state">IDLE</b></span></div>
+            <div class="card-footer"><span><span class="tiny-dot" aria-hidden="true"></span> Adapter boundary ready</span><span>SDK CONNECTION <b>OFFLINE</b></span></div>
           </section>
 
-          <section class="actions" aria-label="Project actions">
-            <div class="action-copy"><span class="eyebrow">PROJECT LIFECYCLE</span><p>Operations use the SDK client and local gamecompose runtime adapter.</p></div>
-            <div class="lifecycle-actions"><button class="run-button" data-operation="up" type="button" disabled>Start</button><button class="run-button secondary" data-operation="status" type="button" disabled>Status</button><button class="run-button secondary" data-operation="down" type="button" disabled>Stop</button></div>
+          <section class="actions" aria-labelledby="actions-heading">
+            <div class="action-copy">
+              <h2 class="eyebrow" id="actions-heading">NEXT STEP</h2>
+              <p id="run-hint">The contract is unverified. Running reports why the lifecycle cannot start yet.</p>
+            </div>
+            <button class="run-button" id="run-button" type="button" disabled><span aria-hidden="true">▶</span> Run lifecycle</button>
           </section>
 
-          <footer class="footer-note"><span>DESKTOP SHELL <i>•</i> SDK INTEGRATED</span><span id="footer-message">OPEN A PROJECT TO BEGIN</span></footer>
-        </section>
+          <div class="run-grid">
+            <section class="lifecycle panel" id="lifecycle" data-status="idle" aria-labelledby="lifecycle-heading" aria-busy="false">
+              <div class="panel-head">
+                <h2 id="lifecycle-heading">Lifecycle</h2>
+                <span class="state-badge" id="lifecycle-state">IDLE</span>
+              </div>
+              <p class="lifecycle-status" id="lifecycle-status" role="status" aria-live="polite">Idle: no lifecycle run yet</p>
+              <ol class="steps" id="lifecycle-steps" aria-label="Lifecycle phases"></ol>
+              <div class="error-panel" id="lifecycle-error" role="alert" hidden>
+                <h3 id="lifecycle-error-title">Lifecycle could not run</h3>
+                <p id="lifecycle-error-message"></p>
+                <p class="error-code" id="lifecycle-error-code" hidden></p>
+              </div>
+              <div class="log-head">
+                <h3 id="log-heading">Event log</h3>
+                <button class="text-button" id="clear-log" type="button" aria-label="Clear event log" disabled>Clear</button>
+              </div>
+              <p class="log-empty" id="lifecycle-log-empty">No events yet. Run the lifecycle to see timestamped events here.</p>
+              <ol class="log" id="lifecycle-log" role="log" aria-labelledby="log-heading" aria-live="polite" tabindex="0"></ol>
+            </section>
+
+            <section class="player panel" aria-labelledby="player-heading">
+              <div class="panel-head">
+                <h2 id="player-heading">Player</h2>
+                <span class="state-badge unverified">UNVERIFIED UNTIL LAUNCH</span>
+              </div>
+              <div class="player-surface" id="player-surface" role="img" aria-label="Player surface placeholder. Unverified until launch: no game session is running.">
+                <div class="player-frame" aria-hidden="true">
+                  <span class="player-glyph">▶</span>
+                </div>
+                <p class="player-caption" aria-hidden="true">No game session. The player appears here after a verified launch.</p>
+              </div>
+            </section>
+          </div>
+
+          <footer class="footer-note"><span>DESKTOP SHELL <i aria-hidden="true">•</i> EARLY ACCESS</span><span>CONTRACT SHAPE PENDING VERIFICATION</span></footer>
+        </div>
       </main>
     </div>
     <script src="./renderer.js"></script>
