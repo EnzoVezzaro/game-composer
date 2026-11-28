@@ -235,3 +235,90 @@ test('each lifecycle request removes its window-destroyed listener when it settl
   }
   assert.equal(sender.listenerCount('destroyed'), 0);
 });
+
+// ---------- Settings: effective values + Re-detect ----------
+
+function settingsHandlers(overrides = {}) {
+  const os = require('node:os');
+  const fsx = require('node:fs');
+  const handlers = new Map();
+  const counts = { python: 0, kiri: 0, facts: 0 };
+  const locatorArgs = [];
+  const userDataPath = fsx.mkdtempSync(path.join(os.tmpdir(), 'gc-settings-'));
+  createDesktopHandlers({
+    ipcMain: { handle: (name, callback) => handlers.set(name, callback) }, dialog: {}, repositoryRoot: '/repo', userDataPath,
+    pythonLocator: async (args) => { counts.python += 1; locatorArgs.push(args); return { ok: true, executable: '/repo/.venv/bin/python', source: 'repository .venv', version: '3.12.9' }; },
+    kiriLocator: async (args) => { counts.kiri += 1; return { ok: true, executable: args.override || '/h/.kiri/bin/kiri', source: args.override ? 'override' : '~/.kiri/bin', version: '0.2.2', socket: '/h/.kiri/run/docker.sock', socketSource: '~/.kiri/run' }; },
+    pythonFactsProbe: async () => { counts.facts += 1; return { ok: true, registryUrl: 'https://r/abc/index.json', defaultRegistryUrl: 'https://r/abc/index.json', cacheDir: '/cache', dataDir: '/data' }; },
+    revisionProbe: async () => '1ab358e',
+    appInfo: { name: 'Kitty', version: '0.1.0', electron: '38.0.0', chrome: '140' },
+    ...overrides,
+  });
+  return { handlers, counts, locatorArgs, userDataPath };
+}
+
+test('settings:effective returns stored overrides plus every detected fact', async () => {
+  const { handlers } = settingsHandlers();
+  const { settings, detected } = await handlers.get('settings:effective')({}, {});
+  assert.equal(settings.runtime.kiriPath, '');
+  assert.equal(detected.python.executable, '/repo/.venv/bin/python');
+  assert.equal(detected.python.version, '3.12.9');
+  assert.equal(detected.kiri.executable, '/h/.kiri/bin/kiri');
+  assert.equal(detected.kiri.version, '0.2.2');
+  assert.equal(detected.kiri.socket, '/h/.kiri/run/docker.sock');
+  assert.equal(detected.registry.url, 'https://r/abc/index.json');
+  assert.equal(detected.registry.cacheDir, '/cache');
+  assert.equal(detected.library.dataFolder, '/data');
+  assert.deepEqual([detected.app.version, detected.app.revision, detected.app.electron], ['0.1.0', '1ab358e', '38.0.0']);
+});
+
+test('settings:effective caches; force (Re-detect) re-runs Python, Kiri and folder probes and refreshes runtime:check', async () => {
+  const { handlers, counts } = settingsHandlers();
+  await handlers.get('settings:effective')({}, {});
+  await handlers.get('settings:effective')({}, {});
+  assert.deepEqual(counts, { python: 1, kiri: 1, facts: 1 });
+  await handlers.get('settings:effective')({}, { force: true });
+  assert.deepEqual(counts, { python: 2, kiri: 2, facts: 2 });
+  // The top-bar chip reads runtime:check, which now returns the fresh result without probing again.
+  const runtime = await handlers.get('runtime:check')({}, {});
+  assert.equal(runtime.version, '3.12.9');
+  assert.equal(counts.python, 2);
+});
+
+test('saved overrides reach detection: Python override goes to the locator, Kiri override to the Kiri probe', async () => {
+  const { handlers, locatorArgs } = settingsHandlers();
+  const current = (await handlers.get('settings:effective')({}, {})).settings;
+  await handlers.get('settings:save')({}, { ...current, runtime: { ...current.runtime, pythonPath: '/opt/py', kiriPath: '/opt/kiri' } });
+  const { settings, detected } = await handlers.get('settings:effective')({}, { force: true });
+  assert.equal(settings.runtime.pythonPath, '/opt/py');
+  assert.equal(locatorArgs.at(-1).override, '/opt/py');
+  assert.equal(detected.kiri.source, 'override');
+  assert.equal(detected.kiri.executable, '/opt/kiri');
+});
+
+test('a failing probe becomes an honest reason, never a thrown Settings view', async () => {
+  const { handlers } = settingsHandlers({
+    pythonLocator: async () => ({ ok: false, reason: 'no-python', message: 'No Python 3.10+ interpreter was found.' }),
+    kiriLocator: async () => { throw new Error('spawn EACCES'); },
+  });
+  const { detected } = await handlers.get('settings:effective')({}, {});
+  assert.equal(detected.python.reason, 'no-python');
+  assert.equal(detected.kiri.ok, false);
+  assert.match(detected.kiri.detail, /EACCES/);
+  assert.equal(detected.registry.reason, 'no-python');
+  assert.equal(detected.library.reason, 'no-python');
+});
+
+test('settings:openDataFolder opens only the effective data folder via shell.openPath', async () => {
+  const os = require('node:os');
+  const fsx = require('node:fs');
+  const folder = fsx.mkdtempSync(path.join(os.tmpdir(), 'gc-data-'));
+  const opened = [];
+  const { handlers } = settingsHandlers({
+    shell: { openPath: async (p) => { opened.push(p); return ''; } },
+    pythonFactsProbe: async () => ({ ok: true, registryUrl: 'https://r/i.json', cacheDir: '/c', dataDir: folder }),
+  });
+  const result = await handlers.get('settings:openDataFolder')({}, '/etc');
+  assert.deepEqual(result, { ok: true, path: folder, message: '' });
+  assert.deepEqual(opened, [folder]);
+});

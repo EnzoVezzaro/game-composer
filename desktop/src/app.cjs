@@ -69,23 +69,34 @@ function boot(overrides = {}) {
       const icon = nativeImage.createFromPath(ICON_PATH);
       if (!icon.isEmpty()) app.dock.setIcon(icon);
     }
-    handlers = createDesktopHandlers({ ipcMain, dialog, shell, repositoryRoot, userDataPath: app.getPath('userData'), ...overrides });
+    handlers = createDesktopHandlers({
+      ipcMain, dialog, shell, repositoryRoot, userDataPath: app.getPath('userData'),
+      appInfo: { name: PRODUCT_NAME, version: app.getVersion(), electron: process.versions.electron, chrome: process.versions.chrome, packaged: app.isPackaged },
+      // Settings > Menu bar applies at once: same key the app menu toggles.
+      onSettingsChange: (saved) => applyMenuBar(Boolean(saved?.showInMenuBar)),
+      ...overrides,
+    });
     const window = createWindow();
     overrides.onWindow?.(window);
     settings = createSettingsStore({ directory: app.getPath('userData'), onError: (error) => console.error(error) });
     const preference = settings.get();
+    let menuBarOn = Boolean(preference.showInMenuBar);
     const toggle = () => ({
       label: 'Show in Menu Bar',
       type: 'checkbox',
-      checked: settings.get().showInMenuBar,
+      checked: menuBarOn,
       click: (item) => {
         settings.set({ showInMenuBar: item.checked });
-        if (item.checked && !tray) tray = createTray();
-        tray?.setEnabled(item.checked);
-        if (!item.checked) tray = null;
+        applyMenuBar(item.checked);
       },
     });
-    const menuTemplate = [
+    function applyMenuBar(enabled) {
+      menuBarOn = enabled;
+      if (enabled && !tray) tray = createTray();
+      if (!enabled && tray) { tray.setEnabled(false); tray = null; }
+      buildMenu();
+    }
+    const menuTemplate = () => [
       { label: PRODUCT_NAME, submenu: [
         { label: `About ${PRODUCT_NAME}`, role: 'about' },
         { type: 'separator' },
@@ -94,7 +105,8 @@ function boot(overrides = {}) {
         { label: `Quit ${PRODUCT_NAME}`, role: 'quit' },
       ] },
     ];
-    Menu.setApplicationMenu(Menu.buildFromTemplate(menuTemplate));
+    function buildMenu() { Menu.setApplicationMenu(Menu.buildFromTemplate(menuTemplate())); }
+    buildMenu();
     function createTray() {
       const controller = createTrayController({
         Tray, Menu, nativeImage, insight: createInsight(),

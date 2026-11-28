@@ -85,3 +85,116 @@ test('escapes configured values; no hard-coded copy (localized)', () => {
   const unknown = settingsView.render(base(), i18n.t, 'x'); // unknown group -> appearance
   assert.ok(unknown.includes('data-group="appearance"'));
 });
+
+// ---------- effective values per section ----------
+
+const DETECTED = {
+  python: { ok: true, executable: '/repo/.venv/bin/python', source: 'repository .venv', version: '3.12.9' },
+  kiri: { ok: true, executable: '/Users/u/.kiri/bin/kiri', source: '~/.kiri/bin', version: '0.2.2', engine: '27.5.1', socket: '/Users/u/.kiri/run/docker.sock', socketSource: '~/.kiri/run' },
+  registry: { url: 'https://raw.githubusercontent.com/o/r/fddd40bd15b9646b41bc1b55983f3a19ee3ee0c7/index.json', cacheDir: '/Users/u/Library/Caches/Game Composer' },
+  library: { dataFolder: '/Users/u/Library/Application Support/Game Composer' },
+  app: { version: '0.1.0', revision: '1ab358e', electron: '38.1.0', chrome: '140.0', node: '22.0.0', platform: 'darwin arm64' },
+};
+const ctx = (extra = {}) => ({ detected: DETECTED, registryStatus: { status: 'online', count: 12 }, controllers: { platforms: [{ platform: 'nes', consoleName: 'JSNES (NES)', options: [{ id: 'nes-pad', name: 'NES-style pad' }] }] }, ...extra });
+const valueOf = (html, name) => (new RegExp(`name="${name.replace('.', '\\.')}"[^>]*value="([^"]*)"`).exec(html) || [])[1];
+const sourceAfter = (html, name) => (new RegExp(`data-setting="${name.replace('.', '\\.')}"[\\s\\S]*?data-source="([a-z]+)"`).exec(html) || [])[1];
+
+test('runtime: detected Kiri path, version, socket and Python fill the fields, marked auto-detected', () => {
+  const html = settingsView.render(base(), i18n.t, 'runtime', ctx());
+  assert.equal(valueOf(html, 'runtime.kiriPath'), '/Users/u/.kiri/bin/kiri');
+  assert.equal(valueOf(html, 'runtime.socket'), '/Users/u/.kiri/run/docker.sock');
+  assert.equal(valueOf(html, 'runtime.pythonPath'), '/repo/.venv/bin/python');
+  assert.match(html, /<output data-kiri-version data-value="kiriVersion">0\.2\.2<\/output>/);
+  assert.match(html, /data-value="pythonVersion">3\.12\.9</);
+  assert.equal(sourceAfter(html, 'runtime.kiriPath'), 'detected');
+  assert.ok(html.includes('Auto-detected · ~/.kiri/bin'));
+  assert.ok(html.includes('Auto-detected · repository .venv'));
+  assert.equal(sourceAfter(html, 'runtime.defaultCpus'), 'default');
+});
+
+test('runtime: an override is shown as the user setting with the detected value beside it', () => {
+  const s = base(); s.runtime.kiriPath = '/opt/kiri';
+  const html = settingsView.render(s, i18n.t, 'runtime', ctx({ detected: { ...DETECTED, kiri: { ...DETECTED.kiri, executable: '/opt/kiri', source: 'override' } } }));
+  assert.equal(valueOf(html, 'runtime.kiriPath'), '/opt/kiri');
+  assert.equal(sourceAfter(html, 'runtime.kiriPath'), 'override');
+  assert.ok(html.includes('Your setting'));
+});
+
+test('runtime: nothing detected says why; still detecting says so (never blank)', () => {
+  const missing = settingsView.render(base(), i18n.t, 'runtime', ctx({ detected: { ...DETECTED, kiri: { ok: false, reason: 'not-found', executable: '', socket: '', socketSource: '' }, python: { ok: false, reason: 'no-python', message: 'x' } } }));
+  assert.ok(missing.includes('Not detected · Kiri was not found on PATH'));
+  assert.ok(missing.includes('No Python 3.10+ interpreter'));
+  const detecting = settingsView.render(base(), i18n.t, 'runtime', {});
+  assert.equal(sourceAfter(detecting, 'runtime.kiriPath'), 'detecting');
+  assert.ok(detecting.includes('aria-busy="true"'));
+});
+
+test('runtime: two Re-detect buttons are v6 buttons with distinct accessible names next to their fields', () => {
+  const html = settingsView.render(base(), i18n.t, 'runtime', ctx());
+  const kiri = /data-setting="runtime\.kiriPath"[\s\S]*?<\/div><\/div>/.exec(html)[0];
+  const python = /data-setting="runtime\.pythonPath"[\s\S]*?<\/div><\/div>/.exec(html)[0];
+  assert.match(kiri, /class="button small" data-action="redetect-kiri" aria-label="Re-detect Kiri"/);
+  assert.match(python, /class="button small" data-action="redetect-python" aria-label="Re-detect Python"/);
+  i18n.setLocale('es');
+  try {
+    const es = settingsView.render(base(), i18n.t, 'runtime', ctx());
+    assert.ok(es.includes('aria-label="Volver a detectar Kiri"') && es.includes('aria-label="Volver a detectar Python"'));
+    assert.ok(es.includes('Detectado automáticamente · ~/.kiri/bin'));
+  } finally { i18n.setLocale('en'); }
+});
+
+test('no browser-default controls in any section: buttons use .button, checkboxes are switches', () => {
+  for (const group of settingsView.groups) {
+    const html = settingsView.render(base(), i18n.t, group, ctx());
+    const section = html.slice(html.indexOf('<section'));
+    for (const tagHtml of section.match(/<button[^>]*>/g) || []) assert.match(tagHtml, /class="button/, `${group}: ${tagHtml}`);
+    for (const box of section.match(/<input[^>]*type="checkbox"[^>]*>/g) || []) assert.match(box, /class="switch"[^>]*role="switch"/, `${group}: ${box}`);
+    for (const control of section.match(/<(input|select)[^>]*>/g) || []) assert.match(control, /id="setting-/, `${group}: labelled control ${control}`);
+  }
+});
+
+test('registry: status, effective index URL, pinned commit and cache folder', () => {
+  const html = settingsView.render(base(), i18n.t, 'registry', ctx());
+  assert.ok(html.includes('Online · 12 entries'));
+  assert.equal(valueOf(html, 'registry.url'), DETECTED.registry.url);
+  assert.equal(valueOf(html, 'registry.pinnedVersion'), 'fddd40bd15b9');
+  assert.ok(html.includes('/Users/u/Library/Caches/Game Composer'));
+  assert.match(html, /data-action="refresh-registry" aria-label="Refresh registry status"/);
+  assert.match(html, /data-action="clear-cache"[^>]*disabled/);
+  const unread = settingsView.render(base(), i18n.t, 'registry', ctx({ registryStatus: { status: 'unknown', count: 0 } }));
+  assert.ok(unread.includes('The registry has not been read yet'));
+});
+
+test('library: detected data folder fills the field; Open in Finder is labelled', () => {
+  const html = settingsView.render(base(), i18n.t, 'library', ctx());
+  assert.equal(valueOf(html, 'library.dataFolder'), DETECTED.library.dataFolder);
+  assert.match(html, /data-action="open-folder" aria-label="Open library data folder in Finder"/);
+});
+
+test('appearance, language, sandboxes, menu bar show defaults marked as default', () => {
+  for (const [group, name] of [['appearance', 'appearance.theme'], ['language', 'language'], ['sandboxes', 'sandboxes.restart'], ['menuBar', 'showInMenuBar']]) {
+    const html = settingsView.render(base(), i18n.t, group, ctx());
+    assert.equal(sourceAfter(html, name), 'default', group);
+  }
+  const menu = settingsView.render(base(), i18n.t, 'menuBar', ctx());
+  assert.match(menu, /name="showInMenuBar" type="checkbox" role="switch" checked/); // same default as the tray
+  const s = base(); s.language = 'es';
+  assert.equal(sourceAfter(settingsView.render(s, i18n.t, 'language', ctx()), 'language'), 'override');
+});
+
+test('controllers: each registry console gets its effective default controller', () => {
+  const html = settingsView.render(base(), i18n.t, 'controllers', ctx());
+  assert.match(html, /name="controllers\.defaults\.nes"/);
+  assert.match(html, /<option value="nes-pad" selected>NES-style pad<\/option>/);
+  assert.equal(sourceAfter(html, 'controllers.defaults.nes'), 'detected');
+  const offline = settingsView.render(base(), i18n.t, 'controllers', ctx({ controllers: { platforms: [], error: 'offline' } }));
+  assert.ok(offline.includes('The registry could not be read: offline'));
+});
+
+test('about: updates channel and real versions (app, build, Electron, Python, Kiri)', () => {
+  const html = settingsView.render(base(), i18n.t, 'about', ctx());
+  for (const value of ['0.1.0', '1ab358e', '38.1.0', '3.12.9', '0.2.2', 'darwin arm64']) assert.ok(html.includes(`>${value}<`), value);
+  assert.ok(html.includes('Update with git pull'));
+  assert.ok(html.includes('MIT licensed'));
+  assert.match(html, /data-action="redetect-all"/);
+});

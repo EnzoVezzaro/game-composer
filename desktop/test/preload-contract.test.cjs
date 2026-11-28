@@ -94,7 +94,7 @@ test('every lifecycle request the UI sends through the real preload names a supp
 test('the preload exposes only the documented bridge functions', () => {
   const { api } = realBridge();
   assert.deepEqual(Object.keys(api).sort(), [
-    'cancelLifecycle', 'checkRuntime', 'closeProject', 'getManifestSchema', 'getSettings', 'listSandboxes', 'listTemplates', 'onTrayNavigate', 'openProject', 'openSandboxUrl',
+    'cancelLifecycle', 'checkRuntime', 'closeProject', 'getEffectiveSettings', 'getManifestSchema', 'getSettings', 'listSandboxes', 'listTemplates', 'onTrayNavigate', 'openDataFolder', 'openProject', 'openSandboxUrl',
     'openTemplate', 'pickCover', 'pickManifest', 'pickRom', 'probeSandbox', 'registryRequest', 'resetSettingsGroup', 'restoreProject', 'runLifecycle', 'saveSettings',
   ]);
   assert.ok(Object.isFrozen(api));
@@ -119,4 +119,22 @@ test('tray navigation subscription uses the dedicated IPC channel and can be rem
   assert.deepEqual(received, [{ kind: 'newSandbox' }]);
   unsubscribe();
   assert.equal(listeners.has('tray:navigate'), false);
+});
+
+test('Settings Re-detect: getEffectiveSettings sends only a boolean force, and refreshRuntimeChips updates both top-bar chips', async () => {
+  const { api, invoked } = realBridge();
+  const { el, window } = loadRenderer(api);
+  await settle();
+  invoked.length = 0;
+  await api.getEffectiveSettings({ force: true, evil: '/etc/passwd' });
+  assert.deepEqual(JSON.parse(JSON.stringify(invoked[0])), { channel: 'settings:effective', payload: { force: true } });
+  invoked.length = 0;
+  await window.GCStudio.refreshRuntimeChips();
+  await settle();
+  const channels = invoked.map((call) => call.channel);
+  assert.ok(channels.includes('runtime:check'), channels.join(','));
+  assert.ok(channels.includes('sandboxes:list'), channels.join(','));
+  assert.match(el('runtime-chip-text').textContent, /Python 3\.12\.0/);
+  assert.equal(el('hud-kiri').dataset.state, 'ok');
+  assert.match(el('hud-kiri-text').textContent, /Kiri: ready/);
 });

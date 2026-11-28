@@ -12,8 +12,9 @@
     library: Object.freeze({ dataFolder: '' }),
     sandboxes: Object.freeze({ restart: 'never', confirmDown: true, keepData: true }),
     controllers: Object.freeze({ defaults: Object.freeze({}) }),
-    // item 175 owns the tray; we only expose its existing key.
-    showInMenuBar: false,
+    // item 175 owns the tray; we only expose its existing key. Its default is
+    // the tray's own (settings.cjs DEFAULTS): shown until turned off.
+    showInMenuBar: true,
   });
 
   const groups = Object.keys(defaults).filter(k => k !== 'version' && k !== 'showInMenuBar');
@@ -40,7 +41,7 @@
     }
     if (input.language !== undefined && !['en', 'es'].includes(input.language)) { errors.push('language is invalid'); value.language = 'en'; }
     if (input.sandboxes !== undefined && !RESTART_POLICIES.includes(value.sandboxes.restart)) value.sandboxes.restart = 'never';
-    value.showInMenuBar = Boolean(input.showInMenuBar);
+    value.showInMenuBar = input.showInMenuBar === undefined ? defaults.showInMenuBar : Boolean(input.showInMenuBar);
     if (input.version !== undefined && input.version !== 0 && input.version !== SETTINGS_VERSION) { /* unknown future version: keep, migration runs in store */ }
     value.version = SETTINGS_VERSION;
 

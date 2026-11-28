@@ -254,8 +254,10 @@
       const data = await request('registry.catalog');
       state.catalog = Array.isArray(data?.entries) ? data.entries : (Array.isArray(data) ? data : []);
       state.catalogLoaded = true;
+      state.registryInfo = { status: data?.state === 'offline' ? 'offline' : 'online', count: state.catalog.length };
       studio.setRegistryStatus?.({ status: data?.state === 'offline' ? 'offline' : 'online', count: state.catalog.length });
     } catch (error) {
+      state.registryInfo = { status: 'error', count: 0, message: error?.message || String(error) };
       studio.setRegistryStatus?.({ status: 'error', count: 0 });
       throw error;
     }
@@ -263,6 +265,7 @@
   }
   async function refreshRegistryStatus() {
     studio.setRegistryStatus?.({ status: 'checking', count: 0 });
+    if (!state.catalogLoaded) state.registryInfo = { status: 'checking', count: 0 };
     try { await loadCatalog(); } catch { /* chip already shows the failure */ }
   }
   const art = root.GCPixelArt || null;
@@ -842,13 +845,64 @@
 
   // ---------- Settings ----------
 
-  async function renderSettings(group) {
+  // Settings shows effective values: stored overrides plus what main detects
+  // (`settings:effective`). The first open renders at once with "Detecting…"
+  // tags and fills in when detection answers; later opens use the cache.
+  async function loadEffective(force = false) {
+    if (typeof api.getEffectiveSettings !== 'function') return { settings: await api.getSettings(), detected: null };
+    const effective = await api.getEffectiveSettings({ force });
+    state.detected = effective?.detected || null;
+    return effective;
+  }
+  function registryStatusForSettings() {
+    return state.registryInfo || { status: state.catalogLoaded ? 'online' : 'unknown', count: state.catalog.length };
+  }
+  function controllersForSettings() {
+    if (state.registryInfo?.status === 'error' && !state.catalogLoaded) return { platforms: [], error: state.registryInfo.message || '' };
+    if (!state.catalogLoaded) return null;
+    const consoles = state.catalog.filter((entry) => entry?.kind === 'console' && entry.platform);
+    const controllers = state.catalog.filter((entry) => entry?.kind === 'controller');
+    const byPlatform = new Map();
+    for (const entry of consoles) {
+      if (byPlatform.has(entry.platform)) continue;
+      const options = controllers.filter((pad) => pad.defaultMapping && Object.prototype.hasOwnProperty.call(pad.defaultMapping, entry.platform))
+        .map((pad) => ({ id: pad.id, name: pad.name || pad.id }));
+      byPlatform.set(entry.platform, { platform: entry.platform, consoleName: entry.name || entry.id, options });
+    }
+    return { platforms: [...byPlatform.values()] };
+  }
+  function settingsStatus(host, text) {
+    const status = host.querySelector('[data-save-status]');
+    if (status) status.textContent = text;
+  }
+
+  async function renderSettings(group, { force = false } = {}) {
     const epoch = state.epoch;
+    const active = group || 'appearance';
+    let pending = null;
     try {
-      state.settings = await api.getSettings();
+      if (force || !state.detected) {
+        pending = loadEffective(force);
+        if (!state.settings || force) state.settings = await api.getSettings();
+      } else {
+        state.settings = (await loadEffective(false)).settings;
+      }
     } catch (error) { showError(error, () => renderSettings(group)); return; }
+    if (active === 'controllers' && !state.catalogLoaded && !state.registryInfo) refreshRegistryStatus().then(() => { if (!stale(epoch)) paintSettings(group, epoch, { keepFocus: true }); });
+    paintSettings(group, epoch);
+    if (pending) {
+      pending.then((effective) => {
+        if (stale(epoch)) return;
+        state.settings = effective.settings;
+        paintSettings(group, epoch, { keepFocus: true });
+      }).catch((error) => { if (!stale(epoch)) showError(error, () => renderSettings(group)); });
+    }
+  }
+
+  function paintSettings(group, epoch, { keepFocus = false, status = '' } = {}) {
     const settings = state.settings;
-    const host = html(root.GCSettingsView.render(settings, t, group));
+    const context = { detected: state.detected, registryStatus: registryStatusForSettings(), controllers: controllersForSettings() };
+    const host = html(root.GCSettingsView.render(settings, t, group, context));
     host.querySelectorAll('[data-group]').forEach((item) => item.addEventListener('click', () => navigate(`settings/${item.dataset.group}`)));
     const form = host.querySelector('[data-settings]');
     form?.addEventListener('change', async (event) => {
@@ -856,12 +910,19 @@
       if (!input.name) return;
       let value = input.type === 'checkbox' ? input.checked : input.value;
       if (input.type === 'number') value = Number(value);
-      setPath(settings, input.name, value);
+      setPath(settings, input.name, typeof value === 'string' ? value.trim() : value);
       try {
-        await api.saveSettings(settings);
-        applyPreferences(settings);
-        const status = host.querySelector('[data-save-status]');
-        if (status) status.textContent = t('settings.saved');
+        state.settings = await api.saveSettings(settings);
+        applyPreferences(state.settings);
+        // Overrides change what is effective (Python, Kiri, registry, folder).
+        if (/^(runtime|registry|library)\./.test(input.name)) {
+          await loadEffective(/^runtime\.(kiriPath|socket|pythonPath)$/.test(input.name));
+          if (/^runtime\.pythonPath$/.test(input.name)) await studio.refreshRuntimeChips?.();
+          if (/^registry\.url$/.test(input.name)) { state.catalogLoaded = false; await refreshRegistryStatus(); }
+        }
+        // Repaint so source tags (Default / Your setting) and the locale follow.
+        if (stale(epoch)) return;
+        paintSettings(group, epoch, { keepFocus: true, status: t('settings.saved') });
       } catch (error) { state.error = describe(error); render(); }
     });
     form?.addEventListener('reset', async (event) => {
@@ -872,21 +933,41 @@
         await api.resetSettingsGroup(name);
         state.settings = await api.getSettings();
         applyPreferences(state.settings);
-        await renderSettings(name);
+        await renderSettings(name, { force: name === 'runtime' });
       } catch (error) { state.error = describe(error); render(); }
     });
-    form?.querySelector('[data-action="redetect-python"]')?.addEventListener('click', async () => {
-      await api.checkRuntime(true);
-      const status = host.querySelector('[data-save-status]');
-      if (status) status.textContent = t('settings.saved');
-    });
-    form?.querySelector('[data-action="clear-cache"]')?.addEventListener('click', () => {
-      const status = host.querySelector('[data-save-status]');
-      if (status) status.textContent = t('settings.cacheUnavailable');
-    });
-    form?.querySelector('[data-action="open-folder"]')?.addEventListener('click', () => {
-      const status = host.querySelector('[data-save-status]');
-      if (status) status.textContent = settings.library?.dataFolder || t('settings.noFolder');
+    const redetect = async (target, after) => {
+      target.disabled = true;
+      target.setAttribute('aria-busy', 'true');
+      settingsStatus(host, t('settings.redetecting'));
+      try {
+        await loadEffective(true);
+        await studio.refreshRuntimeChips?.();
+        if (after) await after();
+        if (stale(epoch)) return;
+        paintSettings(group, epoch, { keepFocus: true, status: t('settings.redetected') });
+        const again = panel.querySelector(`[data-action="${target.dataset.action}"]`);
+        if (again && typeof again.focus === 'function') again.focus();
+      } catch (error) {
+        target.disabled = false;
+        target.removeAttribute('aria-busy');
+        settingsStatus(host, describe(error).message || String(error));
+      }
+    };
+    for (const action of ['redetect-python', 'redetect-kiri', 'redetect-all']) {
+      form?.querySelector(`[data-action="${action}"]`)?.addEventListener('click', (event) => redetect(event.currentTarget));
+    }
+    form?.querySelector('[data-action="refresh-registry"]')?.addEventListener('click', (event) => redetect(event.currentTarget, async () => {
+      state.catalogLoaded = false;
+      await refreshRegistryStatus();
+    }));
+    form?.querySelector('[data-action="clear-cache"]')?.addEventListener('click', () => settingsStatus(host, t('settings.cacheUnavailable')));
+    form?.querySelector('[data-action="open-folder"]')?.addEventListener('click', async () => {
+      if (typeof api.openDataFolder !== 'function') { settingsStatus(host, settings.library?.dataFolder || t('settings.noFolder')); return; }
+      try {
+        const opened = await api.openDataFolder();
+        settingsStatus(host, opened?.ok ? t('settings.folderOpened', { path: opened.path }) : (opened?.message || opened?.path || t('settings.noFolder')));
+      } catch (error) { settingsStatus(host, describe(error).message || String(error)); }
     });
     if ((group || 'appearance') === 'about') {
       // The owner's full Kitty lockup (crop of assets/brand/kitty_logo.png).
@@ -894,6 +975,17 @@
         className: 'about-lockup', src: '../assets/brand/logo/kitty-lockup.png', alt: 'Kitty — The Game Composer', width: '320', height: '250',
       }));
       if (tour) host.querySelector('.settings-section form')?.append(button(t('tour.restart'), () => { navigate('project'); tour.restart(); focusTour(); }, 'tour-restart'));
+    }
+    if (status) settingsStatus(host, status);
+    if (keepFocus) {
+      // Repaint in place: keep the view, the scroll position and the focused control.
+      const focusedName = doc.activeElement?.name || null;
+      const current = panel.querySelector('.settings-layout');
+      if (current && !stale(epoch)) {
+        current.replaceWith(host.firstElementChild);
+        if (focusedName) panel.querySelector(`[name="${String(focusedName).replace(/[^a-zA-Z0-9._-]/g, '')}"]`)?.focus?.();
+        return;
+      }
     }
     baseFor(epoch, [
       pageHead(t('nav.settings'), t('settings.lede')),

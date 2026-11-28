@@ -87,6 +87,12 @@ def _project_id(path: Path) -> str:
 
 
 def _kiri() -> tuple[str, ...]:
+    # The desktop Settings override (GAMECOMPOSER_KIRI) wins over discovery.
+    override = os.environ.get("GAMECOMPOSER_KIRI", "").strip()
+    if override:
+        if not Path(override).is_file():
+            raise RuntimeError_(f"Kiri executable from Settings was not found: {override}")
+        return (override,)
     binary = shutil.which("kiri")
     if not binary:
         candidates = (

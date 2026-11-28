@@ -6,13 +6,13 @@ const REQUEST_CALL = [
   'print(request_json(sys.argv[1], sys.argv[2]))',
 ].join('\n');
 
-function createPythonRequestTransport({ repositoryRoot, pythonExecutable = process.env.GAMECOMPOSER_PYTHON || 'python3', spawnProcess = spawn }) {
+function createPythonRequestTransport({ repositoryRoot, pythonExecutable = process.env.GAMECOMPOSER_PYTHON || 'python3', spawnProcess = spawn, extraEnv = {} }) {
   if (!repositoryRoot) throw new TypeError('repositoryRoot is required.');
   return Object.freeze({ invoke(operation, payload = {}) {
     if (typeof operation !== 'string' || !operation) return Promise.reject(new TypeError('operation is required'));
     return new Promise((resolve, reject) => {
       const child = spawnProcess(pythonExecutable, ['-c', REQUEST_CALL, operation, JSON.stringify(payload)], {
-        cwd: repositoryRoot, env: { ...process.env, PYTHONPATH: [repositoryRoot, process.env.PYTHONPATH].filter(Boolean).join(path.delimiter) },
+        cwd: repositoryRoot, env: { ...process.env, ...extraEnv, PYTHONPATH: [repositoryRoot, process.env.PYTHONPATH].filter(Boolean).join(path.delimiter) },
         stdio: ['ignore', 'pipe', 'pipe'],
       });
       let stdout = ''; let stderr = '';

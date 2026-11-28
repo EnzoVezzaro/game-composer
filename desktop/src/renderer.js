@@ -1092,6 +1092,14 @@
     showView,
     refresh,
     checkRuntime,
+    // Settings > Re-detect: main has already re-run the Python check, so this
+    // reads that fresh result into the runtime chip and re-lists Kiri for the
+    // Kiri chip (restoring projects if the runtime just became ready).
+    refreshRuntimeChips: async () => {
+      await checkRuntime(false);
+      await restoreFromKiri();
+      if (runtimeReady()) await refresh({ quiet: true });
+    },
     selectRow: (key) => setState({ selected: key }),
     openTemplate: (id) => openProject(() => desktop?.openTemplate(id), id),
     openProjectFile: () => openProject(() => desktop?.openProject(), null),
