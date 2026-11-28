@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "game-composer"
+version = "0.2.0"
+description = "Declare and launch Kiri-backed game environments"
+requires-python = ">=3.10"
+dependencies = ["PyYAML>=6,<7", "jsonschema>=4.18,<5"]
+
+[project.scripts]
+gamecompose = "gamecomposer.cli:main"
+game-compose = "gamecomposer.cli:main"
+gamecomposer-desktop = "gamecomposer.desktop:main"
+game-compose-desktop = "gamecomposer.desktop:main"
+
+[tool.setuptools]
+packages = ["gamecomposer"]
+
+[tool.setuptools.package-data]
+gamecomposer = ["*.json"]

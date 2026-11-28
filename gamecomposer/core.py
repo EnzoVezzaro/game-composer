@@ -1,0 +1,177 @@
+"""Manifest loading and deterministic service ordering for Game Compose v0.1."""
+from __future__ import annotations
+
+import json
+from pathlib import Path, PurePosixPath
+from urllib.parse import urlparse
+from typing import Iterable
+
+
+class ManifestError(ValueError):
+    """The manifest is malformed, unsafe, or inconsistent."""
+
+
+def _yaml_load(text: str):
+    try:
+        import yaml
+    except ImportError as exc:
+        raise ManifestError("PyYAML is required to load YAML manifests") from exc
+
+    class Loader(yaml.SafeLoader):
+        pass
+
+    def mapping(loader, node, deep=False):
+        result = {}
+        for key_node, value_node in node.value:
+            key = loader.construct_object(key_node, deep=deep)
+            if key in result:
+                raise ManifestError(f"duplicate YAML key: {key!r}")
+            result[key] = loader.construct_object(value_node, deep=deep)
+        return result
+
+    Loader.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, mapping)
+    try:
+        return yaml.load(text, Loader=Loader)
+    except ManifestError:
+        raise
+    except yaml.YAMLError as exc:
+        raise ManifestError(f"invalid YAML: {exc}") from exc
+
+
+def _resolve_project_path(root: Path, value: str, label: str, *, must_exist: bool, directory: bool | None = False) -> str:
+    if not value.startswith("./"):
+        raise ManifestError(f"{label} must start with './'")
+    relative = PurePosixPath(value[2:])
+    if relative.is_absolute() or any(part in {"", ".", ".."} for part in relative.parts):
+        raise ManifestError(f"{label} contains an unsafe path: {value!r}")
+    root = root.resolve()
+    resolved = (root / Path(*relative.parts)).resolve(strict=False)
+    try:
+        resolved.relative_to(root)
+    except ValueError as exc:
+        raise ManifestError(f"{label} escapes the manifest directory: {value!r}") from exc
+    if must_exist and (not resolved.exists() or (directory is True and not resolved.is_dir()) or (directory is False and not resolved.is_file())):
+        expected = "directory" if directory is True else "file"
+        raise ManifestError(f"{label} is missing or is not a {expected}: {value!r}")
+    return "./" + relative.as_posix()
+
+
+def _normalize_source(source: dict, root: Path, label: str, *, directory: bool = False) -> None:
+    if "path" in source:
+        source["path"] = _resolve_project_path(
+            root, source["path"], f"{label}.path", must_exist=True,
+            directory=directory if label.endswith("environment.build") else None,
+        )
+        return
+    parsed = urlparse(source["url"])
+    if parsed.scheme != "https" or not parsed.netloc or parsed.username or parsed.password:
+        raise ManifestError(f"{label}.url must be an HTTPS URL without embedded credentials")
+    if not source.get("sha256"):
+        raise ManifestError(f"{label}.sha256 is required for URL sources")
+
+
+def _normalize_paths(document: dict, root: Path) -> None:
+    for name, service in document["services"].items():
+        if "source" in service["emulator"]:
+            _normalize_source(service["emulator"]["source"], root, f"services.{name}.emulator.source")
+        if "source" in service["game"]:
+            _normalize_source(service["game"]["source"], root, f"services.{name}.game.source")
+        if service["environment"].get("build"):
+            build_path = service["environment"]["build"]
+            service["environment"]["build"] = _resolve_project_path(
+                root, build_path, f"services.{name}.environment.build", must_exist=True, directory=True
+            )
+        for field in ("saves", "writable"):
+            service["storage"][field] = _resolve_project_path(
+                root, service["storage"][field], f"services.{name}.storage.{field}", must_exist=False
+            )
+
+
+def order(document: dict, names: Iterable[str] | None = None) -> list[str]:
+    """Stable topological start order; selections include transitive dependencies."""
+    services = document.get("services")
+    if not isinstance(services, dict) or not services:
+        raise ManifestError("document must contain a non-empty services mapping")
+    declared = list(services)
+    roots = declared if names is None else list(names)
+    missing = [name for name in roots if name not in services]
+    if missing:
+        raise ManifestError("unknown service(s): " + ", ".join(missing))
+
+    included: set[str] = set()
+    def include(name: str) -> None:
+        if name in included:
+            return
+        included.add(name)
+        for dep in services[name].get("depends_on", []):
+            if dep not in services:
+                raise ManifestError(f"service {name!r} depends on unknown service {dep!r}")
+            if dep == name:
+                raise ManifestError(f"service {name!r} cannot depend on itself")
+            include(dep)
+    for name in roots:
+        include(name)
+
+    indegree = {name: 0 for name in declared if name in included}
+    dependents = {name: [] for name in indegree}
+    for name in indegree:
+        for dep in services[name].get("depends_on", []):
+            indegree[name] += 1
+            dependents[dep].append(name)
+    ready = [name for name in declared if name in indegree and indegree[name] == 0]
+    result = []
+    while ready:
+        name = ready.pop(0)
+        result.append(name)
+        for child in dependents[name]:
+            indegree[child] -= 1
+            if indegree[child] == 0:
+                ready.append(child)
+                ready.sort(key=declared.index)
+    if len(result) != len(included):
+        cycle = [name for name in declared if name in included and indegree[name] > 0]
+        raise ManifestError("dependency cycle: " + ", ".join(cycle))
+    return result
+
+
+def load(path: str | Path) -> dict:
+    """Parse, strictly validate, and normalize a YAML/JSON manifest; never runs it."""
+    manifest = Path(path).expanduser().resolve(strict=True)
+    if not manifest.is_file():
+        raise ManifestError(f"manifest is not a file: {manifest}")
+    try:
+        text = manifest.read_text(encoding="utf-8")
+    except OSError as exc:
+        raise ManifestError(f"cannot read manifest: {exc}") from exc
+    if manifest.suffix.lower() == ".json":
+        try:
+            document = json.loads(text)
+        except json.JSONDecodeError as exc:
+            raise ManifestError(f"invalid JSON: {exc}") from exc
+    else:
+        document = _yaml_load(text)
+    if not isinstance(document, dict):
+        raise ManifestError("manifest root must be an object")
+    try:
+        import jsonschema
+        # The package-local link points at the canonical schema in ../specs.
+        schema_path = Path(__file__).with_name("game-compose.schema.json")
+        schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        jsonschema.Draft202012Validator.check_schema(schema)
+        errors = sorted(
+            jsonschema.Draft202012Validator(schema).iter_errors(document),
+            key=lambda error: tuple(map(str, error.absolute_path)),
+        )
+    except ImportError as exc:
+        raise ManifestError("jsonschema is required to validate manifests") from exc
+    except (OSError, json.JSONDecodeError, jsonschema.SchemaError) as exc:
+        raise ManifestError(f"cannot load valid manifest schema: {exc}") from exc
+    if errors:
+        details = "; ".join(
+            f"{'.'.join(map(str, error.absolute_path)) or '<root>'}: {error.message}"
+            for error in errors
+        )
+        raise ManifestError(f"manifest validation failed: {details}")
+    order(document)  # verifies dependency references and rejects cycles
+    _normalize_paths(document, manifest.parent)
+    return document

@@ -1,0 +1,182 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamecompose.dev/schema/v0.2/game-composer.schema.json",
+  "title": "Game Composer v0.2 manifest",
+  "description": "Kiri-backed, declarative game environment. Kiri currently executes Linux container environments; other OS values are reserved and fail preflight.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["apiVersion", "name", "runtime", "services"],
+  "properties": {
+    "apiVersion": { "const": "gamecomposer.dev/v0.2" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._ -]*$" },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["engine"],
+      "properties": { "engine": { "const": "kiri" } }
+    },
+    "services": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 64,
+      "propertyNames": { "pattern": "^[a-z][a-z0-9_-]{0,62}$" },
+      "additionalProperties": { "$ref": "#/$defs/service" }
+    }
+  },
+  "$defs": {
+    "argv": {
+      "type": "array",
+      "maxItems": 128,
+      "items": { "type": "string", "maxLength": 4096 }
+    },
+    "projectPath": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 512,
+      "pattern": "^\\.\\/(?!\\.\\.?($|/))[^\\u0000]+$"
+    },
+    "source": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["path"],
+          "properties": { "path": { "$ref": "#/$defs/projectPath" } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["url", "sha256"],
+          "properties": {
+            "url": { "type": "string", "format": "uri", "maxLength": 2048, "pattern": "^https://" },
+            "sha256": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" },
+            "maxBytes": { "type": "integer", "minimum": 1, "maximum": 8589934592, "default": 2147483648 }
+          }
+        }
+      ]
+    },
+    "service": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["console", "environment", "emulator", "game", "controls", "resources", "storage", "network", "outputs", "lifecycle"],
+      "properties": {
+        "depends_on": {
+          "type": "array",
+          "maxItems": 64,
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[a-z][a-z0-9_-]{0,62}$" }
+        },
+        "console": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["platform"],
+          "properties": {
+            "platform": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9._+-]+$" },
+            "model": { "type": "string", "maxLength": 100 }
+          }
+        },
+        "environment": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["os", "command", "args", "workingDir", "env"],
+          "properties": {
+            "os": { "enum": ["linux", "windows", "macos", "steamos"] },
+            "distribution": { "type": "string", "maxLength": 100 },
+            "image": { "type": "string", "minLength": 1, "maxLength": 512, "pattern": "^[^\\s]+$" },
+            "build": { "$ref": "#/$defs/projectPath" },
+            "command": { "$ref": "#/$defs/argv", "minItems": 1 },
+            "args": { "$ref": "#/$defs/argv" },
+            "workingDir": { "type": "string", "pattern": "^/[^\\u0000]*$", "maxLength": 512 },
+            "env": {
+              "type": "object",
+              "propertyNames": { "pattern": "^[A-Z_][A-Z0-9_]{0,127}$" },
+              "additionalProperties": { "type": "string", "maxLength": 4096 }
+            }
+          },
+          "oneOf": [
+            { "required": ["image"], "not": { "required": ["build"] } },
+            { "required": ["build"], "not": { "required": ["image"] } }
+          ]
+        },
+        "emulator": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["source", "executable", "args"],
+          "properties": {
+            "source": { "$ref": "#/$defs/source" },
+            "executable": { "type": "string", "minLength": 1, "maxLength": 512 },
+            "args": { "$ref": "#/$defs/argv" }
+          }
+        },
+        "game": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["title", "source"],
+          "properties": {
+            "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+            "platform": { "type": "string", "minLength": 1, "maxLength": 64 },
+            "source": { "$ref": "#/$defs/source" }
+          }
+        },
+        "controls": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["gamepads", "mapping"],
+          "properties": {
+            "gamepads": { "type": "integer", "minimum": 0, "maximum": 8 },
+            "mapping": {
+              "type": "object",
+              "maxProperties": 64,
+              "additionalProperties": { "type": "string", "minLength": 1, "maxLength": 32, "pattern": "^[a-zA-Z0-9._-]+$" }
+            }
+          }
+        },
+        "resources": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["cpus", "memory"],
+          "properties": {
+            "cpus": { "type": "number", "exclusiveMinimum": 0, "maximum": 256 },
+            "memory": { "type": "string", "pattern": "^[1-9][0-9]*(Ki|Mi|Gi|Ti|K|M|G|T)?B?$" }
+          }
+        },
+        "storage": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["saves", "writable"],
+          "properties": {
+            "saves": { "$ref": "#/$defs/projectPath" },
+            "writable": { "$ref": "#/$defs/projectPath" }
+          }
+        },
+        "network": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mode"],
+          "properties": {
+            "mode": { "enum": ["none", "bridge"] }
+          }
+        },
+        "outputs": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["video", "audio"],
+          "properties": {
+            "video": { "enum": ["browser-local", "none"] },
+            "audio": { "enum": ["browser-local", "none"] },
+            "port": { "type": "integer", "minimum": 1, "maximum": 65535 }
+          }
+        },
+        "lifecycle": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["restart", "stopGraceSeconds"],
+          "properties": {
+            "restart": { "enum": ["never", "on-failure"] },
+            "stopGraceSeconds": { "type": "integer", "minimum": 0, "maximum": 3600 }
+          }
+        }
+      }
+    }
+  }
+}

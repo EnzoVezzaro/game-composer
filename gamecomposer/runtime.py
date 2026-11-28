@@ -1,0 +1,405 @@
+"""Kiri-backed lifecycle adapter for declarative Game Composer sessions.
+
+This adapter invokes Kiri's own CLI. It only launches Linux container
+environments; selecting Windows, macOS, or SteamOS as a guest OS fails closed.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import tempfile
+import urllib.request
+from pathlib import Path
+from typing import Iterable
+from urllib.parse import unquote, urlparse
+
+from .core import load, order
+
+
+class RuntimeError_(RuntimeError):
+    """Runtime operation failed or requested an unavailable capability."""
+
+
+_SERVICE_ID = re.compile(r"^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,62}$")
+_MAX_ASSET_BYTES = 8 * 1024 * 1024 * 1024
+
+
+def _project_id(path: Path) -> str:
+    return hashlib.sha256(str(path.resolve()).encode("utf-8")).hexdigest()[:12]
+
+
+def _kiri() -> tuple[str, ...]:
+    binary = shutil.which("kiri")
+    if not binary:
+        candidates = (
+            Path.home() / ".kiri/bin/kiri",
+            Path("/Applications/Kiri.app/Contents/MacOS/kiri"),
+            Path("/usr/local/bin/kiri"),
+            Path("/usr/bin/kiri"),
+        )
+        binary = next((str(path) for path in candidates if path.is_file()), None)
+    if not binary:
+        raise RuntimeError_("Kiri CLI is required. Install and start Kiri, then ensure kiri is on PATH.")
+    return (binary,)
+
+
+def _run(base: tuple[str, ...], *args: str, check: bool = True, timeout: int = 240) -> subprocess.CompletedProcess[str]:
+    try:
+        result = subprocess.run(
+            [*base, *args], text=True, capture_output=True, check=False, timeout=timeout
+        )
+    except subprocess.TimeoutExpired as exc:
+        raise RuntimeError_(f"Kiri command timed out: {' '.join(args[:2])}") from exc
+    except OSError as exc:
+        raise RuntimeError_(f"could not execute Kiri: {exc}") from exc
+    if check and result.returncode:
+        detail = result.stderr.strip() or result.stdout.strip() or f"exit {result.returncode}"
+        raise RuntimeError_(f"Kiri command failed ({' '.join(args[:2])}): {detail}")
+    return result
+
+
+def _names(project: dict, requested: Iterable[str]) -> list[str]:
+    selected = list(order(project, tuple(requested)))
+    services = project["services"]
+    if len(selected) != len(set(selected)):
+        raise ValueError("service selection contains duplicates")
+    for name in selected:
+        if name not in services:
+            raise ValueError(f"unknown service: {name}")
+    return selected
+
+
+def _dependents_outside(project: dict, selected: set[str], active: set[str]) -> list[str]:
+    services = project["services"]
+    stranded = []
+    for candidate in active - selected:
+        pending = list(services[candidate].get("depends_on", []))
+        seen: set[str] = set()
+        while pending:
+            dependency = pending.pop()
+            if dependency in seen or dependency not in services:
+                continue
+            seen.add(dependency)
+            if dependency in selected:
+                stranded.append(candidate)
+                break
+            pending.extend(services[dependency].get("depends_on", []))
+    return sorted(stranded)
+
+
+def _container(project_id: str, name: str) -> str:
+    if not _SERVICE_ID.fullmatch(name):
+        raise ValueError(f"invalid service name: {name}")
+    return f"gc-{project_id}-{name}"[:120]
+
+
+def _safe_project_path(root: Path, value: str) -> Path:
+    candidate = Path(value)
+    if candidate.is_absolute():
+        raise ValueError(f"asset/storage path must be project-relative: {value}")
+    resolved_root = root.resolve(strict=True)
+    resolved = (resolved_root / candidate).resolve(strict=False)
+    try:
+        resolved.relative_to(resolved_root)
+    except ValueError as exc:
+        raise ValueError(f"path escapes project directory: {value}") from exc
+    return resolved
+
+
+def _source_path(root: Path, source: dict, cache_root: Path) -> Path:
+    if "path" in source:
+        return _safe_project_path(root, source["path"])
+
+    url = source["url"]
+    digest = source["sha256"].lower()
+    parsed = urlparse(url)
+    filename = Path(unquote(parsed.path)).name or "asset"
+    if filename in {".", ".."} or any(char in filename for char in ("/", "\\", "\0")):
+        raise ValueError(f"invalid source filename in URL: {url}")
+    destination = cache_root / digest / filename
+    if destination.is_file() and _sha256(destination) == digest:
+        return destination
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    max_bytes = min(source.get("maxBytes", 2 * 1024 * 1024 * 1024), _MAX_ASSET_BYTES)
+    request = urllib.request.Request(url, headers={"User-Agent": "GameComposer/0.2"})
+    hasher = hashlib.sha256()
+    total = 0
+    temporary: str | None = None
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response, tempfile.NamedTemporaryFile(
+            dir=destination.parent, prefix=".download-", delete=False
+        ) as output:
+            temporary = output.name
+            while chunk := response.read(1024 * 1024):
+                total += len(chunk)
+                if total > max_bytes:
+                    raise RuntimeError_(f"download exceeds declared maxBytes ({max_bytes})")
+                hasher.update(chunk)
+                output.write(chunk)
+        actual = hasher.hexdigest()
+        if actual != digest:
+            raise RuntimeError_(f"SHA-256 mismatch for {url}: expected {digest}, got {actual}")
+        os.chmod(temporary, 0o755 if filename.lower().endswith((".sh", ".bin")) else 0o644)
+        os.replace(temporary, destination)
+        temporary = None
+    except RuntimeError_:
+        raise
+    except Exception as exc:
+        raise RuntimeError_(f"could not download asset {url}: {exc}") from exc
+    finally:
+        if temporary and os.path.exists(temporary):
+            os.unlink(temporary)
+    return destination
+
+
+def _sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def _mount(source: Path, target: str, readonly: bool = False) -> list[str]:
+    source_text = str(source)
+    if any(char in source_text for char in (",", "\r", "\n")):
+        raise ValueError(f"path cannot be represented safely as a Kiri mount: {source}")
+    spec = f"type=bind,src={source_text},dst={target}"
+    if readonly:
+        spec += ",readonly"
+    return ["--mount", spec]
+
+
+def _ensure_dirs(root: Path, service: dict) -> tuple[Path, Path]:
+    storage = service["storage"]
+    saves = _safe_project_path(root, storage["saves"])
+    writable = _safe_project_path(root, storage["writable"])
+    if saves == writable or saves in writable.parents or writable in saves.parents:
+        raise ValueError("save and writable storage paths must not overlap")
+    saves.mkdir(parents=True, exist_ok=True)
+    writable.mkdir(parents=True, exist_ok=True)
+    return saves, writable
+
+
+def _inspect(base: tuple[str, ...], container: str) -> dict | None:
+    result = _run(base, "inspect", "--format", "json", container, check=False)
+    if result.returncode:
+        return None
+    try:
+        data = json.loads(result.stdout)
+        return data[0] if isinstance(data, list) else data
+    except (ValueError, IndexError, KeyError) as exc:
+        raise RuntimeError_(f"could not read Kiri state for {container}") from exc
+
+
+def _url(info: dict, port: int) -> str | None:
+    try:
+        mappings = info["NetworkSettings"]["Ports"][f"{port}/tcp"]
+        if not mappings:
+            return None
+        return f"http://127.0.0.1:{mappings[0]['HostPort']}/"
+    except (KeyError, TypeError, IndexError):
+        return None
+
+
+def _capability_check(name: str, service: dict) -> None:
+    environment = service["environment"]
+    guest_os = environment["os"]
+    if guest_os != "linux":
+        raise RuntimeError_(
+            f"service '{name}' requests guest OS '{guest_os}', but Kiri currently runs Linux container environments; "
+            "it does not boot Windows, macOS, or SteamOS guests"
+        )
+    if not environment.get("image") and not environment.get("build"):
+        raise RuntimeError_(f"service '{name}' must declare environment.image or environment.build")
+    outputs = service["outputs"]
+    is_web = outputs.get("video") == "browser-local" or outputs.get("audio") == "browser-local"
+    if is_web and service["network"]["mode"] != "bridge":
+        raise RuntimeError_(f"service '{name}' needs network.mode: bridge to publish its local browser player")
+    if service["controls"]["gamepads"] and not is_web:
+        raise RuntimeError_(f"service '{name}' requests gamepads without a browser player; Kiri gamepad passthrough is unverified")
+    if service["network"]["mode"] not in {"bridge", "none"}:
+        raise RuntimeError_(f"service '{name}' requests an unsupported Kiri network mode")
+
+
+def _image_name(project_id: str, service_name: str) -> str:
+    return f"gamecomposer-{project_id}-{service_name}:local"
+
+
+def _build_if_needed(base: tuple[str, ...], root: Path, project_id: str, name: str, environment: dict) -> str:
+    if not environment.get("build"):
+        return environment["image"]
+    image = environment.get("image") or _image_name(project_id, name)
+    existing = _run(base, "image", "inspect", image, check=False)
+    if existing.returncode == 0:
+        return image
+    context = _safe_project_path(root, environment["build"])
+    dockerfile = context / "Dockerfile"
+    if not dockerfile.is_file():
+        raise RuntimeError_(f"environment build directory has no Dockerfile: {context}")
+    _run(base, "build", "--tag", image, "--file", str(dockerfile), str(context), timeout=240)
+    return image
+
+
+def _source_mount(root: Path, source: dict, cache: Path, target_dir: str, *, readonly: bool = True) -> tuple[list[str], str]:
+    resolved = _source_path(root, source, cache)
+    if resolved.is_dir():
+        target = target_dir
+    else:
+        if not _SERVICE_ID.fullmatch(resolved.name.replace(".", "-")):
+            raise ValueError(f"source has an unsafe filename: {resolved.name}")
+        target = f"{target_dir.rstrip('/')}/{resolved.name}"
+    return _mount(resolved, target, readonly), target
+
+
+def _run_service(base: tuple[str, ...], root: Path, cache: Path, project_id: str, name: str, service: dict) -> str:
+    _capability_check(name, service)
+    container = _container(project_id, name)
+    fingerprint = hashlib.sha256(json.dumps(service, sort_keys=True).encode("utf-8")).hexdigest()
+    current = _inspect(base, container)
+    if current:
+        labels = current.get("Config", {}).get("Labels") or {}
+        if labels.get("gamecomposer.config") != fingerprint:
+            raise RuntimeError_(f"service '{name}' has changed configuration; run down before up")
+        state = current.get("State", {}).get("Status")
+        if state == "running":
+            url = _url(current, service["outputs"].get("port", 8080))
+            return f"{name}: running" + (f" {url}" if url else "")
+        _run(base, "start", container)
+        current = _inspect(base, container) or {}
+        url = _url(current, service["outputs"].get("port", 8080))
+        return f"{name}: started" + (f" {url}" if url else "")
+
+    environment = service["environment"]
+    image = _build_if_needed(base, root, project_id, name, environment)
+    emulator, game = service["emulator"], service["game"]
+    emulator_mounts, emulator_target = _source_mount(root, emulator["source"], cache, "/gamecomposer/emulator")
+    game_mounts, game_target = _source_mount(root, game["source"], cache, "/gamecomposer/game")
+    saves, writable = _ensure_dirs(root, service)
+
+    def replace(value: str) -> str:
+        return value.replace("{game}", game_target).replace("{emulator}", emulator_target)
+
+    command = [*environment.get("command", []), *environment.get("args", []), emulator["executable"],
+               *(replace(arg) for arg in emulator.get("args", []))]
+    if not command or any(not isinstance(arg, str) or "\0" in arg for arg in command):
+        raise ValueError(f"service '{name}' has an invalid process argument vector")
+    if emulator_target != "/gamecomposer/emulator" and "path" in emulator["source"]:
+        emulator_host_path = _safe_project_path(root, emulator["source"]["path"])
+        if emulator_host_path.is_file() and emulator["executable"] == emulator_target and not os.access(emulator_host_path, os.X_OK):
+            raise ValueError(f"local emulator file is not executable: {emulator_host_path}")
+
+    outputs = service["outputs"]
+    output_port = outputs.get("port", 8080)
+    needs_browser = outputs.get("video") == "browser-local" or outputs.get("audio") == "browser-local"
+    args = [
+        "run", "--detach", "--init", "--name", container,
+        "--label", "gamecomposer.managed=true",
+        "--label", f"gamecomposer.project={project_id}",
+        "--label", f"gamecomposer.service={name}",
+        "--label", f"gamecomposer.config={fingerprint}",
+        "--cpus", str(service["resources"]["cpus"]),
+        "--memory", service["resources"]["memory"],
+        "--network", service["network"]["mode"],
+        "--stop-timeout", str(service.get("lifecycle", {}).get("stopGraceSeconds", 10)),
+    ]
+    if needs_browser:
+        args.extend(["--publish", f"127.0.0.1::{output_port}"])
+    if environment.get("workingDir"):
+        args.extend(["--workdir", environment["workingDir"]])
+    env_values = {
+        **environment.get("env", {}),
+        "GAMECOMPOSER_GAME": game_target,
+        "GAMECOMPOSER_EMULATOR_SOURCE": emulator_target,
+        "GAMECOMPOSER_SAVE_DIR": "/gamecomposer/saves",
+        "GAMECOMPOSER_USER_DIR": "/gamecomposer/user",
+    }
+    for key, value in sorted(env_values.items()):
+        if not re.fullmatch(r"[A-Z_][A-Z0-9_]*", key) or not isinstance(value, str) or "\0" in value:
+            raise ValueError(f"service '{name}' has invalid environment variable data")
+        args.extend(["--env", f"{key}={value}"])
+    args.extend(emulator_mounts)
+    args.extend(game_mounts)
+    args.extend(_mount(saves, "/gamecomposer/saves"))
+    args.extend(_mount(writable, "/gamecomposer/user"))
+    args.extend([image, *command])
+    _run(base, *args)
+    info = _inspect(base, container) or {}
+    url = _url(info, output_port) if needs_browser else None
+    if needs_browser and not url:
+        log_result = _run(base, "logs", container, check=False)
+        logs = (log_result.stdout + log_result.stderr)[-2000:]
+        raise RuntimeError_(f"service '{name}' started without a published player URL. Logs: {logs}")
+    return f"{name}: started" + (f" {url}" if url else "")
+
+
+def _selected(project: dict, requested: Iterable[str]) -> list[str]:
+    requested = tuple(requested)
+    return _names(project, requested) if requested else list(order(project))
+
+
+def invoke(path, action, names=()) -> str:
+    """Run a Kiri lifecycle operation for selected Game Composer services."""
+    manifest_path = Path(path).resolve(strict=True)
+    project = load(manifest_path)
+    services = project["services"]
+    selected = _selected(project, names)
+    base = _kiri()
+    project_id = _project_id(manifest_path)
+    cache = manifest_path.parent / ".gamecomposer" / "cache"
+
+    if action == "up":
+        return "\n".join(
+            _run_service(base, manifest_path.parent, cache, project_id, name, services[name])
+            for name in selected
+        )
+    if action in {"ps", "status"}:
+        rows = []
+        for name in selected:
+            info = _inspect(base, _container(project_id, name))
+            if info is None:
+                rows.append(f"{name}: absent")
+                continue
+            state = info.get("State", {}).get("Status", "unknown")
+            url = _url(info, services[name]["outputs"].get("port", 8080)) if state == "running" else None
+            rows.append(f"{name}: {state}" + (f" {url}" if url else ""))
+        return "\n".join(rows)
+    if action == "logs":
+        rows = []
+        for name in selected:
+            result = _run(base, "logs", _container(project_id, name), check=False)
+            if result.returncode:
+                raise RuntimeError_(result.stderr.strip() or result.stdout.strip() or f"could not read logs for {name}")
+            rows.append(f"--- {name} ---\n" + result.stdout + result.stderr)
+        return "\n".join(rows)
+    if action in {"stop", "down"}:
+        active = set()
+        for name in services:
+            info = _inspect(base, _container(project_id, name))
+            if info and info.get("State", {}).get("Running"):
+                active.add(name)
+        stranded = _dependents_outside(project, set(selected), active)
+        if stranded:
+            raise RuntimeError_("cannot stop selected services while active dependents remain: " + ", ".join(stranded))
+        results = []
+        for name in reversed(selected):
+            container = _container(project_id, name)
+            info = _inspect(base, container)
+            if info is None:
+                results.append(f"{name}: absent")
+                continue
+            if info.get("State", {}).get("Running"):
+                grace = str(services[name].get("lifecycle", {}).get("stopGraceSeconds", 10))
+                _run(base, "stop", "--time", grace, container)
+            if action == "down":
+                _run(base, "rm", container)
+                results.append(f"{name}: removed; saves and user data preserved")
+            else:
+                results.append(f"{name}: stopped")
+        return "\n".join(results)
+    raise ValueError(f"unknown runtime action: {action}")
