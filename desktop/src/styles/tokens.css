@@ -1,4 +1,84 @@
-:root{color-scheme:light dark;--surface:#101411;--surface-muted:#171e19;--text:#f2f4f7;--muted:#b5bdc9;--accent:#a6aaff;--border:#3b414c;--radius:10px;--space:16px}
-:root[data-theme="light"]{color-scheme:light;--surface:#fff;--surface-muted:#f3f4f6;--text:#17191d;--muted:#606875;--accent:#5158d8;--border:#d9dde4}
-:root:not([data-theme="dark"]):not([data-theme="light"]){color-scheme:light dark}
-:root[data-theme="dark"]{--surface:#17191d;--surface-muted:#22262d;--text:#f2f4f7;--muted:#b5bdc9;--accent:#a6aaff;--border:#3b414c}
+/* Dealt palette: offwhite-bottle-yellow (see DESIGN.md).
+   Raw palette is the single source of truth. Shell and view tokens in styles.css
+   are aliases of these values, so no theme block can half-override the system.
+   The three states — system, explicit light, explicit dark — each own a whole palette. */
+:root {
+  color-scheme: light;
+  --p-bg: #f7f7f7;
+  --p-surface: #ebebeb;
+  --p-ink: #0d2a1c;
+  --p-muted: #5f6b64;
+  --p-line: #cfdad2;
+  --p-line-strong: #aabdb0;
+  --p-accent: #f6e016;
+  --p-accent-ink: #0d2a1c;
+  --p-action: #0d2a1c;
+  --p-action-ink: #f7f7f7;
+  --p-status-unknown: #5f6b64;
+  --p-status-starting: #8a5a00;
+  --p-status-running: #1f7a4d;
+  --p-status-stopped: #3d5a80;
+  --p-status-error: #a3312a;
+}
+
+/* Explicit light: the dealt palette, independent of the host appearance. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --p-bg: #f7f7f7;
+  --p-surface: #ebebeb;
+  --p-ink: #0d2a1c;
+  --p-muted: #5f6b64;
+  --p-line: #cfdad2;
+  --p-line-strong: #aabdb0;
+  --p-accent: #f6e016;
+  --p-accent-ink: #0d2a1c;
+  --p-action: #0d2a1c;
+  --p-action-ink: #f7f7f7;
+  --p-status-unknown: #5f6b64;
+  --p-status-starting: #8a5a00;
+  --p-status-running: #1f7a4d;
+  --p-status-stopped: #3d5a80;
+  --p-status-error: #a3312a;
+}
+
+/* Explicit dark: the dealt inverse palette. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --p-bg: #0d2a1c;
+  --p-surface: #1c3629;
+  --p-ink: #f7f7f7;
+  --p-muted: #97a39c;
+  --p-line: #2c4a38;
+  --p-line-strong: #4a6c58;
+  --p-accent: #f6e016;
+  --p-accent-ink: #0d2a1c;
+  --p-action: #f6e016;
+  --p-action-ink: #0d2a1c;
+  --p-status-unknown: #97a39c;
+  --p-status-starting: #f0c47d;
+  --p-status-running: #9fdda3;
+  --p-status-stopped: #a8c4e0;
+  --p-status-error: #f2a49b;
+}
+
+/* System appearance while the app is on "system" (data-theme="" or absent). */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="dark"]):not([data-theme="light"]) {
+    color-scheme: dark;
+    --p-bg: #0d2a1c;
+    --p-surface: #1c3629;
+    --p-ink: #f7f7f7;
+    --p-muted: #97a39c;
+    --p-line: #2c4a38;
+    --p-line-strong: #4a6c58;
+    --p-accent: #f6e016;
+    --p-accent-ink: #0d2a1c;
+    --p-action: #f6e016;
+    --p-action-ink: #0d2a1c;
+    --p-status-unknown: #97a39c;
+    --p-status-starting: #f0c47d;
+    --p-status-running: #9fdda3;
+    --p-status-stopped: #a8c4e0;
+    --p-status-error: #f2a49b;
+  }
+}
