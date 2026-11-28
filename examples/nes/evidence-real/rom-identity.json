@@ -12,7 +12,7 @@
     "--max-time",
     "120",
     "-o",
-    "/Users/mac/orca/workspaces/game-composer/gc2-hy4-player/examples/nes/evidence-real/table_tennis_k__yxkus.nes",
+    "<redacted temp download path>",
     "-w",
     "%{http_code}\n%{url_effective}",
     "https://github.com/mike42/8bit-table-tennis/releases/download/v1.0/table_tennis_v1.0.nes"
@@ -24,7 +24,8 @@
     "size": 40976
   },
   "httpStatus": 200,
-  "effectiveUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/260893085/2ba75680-9692-11ea-8187-2f8050e8b030?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-11-28T07%3A25%3A38Z&rscd=attachment%3B+filename%3Dtable_tennis_v1.0.nes&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-11-28T06%3A25%3A13Z&ske=2026-11-28T07%3A25%3A38Z&sks=b&skv=2018-11-09&sig=4nXXH%2FoFGCTlHPRSxIEEkZRNqSmY6%2FvSXbpX99QKmQY%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NTg0ODA1NiwibmJmIjoxNzk1ODQ3NzU2LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.HT2C0XaO0Q7y7GDB_dcxlqafamXN4E_6_IL5ubgyOH4&response-content-disposition=attachment%3B%20filename%3Dtable_tennis_v1.0.nes&response-content-type=application%2Foctet-stream",
+  "effectiveUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/260893085/2ba75680-9692-11ea-8187-2f8050e8b030",
+  "redaction": "effectiveUrl query string (time-limited SAS sig/jwt/skoid and related token values) and the temporary download path in fetchCommand were redacted; pinned URL, HTTP status, sizes, SHA-256 digests, verification and outcome fields are unchanged.",
   "downloaded": {
     "size": 40976,
     "sha256": "05122457672f95fcf2ee518c3f37e506617725c2d031100b1b1c8b7785068ea3",
