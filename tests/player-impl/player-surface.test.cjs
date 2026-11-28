@@ -9,8 +9,11 @@ const test = require('node:test');
 const root = path.join(__dirname, '../..');
 const players = [
   'examples/nes/image/player.html',
-  ...fs.readdirSync(path.join(root, 'templates'))
-    .map(name => `templates/${name}/image/player.html`)
+  ...fs.readdirSync(path.join(root, 'templates'), { withFileTypes: true })
+    .filter(entry => entry.isDirectory()).map(entry => entry.name).flatMap(name =>
+    fs.readdirSync(path.join(root, 'templates', name))
+      .filter(dir => dir.startsWith('image'))
+      .map(dir => `templates/${name}/${dir}/player.html`))
     .filter(file => fs.existsSync(path.join(root, file)))
     .filter(file => fs.readFileSync(path.join(root, path.dirname(file), 'serve.py'), 'utf8').includes('"/jsnes.js"'))
 ];
