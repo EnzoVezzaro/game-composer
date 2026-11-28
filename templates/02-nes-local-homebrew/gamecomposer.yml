@@ -26,10 +26,10 @@ services:
         - /opt/player/emulator-host.mjs
         - "{game}"
     game:
-      title: 8-Bit Table Tennis
+      title: VOID LANCER
       platform: nes
       source:
-        path: ./assets/table_tennis_v1.0.nes
+        path: ./assets/void-lancer-v1.0.0.nes
     controls:
       gamepads: 1
       mapping:
