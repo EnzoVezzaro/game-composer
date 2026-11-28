@@ -220,17 +220,9 @@ def _ensure_dirs(root: Path, service: dict) -> tuple[Path, Path]:
 
 
 def _inspect(base: tuple[str, ...], container: str) -> dict | None:
-    # Kiri 0.2.2 hangs when inspecting a container name that does not exist.
-    # Check the daemon's container list first; this also keeps `up` on a fresh
-    # project from waiting on a request the Kiri engine cannot complete.
-    listed = _run(base, "ps", "--all", "--format", "{{.Names}}", check=False)
-    if listed.returncode:
-        detail = listed.stderr.strip() or listed.stdout.strip() or f"exit {listed.returncode}"
-        raise RuntimeError_(f"could not list Kiri containers: {detail}")
-    if container not in listed.stdout.splitlines():
-        return None
-
-    result = _run(base, "inspect", "--format", "json", container, check=False)
+    # Kiri 0.2.2's top-level `inspect` hangs for missing names; the Docker
+    # compatible `container inspect` form returns a normal not-found error.
+    result = _run(base, "container", "inspect", "--format", "json", container, check=False)
     if result.returncode:
         return None
     try:
