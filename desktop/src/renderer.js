@@ -46,6 +46,8 @@
     sandboxErrorTitle: el('sandbox-error-title'),
     sandboxErrorNext: el('sandbox-error-next'),
     sandboxErrorDetail: el('sandbox-error-detail'),
+    retryAction: el('retry-action'),
+    copyError: el('copy-error'),
     sandboxEmpty: el('sandbox-empty'),
     goProject: el('go-project'),
     layout: el('sandbox-layout'),
@@ -72,6 +74,7 @@
     notice: '',
   };
   let logTimer = null;
+  const inFlight = new Map(); // sandbox name -> { operation, names } of the request it waits on
   let followInFlight = false;
 
   function setState(patch) {
@@ -252,13 +255,19 @@
       }
       return;
     }
+    const request = { operation, names };
+    for (const name of names.length ? names : state.sandboxes.order) inFlight.set(name, request);
     setState({
       sandboxes: model.reduceSandboxes(state.sandboxes, { type: 'action-start', operation, names, at: at() }),
       notice: `${capital(operation)} requested for ${namesLabel(names)}…`,
     });
+    const release = () => {
+      for (const [name, value] of inFlight) if (value === request) inFlight.delete(name);
+    };
     try {
       const result = await desktop.runLifecycle({ operation, services: names });
       const output = result && typeof result === 'object' ? result.output : String(result ?? '');
+      release();
       setState({
         sandboxes: model.reduceSandboxes(state.sandboxes, { type: 'action-success', operation, names, output, at: at() }),
         actionError: operation === 'logs' ? state.actionError : null,
@@ -268,9 +277,10 @@
       if (operation === 'status') probeHealth();
     } catch (error) {
       const described = describeError(error);
+      release();
       setState({
         sandboxes: model.reduceSandboxes(state.sandboxes, { type: 'action-failure', operation, names, error: described, at: at() }),
-        actionError: { ...described, operation },
+        actionError: { ...described, operation, names },
         notice: `${capital(operation)} failed for ${namesLabel(names)} at ${formatTime(at())}.`,
       });
     }
@@ -304,7 +314,22 @@
     return node('span', { className: 'pill', dataset: { status }, text: `${model.STATUS_LABELS[status]}${extra}` });
   }
 
+  function cancelRequest(name) {
+    const request = inFlight.get(name);
+    if (request && desktop.cancelLifecycle) desktop.cancelLifecycle({ operation: request.operation, services: request.names });
+  }
+
   function actionButton(label, operation, name, row, variant = '') {
+    if (row.pending === operation && inFlight.has(name)) {
+      return node('button', {
+        type: 'button',
+        className: 'button small',
+        'aria-label': `Cancel ${label.toLowerCase()} for ${name}`,
+        dataset: { focusKey: `${name}:${operation}` },
+        text: 'Cancel',
+        onClick: () => cancelRequest(name),
+      });
+    }
     return node('button', {
       type: 'button',
       className: `button small ${variant}`.trim(),
@@ -445,7 +470,7 @@
     ui.sandboxEmpty.hidden = open;
     ui.layout.hidden = !open;
     ui.summary.hidden = !open;
-    for (const button of [ui.refreshStatus, ui.upAll, ui.stopAll, ui.downAll]) button.disabled = !open || busy;
+    for (const button of [ui.refreshStatus, ui.upAll, ui.stopAll, ui.downAll, ui.retryAction]) button.disabled = !open || busy;
     ui.sandboxesSub.textContent = open
       ? `${state.project.config?.name ?? 'Project'} · ${state.project.configPath}`
       : 'Open a project to see its sandboxes.';
@@ -532,6 +557,22 @@
     ui.upAll.addEventListener('click', () => runAction('up'));
     ui.stopAll.addEventListener('click', () => runAction('stop'));
     ui.downAll.addEventListener('click', () => runAction('down'));
+    ui.retryAction.addEventListener('click', () => {
+      const failed = state.actionError;
+      if (failed) runAction(failed.operation, failed.names || []);
+    });
+    ui.copyError.addEventListener('click', async () => {
+      const failed = state.actionError;
+      if (!failed) return;
+      const text = [`${failed.operation}: ${failed.title}`, failed.next, failed.message, failed.code || ''].filter(Boolean).join('\n');
+      try {
+        await root.navigator.clipboard.writeText(text);
+        ui.copyError.textContent = 'Copied';
+      } catch {
+        ui.copyError.textContent = 'Copy failed';
+      }
+      root.setTimeout(() => { ui.copyError.textContent = 'Copy details'; }, 2500);
+    });
     ui.refreshLogs.addEventListener('click', () => state.selected && runAction('logs', [state.selected]));
     initKeyboard();
     render();

@@ -20,6 +20,10 @@ contextBridge.exposeInMainWorld('gameComposerDesktop', Object.freeze({
   openTemplate: (id) => ipcRenderer.invoke('project:openTemplate', String(id)),
   openProject: () => ipcRenderer.invoke('project:open'),
   runLifecycle,
+  cancelLifecycle: (options) => ipcRenderer.invoke('lifecycle:cancel', {
+    operation: options?.operation,
+    services: Array.isArray(options?.services) ? options.services.filter((name) => typeof name === 'string') : [],
+  }),
   probeSandbox: (url) => ipcRenderer.invoke('sandbox:probe', String(url)),
   openSandboxUrl: (url) => ipcRenderer.invoke('sandbox:openUrl', String(url)),
 }));

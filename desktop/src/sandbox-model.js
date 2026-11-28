@@ -173,8 +173,9 @@
     const names = targets(state, event.names);
     const base = { pending: null, lastAction: event.operation, lastActionAt: event.at };
     if (event.operation === 'logs') return patchRows(state, names, { ...(event.quiet ? {} : base), logsError: event.error });
-    if (event.operation === 'status') {
-      return patchRows(state, names, { ...base, status: 'unknown', detail: 'Status unavailable', url: null, error: event.error });
+    if (event.operation === 'status' || (event.error && event.error.cancelled)) {
+      const detail = event.error && event.error.cancelled ? `${event.operation} cancelled; status not checked` : 'Status unavailable';
+      return patchRows(state, names, { ...base, status: 'unknown', detail, url: null, error: event.error });
     }
     return patchRows(state, names, { ...base, status: 'error', detail: `${event.operation} failed`, url: null, error: event.error });
   }

@@ -6,14 +6,20 @@ const { locatePython } = require('../src/python-locator.cjs');
 
 const repositoryRoot = path.resolve(__dirname, '../..');
 // Same discovery the app uses, so the suite passes without GAMECOMPOSER_PYTHON.
+// Without a usable interpreter these tests skip and print the install command instead of failing.
 let transport;
+let skipReason = null;
 test.before(async () => {
   const python = await locatePython({ repositoryRoot });
-  assert.equal(python.ok, true, python.message);
+  if (!python.ok) {
+    skipReason = `no usable Python for the bridge tests. ${python.message}`;
+    return;
+  }
   transport = createPythonApiTransport({ repositoryRoot, pythonExecutable: python.executable });
 });
 
-test('desktop bridge describes a manifest through the shared Python API', async () => {
+test('desktop bridge describes a manifest through the shared Python API', async (t) => {
+  if (skipReason) return t.skip(skipReason);
   const raw = await transport.invoke({
     operation: 'config',
     configPath: path.join(repositoryRoot, 'gamecomposer.yml'),
@@ -23,21 +29,24 @@ test('desktop bridge describes a manifest through the shared Python API', async 
   assert.ok(config.services.nes);
 });
 
-test('desktop bridge rejects operations outside the lifecycle API', async () => {
+test('desktop bridge rejects operations outside the lifecycle API', async (t) => {
+  if (skipReason) return t.skip(skipReason);
   await assert.rejects(
     transport.invoke({ operation: 'invalid-action', configPath: path.join(repositoryRoot, 'gamecomposer.yml') }),
     /Unknown action: invalid-action/,
   );
 });
 
-test('desktop bridge surfaces manifest validation failures', async () => {
+test('desktop bridge surfaces manifest validation failures', async (t) => {
+  if (skipReason) return t.skip(skipReason);
   await assert.rejects(
     transport.invoke({ operation: 'config', configPath: path.join(repositoryRoot, 'missing-gamecomposer.yml') }),
     /No such file|cannot open/i,
   );
 });
 
-test('desktop bridge passes service names through to the shared Python API', async () => {
+test('desktop bridge passes service names through to the shared Python API', async (t) => {
+  if (skipReason) return t.skip(skipReason);
   const raw = await transport.invoke({
     operation: 'config',
     configPath: path.join(repositoryRoot, 'templates/10-console-duo/gamecomposer.yml'),

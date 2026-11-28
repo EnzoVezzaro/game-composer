@@ -29,7 +29,25 @@ Severity: **Critical** blocks the product, **High** breaks a main flow or mislea
 | 12 | Medium | Found during the computer-use walk: following logs every 4 s marked the row busy, which disabled its buttons and dropped keyboard focus. The player-URL button also had no focus key. | accessibility tree showed "No UI element is currently focused" after Tab | Log follow runs quietly: it does not disable controls, skips the render when the logs are unchanged, and never touches "last action". Rebuilt lists put focus back on the same logical control. Verified again: Tab goes rail → runtime chip → toolbar → each row's select, URL, Up/Stop/Logs/Down. Down arrow moves selection and focus to the next row. `after-08-keyboard-arrow-select-computer-use.png` |
 | 13 | Low | Opening a project left focus on the clicked button, which then vanished with its view. | — | Focus moves to the new view's heading (`tabindex="-1"`, no ring). |
 | 14 | Low | The player placeholder ("UNVERIFIED UNTIL LAUNCH") promised a surface that does not exist. | `before-03-run-error-1280.png` | Replaced by the URL that `status` reports. It opens in the system browser, loopback only, and gets a real health probe (loopback HTTP GET with a 2 s timeout → responding / HTTP nnn / no response). |
+| 16 | Medium | No way to cancel a request that hangs, and no recovery action on an error (ported from the Opus audit, #3 and #6). | — | While a row action is in flight, its button becomes **Cancel**, which aborts that exact request through a new `lifecycle:cancel` IPC. A cancelled request leaves the row **Unknown** ("cancelled; status not checked"), never Error or Running. The error panel gains **Retry** (same action, same sandboxes) and **Copy details**. The log tail is `aria-live="off"`, so the status line is the only polite live region. Platform tags are 11 px. `after-06-up-kiri-unavailable-1280.png` |
 | 15 | Low | Hardening found along the way. | — | `sandbox: true`; `window.open` and navigation denied; template ids and service names validated before they reach `argv`; `openExternal` and the health probe limited to loopback URLs. |
+
+## Input: Opus source audit (`8d17b2b`)
+
+A parallel session audited `526f5b2` from source only, without launching the app (`docs/UX-REVIEW-OPUS.md`). It also pushed a competing services-first UI and a second fox logo (`2e2245b`, `6cf7212`). By owner decision, this branch's launched implementation is the base. The competing UI, its tests (`test/ui-ux-opus.test.cjs`), its logo (`assets/game-composer-logo.svg`, `assets/README.md`) and the audit file were removed so no duplicate or contradicting implementation remains. `test/logo.test.cjs` now checks the single brand set in `assets/brand/`. Each audit defect, and where this branch covers it:
+
+| Opus # | Defect | Covered by |
+|---|---|---|
+| 1 | Run sends no operation | Finding 3: explicit per-operation buttons. Ported test `test/preload-contract.test.cjs` drives `renderer.js` through the real `preload.cjs` and the real `main.cjs` handlers, and asserts every `lifecycle:run` payload's `operation` is in `LIFECYCLE_OPERATIONS`. |
+| 2 | Nothing calls `openProject` | Finding 2 and finding 5: Open file… plus the template list. A cancelled dialog returns to the Project view without an error. |
+| 3 | Error codes lost over IPC; no recovery actions | Errors carry a `[CODE]` prefix that the renderer parses; the IPC wrapper is stripped. Title, next step, Retry and Copy details (findings 6 and 16). Missing deps get a Copy-command banner (finding 4). |
+| 4 | Six-phase stepper vs one reported phase | Stepper removed. Per-sandbox status comes only from real `status` results (finding 7). |
+| 5 | Success output discarded | `status` output drives the rows, `logs` output fills the log tail, and every action writes a timestamped notice (finding 10). |
+| 6 | No sandbox list, no Cancel | Sandboxes view (finding 10) and Cancel (finding 16). |
+| 7 | Status colours contradict text | One status palette (unknown grey, starting amber, running green, stopped blue-grey, error red), always next to a text label. Decorative dots removed (finding 7). |
+| 8 | Primary action below the fold at 640×560 | Measured in the real window at 640×560: **Open file…** ends at y=228 and the first template at y=342, with a 560 px viewport. `after-10-project-min-window-640x560.png` |
+| 9 | Noisy live regions, tiny labels | One polite status line. Log tail `aria-live="off"`. Error panels use `role="alert"` and only appear on failure. Labels are at least 11 px. The breadcrumb is plain text in a `<p>`, with no `aria-label` on role-less divs. |
+| 10 | No brand mark; internal wording | Fox-in-a-crate mark in the header, favicon, window and Dock icon. Copy rewritten around tasks ("Open a project", "Python setup needed", "Not created yet"). |
 
 ## Not changed, noted
 
@@ -46,6 +64,7 @@ Severity: **Critical** blocks the product, **High** breaks a main flow or mislea
 | Missing Python deps | (raw error, no screen) | `after-03-missing-python-deps-1280.png`, `after-03-missing-python-deps-640.png` |
 | Sandboxes | (did not exist) | `after-05-sandboxes-real-status-1280.png`, `after-05-sandboxes-real-status-640.png`, `after-07-logs-real-kiri-1280.png`, `after-09-sandboxes-SIMULATED-running-1280.png`, `after-09-sandboxes-SIMULATED-running-640.png` |
 | Project with a template open | — | `after-02-project-with-open-template-1280.png` |
+| Minimum window 640×560 | — | `after-10-project-min-window-640x560.png` |
 | Keyboard | — | `after-08-keyboard-arrow-select-computer-use.png` |
 
 Re-create them with:

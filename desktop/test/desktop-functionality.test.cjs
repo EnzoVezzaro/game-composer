@@ -95,3 +95,18 @@ test('player URLs open and are probed only on loopback', async () => {
   assert.deepEqual(await handlers.get('sandbox:probe')({}, 'http://localhost:8080/'), { health: 'responding' });
   assert.deepEqual(await handlers.get('sandbox:probe')({}, 'http://10.0.0.1/'), { health: 'not checked' });
 });
+
+test('lifecycle:cancel aborts the matching in-flight request with a cancelled message', async () => {
+  let release;
+  const { handlers, event } = harness({ invoke: (request) => request.operation === 'config'
+    ? JSON.stringify({ name: 'duo', services: { nes: {}, snes: {} } })
+    : new Promise((resolve) => { release = resolve; }) });
+  await handlers.get('project:open')();
+  const pending = handlers.get('lifecycle:run')(event, { operation: 'up', services: ['nes'] });
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.equal(await handlers.get('lifecycle:cancel')(event, { operation: 'up', services: ['snes'] }), false);
+  assert.equal(await handlers.get('lifecycle:cancel')(event, { operation: 'up', services: ['nes'] }), true);
+  release('late');
+  await assert.rejects(pending, /up cancelled by the user/);
+  assert.equal(await handlers.get('lifecycle:cancel')(event, { operation: 'reboot' }), false);
+});

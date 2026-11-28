@@ -146,6 +146,19 @@ function createDesktopHandlers({
     return true;
   });
 
+  const requestKey = (event, operation, services) => `${event?.sender?.id ?? 'window'}:${operation}:${services.join(',')}`;
+
+  // Cancels an in-flight request with the same operation and services from the same window.
+  ipcMain.handle('lifecycle:cancel', async (event, request) => {
+    const operation = request?.operation;
+    const services = Array.isArray(request?.services) ? request.services.filter((name) => typeof name === 'string') : [];
+    if (!LIFECYCLE_OPERATIONS.includes(operation)) return false;
+    const controller = active.get(requestKey(event, operation, services));
+    if (!controller) return false;
+    controller.abort(new Error(`${operation} cancelled by the user. Press Refresh status to see the current state.`));
+    return true;
+  });
+
   ipcMain.handle('lifecycle:run', async (event, request) => {
     const operation = typeof request === 'string' ? request : request?.operation;
     const services = Array.isArray(request?.services) ? request.services : [];
@@ -162,7 +175,7 @@ function createDesktopHandlers({
 
     const limitMs = operation === 'up' ? upTimeoutMs : timeoutMs;
     const controller = new AbortController();
-    const key = `${event?.sender?.id ?? 'window'}:${operation}:${services.join(',')}`;
+    const key = requestKey(event, operation, services);
     active.get(key)?.abort();
     active.set(key, controller);
     const timer = setTimeout(() => controller.abort(new Error(`${operation} timed out after ${limitMs} ms`)), limitMs);

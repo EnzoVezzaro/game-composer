@@ -28,6 +28,12 @@
   // Ordered: the first matching rule names the cause and the next step.
   const HINTS = Object.freeze([
     {
+      test: /cancelled by the user/i,
+      title: 'Cancelled',
+      next: 'The app stopped waiting; the runtime may have finished part of the work. Press Refresh status to see the current state.',
+      cancelled: true,
+    },
+    {
       test: /Kiri CLI is required|could not execute Kiri/i,
       title: 'Kiri is not available',
       next: 'Install and start Kiri, make sure the kiri command is on PATH, then press Refresh status.',
@@ -105,7 +111,7 @@
     const hint = HINTS.find((rule) => rule.test.test(message));
     const title = hint ? hint.title : (resolvedCode && ERROR_TITLES[resolvedCode]) || 'The action could not run';
     const next = hint ? hint.next : 'Read the detail below, fix the cause, then try again.';
-    return Object.freeze({ title, message, next, code: resolvedCode });
+    return Object.freeze({ title, message, next, code: resolvedCode, cancelled: Boolean(hint && hint.cancelled) });
   }
 
   return Object.freeze({ ERROR_TITLES, MAX_DETAIL_CHARS, formatTime, cleanMessage, describeError });

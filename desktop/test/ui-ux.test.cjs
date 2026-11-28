@@ -32,7 +32,7 @@ test('markup has landmarks, skip link, live regions and alerts', () => {
   for (const id of ['runtime-banner', 'project-error', 'sandbox-error']) {
     assert.match(html, new RegExp(`id="${id}"[^>]*role="alert"[^>]*hidden`));
   }
-  assert.match(html, /id="detail-log"[^>]*role="log"/);
+  assert.match(html, /id="detail-log"[^>]*role="log"[^>]*aria-live="off"/);
   assert.match(html, /<th scope="col">Status<\/th>/);
 });
 
@@ -99,7 +99,7 @@ test('describeError hints: missing container, missing deps, unknown code fallbac
   const coded = core.describeError(Object.assign(new Error('boom'), { code: 'PYTHON_API_TIMEOUT' }));
   assert.equal(coded.title, 'The action timed out');
   assert.deepEqual({ ...core.describeError(undefined) }, {
-    title: 'The action could not run', message: 'No error detail was reported.', next: 'Read the detail below, fix the cause, then try again.', code: null,
+    title: 'The action could not run', message: 'No error detail was reported.', next: 'Read the detail below, fix the cause, then try again.', code: null, cancelled: false,
   });
 });
 
@@ -239,4 +239,55 @@ test('sandboxes view without a project shows the empty state', async () => {
   assert.equal(el('sandbox-layout').hidden, true);
   assert.equal(el('refresh-status').disabled, true);
   assert.equal(el('nav-sandboxes').getAttribute('aria-current'), 'page');
+});
+
+test('a pending row action turns into Cancel, which cancels that exact request', async () => {
+  let release;
+  const cancelled = [];
+  const desktop = bridge({
+    runLifecycle: (request) => (request.operation === 'up'
+      ? new Promise((resolve, reject) => { release = reject; })
+      : Promise.resolve({ output: 'nes: absent\nsnes: absent' })),
+    cancelLifecycle: async (request) => { cancelled.push(request); release(new Error('[PYTHON_API_ABORTED] up cancelled by the user. Press Refresh status to see the current state.')); return true; },
+  });
+  const { el } = loadRenderer(desktop);
+  await settle();
+  await el('template-list').querySelectorAll('.template')[1].click();
+  await settle();
+  el('sandbox-rows').querySelector('[data-focus-key="nes:up"]').click();
+  await settle();
+  const cancel = el('sandbox-rows').querySelector('[data-focus-key="nes:up"]');
+  assert.equal(cancel.textContent, 'Cancel');
+  assert.equal(cancel.disabled, false);
+  assert.equal(el('sandbox-rows').querySelector('[data-focus-key="nes:stop"]').disabled, true);
+  await cancel.click();
+  await settle();
+  assert.equal(JSON.stringify(cancelled), JSON.stringify([{ operation: 'up', services: ['nes'] }]));
+  assert.equal(el('sandbox-error-title').textContent, 'Up: Cancelled');
+  const pills = el('sandbox-rows').querySelectorAll('.pill').map((pill) => pill.dataset.status);
+  assert.deepEqual(pills, ['unknown', 'stopped'], 'a cancelled up never claims running or error');
+});
+
+test('Retry re-runs the failed action for the same sandboxes', async () => {
+  const calls = [];
+  let fail = true;
+  const desktop = bridge({
+    runLifecycle: async (request) => {
+      calls.push([request.operation, request.services.join()]);
+      if (request.operation === 'stop' && fail) { fail = false; throw new Error('stop failed: Kiri command timed out: stop --time'); }
+      return { output: 'nes: absent\nsnes: absent' };
+    },
+  });
+  const { el } = loadRenderer(desktop);
+  await settle();
+  await el('template-list').querySelectorAll('.template')[1].click();
+  await settle();
+  await el('sandbox-rows').querySelector('[data-focus-key="snes:stop"]').click();
+  await settle();
+  assert.equal(el('sandbox-error').hidden, false);
+  assert.equal(el('sandbox-error-title').textContent, 'Stop: Kiri is not responding');
+  await el('retry-action').click();
+  await settle();
+  assert.deepEqual(calls.filter(([op]) => op === 'stop'), [['stop', 'snes'], ['stop', 'snes']]);
+  assert.equal(el('sandbox-error').hidden, true);
 });
