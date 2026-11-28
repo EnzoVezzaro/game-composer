@@ -114,3 +114,9 @@ test('Create lists saved items first, then registry entries, without duplicates'
     { consoleId: 'console-1', controllerId: 'snes-pad' });
   assert.deepEqual(library.defaultsForGame('missing', choices, { consoleId: 'x' }), { consoleId: 'x', controllerId: '' });
 });
+
+test('a game card names its saved console instead of the raw id', () => {
+  const items = { consoles: [{ id: 'console-1', source: 'config', name: 'Lab NES' }], games: [{ id: 'g', name: 'Green', platform: 'nes', consoleId: 'console-1' }] };
+  assert.ok(library.render(items, 'games', i18n.t).includes('nes · Lab NES'));
+  assert.ok(library.render({ games: [{ id: 'g', name: 'G', platform: 'nes', consoleId: 'jsnes-nes' }] }, 'games', i18n.t).includes('nes · jsnes-nes'));
+});

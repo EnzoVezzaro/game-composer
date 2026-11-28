@@ -9,8 +9,12 @@
   const NETWORK_MODES = Object.freeze(['bridge', 'none']);
 
   // One line under the card title: platform plus the saved settings.
-  function summary(item, kind, t = k => k) {
-    if (kind === 'games') return [item.platform, item.consoleId].filter(Boolean).join(' · ');
+  // `items` (the whole library) lets a game show its saved console by name.
+  function summary(item, kind, t = k => k, items = null) {
+    if (kind === 'games') {
+      const console = (items?.consoles || []).find((entry) => entry.id === item.consoleId);
+      return [item.platform, console?.name || item.consoleId].filter(Boolean).join(' · ');
+    }
     if (item.source !== 'config') return item.platform || '';
     if (kind === 'consoles') {
       const s = item.settings || {};
@@ -44,7 +48,7 @@
     return list.map(item => `<article data-id="${esc(item.id)}" data-source="${esc(item.source || '')}">
   ${cover(item)}
   <h2>${esc(item.title || item.name)}</h2>
-  <p>${esc(summary(item, kind, t))}</p>
+  <p>${esc(summary(item, kind, t, items))}</p>
   ${kind === 'games' ? `<button type="button" aria-pressed="${Boolean(item.favorite)}" data-favorite="${esc(item.id)}">${item.favorite ? '★' : '☆'}</button>` : ''}
   <div class="card-actions">${editable(item) ? `<button type="button" data-action="edit" data-id="${esc(item.id)}">${esc(t('library.edit'))}</button>` : ''}<button type="button" class="danger" data-action="remove" data-id="${esc(item.id)}" aria-label="${esc(t('library.removeNamed', { name: item.title || item.name || item.id }))}">${esc(t('library.remove'))}</button></div>
 </article>`).join('');

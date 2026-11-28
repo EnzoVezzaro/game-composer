@@ -133,6 +133,9 @@ def test_api_add_update_compose_with_library_parts(tmp_path, net, monkeypatch):
     service = yaml.safe_load(composed["data"]["manifestText"])["services"]["nes"]
     assert service["resources"]["memory"] == "300MiB" and service["controls"]["mapping"]["b"] == "west"
     assert service["game"]["title"] == "Lab game 2"
+    named = api.request("sandbox.compose", {**payload, "name": "My Lab World!", "gameId": game["data"]["id"],
+                                            "consoleId": console["data"]["id"], "controllerId": pad["data"]["id"]})
+    assert named["ok"] and yaml.safe_load(named["data"]["manifestText"])["name"] == "my-lab-world"
     missing = api.request("sandbox.compose", {**payload, "gameId": game["data"]["id"], "consoleId": console["data"]["id"]})
     assert missing["ok"] is False and "controller" in missing["error"]["message"]
     removed = api.request("library.remove", {**payload, "kind": "controller", "id": pad["data"]["id"]})

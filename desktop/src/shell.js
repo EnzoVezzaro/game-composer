@@ -600,7 +600,7 @@
           w.manifestText = preview.manifestText;
           const parsed = await request('manifest.parse', { text: w.manifestText });
           w.document = parsed.document;
-        } else if (!w.manifestText) await composeDraft();
+        } else await composeDraft(); // recompose so the preview carries the name typed after picking
         if (!w.manifestText) { setNotice(t('create.noSource')); return; }
         w.stage = 1;
       } else if (w.stage === 1) {

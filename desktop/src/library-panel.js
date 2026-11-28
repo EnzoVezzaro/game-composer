@@ -40,7 +40,7 @@
     }
     function actions(submitKey, route) {
       return node('div', { className: 'form-actions' }, [
-        button(t('library.cancelEdit'), () => navigate(route)),
+        button(t(submitKey === 'library.save' ? 'library.cancelEdit' : 'action.cancel'), () => navigate(route)),
         node('button', { type: 'submit', className: 'button primary', text: t(submitKey) }),
       ]);
     }

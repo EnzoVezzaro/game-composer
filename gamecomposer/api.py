@@ -202,7 +202,9 @@ def _dispatch(operation, p):
         else:
             game = sandboxes._game(p["gameId"], library)
         parts = library.resolve_parts(p.get("consoleId"), p.get("controllerId"), p.get("mapping"))
-        composed = compose(registry, name=p.get("name") or "new-sandbox", game=game, **parts)
+        from .sandboxes import slugify
+        # Same slug Create writes, so the preview name matches the project that would be made.
+        composed = compose(registry, name=slugify(p["name"]) if p.get("name") else "new-sandbox", game=game, **parts)
         if p.get("localPath"):
             composed["document"]["services"][composed["service"]]["game"]["source"]["sha256"] = game["sha256"]
         from .sandboxes import _dump_yaml
