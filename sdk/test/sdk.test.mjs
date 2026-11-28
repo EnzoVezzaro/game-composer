@@ -9,6 +9,43 @@ test("parseConfig returns a read-only mapping and preserves nested values", () =
   assert.equal(Object.isFrozen(config), true);
 });
 
+test("parseConfig reads YAML using the v0.2 manifest structure", () => {
+  const manifest = parseConfig(`apiVersion: gamecomposer.dev/v0.2
+name: color-arcade
+runtime:
+  engine: kiri
+services:
+  nes:
+    console: { platform: nes }
+    environment:
+      os: linux
+      build: ./examples/nes/image
+      command: [/usr/bin/env]
+      args: []
+      workingDir: /gamecomposer
+      env: {}
+    emulator:
+      source:
+        url: https://example.test/emulator.js
+        sha256: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+      executable: /usr/bin/python
+      args: [serve.py]
+    game:
+      title: Homebrew Demo
+      source: { path: ./games/demo.nes }
+    controls: { gamepads: 1, mapping: { a: south } }
+    resources: { cpus: 1, memory: 256MiB }
+    storage: { saves: ./data/saves, writable: ./data/user }
+    network: { mode: bridge }
+    outputs: { video: browser-local, audio: none, port: 8080 }
+    lifecycle: { restart: never, stopGraceSeconds: 3 }
+`);
+  assert.equal(manifest.apiVersion, "gamecomposer.dev/v0.2");
+  assert.equal(manifest.runtime.engine, "kiri");
+  assert.deepEqual(manifest.services.nes.game.source, { path: "./games/demo.nes" });
+  assert.equal(manifest.services.nes.outputs.port, 8080);
+});
+
 test("parseConfig rejects malformed YAML and non-mapping roots with source context", () => {
   assert.throws(() => parseConfig("name: [", { sourceName: "sample.yml" }), (error) => {
     assert.ok(error instanceof ConfigParseError);
@@ -16,20 +53,32 @@ test("parseConfig rejects malformed YAML and non-mapping roots with source conte
     return true;
   });
   assert.throws(() => parseConfig("- item\n"), ConfigParseError);
+  assert.throws(() => parseConfig("name: first\nname: second\n"), ConfigParseError);
 });
 
-test("client forwards up, down, and status through its adapter", async () => {
+test("client forwards up, status, and down requests and preserves adapter results", async () => {
   const requests = [];
   const client = createGameComposerClient({
     async invoke(request) {
       requests.push(request);
-      return { operation: request.operation };
+      return { operation: request.operation, services: ["nes"], state: "running" };
     },
   });
-  const options = { projectDirectory: "/project", configPath: "/project/gamecomposer.yml" };
-  assert.deepEqual(await client.up(options), { operation: "up" });
-  assert.deepEqual(await client.down(options), { operation: "down" });
-  assert.deepEqual(await client.status(options), { operation: "status" });
-  assert.deepEqual(requests.map(({ operation }) => operation), ["up", "down", "status"]);
-  assert.equal(requests[0].configPath, options.configPath);
+  const controller = new AbortController();
+  const options = {
+    projectDirectory: "/project",
+    configPath: "/project/gamecomposer.yml",
+    signal: controller.signal,
+  };
+  const expected = (operation) => ({ operation, services: ["nes"], state: "running" });
+  assert.deepEqual(await client.up(options), expected("up"));
+  assert.deepEqual(await client.status(options), expected("status"));
+  assert.deepEqual(await client.down(options), expected("down"));
+  assert.deepEqual(requests, ["up", "status", "down"].map((operation) => ({ ...options, operation })));
+});
+
+test("client propagates transport errors without converting them to success", async () => {
+  const failure = new Error("runtime unavailable");
+  const client = createGameComposerClient({ invoke: async () => { throw failure; } });
+  await assert.rejects(client.status(), (error) => error === failure);
 });
