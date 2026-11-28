@@ -15,11 +15,33 @@ routes = {
 
 
 class Player(BaseHTTPRequestHandler):
-    def do_GET(self):
+    def _route(self):
         if self.path not in routes:
             self.send_error(404)
-            return
+            return None
         path, content_type = routes[self.path]
+        if not path.is_file():
+            self.send_error(404)
+            return None
+        return path, content_type
+
+    def do_HEAD(self):
+        # EmulatorJS probes the game URL with HEAD to seed its ROM browser cache.
+        route = self._route()
+        if route is None:
+            return
+        path, content_type = route
+        self.send_response(200)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(path.stat().st_size))
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.end_headers()
+
+    def do_GET(self):
+        route = self._route()
+        if route is None:
+            return
+        path, content_type = route
         try:
             data = path.read_bytes()
         except OSError:

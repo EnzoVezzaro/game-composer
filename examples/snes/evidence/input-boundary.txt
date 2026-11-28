@@ -1,0 +1,2 @@
+simulateInput calls: [[0,7,1],[0,7,0],[0,8,1],[0,8,0],[0,3,1],[0,3,0],[0,6,1],[0,6,0],[0,0,1],[0,0,0]]
+controls[0] map: {"13":"3:START","37":"6:DPAD_LEFT","38":"4:DPAD_UP","39":"7:DPAD_RIGHT","40":"5:DPAD_DOWN","49":"24:undefined","50":"25:undefined","51":"26:undefined","65":"9:BUTTON_3","69":"11:RIGHT_TOP_SHOULDER","81":"10:LEFT_TOP_SHOULDER","83":"1:BUTTON_4","86":"2:SELECT","88":"0:BUTTON_2","90":"8:BUTTON_1"}
