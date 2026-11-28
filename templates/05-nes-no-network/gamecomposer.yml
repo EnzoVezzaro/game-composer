@@ -1,5 +1,5 @@
 apiVersion: gamecomposer.dev/v0.2
-name: nes-no-network
+name: nes-local-asset-player
 runtime:
   engine: kiri
 
@@ -45,7 +45,9 @@ services:
       saves: ./data/saves
       writable: ./data/user
     network:
-      mode: none
+      # Kiri cannot publish a player port from network=none. The game and
+      # emulator assets remain local; bridge enables the loopback player only.
+      mode: bridge
     outputs:
       video: browser-local
       audio: browser-local

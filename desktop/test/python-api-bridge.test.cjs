@@ -103,6 +103,7 @@ for (const [stderr, code] of [
   ['PermissionError: [Errno 13] Permission denied\n', ERROR_CODES.PERMISSION_DENIED],
   ['ValueError: invalid engine "x"\n', ERROR_CODES.INVALID_REQUEST],
   ['RuntimeError: build step failed\n', ERROR_CODES.OPERATION_FAILED],
+  ['RuntimeError_: build step failed\n', ERROR_CODES.OPERATION_FAILED],
 ]) {
   test(`bridge maps Python ${stderr.trim().split('\n').pop().split(':')[0]} to ${code}`, async () => {
     await assert.rejects(failWith(stderr), (error) => {

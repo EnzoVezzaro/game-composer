@@ -41,7 +41,8 @@ const ERROR_CODES = Object.freeze({
 const SERVICE_NAME = /^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$/;
 const INSTANCE_ID = /^[a-z0-9]{1,16}$/;
 
-const PYTHON_ERROR_LINE = /^([A-Za-z_][\w.]*(?:Error|Exception|Exit|Interrupt|Warning)):\s?(.*)$/;
+// RuntimeError_ is Game Composer's historical custom exception name.
+const PYTHON_ERROR_LINE = /^([A-Za-z_][\w.]*(?:Error|Exception|Exit|Interrupt|Warning)_?):\s?(.*)$/;
 
 function parsePythonError(stderr) {
   const lines = stderr.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);

@@ -23,6 +23,10 @@ The app finds its Python interpreter on its own, in this order: `GAMECOMPOSER_PY
 - **Sandboxes:** one row per service in the manifest, with status pill, CPU/RAM, port or URL, health and last action. Up / Stop / Logs / Down per row or for all rows, and a detail panel with the config and a log tail. Status is **Unknown** until a real `status` result arrives, and `up` shows **Starting** until a status check confirms. The player URL opens in the system browser (loopback only).
 - Errors name the cause and the next step. For example, when Kiri is missing: "Install and start Kiri, make sure the kiri command is on PATH, then press Refresh status."
 
+## Multiple sandbox instances
+
+Each project can have several independent instances. Use **New instance** to start another copy of the same manifest; each instance receives its own Kiri containers, save/user-data directories, and host port. Sandboxes are rebuilt from Kiri's labels when the app opens, so closing the app does not stop them. A row's Up, Stop, Logs, and Down actions target that row's service and instance; the toolbar actions target the displayed instances. The matching CLI commands are `gamecompose --new up` and `gamecompose -i ID down`; `gamecompose ls --json` lists all Kiri-managed instances. See [../docs/instances.md](../docs/instances.md) for the identity and listing contract.
+
 ## Checks
 
 ```sh

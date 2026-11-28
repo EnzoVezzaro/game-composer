@@ -21,6 +21,7 @@ test('the real catalogue lists all 10 templates with name, description and an ex
   assert.deepEqual([...duo.platforms], ['NES', 'SNES']);
   assert.deepEqual([...templates[0].platforms], ['NES']);
   assert.deepEqual([...templates[5].platforms], ['SNES']);
+  assert.equal(templates[4].title, 'NES Local Asset Player');
 });
 
 test('parser ignores header, separator and malformed rows and strips backticks', () => {

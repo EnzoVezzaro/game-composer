@@ -7,6 +7,7 @@ const TEMPLATE_ID = /^[0-9]{2}-[a-z0-9-]+$/;
 const ROW = /^\|\s*(\d{2})\s*\|\s*`([^`]+)`\s*\|\s*(.+?)\s*\|\s*$/;
 
 function titleFromId(id) {
+  if (id === '05-nes-no-network') return 'NES Local Asset Player';
   return id.replace(/^\d{2}-/, '').split('-').map((word) => {
     if (['nes', 'snes'].includes(word)) return word.toUpperCase();
     if (word === 'url') return 'URL';

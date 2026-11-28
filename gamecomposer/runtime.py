@@ -427,7 +427,10 @@ def _capability_check(name: str, service: dict) -> None:
     outputs = service["outputs"]
     is_web = outputs.get("video") == "browser-local" or outputs.get("audio") == "browser-local"
     if is_web and service["network"]["mode"] != "bridge":
-        raise RuntimeError_(f"service '{name}' needs network.mode: bridge to publish its local browser player")
+        raise RuntimeError_(
+            f"service '{name}' needs network.mode: bridge to publish its local browser player; "
+            "Kiri cannot publish a port from network.mode: none"
+        )
     if service["controls"]["gamepads"] and not is_web:
         raise RuntimeError_(f"service '{name}' requests gamepads without a browser player; Kiri gamepad passthrough is unverified")
     if service["network"]["mode"] not in {"bridge", "none"}:

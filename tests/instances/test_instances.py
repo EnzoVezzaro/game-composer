@@ -202,6 +202,13 @@ def test_legacy_container_without_instance_label_is_instance_one():
     assert record["url"] == "http://127.0.0.1:5000/" and record["containerPort"] == 8080
 
 
+def test_template_05_uses_publishable_network_for_browser_player():
+    manifest = Path(__file__).parents[2] / "templates" / "05-nes-no-network" / "gamecomposer.yml"
+    service = yaml.safe_load(manifest.read_text())["services"]["nes"]
+    runtime._capability_check("nes", service)
+    assert service["network"]["mode"] == "bridge"
+
+
 # --- CLI ------------------------------------------------------------------
 
 def test_cli_new_and_instance_flags(kiri, tmp_path, monkeypatch, capsys):

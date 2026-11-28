@@ -23,7 +23,7 @@ app.whenReady().then(async () => {
   await sleep(Number(wait));
   for (const type of ['keyDown', 'keyUp']) win.webContents.sendInputEvent({ type, keyCode: 'Return' });
   await sleep(2500);
-  await win.webContents.executeJavaScript("(() => { const d = document.createElement('div'); d.textContent = 'Captured from ' + location.href; d.style.cssText = 'position:fixed;top:0;left:0;right:0;background:#b0f078;color:#000;font:600 16px monospace;padding:6px;z-index:99999'; document.body.appendChild(d); })()");
+  await win.webContents.executeJavaScript("new Promise((resolve) => { const d = document.createElement('div'); d.textContent = 'Player URL: ' + location.href; d.style.cssText = 'position:fixed;top:0;left:0;right:0;background:#b0f078;color:#000;font:600 16px monospace;padding:6px;z-index:2147483647'; document.body.appendChild(d); requestAnimationFrame(() => requestAnimationFrame(resolve)); })");
   const image = await win.webContents.capturePage();
   fs.writeFileSync(out, image.toPNG());
   console.log('captured', out, 'clicked', Boolean(rect));
