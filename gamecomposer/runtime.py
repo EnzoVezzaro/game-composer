@@ -122,7 +122,7 @@ def _source_path(root: Path, source: dict, cache_root: Path) -> Path:
     if filename in {".", ".."} or any(char in filename for char in ("/", "\\", "\0")):
         raise ValueError(f"invalid source filename in URL: {url}")
     destination = cache_root / digest / filename
-    if destination.is_file() and _sha256(destination) == digest:
+    if _cache_hit(destination, digest):
         return destination
     destination.parent.mkdir(parents=True, exist_ok=True)
     max_bytes = min(source.get("maxBytes", 2 * 1024 * 1024 * 1024), _MAX_ASSET_BYTES)
@@ -144,6 +144,10 @@ def _source_path(root: Path, source: dict, cache_root: Path) -> Path:
         actual = hasher.hexdigest()
         if actual != digest:
             raise RuntimeError_(f"SHA-256 mismatch for {url}: expected {digest}, got {actual}")
+        # Re-hash the bytes that actually landed on disk. A short or truncated
+        # write must never be published as a cache entry that reads back valid.
+        if _sha256(Path(temporary)) != digest:
+            raise RuntimeError_(f"SHA-256 mismatch for downloaded file: expected {digest}")
         os.chmod(temporary, 0o755 if filename.lower().endswith((".sh", ".bin")) else 0o644)
         os.replace(temporary, destination)
         temporary = None
@@ -163,6 +167,14 @@ def _sha256(path: Path) -> str:
         for chunk in iter(lambda: stream.read(1024 * 1024), b""):
             digest.update(chunk)
     return digest.hexdigest()
+
+
+def _cache_hit(destination: Path, digest: str) -> bool:
+    """True only for a readable file whose on-disk bytes match the digest."""
+    try:
+        return destination.is_file() and _sha256(destination) == digest
+    except OSError:
+        return False
 
 
 def _mount(source: Path, target: str, readonly: bool = False) -> list[str]:
