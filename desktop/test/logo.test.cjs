@@ -1,4 +1,4 @@
-// Brand assets: one logo set (fox in a game crate) in desktop/assets/brand.
+// Brand assets: one Kitty logo set in desktop/assets/brand.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -13,7 +13,7 @@ test('every brand SVG is an accessible, self-contained svg document', () => {
     const svg = read(file);
     assert.match(svg, /^<svg\s[^>]*xmlns="http:\/\/www\.w3\.org\/2000\/svg"[^>]*viewBox="0 0 \d+ \d+"/, file);
     assert.match(svg, /role="img"/, file);
-    assert.match(svg, /<title>Game Composer<\/title>/, file);
+    assert.match(svg, /<title>Kitty<\/title>/, file);
     assert.match(svg, /<\/svg>\s*$/, file);
     assert.doesNotMatch(svg, /(?:href|src)\s*=\s*"(?!#)/i, `${file}: external reference`);
     assert.doesNotMatch(svg, /url\(\s*['"]?(?!#)/i, `${file}: external url()`);
@@ -22,11 +22,11 @@ test('every brand SVG is an accessible, self-contained svg document', () => {
   }
 });
 
-test('marks use the desktop palette: fox orange and the UI lime', () => {
+test('marks use the Kitty palette and wordmark', () => {
   assert.match(read('mark-dark.svg').toLowerCase(), /#f28c45[\s\S]*#b0f078/);
   assert.match(read('mark-light.svg').toLowerCase(), /#ee7a30/);
-  assert.match(read('lockup-dark.svg'), />Game Composer<\/text>/);
-  assert.match(read('lockup-light.svg'), />Game Composer<\/text>/);
+  assert.match(read('lockup-dark.svg'), />Kitty<\/text>/);
+  assert.match(read('lockup-light.svg'), />Kitty<\/text>/);
 });
 
 test('the PNG icon set covers 16 to 1024 px with the right pixel sizes', () => {
