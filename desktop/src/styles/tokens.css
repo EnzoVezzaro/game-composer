@@ -1,84 +1,140 @@
-/* Dealt palette: offwhite-bottle-yellow (see DESIGN.md).
-   Raw palette is the single source of truth. Shell and view tokens in styles.css
-   are aliases of these values, so no theme block can half-override the system.
-   The three states — system, explicit light, explicit dark — each own a whole palette. */
+/* Gaming identity derived from the owner's six Dribbble references (see
+   DESIGN.md): dark-console ground + acid lime (Gaming SaaS), pixel pastel light
+   grade (Pixel Art Gaming Website), hard terminal frames and pixel-step labels
+   (CTRL+C / Undertale), marketplace cards and category chips (Nebula Vault).
+   Raw tokens are the only colour source; each host state owns a whole palette. */
 :root {
   color-scheme: light;
-  --p-bg: #f7f7f7;
-  --p-surface: #ebebeb;
-  --p-ink: #0d2a1c;
-  --p-muted: #5f6b64;
-  --p-line: #cfdad2;
-  --p-line-strong: #aabdb0;
-  --p-accent: #f6e016;
-  --p-accent-ink: #0d2a1c;
-  --p-action: #0d2a1c;
-  --p-action-ink: #f7f7f7;
-  --p-status-unknown: #5f6b64;
+
+  /* Pixel-pastel studio grade (Pixel Art Gaming Website / Nebula Vault). */
+  --p-bg: #f5f7fd;
+  --p-stage: #a5cbc0;
+  --p-surface: #ebedf1;
+  --p-ink: #010101;
+  --p-ink-soft: #41444b;
+  --p-muted: #41444b;
+  --p-line: #c6cad3;
+  --p-line-strong: #7c8290;
+
+  /* Acid lime action from Gaming SaaS; red pixel heart from Undertale. */
+  --p-lime: #bce234;
+  --p-red: #bc1018;
+  --p-action: #bce234;
+  --p-action-ink: #050802;
+  --p-focus: #010101;
+
+  /* Console-dark rail in both grades. */
+  --p-rail-bg: #050802;
+  --p-rail-ink: #f5f7fd;
+  --p-rail-muted: #989bac;
+
+  /* Terminal / BIOS field from CTRL+C. */
+  --p-terminal-bg: #050802;
+  --p-terminal-ink: #bce234;
+
+  /* Three hard identity bands: lime / pixel red / cream. */
+  --p-stripe-1: #bce234;
+  --p-stripe-2: #bc1018;
+  --p-stripe-3: #f5f7fd;
+
+  --p-status-unknown: #41444b;
   --p-status-starting: #8a5a00;
-  --p-status-running: #1f7a4d;
+  --p-status-running: #3c8f22;
   --p-status-stopped: #3d5a80;
-  --p-status-error: #a3312a;
+  --p-status-error: #bc1018;
 }
 
-/* Explicit light: the dealt palette, independent of the host appearance. */
+/* Explicit light: the pixel-pastel grade, independent of host appearance. */
 :root[data-theme="light"] {
   color-scheme: light;
-  --p-bg: #f7f7f7;
-  --p-surface: #ebebeb;
-  --p-ink: #0d2a1c;
-  --p-muted: #5f6b64;
-  --p-line: #cfdad2;
-  --p-line-strong: #aabdb0;
-  --p-accent: #f6e016;
-  --p-accent-ink: #0d2a1c;
-  --p-action: #0d2a1c;
-  --p-action-ink: #f7f7f7;
-  --p-status-unknown: #5f6b64;
+  --p-bg: #f5f7fd;
+  --p-stage: #a5cbc0;
+  --p-surface: #ebedf1;
+  --p-ink: #010101;
+  --p-ink-soft: #41444b;
+  --p-muted: #41444b;
+  --p-line: #c6cad3;
+  --p-line-strong: #7c8290;
+  --p-lime: #bce234;
+  --p-red: #bc1018;
+  --p-action: #bce234;
+  --p-action-ink: #050802;
+  --p-focus: #010101;
+  --p-rail-bg: #050802;
+  --p-rail-ink: #f5f7fd;
+  --p-rail-muted: #989bac;
+  --p-terminal-bg: #050802;
+  --p-terminal-ink: #bce234;
+  --p-stripe-1: #bce234;
+  --p-stripe-2: #bc1018;
+  --p-stripe-3: #f5f7fd;
+  --p-status-unknown: #41444b;
   --p-status-starting: #8a5a00;
-  --p-status-running: #1f7a4d;
+  --p-status-running: #3c8f22;
   --p-status-stopped: #3d5a80;
-  --p-status-error: #a3312a;
+  --p-status-error: #bc1018;
 }
 
-/* Explicit dark: the dealt inverse palette. */
+/* Explicit dark: the gaming-console grade, same identity, inverted ground. */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --p-bg: #0d2a1c;
-  --p-surface: #1c3629;
-  --p-ink: #f7f7f7;
-  --p-muted: #97a39c;
-  --p-line: #2c4a38;
-  --p-line-strong: #4a6c58;
-  --p-accent: #f6e016;
-  --p-accent-ink: #0d2a1c;
-  --p-action: #f6e016;
-  --p-action-ink: #0d2a1c;
-  --p-status-unknown: #97a39c;
-  --p-status-starting: #f0c47d;
-  --p-status-running: #9fdda3;
-  --p-status-stopped: #a8c4e0;
-  --p-status-error: #f2a49b;
+  --p-bg: #050802;
+  --p-stage: #191c14;
+  --p-surface: #14180f;
+  --p-ink: #f5f7fd;
+  --p-ink-soft: #abb3cc;
+  --p-muted: #abb3cc;
+  --p-line: #41444b;
+  --p-line-strong: #5c6996;
+  --p-lime: #bce234;
+  --p-red: #ff5a5f;
+  --p-action: #bce234;
+  --p-action-ink: #050802;
+  --p-focus: #bce234;
+  --p-rail-bg: #010101;
+  --p-rail-ink: #f5f7fd;
+  --p-rail-muted: #989bac;
+  --p-terminal-bg: #010101;
+  --p-terminal-ink: #bce234;
+  --p-stripe-1: #bce234;
+  --p-stripe-2: #ff5a5f;
+  --p-stripe-3: #f5f7fd;
+  --p-status-unknown: #abb3cc;
+  --p-status-starting: #ebc35a;
+  --p-status-running: #58d12d;
+  --p-status-stopped: #8c93a8;
+  --p-status-error: #ff5a5f;
 }
 
-/* System appearance while the app is on "system" (data-theme="" or absent). */
+/* System appearance while "system" is selected (data-theme="" or absent). */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="dark"]):not([data-theme="light"]) {
     color-scheme: dark;
-    --p-bg: #0d2a1c;
-    --p-surface: #1c3629;
-    --p-ink: #f7f7f7;
-    --p-muted: #97a39c;
-    --p-line: #2c4a38;
-    --p-line-strong: #4a6c58;
-    --p-accent: #f6e016;
-    --p-accent-ink: #0d2a1c;
-    --p-action: #f6e016;
-    --p-action-ink: #0d2a1c;
-    --p-status-unknown: #97a39c;
-    --p-status-starting: #f0c47d;
-    --p-status-running: #9fdda3;
-    --p-status-stopped: #a8c4e0;
-    --p-status-error: #f2a49b;
+    --p-bg: #050802;
+    --p-stage: #191c14;
+    --p-surface: #14180f;
+    --p-ink: #f5f7fd;
+    --p-ink-soft: #abb3cc;
+    --p-muted: #abb3cc;
+    --p-line: #41444b;
+    --p-line-strong: #5c6996;
+    --p-lime: #bce234;
+    --p-red: #ff5a5f;
+    --p-action: #bce234;
+    --p-action-ink: #050802;
+    --p-focus: #bce234;
+    --p-rail-bg: #010101;
+    --p-rail-ink: #f5f7fd;
+    --p-rail-muted: #989bac;
+    --p-terminal-bg: #010101;
+    --p-terminal-ink: #bce234;
+    --p-stripe-1: #bce234;
+    --p-stripe-2: #ff5a5f;
+    --p-stripe-3: #f5f7fd;
+    --p-status-unknown: #abb3cc;
+    --p-status-starting: #ebc35a;
+    --p-status-running: #58d12d;
+    --p-status-stopped: #8c93a8;
+    --p-status-error: #ff5a5f;
   }
 }

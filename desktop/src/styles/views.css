@@ -1,96 +1,161 @@
-/* View modules. No palette declarations here — every colour comes from the
-   aliases in styles.css, which resolve against styles/tokens.css. */
+/* View modules. No palette declarations here — every colour resolves through
+   the aliases in styles.css. Nebula Vault / Pixel Art Gaming Website make the
+   registry a marketplace of framed product cards; the local library stays a
+   quiet index; CTRL+C keeps command and manifest fields in a terminal frame. */
 
-/* Registry: plain cards on the page ground, one hairline, equal padding. */
-.registry-grid, .library-list {
+/* Registry marketplace: real catalog kinds become the cover label. */
+.registry-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: var(--space, 16px);
+  grid-template-columns: repeat(auto-fill, minmax(268px, 1fr));
+  gap: 16px;
 }
-.registry-grid article, .library-list article, .registry-card, .registry-detail {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 20px;
+.registry-grid article, .registry-card {
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 0;
+  padding: 0;
   color: var(--text);
   display: grid;
   align-content: start;
-  gap: 8px;
+  gap: 0;
+  overflow: hidden;
+  transition: transform var(--m-in, 140ms) var(--ease, ease), border-color var(--m-in, 140ms) var(--ease, ease);
 }
-.registry-grid h2, .library-list h2 { font-size: var(--t-h3); font-weight: 500; }
-.registry-grid p, .library-list p { color: var(--muted); font-size: var(--t-small); overflow-wrap: anywhere; }
-.registry-grid article button, .library-list article button, .registry-detail button {
-  justify-self: start;
+.registry-grid article:hover, .registry-card:hover { transform: translateY(-2px); border-color: var(--text); }
+.registry-grid article::before {
+  content: attr(data-kind);
+  display: flex;
+  align-items: flex-end;
+  min-height: 92px;
+  padding: 12px;
+  border-bottom: 1px solid var(--line-strong);
+  background: var(--stage);
+  color: var(--p-ink);
+  font: 900 32px/0.9 var(--mono);
+  letter-spacing: -0.07em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+/* Storefront header: real catalog counts and category keys. */
+.market-hero { display: flex; flex-wrap: wrap; border: 2px solid var(--line-strong); border-top: 6px solid var(--p-lime); background: var(--surface); margin-bottom: 20px; }
+.market-stat { flex: 1 1 140px; display: flex; flex-direction: column; padding: 16px 18px; border-right: 2px solid var(--line-strong); }
+.market-stat:last-child { border-right: 0; }
+.market-stat b { font: 900 36px/1 var(--mono); letter-spacing: -0.08em; }
+.market-stat small { margin-top: 8px; color: var(--muted); font: 700 11px var(--mono); letter-spacing: 0.14em; text-transform: uppercase; }
+.market-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.market-chip { border: 2px solid var(--line-strong); border-radius: 0; background: var(--surface); color: var(--text); padding: 10px 14px; font: 700 12px var(--mono); letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; }
+.market-chip:hover { border-color: var(--text); }
+.market-chip[aria-pressed="true"] { background: var(--p-lime); border-color: var(--p-lime); color: var(--action-ink); }
+.registry-grid article:first-child { grid-column: span 2; }
+.registry-grid article:first-child::before { min-height: 140px; font-size: 52px; }
+.registry-grid article[data-kind="template"]::before { background: var(--p-lime); color: var(--action-ink); }
+.registry-grid article[data-kind="console"]::before { background: var(--p-stage); }
+.registry-grid article[data-kind="game"]::before { background: var(--p-line); }
+.registry-grid article[data-kind="controller"]::before { background: var(--p-surface); }
+.registry-grid article h2, .registry-grid article p, .registry-grid article .registry-badges,
+.registry-card h2, .registry-card p, .registry-card .registry-badges { margin-left: 14px; margin-right: 14px; }
+.registry-grid article h2, .registry-card h2 { font-size: 19px; font-weight: 800; letter-spacing: -0.035em; margin-top: 14px; }
+.registry-grid article h2 + p, .registry-card p { color: var(--muted); font-size: var(--t-small); overflow-wrap: anywhere; margin-bottom: 10px; }
+.registry-grid article > button, .library-list article button, .registry-detail button {
+  justify-self: stretch;
   min-height: 32px;
+  margin-bottom: 14px;
   padding: 0 12px;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  background: color-mix(in oklab, var(--p-ink, #0d2a1c) 8%, var(--bg));
+  border: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: transparent;
   color: var(--text);
-  font: 500 13px var(--sans);
+  font: 700 13px var(--sans);
   cursor: pointer;
-  transition: background var(--m-in, 150ms) var(--ease, ease);
+  transition: background var(--m-in, 140ms) var(--ease, ease), border-color var(--m-in, 140ms) var(--ease, ease);
 }
-.registry-grid article button:hover, .library-list article button:hover, .registry-detail button:hover {
-  background: color-mix(in oklab, var(--p-ink, #0d2a1c) 14%, var(--bg));
+.registry-grid article > button:hover, .library-list article button:hover, .registry-detail button:hover {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: var(--action-ink);
 }
-.registry-grid article button.primary, .registry-detail button.primary {
+.registry-grid article > button.primary, .registry-detail button.primary {
   background: var(--action);
+  border-color: var(--action);
   color: var(--action-ink);
 }
 .registry-badges { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0; }
-.registry-badges .pill { color: var(--muted); }
-.registry-controls, .wizard-actions { display: flex; align-items: center; gap: 10px; margin: 16px 0; flex-wrap: wrap; }
+.registry-badges .pill { color: var(--status-color); }
+.registry-controls, .wizard-actions { display: flex; align-items: center; gap: 10px; margin: 20px 0; flex-wrap: wrap; }
 .registry-controls input, .registry-controls select {
   min-width: 240px;
   min-height: var(--btn-h);
-  padding: 8px 10px;
+  padding: 8px 12px;
   font: inherit;
   color: var(--text);
-  background: var(--bg);
+  background: var(--surface);
   border: 1px solid var(--line-strong);
-  border-radius: 8px;
+  border-radius: 0;
 }
-.registry-detail { max-width: 680px; gap: 12px; }
-.registry-detail h1 { font-size: var(--t-h2); }
+.registry-controls input::placeholder { color: var(--muted); }
+.registry-detail { max-width: 760px; gap: 14px; border-top: 4px solid var(--lime); border-left: 0; padding-top: 20px; }
+.registry-detail h1 { font-size: var(--t-h1); }
 .registry-detail [data-verified] { color: var(--s-running); font-size: var(--t-small); }
+[data-empty] { color: var(--muted); padding: 24px 12px; border-top: 1px solid var(--line); }
 
-/* Wizard: persistent stepper, one filled action, content on the same edges. */
+/* The local library is an index, not a storefront: hairline rows stay. */
+.library-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0 20px; border-top: 1px solid var(--line); }
+.library-list article { background: transparent; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 18px 12px; color: var(--text); display: grid; align-content: start; gap: 8px; }
+.library-list article:hover { background: var(--panel); }
+.library-list h2 { font-size: 19px; font-weight: 800; letter-spacing: -0.03em; }
+.library-list p { color: var(--muted); font-size: var(--t-small); overflow-wrap: anywhere; }
+.library-list article button { justify-self: start; margin: 0; }
+
+/* Wizard: five pixel-step labels, one object (the current step), one lime action. */
 #view-project[hidden], #view-sandboxes[hidden], .wizard-shell[hidden] { display: none !important; }
 .wizard-shell { display: block; overflow: auto; min-height: 0; }
 .wizard-shell h1 { margin: 0 0 8px; }
 .wizard-shell .lede { color: var(--muted); }
-.wizard-steps { border-bottom: 1px solid var(--line); padding: 0 0 14px; margin-bottom: 24px; }
-.wizard-steps, .wizard-steps ol { display: flex; flex-wrap: wrap; gap: 8px 20px; list-style: none; margin: 0; padding: 0; }
+.wizard-steps { border-bottom: 2px solid var(--p-ink); padding: 0 0 18px; margin-bottom: 32px; }
+.wizard-steps, .wizard-steps ol { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
 .wizard-steps li, .wizard-steps > span {
   color: var(--muted);
-  font-size: var(--t-small);
+  background: var(--surface);
+  border: 2px solid var(--line-strong);
+  padding: 10px 12px;
+  font: 700 var(--t-eyebrow) var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   white-space: nowrap;
 }
-.wizard-steps [aria-current="step"] { color: var(--action); font-weight: 500; }
-.step-number { font-family: var(--mono); margin-right: 4px; }
-.wizard-step { display: grid; gap: 8px; }
+.wizard-steps [aria-current="step"] {
+  color: var(--action-ink);
+  background: var(--lime);
+  border-color: var(--lime);
+}
+.step-number { font-family: var(--mono); color: inherit; margin-right: 5px; }
+.wizard-step { display: grid; gap: 10px; max-width: 820px; }
 .wizard-step button, .wizard-step .button { justify-self: start; }
-.wizard-step h2 { margin-top: 8px; }
+.wizard-step h2 { margin-top: 12px; }
 .wizard-step label, .controller-remap label, .settings-section label {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  margin: 6px 0;
+  gap: 7px;
+  margin: 8px 0;
   max-width: 560px;
   color: var(--muted);
-  font-size: var(--t-small);
+  font: 700 var(--t-eyebrow) var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 .wizard-shell input, .wizard-shell select, .wizard-shell textarea,
 .controller-remap select, .settings-section input, .settings-section select {
   font: inherit;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--text);
-  background: var(--bg);
-  border: 1px solid var(--line-strong);
-  border-radius: 8px;
-  padding: 8px 10px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line-strong);
+  border-radius: 0;
+  padding: 8px 2px;
   min-height: 36px;
+  text-transform: none;
+  letter-spacing: normal;
 }
 .wizard-shell input:focus-visible, .wizard-shell select:focus-visible, .wizard-shell textarea:focus-visible,
 .settings-groups button:focus-visible, .rom-drop-target:focus-visible {
@@ -100,98 +165,122 @@
 .schema-fields {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 12px;
+  gap: 16px;
   max-height: 50vh;
   overflow: auto;
   padding: 4px;
 }
+/* CTRL+C terminal frame: fixed dark field with lime text for the real manifest. */
 .manifest-preview, .wizard-step textarea, .wizard-shell pre {
   display: block;
   white-space: pre-wrap;
   overflow: auto;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 14px;
-  background: var(--panel);
-  color: var(--text);
-  font: 13px/1.55 var(--mono);
+  border: 1px solid var(--line-strong);
+  border-radius: 0;
+  padding: 16px;
+  background: var(--terminal-bg);
+  color: var(--terminal-ink);
+  font: 13px/1.6 var(--mono);
   width: 100%;
   max-width: 900px;
   box-sizing: border-box;
 }
-.field-error { color: var(--s-error); font-size: var(--t-small); overflow-wrap: anywhere; }
+.field-error { color: var(--s-error); font-size: var(--t-small); overflow-wrap: anywhere; white-space: pre-wrap; }
 
 /* The action row sits at the foot of the wizard without a contrasting band. */
 .wizard-actions {
   position: sticky;
   bottom: 0;
   gap: 8px;
-  margin: 24px 0 0;
-  padding: 12px 0 4px;
+  margin: 32px 0 0;
+  padding: 14px 0 4px;
   border-top: 1px solid var(--line);
   background: var(--bg);
 }
 
-/* Settings: two columns on one ground, grouped navigation on the left. */
+/* Settings: eyebrow navigation on one ground, active group is the object. */
 .settings-layout {
   display: grid;
-  grid-template-columns: minmax(150px, 210px) minmax(0, 1fr);
-  gap: 24px;
-  max-width: 1000px;
-  margin-top: 20px;
+  grid-template-columns: minmax(180px, 230px) minmax(0, 1fr);
+  gap: 32px;
+  max-width: 1080px;
+  margin-top: 24px;
 }
-.settings-groups { display: flex; flex-direction: column; gap: 2px; }
+.settings-groups { display: flex; flex-direction: column; gap: 6px; }
 .settings-groups button {
   text-align: left;
   color: var(--muted);
-  background: transparent;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  padding: 9px 12px;
-  font: 500 13px var(--sans);
+  background: var(--surface);
+  border: 2px solid var(--line-strong);
+  border-radius: 0;
+  padding: 12px 14px;
+  font: 700 var(--t-eyebrow) var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   cursor: pointer;
 }
-.settings-groups button:hover { color: var(--text); background: var(--panel); }
+.settings-groups button:hover { color: var(--text); border-color: var(--text); background: var(--panel); }
 .settings-groups button[aria-current="page"] {
-  color: var(--action);
-  background: color-mix(in oklab, var(--action) 8%, var(--bg));
-  font-weight: 500;
+  color: var(--action-ink);
+  border-color: var(--lime);
+  background: var(--lime);
 }
-.settings-section { border-left: 1px solid var(--line); padding: 0 0 24px 24px; min-width: 0; }
-.settings-section h2 { margin-bottom: 16px; }
-.settings-section form { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-.settings-section input[type="checkbox"] { align-self: flex-start; min-width: 18px; min-height: 18px; accent-color: var(--action); }
-.settings-actions { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; padding-top: 10px; }
+.settings-section { border: 2px solid var(--line-strong); border-top: 6px solid var(--lime); padding: 20px; background: var(--surface); min-width: 0; }
+.settings-section h2 { margin-bottom: 20px; }
+.settings-section form { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.settings-section input[type="checkbox"] { align-self: flex-start; min-width: 18px; min-height: 18px; border: 0; padding: 0; accent-color: var(--action); }
+.settings-actions { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; padding-top: 14px; border-top: 1px solid var(--line); }
 .settings-actions [role="status"] { color: var(--muted); font-size: var(--t-small); }
 
 /* ROM source: a real drop affordance, tinted only when it is used. */
 .rom-drop-target {
   border: 1px dashed var(--line-strong);
-  border-radius: var(--radius);
-  padding: 28px 22px;
-  margin: 16px 0;
+  border-radius: 0;
+  padding: 40px 24px;
+  margin: 20px 0;
   color: var(--muted);
   max-width: 560px;
   text-align: center;
   cursor: pointer;
-  transition: background var(--m-in, 150ms) var(--ease, ease);
+  transition: background var(--m-in, 140ms) var(--ease, ease);
 }
-.rom-drop-target:hover { background: var(--panel); color: var(--text); }
+.rom-drop-target:hover { background: var(--stage); color: var(--text); }
 .rom-drop-target.is-dragging {
-  outline: 2px solid var(--action);
+  outline: 2px solid var(--red);
   outline-offset: 2px;
   color: var(--text);
-  background: color-mix(in oklab, var(--action) 8%, var(--bg));
+  background: var(--stage);
 }
 
+/* Pixel-pastel studio stage for the one object on the controllers screen. */
+.controller-layout {
+  background: var(--stage);
+  border: 2px solid var(--p-lime);
+  border-radius: 0;
+  padding: 36px 24px;
+  display: grid;
+  place-items: center;
+  max-width: 900px;
+}
 .controller-layout svg { max-width: 100%; height: auto; }
-.controller-remap { display: grid; gap: 4px; max-width: 560px; margin-top: 16px; }
+.controller-remap { display: grid; gap: 4px; max-width: 560px; margin-top: 24px; }
+
+/* The registry search and kind control are storefront fields, not form rows. */
+.wizard-shell .registry-controls input, .wizard-shell .registry-controls select {
+  background: var(--surface);
+  border: 2px solid var(--line-strong);
+  border-bottom-color: var(--p-ink);
+  border-radius: 0;
+  min-height: 44px;
+  padding: 8px 12px;
+}
 
 @media (max-width: 720px) {
   .settings-layout { grid-template-columns: 1fr; gap: 12px; }
   .settings-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
-  .settings-section { border-left: 0; border-top: 1px solid var(--line); padding: 18px 0; }
+  .settings-section { border-top: 6px solid var(--lime); padding: 18px; }
   .wizard-steps { flex-wrap: wrap; }
   .registry-controls { flex-wrap: wrap; }
   .registry-controls input { min-width: 0; flex: 1; }
+  .controller-layout { padding: 22px 12px; }
 }

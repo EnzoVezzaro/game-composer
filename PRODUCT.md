@@ -29,7 +29,8 @@ Real Kiri sandboxes, local ROM files chosen from the user's computer, Docker-sty
 - Wizard covers the manifest schema, accepts local ROMs by file picker and drag/drop, and writes path plus SHA-256.
 - All sandboxes overview reads live Kiri state; several instances of the same project can run at once.
 - Product name is Kitty; the cat brand asset is a binding identity commitment and must stay.
-- Current UI has a documented contrast defect: headings and labels render dark-on-dark under system-light theme.
+- The documented contrast defect (dark-on-dark headings under system-light theme) was fixed by giving each theme a whole palette; see DESIGN.md.
+- Visual direction comes from DESIGN.md, which maps three external references onto these screens. It changes no product fact, route, workflow or copy.
 
 ## Brand Commitments
 
