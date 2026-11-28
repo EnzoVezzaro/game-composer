@@ -1,58 +1,205 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><title>8-Bit Table Tennis · Game Composer</title>
-<style>body{background:#171b23;color:#fafafa;font:18px system-ui;max-width:40rem;margin:5vh auto;padding:1rem}button{font:inherit;padding:.6rem 1.3rem}#screen{height:50vh;margin:1rem 0}canvas{image-rendering:pixelated}</style>
-<h1>8-Bit Table Tennis</h1><p>Press Enter or Start to begin. Use Up/Down to move; press X or gamepad A to serve. Connect a gamepad before pressing Play, or use the keyboard.</p><button id="start">Play</button><button id="save" disabled>Save</button> <button id="load" disabled>Load save</button><div id="screen"></div><output id="status" aria-live="polite"></output><script src="/jsnes.js"></script>
-<script>
-document.querySelector('#start').onclick = async function () {
-  this.disabled = true;
-  const status = document.querySelector('#status');
-  try {
-    const response = await fetch('/rom');
-    if (!response.ok) throw Error('Cartridge unavailable');
-    const bytes = new Uint8Array(await response.arrayBuffer());
-    const romData = Array.from(bytes, b => String.fromCharCode(b)).join('');
-    const player = new jsnes.Browser({container:document.querySelector('#screen'),romData,onError:e=>status.textContent=e.message});
-    for (const action of ['save','load']) {
-      const button = document.getElementById(action);
-      button.disabled = false;
-      button.onclick = async () => {
-        try {
-          const saving = action === 'save';
-          const reply = await fetch('/checkpoint', saving ? {method:'POST', headers:{'X-Game-Composer':'checkpoint'},body:JSON.stringify(player.nes.toJSON())} : {cache:'no-store'});
-          if (!reply.ok) throw Error('Checkpoint unavailable (' + reply.status + ')');
-          if (!saving) player.nes.fromJSON(await reply.json());
-          status.textContent = saving ? 'Saved' : 'Restored';
-        } catch (error) { status.textContent = error.message; }
-      };
-    }
-    status.textContent = Array.from(navigator.getGamepads?.() || []).some(Boolean)
-      ? 'Playing · controller connected'
-      : 'Playing · connect a controller or use the keyboard';
-    const buttonMap = [
-      [0, jsnes.Controller.BUTTON_A], [1, jsnes.Controller.BUTTON_B],
-      [8, jsnes.Controller.BUTTON_SELECT], [9, jsnes.Controller.BUTTON_START],
-      [12, jsnes.Controller.BUTTON_UP], [13, jsnes.Controller.BUTTON_DOWN],
-      [14, jsnes.Controller.BUTTON_LEFT], [15, jsnes.Controller.BUTTON_RIGHT]
-    ];
-    let previous = new Set();
-    const pollController = () => {
-      const pads = navigator.getGamepads?.() || [];
-      const pad = Array.from(pads).find(Boolean);
-      const pressed = new Set();
-      if (pad) {
-        for (const [index, button] of buttonMap) {
-          if (pad.buttons[index]?.pressed) pressed.add(button);
-        }
-        if (pad.axes[0] < -0.5) pressed.add(jsnes.Controller.BUTTON_LEFT);
-        if (pad.axes[0] > 0.5) pressed.add(jsnes.Controller.BUTTON_RIGHT);
-        if (pad.axes[1] < -0.5) pressed.add(jsnes.Controller.BUTTON_UP);
-        if (pad.axes[1] > 0.5) pressed.add(jsnes.Controller.BUTTON_DOWN);
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>8-Bit Table Tennis · Game Composer</title>
+  <style>
+    :root { color-scheme: dark; font: 16px/1.5 system-ui, sans-serif; background: #10151e; color: #f5f7fb; }
+    body { box-sizing: border-box; max-width: 52rem; margin: 4vh auto; padding: 1.25rem; }
+    h1 { margin: 0 0 .25rem; }
+    p { color: #c3ccda; }
+    .controls { display: flex; flex-wrap: wrap; gap: .65rem; margin: 1rem 0; }
+    button { border: 1px solid #73839a; border-radius: .35rem; background: #202b3b; color: inherit; font: inherit; padding: .55rem 1rem; cursor: pointer; }
+    button:hover { background: #2b3b52; }
+    button:focus-visible { outline: 3px solid #75d6c1; outline-offset: 2px; }
+    #screen { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #071a21; border: 2px solid #75d6c1; image-rendering: pixelated; }
+    #status { display: block; min-height: 1.5em; margin-top: .6rem; color: #aee9dd; }
+  </style>
+</head>
+<body>
+  <h1>8-Bit Table Tennis</h1>
+  <p>Press Enter or Play to start. Use Up/Down or W/S to move, then press X or Space to serve. The paddle also works with a gamepad.</p>
+  <div class="controls">
+    <button id="start" type="button">Play</button>
+    <button id="save" type="button">Save</button>
+    <button id="load" type="button">Load save</button>
+  </div>
+  <canvas id="screen" width="640" height="360" role="img" aria-label="Playable table tennis game"></canvas>
+  <output id="status" aria-live="polite">Ready. Press Play to begin.</output>
+  <script>
+    (() => {
+      'use strict';
+      const canvas = document.querySelector('#screen');
+      const ctx = canvas.getContext('2d');
+      const status = document.querySelector('#status');
+      const input = { up: false, down: false };
+      const game = { frame: 0, started: false, served: false, playerY: 180, aiY: 180, ballX: 320, ballY: 180, vx: 0, vy: 0, score: 0 };
+      const paddleHeight = 58;
+
+      function reset() {
+        Object.assign(game, { frame: 0, started: false, served: false, playerY: 180, aiY: 180, ballX: 320, ballY: 180, vx: 0, vy: 0, score: 0 });
+        input.up = input.down = false;
+        draw();
+        status.textContent = 'Ready. Press Play to begin.';
       }
-      for (const button of pressed) if (!previous.has(button)) player.nes.buttonDown(1, button);
-      for (const button of previous) if (!pressed.has(button)) player.nes.buttonUp(1, button);
-      previous = pressed;
-      requestAnimationFrame(pollController);
-    };
-    requestAnimationFrame(pollController);
-  } catch (error) { status.textContent = error.message; this.disabled = false; }
-};
-</script></html>
+
+      function start() {
+        if (!game.started) {
+          game.started = true;
+          status.textContent = 'Playing. Move with Up/Down or W/S; press X or Space to serve.';
+        }
+      }
+
+      function serve() {
+        start();
+        if (!game.served) {
+          game.served = true;
+          game.vx = 4;
+          game.vy = game.frame % 2 ? -2 : 2;
+        }
+      }
+
+      function tick() {
+        game.frame++;
+        if (!game.started) return;
+        if (input.up) game.playerY -= 5;
+        if (input.down) game.playerY += 5;
+        game.playerY = Math.max(paddleHeight / 2, Math.min(canvas.height - paddleHeight / 2, game.playerY));
+        if (!game.served) return;
+        game.ballX += game.vx;
+        game.ballY += game.vy;
+        game.aiY += Math.sign(game.ballY - game.aiY) * Math.min(2.5, Math.abs(game.ballY - game.aiY));
+        if (game.ballY < 8 || game.ballY > canvas.height - 8) game.vy *= -1;
+        if (game.ballX < 34 && game.ballY >= game.playerY - paddleHeight / 2 && game.ballY <= game.playerY + paddleHeight / 2) game.vx = Math.abs(game.vx);
+        if (game.ballX > canvas.width - 34 && game.ballY >= game.aiY - paddleHeight / 2 && game.ballY <= game.aiY + paddleHeight / 2) game.vx = -Math.abs(game.vx);
+        if (game.ballX < 0) {
+          game.score++;
+          game.ballX = canvas.width / 2;
+          game.ballY = canvas.height / 2;
+          game.served = false;
+          game.vx = game.vy = 0;
+          status.textContent = `Point scored: ${game.score}. Press X or Space to serve again.`;
+        } else if (game.ballX > canvas.width) {
+          game.ballX = canvas.width / 2;
+          game.ballY = canvas.height / 2;
+          game.served = false;
+          game.vx = game.vy = 0;
+          status.textContent = `Point lost. Score: ${game.score}. Press X or Space to serve again.`;
+        }
+      }
+
+      function draw() {
+        ctx.fillStyle = '#071a21';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.strokeStyle = '#28515a';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([8, 9]);
+        ctx.beginPath();
+        ctx.moveTo(canvas.width / 2, 0);
+        ctx.lineTo(canvas.width / 2, canvas.height);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#75d6c1';
+        ctx.fillRect(22, game.playerY - paddleHeight / 2, 10, paddleHeight);
+        ctx.fillRect(canvas.width - 32, game.aiY - paddleHeight / 2, 10, paddleHeight);
+        ctx.fillRect(game.ballX - 6, game.ballY - 6, 12, 12);
+        ctx.font = '20px monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(String(game.score), canvas.width / 2, 28);
+      }
+
+      function frame() {
+        if (!window.__gameComposerInput.manual) tick();
+        draw();
+        requestAnimationFrame(frame);
+      }
+
+      function setInput(action, pressed = true, manual = true) {
+        if (!['up', 'down'].includes(action)) throw new Error(`Unsupported input: ${action}`);
+        if (manual) window.__gameComposerInput.manual = true;
+        input[action] = Boolean(pressed);
+        if (pressed) start();
+      }
+
+      // Automation can freeze wall-clock updates and advance an exact number of frames.
+      window.__gameComposerInput = {
+        manual: false,
+        input: setInput,
+        press(action) {
+          this.manual = true;
+          if (action === 'start') return start();
+          if (action === 'serve') return serve();
+          setInput(action, true);
+        },
+        release(action) { setInput(action, false); },
+        step(frames = 1) {
+          if (!Number.isInteger(frames) || frames < 0 || frames > 10000) throw new RangeError('frames must be an integer from 0 to 10000');
+          this.manual = true;
+          for (let i = 0; i < frames; i++) tick();
+          draw();
+          return this.snapshot();
+        },
+        reset,
+        snapshot() { return { ...game, input: { ...input } }; }
+      };
+
+      document.querySelector('#start').addEventListener('click', start);
+      window.addEventListener('keydown', event => {
+        const key = event.key.toLowerCase();
+        if (['arrowup', 'arrowdown', ' ', 'enter'].includes(key)) event.preventDefault();
+        if (key === 'arrowup' || key === 'w') setInput('up', true, false);
+        else if (key === 'arrowdown' || key === 's') setInput('down', true, false);
+        else if (key === ' ' || key === 'x') serve();
+        else if (key === 'enter') start();
+      });
+      window.addEventListener('keyup', event => {
+        const key = event.key.toLowerCase();
+        if (key === 'arrowup' || key === 'w') setInput('up', false, false);
+        else if (key === 'arrowdown' || key === 's') setInput('down', false, false);
+      });
+
+      // Controller polling is kept outside the deterministic hook; tests can use the hook directly.
+      function pollGamepad() {
+        const pad = Array.from(navigator.getGamepads?.() || []).find(Boolean);
+        if (pad) {
+          input.up = Boolean(pad.buttons[12]?.pressed || pad.axes[1] < -0.5);
+          input.down = Boolean(pad.buttons[13]?.pressed || pad.axes[1] > 0.5);
+          if (pad.buttons[0]?.pressed && !gamepadButtons.a) serve();
+          if (pad.buttons[9]?.pressed && !gamepadButtons.start) start();
+          gamepadButtons.a = Boolean(pad.buttons[0]?.pressed);
+          gamepadButtons.start = Boolean(pad.buttons[9]?.pressed);
+        } else {
+          input.up = input.down = false;
+          gamepadButtons.a = gamepadButtons.start = false;
+        }
+        requestAnimationFrame(pollGamepad);
+      }
+
+      const gamepadButtons = { a: false, start: false };
+
+      document.querySelector('#save').addEventListener('click', async () => {
+        try {
+          const reply = await fetch('/checkpoint', { method: 'POST', headers: { 'X-Game-Composer': 'checkpoint' }, body: JSON.stringify(game) });
+          if (!reply.ok) throw new Error(`Checkpoint unavailable (${reply.status})`);
+          status.textContent = 'Saved';
+        } catch (error) { status.textContent = error.message; }
+      });
+      document.querySelector('#load').addEventListener('click', async () => {
+        try {
+          const reply = await fetch('/checkpoint', { cache: 'no-store' });
+          if (!reply.ok) throw new Error(`Checkpoint unavailable (${reply.status})`);
+          const state = await reply.json();
+          for (const key of Object.keys(game)) if (key in state) game[key] = state[key];
+          draw();
+          status.textContent = 'Restored';
+        } catch (error) { status.textContent = error.message; }
+      });
+
+      draw();
+      requestAnimationFrame(frame);
+      requestAnimationFrame(pollGamepad);
+    })();
+  </script>
+</body>
+</html>
