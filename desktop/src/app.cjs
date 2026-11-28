@@ -71,7 +71,9 @@ function boot(overrides = {}) {
     }
     handlers = createDesktopHandlers({
       ipcMain, dialog, shell, repositoryRoot, userDataPath: app.getPath('userData'),
-      appInfo: { name: PRODUCT_NAME, version: app.getVersion(), electron: process.versions.electron, chrome: process.versions.chrome, packaged: app.isPackaged },
+      // Unpackaged runs (electron . / scripts) report Electron's own version from
+      // app.getVersion(); main.cjs reads desktop/package.json instead.
+      appInfo: { name: PRODUCT_NAME, version: app.isPackaged ? app.getVersion() : '', electron: process.versions.electron, chrome: process.versions.chrome, packaged: app.isPackaged },
       // Settings > Menu bar applies at once: same key the app menu toggles.
       onSettingsChange: (saved) => applyMenuBar(Boolean(saved?.showInMenuBar)),
       ...overrides,
