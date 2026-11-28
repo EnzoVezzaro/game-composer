@@ -44,3 +44,27 @@ The older `examples/snes/EVIDENCE.md` recorded revision `321e188…` and describ
 ## Repository integration after the evidence snapshot
 
 The preceding “no merge” statement describes the evidence-capture window, before the worker closed its task. The worker then committed the report and run artifacts as `beaddd573ae952bcd65865285c723f33877ea0d2`. That commit was merged into `main` and pushed as `e0a4ef158327b1a5014e639a12e8116e18bfd3e9`; `origin/main` was verified at the same SHA. No deployment or Kiri restart was performed.
+
+## Current closeout verification — 2026-11-28 (`7adbc6e`)
+
+This follow-up records the current repository and runtime checks. It supersedes the earlier `642f772` “current main” reference above for repository state, while preserving that section as the historical SNES R1 integration snapshot.
+
+### Product-path and platform verdicts
+
+- `main` and `origin/main` were both `7adbc6ed40f664e31179e05bcfb79ab3d35f9ff2` at verification. Three local worker refs had no net unmerged file content: the desktop lifecycle evidence and PS3 guest adjudication match files already in `main`; the evidence matrix in `main` is a newer historical-snapshot revision than its old worker ref.
+- The Config B NES real-game report is a **narrow host-local PASS** only: it exercises the shipped player with a real pinned NES game on a localhost browser. It is explicitly **not** a Kiri product-path PASS.
+- The latest SNES real-game input-sequence report is **INCONCLUSIVE**: two fresh browser sessions produced a recognisable initial frame, then a blank two-colour canvas after input. It is host-local fallback evidence, not a Kiri run.
+- A bounded real `gamecompose up` attempt using an isolated copy of the URL-based NES example timed out after 180.009 seconds, with no CLI output and no new container in `kiri ps`. The existing test containers remained present. This attempt does not localize the daemon fault or prove a successful Kiri lifecycle.
+- The controlled Kiri builder diagnostic is **INCONCLUSIVE**; it did not identify a root cause. No daemon restart or further container-create retry was performed.
+- PS3 remains **BLOCKED**: no PS3 emulator/adapter or required supplied system/game assets are available. The current runtime admits Linux guests only; Windows, macOS, and SteamOS manifest labels do not establish runnable guests. Host compatibility and guest OS support are separate.
+
+### Local verification results
+
+| Surface | Result | Boundary |
+|---|---|---|
+| Python | `19 passed, 6 subtests passed` when excluding `tests/url-source/test_url_source.py` | A full pytest collection attempt imports that script-style URL-source self-check, which calls `sys.exit()` at module import. Its own self-check reported `12/12` checks passed; pytest collection did not complete. |
+| SDK | Build, typecheck, and `7/7` tests passed | Contract tests; not a live Kiri run. |
+| Desktop | Syntax check and `5/5` tests passed with the project Python dependencies configured | Bridge/API tests; not a live desktop UI or playable Kiri session. |
+| Web player | NES host-local input-correlated evidence is documented; SNES is INCONCLUSIVE | Neither result completes the Kiri `up` path. |
+
+**Closeout:** documentation and local SDK/desktop/Python checks are on synchronized `main`, but the requested full end-to-end run is not complete. The external Kiri container-create hang is the current execution gate; no PS3 or non-Linux guest PASS exists. No deployment or Kiri daemon restart was performed.
