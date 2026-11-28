@@ -1,0 +1,4 @@
+gate: checking landing/index.html (software); this takes a few minutes on a CPU Chrome
+gate: no open FAIL
+  20 WARN (not blocking), first: cut-text div.ui-win__main > ul.ui-win__rows > li.; cut-text div.ui.ui-files > ul.ui-files__grid > li; cut-text ul.ui-notify__list > li.ui-note > span.u; card-layout section#wizard > div.wrap > div.grid "1 ; same-action section#wizard > div.wrap > p.t-small > 
+GATE: PASS
