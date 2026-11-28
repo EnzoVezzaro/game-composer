@@ -1,3 +1,41 @@
+# Game Compose manifest v0.1 — SUPERSEDED DRAFT
+
+**Status: SUPERSEDED / historical. Do not implement from this document.** The authoritative, implemented contract is [`game-compose.schema.json`](game-compose.schema.json) (`apiVersion: gamecomposer.dev/v0.2`) as described in [`docs/GAMECOMPOSER-SPEC.md`](../docs/GAMECOMPOSER-SPEC.md). This file is retained only to record the design lineage of item 159. Every capability below is a **target proposal**; nothing here is evidence of an implemented feature or of playability.
+
+> **No playability claim.** There is no launch → input → display E2E pass record for any emulator/game pair. Facts not established by a reviewed artifact are **UNKNOWN**. The implemented behavior is summarized in the reconciliation table below and in the authoritative spec.
+
+## Reconciliation with the implemented v0.2 manifest and SDK
+
+The shipped `gamecomposer.yml` and both example manifests use `apiVersion: gamecomposer.dev/v0.2` with a `services` mapping. The Python loader (`gamecomposer/core.py`) validates them against the authoritative schema; `gamecomposer/runtime.py` implements the Kiri lifecycle. The differences below are intentional and are **not** to be read as defects in the implementation.
+
+| Concept in this v0.1 draft | Implemented v0.2 contract | Status |
+| --- | --- | --- |
+| `apiVersion: gamecompose.dev/v0.1` | `apiVersion: gamecomposer.dev/v0.2` (schema `const`) | `EVIDENCED` (schema) |
+| `runtime.engine`: `auto` / `kiri` / `docker` / `podman`; "runtime-neutral" | `runtime.engine: kiri` only; no extra keys | `EVIDENCED` (schema, `gamecomposer.yml`) |
+| File `game-compose.yaml`; JSON valid after YAML parsing | `gamecomposer.yml` default; `.json` parsed with `json.loads`, other suffixes via YAML | `EVIDENCED` (`cli.py`, `core.py`) |
+| One `services` mapping of sessions | Same shape retained; 1–64 entries, keys `^[a-z][a-z0-9_-]{0,62}$` | `EVIDENCED` (schema) |
+| `depends_on` acyclic, topological start / reverse stop | Implemented (`order`, `_names`, `_dependents_outside`) | `EVIDENCED` (`core.py`, `runtime.py`) |
+| `console`: `platform`, `model`, `generation`, `systemAssets` | `platform` (required), `model` (optional); `generation` / `systemAssets` rejected | `EVIDENCED` (schema `additionalProperties: false`) |
+| `environment`: OCI image, command, args, workingDir, env, no guest OS | `os` (enum), `distribution`, exactly one of `image` / `build`, `command`, `args`, `workingDir`, `env`. Only `os: linux` launches | `EVIDENCED` (schema, `_capability_check`) |
+| `emulator`: `executable` + `args` (no source) | `source` (`path` or `url`+`sha256`), `executable`, `args` | `EVIDENCED` (schema) |
+| `game`: `title`, `assets[]` with `license`, optional `platform` | `title`, `source`, optional `platform`; no `assets` / `license` field | `EVIDENCED` (schema) |
+| Operator-supplied assets; never fetch ROMs during `up` | HTTPS URL sources with required SHA-256 are downloaded and verified during `up`; local paths also supported | `EVIDENCED` (`_source_path`) |
+| `controls`: gamepads + logical mapping | Same shape; gamepads > 0 without browser output fails preflight | `EVIDENCED` (schema, `_capability_check`) |
+| `resources`: CPU / memory limits | `cpus`, `memory`; passed to Kiri, enforcement `UNKNOWN` | `EVIDENCED` (code) / `UNKNOWN` (enforcement) |
+| `storage`: saves + writable | Same; overlap rejected, mounted at `/gamecomposer/{saves,user}` | `EVIDENCED` (`_ensure_dirs`) |
+| `network`: `none` baseline, `allow` with allowlist | `mode: none` or `bridge` only; no `allow` / allowlist | `EVIDENCED` (schema) |
+| `outputs`: `local`, `browser-local`, `web-stream` | `video` / `audio`: `browser-local` or `none`; optional `port`. No `web-stream` | `EVIDENCED` (schema) |
+| `outputs.web-stream` capability-gated remote streaming | Not represented in v0.2; native remote streaming is **not implemented** | `UNKNOWN` / out of scope |
+| Capability list (`oci.run`, `input.gamepad`, `output.*.web-stream`, …) | `RuntimeAdapter.capabilities()` declared but not consulted by the Kiri adapter; no endpoint | `UNKNOWN` (target only) |
+| CLI `game-compose config/up/ps/logs/stop/down` | CLI `gamecompose` (alias `game-compose`) with `config`, `up`, `ps`, `status`, `logs`, `stop`, `down` | `EVIDENCED` (`cli.py`, `pyproject.toml`) |
+| Unknown fields are validation errors | Enforced by schema `additionalProperties: false` in Python; TS parser preserves them | `EVIDENCED` / `UNKNOWN` (TS) |
+
+The v0.1 example and prose below remain as a **historical record only** and are not the contract to implement.
+
+---
+
+*(Original v0.1 draft text follows, unmodified and superseded.)*
+
 # Game Compose manifest v0.1
 
 **Status: Draft proposal.** This is a target contract, not an implemented feature. Unsupported fields or capabilities must fail explicitly; adapters must not silently ignore them.
