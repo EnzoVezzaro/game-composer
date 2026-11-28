@@ -214,6 +214,26 @@ function createDesktopHandlers({
     return true;
   });
 
+  // Tray actions identify one Kiri-listed manifest, instance and service.
+  // Load the manifest before dispatch so the shared SDK lifecycle keeps its
+  // normal validation, dependency handling and stop grace period.
+  async function trayLifecycle(request) {
+    const operation = request?.operation;
+    if (!['stop', 'down', 'logs'].includes(operation)) throw new Error('Unsupported tray lifecycle action.');
+    const configPath = request?.configPath;
+    const instance = request?.instance;
+    const service = request?.service;
+    if (typeof configPath !== 'string' || !knownManifests.has(configPath)) throw new Error('The sandbox is no longer in Kiri. Refresh the tray and try again.');
+    if (typeof instance !== 'string' || !INSTANCE_ID.test(instance)) throw new Error('Invalid sandbox instance.');
+    if (typeof service !== 'string' || !/^[a-z][a-z0-9_-]{0,31}$/i.test(service)) throw new Error('Invalid sandbox service.');
+    await loadProject(configPath, originFor(configPath));
+    const { createGameComposerClient } = await loadSdk();
+    const client = createGameComposerClient(await transportFor(timeoutMs));
+    const project = projects.get(configPath);
+    if (!project.services.has(service)) throw new Error('The sandbox service is not in its project manifest.');
+    return client[operation]({ configPath, projectDirectory: path.dirname(configPath), instance, services: [service], timeoutMs });
+  }
+
   // One key per window + project + instance + operation + services, so
   // requests for different sandboxes never cancel or replace each other.
   const requestKey = (event, configPath, instance, operation, services) => [
@@ -303,6 +323,7 @@ function createDesktopHandlers({
   });
 
   return {
+    trayLifecycle,
     abortAll() {
       for (const controller of active.values()) controller.abort(new Error('The desktop window closed.'));
       active.clear();

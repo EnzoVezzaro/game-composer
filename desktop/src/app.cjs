@@ -1,14 +1,37 @@
 // Electron entry point. Kept separate from main.cjs because Electron does not
 // set require.main, so a `require.main === module` guard never opens a window.
 const path = require('node:path');
-const { app, BrowserWindow, dialog, ipcMain, shell, nativeImage } = require('electron');
-const { createDesktopHandlers } = require('./main.cjs');
+const { app, BrowserWindow, dialog, ipcMain, shell, nativeImage, Tray, Menu } = require('electron');
+const { createDesktopHandlers, isLoopbackUrl } = require('./main.cjs');
+const { createInsight } = require('./insight.cjs');
+const { createTrayController } = require('./tray.cjs');
+const { createSettingsStore } = require('./settings.cjs');
 
 const repositoryRoot = path.resolve(__dirname, '../..');
 const ICON_PATH = path.join(__dirname, '..', 'assets', 'brand', 'png', 'icon-512.png');
 
 function boot(overrides = {}) {
   let handlers;
+  let mainWindow = null;
+  let tray = null;
+  let settings = null;
+  let pendingNavigation = null;
+
+  function showWindow(navigation = null) {
+    let created = false;
+    if (!mainWindow || mainWindow.isDestroyed()) {
+      pendingNavigation = navigation;
+      mainWindow = createWindow();
+      created = true;
+    }
+    if (navigation && !created) {
+      if (mainWindow.webContents.isLoadingMainFrame()) pendingNavigation = navigation;
+      else mainWindow.webContents.send('tray:navigate', navigation);
+    }
+    if (mainWindow.isMinimized()) mainWindow.restore();
+    mainWindow.show();
+    mainWindow.focus();
+  }
 
   function createWindow() {
     const window = new BrowserWindow({
@@ -29,7 +52,13 @@ function boot(overrides = {}) {
     // Links never navigate the app window; loopback player URLs go through sandbox:openUrl.
     window.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
     window.webContents.on('will-navigate', (event) => event.preventDefault());
-    window.once('closed', () => handlers?.abortAll());
+    mainWindow = window;
+    window.once('closed', () => { if (mainWindow === window) mainWindow = null; handlers?.abortAll(); });
+    window.webContents.once('did-finish-load', () => {
+      if (!pendingNavigation || mainWindow !== window) return;
+      window.webContents.send('tray:navigate', pendingNavigation);
+      pendingNavigation = null;
+    });
     window.loadFile(path.join(__dirname, 'index.html'));
     return window;
   }
@@ -42,6 +71,48 @@ function boot(overrides = {}) {
     handlers = createDesktopHandlers({ ipcMain, dialog, shell, repositoryRoot, ...overrides });
     const window = createWindow();
     overrides.onWindow?.(window);
+    settings = createSettingsStore({ directory: app.getPath('userData'), onError: (error) => console.error(error) });
+    const preference = settings.get();
+    const toggle = () => ({
+      label: 'Show in Menu Bar',
+      type: 'checkbox',
+      checked: settings.get().showInMenuBar,
+      click: (item) => {
+        settings.set({ showInMenuBar: item.checked });
+        if (item.checked && !tray) tray = createTray();
+        tray?.setEnabled(item.checked);
+        if (!item.checked) tray = null;
+      },
+    });
+    const menuTemplate = [
+      { label: 'Game Composer', submenu: [
+        { label: 'About Game Composer', role: 'about' },
+        { type: 'separator' },
+        toggle(),
+        { type: 'separator' },
+        { label: 'Quit Game Composer', role: 'quit' },
+      ] },
+    ];
+    Menu.setApplicationMenu(Menu.buildFromTemplate(menuTemplate));
+    function createTray() {
+      const controller = createTrayController({
+        Tray, Menu, nativeImage, insight: createInsight(),
+        actions: {
+          openApp: () => showWindow(),
+          newSandbox: () => showWindow({ kind: 'newSandbox' }),
+          openPlayer: async (url) => { if (isLoopbackUrl(url)) await shell.openExternal(url); },
+          showInApp: (sandbox) => showWindow({ kind: 'sandbox', manifest: sandbox.manifest, instance: sandbox.instance, service: sandbox.service }),
+          showLogs: (sandbox) => showWindow({ kind: 'logs', manifest: sandbox.manifest, instance: sandbox.instance, service: sandbox.service }),
+          stop: (sandbox) => handlers.trayLifecycle({ operation: 'stop', configPath: sandbox.manifest, instance: sandbox.instance || '1', service: sandbox.service }),
+          down: (sandbox) => handlers.trayLifecycle({ operation: 'down', configPath: sandbox.manifest, instance: sandbox.instance || '1', service: sandbox.service }),
+          quit: () => app.quit(),
+        },
+        onError: (error) => console.error(error),
+      });
+      controller.start();
+      return controller;
+    }
+    if (preference.showInMenuBar) tray = createTray();
     app.on('activate', () => {
       if (BrowserWindow.getAllWindows().length === 0) createWindow();
     });
@@ -50,6 +121,7 @@ function boot(overrides = {}) {
     handlers?.abortAll();
     if (process.platform !== 'darwin') app.quit();
   });
+  app.on('before-quit', () => { tray?.stop(); tray = null; });
 }
 
 module.exports = { boot, repositoryRoot };
