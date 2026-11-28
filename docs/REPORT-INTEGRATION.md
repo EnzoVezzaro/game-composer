@@ -40,3 +40,7 @@ The older `examples/snes/EVIDENCE.md` recorded revision `321e188…` and describ
 4. **Un-exercised player surfaces.** Gamepad passthrough, audible audio, save/load, reconnect/blur behaviour, latency, console/headless parity and the full `docs/PLAYER-UX.md` §10 error taxonomy.
 5. **Platform gaps.** Only the browser-local Linux-container target in `examples/snes/gamecomposer.yml` was considered. Windows, macOS, SteamOS and PS3 remain unsupported/unverified; no claim is made for them.
 6. **No production action.** No push, merge, deploy, spend, change to 8788, or change to any other agent's container was performed.
+
+## Repository integration after the evidence snapshot
+
+The preceding “no merge” statement describes the evidence-capture window, before the worker closed its task. The worker then committed the report and run artifacts as `beaddd573ae952bcd65865285c723f33877ea0d2`. That commit was merged into `main` and pushed as `e0a4ef158327b1a5014e639a12e8116e18bfd3e9`; `origin/main` was verified at the same SHA. No deployment or Kiri restart was performed.
