@@ -33,6 +33,10 @@ def run_project(
     path: str | Path,
     action: str = "config",
     services: Iterable[str] = (),
+    instance: str | None = None,
+    new_instance: bool = False,
 ) -> str:
     """Use the same validation and runtime path as the CLI and desktop app."""
+    if instance or new_instance:
+        return execute(path, action, services, instance=instance, new_instance=new_instance)
     return execute(path, action, services)

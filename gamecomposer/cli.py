@@ -93,16 +93,52 @@ def _report_up_failure(stage: str, elapsed: float, exc: BaseException) -> None:
     )
 
 
+def _format_listing(listing: str) -> str:
+    """Table of every instance, like `docker ps -a` for Game Composer."""
+    import json
+
+    rows = json.loads(listing)
+    if not rows:
+        return "no Game Composer instances"
+    header = ("PROJECT", "INSTANCE", "SERVICE", "STATE", "URL", "CONTAINER")
+    table = [header] + [
+        (r.get("name") or r.get("template") or r["project"], r["instance"], r["service"],
+         r["state"], r.get("url") or "-", r["container"])
+        for r in rows
+    ]
+    widths = [max(len(str(row[i])) for row in table) for i in range(len(header))]
+    return "\n".join("  ".join(str(cell).ljust(widths[i]) for i, cell in enumerate(row)).rstrip() for row in table)
+
+
 def main():
     parser = argparse.ArgumentParser(prog="gamecompose")
     parser.add_argument("--file", "-f", default="gamecomposer.yml")
     parser.add_argument("--no-open", action="store_true", help="do not open the local player after up")
-    parser.add_argument("action", choices=("config", "up", "ps", "status", "logs", "stop", "down"))
+    parser.add_argument(
+        "--instance", "-i", default=None,
+        help="instance id to act on (default 1); each instance is an independent copy of the project",
+    )
+    parser.add_argument(
+        "--new", action="store_true", dest="new_instance",
+        help="with up: start another independent instance and print its id",
+    )
+    parser.add_argument("--json", action="store_true", help="with ls: print JSON instead of a table")
+    parser.add_argument("action", choices=("config", "up", "ps", "status", "logs", "stop", "down", "ls"))
     parser.add_argument("services", nargs="*")
     args = parser.parse_args()
     started = time.monotonic()
     try:
-        result = execute(args.file, args.action, args.services)
+        if args.new_instance and args.action != "up":
+            raise ValueError("--new only applies to up")
+        if args.action == "ls":
+            listing = execute(None, "ls")
+            print(listing if args.json else _format_listing(listing))
+            return 0
+        if args.instance or args.new_instance:
+            result = execute(args.file, args.action, args.services,
+                             instance=args.instance, new_instance=args.new_instance)
+        else:
+            result = execute(args.file, args.action, args.services)
         print(result)
         if args.action == "up" and not args.no_open:
             url = _local_player_url(result)
