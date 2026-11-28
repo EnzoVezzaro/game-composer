@@ -1,0 +1,103 @@
+consistency  /Users/mac/orca/workspaces/game-composer/gc-landing/landing/index.html
+
+390x844  10 screens  3 FAIL  11 WARN
+  WARN nav             header.nav.nav--centre > div.wrap.nav__bar > button.nav__toggle
+       the nav is lopsided: its last item ends 13px inside the content's edge (366px), while its first starts on the other edge  [390-01-nav.jpg]
+       fix: start the nav's first item and end its last on the content's two edges
+  WARN same-action     section#wizard > div.wrap > p.t-small > a.link  "Read the docs"
+       "Read the docs" is a button in one place and a text link in another: one action in two looks  [390-06-same-action.jpg]
+       fix: show one action one way: the same button wherever it repeats, or a text link everywhere
+  WARN copy-headings   div.wrap > div.grid > article.card.card--row:nth-of-type(1) > h3  "Choose a source"
+       "Choose a source" names no product, part, place or section (the one brand line a page may have)  [390-02-copy-headings.jpg]
+       fix: name the thing in every heading: the product, a part, the place or a section noun
+  WARN text-contrast   pre.ui-code__pre > code > span.ui-code__ln:nth-of-type(18) > span.k  "storage:"
+       12 lines of text in drawn mocks read under 4.5:1 (5 colour pairs), the worst "storage:" in #16181a on #161c1a at 1.03:1  [390-03-text-contrast.jpg]
+       fix: lift the mocks' muted text (labels, meta, initials) to 4.5:1 on their own panel, or set it larger
+  WARN section-gaps    section#wizard / section#sandboxes
+       202px between these sections, +43% against the median 141px  [390-07-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN section-gaps    section#sandboxes / section#evidence
+       uneven space at the edge of a band: 47px outside its edge, 101px inside it (the space on either side of a change of ground reads as one gap only when the two match)  [390-08-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN nav-labels      div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(2) > a.nav__link  "Wizard"
+       "Wizard" opens a section headed "Create a sandbox"
+       fix: name each nav link after the heading of the section it opens
+  WARN fade-cut        div.ui-win__main > ul.ui-win__rows > li.ui-win__row:nth-of-type(5) > span.ui-win__sub  "1 cpu"
+       a line of div.ui.ui-panel fades out under its edge ("1 cpu"): drawn at a fraction of #5c625c on #ffffff, half-erased  [390-09-fade-cut.jpg]
+       fix: fit the mock's rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased
+  WARN grounds         section#wizard > div.wrap > div.grid > article.card.card--row:nth-of-type(3)  "3 Review and create Review the parsed ma"
+       4 flat grounds across the page (#161c1a section x5, #1f2725 band, #e3e2da section, #cdd6c6 footer): three at most (the base, a surface, an inverse)  [390-04-grounds.jpg]
+       fix: three flat grounds at most (the base, one surface, one inverse): lay the other bands on one of them
+  WARN hover           header.nav.nav--centre > div.wrap.nav__bar > button.nav__toggle
+       the nav link ("") looks the same hovered as at rest, while the filled button, text link answer  [390-05-hover.jpg]
+       fix: give buttons and links a small answer to the pointer (the motion layer: a fill change, a drawn underline, an arrow that moves)
+  WARN empty-area      footer#contact  "Get Kitty"
+       48% of the section is empty: 368px of empty rows between its content, in its 768px of rows (WARN over 35%, FAIL over 50%)  [390-10-empty-area.jpg]
+       fix: fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)
+  FAIL section-height  footer#contact  "Get KittyOpen source under MIT. Third-pa"
+       the section's content does not fit it: its lowest content ends 814px below its top, past 796px (the section less 48px of bottom padding) (SR-2)  [390-rhythm-01-section-height.jpg]
+       fix: fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups
+  FAIL one-section     section#wizard > div.wrap > div.grid > article.card.card--row:nth-of-type(1)  "1 Choose a source Select a local ROM fil"
+       a band: a box 88% of the section wide on a ground of its own that holds the heading or the intro: the section's own ground is the band (SR-4)  [390-rhythm-02-one-section.jpg]
+       fix: put every block of <main> in a <section>, and give a band its own section instead of a ground inside one
+  FAIL container-edges div.wrap > div.grid > article.card.card--row:nth-of-type(1) > h3  "Choose a source"
+       6 text blocks start on a left line at x 45, 21px from the container's left: text starts on the container's left, or on one split line (x 177, 207, 238) (also "Select a local ROM file or a pin", "Check the manifest", "The manifest declares the emulat") (SR-6)  [390-rhythm-03-container-edges.jpg]
+       fix: start the text on the container's left, or on the one split line every split shares
+  (probe error) rhythm: row and card status read at 390px: no desktop read earlier in this run (run 1440 before 390 in one run to judge rows and cards as at the desktop)
+
+first screen at 1280, 1152, 1024, 896, 768  0 FAIL  0 WARN
+
+the page at 320x640, walked for what runs past the screen's edge  0 FAIL
+
+checks
+  PASS assets                 PASS shader-lint            PASS gl-fallback            
+  PASS empty-visual           PASS hero-fill              PASS flush                  
+  PASS placeholder            PASS sample-label           PASS caption                
+  PASS credit-wall            WARN nav                    PASS nav-covers             
+  PASS spill                  PASS off-viewport           PASS fold-card              
+  PASS hover-spill            PASS overlap-text           PASS collide                
+  PASS tap-size               PASS row-gap                PASS cut-text               
+  PASS fold-cut               PASS marquee                PASS scroll-linked          
+  PASS scroll-reveal          PASS pinned                 PASS loop-pause             
+  PASS reduced-motion         PASS hidden-content         PASS webgl                  
+  PASS no-visual              PASS text-only              PASS card-visual            
+  PASS hidden-visual          PASS card-family            PASS card-layout            
+  PASS nesting                PASS effect-repeat          PASS ui-fit                 
+  PASS ui-centre              PASS dark-ground            PASS button-styles          
+  PASS button-shape           WARN same-action            PASS button-picture         
+  PASS cta                    PASS pricing-tiers          PASS copy-headline          
+  PASS copy-fact              WARN copy-headings          PASS copy-buttons           
+  PASS copy-actions           PASS heading-scale          PASS stagger                
+  PASS top-stagger            PASS off-grid               PASS col-edge               
+  PASS right-edge             PASS centre-axis            PASS tilt                   
+  PASS contrast               WARN text-contrast          PASS body-size              
+  PASS busy-ground            WARN section-gaps           PASS proximity              
+  PASS hole                   PASS links                  PASS forms                  
+  PASS photo-upscale          PASS photo-set              PASS photo-credit           
+  PASS nav-family             WARN nav-labels             PASS link-styles            
+  PASS heading-align          PASS label-centre           PASS fake-button            
+  PASS stranded-action        PASS orphan                 PASS unit-break             
+  PASS tab-wrap               PASS effects-fit            WARN fade-cut               
+  PASS photo-weight           PASS copy-length            PASS nav-current            
+  PASS progress-bar           PASS photo-repeat           PASS button-contrast        
+  PASS photo-print            WARN grounds                PASS split-align            
+  PASS fact-agree             PASS fold-action            PASS action-count           
+  PASS one-screen             WARN hover                  PASS hover-move             
+  PASS product-shown          PASS same-object            PASS font-load              
+  PASS visual-caption         PASS visual-empty           PASS effect-kind            
+  PASS hero-enter             PASS moment-none            PASS street-number          
+  PASS postcode               PASS coordinates            PASS company-number         
+  PASS phone-number           PASS hero-screen            FAIL section-height         
+  PASS section-air            FAIL one-section            PASS one-heading            
+  FAIL container-edges        PASS row-lines              PASS split-pair             
+  SKIP motion-layer           SKIP count-text             SKIP loop-cycle             
+  PASS section-tile           WARN empty-area             PASS a11y-name              
+  PASS img-alt                PASS field-label            PASS heading-order          
+  PASS tabindex               PASS focus-ring             PASS focus-visible          
+  PASS focus-hidden           PASS skip-link              PASS menu-toggle            
+  PASS lang                   PASS page-meta              PASS share-meta             
+  PASS action-repeat          PASS map-link               PASS open-now               
+  PASS assumed                PASS run-on                 PASS form-fields            
+  PASS form-send              
+
+total  3 FAIL  11 WARN  (crops and report.json in /Users/mac/orca/workspaces/game-composer/gc-landing/landing/.taste-skill/consistency)

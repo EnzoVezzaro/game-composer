@@ -1,0 +1,139 @@
+# Kitty landing copy draft
+
+## Fact sheet (from README.md, docs/ and committed screenshots)
+
+- What it is: Kitty describes a game session in `gamecomposer.yml` and launches it through the local Kiri runtime. It calls `kiri`, never `docker`.
+- Who it is for: creators publishing sandboxes and developers debugging them, equally.
+- What exists: remote template catalog (10 templates); preview-before-create wizard; local ROM selection; manifest validation; live all-sandboxes overview; macOS menu bar status item.
+- Runtime scope: Linux target host and only guest OS in scope; macOS is the development host with Kiri in its VM. Windows and SteamOS hosts out of scope.
+- Evidence, scoped: two real Kiri NES runs passed CLI lifecycle and byte-exact HTTP delivery; two fresh host-local browser sessions tied a held key to a repeatable display change. Narrow input-correlated evidence, not playability.
+- SNES: Kit's Rooftop Run, MIT licensed code and CC0 game assets; 8-Bit Table Tennis from mike42. No commercial ROMs, BIOS or firmware bundled.
+- Limits to admit: no native remote streaming, no public game catalog, no cross-host scheduling; player links bind to loopback. Playability, gamepad behaviour, audio and saves are not claimed.
+- Main action: Get Kitty, to https://github.com/EnzoVezzaro/game-composer. Docs link: ../README.md.
+- Own material: cat-and-crate brand SVGs in desktop/assets/brand; real app screenshots in desktop/docs/screenshots/174.
+
+Voice: technical-dry with proof (copy-registers.md 2). Pairs: exact, not cold; sure, not loud; dry only where a limit is stated. Person: "you" for what the buyer gets, the product as subject in feature lines. Sentences: mostly 8 to 16 words, one longer one where it explains a mechanism. Humour: none. House words: manifest, sandbox, Kiri, template, ROM, loopback. Never: virtue words about ourselves, a pun on the name, a strip of invented figures.
+
+## Plan
+
+Line 1: software (site-kind software), a manifest-driven game sandbox desktop app for creators and developers.
+
+Line 2: hero collage; palette green-black-bone (a near-black green ground and muted green accent answer the dark crate of the cat brand and the app's own status greens, while the cat keeps its full colours); pairing Host Grotesk + JetBrains Mono; nav-centre; footer-statement; close-word; surface-pairs; solid-arrow buttons rendered as the dealt arrow look; the client's cat lockup replaces the dealt ring mark; one dealt moment, line-carries-colour in Evidence. No shader effect; one soft lit ground in the hero frame only.
+
+- hero: what Kitty is and who it is for; picture: the Sandboxes window with a status card; kind: object (app window); 1 screen; entrance: the name arrives first, then what to do.
+- catalog: preview before create; picture: one app frame, template list beside an open manifest; kind: object (app window); 1 screen; no moment.
+- wizard: three real creation steps; picture: local ROM, checksum, manifest review fragments; kind: UI fragments; 1 screen.
+- sandboxes: live overview and menu bar status; picture: status rows and a tray card; kind: UI fragments; 1 screen.
+- evidence: scoped proof and its limits; picture: a ruled rows list on a new ground; kind: type (rows); 1 screen; line-carries-colour makes the ground change a visible line, then rests.
+- questions: the buyer's last questions; picture: open FAQ text; kind: type; 1 screen; the calm section before the close.
+- footer.closing: Get Kitty; picture: the name set wide; kind: type; 1 screen.
+
+## Hero
+
+Game sandbox app for creators and developers
+
+Kitty reads a gamecomposer.yml manifest, verifies its pinned assets and launches the session through the local Kiri runtime. Preview a template before you create it.
+
+Get Kitty
+
+Read the docs
+
+Ten runnable templates in the catalog.
+
+## Catalog
+
+Preview every sandbox before you create it
+
+Search the catalog by template, console, game or controller. Open a manifest read-only, then bring your own ROM or use a pinned URL.
+
+## Wizard
+
+Create a sandbox in three steps
+
+Choose a source
+
+Select a local ROM file or a pinned URL, then name the game.
+
+Check the manifest
+
+The manifest declares the emulator, controls, resources, storage, network and player output.
+
+Review and create
+
+Review the parsed manifest before Kitty builds the image on Kiri.
+
+## Sandboxes
+
+One overview for every sandbox
+
+Each row shows status, CPU and memory, its loopback URL and the last action. Up, Stop, Logs and Down target one service and instance. A macOS menu bar item shows the snapshot without opening the app.
+
+## Evidence
+
+Evidence, with its limits
+
+Two NES sessions tied a held key to a repeatable display change on the host-local player. That is narrow input-correlated evidence, not playability.
+
+Two Kiri runs
+
+CLI config, up, status and down passed. The served page, emulator, ROM and licence came back byte-exact over HTTP.
+
+Host-local player
+
+Two fresh browser sessions reached the same display change while a key was held. Audio, gamepad, saves and game availability are not claimed.
+
+Open homebrew
+
+Kit's Rooftop Run ships under MIT with CC0 game assets. No commercial ROMs, BIOS, firmware or credentials are bundled.
+
+## Questions
+
+Does Kitty need Docker?
+
+No. Kitty calls the Kiri CLI by argument vector. There is no user-managed Docker daemon, Compose file or image to install.
+
+Which hosts work today?
+
+Linux is the target host and the only guest OS in scope. macOS is the development host, with Kiri running through its VM. Windows and SteamOS are out of scope.
+
+Can I use my own ROM?
+
+Yes. The wizard takes a local ROM file and checks it against the SHA-256 declared in the manifest before launch.
+
+Does Kitty stream to other players?
+
+No. Player links bind to loopback. Native remote streaming, a public catalog and cross-host scheduling are not implemented.
+
+Where do saves go?
+
+Save and user-data directories are declared in the manifest and stay inside the project. Down removes Kiri containers and keeps those directories.
+
+## Footer
+
+Get Kitty
+
+Open source under MIT. Third-party code and assets keep their own licences.
+
+Kitty
+
+Catalog
+
+Preview
+
+Create
+
+Overview
+
+Evidence
+
+Questions
+
+Read the docs
+
+Repository
+
+Kitty
+
+MIT licence
+
+© 2026 Kitty
