@@ -316,15 +316,21 @@ def _url(info: dict, port: int) -> str | None:
         return None
 
 
-def _wait_for_player(url: str, name: str) -> None:
+def _wait_for_player(url: str, name: str, best_effort: bool = False) -> None:
     """Wait for two consecutive successful responses from the local player.
 
     Every network attempt, body read and sleep is bounded by a single monotonic
     deadline, so `up` cannot block forever on a hung or endlessly failing
     player. On timeout the error reports the exact status and body of the last
     HTTP response observed, plus the last transport error when one occurred.
+
+    With ``best_effort`` the first phase is a short liveness probe: a URL that
+    never answers returns quietly instead of failing (or stalling) `up`, while
+    a URL that does answer is promoted to the full strict readiness budget.
     """
-    deadline = time.monotonic() + _PLAYER_READY_TIMEOUT
+    probe_budget = 2.0
+    deadline = time.monotonic() + (probe_budget if best_effort else _PLAYER_READY_TIMEOUT)
+    promoted = not best_effort
     last_http: tuple[int | None, str] | None = None
     last_error: Exception | None = None
     consecutive_successes = 0
@@ -369,6 +375,8 @@ def _wait_for_player(url: str, name: str) -> None:
     while True:
         remaining = deadline - time.monotonic()
         if remaining <= 0:
+            if best_effort and not promoted:
+                return
             raise timeout_error()
         pause = _PLAYER_READY_INTERVAL
         try:
@@ -376,6 +384,9 @@ def _wait_for_player(url: str, name: str) -> None:
                 status, body = describe(response)
                 last_http = (status, body)
                 last_error = None
+                if best_effort and not promoted:
+                    deadline = time.monotonic() + _PLAYER_READY_TIMEOUT
+                    promoted = True
                 if status is not None and 200 <= status < 300:
                     consecutive_successes += 1
                     if consecutive_successes >= 2:
@@ -387,11 +398,16 @@ def _wait_for_player(url: str, name: str) -> None:
             consecutive_successes = 0
             last_error = exc
             last_http = (exc.code, describe(exc)[1])
+            if best_effort and not promoted:
+                deadline = time.monotonic() + _PLAYER_READY_TIMEOUT
+                promoted = True
         except (OSError, urllib.error.URLError) as exc:
             consecutive_successes = 0
             last_error = exc
         remaining = deadline - time.monotonic()
         if remaining <= 0:
+            if best_effort and not promoted:
+                return
             raise timeout_error()
         time.sleep(min(pause, remaining))
 
@@ -564,6 +580,11 @@ def _run_service(base: tuple[str, ...], root: Path, cache: Path, project_id: str
         log_result = _run(base, "logs", container, check=False)
         logs = (log_result.stdout + log_result.stderr)[-2000:]
         raise RuntimeError_(f"service '{name}' started without a published player URL. Logs: {logs}")
+    if url:
+        # A freshly created container may publish a port before the player
+        # listens. Probe briefly and, once it answers, apply the strict wait;
+        # a dead published port must not stall `up` behind a fake daemon.
+        _wait_for_player(url, name, True)
     return f"{name}: started" + (f" {url}" if url else "")
 
 

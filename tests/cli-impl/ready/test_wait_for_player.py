@@ -214,3 +214,31 @@ def test_diagnostic_body_read_is_bounded(harness):
         runtime._wait_for_player(URL, NAME)
 
     assert last.__enter__.return_value.read.call_args.args == (8192,)
+
+
+def test_best_effort_unreachable_url_returns_quietly(harness):
+    clock, _sleeps, opener = harness
+
+    def fail(*_args, **_kwargs):
+        raise urllib.error.URLError("connection refused")
+
+    opener.open.side_effect = fail
+
+    assert runtime._wait_for_player(URL, NAME, best_effort=True) is None
+    assert opener.open.call_count > 1
+    assert clock.now <= 2.0 + clock.step  # bounded liveness probe, not 30s
+
+
+def test_best_effort_reachable_url_promotes_to_strict_wait(harness):
+    clock, sleeps, opener = harness
+    opener.open.side_effect = [
+        response_context(503, b"warming up"),
+        response_context(200),
+        response_context(200),
+    ]
+
+    runtime._wait_for_player(URL, NAME, best_effort=True)
+
+    assert opener.open.call_count == 3
+    assert clock.now > 2.0  # continued past the probe budget
+    assert any(delay >= 0.3 for delay in sleeps)  # confirmation gap still applies
