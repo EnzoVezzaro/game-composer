@@ -1,0 +1,204 @@
+{
+  "runId": "run-20261128T0749Z",
+  "generatedAt": "2026-11-28T07:49:58.045555+00:00",
+  "criterion": {
+    "recognisableMinExactDistinctColors": 8,
+    "colourCount": "exact count over all decoded PNG pixels; bilinear 256x192 count recorded only for old-report comparability",
+    "change": "after SHA-256 != pre-input SHA-256",
+    "correlation": "real keyboard press recorded immediately before the after-frame in the same session",
+    "bothSessionsRequired": true
+  },
+  "verdict": "INCONCLUSIVE",
+  "sessions": [
+    {
+      "session": 1,
+      "gate": {
+        "pass": false,
+        "beforeFrame": "00-after-start-click",
+        "beforeSha256": "03f2007b91a48c0b7ae9a4b74efd253d7017e5455586d07adb9c9b99a9910d68",
+        "beforeDistinctColors": 14,
+        "changedAfterFrames": [
+          "01-after-start",
+          "02-after-a",
+          "03a-up-held",
+          "03-after-up",
+          "04-after-a-interact",
+          "05-final"
+        ],
+        "recognisableChangedAfterFrames": [],
+        "reason": "no recognisable (>=8 exact distinct colours) after-frame that differs from the pre-input frame"
+      },
+      "consoleErrorCount": 0,
+      "httpErrorCount": 0,
+      "failedRequestCount": 0,
+      "inputLogCount": 16,
+      "frames": [
+        {
+          "name": "00-after-start-click",
+          "sha256": "03f2007b91a48c0b7ae9a4b74efd253d7017e5455586d07adb9c9b99a9910d68",
+          "width": 2176,
+          "height": 1634,
+          "distinctColors": 14,
+          "distinctColorsBilinear256x192": 3074,
+          "frameCount": 280,
+          "recognisable": true
+        },
+        {
+          "name": "01-after-start",
+          "sha256": "00de8237ee5be308614ddce89b099eeadbcb401e530b3b70add6286080395748",
+          "width": 2176,
+          "height": 1634,
+          "distinctColors": 2,
+          "distinctColorsBilinear256x192": 2,
+          "frameCount": 371,
+          "recognisable": false
+        },
+        {
+          "name": "02-after-a",
+          "sha256": "00de8237ee5be308614ddce89b099eeadbcb401e530b3b70add6286080395748",
+          "width": 2176,
+          "height": 1634,
+          "distinctColors": 2,
+          "distinctColorsBilinear256x192": 2,
+          "frameCount": 463,
+          "recognisable": false
+        },
+        {
+          "name": "03a-up-held",
+          "sha256": "00de8237ee5be308614ddce89b099eeadbcb401e530b3b70add6286080395748",
+          "width": 2176,
+          "height": 1634,
+          "distinctColors": 2,
+          "distinctColorsBilinear256x192": 2,
+          "frameCount": 564,
+          "recognisable": false
+        },
+        {
+          "name": "03-after-up",
+          "sha256": "00de8237ee5be308614ddce89b099eeadbcb401e530b3b70add6286080395748",
+          "width": 2176,
+          "height": 1634,
+          "distinctColors": 2,
+          "distinctColorsBilinear256x192": 2,
+          "frameCount": 723,
+          "recognisable": false
+        },
+        {
+          "name": "04-after-a-interact",
+          "sha256": "00de8237ee5be308614ddce89b099eeadbcb401e530b3b70add6286080395748",
+          "width": 2176,
+          "height": 1634,
+          "distinctColors": 2,
+          "distinctColorsBilinear256x192": 2,
+          "frameCount": 813,
+          "recognisable": false
+        },
+        {
+          "name": "05-final",
+          "sha256": "00de8237ee5be308614ddce89b099eeadbcb401e530b3b70add6286080395748",
+          "width": 2176,
+          "height": 1634,
+          "distinctColors": 2,
+          "distinctColorsBilinear256x192": 2,
+          "frameCount": 1001,
+          "recognisable": false
+        }
+      ]
+    },
+    {
+      "session": 2,
+      "gate": {
+        "pass": false,
+        "beforeFrame": "00-after-start-click",
+        "beforeSha256": "03f2007b91a48c0b7ae9a4b74efd253d7017e5455586d07adb9c9b99a9910d68",
+        "beforeDistinctColors": 14,
+        "changedAfterFrames": [
+          "01-after-start",
+          "02-after-a",
+          "03a-up-held",
+          "03-after-up",
+          "04-after-a-interact",
+          "05-final"
+        ],
+        "recognisableChangedAfterFrames": [],
+        "reason": "no recognisable (>=8 exact distinct colours) after-frame that differs from the pre-input frame"
+      },
+      "consoleErrorCount": 0,
+      "httpErrorCount": 0,
+      "failedRequestCount": 0,
+      "inputLogCount": 16,
+      "frames": [
+        {
+          "name": "00-after-start-click",
+          "sha256": "03f2007b91a48c0b7ae9a4b74efd253d7017e5455586d07adb9c9b99a9910d68",
+          "width": 2176,
+          "height": 1634,
+          "distinctColors": 14,
+          "distinctColorsBilinear256x192": 3074,
+          "frameCount": 301,
+          "recognisable": true
+        },
+        {
+          "name": "01-after-start",
+          "sha256": "00de8237ee5be308614ddce89b099eeadbcb401e530b3b70add6286080395748",
+          "width": 2176,
+          "height": 1634,
+          "distinctColors": 2,
+          "distinctColorsBilinear256x192": 2,
+          "frameCount": 393,
+          "recognisable": false
+        },
+        {
+          "name": "02-after-a",
+          "sha256": "00de8237ee5be308614ddce89b099eeadbcb401e530b3b70add6286080395748",
+          "width": 2176,
+          "height": 1634,
+          "distinctColors": 2,
+          "distinctColorsBilinear256x192": 2,
+          "frameCount": 483,
+          "recognisable": false
+        },
+        {
+          "name": "03a-up-held",
+          "sha256": "00de8237ee5be308614ddce89b099eeadbcb401e530b3b70add6286080395748",
+          "width": 2176,
+          "height": 1634,
+          "distinctColors": 2,
+          "distinctColorsBilinear256x192": 2,
+          "frameCount": 582,
+          "recognisable": false
+        },
+        {
+          "name": "03-after-up",
+          "sha256": "00de8237ee5be308614ddce89b099eeadbcb401e530b3b70add6286080395748",
+          "width": 2176,
+          "height": 1634,
+          "distinctColors": 2,
+          "distinctColorsBilinear256x192": 2,
+          "frameCount": 742,
+          "recognisable": false
+        },
+        {
+          "name": "04-after-a-interact",
+          "sha256": "00de8237ee5be308614ddce89b099eeadbcb401e530b3b70add6286080395748",
+          "width": 2176,
+          "height": 1634,
+          "distinctColors": 2,
+          "distinctColorsBilinear256x192": 2,
+          "frameCount": 832,
+          "recognisable": false
+        },
+        {
+          "name": "05-final",
+          "sha256": "00de8237ee5be308614ddce89b099eeadbcb401e530b3b70add6286080395748",
+          "width": 2176,
+          "height": 1634,
+          "distinctColors": 2,
+          "distinctColorsBilinear256x192": 2,
+          "frameCount": 1022,
+          "recognisable": false
+        }
+      ]
+    }
+  ]
+}

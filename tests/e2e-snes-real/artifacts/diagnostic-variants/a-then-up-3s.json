@@ -1,0 +1,48 @@
+{
+  "variant": "a-then-up-3s",
+  "log": [
+    {
+      "tag": "before",
+      "file": "a-then-up-3s-before.png",
+      "bytes": 37610,
+      "sha256": "03f2007b91a48c0b7ae9a4b74efd253d7017e5455586d07adb9c9b99a9910d68",
+      "iso": "2026-11-28T07:39:51.242Z"
+    },
+    {
+      "tag": "mid-z",
+      "file": "a-then-up-3s-mid-z.png",
+      "bytes": 14164,
+      "sha256": "00de8237ee5be308614ddce89b099eeadbcb401e530b3b70add6286080395748",
+      "iso": "2026-11-28T07:39:51.471Z"
+    },
+    {
+      "tag": "after-z",
+      "file": "a-then-up-3s-after-z.png",
+      "bytes": 14164,
+      "sha256": "00de8237ee5be308614ddce89b099eeadbcb401e530b3b70add6286080395748",
+      "iso": "2026-11-28T07:39:52.199Z"
+    },
+    {
+      "tag": "mid-ArrowUp",
+      "file": "a-then-up-3s-mid-ArrowUp.png",
+      "bytes": 14164,
+      "sha256": "00de8237ee5be308614ddce89b099eeadbcb401e530b3b70add6286080395748",
+      "iso": "2026-11-28T07:39:53.028Z"
+    },
+    {
+      "tag": "after-ArrowUp",
+      "file": "a-then-up-3s-after-ArrowUp.png",
+      "bytes": 14164,
+      "sha256": "00de8237ee5be308614ddce89b099eeadbcb401e530b3b70add6286080395748",
+      "iso": "2026-11-28T07:39:56.360Z"
+    },
+    {
+      "tag": "final",
+      "file": "a-then-up-3s-final.png",
+      "bytes": 14164,
+      "sha256": "00de8237ee5be308614ddce89b099eeadbcb401e530b3b70add6286080395748",
+      "iso": "2026-11-28T07:39:57.981Z"
+    }
+  ],
+  "errs": []
+}

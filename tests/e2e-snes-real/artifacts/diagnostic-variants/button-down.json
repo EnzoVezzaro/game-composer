@@ -1,0 +1,34 @@
+{
+  "variant": "button-down",
+  "log": [
+    {
+      "tag": "before",
+      "file": "button-down-before.png",
+      "bytes": 37610,
+      "sha256": "03f2007b91a48c0b7ae9a4b74efd253d7017e5455586d07adb9c9b99a9910d68",
+      "iso": "2026-11-28T07:41:50.676Z"
+    },
+    {
+      "tag": "mid-ArrowDown",
+      "file": "button-down-mid-ArrowDown.png",
+      "bytes": 37610,
+      "sha256": "03f2007b91a48c0b7ae9a4b74efd253d7017e5455586d07adb9c9b99a9910d68",
+      "iso": "2026-11-28T07:41:51.079Z"
+    },
+    {
+      "tag": "after-ArrowDown",
+      "file": "button-down-after-ArrowDown.png",
+      "bytes": 37610,
+      "sha256": "03f2007b91a48c0b7ae9a4b74efd253d7017e5455586d07adb9c9b99a9910d68",
+      "iso": "2026-11-28T07:41:51.789Z"
+    },
+    {
+      "tag": "final",
+      "file": "button-down-final.png",
+      "bytes": 37610,
+      "sha256": "03f2007b91a48c0b7ae9a4b74efd253d7017e5455586d07adb9c9b99a9910d68",
+      "iso": "2026-11-28T07:41:53.390Z"
+    }
+  ],
+  "errs": []
+}

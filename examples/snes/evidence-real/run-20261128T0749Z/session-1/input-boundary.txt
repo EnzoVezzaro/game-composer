@@ -1,0 +1,16 @@
+001  gameManager.simulateInput  player=0 index=3 value=1 t=6613ms 2026-11-28T07:49:22.323Z
+002  cwrap(simulate_input)  player=0 index=3 value=1 t=6613ms 2026-11-28T07:49:22.323Z
+003  gameManager.simulateInput  player=0 index=3 value=0 t=6766ms 2026-11-28T07:49:22.476Z
+004  cwrap(simulate_input)  player=0 index=3 value=0 t=6766ms 2026-11-28T07:49:22.476Z
+005  gameManager.simulateInput  player=0 index=8 value=1 t=8127ms 2026-11-28T07:49:23.837Z
+006  cwrap(simulate_input)  player=0 index=8 value=1 t=8127ms 2026-11-28T07:49:23.837Z
+007  gameManager.simulateInput  player=0 index=8 value=0 t=8279ms 2026-11-28T07:49:23.989Z
+008  cwrap(simulate_input)  player=0 index=8 value=0 t=8279ms 2026-11-28T07:49:23.989Z
+009  gameManager.simulateInput  player=0 index=4 value=1 t=9660ms 2026-11-28T07:49:25.370Z
+010  cwrap(simulate_input)  player=0 index=4 value=1 t=9660ms 2026-11-28T07:49:25.370Z
+011  gameManager.simulateInput  player=0 index=4 value=0 t=12843ms 2026-11-28T07:49:28.554Z
+012  cwrap(simulate_input)  player=0 index=4 value=0 t=12844ms 2026-11-28T07:49:28.554Z
+013  gameManager.simulateInput  player=0 index=8 value=1 t=13991ms 2026-11-28T07:49:29.701Z
+014  cwrap(simulate_input)  player=0 index=8 value=1 t=13991ms 2026-11-28T07:49:29.701Z
+015  gameManager.simulateInput  player=0 index=8 value=0 t=14144ms 2026-11-28T07:49:29.854Z
+016  cwrap(simulate_input)  player=0 index=8 value=0 t=14144ms 2026-11-28T07:49:29.854Z
