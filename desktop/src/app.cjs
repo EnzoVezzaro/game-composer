@@ -86,12 +86,12 @@ function boot(overrides = {}) {
       },
     });
     const menuTemplate = [
-      { label: 'Game Composer', submenu: [
-        { label: 'About Game Composer', role: 'about' },
+      { label: PRODUCT_NAME, submenu: [
+        { label: `About ${PRODUCT_NAME}`, role: 'about' },
         { type: 'separator' },
         toggle(),
         { type: 'separator' },
-        { label: 'Quit Game Composer', role: 'quit' },
+        { label: `Quit ${PRODUCT_NAME}`, role: 'quit' },
       ] },
     ];
     Menu.setApplicationMenu(Menu.buildFromTemplate(menuTemplate));

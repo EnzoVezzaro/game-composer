@@ -28,6 +28,12 @@ def sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+def local_rom_asset() -> str:
+    """The ROM asset actually referenced by template 02 (it changed with item 168)."""
+    doc = yaml.safe_load((REPO / "templates/02-nes-local-homebrew/gamecomposer.yml").read_text())
+    return next(iter(doc["services"].values()))["game"]["source"]["path"].removeprefix("./")
+
+
 class FakeNet:
     def __init__(self):
         self.files: dict[str, bytes] = {}
@@ -75,7 +81,7 @@ def net():
          "manifest": manifest_of(t02, "02-nes-local-homebrew"), "files": t02, "assets": []},
         {"kind": "template", "id": "07-remote-asset", "name": "Remote asset", "consoles": ["nes"],
          "manifest": manifest_of(t07, "07-remote-asset"), "files": t07,
-         "assets": [{"kind": "game", "target": "assets/table_tennis_v1.0.nes", "bundled": False,
+         "assets": [{"kind": "game", "target": local_rom_asset(), "bundled": False,
                      "url": UPSTREAM_ROM, "sha256": sha(rom), "size": len(rom), "license": "MIT"}]},
         {"kind": "console", "id": "jsnes-nes", "name": "JSNES (NES)", "platform": "nes", "model": "NES-compatible",
          "supportedControls": ["a", "b", "start", "select", "dpad"], "icon": icon,
@@ -298,7 +304,7 @@ def test_create_from_template_materialises_named_project(sandboxes):
 
 def test_create_downloads_non_bundled_asset_and_can_start(net, sandboxes):
     project = sandboxes.create_from_template("07-remote-asset", "Remote", start=True)
-    assert (Path(project["path"]) / "assets/table_tennis_v1.0.nes").read_bytes() == net.files[UPSTREAM_ROM]
+    assert (Path(project["path"]) / local_rom_asset()).read_bytes() == net.files[UPSTREAM_ROM]
     assert UPSTREAM_ROM in net.calls
     assert project["upResult"] == "started"
     assert sandboxes.calls[0][1] == "up" and sandboxes.calls[0][0].name == "gamecomposer.yml"
@@ -439,14 +445,15 @@ def test_export_copies_local_files_and_runs_with_the_cli(sandboxes, tmp_path):
     exported = tmp_path / "elsewhere" / "gamecomposer.yml"
     result = sandboxes.export_manifest(project["id"], str(exported))
     assert Path(result["path"]).is_file()
-    assert "assets/table_tennis_v1.0.nes" in result["copiedFiles"]
-    assert (exported.parent / "assets/table_tennis_v1.0.nes").is_file()
+    asset = local_rom_asset()
+    assert asset in result["copiedFiles"]
+    assert (exported.parent / asset).is_file()
     assert (exported.parent / "image/Dockerfile").is_file()
     env = {**os.environ, "PYTHONPATH": str(REPO)}
     completed = subprocess.run([sys.executable, "-m", "gamecomposer.cli", "--file", str(exported), "config"],
                                cwd=REPO, env=env, capture_output=True, text=True, timeout=60)
     assert completed.returncode == 0, completed.stderr
-    assert "table_tennis_v1.0.nes" in completed.stdout
+    assert Path(asset).name in completed.stdout
 
 
 def test_duplicate_copies_assets_and_renames_the_manifest(sandboxes):

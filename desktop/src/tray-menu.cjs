@@ -2,6 +2,7 @@
 // Electron menu template. No Electron import, so it is unit-testable in Node.
 
 const NA = 'n/a';
+const { PRODUCT_NAME } = require('./product.js');
 
 function formatBytes(bytes) {
   if (!Number.isFinite(bytes)) return NA;
@@ -50,7 +51,7 @@ function sandboxLabel(sandbox) {
 }
 
 function trayState(snapshot) {
-  if (!snapshot) return Object.freeze({ title: '', warning: false, tooltip: 'Game Composer: checking Kiri…' });
+  if (!snapshot) return Object.freeze({ title: '', warning: false, tooltip: `${PRODUCT_NAME}: checking Kiri…` });
   const running = snapshot.totals?.running ?? 0;
   const errors = snapshot.totals?.error ?? 0;
   const unreachable = !snapshot.engine?.reachable;
@@ -60,7 +61,7 @@ function trayState(snapshot) {
   return Object.freeze({
     title: unreachable ? '' : (running > 0 ? String(running) : ''),
     warning,
-    tooltip: `Game Composer: ${parts.join(', ')}`,
+    tooltip: `${PRODUCT_NAME}: ${parts.join(', ')}`,
   });
 }
 
@@ -119,7 +120,7 @@ function engineItems(snapshot) {
 function buildMenuTemplate(snapshot, actions, { refreshing = false, actionError = null } = {}) {
   const template = [];
   if (!snapshot) {
-    template.push(info('Game Composer'), info('Checking Kiri…'));
+    template.push(info(PRODUCT_NAME), info('Checking Kiri…'));
   } else {
     const state = trayState(snapshot);
     template.push(info(state.tooltip), info(`Updated ${formatClock(snapshot.at)}${refreshing ? ' · refreshing…' : ''}`), separator());
@@ -160,11 +161,11 @@ function buildMenuTemplate(snapshot, actions, { refreshing = false, actionError 
   }
   template.push(
     separator(),
-    { id: 'open-app', label: 'Open Game Composer', click: () => actions.openApp() },
+    { id: 'open-app', label: `Open ${PRODUCT_NAME}`, click: () => actions.openApp() },
     { id: 'new-sandbox', label: 'New sandbox…', click: () => actions.newSandbox() },
     { id: 'refresh', label: 'Refresh', click: () => actions.refresh() },
     separator(),
-    { id: 'quit', label: 'Quit Game Composer', role: actions.quit ? undefined : 'quit', click: actions.quit ? () => actions.quit() : undefined },
+    { id: 'quit', label: `Quit ${PRODUCT_NAME}`, role: actions.quit ? undefined : 'quit', click: actions.quit ? () => actions.quit() : undefined },
   );
   return template;
 }

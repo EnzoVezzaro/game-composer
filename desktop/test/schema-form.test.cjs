@@ -62,7 +62,7 @@ test('walks $defs.service and $defs.source oneOf branches; enums, required, defa
   // enums become selects
   assert.deepEqual(byPath.get('services.*.network.mode').enum, ['none', 'bridge']);
   assert.deepEqual(byPath.get('services.*.lifecycle.restart').enum, ['never', 'on-failure']);
-  assert.deepEqual(byPath.get('services.*.outputs.video').enum, ['browser-local', 'none']);
+  assert.deepEqual(byPath.get('services.*.outputs.video').enum, ['browser-local', 'sandbox-stream', 'none']);
   assert.deepEqual(byPath.get('services.*.environment.os').enum, ['linux', 'windows', 'macos', 'steamos']);
   // required marking
   assert.equal(byPath.get('name').required, true);
