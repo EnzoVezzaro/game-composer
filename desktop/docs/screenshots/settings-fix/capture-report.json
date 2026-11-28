@@ -1,0 +1,163 @@
+{
+  "userData": "/var/folders/lt/lfbc4_451gg2pb0vvbz8lc4m0000gn/T/gc-settings-fix-qa-ciQpxf",
+  "sections": {
+    "light-appearance": [
+      "Color theme System Light Dark Your setting",
+      "Accent Default",
+      "Density Comfortable Compact Default",
+      "Reduced motion Default"
+    ],
+    "light-language": [
+      "Language English Español Default"
+    ],
+    "light-runtime": [
+      "Kiri executable Re-detect Auto-detected · PATH",
+      "Detected Kiri version 0.2.2 Auto-detected · engine 27.5.1",
+      "Kiri socket Auto-detected · ~/.kiri/run",
+      "Python executable Re-detect Auto-detected · repository .venv",
+      "Detected Python version 3.12.9 Auto-detected · repository .venv",
+      "Default CPUs Default",
+      "Default memory Default",
+      "Starting port Default",
+      "Ending port Default"
+    ],
+    "light-registry": [
+      "Registry status Online · 17 entries Refresh Auto-detected",
+      "Registry URL Auto-detected · pinned registry index",
+      "Pinned version Auto-detected · commit in the index URL",
+      "Cache size (MB) Default",
+      "Cache folder /Users/mac/Library/Caches/Game Composer Clear cache Auto-detected",
+      "Offline mode Default"
+    ],
+    "light-library": [
+      "Library data folder Open in Finder Auto-detected · platform data folder"
+    ],
+    "light-sandboxes": [
+      "Default restart policy Never On launch Always Default",
+      "Confirm before removing Default",
+      "Keep data when removing Default"
+    ],
+    "light-controllers": [
+      "JSNES (NES) (nes) NES-style pad SNES-style pad Keyboard only Auto-detected · first registry controller for this console",
+      "EmulatorJS (SNES) (snes) SNES-style pad Keyboard only Auto-detected · first registry controller for this console"
+    ],
+    "light-menuBar": [
+      "Show in menu bar Default"
+    ],
+    "light-about": [
+      "Update channel Running from a repository checkout. Update with git pull; there is no automatic update service.",
+      "App version 0.1.0 Auto-detected",
+      "Build 170fd38 Auto-detected · git checkout",
+      "Electron 38.8.6 Auto-detected",
+      "Chromium 140.0.7339.249 Auto-detected",
+      "Node.js 22.22.0 Auto-detected",
+      "Python 3.12.9 Auto-detected",
+      "Kiri 0.2.2 Auto-detected",
+      "Platform darwin arm64 Auto-detected"
+    ],
+    "dark-appearance": [
+      "Color theme System Light Dark Your setting",
+      "Accent Default",
+      "Density Comfortable Compact Default",
+      "Reduced motion Default"
+    ],
+    "dark-language": [
+      "Language English Español Default"
+    ],
+    "dark-runtime": [
+      "Kiri executable Re-detect Auto-detected · PATH",
+      "Detected Kiri version 0.2.2 Auto-detected · engine 27.5.1",
+      "Kiri socket Auto-detected · ~/.kiri/run",
+      "Python executable Re-detect Auto-detected · repository .venv",
+      "Detected Python version 3.12.9 Auto-detected · repository .venv",
+      "Default CPUs Default",
+      "Default memory Default",
+      "Starting port Default",
+      "Ending port Default"
+    ],
+    "dark-registry": [
+      "Registry status Online · 17 entries Refresh Auto-detected",
+      "Registry URL Auto-detected · pinned registry index",
+      "Pinned version Auto-detected · commit in the index URL",
+      "Cache size (MB) Default",
+      "Cache folder /Users/mac/Library/Caches/Game Composer Clear cache Auto-detected",
+      "Offline mode Default"
+    ],
+    "dark-library": [
+      "Library data folder Open in Finder Auto-detected · platform data folder"
+    ],
+    "dark-sandboxes": [
+      "Default restart policy Never On launch Always Default",
+      "Confirm before removing Default",
+      "Keep data when removing Default"
+    ],
+    "dark-controllers": [
+      "JSNES (NES) (nes) NES-style pad SNES-style pad Keyboard only Auto-detected · first registry controller for this console",
+      "EmulatorJS (SNES) (snes) SNES-style pad Keyboard only Auto-detected · first registry controller for this console"
+    ],
+    "dark-menuBar": [
+      "Show in menu bar Default"
+    ],
+    "dark-about": [
+      "Update channel Running from a repository checkout. Update with git pull; there is no automatic update service.",
+      "App version 0.1.0 Auto-detected",
+      "Build 170fd38 Auto-detected · git checkout",
+      "Electron 38.8.6 Auto-detected",
+      "Chromium 140.0.7339.249 Auto-detected",
+      "Node.js 22.22.0 Auto-detected",
+      "Python 3.12.9 Auto-detected",
+      "Kiri 0.2.2 Auto-detected",
+      "Platform darwin arm64 Auto-detected"
+    ]
+  },
+  "topbar-light": {
+    "text": "Kitty / Settings gc174-acceptance Kiri: ready · 12 in listing Python 3.12.9 · repository .venv Shows which Python interpreter runs Kitty. Activate to check again.",
+    "crumbMark": false
+  },
+  "topbar-dark": {
+    "text": "Kitty / Settings gc174-acceptance Kiri: ready · 12 in listing Python 3.12.9 · repository .venv Shows which Python interpreter runs Kitty. Activate to check again.",
+    "crumbMark": false
+  },
+  "redetect": {
+    "redetect-kiri": {
+      "label": "Re-detect Kiri",
+      "ms": 489,
+      "before": {
+        "runtime": "Python 3.12.9 · repository .venv",
+        "kiri": "Kiri: ready · 12 in listing"
+      },
+      "after": {
+        "runtime": "Python 3.12.9 · repository .venv",
+        "kiri": "Kiri: ready · 13 in listing"
+      },
+      "status": "Detection finished.",
+      "focused": "redetect-kiri",
+      "fields": [
+        "Kiri executable Re-detect Auto-detected · PATH",
+        "Detected Kiri version 0.2.2 Auto-detected · engine 27.5.1",
+        "Kiri socket Auto-detected · ~/.kiri/run",
+        "Python executable Re-detect Auto-detected · repository .venv"
+      ]
+    },
+    "redetect-python": {
+      "label": "Re-detect Python",
+      "ms": 313,
+      "before": {
+        "runtime": "Python 3.12.9 · repository .venv",
+        "kiri": "Kiri: ready · 13 in listing"
+      },
+      "after": {
+        "runtime": "Python 3.12.9 · repository .venv",
+        "kiri": "Kiri: ready · 13 in listing"
+      },
+      "status": "Detection finished.",
+      "focused": "redetect-python",
+      "fields": [
+        "Kiri executable Re-detect Auto-detected · PATH",
+        "Detected Kiri version 0.2.2 Auto-detected · engine 27.5.1",
+        "Kiri socket Auto-detected · ~/.kiri/run",
+        "Python executable Re-detect Auto-detected · repository .venv"
+      ]
+    }
+  }
+}
