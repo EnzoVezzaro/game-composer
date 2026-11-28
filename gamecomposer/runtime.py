@@ -30,6 +30,11 @@ class RuntimeError_(RuntimeError):
 _SERVICE_ID = re.compile(r"^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,62}$")
 _PLAYER_READY_TIMEOUT = 30.0
 _PLAYER_READY_INTERVAL = 0.25
+_BROWSER_OUTPUTS = frozenset({"browser-local", "sandbox-stream"})
+
+
+def _needs_browser(outputs: dict) -> bool:
+    return outputs.get("video") in _BROWSER_OUTPUTS or outputs.get("audio") in _BROWSER_OUTPUTS
 
 
 class _HTTPSRedirectHandler(urllib.request.HTTPRedirectHandler):
@@ -425,7 +430,7 @@ def _capability_check(name: str, service: dict) -> None:
     if not environment.get("image") and not environment.get("build"):
         raise RuntimeError_(f"service '{name}' must declare environment.image or environment.build")
     outputs = service["outputs"]
-    is_web = outputs.get("video") == "browser-local" or outputs.get("audio") == "browser-local"
+    is_web = _needs_browser(outputs)
     if is_web and service["network"]["mode"] != "bridge":
         raise RuntimeError_(
             f"service '{name}' needs network.mode: bridge to publish its local browser player; "
@@ -536,7 +541,7 @@ def _run_service(
         state = current.get("State", {}).get("Status")
         if state == "running":
             url = _url(current, service["outputs"].get("port", 8080))
-            needs_browser = service["outputs"].get("video") == "browser-local" or service["outputs"].get("audio") == "browser-local"
+            needs_browser = _needs_browser(service["outputs"])
             if needs_browser and not url:
                 raise RuntimeError_(f"service '{name}' is running without a published player URL")
             if url:
@@ -545,7 +550,7 @@ def _run_service(
         _run(base, "start", container)
         current = _inspect(base, container) or {}
         url = _url(current, service["outputs"].get("port", 8080))
-        needs_browser = service["outputs"].get("video") == "browser-local" or service["outputs"].get("audio") == "browser-local"
+        needs_browser = _needs_browser(service["outputs"])
         if needs_browser and not url:
             raise RuntimeError_(f"service '{name}' started without a published player URL")
         if url:
@@ -573,7 +578,7 @@ def _run_service(
 
     outputs = service["outputs"]
     output_port = outputs.get("port", 8080)
-    needs_browser = outputs.get("video") == "browser-local" or outputs.get("audio") == "browser-local"
+    needs_browser = _needs_browser(outputs)
     args = [
         "run", "--detach", "--init", "--name", container,
         *_instances.identity_labels(
