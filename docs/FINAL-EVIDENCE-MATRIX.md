@@ -1,4 +1,6 @@
-# Final Evidence Matrix — Game Composer (GC follow-on T6)
+# Historical Evidence Matrix Snapshot — Game Composer (GC follow-on T6)
+
+> Snapshot captured at commit `08176defbe4538f7d819c1b358a9ec0cdb636aff` on 2026-11-27. It records the evidence available to that worker at that point and is not the current closeout verdict. Later evidence is indexed separately in `tests/desktop/LIVE_KIRI_EVIDENCE.md`, `examples/snes/EVIDENCE.md`, and `docs/REPORT-INTEGRATION.md`; re-run the relevant checks before making a current release claim.
 
 **Owner:** closeout worker `hy4` / T6.
 **Ownership boundary:** this file is the only file authored in this worktree. No product source, spec, config, example, or existing document was edited. No push, merge, or deploy was performed.

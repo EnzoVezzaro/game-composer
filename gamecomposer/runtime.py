@@ -241,19 +241,30 @@ def _url(info: dict, port: int) -> str | None:
 
 
 def _wait_for_player(url: str, name: str) -> None:
-    """Wait until the published local HTTP player accepts requests."""
+    """Wait for two consecutive successful responses from the local player."""
     deadline = time.monotonic() + _PLAYER_READY_TIMEOUT
     last_error: Exception | None = None
+    consecutive_successes = 0
+    opener = urllib.request.build_opener(_NoRedirectHandler())
     while True:
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise RuntimeError_(f"service '{name}' did not become ready at {url}: {last_error}")
         try:
-            opener = urllib.request.build_opener(_NoRedirectHandler())
-            with opener.open(url, timeout=1):
-                return
-        except urllib.error.HTTPError:
-            # Any HTTP response proves that the server is accepting requests;
-            # the player may choose a non-200 response for its root path.
-            return
+            with opener.open(url, timeout=min(1.0, remaining)) as response:
+                if 200 <= response.status < 300:
+                    consecutive_successes += 1
+                    if consecutive_successes >= 2:
+                        return
+                    last_error = RuntimeError_("waiting for a second successful response")
+                else:
+                    consecutive_successes = 0
+                    last_error = RuntimeError_(f"HTTP {response.status}")
+        except urllib.error.HTTPError as exc:
+            consecutive_successes = 0
+            last_error = exc
         except (OSError, urllib.error.URLError) as exc:
+            consecutive_successes = 0
             last_error = exc
         remaining = deadline - time.monotonic()
         if remaining <= 0:
@@ -320,15 +331,24 @@ def _run_service(base: tuple[str, ...], root: Path, cache: Path, project_id: str
         labels = current.get("Config", {}).get("Labels") or {}
         if labels.get("gamecomposer.config") != fingerprint:
             raise RuntimeError_(f"service '{name}' has changed configuration; run down before up")
+        outputs = service["outputs"]
+        needs_browser = outputs.get("video") == "browser-local" or outputs.get("audio") == "browser-local"
+        output_port = outputs.get("port", 8080)
         state = current.get("State", {}).get("Status")
         if state == "running":
-            url = _url(current, service["outputs"].get("port", 8080))
+            url = _url(current, output_port)
+            if needs_browser and not url:
+                raise RuntimeError_(f"service '{name}' is running without a published player URL")
             if url:
                 _wait_for_player(url, name)
             return f"{name}: running" + (f" {url}" if url else "")
         _run(base, "start", container)
         current = _inspect(base, container) or {}
-        url = _url(current, service["outputs"].get("port", 8080))
+        url = _url(current, output_port)
+        if needs_browser and not url:
+            log_result = _run(base, "logs", container, check=False)
+            logs = (log_result.stdout + log_result.stderr)[-2000:]
+            raise RuntimeError_(f"service '{name}' started without a published player URL. Logs: {logs}")
         if url:
             _wait_for_player(url, name)
         return f"{name}: started" + (f" {url}" if url else "")

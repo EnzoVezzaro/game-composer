@@ -4,6 +4,8 @@ import http.server
 import subprocess
 import threading
 import time
+import hashlib
+import json
 from pathlib import Path
 
 from gamecomposer import runtime
@@ -83,3 +85,26 @@ def test_up_waits_for_delayed_http_player_readiness(monkeypatch, tmp_path):
 
     assert elapsed >= 0.3
     assert result.endswith(f"http://127.0.0.1:{port}/")
+
+
+def test_existing_running_and_stopped_services_recheck_player_readiness(monkeypatch, tmp_path):
+    project = load(FIXTURE)
+    service = project["services"]["nes"]
+    fingerprint = hashlib.sha256(json.dumps(service, sort_keys=True).encode("utf-8")).hexdigest()
+    port = "43210"
+    current = {
+        "NetworkSettings": {"Ports": {"8080/tcp": [{"HostPort": port}]}},
+        "Config": {"Labels": {"gamecomposer.config": fingerprint}},
+        "State": {"Status": "running"},
+    }
+    ready_urls = []
+    monkeypatch.setattr(runtime, "_wait_for_player", lambda url, _name: ready_urls.append(url))
+    monkeypatch.setattr(runtime, "_run", lambda *_args, **_kwargs: subprocess.CompletedProcess([], 0, "", ""))
+
+    for state in ("running", "exited"):
+        inspections = iter(({**current, "State": {"Status": state}}, current))
+        monkeypatch.setattr(runtime, "_inspect", lambda *_args: next(inspections))
+        ready_urls.clear()
+        result = runtime._run_service(("kiri",), FIXTURE.parent, tmp_path / "cache", "test-project", "nes", service)
+        assert result.endswith(f"http://127.0.0.1:{port}/")
+        assert ready_urls == [f"http://127.0.0.1:{port}/"]
