@@ -313,7 +313,6 @@ def _wait_for_player(url: str, name: str) -> None:
                     consecutive_successes += 1
                     if consecutive_successes >= 2:
                         return
-                    time.sleep(min(_PLAYER_READY_INTERVAL, max(0.0, deadline - time.monotonic())))
                 else:
                     consecutive_successes = 0
         except urllib.error.HTTPError as exc:
