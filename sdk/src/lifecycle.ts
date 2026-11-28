@@ -6,17 +6,78 @@ export interface LifecycleOptions {
   configPath?: string;
   /** Optional cancellation signal. */
   signal?: AbortSignal;
+  /** Maximum time to wait for the adapter, in milliseconds. */
+  timeoutMs?: number;
+}
+
+export interface UpRequest extends LifecycleOptions {
+  readonly operation: "up";
+}
+
+export interface DownRequest extends LifecycleOptions {
+  readonly operation: "down";
+}
+
+export interface StatusRequest extends LifecycleOptions {
+  readonly operation: "status";
 }
 
 export type LifecycleOperation = "up" | "down" | "status";
+export type LifecycleRequest = UpRequest | DownRequest | StatusRequest;
 
-export interface LifecycleRequest extends LifecycleOptions {
-  operation: LifecycleOperation;
+/** Base class for every error the lifecycle client raises. */
+export class LifecycleError extends Error {
+  readonly operation: LifecycleOperation;
+
+  constructor(operation: LifecycleOperation, message: string, options?: { cause?: unknown }) {
+    super(message, options);
+    this.name = "LifecycleError";
+    this.operation = operation;
+  }
 }
 
-/** Adapter boundary implemented by the CLI, host application, or another runtime. */
+/** Raised when an adapter does not settle within a request's timeout. */
+export class LifecycleTimeoutError extends LifecycleError {
+  readonly timeoutMs: number;
+
+  constructor(operation: LifecycleOperation, timeoutMs: number) {
+    super(operation, `Lifecycle ${operation} timed out after ${timeoutMs}ms`);
+    this.name = "LifecycleTimeoutError";
+    this.timeoutMs = timeoutMs;
+  }
+}
+
+/** Raised when the caller's signal aborts the operation before it settles. */
+export class LifecycleAbortedError extends LifecycleError {
+  constructor(operation: LifecycleOperation, reason?: unknown) {
+    super(operation, `Lifecycle ${operation} was aborted`, { cause: reason });
+    this.name = "LifecycleAbortedError";
+  }
+}
+
+/** Raised when the adapter itself fails; the original failure is kept as `cause`. */
+export class LifecycleTransportError extends LifecycleError {
+  constructor(operation: LifecycleOperation, cause: unknown) {
+    const detail = cause instanceof Error ? cause.message : String(cause);
+    super(operation, `Lifecycle ${operation} failed: ${detail}`, { cause });
+    this.name = "LifecycleTransportError";
+  }
+}
+
+/**
+ * Adapter boundary implemented by the CLI, host application, or another runtime.
+ * `request.signal` aborts when the caller cancels or the timeout elapses; adapters
+ * should stop work when it fires.
+ */
 export interface LifecycleTransport {
   invoke<Result = unknown>(request: LifecycleRequest): Promise<Result>;
+}
+
+function validateTimeout(timeoutMs: number | undefined): void {
+  if (timeoutMs === undefined) return;
+  if (typeof timeoutMs !== "number" || !Number.isFinite(timeoutMs) || timeoutMs <= 0) {
+    throw new RangeError("timeoutMs must be a positive finite number");
+  }
 }
 
 /** Stable SDK facade; result shapes are supplied by the selected runtime adapter. */
@@ -24,15 +85,67 @@ export class GameComposerClient {
   constructor(private readonly transport: LifecycleTransport) {}
 
   up<Result = unknown>(options: LifecycleOptions = {}): Promise<Result> {
-    return this.transport.invoke<Result>({ ...options, operation: "up" });
+    return this.invoke<Result>({ ...options, operation: "up" });
   }
 
   down<Result = unknown>(options: LifecycleOptions = {}): Promise<Result> {
-    return this.transport.invoke<Result>({ ...options, operation: "down" });
+    return this.invoke<Result>({ ...options, operation: "down" });
   }
 
   status<Result = unknown>(options: LifecycleOptions = {}): Promise<Result> {
-    return this.transport.invoke<Result>({ ...options, operation: "status" });
+    return this.invoke<Result>({ ...options, operation: "status" });
+  }
+
+  private invoke<Result>(request: LifecycleRequest): Promise<Result> {
+    const { operation, timeoutMs, signal: callerSignal } = request;
+    try {
+      validateTimeout(timeoutMs);
+    } catch (error) {
+      return Promise.reject(error);
+    }
+    if (callerSignal?.aborted) {
+      return Promise.reject(new LifecycleAbortedError(operation, callerSignal.reason));
+    }
+
+    const controller = new AbortController();
+    const forwarded = { ...request, signal: controller.signal } as LifecycleRequest;
+
+    return new Promise<Result>((resolve, reject) => {
+      let settled = false;
+      let timer: ReturnType<typeof setTimeout> | undefined;
+
+      const settle = (finish: () => void): void => {
+        if (settled) return;
+        settled = true;
+        if (timer !== undefined) clearTimeout(timer);
+        callerSignal?.removeEventListener("abort", onAbort);
+        finish();
+      };
+      const fail = (error: LifecycleError): void => {
+        settle(() => reject(error));
+        controller.abort(error);
+      };
+      function onAbort(): void {
+        fail(new LifecycleAbortedError(operation, callerSignal?.reason));
+      }
+
+      callerSignal?.addEventListener("abort", onAbort, { once: true });
+      if (timeoutMs !== undefined) {
+        timer = setTimeout(() => fail(new LifecycleTimeoutError(operation, timeoutMs)), timeoutMs);
+      }
+
+      let pending: Promise<Result>;
+      try {
+        pending = Promise.resolve(this.transport.invoke<Result>(forwarded));
+      } catch (error) {
+        pending = Promise.reject(error);
+      }
+      pending.then(
+        (result) => settle(() => resolve(result)),
+        (error: unknown) =>
+          settle(() => reject(error instanceof LifecycleError ? error : new LifecycleTransportError(operation, error))),
+      );
+    });
   }
 }
 

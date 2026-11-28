@@ -157,3 +157,85 @@ test("client propagates adapter failures without converting them to success", as
   const client = createGameComposerClient({ invoke: async () => { throw failure; } });
   await assert.rejects(client.down(), (error) => error === failure);
 });
+
+test("lifecycle errors share a typed base class", async () => {
+  const { LifecycleError, LifecycleTimeoutError, LifecycleAbortedError, LifecycleTransportError } =
+    await import("../dist/lifecycle.js");
+  for (const ErrorClass of [LifecycleTimeoutError, LifecycleAbortedError, LifecycleTransportError]) {
+    assert.ok(ErrorClass.prototype instanceof LifecycleError);
+  }
+  const error = new LifecycleTimeoutError("status", 10);
+  assert.equal(error.name, "LifecycleTimeoutError");
+  assert.equal(error.operation, "status");
+});
+
+test("timeout aborts the signal forwarded to the adapter", async () => {
+  const { LifecycleTimeoutError } = await import("../dist/lifecycle.js");
+  let seen;
+  const client = createGameComposerClient({
+    invoke(request) {
+      seen = request.signal;
+      return new Promise(() => {});
+    },
+  });
+  await assert.rejects(client.status({ timeoutMs: 5 }), LifecycleTimeoutError);
+  assert.equal(seen.aborted, true);
+  assert.ok(seen.reason instanceof LifecycleTimeoutError);
+});
+
+test("caller abort rejects with LifecycleAbortedError and cancels the adapter", async () => {
+  const { LifecycleAbortedError } = await import("../dist/lifecycle.js");
+  let seen;
+  const client = createGameComposerClient({
+    invoke(request) {
+      seen = request.signal;
+      return new Promise(() => {});
+    },
+  });
+  const controller = new AbortController();
+  const pending = client.down({ signal: controller.signal, timeoutMs: 1000 });
+  controller.abort("user cancelled");
+  await assert.rejects(pending, (error) => {
+    assert.ok(error instanceof LifecycleAbortedError);
+    assert.equal(error.operation, "down");
+    assert.equal(error.cause, "user cancelled");
+    return true;
+  });
+  assert.equal(seen.aborted, true);
+});
+
+test("pre-aborted signal rejects without invoking the adapter", async () => {
+  const { LifecycleAbortedError } = await import("../dist/lifecycle.js");
+  let calls = 0;
+  const client = createGameComposerClient({ invoke: async () => { calls += 1; } });
+  await assert.rejects(client.up({ signal: AbortSignal.abort() }), LifecycleAbortedError);
+  assert.equal(calls, 0);
+});
+
+test("adapter failures become LifecycleTransportError with the original cause", async () => {
+  const { LifecycleTransportError } = await import("../dist/lifecycle.js");
+  const original = new Error("adapter exploded");
+  const asyncClient = createGameComposerClient({ invoke: async () => { throw original; } });
+  const syncClient = createGameComposerClient({ invoke() { throw original; } });
+  for (const client of [asyncClient, syncClient]) {
+    await assert.rejects(client.status(), (error) => {
+      assert.ok(error instanceof LifecycleTransportError);
+      assert.equal(error.operation, "status");
+      assert.equal(error.cause, original);
+      return true;
+    });
+  }
+});
+
+test("a result that arrives before the timeout resolves and does not mutate options", async () => {
+  const client = createGameComposerClient({ invoke: async (request) => request.operation });
+  const options = Object.freeze({ projectDirectory: "/p", timeoutMs: 1000 });
+  assert.equal(await client.up(options), "up");
+  assert.deepEqual(options, { projectDirectory: "/p", timeoutMs: 1000 });
+});
+
+test("non-number timeout values are rejected", async () => {
+  const client = createGameComposerClient({ invoke: async () => "unexpected" });
+  await assert.rejects(client.up({ timeoutMs: "5" }), RangeError);
+  await assert.rejects(client.up({ timeoutMs: -1 }), RangeError);
+});
