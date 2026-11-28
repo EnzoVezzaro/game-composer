@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Game Composer"><title>Game Composer</title>
+  <rect width="64" height="64" rx="14" fill="#14201A"/>
+  <path d="M11 36 L15 4 L27.5 18 L36.5 18 L49 4 L53 36 Z" fill="#F28C45"/>
+  <path d="M11 36 L21 27 L30 36 Z M53 36 L43 27 L34 36 Z" fill="#FFF4E8"/>
+  <rect x="21" y="20" width="6.5" height="6.5" rx="1.5" fill="#16201A"/>
+  <rect x="36.5" y="20" width="6.5" height="6.5" rx="1.5" fill="#16201A"/>
+  <rect x="6" y="33" width="52" height="26" rx="5" fill="#B0F078"/>
+</svg>
