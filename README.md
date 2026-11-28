@@ -1,3 +1,5 @@
+<p><img src="desktop/assets/brand/lockup-light.svg" alt="Game Composer" width="304" /></p>
+
 # Game Composer
 
 Game Composer describes a game session in `gamecomposer.yml` and launches it through the local Kiri runtime. A manifest declares the guest environment, emulator, game asset, controls, resources, storage, network, and player output. Game Composer invokes the Kiri CLI, not the Docker CLI: there is no user-managed Docker daemon, Compose file, or image to install. Kiri is a Docker-API-compatible container runtime, so the adapter builds and runs container images — through Kiri, not through Docker.
@@ -5,7 +7,7 @@ Game Composer describes a game session in `gamecomposer.yml` and launches it thr
 ## Current status
 
 - **Working:** Python CLI manifest validation, SHA-256 checked URL downloads, Kiri lifecycle (`config`, `up`, `ps`/`status`, `logs`, `stop`, `down`), a browser-based NES example, and a TypeScript SDK scaffold.
-- **Prototype:** Electron desktop shell. It currently shows an explicit unverified state; it is not yet wired to the Python runtime.
+- **Prototype:** Electron desktop app (`desktop/`): template picker, manifest validation and a sandboxes view wired to the Python runtime through the SDK. A real running sandbox has not been verified from the app yet.
 - **Not implemented:** native streaming from a remote host, public game catalog, cross-host scheduling, or a guest OS other than Linux containers.
 - **OS support:** the schema recognizes Linux, Windows, macOS, and SteamOS so manifests can describe intent, but the Kiri adapter currently launches Linux container guests only and fails preflight for the other OS values.
 

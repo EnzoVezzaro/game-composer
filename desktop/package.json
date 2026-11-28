@@ -3,10 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "description": "Standalone desktop shell for Game Composer contract workflows.",
-  "main": "src/main.cjs",
+  "main": "src/app.cjs",
   "scripts": {
     "start": "electron .",
-    "check": "node --check src/main.cjs && node --check src/preload.cjs && node --check src/python-api-bridge.cjs && node --check src/renderer.js",
+    "check": "for f in src/*.cjs src/*.js scripts/*.cjs; do node --check \"$f\" || exit 1; done",
     "test": "node --test test/*.test.cjs"
   },
   "devDependencies": {

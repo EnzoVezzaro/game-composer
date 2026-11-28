@@ -7,7 +7,8 @@ function harness({ invoke = async ({ operation }) => operation === 'config' ? JS
   const handlers = new Map();
   const ipcMain = { handle: (name, callback) => handlers.set(name, callback) };
   const dialog = { showOpenDialog: async () => ({ canceled: false, filePaths: [openPath] }) };
-  const desktop = createDesktopHandlers({ ipcMain, dialog, repositoryRoot: path.resolve(__dirname, '../..'), transportFactory: () => ({ invoke }) });
+  const pythonLocator = async () => ({ ok: true, executable: '/fake/python', source: 'test', version: '3.12.0' });
+  const desktop = createDesktopHandlers({ ipcMain, dialog, repositoryRoot: path.resolve(__dirname, '../..'), transportFactory: () => ({ invoke }), pythonLocator });
   return { handlers, desktop, event: { sender: { once() {} } } };
 }
 
@@ -33,7 +34,7 @@ test('lifecycle validation and missing project return actionable errors', async 
 test('bridge errors are surfaced with recovery guidance and operation detail', async () => {
   const { handlers, event } = harness({ invoke: async ({ operation }) => { if (operation === 'config') return JSON.stringify({ name: 'fixture', services: {} }); throw new Error('connection refused'); } });
   await handlers.get('project:open')();
-  await assert.rejects(handlers.get('lifecycle:run')(event, 'status'), /Check that the project and Python API are available.*connection refused/);
+  await assert.rejects(handlers.get('lifecycle:run')(event, 'status'), /status failed: .*connection refused/);
 });
 
 test('invalid manifest is reported as an actionable project error', async () => {
@@ -52,4 +53,45 @@ test('active operations are aborted when desktop lifecycle cleanup runs', async 
   assert.equal(signal.aborted, true);
   release('late result');
   await assert.rejects(pending, /desktop window closed/i);
+});
+
+test('templates are listed and opened by id only, and per-sandbox actions pass service names', async () => {
+  const calls = [];
+  const { handlers, event } = harness({ invoke: async (request) => { calls.push(request); return request.operation === 'config' ? JSON.stringify({ name: 'duo', services: { nes: {}, snes: {} } }) : 'nes: absent'; } });
+  const templates = await handlers.get('templates:list')();
+  assert.equal(templates.length, 10);
+  assert.ok(templates.every((t) => !('configPath' in t)), 'renderer never receives filesystem paths for templates');
+  const project = await handlers.get('project:openTemplate')(event, '10-console-duo');
+  assert.match(project.configPath, /templates\/10-console-duo\/gamecomposer\.yml$/);
+  assert.equal(project.origin.id, '10-console-duo');
+  await assert.rejects(handlers.get('project:openTemplate')(event, '../../secrets'), /Choose a template from the list/);
+  await handlers.get('lifecycle:run')(event, { operation: 'stop', services: ['snes'] });
+  assert.deepEqual(calls.at(-1).services, ['snes']);
+  await assert.rejects(handlers.get('lifecycle:run')(event, { operation: 'up', services: ['ghost'] }), /Unknown sandbox: ghost/);
+});
+
+test('a missing-deps interpreter blocks opening with the install message and code', async () => {
+  const handlers = new Map();
+  const ipcMain = { handle: (name, callback) => handlers.set(name, callback) };
+  const pythonLocator = async () => ({ ok: false, reason: 'missing-deps', message: 'Python at python3 is missing jsonschema. Run this once, then press Check again: cd "/r" && uv venv && uv pip install -e .' });
+  createDesktopHandlers({ ipcMain, dialog: {}, repositoryRoot: path.resolve(__dirname, '../..'), pythonLocator, transportFactory: () => { throw new Error('must not spawn'); } });
+  const runtime = await handlers.get('runtime:check')();
+  assert.equal(runtime.reason, 'missing-deps');
+  await assert.rejects(handlers.get('project:openTemplate')({}, '01-nes-url-homebrew'), /^Error: \[PYTHON_API_MODULE_UNAVAILABLE\] Opening template failed: Python at python3 is missing jsonschema.*uv pip install -e \.$/);
+});
+
+test('player URLs open and are probed only on loopback', async () => {
+  const opened = [];
+  const handlers = new Map();
+  const ipcMain = { handle: (name, callback) => handlers.set(name, callback) };
+  createDesktopHandlers({
+    ipcMain, dialog: {}, repositoryRoot: '/r', shell: { openExternal: async (url) => opened.push(url) },
+    fetchImpl: async () => ({ ok: true, status: 200 }), pythonLocator: async () => ({ ok: true }),
+  });
+  assert.equal(await handlers.get('sandbox:openUrl')({}, 'http://127.0.0.1:49153/'), true);
+  assert.equal(await handlers.get('sandbox:openUrl')({}, 'https://evil.example/'), false);
+  assert.equal(await handlers.get('sandbox:openUrl')({}, 'file:///etc/passwd'), false);
+  assert.deepEqual(opened, ['http://127.0.0.1:49153/']);
+  assert.deepEqual(await handlers.get('sandbox:probe')({}, 'http://localhost:8080/'), { health: 'responding' });
+  assert.deepEqual(await handlers.get('sandbox:probe')({}, 'http://10.0.0.1/'), { health: 'not checked' });
 });

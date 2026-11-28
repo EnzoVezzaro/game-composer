@@ -2,9 +2,16 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const { createPythonApiTransport } = require('../src/python-api-bridge.cjs');
+const { locatePython } = require('../src/python-locator.cjs');
 
 const repositoryRoot = path.resolve(__dirname, '../..');
-const transport = createPythonApiTransport({ repositoryRoot });
+// Same discovery the app uses, so the suite passes without GAMECOMPOSER_PYTHON.
+let transport;
+test.before(async () => {
+  const python = await locatePython({ repositoryRoot });
+  assert.equal(python.ok, true, python.message);
+  transport = createPythonApiTransport({ repositoryRoot, pythonExecutable: python.executable });
+});
 
 test('desktop bridge describes a manifest through the shared Python API', async () => {
   const raw = await transport.invoke({
@@ -27,5 +34,18 @@ test('desktop bridge surfaces manifest validation failures', async () => {
   await assert.rejects(
     transport.invoke({ operation: 'config', configPath: path.join(repositoryRoot, 'missing-gamecomposer.yml') }),
     /No such file|cannot open/i,
+  );
+});
+
+test('desktop bridge passes service names through to the shared Python API', async () => {
+  const raw = await transport.invoke({
+    operation: 'config',
+    configPath: path.join(repositoryRoot, 'templates/10-console-duo/gamecomposer.yml'),
+    services: ['nes'],
+  });
+  assert.deepEqual(Object.keys(JSON.parse(raw).services), ['nes']);
+  await assert.rejects(
+    transport.invoke({ operation: 'config', configPath: path.join(repositoryRoot, 'gamecomposer.yml'), services: ['--flag'] }),
+    /Service names must be manifest service ids/,
   );
 });

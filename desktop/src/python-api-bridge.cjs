@@ -12,7 +12,7 @@ const PYTHON_API_CALL = [
   'import sys',
   'try:',
   '    from gamecomposer.api import execute',
-  '    print(execute(sys.argv[1], sys.argv[2]))',
+  '    print(execute(sys.argv[1], sys.argv[2], tuple(sys.argv[3:])))',
   'except Exception as error:',
   '    print(f"{type(error).__name__}: {error}", file=sys.stderr)',
   '    raise SystemExit(1)',
@@ -33,6 +33,8 @@ const ERROR_CODES = Object.freeze({
   LIFECYCLE_FAILED: 'PYTHON_API_LIFECYCLE_FAILED',
 });
 
+const SERVICE_NAME = /^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$/;
+
 const PYTHON_ERROR_LINE = /^([A-Za-z_][\w.]*(?:Error|Exception|Exit|Interrupt|Warning)):\s?(.*)$/;
 
 function parsePythonError(stderr) {
@@ -46,6 +48,7 @@ function parsePythonError(stderr) {
 
 function codeForPythonError({ type, message }) {
   if (type === 'ModuleNotFoundError' || type === 'ImportError') return ERROR_CODES.MODULE_UNAVAILABLE;
+  if (/\b(jsonschema|PyYAML|yaml) is required\b/i.test(message)) return ERROR_CODES.MODULE_UNAVAILABLE;
   if (type === 'FileNotFoundError') return ERROR_CODES.CONFIG_NOT_FOUND;
   if (type === 'PermissionError') return ERROR_CODES.PERMISSION_DENIED;
   if (type === 'ValueError' && /^unknown (action|operation)\b/i.test(message)) return ERROR_CODES.UNKNOWN_OPERATION;
@@ -114,6 +117,10 @@ function createPythonApiTransport({
         return Promise.reject(new TypeError('Python API operation is required.'));
       }
       const { operation } = request;
+      const services = request.services ?? [];
+      if (!Array.isArray(services) || !services.every((name) => typeof name === 'string' && SERVICE_NAME.test(name))) {
+        return Promise.reject(new TypeError('Service names must be manifest service ids.'));
+      }
       let timeoutMs = requestTimeoutMs;
       if (request.timeoutMs !== undefined) {
         try {
@@ -157,7 +164,7 @@ function createPythonApiTransport({
         };
 
         try {
-          child = spawnProcess(pythonExecutable, ['-c', PYTHON_API_CALL, configPath, operation], {
+          child = spawnProcess(pythonExecutable, ['-c', PYTHON_API_CALL, configPath, operation, ...services], {
             cwd: projectDirectory,
             env,
             signal: request.signal,
