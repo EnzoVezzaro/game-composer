@@ -1,0 +1,264 @@
+{
+  "session": 2,
+  "startedAt": "2026-11-28T15:36:05.021Z",
+  "container": "gc-c49ce1883364-nes",
+  "steps": [
+    {
+      "step": "click template 02-nes-local-homebrew",
+      "at": "2026-11-28T15:36:06.231Z"
+    },
+    {
+      "step": "sandboxes view shows the service row",
+      "at": "2026-11-28T15:36:06.441Z"
+    },
+    {
+      "step": "click \"Up nes\"",
+      "at": "2026-11-28T15:36:06.623Z"
+    },
+    {
+      "step": "click the player link in the sandbox row",
+      "at": "2026-11-28T15:36:11.392Z"
+    },
+    {
+      "step": "click \"Down nes\"",
+      "at": "2026-11-28T15:36:26.627Z"
+    }
+  ],
+  "appScreenshots": [
+    {
+      "name": "01-project-view",
+      "file": "tests/e2e-desktop/artifacts/nes-table-tennis/session-2/app-01-project-view.png",
+      "at": "2026-11-28T15:36:06.227Z"
+    },
+    {
+      "name": "02-running",
+      "file": "tests/e2e-desktop/artifacts/nes-table-tennis/session-2/app-02-running.png",
+      "at": "2026-11-28T15:36:11.312Z"
+    },
+    {
+      "name": "03-after-down",
+      "file": "tests/e2e-desktop/artifacts/nes-table-tennis/session-2/app-03-after-down.png",
+      "at": "2026-11-28T15:36:29.459Z"
+    }
+  ],
+  "frames": [
+    {
+      "name": "10-idle-start",
+      "file": "tests/e2e-desktop/artifacts/nes-table-tennis/session-2/10-idle-start.png",
+      "at": "2026-11-28T15:36:13.734Z",
+      "frameNum": null,
+      "sha256": "dfe23d8ced71da85cbe88d83a8cb31ffe4b65132c419bcdd9eb894319bdb83d3",
+      "bytes": 7890,
+      "width": 1592,
+      "height": 902,
+      "distinctColours": 68,
+      "dominantColourShare": 0.9756,
+      "significantColours": 4
+    },
+    {
+      "name": "11-idle-end",
+      "file": "tests/e2e-desktop/artifacts/nes-table-tennis/session-2/11-idle-end.png",
+      "at": "2026-11-28T15:36:18.911Z",
+      "frameNum": null,
+      "sha256": "dfe23d8ced71da85cbe88d83a8cb31ffe4b65132c419bcdd9eb894319bdb83d3",
+      "bytes": 7890,
+      "width": 1592,
+      "height": 902,
+      "distinctColours": 68,
+      "dominantColourShare": 0.9756,
+      "significantColours": 4
+    },
+    {
+      "name": "20-before-input",
+      "file": "tests/e2e-desktop/artifacts/nes-table-tennis/session-2/20-before-input.png",
+      "at": "2026-11-28T15:36:19.068Z",
+      "frameNum": null,
+      "sha256": "dfe23d8ced71da85cbe88d83a8cb31ffe4b65132c419bcdd9eb894319bdb83d3",
+      "bytes": 7890,
+      "width": 1592,
+      "height": 902,
+      "distinctColours": 68,
+      "dominantColourShare": 0.9756,
+      "significantColours": 4
+    },
+    {
+      "name": "21-after-input",
+      "file": "tests/e2e-desktop/artifacts/nes-table-tennis/session-2/21-after-input.png",
+      "at": "2026-11-28T15:36:24.218Z",
+      "frameNum": null,
+      "sha256": "712bc2685cac741438938fb0925cb2c2ea60b15f5cf2f0210d7919680f1d14a3",
+      "bytes": 7900,
+      "width": 1592,
+      "height": 902,
+      "distinctColours": 68,
+      "dominantColourShare": 0.9756,
+      "significantColours": 4
+    },
+    {
+      "name": "22-after-input-settled",
+      "file": "tests/e2e-desktop/artifacts/nes-table-tennis/session-2/22-after-input-settled.png",
+      "at": "2026-11-28T15:36:26.384Z",
+      "frameNum": null,
+      "sha256": "7fdc292bcf15df85e35f0bd9219149f25746696cfc324efb6b0cb8ab6c311b52",
+      "bytes": 7899,
+      "width": 1592,
+      "height": 902,
+      "distinctColours": 68,
+      "dominantColourShare": 0.9756,
+      "significantColours": 4
+    }
+  ],
+  "inputs": [
+    {
+      "control": "start",
+      "key": "Enter",
+      "holdMs": 150,
+      "at": "2026-11-28T15:36:19.224Z",
+      "frameNumBefore": null
+    },
+    {
+      "control": "dpad.up",
+      "key": "ArrowUp",
+      "holdMs": 1200,
+      "at": "2026-11-28T15:36:20.942Z",
+      "frameNumBefore": null
+    },
+    {
+      "control": "a",
+      "key": "x",
+      "holdMs": 150,
+      "at": "2026-11-28T15:36:21.101Z",
+      "frameNumBefore": null
+    },
+    {
+      "control": "dpad.down",
+      "key": "ArrowDown",
+      "holdMs": 800,
+      "at": "2026-11-28T15:36:22.711Z",
+      "frameNumBefore": null
+    }
+  ],
+  "consoleErrors": [],
+  "containerAbsentBefore": true,
+  "app": {
+    "name": "game-composer-desktop-shell",
+    "version": "0.1.0",
+    "electron": "38.8.6",
+    "chrome": "140.0.7339.249"
+  },
+  "runtimeChip": "Python 3.12.9 · GAMECOMPOSER_PYTHON",
+  "launchClickedAt": "2026-11-28T15:36:06.623Z",
+  "uiRunningAt": "2026-11-28T15:36:08.670Z",
+  "ui": {
+    "status": "Running",
+    "url": "127.0.0.1:57814/",
+    "health": "responding",
+    "notice": "Status finished for nes at 10:36:08."
+  },
+  "kiri": {
+    "name": "gc-c49ce1883364-nes",
+    "id": "49b806eb258c71e953736bdca2e07d25ead5ea1b6472335e3a0dc5eb5ae2b4e9",
+    "state": "running",
+    "startedAt": "2026-11-28T15:36:06.806439000Z",
+    "imageTag": "gamecomposer-c49ce1883364-nes:local",
+    "imageId": "sha256:1d674a680a9b2cd3dc890bc1dd1ce7a5dd7a1cd6c0445d1d51853a9cce2756d1",
+    "imageRepoDigests": [],
+    "ports": {
+      "8080/tcp": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "57814"
+        }
+      ]
+    }
+  },
+  "kiriPs": "gc-c49ce1883364-nes\tUp 4 seconds\t127.0.0.1:57814->8080/tcp",
+  "freshStart": true,
+  "playerResources": [],
+  "openedUrls": [
+    {
+      "url": "http://127.0.0.1:57814/",
+      "at": "2026-11-28T15:36:11.402Z"
+    }
+  ],
+  "playerUrl": "http://127.0.0.1:57814/",
+  "playerState": {
+    "jsnesGlobal": "undefined",
+    "title": "8-Bit Table Tennis · Game Composer",
+    "hook": {
+      "frame": 124,
+      "started": false,
+      "served": false,
+      "playerY": 180,
+      "aiY": 180,
+      "ballX": 320,
+      "ballY": 180,
+      "vx": 0,
+      "vy": 0,
+      "score": 0,
+      "input": {
+        "up": false,
+        "down": false
+      }
+    },
+    "scripts": [
+      "(inline)"
+    ]
+  },
+  "inputElapsedMs": 5003,
+  "playerStateAfter": {
+    "jsnesGlobal": "undefined",
+    "title": "8-Bit Table Tennis · Game Composer",
+    "hook": {
+      "frame": 894,
+      "started": true,
+      "served": true,
+      "playerY": 269,
+      "aiY": 222,
+      "ballX": 476,
+      "ballY": 222,
+      "vx": 4,
+      "vy": -2,
+      "score": 0,
+      "input": {
+        "up": false,
+        "down": false
+      }
+    },
+    "scripts": [
+      "(inline)"
+    ]
+  },
+  "analysis": {
+    "verdict": "FAIL",
+    "reason": "frame is blank, near-blank or 2-colour; player page never loads jsnes or requests /rom: the canvas is a hand-written JS paddle game, not the 8-Bit Table Tennis ROM under jsnes",
+    "idleDiff": {
+      "comparable": true,
+      "changedPixels": 0,
+      "changedShare": 0
+    },
+    "inputDiff": {
+      "comparable": true,
+      "changedPixels": 13365,
+      "changedShare": 0.00931
+    },
+    "inputSettledDiff": {
+      "comparable": true,
+      "changedPixels": 15340,
+      "changedShare": 0.01068
+    },
+    "recognisableFrame": false,
+    "counterAdvanced": null,
+    "correlated": true,
+    "authenticity": {
+      "ok": false,
+      "romRequested": false,
+      "emulatorLoaded": false,
+      "reason": "player page never loads jsnes or requests /rom: the canvas is a hand-written JS paddle game, not the 8-Bit Table Tennis ROM under jsnes"
+    }
+  },
+  "kiriLogs": "",
+  "uiAfterDown": "Stopped",
+  "containerAbsentAfter": true,
+  "endedAt": "2026-11-28T15:36:29.664Z"
+}
