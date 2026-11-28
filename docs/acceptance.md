@@ -8,20 +8,16 @@ Each cell is an evidence state. Keep **UNKNOWN** and **BLOCKED** visible until a
 
 | Host OS | Console | Launch in sandbox | Input-correlated display | Audible audio | Save / restore | Teardown | Overall |
 |---|---|---|---|---|---|---|---|
-| macOS | NES | **REPORTED** — container starts; emulator executes in host browser | **REPORTED** — browser-side input changes display; not sandboxed emulation | **UNKNOWN** | **UNKNOWN** | **REPORTED** — container lifecycle exercised, not a full acceptance record | **BLOCKED** — fails in-sandbox emulator gate |
-| macOS | SNES | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** |
-| Windows | NES | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** |
-| Windows | SNES | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** |
-| Linux | NES | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** |
-| Linux | SNES | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** |
-| SteamOS | NES | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** |
-| SteamOS | SNES | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** |
+| Linux | NES | **NOT_CHECKED** | **NOT_CHECKED** | **NOT_CHECKED** | **NOT_CHECKED** | **NOT_CHECKED** | **NOT_CHECKED** |
+| Linux | SNES | **NOT_CHECKED** | **NOT_CHECKED** | **NOT_CHECKED** | **NOT_CHECKED** | **NOT_CHECKED** | **NOT_CHECKED** |
+| macOS (development host) | NES | **REPORTED** — container starts; emulator executes in host browser | **REPORTED** — browser-side input changes display; not sandboxed emulation | **UNKNOWN** | **UNKNOWN** | **REPORTED** — container lifecycle exercised, not a full acceptance record | **BLOCKED** — fails in-sandbox emulator gate |
+| macOS (development host) | SNES | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** |
 
-Host compatibility is tracked separately in the [platform matrix](PLATFORM-MATRIX.md). Windows, Linux, and SteamOS host support remain UNKNOWN until observed on those hosts. Linux is the only guest target for the first milestone.
+Host compatibility is tracked separately in the [platform matrix](PLATFORM-MATRIX.md). Linux is the target host and the only guest target for the first milestone. macOS rows preserve development-host observations; Windows and SteamOS hosts are out of scope for now.
 
 ## Evidence labels and provenance
 
-**OBSERVED** means directly inspected or executed. **REPORTED** means described in an existing report but not independently rerun. **UNKNOWN** means no qualifying evidence is recorded. **BLOCKED** means a dependency prevents the check.
+**OBSERVED** means directly inspected or executed. **REPORTED** means described in an existing report but not independently rerun. **UNKNOWN** means no qualifying evidence is recorded. **NOT_CHECKED** means an in-scope Linux-host cell has no qualifying run. **BLOCKED** means a dependency prevents the check.
 
 Registry attestations bind manifest/template, image, emulator, and game digests to a runner identity. They are **PROVENANCE only**, not proof of correctness or playability.
 

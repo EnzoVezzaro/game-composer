@@ -1,15 +1,15 @@
 # Kitty host and guest platform matrix
 
-This document separates the computer that runs Kitty (the **host**) from the operating system inside a Kiri sandbox (the **guest**). Kiri keeps its name. Host compatibility, sandbox creation, and game playability are separate claims.
+This document separates the computer that runs Kitty (the **host**) from the operating system inside a Kiri sandbox (the **guest**). Linux is the target host and the only guest OS in scope. macOS is the current development host, where Kiri runs through its VM. Kiri keeps its name. Host compatibility, sandbox creation, and game playability are separate claims.
 
 ## Host operating systems
 
 | Host OS | Status | Evidence | Scope |
 |---|---|---|---|
-| macOS | **OBSERVED** | Local Kiri 0.2.2 client reported `darwin/arm64`; `kiri boot --pings 2` and `kiri ps` succeeded in the recorded workspace evidence. | Kiri API and container lifecycle on this host only; this does not prove emulator-in-sandbox playability. |
-| Windows | **UNKNOWN** | No host run recorded for this project. | No Windows host or game-playability claim. |
-| Linux | **UNKNOWN** | No host run recorded for this project. | Linux guest support must not be read as Linux host support. |
-| SteamOS | **UNKNOWN** | No Steam Deck host run recorded. | Do not infer support from generic Linux guest support. |
+| Linux | **NOT_CHECKED** | No real Linux-host run recorded for this project. | Linux is the target host; Linux guest support does not establish Linux host compatibility. |
+| macOS (development host) | **OBSERVED** | Local Kiri 0.2.2 client reported `darwin/arm64`; `kiri boot --pings 2` and `kiri ps` succeeded in the recorded workspace evidence. | Development environment only. This does not prove Linux-host compatibility or emulator-in-sandbox playability. |
+
+Windows and SteamOS hosts are out of scope for now.
 
 ## Guest operating system
 
@@ -33,6 +33,7 @@ Registry attestations bind the manifest/template digest, image digest, emulator 
 - **OBSERVED** — directly inspected or executed and recorded for the stated environment.
 - **REPORTED** — stated in an existing report or document but not independently rerun here.
 - **UNKNOWN** — no qualifying evidence recorded.
+- **NOT_CHECKED** — an in-scope environment has no qualifying run recorded.
 - **BLOCKED** — the check cannot proceed until a stated dependency is resolved.
 
 See [acceptance tracking](acceptance.md) for the per-host NES and SNES evidence grid.

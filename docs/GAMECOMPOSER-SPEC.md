@@ -52,8 +52,8 @@ A rule marked `SPECIFIED` is a decision of this contract, **not** a claim that c
 1. In v0.2 `runtime.engine` is the single value `kiri`. `SPECIFIED` / `ACCEPTANCE TARGET`; `EVIDENCED` (`specs/game-compose.schema.json` const, `gamecomposer.yml`). The runtime-neutral `auto` / `docker` / `podman` choices in the superseded v0.1 draft are **not** accepted by the v0.2 schema.
 2. Game Composer **MUST NOT** require the user to install, configure, or run Docker CLI: no Docker daemon requirement, no Compose file, and no user-managed Docker images are part of this contract. `SPECIFIED`. `EVIDENCED` for the "no Docker CLI invocation" claim (`gamecomposer/runtime.py` calls the `kiri` binary only); whether Kiri's engine is Docker-API-compatible is a fact about Kiri, not a dependency of Game Composer (`docs/PLATFORM-MATRIX.md`).
 3. Kiri internals are out of scope. The adapter invokes Kiri's CLI (`kiri build`, `run`, `start`, `inspect`, `logs`, `stop`, `rm`, `image inspect`). `EVIDENCED` (`gamecomposer/runtime.py`). Whether the implementation builds images, pulls images, or supplies sources only via mounts is decision-dependent: the reviewed adapter builds a local image from `environment.build` and mounts sources; image-pull behavior is `UNKNOWN`.
-4. `environment.os` (§4.2) expresses declared intent. The current Kiri adapter **fails preflight for any value other than `linux`**. `EVIDENCED` (`_capability_check` in `gamecomposer/runtime.py`). Real host support for Windows, macOS, or SteamOS guests is `UNKNOWN` here (`docs/PLATFORM-MATRIX.md`).
-5. Kiri install commands, minimum version, and per-OS support are in `docs/PLATFORM-MATRIX.md` and are **not** restated or guaranteed here. SteamOS support is `UNKNOWN` in that matrix.
+4. `environment.os` (§4.2) expresses declared intent. The current Kiri adapter **fails preflight for any value other than `linux`**. `EVIDENCED` (`_capability_check` in `gamecomposer/runtime.py`). The only supported guest OS is Linux. Linux-host compatibility is **NOT_CHECKED**; macOS evidence describes the development host, and Windows and SteamOS hosts are out of scope (`docs/PLATFORM-MATRIX.md`).
+5. Kiri install commands, minimum version, and per-OS support are in `docs/PLATFORM-MATRIX.md` and are **not** restated or guaranteed here. Linux is the target host; macOS is the development host. Windows and SteamOS hosts are out of scope for now.
 
 ---
 
@@ -301,12 +301,11 @@ See §6. The manifest→descriptor transform, `sessionId` minting, and the statu
 | TS field-level validation | none found | `UNKNOWN` (R7 open) |
 | Kiri lifecycle calls | `gamecomposer/runtime.py` | `EVIDENCED` (code); not executed here |
 | Kiri runs on macOS host | `docs/PLATFORM-MATRIX.md` local evidence | `EVIDENCED` for Kiri, **not** playability |
-| Kiri on Windows/Linux | `docs/PLATFORM-MATRIX.md` vendor evidence | Vendor-documented; not run here |
-| Kiri on SteamOS | none | `UNKNOWN` |
+| Kiri on Linux host | `docs/PLATFORM-MATRIX.md` | **NOT_CHECKED**; Linux is the target host |
 | Manifest → launch descriptor / `sessionId` | no producer found | `UNKNOWN` (R3) |
 | Emulator/game launch, input, display for any manifest | no E2E pass record | `UNKNOWN` — **playability not claimed** (R1) |
 
-What would resolve the `UNKNOWN`s: execute `config` with `jsonschema` installed and record V3–V7 results; a TS-side validator or explicit decision to keep TS schema-agnostic; a named owner and code for the manifest→descriptor transform and `sessionId` (R3); a single authoritative status enum; real-host `kiri version` / `kiri ps` runs on Windows/Linux/SteamOS; and the seven E2E scenarios in `docs/PLAYER-UX.md` §10.1 with artifacts per `tests/e2e-strategy/REPORT_TEMPLATE.md`.
+What would resolve the `UNKNOWN`s: execute `config` with `jsonschema` installed and record V3–V7 results; a TS-side validator or explicit decision to keep TS schema-agnostic; a named owner and code for the manifest→descriptor transform and `sessionId` (R3); a single authoritative status enum; a real Linux-host `kiri version` / `kiri ps` run; and the seven E2E scenarios in `docs/PLAYER-UX.md` §10.1 with artifacts per `tests/e2e-strategy/REPORT_TEMPLATE.md`.
 
 ---
 

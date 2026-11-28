@@ -9,11 +9,11 @@ Kitty describes a game session in `gamecomposer.yml` and launches it through the
 - **Working:** Python CLI manifest validation, SHA-256 checked URL downloads, Kiri lifecycle (`config`, `up`, `ps`/`status`, `logs`, `stop`, `down`), a browser-based NES example, and a TypeScript SDK scaffold.
 - **Prototype:** Electron desktop app (`desktop/`): template picker, manifest validation and a sandboxes view wired to the Python runtime through the SDK. A real running sandbox has not been verified from the app yet.
 - **Not implemented:** native streaming from a remote host, public game catalog, cross-host scheduling, or a guest OS other than Linux containers.
-- **OS support:** the schema recognizes Linux, Windows, macOS, and SteamOS so manifests can describe intent, but the Kiri adapter currently launches Linux container guests only and fails preflight for the other OS values.
+- **Platforms:** Linux is the target host and the only guest OS in scope. macOS is the current development host, with Kiri running through its VM. Windows and SteamOS hosts are out of scope for now. The manifest schema also recognizes Windows, macOS, and SteamOS guest values, but the Kiri adapter rejects them before launch.
 
 ## Quick start
 
-Requirements: macOS or Linux, Python 3.10+, and an installed, running Kiri CLI available as `kiri` on `PATH`.
+Requirements: Linux target host (or macOS development host), Python 3.10+, and an installed, running Kiri CLI available as `kiri` on `PATH`.
 
 ```sh
 python3 -m venv .venv
