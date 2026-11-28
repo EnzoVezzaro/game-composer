@@ -7,3 +7,6 @@ examples/nes/data/
 node_modules/
 .venv/
 .gamecomposer/
+
+# Taste Skill browser profiles (runtime state, not project files)
+landing/.taste-skill/chrome-*/
