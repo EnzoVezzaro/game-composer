@@ -28,8 +28,11 @@ function venvPython(repositoryRoot, platform) {
     : path.join(repositoryRoot, '.venv', 'bin', 'python');
 }
 
-function candidateList({ repositoryRoot, env = process.env, platform = process.platform }) {
+function candidateList({ repositoryRoot, env = process.env, platform = process.platform, override = '' }) {
   const list = [];
+  // A Settings override is tried first; when it cannot run the package the
+  // usual order still applies, so a bad path never strands the app.
+  if (override) list.push({ executable: override, source: 'Settings override', mustExist: true });
   if (env.GAMECOMPOSER_PYTHON) list.push({ executable: env.GAMECOMPOSER_PYTHON, source: 'GAMECOMPOSER_PYTHON' });
   list.push({ executable: venvPython(repositoryRoot, platform), source: 'repository .venv', mustExist: true });
   if (platform !== 'win32') list.push({ executable: 'python3', source: 'PATH' });
@@ -88,11 +91,12 @@ async function locatePython({
   probe = defaultProbe,
   exists = fs.existsSync,
   uvAvailable = () => hasCommand(platform === 'win32' ? 'uv.exe' : 'uv', env),
+  override = '',
 } = {}) {
   if (!repositoryRoot) throw new TypeError('repositoryRoot is required.');
   const command = installCommand({ repositoryRoot, hasUv: uvAvailable() });
   let firstIncomplete = null;
-  for (const candidate of candidateList({ repositoryRoot, env, platform })) {
+  for (const candidate of candidateList({ repositoryRoot, env, platform, override })) {
     if (candidate.mustExist && !exists(candidate.executable)) continue;
     const result = await probe(candidate.executable, { repositoryRoot, env });
     if (!result.ok) continue;

@@ -39,9 +39,16 @@ function createSettingsStore({ directory, fileSystem = fs, onError = () => {} })
     },
     set(patch) {
       const next = sanitize({ ...(current ?? load()), ...patch });
+      // The same file holds the Settings view's groups (settings-store.cjs);
+      // keep every key this module does not own instead of overwriting them.
+      let raw = {};
+      try {
+        const parsed = JSON.parse(fileSystem.readFileSync(file, 'utf8'));
+        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) raw = parsed;
+      } catch { raw = {}; }
       fileSystem.mkdirSync(directory, { recursive: true });
       const temp = `${file}.tmp`;
-      fileSystem.writeFileSync(temp, `${JSON.stringify(next, null, 2)}\n`, 'utf8');
+      fileSystem.writeFileSync(temp, `${JSON.stringify({ ...raw, ...next }, null, 2)}\n`, 'utf8');
       fileSystem.renameSync(temp, file);
       current = next;
       return current;

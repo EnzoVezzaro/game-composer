@@ -8,6 +8,7 @@ const { createPythonRequestTransport } = require('./python-request-bridge.cjs');
 const { createSettingsStore } = require('./settings-store.cjs');
 const { defaults: DEFAULT_SETTINGS } = require('./settings-schema.js');
 const { locatePython } = require('./python-locator.cjs');
+const runtimeFacts = require('./runtime-facts.cjs');
 const { listTemplates, resolveTemplate } = require('./templates.cjs');
 
 const LIFECYCLE_OPERATIONS = Object.freeze(['up', 'status', 'logs', 'stop', 'down']);
@@ -16,6 +17,10 @@ const UP_TIMEOUT_MS = 120_000;
 const PROBE_TIMEOUT_MS = 2_000;
 const LOOPBACK_HOSTS = new Set(['127.0.0.1', 'localhost', '[::1]']);
 const INSTANCE_ID = /^[a-z0-9]{1,16}$/;
+
+function readPackageVersion() {
+  try { return JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'package.json'), 'utf8')).version || ''; } catch { return ''; }
+}
 
 // Same id the Python runtime derives (sha256 of the resolved manifest path).
 function projectIdFor(configPath) {
@@ -89,6 +94,11 @@ function createDesktopHandlers({
   upTimeoutMs = UP_TIMEOUT_MS,
   sdkUrl = null,
   userDataPath = null,
+  kiriLocator = runtimeFacts.locateKiri,
+  pythonFactsProbe = runtimeFacts.pythonFacts,
+  revisionProbe = runtimeFacts.gitRevision,
+  appInfo = null,
+  onSettingsChange = () => {},
 }) {
   if (!repositoryRoot) throw new TypeError('repositoryRoot is required.');
   // Every project open in this window, by manifest path. Sandboxes are not
@@ -98,6 +108,7 @@ function createDesktopHandlers({
   let knownSandboxes = new Set();
   let sdkPromise;
   let pythonPromise;
+  let detectedPromise = null;
   const settingsStore = userDataPath ? createSettingsStore(path.join(userDataPath, 'settings.json')) : null;
   const active = new Map();
 
@@ -107,14 +118,60 @@ function createDesktopHandlers({
     return sdkPromise;
   }
 
+  function storedSettings() {
+    try { return settingsStore ? settingsStore.load() : structuredClone(DEFAULT_SETTINGS); } catch { return structuredClone(DEFAULT_SETTINGS); }
+  }
+
+  // Settings overrides that the Python runtime reads from its environment.
+  function runtimeEnv(settings = storedSettings()) {
+    const runtime = settings.runtime || {};
+    const env = {};
+    if (runtime.kiriPath) env.GAMECOMPOSER_KIRI = runtime.kiriPath;
+    if (runtime.socket) env.DOCKER_HOST = `unix://${runtime.socket}`;
+    return env;
+  }
+
   function checkRuntime(force = false) {
     if (force || !pythonPromise) {
-      pythonPromise = Promise.resolve(pythonLocator({ repositoryRoot })).catch((error) => {
+      const override = storedSettings().runtime?.pythonPath || '';
+      pythonPromise = Promise.resolve(pythonLocator({ repositoryRoot, ...(override ? { override } : {}) })).catch((error) => {
         pythonPromise = null;
         throw error;
       });
     }
     return pythonPromise;
+  }
+
+  async function detect(settings) {
+    const runtime = settings.runtime || {};
+    const [python, kiri, revision] = await Promise.all([
+      checkRuntime().catch((error) => ({ ok: false, reason: 'error', message: error?.message || String(error) })),
+      Promise.resolve(kiriLocator({ override: runtime.kiriPath || '', socketOverride: runtime.socket || '' }))
+        .catch((error) => ({ ok: false, reason: 'error', detail: error?.message || String(error) })),
+      Promise.resolve(revisionProbe({ repositoryRoot })).catch(() => ''),
+    ]);
+    const facts = python.ok
+      ? await Promise.resolve(pythonFactsProbe({ executable: python.executable, repositoryRoot, env: { ...process.env, ...runtimeEnv(settings) } }))
+        .catch((error) => ({ ok: false, reason: 'probe-failed', detail: error?.message || String(error) }))
+      : { ok: false, reason: 'no-python' };
+    const info = appInfo || {};
+    return {
+      detectedAt: Date.now(),
+      python,
+      kiri,
+      registry: facts.ok ? { url: facts.registryUrl, defaultUrl: facts.defaultRegistryUrl, cacheDir: facts.cacheDir } : { reason: facts.reason, detail: facts.detail || '' },
+      library: facts.ok ? { dataFolder: facts.dataDir } : { reason: facts.reason, detail: facts.detail || '' },
+      app: {
+        name: info.name || 'Kitty',
+        version: info.version || readPackageVersion(),
+        electron: info.electron || process.versions.electron || '',
+        chrome: info.chrome || process.versions.chrome || '',
+        node: process.versions.node,
+        platform: `${process.platform} ${process.arch}`,
+        revision,
+        packaged: Boolean(info.packaged),
+      },
+    };
   }
 
   async function transportFor(limitMs) {
@@ -124,7 +181,7 @@ function createDesktopHandlers({
       error.code = 'PYTHON_API_MODULE_UNAVAILABLE';
       throw error;
     }
-    return transportFactory({ repositoryRoot, timeoutMs: limitMs, requestTimeoutMs: limitMs, pythonExecutable: python.executable });
+    return transportFactory({ repositoryRoot, timeoutMs: limitMs, requestTimeoutMs: limitMs, pythonExecutable: python.executable, extraEnv: runtimeEnv() });
   }
 
   async function loadProject(configPath, origin) {
@@ -166,7 +223,10 @@ function createDesktopHandlers({
     const payload = registryPayload(request);
     const python = await checkRuntime();
     if (!python.ok) throw new Error(python.message);
-    return createPythonRequestTransport({ repositoryRoot, pythonExecutable: python.executable }).invoke(request.operation, payload);
+    const settings = storedSettings();
+    if (payload.registryUrl === undefined && /^https:\/\//.test(settings.registry?.url || '')) payload.registryUrl = settings.registry.url;
+    if (payload.dataDir === undefined && settings.library?.dataFolder) payload.dataDir = settings.library.dataFolder;
+    return createPythonRequestTransport({ repositoryRoot, pythonExecutable: python.executable, extraEnv: runtimeEnv(settings) }).invoke(request.operation, payload);
   });
   ipcMain.handle('manifest:schema', async () => JSON.parse(fs.readFileSync(path.join(repositoryRoot, 'specs/game-compose.schema.json'), 'utf8')));
   ipcMain.handle('file:pickRom', async () => {
@@ -184,11 +244,37 @@ function createDesktopHandlers({
   ipcMain.handle('settings:get', async () => settingsStore ? settingsStore.load() : { ...DEFAULT_SETTINGS });
   ipcMain.handle('settings:save', async (_event, value) => {
     if (!settingsStore) throw new Error('Settings storage is unavailable.');
-    return settingsStore.save(value);
+    const saved = settingsStore.save(value);
+    detectedPromise = null; // overrides change what is effective
+    onSettingsChange(saved);
+    return saved;
   });
   ipcMain.handle('settings:resetGroup', async (_event, group) => {
     if (!settingsStore) throw new Error('Settings storage is unavailable.');
-    return settingsStore.resetGroup(String(group));
+    const saved = settingsStore.resetGroup(String(group));
+    detectedPromise = null;
+    onSettingsChange(saved);
+    return saved;
+  });
+  // Stored overrides plus what the app detects and would use without them.
+  // `force` re-runs every probe (Re-detect); the Python check it refreshes is
+  // the same one the top-bar runtime chip reads.
+  ipcMain.handle('settings:effective', async (_event, request) => {
+    const force = Boolean(request?.force);
+    const settings = storedSettings();
+    if (force || !detectedPromise) {
+      if (force) checkRuntime(true).catch(() => {});
+      detectedPromise = detect(settings).catch((error) => { detectedPromise = null; throw error; });
+    }
+    return { settings, detected: await detectedPromise };
+  });
+  ipcMain.handle('settings:openDataFolder', async () => {
+    const detected = await (detectedPromise || (detectedPromise = detect(storedSettings())));
+    const folder = storedSettings().library?.dataFolder || detected.library?.dataFolder || '';
+    if (!folder || !shell?.openPath) return { ok: false, path: folder };
+    fs.mkdirSync(folder, { recursive: true });
+    const failure = await shell.openPath(folder);
+    return { ok: !failure, path: folder, message: failure || '' };
   });
 
   ipcMain.handle('templates:list', async () => {

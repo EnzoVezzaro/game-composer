@@ -347,3 +347,20 @@ test('settings persist "Show in menu bar" and reject bad values', () => {
   }
   assert.deepEqual(sanitize(null), { showInMenuBar: true });
 });
+
+test('the tray toggle keeps the Settings groups that share settings.json', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gc-settings-'));
+  try {
+    const { createSettingsStore: createGroupStore } = require('../src/settings-store.cjs');
+    const groups = createGroupStore(path.join(dir, 'settings.json'));
+    const saved = groups.save({ ...groups.load(), language: 'es', runtime: { ...groups.load().runtime, kiriPath: '/opt/kiri' } });
+    assert.equal(saved.showInMenuBar, true); // same default as the tray
+    createSettingsStore({ directory: dir }).set({ showInMenuBar: false });
+    const after = groups.load();
+    assert.equal(after.showInMenuBar, false);
+    assert.equal(after.language, 'es');
+    assert.equal(after.runtime.kiriPath, '/opt/kiri');
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});

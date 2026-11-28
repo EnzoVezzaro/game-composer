@@ -129,7 +129,7 @@ function loadRenderer(desktop) {
   for (const file of ['pixel-art.js', 'studio-status.js', 'ui-core.js', 'sandbox-model.js', 'renderer.js']) {
     vm.runInContext(fs.readFileSync(path.join(SRC, file), 'utf8'), context, { filename: file });
   }
-  return { el: (id) => document.getElementById(id), document };
+  return { el: (id) => document.getElementById(id), document, window };
 }
 
 const flush = () => new Promise((resolve) => setImmediate(resolve));

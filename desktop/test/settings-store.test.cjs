@@ -11,7 +11,7 @@ function tmpFile() { return path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'gc-
 
 test('defaults: versioned, full shape, item-175 showInMenuBar key', () => {
   assert.equal(defaults.version, SETTINGS_VERSION);
-  assert.equal(defaults.showInMenuBar, false);
+  assert.equal(defaults.showInMenuBar, true); // the tray's own default (settings.cjs)
   assert.ok(groups.includes('appearance') && groups.includes('language') && groups.includes('runtime'));
   assert.ok(groups.includes('registry') && groups.includes('library') && groups.includes('sandboxes') && groups.includes('controllers'));
   assert.ok(!groups.includes('version') && !groups.includes('showInMenuBar'));
@@ -63,12 +63,12 @@ test('migration v0 -> v1; item-175 menuBar.showInMenuBar lifted; unknown keys dr
 
 test('reset per group; menuBar + showInMenuBar reset; unknown group rejected', () => {
   const file = tmpFile(); const store = createSettingsStore(file);
-  store.save({ ...defaults, language: 'es', appearance: { ...defaults.appearance, theme: 'dark' }, showInMenuBar: true });
+  store.save({ ...defaults, language: 'es', appearance: { ...defaults.appearance, theme: 'dark' }, showInMenuBar: false });
   const reset = store.resetGroup('appearance');
   assert.equal(reset.appearance.theme, 'system');
   assert.equal(reset.language, 'es'); // other groups untouched
   const menu = store.resetGroup('menuBar');
-  assert.equal(menu.showInMenuBar, false);
+  assert.equal(menu.showInMenuBar, true);
   assert.throws(() => store.resetGroup('nope'), RangeError);
 });
 

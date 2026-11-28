@@ -110,6 +110,7 @@ function createPythonApiTransport({
   killGraceMs = KILL_GRACE_MS,
   maxOutputBytes = MAX_OUTPUT_BYTES,
   spawnProcess = spawn,
+  extraEnv = {},
 }) {
   if (!repositoryRoot) throw new TypeError('repositoryRoot is required.');
   validateTimeout(requestTimeoutMs, 'requestTimeoutMs', MAX_REQUEST_TIMEOUT_MS);
@@ -150,6 +151,7 @@ function createPythonApiTransport({
       const projectDirectory = request.projectDirectory ?? (listing ? repositoryRoot : path.dirname(configPath));
       const env = {
         ...process.env,
+        ...extraEnv,
         PYTHONPATH: [repositoryRoot, process.env.PYTHONPATH].filter(Boolean).join(path.delimiter),
       };
 

@@ -53,4 +53,6 @@ contextBridge.exposeInMainWorld('gameComposerDesktop', Object.freeze({
   getSettings: () => ipcRenderer.invoke('settings:get'),
   saveSettings: (value) => ipcRenderer.invoke('settings:save', value),
   resetSettingsGroup: (group) => ipcRenderer.invoke('settings:resetGroup', String(group)),
+  getEffectiveSettings: (options) => ipcRenderer.invoke('settings:effective', { force: options?.force === true }),
+  openDataFolder: () => ipcRenderer.invoke('settings:openDataFolder'),
 }));
