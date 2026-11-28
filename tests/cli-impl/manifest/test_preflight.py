@@ -40,13 +40,27 @@ def _url_source(**overrides):
 
 
 def _v2_document(emulator_source=None, game_source=None):
-    services = {
-        "frontend": {
-            "emulator": {"source": emulator_source or {"path": "./bin/emu"}},
-            "game": {"source": game_source or {"path": "./rom.nes"}},
-        }
+    # Schema-complete so main's strict load() can reach the preflight gate.
+    service = {
+        "console": {"platform": "nes"},
+        "environment": {
+            "os": "linux", "distribution": "alpine", "image": "gamecomposer-test:local",
+            "command": ["/usr/bin/env"], "args": [], "workingDir": "/gamecomposer", "env": {},
+        },
+        "emulator": {
+            "source": emulator_source or _url_source(url="https://assets.example.com/emu.tar.gz"),
+            "executable": "/usr/local/bin/python", "args": [],
+        },
+        "game": {"title": "Test Game", "source": game_source or _url_source()},
+        "controls": {"gamepads": 1, "mapping": {}},
+        "resources": {"cpus": 1, "memory": "256MiB"},
+        "storage": {"saves": "./data/saves", "writable": "./data/user"},
+        "network": {"mode": "bridge"},
+        "outputs": {"video": "browser-local", "audio": "browser-local"},
+        "lifecycle": {"restart": "never", "stopGraceSeconds": 3},
     }
-    return {"apiVersion": "gamecomposer.dev/v0.2", "services": services}
+    return {"apiVersion": "gamecomposer.dev/v0.2", "name": "test",
+            "runtime": {"engine": "kiri"}, "services": {"frontend": service}}
 
 
 def _v1_document(emulator_source=None, game_source=None):

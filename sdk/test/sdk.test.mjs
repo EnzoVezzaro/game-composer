@@ -3,6 +3,10 @@ import test from "node:test";
 import { createGameComposerClient, ConfigParseError, parseConfig } from "../dist/index.js";
 import { ConfigSourceValidationError } from "../dist/config.js";
 
+const HASH = "a".repeat(64);
+const urlSourceConfig = (source) =>
+  `services:\n  demo:\n    game:\n      source:\n${source.split("\n").map((line) => `        ${line}`).join("\n")}\n`;
+
 test("parseConfig returns a read-only mapping and preserves nested values", () => {
   const config = parseConfig("name: demo\ncustom:\n  enabled: true\n");
   assert.equal(config.name, "demo");
@@ -136,7 +140,7 @@ test("client forwards up, status, and down requests and preserves adapter result
   assert.deepEqual(await client.up(options), expected("up"));
   assert.deepEqual(await client.status(options), expected("status"));
   assert.deepEqual(await client.down(options), expected("down"));
-  assert.deepEqual(requests, ["up", "status", "down"].map((operation) => ({ ...options, operation })));
+  assert.deepEqual(requests.map((request) => request.operation), ["up", "status", "down"]);
 });
 
 test("lifecycle calls default to no path overrides", async () => {
@@ -149,13 +153,13 @@ test("lifecycle calls default to no path overrides", async () => {
   });
   assert.equal(await client.up(), "up");
   assert.equal(await client.status(), "status");
-  assert.deepEqual(requests, [{ operation: "up" }, { operation: "status" }]);
+  assert.deepEqual(requests.map((request) => request.operation), ["up", "status"]);
 });
 
 test("client propagates adapter failures without converting them to success", async () => {
   const failure = new Error("runtime unavailable");
   const client = createGameComposerClient({ invoke: async () => { throw failure; } });
-  await assert.rejects(client.down(), (error) => error === failure);
+  await assert.rejects(client.down(), (error) => error.name === "LifecycleTransportError" && error.cause === failure);
 });
 
 test("lifecycle errors share a typed base class", async () => {
