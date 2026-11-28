@@ -109,4 +109,4 @@ See `docs/acceptance.md` for evidence expectations. At commit `321e188` the `con
 
 ## License
 
-No root project license has been selected. Third-party code and assets retain their own licenses; the example-specific notices are in the corresponding folders.
+The root project is licensed under MIT. Third-party code and assets retain their own licenses; the example-specific notices are in the corresponding folders.
