@@ -158,8 +158,12 @@ def load(path: str | Path) -> dict:
         schema_path = Path(__file__).with_name("game-compose.schema.json")
         schema = json.loads(schema_path.read_text(encoding="utf-8"))
         jsonschema.Draft202012Validator.check_schema(schema)
+        # JSON Schema format keywords are annotations unless a checker is
+        # explicitly supplied. Treat malformed URI values as validation errors.
         errors = sorted(
-            jsonschema.Draft202012Validator(schema).iter_errors(document),
+            jsonschema.Draft202012Validator(
+                schema, format_checker=jsonschema.FormatChecker()
+            ).iter_errors(document),
             key=lambda error: tuple(map(str, error.absolute_path)),
         )
     except ImportError as exc:
@@ -172,6 +176,21 @@ def load(path: str | Path) -> dict:
             for error in errors
         )
         raise ManifestError(f"manifest validation failed: {details}")
+    for name, service in document["services"].items():
+        for component in ("emulator", "game"):
+            source = service[component]["source"]
+            if "url" not in source:
+                continue
+            parsed = urlparse(source["url"])
+            if (
+                parsed.scheme != "https"
+                or not parsed.hostname
+                or parsed.username is not None
+                or parsed.password is not None
+            ):
+                raise ManifestError(
+                    f"services.{name}.{component}.source.url must be a valid HTTPS URL without embedded credentials"
+                )
     order(document)  # verifies dependency references and rejects cycles
     _normalize_paths(document, manifest.parent)
     return document

@@ -29,6 +29,21 @@ _SERVICE_ID = re.compile(r"^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,62}$")
 _MAX_ASSET_BYTES = 8 * 1024 * 1024 * 1024
 
 
+class _HTTPSRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Keep URL sources on HTTPS across redirects."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        parsed = urlparse(newurl)
+        if (
+            parsed.scheme != "https"
+            or not parsed.hostname
+            or parsed.username is not None
+            or parsed.password is not None
+        ):
+            raise RuntimeError_("URL source redirect must remain HTTPS and cannot embed credentials")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
 def _project_id(path: Path) -> str:
     return hashlib.sha256(str(path.resolve()).encode("utf-8")).hexdigest()[:12]
 
@@ -118,6 +133,13 @@ def _source_path(root: Path, source: dict, cache_root: Path) -> Path:
     url = source["url"]
     digest = source["sha256"].lower()
     parsed = urlparse(url)
+    if (
+        parsed.scheme != "https"
+        or not parsed.hostname
+        or parsed.username is not None
+        or parsed.password is not None
+    ):
+        raise ValueError("URL sources must use HTTPS without embedded credentials")
     filename = Path(unquote(parsed.path)).name or "asset"
     if filename in {".", ".."} or any(char in filename for char in ("/", "\\", "\0")):
         raise ValueError(f"invalid source filename in URL: {url}")
@@ -131,7 +153,8 @@ def _source_path(root: Path, source: dict, cache_root: Path) -> Path:
     total = 0
     temporary: str | None = None
     try:
-        with urllib.request.urlopen(request, timeout=30) as response, tempfile.NamedTemporaryFile(
+        opener = urllib.request.build_opener(_HTTPSRedirectHandler())
+        with opener.open(request, timeout=30) as response, tempfile.NamedTemporaryFile(
             dir=destination.parent, prefix=".download-", delete=False
         ) as output:
             temporary = output.name
