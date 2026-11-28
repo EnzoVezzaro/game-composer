@@ -58,6 +58,25 @@ function isLoopbackUrl(value) {
   }
 }
 
+// The renderer names a Python operation ("library.addConsole") and a small JSON
+// payload. Python keeps the operation allowlist and validates every field; here
+// the shape and size are checked, and the storage locations (data, cache,
+// registry URL) can never be chosen by the page: they come from the environment.
+const REGISTRY_OPERATION = /^(registry|library|manifest|sandbox)\.[A-Za-z]{1,40}$/;
+const MAX_REGISTRY_PAYLOAD_BYTES = 256 * 1024;
+const RENDERER_FORBIDDEN_KEYS = Object.freeze(['dataDir', 'cacheDir', 'registryUrl']);
+function registryPayload(request) {
+  if (!request || typeof request.operation !== 'string' || !REGISTRY_OPERATION.test(request.operation)
+    || !request.payload || typeof request.payload !== 'object' || Array.isArray(request.payload)) {
+    throw new TypeError('A registry operation and payload are required.');
+  }
+  const text = JSON.stringify(request.payload);
+  if (Buffer.byteLength(text) > MAX_REGISTRY_PAYLOAD_BYTES) throw new RangeError('The request payload is too large.');
+  const payload = JSON.parse(text);
+  for (const key of RENDERER_FORBIDDEN_KEYS) delete payload[key];
+  return payload;
+}
+
 function createDesktopHandlers({
   ipcMain,
   dialog,
@@ -144,16 +163,14 @@ function createDesktopHandlers({
   });
 
   ipcMain.handle('registry:request', async (_event, request) => {
-    if (!request || typeof request.operation !== 'string' || !request.payload || typeof request.payload !== 'object') {
-      throw new TypeError('A registry operation and payload are required.');
-    }
+    const payload = registryPayload(request);
     const python = await checkRuntime();
     if (!python.ok) throw new Error(python.message);
-    return createPythonRequestTransport({ repositoryRoot, pythonExecutable: python.executable }).invoke(request.operation, request.payload);
+    return createPythonRequestTransport({ repositoryRoot, pythonExecutable: python.executable }).invoke(request.operation, payload);
   });
   ipcMain.handle('manifest:schema', async () => JSON.parse(fs.readFileSync(path.join(repositoryRoot, 'specs/game-compose.schema.json'), 'utf8')));
   ipcMain.handle('file:pickRom', async () => {
-    const result = await dialog.showOpenDialog({ properties: ['openFile'], filters: [{ name: 'Game ROM', extensions: ['nes','fds','sfc','smc','gb','gbc','gba','md','gen','sms','gg','n64','z64','v64','nds','iso','cue','chd','pce','a26','zip','7z'] }] });
+    const result = await dialog.showOpenDialog({ properties: ['openFile'], filters: [{ name: 'Game ROM', extensions: ['nes','fds','sfc','smc','gb','gbc','gba','md','gen','sms','gg','n64','z64','v64','nds','iso','cue','chd','pce','a26','zip','7z'] }, { name: 'All files', extensions: ['*'] }] });
     return result.canceled ? null : result.filePaths[0] || null;
   });
   ipcMain.handle('file:pickManifest', async () => {
@@ -384,5 +401,6 @@ module.exports = {
   actionableError,
   isLoopbackUrl,
   projectIdFor,
+  registryPayload,
   LIFECYCLE_OPERATIONS,
 };

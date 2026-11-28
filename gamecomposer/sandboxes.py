@@ -148,8 +148,8 @@ class Sandboxes:
         check = self.check_name(name)
         if not check["ok"]:
             raise SandboxError(check["error"])
-        composed = compose(self.registry, name=check["slug"], console_id=console_id, game=game,
-                           controller_id=controller_id, mapping=mapping)
+        parts = library.resolve_parts(console_id, controller_id, mapping)
+        composed = compose(self.registry, name=check["slug"], game=game, **parts)
         if manifest_text:
             checked = validate_text(manifest_text)
             if not checked["ok"]:

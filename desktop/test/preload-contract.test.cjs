@@ -120,3 +120,13 @@ test('tray navigation subscription uses the dedicated IPC channel and can be rem
   unsubscribe();
   assert.equal(listeners.has('tray:navigate'), false);
 });
+
+test('registry:request payloads are shape- and size-checked, and storage paths never come from the page', () => {
+  const { registryPayload } = require('../src/main.cjs');
+  const payload = registryPayload({ operation: 'library.addConsole', payload: { baseId: 'jsnes-nes', dataDir: '/etc', cacheDir: '/tmp', registryUrl: 'https://evil.test/index.json' } });
+  assert.deepEqual(payload, { baseId: 'jsnes-nes' });
+  for (const bad of [null, { operation: 'os.system', payload: {} }, { operation: 'library.add; rm', payload: {} }, { operation: 'library.list', payload: [] }, { operation: 'library.list' }]) {
+    assert.throws(() => registryPayload(bad), TypeError);
+  }
+  assert.throws(() => registryPayload({ operation: 'library.addController', payload: { name: 'x'.repeat(300 * 1024) } }), RangeError);
+});

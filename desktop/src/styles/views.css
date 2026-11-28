@@ -89,6 +89,20 @@ input[aria-invalid="true"] { border-color: var(--danger); }
 .field small { color: var(--muted); font-size: 12px; }
 .form-actions, .create-actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; margin-top: 18px; }
 .library-form { max-width: 560px; }
+.library-form .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+.library-form .file-row { display: flex; gap: 8px; align-items: center; }
+.library-form .file-row input { flex: 1 1 auto; min-width: 0; }
+.library-form .mapping-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.library-form .mapping-row { display: grid; gap: 4px; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.library-form .mapping-row > span { font: 600 12px/1.2 var(--mono); text-transform: uppercase; color: var(--muted); }
+.form-errors:empty { display: none; }
+.form-errors { margin: 4px 0 0; padding: 10px 12px; border: 1px solid var(--danger); border-radius: var(--radius); background: var(--danger-soft); }
+.field-error { color: var(--danger); font: 500 13px/1.4 var(--ui); }
+.library-grid .card-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+.library-grid section[data-empty] { display: grid; gap: 10px; justify-items: start; }
+.library-grid section[data-empty] p:first-child { color: var(--ink); font: 700 20px/1.2 var(--display); }
+.library-set { display: grid; gap: 0; }
+@media (max-width: 640px) { .library-form .form-grid { grid-template-columns: 1fr; } }
 
 /* ---------- Create (3 stages) ---------- */
 .stepper { list-style: none; margin: 0 0 22px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }

@@ -101,3 +101,15 @@ test('new copy is translated in both locales', () => {
     assert.notEqual(en[key], key);
   }
 });
+
+test('library tabs carry a primary Add action and Create can pick a saved console + game + controller', () => {
+  assert.ok(shell.includes("button(t(root.GCLibraryView.ADD_KEY[kind]), () => panelApi.openForm(kind), 'primary')"));
+  assert.ok(html.indexOf('./views/library.js') < html.indexOf('./library-panel.js') && html.indexOf('./library-panel.js') < html.indexOf('./shell.js'));
+  for (const key of ['create.pickGame', 'create.pickConsole', 'create.pickController']) assert.ok(shell.includes(`'${key}'`), key);
+  assert.ok(shell.includes('view.createChoices(state.library, state.catalog)'));
+  assert.ok(shell.includes('view.defaultsForGame('));
+  // Favorites use the Python library's singular kind.
+  assert.ok(shell.includes("request('library.favorite', { kind: 'game'"));
+  // Nothing is created before Create: the library set only recomposes the read-only preview.
+  assert.ok(/const recompose = \(\) => composeDraft\(\)/.test(shell));
+});

@@ -349,6 +349,16 @@
 
   // ---------- Local library ----------
 
+  // Add / edit / remove forms live in library-panel.js; this file keeps the tabs and grid.
+  let libraryPanel = null;
+  function panelFor() {
+    libraryPanel ??= root.GCLibraryPanel.createLibraryPanel({
+      node, button, t, request, desktop: api, base, pageHead, noticeLine, setNotice, describe, navigate, state, loadCatalog,
+      view: root.GCLibraryView,
+    });
+    return libraryPanel;
+  }
+
   async function renderLibrary(kind) {
     const epoch = state.epoch;
     try {
@@ -370,82 +380,22 @@
       item.setAttribute('aria-label', active ? t('library.favoriteOn') : t('library.favoriteOff'));
       item.addEventListener('click', async () => {
         try {
-          await request('library.favorite', { kind: 'games', id: item.dataset.favorite, favorite: !active });
+          await request('library.favorite', { kind: 'game', id: item.dataset.favorite, favorite: !active });
           setNotice(t('settings.saved'));
           await renderLibrary(kind);
         } catch (error) { state.error = describe(error); render(); }
       });
     });
-    list.querySelectorAll('[data-action="edit"]').forEach((item) => item.addEventListener('click', () => editGame(item.dataset.id, kind)));
-
-    const importPanel = node('div', { className: 'panel panel-pad panel-gap' });
-    const pathInput = node('input', { type: 'text', 'aria-label': t('library.gameFile'), placeholder: t('library.gameFile'), dataset: { navKey: 'library-path' } });
-    const titleInput = node('input', { type: 'text', 'aria-label': t('library.gameTitle'), placeholder: t('library.gameTitle'), required: true });
-    const consoleInput = node('select', { 'aria-label': t('library.console'), required: true });
-    consoleInput.append(node('option', { value: '', text: t('library.console') }));
-    for (const item of (state.catalog || []).filter((entry) => entry.kind === 'console')) {
-      consoleInput.append(node('option', { value: item.id, text: item.name || item.id }));
-    }
-    for (const item of (state.library?.consoles || [])) {
-      if (![...consoleInput.options].some((option) => option.value === item.id)) consoleInput.append(node('option', { value: item.id, text: item.name || item.id }));
-    }
-    const drop = node('div', { className: 'rom-drop', tabindex: '0', role: 'button', 'aria-label': t('library.importFolder'), text: `${t('library.importFile')} · ${t('library.importFolder')} — ${t('library.dropHint')}` });
-    drop.addEventListener('dragover', (event) => { event.preventDefault(); drop.classList.add('is-dragging'); });
-    drop.addEventListener('dragleave', () => drop.classList.remove('is-dragging'));
-    drop.addEventListener('drop', (event) => {
-      event.preventDefault(); drop.classList.remove('is-dragging');
-      const file = event.dataTransfer?.files?.[0];
-      if (file?.path) { pathInput.value = file.path; if (!titleInput.value) titleInput.value = file.name; }
-    });
-    const add = async (folder) => {
-      if (!pathInput.value || !consoleInput.value) { setNotice(t('field.required')); return; }
-      try {
-        await request(folder ? 'library.addLocalFolder' : 'library.addLocalGame', {
-          path: pathInput.value, title: titleInput.value || undefined, consoleId: consoleInput.value,
-        });
-        setNotice(t('settings.saved'));
-        await renderLibrary(kind);
-      } catch (error) { state.error = describe(error); render(); }
-    };
-    importPanel.append(
-      node('div', { className: 'field' }, [node('span', { text: t('library.gameFile') }), pathInput]),
-      drop,
-      node('div', { className: 'field' }, [node('span', { text: t('library.gameTitle') }), titleInput]),
-      node('div', { className: 'field' }, [node('span', { text: t('library.console') }), consoleInput]),
-      node('div', { className: 'toolbar' }, [
-        button(t('library.importFile'), () => add(false), 'primary'), button(t('library.importFolder'), () => add(true)),
-      ]),
-    );
+    const panelApi = panelFor();
+    panelApi.bind(list, kind, () => renderLibrary(kind));
+    const add = button(t(root.GCLibraryView.ADD_KEY[kind]), () => panelApi.openForm(kind), 'primary');
+    add.dataset.action = 'add-item';
 
     baseFor(epoch, [
-      pageHead(t('library.title'), t('library.lede')), tabs,
-      kind === 'games' ? importPanel : null,
+      pageHead(t('library.title'), t('library.lede'), add), tabs,
       list, noticeLine(), node('p', { className: 'local-note', text: t('library.localOnly') }),
       errorPanel(state.error, () => { state.error = null; navigate(kind); }),
     ]);
-  }
-
-  async function editGame(id, kind) {
-    const game = (state.library?.games || []).find((item) => item.id === id);
-    if (!game) return;
-    const form = node('form', { className: 'library-form' });
-    const title = node('input', { type: 'text', name: 'title', value: game.title || '', 'aria-label': t('library.gameTitle'), required: true });
-    const notes = node('textarea', { name: 'notes', 'aria-label': t('library.notes'), value: game.notes || '' });
-    form.append(node('div', { className: 'field' }, [node('span', { text: t('library.gameTitle') }), title]),
-      node('div', { className: 'field' }, [node('span', { text: t('library.notes') }), notes]),
-      node('div', { className: 'form-actions' }, [
-        node('button', { type: 'submit', className: 'button primary', text: t('library.save') }),
-        button(t('library.cancelEdit'), () => navigate(kind)),
-      ]));
-    form.addEventListener('submit', async (event) => {
-      event.preventDefault();
-      try {
-        await request('library.updateGame', { id, fields: { title: title.value, notes: notes.value } });
-        setNotice(t('settings.saved'));
-        await renderLibrary(kind);
-      } catch (error) { state.error = describe(error); render(); }
-    });
-    base([pageHead(t('library.editTitle'), game.title || ''), form]);
   }
 
   // ---------- Create flow: Select / Configure / Review & Launch ----------
@@ -559,15 +509,7 @@
     } else if (w.source.type === 'library') {
       try {
         state.library = await request('library.list');
-        const games = state.library?.games || [];
-        const consoles = state.library?.consoles || [];
-        if (!games.length) form.append(node('p', { className: 'empty', text: t('library.emptyFiltered') }));
-        form.append(node('p', { className: 'field' }, [node('span', { text: t('create.fromLibrary') })]));
-        form.append(picker('library.gameTitle', games.map((game) => ({ id: game.id, name: game.title })), w.source.id || '', (value) => {
-          w.source = { type: 'library', id: value, gameId: value };
-          composeDraft().then(() => renderWizard());
-        }));
-        form.append(picker('library.console', consoles.map((item) => ({ id: item.id, name: item.name })), w.consoleId, (value) => { w.consoleId = value; composeDraft().then(() => renderWizard()); }));
+        form.append(librarySetPickers(w));
       } catch (error) { state.error = describe(error); }
     }
     const name = node('input', { type: 'text', 'aria-label': t('create.name'), value: w.name, required: true, placeholder: t('create.name') });
@@ -578,6 +520,35 @@
       node('label', { className: 'field' }, [node('span', { text: t('create.description') }), description]));
     if (!w.romPath && !w.manifestText && !w.source.id) form.append(node('p', { className: 'empty', text: t('create.noSource') }));
     return form;
+  }
+  // Library set: one saved game + console + controller. Saved items come first; registry
+  // consoles/controllers stay available. Picking a game preselects its console and a
+  // compatible controller; every change recomposes the read-only manifest preview in Python.
+  function librarySetPickers(w) {
+    const view = root.GCLibraryView;
+    const choices = view.createChoices(state.library, state.catalog);
+    const registryGame = state.catalog.find((entry) => entry.kind === 'game' && entry.id === w.source.id);
+    if (registryGame && !choices.games.some((game) => game.id === registryGame.id)) {
+      choices.games.push({ id: registryGame.id, name: registryGame.name, platform: registryGame.platform || '', consoleId: (registryGame.consoles || [])[0] || '' });
+    }
+    if (w.source.id && !w.consoleId && !w.controllerId) Object.assign(w, view.defaultsForGame(w.source.id, choices, w));
+    const recompose = () => composeDraft().then(() => renderWizard());
+    const holder = node('div', { className: 'library-set', dataset: { source: 'library' } });
+    holder.append(node('p', { className: 'field' }, [node('span', { text: t('create.fromLibrary') })]));
+    holder.append(picker('create.pickGame', choices.games, w.source.id || '', (value) => {
+      w.source = { type: 'library', id: value, gameId: value };
+      Object.assign(w, view.defaultsForGame(value, choices, {}));
+      recompose();
+    }));
+    holder.append(picker('create.pickConsole', choices.consoles, w.consoleId, (value) => { w.consoleId = value; recompose(); }));
+    holder.append(picker('create.pickController', choices.controllers, w.controllerId, (value) => { w.controllerId = value; recompose(); }));
+    const missing = [['games', 'library.addGame'], ['consoles', 'library.addConsole'], ['controllers', 'library.addController']]
+      .filter(([route]) => !(state.library?.[route] || []).length);
+    if (missing.length) {
+      holder.append(node('p', { className: 'empty', text: t('create.librarySetHint') }));
+      holder.append(node('div', { className: 'toolbar' }, missing.map(([route, key]) => button(t(key), () => navigate(route)))));
+    }
+    return holder;
   }
   function picker(label, options, selected, onChange) {
     const select = node('select', { 'aria-label': t(label) });
@@ -607,7 +578,12 @@
       }
       const parsed = await request('manifest.parse', { text: w.manifestText });
       w.document = parsed.document;
-    } catch (error) { state.error = describe(error); }
+      state.error = null;
+    } catch (error) {
+      // A failed compose (e.g. a SNES game on a NES console) must not leave the previous preview standing.
+      w.manifestText = ''; w.document = null;
+      state.error = describe(error);
+    }
   }
   async function advanceWizard() {
     const w = state.wizard;
@@ -624,7 +600,7 @@
           w.manifestText = preview.manifestText;
           const parsed = await request('manifest.parse', { text: w.manifestText });
           w.document = parsed.document;
-        } else if (!w.manifestText) await composeDraft();
+        } else await composeDraft(); // recompose so the preview carries the name typed after picking
         if (!w.manifestText) { setNotice(t('create.noSource')); return; }
         w.stage = 1;
       } else if (w.stage === 1) {
@@ -743,6 +719,7 @@
     const facts = [
       [t('create.name'), w.name], [t('create.description'), w.description || '—'],
       [t('create.source'), w.source.type === 'template' ? w.source.id : w.source.type === 'local' ? w.romPath : w.source.id],
+      ...(w.source.type === 'template' ? [] : [[t('create.pickConsole'), w.consoleId || '—'], [t('create.pickController'), w.controllerId || '—']]),
       [t('create.declared'), w.document ? t('create.services', { count: Object.keys(w.document.services || {}).length }) : '—'],
       [t('status.valid'), w.validation ? (w.validation.ok ? t('status.valid') : t('status.invalid')) : '—'],
     ];
