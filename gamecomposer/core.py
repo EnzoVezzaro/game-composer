@@ -231,6 +231,7 @@ def load(path: str | Path) -> dict:
         document = _yaml_load(text)
     if not isinstance(document, dict):
         raise ManifestError("manifest root must be an object")
+    preflight_url_sources(document)  # fail fast before schema/network/runtime work
     try:
         import jsonschema
         # The package-local link points at the canonical schema in ../specs.
@@ -270,7 +271,6 @@ def load(path: str | Path) -> dict:
                 raise ManifestError(
                     f"services.{name}.{component}.source.url must be a valid HTTPS URL without embedded credentials"
                 )
-    preflight_url_sources(document)  # bounded gate before any runtime work
     order(document)  # verifies dependency references and rejects cycles
     _normalize_paths(document, manifest.parent)
     return document
