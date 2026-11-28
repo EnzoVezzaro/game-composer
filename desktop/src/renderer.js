@@ -61,6 +61,14 @@
     refreshLogs: el('refresh-logs'),
     logNote: el('log-note'),
     detailLog: el('detail-log'),
+    studioReadiness: el('studio-readiness'),
+    studioRecent: el('studio-recent'),
+    studioRecentList: el('studio-recent-list'),
+    studioActive: el('studio-active'),
+    studioActiveList: el('studio-active-list'),
+    stageCounts: el('stage-counts'),
+    inspector: el('world-inspector'),
+    inspectorConfig: el('world-inspector-config'),
   };
 
   let state = {
@@ -261,6 +269,50 @@
             : count > 1 ? `${count} projects open. Open more to run them side by side.` : '';
     renderError(state.projectError, ui.projectError, ui.projectErrorTitle, ui.projectErrorNext, ui.projectErrorDetail);
     renderTemplates();
+    renderStudioHome();
+  }
+
+  // Studio home reads only state this renderer already owns. No source is invented.
+  function renderStudioHome() {
+    if (!ui.studioReadiness) return;
+    const runtime = state.runtime;
+    const chips = [
+      ['Python', !runtime || runtime.checking ? 'checking' : runtime.ok ? 'ok' : 'error',
+        !runtime || runtime.checking ? 'checking' : runtime.ok ? `${runtime.version}` : 'setup needed'],
+      ['Kiri', state.sandboxes.order.length ? 'ok' : 'unknown',
+        state.sandboxes.order.length ? `${state.sandboxes.order.length} in listing` : 'not read yet'],
+      ['Projects', 'unknown', String(state.projects.length)],
+      ['Templates', 'unknown', String(state.templates.length)],
+    ];
+    ui.studioReadiness.replaceChildren(...chips.map(([label, status, text]) => node('span', {
+      className: 'hud-chip', dataset: { state: status, label },
+    }, [node('span', { className: 'dot', 'aria-hidden': 'true' }), node('span', { text: `${label} · ${text}` })])));
+
+    ui.studioRecent.hidden = state.projects.length === 0;
+    ui.studioRecentList.replaceChildren(...state.projects.map((project) => node('div', { className: 'recent-row' }, [
+      node('span', { className: 'project-title', text: project.config?.name ?? 'Project' }),
+      node('span', { className: 'mono cell-sub', text: project.configPath }),
+      node('button', {
+        type: 'button', className: 'button small', text: 'Open worlds',
+        'aria-label': `Open worlds for ${project.config?.name ?? 'this project'}`,
+        onClick: () => showView('sandboxes'),
+      }),
+    ])));
+
+    const active = state.sandboxes.order
+      .map((key) => state.sandboxes.rows[key])
+      .filter((row) => row && row.container && row.status !== 'stopped');
+    ui.studioActive.hidden = active.length === 0;
+    ui.studioActiveList.replaceChildren(...active.slice(0, 8).map((row) => node('div', { className: 'recent-row' }, [
+      node('span', { className: 'project-title', text: `${row.service} #${row.instance}` }),
+      pill(row.status),
+      node('span', { className: 'mono cell-sub', text: row.url || projectLabel(row.configPath) }),
+      node('button', {
+        type: 'button', className: 'button small', text: 'Inspect',
+        'aria-label': `Inspect ${row.service} #${row.instance}`,
+        onClick: () => { setState({ selected: row.key }); showView('sandboxes'); },
+      }),
+    ])));
   }
 
   // ---------- Kiri listing ----------
@@ -450,6 +502,26 @@
 
   function pill(status, extra = '') {
     return node('span', { className: 'pill', dataset: { status }, text: `${model.STATUS_LABELS[status]}${extra}` });
+  }
+
+  // Counts shown beside the voxel stage are the same Kiri-derived counts as the
+  // summary strip; the stage never invents a metric.
+  function renderStage() {
+    const hud = el('hud-kiri');
+    if (hud) {
+      const total = state.sandboxes.order.length;
+      hud.dataset.state = total ? 'ok' : 'unknown';
+      const text = el('hud-kiri-text');
+      if (text) text.textContent = total ? `Kiri · ${total} in listing` : 'Kiri · not read';
+    }
+    if (!ui.stageCounts) return;
+    const counts = model.summarize(state.sandboxes);
+    const items = [['total', counts.total]];
+    for (const status of model.STATUSES) items.push([status, counts[status]]);
+    ui.stageCounts.replaceChildren(...items.flatMap(([key, value]) => [
+      node('dt', { text: key }),
+      node('dd', { dataset: { status: key === 'total' ? undefined : key }, text: String(value) }),
+    ]));
   }
 
   function cancelRequest(key) {
@@ -660,6 +732,26 @@
       ['Saves', row.instance === model.DEFAULT_INSTANCE ? spec.saves : `.gamecomposer/instances/${row.instance}/${String(spec.saves).replace(/^\.\//, '')}`],
     ];
     ui.detailConfig.replaceChildren(...fields.flatMap(([term, value]) => [node('dt', { text: term }), node('dd', { text: value })]));
+    // Operational facts: declared values are labelled, measured values come from
+    // Kiri/health only. Kiri does not expose an uptime number, so we say so.
+    if (ui.inspector) {
+      ui.inspector.hidden = false;
+      const facts = [
+        ['Kiri state', row.status === 'error' ? 'error (voxel: failed)' : model.STATUS_LABELS[row.status]],
+        ['Declared CPUs', String(spec.cpus === null || spec.cpus === undefined ? '—' : spec.cpus)],
+        ['Declared memory', String(spec.memory || '—')],
+        ['Uptime', 'not reported by Kiri'],
+        ['Container port', spec.port === null ? '— (assigned on start)' : String(spec.port)],
+        ['Player URL', row.url || '— (no running container)'],
+        ['Health probe', row.health],
+        ['Logs', row.logs ? `${row.logs.length} characters loaded` : 'not loaded'],
+        ['Lifecycle', 'up · status · logs · stop · down · up --new'],
+      ];
+      ui.inspectorConfig.replaceChildren(...facts.flatMap(([term, value]) => [
+        node('dt', { text: term }),
+        node('dd', { className: /Declared/.test(term) ? 'declared' : '', text: value }),
+      ]));
+    }
     const hasLogs = Boolean(row.logs);
     ui.detailLog.hidden = !hasLogs;
     if (hasLogs && ui.detailLog.textContent !== row.logs) {
@@ -719,6 +811,7 @@
     renderOthers();
     if (!open) return;
     renderSummary();
+    renderStage();
     renderRows();
     renderDetail();
   }
@@ -746,6 +839,33 @@
     renderProject();
     renderSandboxes();
     syncLogPolling();
+    if (root.GCStudio && typeof root.GCStudio.onRendererChange === 'function') root.GCStudio.onRendererChange(snapshot());
+  }
+
+  // A read-only projection for the shell: the voxel stage receives only real
+  // Kiri-derived rows, mapped to the module's five-state vocabulary.
+  function snapshot() {
+    const instances = state.sandboxes.order.map((key) => {
+      const row = state.sandboxes.rows[key];
+      return {
+        key: row.key,
+        project: projectLabel(row.configPath),
+        instance: row.instance,
+        service: row.service,
+        name: row.spec?.name || row.service,
+        status: row.status === 'error' ? 'failed' : row.status,
+      };
+    });
+    return {
+      view: state.view,
+      runtime: state.runtime,
+      projects: state.projects.map((project) => ({ name: project.config?.name ?? 'Project', configPath: project.configPath, projectId: project.projectId })),
+      templates: state.templates,
+      instances,
+      selected: state.selected,
+      counts: model.summarize(state.sandboxes),
+      rows: state.sandboxes.rows,
+    };
   }
 
   function showView(view) {
@@ -825,6 +945,16 @@
       const row = state.selected ? state.sandboxes.rows[state.selected] : null;
       if (row) runAction('logs', rowTarget(row));
     });
+    for (const [id, route] of [['quick-create', 'wizard'], ['quick-discover', 'registry'], ['quick-worlds', 'sandboxes']]) {
+      el(id)?.addEventListener('click', () => {
+        if (root.GCStudio && typeof root.GCStudio.navigate === 'function') root.GCStudio.navigate(route);
+        else if (route === 'sandboxes') showView('sandboxes');
+      });
+    }
+    el('edit-manifest')?.addEventListener('click', () => {
+      const row = state.selected ? state.sandboxes.rows[state.selected] : null;
+      if (root.GCStudio && row) root.GCStudio.navigate(`sandbox/${encodeURIComponent(row.configPath)}#${row.instance}`);
+    });
     desktop.onTrayNavigate?.(async (request) => {
       if (!request || typeof request !== 'object') return;
       if (request.kind === 'newSandbox') { showView('project'); return; }
@@ -842,6 +972,21 @@
     startup();
     loadTemplates();
   }
+
+  // The single shell drives these entry points; nothing here adds a second
+  // navigation system or a new IPC channel.
+  if (root.GCStudio === undefined) root.GCStudio = {};
+  Object.assign(root.GCStudio, {
+    snapshot,
+    showView,
+    refresh,
+    checkRuntime,
+    selectRow: (key) => setState({ selected: key }),
+    openTemplate: (id) => openProject(() => desktop?.openTemplate(id), id),
+    openProjectFile: () => openProject(() => desktop?.openProject(), null),
+    onRendererChange: null,
+    isReady: () => runtimeReady(),
+  });
 
   init();
 }(typeof window !== 'undefined' ? window : null));

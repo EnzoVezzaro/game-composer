@@ -1,140 +1,151 @@
-/* Gaming identity derived from the owner's six Dribbble references (see
-   DESIGN.md): dark-console ground + acid lime (Gaming SaaS), pixel pastel light
-   grade (Pixel Art Gaming Website), hard terminal frames and pixel-step labels
-   (CTRL+C / Undertale), marketplace cards and category chips (Nebula Vault).
-   Raw tokens are the only colour source; each host state owns a whole palette. */
+/* Kitty 2026 studio console — the single token source.
+   DESIGN.md owns the palette and the contrast table. Every grade defines the
+   whole set; no token is inherited from another grade. Locally bundled faces
+   only (see desktop/assets/fonts/LICENSES.md). */
+@font-face {
+  font-family: 'Kitty Display';
+  src: url('../assets/fonts/archivo-700.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Kitty Display';
+  src: url('../assets/fonts/archivo-800.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Kitty UI';
+  src: url('../assets/fonts/source-sans-3-400.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Kitty UI';
+  src: url('../assets/fonts/source-sans-3-500.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Kitty UI';
+  src: url('../assets/fonts/source-sans-3-600.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Kitty Mono';
+  src: url('../assets/fonts/jetbrains-mono-400.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Kitty Mono';
+  src: url('../assets/fonts/jetbrains-mono-500.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
 :root {
-  color-scheme: light;
+  --display: 'Kitty Display', 'Arial Narrow', sans-serif;
+  --ui: 'Kitty UI', system-ui, -apple-system, sans-serif;
+  --mono: 'Kitty Mono', ui-monospace, 'SFMono-Regular', monospace;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --rail-width: 104px;
+  --hud-height: 56px;
+  --radius: 2px;
+  --content-max: 1200px;
 
-  /* Pixel-pastel studio grade (Pixel Art Gaming Website / Nebula Vault). */
-  --p-bg: #f5f7fd;
-  --p-stage: #a5cbc0;
-  --p-surface: #ebedf1;
-  --p-ink: #010101;
-  --p-ink-soft: #41444b;
-  --p-muted: #41444b;
-  --p-line: #c6cad3;
-  --p-line-strong: #7c8290;
-
-  /* Acid lime action from Gaming SaaS; red pixel heart from Undertale. */
-  --p-lime: #bce234;
-  --p-red: #bc1018;
-  --p-action: #bce234;
-  --p-action-ink: #050802;
-  --p-focus: #010101;
-
-  /* Console-dark rail in both grades. */
-  --p-rail-bg: #050802;
-  --p-rail-ink: #f5f7fd;
-  --p-rail-muted: #989bac;
-
-  /* Terminal / BIOS field from CTRL+C. */
-  --p-terminal-bg: #050802;
-  --p-terminal-ink: #bce234;
-
-  /* Three hard identity bands: lime / pixel red / cream. */
-  --p-stripe-1: #bce234;
-  --p-stripe-2: #bc1018;
-  --p-stripe-3: #f5f7fd;
-
-  --p-status-unknown: #41444b;
-  --p-status-starting: #8a5a00;
-  --p-status-running: #3c8f22;
-  --p-status-stopped: #3d5a80;
-  --p-status-error: #bc1018;
-}
-
-/* Explicit light: the pixel-pastel grade, independent of host appearance. */
-:root[data-theme="light"] {
-  color-scheme: light;
-  --p-bg: #f5f7fd;
-  --p-stage: #a5cbc0;
-  --p-surface: #ebedf1;
-  --p-ink: #010101;
-  --p-ink-soft: #41444b;
-  --p-muted: #41444b;
-  --p-line: #c6cad3;
-  --p-line-strong: #7c8290;
-  --p-lime: #bce234;
-  --p-red: #bc1018;
-  --p-action: #bce234;
-  --p-action-ink: #050802;
-  --p-focus: #010101;
-  --p-rail-bg: #050802;
-  --p-rail-ink: #f5f7fd;
-  --p-rail-muted: #989bac;
-  --p-terminal-bg: #050802;
-  --p-terminal-ink: #bce234;
-  --p-stripe-1: #bce234;
-  --p-stripe-2: #bc1018;
-  --p-stripe-3: #f5f7fd;
-  --p-status-unknown: #41444b;
-  --p-status-starting: #8a5a00;
-  --p-status-running: #3c8f22;
-  --p-status-stopped: #3d5a80;
-  --p-status-error: #bc1018;
-}
-
-/* Explicit dark: the gaming-console grade, same identity, inverted ground. */
-:root[data-theme="dark"] {
+  /* Dark — default grade. */
   color-scheme: dark;
-  --p-bg: #050802;
-  --p-stage: #191c14;
-  --p-surface: #14180f;
-  --p-ink: #f5f7fd;
-  --p-ink-soft: #abb3cc;
-  --p-muted: #abb3cc;
-  --p-line: #41444b;
-  --p-line-strong: #5c6996;
-  --p-lime: #bce234;
-  --p-red: #ff5a5f;
-  --p-action: #bce234;
-  --p-action-ink: #050802;
-  --p-focus: #bce234;
-  --p-rail-bg: #010101;
-  --p-rail-ink: #f5f7fd;
-  --p-rail-muted: #989bac;
-  --p-terminal-bg: #010101;
-  --p-terminal-ink: #bce234;
-  --p-stripe-1: #bce234;
-  --p-stripe-2: #ff5a5f;
-  --p-stripe-3: #f5f7fd;
-  --p-status-unknown: #abb3cc;
-  --p-status-starting: #ebc35a;
-  --p-status-running: #58d12d;
-  --p-status-stopped: #8c93a8;
-  --p-status-error: #ff5a5f;
+  --ground: #080c0e;
+  --surface: #12191d;
+  --raised: #1b252b;
+  --line: #334047;
+  --ink: #eff5ee;
+  --muted: #a7b6b4;
+  --action: #c2f04a;
+  --action-text: #101714;
+  --terminal-bg: #05090b;
+  --terminal-ink: #eff5ee;
+  --terminal-line: #334047;
+  --status-color: var(--muted);
 }
 
-/* System appearance while "system" is selected (data-theme="" or absent). */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="dark"]):not([data-theme="light"]) {
-    color-scheme: dark;
-    --p-bg: #050802;
-    --p-stage: #191c14;
-    --p-surface: #14180f;
-    --p-ink: #f5f7fd;
-    --p-ink-soft: #abb3cc;
-    --p-muted: #abb3cc;
-    --p-line: #41444b;
-    --p-line-strong: #5c6996;
-    --p-lime: #bce234;
-    --p-red: #ff5a5f;
-    --p-action: #bce234;
-    --p-action-ink: #050802;
-    --p-focus: #bce234;
-    --p-rail-bg: #010101;
-    --p-rail-ink: #f5f7fd;
-    --p-rail-muted: #989bac;
-    --p-terminal-bg: #010101;
-    --p-terminal-ink: #bce234;
-    --p-stripe-1: #bce234;
-    --p-stripe-2: #ff5a5f;
-    --p-stripe-3: #f5f7fd;
-    --p-status-unknown: #abb3cc;
-    --p-status-starting: #ebc35a;
-    --p-status-running: #58d12d;
-    --p-status-stopped: #8c93a8;
-    --p-status-error: #ff5a5f;
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --ground: #080c0e;
+  --surface: #12191d;
+  --raised: #1b252b;
+  --line: #334047;
+  --ink: #eff5ee;
+  --muted: #a7b6b4;
+  --action: #c2f04a;
+  --action-text: #101714;
+  --terminal-bg: #05090b;
+  --terminal-ink: #eff5ee;
+  --terminal-line: #334047;
+  --status-color: var(--muted);
+}
+
+/* Explicit light: complementary, not cream. Its terminal field stays dark. */
+:root[data-theme='light'] {
+  color-scheme: light;
+  --ground: #f4f7f0;
+  --surface: #ffffff;
+  --raised: #e8eee7;
+  --line: #c8d3cc;
+  --ink: #101714;
+  --muted: #4b5a56;
+  --action: #c2f04a;
+  --action-text: #345400;
+  --terminal-bg: #05090b;
+  --terminal-ink: #eff5ee;
+  --terminal-line: #334047;
+  --status-color: var(--muted);
+}
+
+/* System theme: the OS decides which complete grade is used. */
+@media (prefers-color-scheme: light) {
+  :root[data-theme='system'] {
+    color-scheme: light;
+    --ground: #f4f7f0;
+    --surface: #ffffff;
+    --raised: #e8eee7;
+    --line: #c8d3cc;
+    --ink: #101714;
+    --muted: #4b5a56;
+    --action: #c2f04a;
+    --action-text: #345400;
+    --terminal-bg: #05090b;
+    --terminal-ink: #eff5ee;
+    --terminal-line: #334047;
+    --status-color: var(--muted);
   }
 }
+
+/* State text colours are grade-specific; state is also carried by label/shape. */
+[data-status="unknown"] { --status-color: var(--muted); }
+[data-status="starting"] { --status-color: #6fd8ef; }
+[data-status="running"] { --status-color: #c2f04a; }
+[data-status="stopped"] { --status-color: #a7b6b4; }
+[data-status="error"] { --status-color: #ff6b62; }
+[data-status="failed"] { --status-color: #ff6b62; }
+:root[data-theme="light"] [data-status="starting"] { --status-color: #175f75; }
+:root[data-theme="light"] [data-status="running"] { --status-color: #345400; }
+:root[data-theme="light"] [data-status="error"],
+:root[data-theme="light"] [data-status="failed"] { --status-color: #b3261e; }

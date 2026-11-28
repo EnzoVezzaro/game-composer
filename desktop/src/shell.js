@@ -1,0 +1,955 @@
+// Kitty studio shell — one route source for every destination.
+// Owns Discover, Library, Create (3 stages), Settings, Manifest editor and the
+// voxel/motion bridge. The two live renderer views (Studio home, Worlds) keep
+// their ids, capabilities and tests; this file only coordinates them.
+(function initShell(root) {
+  'use strict';
+  if (!root || !root.document || !root.gameComposerDesktop) return;
+
+  const doc = root.document;
+  const api = root.gameComposerDesktop;
+  const { t } = root.GCi18n || {};
+  const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+  const studio = root.GCStudio || (root.GCStudio = {});
+  const nav = root.GCNav.createNavigation('project');
+  const motion = root.GCMotion;
+  const voxelModule = root.GCVoxelScene;
+  const panel = doc.getElementById('view-shell');
+  if (!panel || typeof t !== 'function') return;
+
+  const DESTINATIONS = ['project', 'sandboxes', 'registry', 'consoles', 'games', 'controllers', 'settings', 'wizard'];
+  const state = {
+    route: 'project',
+    catalog: [],
+    catalogLoaded: false,
+    entry: null,
+    library: null,
+    wizard: null,
+    settings: null,
+    editor: null,
+    error: null,
+    notice: '',
+    busy: false,
+    prefs: { theme: 'system', locale: 'en', reducedMotion: false },
+  };
+
+  // ---------- DOM helpers ----------
+
+  const el = (id) => doc.getElementById(id);
+  function node(tag, props = {}, children = []) {
+    const item = doc.createElement(tag);
+    for (const [key, value] of Object.entries(props)) {
+      if (value === undefined || value === null || value === false) continue;
+      if (key === 'value' && String(tag).toLowerCase() === 'textarea') { item.value = value; continue; }
+      if (key === 'text') item.textContent = value;
+      else if (key === 'className') item.className = value;
+      else if (key === 'dataset') Object.assign(item.dataset, value);
+      else if (key === 'onClick') item.addEventListener('click', value);
+      else if (key === 'onChange') item.addEventListener('change', value);
+      else if (key === 'onInput') item.addEventListener('input', value);
+      else if (key === 'onSubmit') item.addEventListener('submit', value);
+      else item.setAttribute(key, value === true ? '' : String(value));
+    }
+    for (const child of children) if (child) item.append(child);
+    return item;
+  }
+  const button = (label, onClick, variant = '') => node('button', {
+    type: 'button', className: `button ${variant}`.trim(), text: label, onClick,
+  });
+  function html(markup) {
+    const holder = node('div');
+    holder.innerHTML = markup; // pure view modules escape every value they render
+    return holder;
+  }
+  function pageHead(title, lede, action) {
+    return node('div', { className: 'page-head' }, [
+      node('div', {}, [node('h1', { text: title, tabindex: '-1' }), node('p', { className: 'lede', text: lede })]),
+      action || null,
+    ]);
+  }
+  function errorPanel(error, retry) {
+    if (!error) return null;
+    return node('div', { className: 'error-panel', role: 'alert' }, [
+      node('h2', { text: error.title || 'The action could not run' }),
+      node('p', { text: error.next || 'Check the detail, fix the cause, then try again.' }),
+      node('p', { className: 'error-detail', text: error.message || String(error) }),
+      retry ? button(t('action.refresh'), retry) : null,
+    ]);
+  }
+  function noticeLine() {
+    return node('p', { className: 'status-line', role: 'status', 'aria-live': 'polite', text: state.notice });
+  }
+  function setNotice(message) {
+    state.notice = String(message || '');
+    const line = panel.querySelector('.status-line');
+    if (line) line.textContent = state.notice;
+  }
+  async function request(operation, payload = {}) {
+    const result = await api.registryRequest(operation, payload);
+    if (!result || !result.ok) {
+      const error = new Error(result?.error?.message || 'Request failed');
+      error.code = result?.error?.type || null;
+      throw error;
+    }
+    return result.data;
+  }
+  function showError(error, retry) {
+    state.error = { title: 'This view could not load', next: 'Check the detail below, then use Retry.', message: error?.message || String(error) };
+    render();
+  }
+  function describe(error) {
+    return root.GCCore.describeError(error);
+  }
+
+  // ---------- Preferences: theme, locale, motion ----------
+
+  function applyPreferences(settings) {
+    const appearance = settings?.appearance || {};
+    state.prefs = {
+      theme: ['system', 'light', 'dark'].includes(appearance.theme) ? appearance.theme : 'system',
+      locale: settings?.language === 'es' ? 'es' : 'en',
+      reducedMotion: Boolean(appearance.reducedMotion),
+      density: appearance.density === 'compact' ? 'compact' : 'comfortable',
+    };
+    doc.documentElement.dataset.theme = state.prefs.theme;
+    doc.documentElement.dataset.reducedMotion = String(state.prefs.reducedMotion);
+    doc.documentElement.dataset.density = state.prefs.density;
+    doc.documentElement.lang = state.prefs.locale;
+    root.GCi18n.setLocale(state.prefs.locale);
+    // CSS owns the token values (motion.css has both the media query and the
+    // data-attribute selector); JS only publishes the resolved policy. Writing
+    // inline styles would violate style-src 'self'.
+    if (motion) {
+      doc.documentElement.dataset.motionState = String(motion.transitionFor('state', { reducedMotion: state.prefs.reducedMotion }).durationMs);
+      doc.documentElement.dataset.motionPanel = String(motion.transitionFor('panel', { reducedMotion: state.prefs.reducedMotion }).durationMs);
+    }
+    syncVoxelPrefs();
+  }
+
+  // ---------- Routing ----------
+
+  const routes = root.GCShellRoutes;
+  function routeKind(route) {
+    return routes.parseRoute(route).kind;
+  }
+  function markRail(route) {
+    const kind = routeKind(route);
+    const activeFor = (button) => {
+      if (button.id === 'nav-project') return kind === 'project';
+      if (button.id === 'nav-sandboxes') return kind === 'sandboxes';
+      if (button.dataset.route === 'registry') return kind === 'registry' || kind === 'registry/detail';
+      if (button.dataset.route === 'consoles') return kind === 'consoles' || kind === 'games' || kind === 'controllers';
+      return button.dataset.route === kind;
+    };
+    doc.querySelectorAll('.rail-button').forEach((item) => {
+      if (activeFor(item)) item.setAttribute('aria-current', 'page');
+      else item.removeAttribute('aria-current');
+    });
+    const label = {
+      project: 'nav.studio', sandboxes: 'nav.worlds', registry: 'nav.discover', 'registry/detail': 'discover.registry',
+      consoles: 'nav.consoles', games: 'nav.games', controllers: 'nav.controllers', wizard: 'nav.create', settings: 'nav.settings',
+      sandbox: 'editor.title',
+    }[kind] || 'nav.studio';
+    const crumb = el('project-name');
+    if (crumb) crumb.textContent = t(label);
+  }
+  function navigate(route, options = {}) {
+    const target = String(route || 'project');
+    if (target !== state.route) nav.go(target);
+    state.route = target;
+    state.epoch = (state.epoch || 0) + 1;
+    state.error = null;
+    state.notice = '';
+    if (!options.keepNotice) setNotice('');
+    syncRouteVisibility();
+    markRail(target);
+    setVoxelVisibility();
+    render().catch(showError);
+  }
+  function syncRouteVisibility() {
+    const kind = routeKind(state.route);
+    const shellRoute = !['project', 'sandboxes'].includes(kind);
+    panel.hidden = !shellRoute;
+    if (studio.showView) {
+      if (kind === 'project' || kind === 'sandboxes') studio.showView(kind);
+    } else {
+      const project = el('view-project');
+      const sandboxes = el('view-sandboxes');
+      if (project) project.hidden = kind !== 'project';
+      if (sandboxes) sandboxes.hidden = kind !== 'sandboxes';
+    }
+  }
+  function back() {
+    const previous = nav.back();
+    navigate(previous || 'project');
+  }
+
+  // ---------- Render dispatch ----------
+
+  async function render() {
+    const kind = routeKind(state.route);
+    if (kind === 'project' || kind === 'sandboxes') {
+      renderShellNotice();
+      return;
+    }
+    panel.hidden = false;
+    if (kind === 'registry' || kind === 'registry/detail') return renderDiscover(kind);
+    if (['consoles', 'games', 'controllers'].includes(kind)) return renderLibrary(kind);
+    if (kind === 'wizard') return renderWizard();
+    if (kind === 'settings') return renderSettings(routes.parseRoute(state.route).group);
+    if (kind === 'sandbox') return renderEditor();
+  }
+  function renderShellNotice() {
+    const line = el('sandbox-notice') || el('project-status');
+    if (line && state.notice) line.textContent = state.notice;
+  }
+  // An older async render must never repaint a newer destination.
+  const stale = (epoch) => epoch !== state.epoch;
+  function baseFor(epoch, children) {
+    if (stale(epoch)) return panel;
+    return base(children);
+  }
+  function base(children) {
+    panel.replaceChildren(...children.filter(Boolean));
+    const heading = panel.querySelector('h1');
+    if (heading && typeof heading.focus === 'function') heading.focus();
+    return panel;
+  }
+
+  // ---------- Discover / Registry ----------
+
+  async function loadCatalog() {
+    if (state.catalogLoaded) return state.catalog;
+    const data = await request('registry.catalog');
+    state.catalog = Array.isArray(data?.entries) ? data.entries : (Array.isArray(data) ? data : []);
+    state.catalogLoaded = true;
+    return state.catalog;
+  }
+
+  async function renderDiscover(kind) {
+    const epoch = state.epoch;
+    try {
+      await loadCatalog();
+    } catch (error) { showError(error, () => { state.catalogLoaded = false; navigate('registry'); }); return; }
+    if (kind === 'registry/detail') return renderRegistryDetail();
+    const counts = state.catalog.reduce((acc, item) => { acc[item.kind] = (acc[item.kind] || 0) + 1; return acc; }, {});
+    const kinds = ['template', 'console', 'game', 'controller'];
+    const stats = node('div', { className: 'stat-strip' }, kinds.map((key) => node('div', {}, [
+      node('b', { text: String(counts[key] || 0) }), node('small', { text: t(`kind.${key}`) }),
+    ])));
+    const chips = node('div', { className: 'filter-row', role: 'group', 'aria-label': t('registry.filters') });
+    const search = node('input', { type: 'search', 'aria-label': t('discover.search'), placeholder: t('discover.search'), dataset: { navKey: 'search' } });
+    const kindSelect = node('select', { 'aria-label': t('discover.kind') });
+    for (const value of ['', ...kinds]) kindSelect.append(node('option', { value, text: value ? t(`kind.${value}`) : t('kind.all') }));
+    const consoleSelect = node('select', { 'aria-label': t('discover.console') });
+    consoleSelect.append(node('option', { value: '', text: t('kind.all') }));
+    for (const value of [...new Set(state.catalog.flatMap((item) => item.consoles || item.platform ? [item.platform, ...(item.consoles || [])] : []).filter(Boolean))].sort()) {
+      consoleSelect.append(node('option', { value, text: value }));
+    }
+    const grid = node('div', { className: 'catalog-grid' });
+    const paint = () => {
+      const entries = root.GCRegistryView.filter(state.catalog, { kind: kindSelect.value, consoleId: consoleSelect.value, query: search.value });
+      grid.innerHTML = root.GCRegistryView.cards(entries, t);
+      grid.querySelectorAll('[data-action="detail"]').forEach((item) => item.addEventListener('click', () => {
+        const entry = state.catalog.find((candidate) => candidate.id === item.dataset.id);
+        if (entry) navigate(`registry/detail/${encodeURIComponent(entry.id)}`);
+      }));
+      grid.querySelectorAll('button').forEach((item) => item.classList.add('button', 'small'));
+    };
+    search.addEventListener('input', paint);
+    kindSelect.addEventListener('change', paint);
+    consoleSelect.addEventListener('change', paint);
+    chips.append(search, kindSelect, consoleSelect);
+    paint();
+    baseFor(epoch, [
+      pageHead(t('discover.title'), t('discover.lede'), button(t('nav.create'), () => navigate('wizard'), 'primary')),
+      stats, chips, grid, noticeLine(),
+      node('p', { className: 'local-note', text: t('discover.localOnly') }),
+      errorPanel(state.error, () => { state.error = null; navigate('registry'); }),
+    ]);
+  }
+
+  async function renderRegistryDetail() {
+    const epoch = state.epoch;
+    const id = decodeURIComponent(state.route.split('/')[2] || state.entry?.id || '');
+    const entry = state.catalog.find((item) => item.id === id) || state.entry;
+    if (!entry) { base([pageHead(t('discover.registry'), t('discover.lede')), node('p', { className: 'empty', text: t('discover.emptyFiltered') })]); return; }
+    let previewText = '';
+    try {
+      const result = await request('registry.preview', { kind: entry.kind, id: entry.id });
+      previewText = result?.manifestText || JSON.stringify(result?.entry || {}, null, 2);
+    } catch (error) { state.error = describe(error); }
+    const detail = html(root.GCRegistryView.detail(entry, t));
+    detail.querySelector('[data-action="add"]')?.addEventListener('click', async () => {
+      try {
+        await request('library.add', { kind: entry.kind, id: entry.id });
+        setNotice(`${entry.name}: ${t('registry.add')}`);
+      } catch (error) { state.error = describe(error); render(); }
+    });
+    detail.querySelector('[data-action="use"]')?.addEventListener('click', () => {
+      startWizard({ type: entry.kind === 'template' ? 'template' : 'library', id: entry.id, catalogId: entry.id });
+    });
+    detail.querySelectorAll('button').forEach((item) => item.classList.add('button', 'small'));
+    const terminal = node('pre', { className: 'terminal', text: previewText });
+    baseFor(epoch, [
+      pageHead(entry.name || t('discover.registry'), t('discover.previewTitle'), button(t('discover.back'), () => navigate('registry'))),
+      node('div', { className: 'detail-grid' }, [detail, node('div', {}, [
+        node('h2', { text: t('editor.readOnly') }), terminal,
+      ])]),
+      noticeLine(), errorPanel(state.error, () => { state.error = null; renderDiscover('registry/detail'); }),
+    ]);
+  }
+
+  // ---------- Local library ----------
+
+  async function renderLibrary(kind) {
+    const epoch = state.epoch;
+    try {
+      state.library = await request('library.list');
+    } catch (error) { showError(error, () => navigate(kind)); return; }
+    const tabs = node('nav', { className: 'library-tabs', 'aria-label': t('nav.library') });
+    for (const route of ['consoles', 'games', 'controllers']) {
+      const item = node('button', { type: 'button', dataset: { route }, text: t(`nav.${route}`), onClick: () => navigate(route) });
+      if (route === kind) item.setAttribute('aria-current', 'page');
+      tabs.append(item);
+    }
+    const list = node('div', { className: 'library-grid' });
+    list.innerHTML = root.GCLibraryView.render(state.library, kind, t);
+    list.querySelectorAll('button').forEach((item) => item.classList.add('button', 'small'));
+    list.querySelectorAll('[data-favorite]').forEach((item) => {
+      item.classList.add('icon-button');
+      const active = item.getAttribute('aria-pressed') === 'true';
+      item.textContent = active ? '♥' : '♡';
+      item.setAttribute('aria-label', active ? t('library.favoriteOn') : t('library.favoriteOff'));
+      item.addEventListener('click', async () => {
+        try {
+          await request('library.favorite', { kind: 'games', id: item.dataset.favorite, favorite: !active });
+          setNotice(t('settings.saved'));
+          await renderLibrary(kind);
+        } catch (error) { state.error = describe(error); render(); }
+      });
+    });
+    list.querySelectorAll('[data-action="edit"]').forEach((item) => item.addEventListener('click', () => editGame(item.dataset.id, kind)));
+
+    const importPanel = node('div', { className: 'panel panel-pad panel-gap' });
+    const pathInput = node('input', { type: 'text', 'aria-label': t('library.gameFile'), placeholder: t('library.gameFile'), dataset: { navKey: 'library-path' } });
+    const titleInput = node('input', { type: 'text', 'aria-label': t('library.title'), placeholder: t('library.title'), required: true });
+    const consoleInput = node('select', { 'aria-label': t('library.console'), required: true });
+    consoleInput.append(node('option', { value: '', text: t('library.console') }));
+    for (const item of (state.catalog || []).filter((entry) => entry.kind === 'console')) {
+      consoleInput.append(node('option', { value: item.id, text: item.name || item.id }));
+    }
+    for (const item of (state.library?.consoles || [])) {
+      if (![...consoleInput.options].some((option) => option.value === item.id)) consoleInput.append(node('option', { value: item.id, text: item.name || item.id }));
+    }
+    const drop = node('div', { className: 'rom-drop', tabindex: '0', role: 'button', 'aria-label': t('library.importFolder'), text: `${t('library.importFile')} · ${t('library.importFolder')} (drag a file or folder here)` });
+    drop.addEventListener('dragover', (event) => { event.preventDefault(); drop.classList.add('is-dragging'); });
+    drop.addEventListener('dragleave', () => drop.classList.remove('is-dragging'));
+    drop.addEventListener('drop', (event) => {
+      event.preventDefault(); drop.classList.remove('is-dragging');
+      const file = event.dataTransfer?.files?.[0];
+      if (file?.path) { pathInput.value = file.path; if (!titleInput.value) titleInput.value = file.name; }
+    });
+    const add = async (folder) => {
+      if (!pathInput.value || !consoleInput.value) { setNotice(t('field.required')); return; }
+      try {
+        await request(folder ? 'library.addLocalFolder' : 'library.addLocalGame', {
+          path: pathInput.value, title: titleInput.value || undefined, consoleId: consoleInput.value,
+        });
+        setNotice(t('settings.saved'));
+        await renderLibrary(kind);
+      } catch (error) { state.error = describe(error); render(); }
+    };
+    importPanel.append(
+      node('div', { className: 'field' }, [node('span', { text: t('library.gameFile') }), pathInput]),
+      drop,
+      node('div', { className: 'field' }, [node('span', { text: t('library.title') }), titleInput]),
+      node('div', { className: 'field' }, [node('span', { text: t('library.console') }), consoleInput]),
+      node('div', { className: 'toolbar' }, [
+        button(t('library.importFile'), () => add(false), 'primary'), button(t('library.importFolder'), () => add(true)),
+      ]),
+    );
+
+    baseFor(epoch, [
+      pageHead(t('library.title'), t('library.lede')), tabs,
+      kind === 'games' ? importPanel : null,
+      list, noticeLine(), node('p', { className: 'local-note', text: t('library.localOnly') }),
+      errorPanel(state.error, () => { state.error = null; navigate(kind); }),
+    ]);
+  }
+
+  async function editGame(id, kind) {
+    const game = (state.library?.games || []).find((item) => item.id === id);
+    if (!game) return;
+    const form = node('form', { className: 'library-form' });
+    const title = node('input', { type: 'text', name: 'title', value: game.title || '', 'aria-label': t('library.title'), required: true });
+    const notes = node('textarea', { name: 'notes', 'aria-label': 'Notes', value: game.notes || '' });
+    form.append(node('div', { className: 'field' }, [node('span', { text: t('library.title') }), title]),
+      node('div', { className: 'field' }, [node('span', { text: 'Notes' }), notes]),
+      node('div', { className: 'form-actions' }, [
+        node('button', { type: 'submit', className: 'button primary', text: t('library.save') }),
+        button(t('library.cancelEdit'), () => navigate(kind)),
+      ]));
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      try {
+        await request('library.updateGame', { id, fields: { title: title.value, notes: notes.value } });
+        setNotice(t('settings.saved'));
+        await renderLibrary(kind);
+      } catch (error) { state.error = describe(error); render(); }
+    });
+    base([pageHead(t('library.editTitle'), game.title || ''), form]);
+  }
+
+  // ---------- Create flow: Select / Configure / Review & Launch ----------
+
+  function startWizard(source = { type: 'template' }) {
+    state.wizard = {
+      stage: 0, source, name: '', description: '', document: null, manifestText: '',
+      errors: [], validation: null, romPath: '', title: '', consoleId: '', controllerId: '', coverPath: '',
+      fieldPath: '', fieldValue: '', checked: false,
+    };
+    navigate('wizard');
+  }
+  function wizardStages() {
+    const holder = node('ol', { className: 'stepper', 'aria-label': t('wizard.stepper') });
+    const keys = routes.STAGES.map((stage) => `create.${stage}`);
+    keys.forEach((key, index) => {
+      const item = node('li', { 'aria-current': index === state.wizard.stage ? 'step' : 'false', dataset: { complete: index < state.wizard.stage ? 'true' : 'false' } }, [
+        node('span', { className: 'step-number', text: `0${index + 1}` }), node('span', { text: t(key) }),
+      ]);
+      holder.append(item);
+    });
+    return holder;
+  }
+  async function renderWizard() {
+    const epoch = state.epoch;
+    if (!state.wizard) { startWizard(); return; }
+    const w = state.wizard;
+    const body = node('div', { className: 'create-grid' });
+    let aside = null;
+    if (w.stage === 0) {
+      body.append(await selectStage());
+      aside = node('div', { className: 'create-aside' }, [
+        node('div', { className: 'panel panel-pad' }, [node('h2', { text: t('create.launchNote') })]),
+        node('pre', { className: 'terminal', text: w.manifestText || t('create.noSource') }),
+      ]);
+    } else if (w.stage === 1) {
+      const split = await configureStage();
+      body.replaceChildren(...split);
+    } else {
+      body.append(reviewStage());
+      aside = node('div', { className: 'create-aside' }, [node('pre', { className: 'terminal', text: w.manifestText })]);
+    }
+    const actions = node('div', { className: 'create-actions' }, [
+      button(t('action.cancel'), () => { state.wizard = null; navigate('project'); }),
+      button(t('action.back'), () => {
+        if (w.stage > 0) { w.stage -= 1; renderWizard(); }
+        else { state.wizard = null; navigate('project'); }
+      }),
+      button(w.stage === 2 ? t('action.create') : t('action.next'), () => advanceWizard(), 'primary'),
+    ]);
+    if (w.stage === 0) actions.children[1].disabled = true;
+    baseFor(epoch, [
+      pageHead(t('create.title'), t('create.lede')), wizardStages(),
+      node('div', {}, [body, aside ? aside : null]),
+      noticeLine(), errorPanel(state.error, () => { state.error = null; renderWizard(); }), actions,
+    ]);
+  }
+
+  async function selectStage() {
+    const w = state.wizard;
+    if (!state.catalogLoaded) { try { await loadCatalog(); } catch (error) { state.error = describe(error); } }
+    const sources = node('div', { className: 'source-grid' });
+    const options = [
+      ['template', t('create.sourceTemplate'), t('create.fromTemplate')],
+      ['library', t('create.sourceLibrary'), t('create.fromLibrary')],
+      ['local', t('create.sourceLocal'), t('create.fromLocal')],
+    ];
+    for (const [type, title, detail] of options) {
+      sources.append(node('button', {
+        type: 'button', className: 'source-option', 'aria-pressed': String(w.source.type === type),
+        onClick: () => {
+          if (type === 'template') navigate(`registry/detail/${encodeURIComponent(state.catalog[0]?.id || '')}`);
+          else {
+            w.source = { type };
+            renderWizard();
+          }
+        },
+      }, [node('strong', { text: title }), node('span', { text: detail })]));
+    }
+    const form = node('div', { className: 'create-form' }, [node('h2', { text: t('create.selectTitle') }), sources]);
+    if (w.source.type === 'local') {
+      const choose = async (path) => {
+        if (!path) return;
+        w.romPath = path;
+        const found = await request('library.detectLocalGame', { path });
+        w.title = found.title || '';
+        w.consoleOptions = found.consoles || [];
+        w.controllerOptions = found.controllers || [];
+        w.consoleId = w.consoleOptions[0]?.id || '';
+        w.controllerId = w.controllerOptions[0]?.id || '';
+        await composeDraft();
+        renderWizard();
+      };
+      const drop = node('div', { className: 'rom-drop', role: 'button', tabindex: '0', 'aria-label': t('create.dropRom'), text: w.romPath || t('create.dropRom') });
+      drop.addEventListener('click', () => api.pickRom().then(choose).catch((error) => showError(error)));
+      drop.addEventListener('keydown', (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); drop.click(); } });
+      drop.addEventListener('dragover', (event) => { event.preventDefault(); drop.classList.add('is-dragging'); });
+      drop.addEventListener('dragleave', () => drop.classList.remove('is-dragging'));
+      drop.addEventListener('drop', (event) => {
+        event.preventDefault(); drop.classList.remove('is-dragging');
+        const file = event.dataTransfer?.files?.[0];
+        if (file?.path) choose(file.path).catch((error) => showError(error));
+      });
+      form.append(drop);
+      const title = node('input', { type: 'text', 'aria-label': t('library.title'), value: w.title, placeholder: t('library.title') });
+      title.addEventListener('input', () => { w.title = title.value; });
+      form.append(node('label', { className: 'field' }, [node('span', { text: t('library.title') }), title]));
+      form.append(picker('library.console', w.consoleOptions || [], w.consoleId, (value) => { w.consoleId = value; composeDraft().then(() => renderWizard()); }));
+      form.append(picker('library.controllersNote', w.controllerOptions || [], w.controllerId, (value) => { w.controllerId = value; composeDraft().then(() => renderWizard()); }));
+    } else if (w.source.type === 'library') {
+      try {
+        state.library = await request('library.list');
+        const games = state.library?.games || [];
+        const consoles = state.library?.consoles || [];
+        if (!games.length) form.append(node('p', { className: 'empty', text: t('library.emptyFiltered') }));
+        form.append(node('p', { className: 'field' }, [node('span', { text: t('create.fromLibrary') })]));
+        form.append(picker('library.title', games.map((game) => ({ id: game.id, name: game.title })), w.source.id || '', (value) => {
+          w.source = { type: 'library', id: value, gameId: value };
+          composeDraft().then(() => renderWizard());
+        }));
+        form.append(picker('library.console', consoles.map((item) => ({ id: item.id, name: item.name })), w.consoleId, (value) => { w.consoleId = value; composeDraft().then(() => renderWizard()); }));
+      } catch (error) { state.error = describe(error); }
+    }
+    const name = node('input', { type: 'text', 'aria-label': t('create.name'), value: w.name, required: true, placeholder: t('create.name') });
+    name.addEventListener('input', () => { w.name = name.value; w.checked = false; });
+    const description = node('textarea', { 'aria-label': t('create.description'), value: w.description, rows: '3', placeholder: t('create.description') });
+    description.addEventListener('input', () => { w.description = description.value; });
+    form.append(node('label', { className: 'field' }, [node('span', { text: t('create.name') }), name, node('small', { text: t('create.uniqueName') })]),
+      node('label', { className: 'field' }, [node('span', { text: t('create.description') }), description]));
+    if (!w.romPath && (w.source.type === 'local' || !w.manifestText)) form.append(node('p', { className: 'empty', text: t('create.noSource') }));
+    return form;
+  }
+  function picker(label, options, selected, onChange) {
+    const select = node('select', { 'aria-label': t(label) });
+    select.append(node('option', { value: '', text: t(label) }));
+    for (const item of options) select.append(node('option', { value: item.id, text: item.name || item.id }));
+    select.value = selected || '';
+    select.addEventListener('change', () => onChange(select.value));
+    return node('label', { className: 'field' }, [node('span', { text: t(label) }), select]);
+  }
+  async function composeDraft() {
+    const w = state.wizard;
+    try {
+      if (w.source.type === 'local') {
+        if (!w.romPath) return;
+        const composed = await request('sandbox.compose', {
+          name: w.name || 'new-sandbox', localPath: w.romPath, title: w.title,
+          consoleId: w.consoleId, controllerId: w.controllerId || undefined,
+        });
+        w.manifestText = composed.manifestText;
+      } else if (w.source.type === 'library') {
+        if (!w.source.id) return;
+        const composed = await request('sandbox.compose', {
+          name: w.name || 'new-sandbox', gameId: w.source.id, consoleId: w.consoleId || undefined,
+          controllerId: w.controllerId || undefined,
+        });
+        w.manifestText = composed.manifestText;
+      }
+      const parsed = await request('manifest.parse', { text: w.manifestText });
+      w.document = parsed.document;
+    } catch (error) { state.error = describe(error); }
+  }
+  async function advanceWizard() {
+    const w = state.wizard;
+    if (!w) return;
+    try {
+      if (w.stage === 0) {
+        if (!w.name?.trim()) { setNotice(t('field.required')); return; }
+        const check = await request('sandbox.checkName', { name: w.name.trim() });
+        if (check && check.ok === false) { setNotice(check.error || check.message || t('create.uniqueName')); return; }
+        w.checked = true;
+        if (w.source.type === 'template') {
+          if (!w.source.id) { setNotice(t('create.noSource')); return; }
+          const preview = await request('registry.preview', { kind: 'template', id: w.source.id });
+          w.manifestText = preview.manifestText;
+          const parsed = await request('manifest.parse', { text: w.manifestText });
+          w.document = parsed.document;
+        } else if (!w.manifestText) await composeDraft();
+        if (!w.manifestText) { setNotice(t('create.noSource')); return; }
+        w.stage = 1;
+      } else if (w.stage === 1) {
+        const checked = await request('manifest.validate', { text: w.manifestText });
+        w.validation = checked;
+        w.errors = checked.errors || [];
+        if (!checked.ok) { await renderWizard(); return; }
+        w.stage = 2;
+      } else {
+        await createSandbox();
+        return;
+      }
+      await renderWizard();
+    } catch (error) { state.error = describe(error); renderWizard(); }
+  }
+  async function createSandbox() {
+    const w = state.wizard;
+    const payload = {
+      name: w.name, description: w.description, manifestText: w.manifestText, start: true,
+    };
+    let operation = 'sandbox.create';
+    if (w.source.type === 'template') payload.templateId = w.source.id;
+    else if (w.source.type === 'local') {
+      operation = 'sandbox.createLocal';
+      Object.assign(payload, { romPath: w.romPath, title: w.title, consoleId: w.consoleId, controllerId: w.controllerId || undefined, coverPath: w.coverPath || undefined });
+    } else {
+      Object.assign(payload, { gameId: w.source.id, consoleId: w.consoleId, controllerId: w.controllerId || undefined });
+    }
+    await request(operation, payload);
+    state.wizard = null;
+    setNotice('Sandbox created from a validated manifest. Status is read from Kiri.');
+    navigate('sandboxes', { keepNotice: true });
+    if (studio.refresh) await studio.refresh();
+  }
+
+  // ---------- Manifest split editor (shared with Configure) ----------
+
+  function validationPanel(validation, errors) {
+    if (!validation && !(errors || []).length) return node('div', { className: 'validation-panel', text: t('create.validationEmpty') });
+    const ok = validation ? validation.ok : !errors.length;
+    const list = errors || validation?.errors || [];
+    return node('div', { className: 'validation-panel', dataset: { state: ok ? 'success' : 'error' } }, [
+      node('p', { text: ok ? t('status.valid') : t('status.invalid') }),
+      list.length ? node('ul', {}, list.map((error) => node('li', { text: `${error.path || 'document'}: ${error.message || error}` }))) : null,
+    ]);
+  }
+  async function configureStage() {
+    const w = state.wizard;
+    if (!w.document && w.manifestText) {
+      try { w.document = (await request('manifest.parse', { text: w.manifestText })).document; } catch (error) { state.error = describe(error); }
+    }
+    const schema = state.schema || await api.getManifestSchema().catch(() => null);
+    state.schema = schema;
+    const fields = schema ? root.GCSchemaForm.walkSchema(schema) : [];
+    const formWrap = node('div', { className: 'schema-fields' });
+    if (schema) {
+      formWrap.innerHTML = root.GCSchemaForm.render(fields, w.document || {}, t);
+      formWrap.addEventListener('change', async (event) => {
+        const field = fields.find((item) => item.path === event.target.name);
+        if (!field) return;
+        w.document = root.GCSchemaForm.setAt(w.document || {}, field.path, root.GCSchemaForm.parseInput(event.target.value, field.type));
+        try {
+          const dumped = await request('manifest.dump', { document: w.document });
+          w.manifestText = dumped.manifestText;
+          const checked = await request('manifest.validate', { text: w.manifestText });
+          w.validation = checked; w.errors = checked.errors || [];
+          area.value = w.manifestText;
+          updateValidation();
+        } catch (error) { state.error = describe(error); }
+      });
+    }
+    const addPath = node('input', { type: 'text', 'aria-label': t('create.fieldPath'), placeholder: t('create.fieldPath') });
+    const addValue = node('input', { type: 'text', 'aria-label': t('create.fieldValue'), placeholder: t('create.fieldValue') });
+    const add = node('form', { className: 'new-schema-field' }, [addPath, addValue, node('button', { type: 'submit', className: 'button small', text: t('create.addField') })]);
+    add.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!addPath.value) return;
+      let value;
+      try { value = JSON.parse(addValue.value || '""'); } catch { value = addValue.value; }
+      w.document = root.GCSchemaForm.setAt(w.document || {}, addPath.value, value);
+      const dumped = await request('manifest.dump', { document: w.document });
+      w.manifestText = dumped.manifestText; area.value = w.manifestText;
+      await validate();
+    });
+    formWrap.append(add);
+    const area = node('textarea', { className: 'terminal', rows: '18', spellcheck: 'false', 'aria-label': 'gamecomposer.yml', value: w.manifestText });
+    const validationHost = node('div');
+    const updateValidation = () => { validationHost.replaceChildren(validationPanel(w.validation, w.errors)); };
+    const validate = async () => {
+      try {
+        const checked = await request('manifest.validate', { text: area.value });
+        w.validation = checked; w.errors = checked.errors || [];
+        if (checked.ok) {
+          const parsed = await request('manifest.parse', { text: area.value });
+          w.document = parsed.document;
+        }
+      } catch (error) { state.error = describe(error); }
+      updateValidation();
+    };
+    let timer = null;
+    area.addEventListener('input', () => {
+      w.manifestText = area.value;
+      if (timer) root.clearTimeout(timer);
+      timer = root.setTimeout(() => { validate(); }, 250);
+    });
+    area.addEventListener('change', validate);
+    updateValidation();
+    return [
+      node('div', { className: 'create-form' }, [node('h2', { text: t('create.configureTitle') }), formWrap]),
+      node('div', { className: 'editor' }, [node('h2', { text: t('editor.title') }), area, validationHost, button(t('action.refresh'), validate)]),
+    ];
+  }
+
+  function reviewStage() {
+    const w = state.wizard;
+    const facts = [
+      [t('create.name'), w.name], [t('create.description'), w.description || '—'],
+      [t('create.source'), w.source.type === 'template' ? w.source.id : w.source.type === 'local' ? w.romPath : w.source.id],
+      [t('create.declared'), w.document ? `${Object.keys(w.document.services || {}).length} service(s)` : '—'],
+      [t('status.valid'), w.validation ? (w.validation.ok ? t('status.valid') : t('status.invalid')) : '—'],
+    ];
+    return node('div', { className: 'create-form' }, [
+      node('h2', { text: t('create.reviewTitle') }),
+      node('dl', { className: 'review-list' }, facts.flatMap(([key, value]) => [node('dt', { text: key }), node('dd', { text: String(value ?? '—') })])),
+      node('p', { text: t('create.launchNote') }),
+    ]);
+  }
+
+  // ---------- Manifest editor route ----------
+
+  async function renderEditor() {
+    const epoch = state.epoch;
+    const parsed = routes.parseRoute(state.route);
+    const configPath = parsed.id;
+    const projects = studio.snapshot?.().projects || [];
+    const project = projects.find((item) => item.configPath === configPath);
+    if (!project) {
+      baseFor(epoch, [pageHead(t('editor.title'), t('editor.noProject')), button(t('nav.create'), () => navigate('wizard'), 'primary')]);
+      return;
+    }
+    if (!state.editor || state.editor.id !== configPath) {
+      try {
+        // The Python store ids are its own project folder names, not the Kiri
+        // label carried by a row. Resolve through the real sandbox listing.
+        const listed = await request('sandbox.list');
+        const match = (Array.isArray(listed) ? listed : []).find((item) => item.manifestPath === configPath)
+          || (Array.isArray(listed) ? listed : []).find((item) => configPath.startsWith(`${item.path}/`));
+        const id = match?.id || project.projectId;
+        const result = await request('sandbox.readManifest', { id });
+        state.editor = { id: configPath, projectId: id, text: result?.manifestText || result?.text || '', document: null, errors: [], validation: null };
+      } catch (error) {
+        baseFor(epoch, [pageHead(t('editor.title'), t('editor.noProject')),
+          errorPanel(describe(error), () => { state.editor = null; navigate(state.route); })]);
+        return;
+      }
+    }
+    const editor = state.editor;
+    const area = node('textarea', { className: 'terminal', rows: '18', spellcheck: 'false', 'aria-label': 'gamecomposer.yml', value: editor.text });
+    const validationHost = node('div');
+    const update = () => validationHost.replaceChildren(validationPanel(editor.validation, editor.errors));
+    let timer = null;
+    const validate = async () => {
+      try {
+        editor.validation = await request('manifest.validate', { text: area.value });
+        editor.errors = editor.validation.errors || [];
+      } catch (error) { state.error = describe(error); }
+      update();
+    };
+    area.addEventListener('input', () => {
+      editor.text = area.value;
+      if (timer) root.clearTimeout(timer);
+      timer = root.setTimeout(validate, 250);
+    });
+    area.addEventListener('change', validate);
+    update();
+    const form = node('div', { className: 'create-form' }, [node('h2', { text: t('editor.title') }), area, validationHost]);
+    const actions = node('div', { className: 'form-actions' }, [
+      button(t('action.cancel'), () => navigate('sandboxes')),
+      button(t('editor.import'), async () => {
+        try {
+          const path = await api.pickManifest();
+          if (!path) return;
+          const imported = await request('manifest.import', { path });
+          editor.text = imported.manifestText; area.value = editor.text;
+          if (imported.missingFiles?.length) setNotice(t('editor.needFile'));
+          await validate();
+        } catch (error) { state.error = describe(error); render(); }
+      }),
+      button(t('editor.export'), async () => {
+        try { await request('sandbox.export', { id: editor.projectId, path: `${editor.id}.export.yml` }); setNotice(t('settings.saved')); }
+        catch (error) { state.error = describe(error); render(); }
+      }),
+      button(t('editor.duplicate'), async () => {
+        try { await request('sandbox.duplicate', { id: editor.projectId, name: `${project.name}-copy`, description: '' }); setNotice(t('settings.saved')); }
+        catch (error) { state.error = describe(error); render(); }
+      }),
+      button(t('editor.save'), async () => {
+        try {
+          await validate();
+          if (editor.validation && !editor.validation.ok) return;
+          await request('sandbox.saveManifest', { id: editor.projectId, text: area.value });
+          setNotice(t('settings.saved'));
+          if (studio.refresh) await studio.refresh();
+        } catch (error) { state.error = describe(error); render(); }
+      }, 'primary'),
+    ]);
+    baseFor(epoch, [
+      pageHead(t('editor.title'), `${t('editor.lede')} ${project.configPath}`),
+      node('div', { className: 'manifest-split' }, [form, node('div', { className: 'panel panel-pad' }, [
+        node('h2', { text: t('editor.needFile') }), node('p', { className: 'local-note', text: t('discover.localOnly') }),
+      ])]),
+      noticeLine(), errorPanel(state.error, () => { state.error = null; renderEditor(); }), actions,
+    ]);
+  }
+
+  // ---------- Settings ----------
+
+  async function renderSettings(group) {
+    const epoch = state.epoch;
+    try {
+      state.settings = await api.getSettings();
+    } catch (error) { showError(error, () => renderSettings(group)); return; }
+    const settings = state.settings;
+    const host = html(root.GCSettingsView.render(settings, t, group));
+    host.querySelectorAll('[data-group]').forEach((item) => item.addEventListener('click', () => navigate(`settings/${item.dataset.group}`)));
+    const form = host.querySelector('[data-settings]');
+    form?.addEventListener('change', async (event) => {
+      const input = event.target;
+      if (!input.name) return;
+      let value = input.type === 'checkbox' ? input.checked : input.value;
+      if (input.type === 'number') value = Number(value);
+      setPath(settings, input.name, value);
+      try {
+        await api.saveSettings(settings);
+        applyPreferences(settings);
+        const status = host.querySelector('[data-save-status]');
+        if (status) status.textContent = t('settings.saved');
+      } catch (error) { state.error = describe(error); render(); }
+    });
+    form?.addEventListener('reset', async (event) => {
+      event.preventDefault();
+      const name = event.target.querySelector('[data-reset-group]')?.dataset.resetGroup;
+      if (!name) return;
+      try {
+        await api.resetSettingsGroup(name);
+        state.settings = await api.getSettings();
+        applyPreferences(state.settings);
+        await renderSettings(name);
+      } catch (error) { state.error = describe(error); render(); }
+    });
+    form?.querySelector('[data-action="redetect-python"]')?.addEventListener('click', async () => {
+      await api.checkRuntime(true);
+      const status = host.querySelector('[data-save-status]');
+      if (status) status.textContent = t('settings.saved');
+    });
+    form?.querySelector('[data-action="clear-cache"]')?.addEventListener('click', () => {
+      const status = host.querySelector('[data-save-status]');
+      if (status) status.textContent = 'Cache clearing is not available in this build.';
+    });
+    form?.querySelector('[data-action="open-folder"]')?.addEventListener('click', () => {
+      const status = host.querySelector('[data-save-status]');
+      if (status) status.textContent = settings.library?.dataFolder || 'No folder configured.';
+    });
+    baseFor(epoch, [
+      pageHead(t('nav.settings'), 'Preferences apply to this desktop app and future sandboxes.'),
+      host, noticeLine(), errorPanel(state.error, () => { state.error = null; renderSettings(group); }),
+    ]);
+  }
+  function setPath(object, path, value) {
+    const parts = String(path).split('.');
+    let target = object;
+    for (const key of parts.slice(0, -1)) target = target[key] || (target[key] = {});
+    target[parts.at(-1)] = value;
+  }
+
+  // ---------- Voxel + motion bridge ----------
+
+  let voxel = null;
+  let voxelSignature = '';
+  function voxelState(snapshot) {
+    return routes.voxelInstances(snapshot?.instances || []);
+  }
+  function initVoxel() {
+    const canvas = el('voxel-canvas');
+    if (!canvas || !voxelModule) return;
+    const snapshot = studio.snapshot?.() || { instances: [] };
+    try {
+      voxel = voxelModule.createVoxelScene({
+        THREE: root.THREE || null,
+        canvas,
+        document: doc,
+        state: voxelState(snapshot),
+        visible: false,
+        reducedMotion: state.prefs.reducedMotion,
+        extent: 4.5, // one instance fills the stage; the camera never implies scale as data
+        width: 640, height: 240,
+      });
+    } catch (error) {
+      // A blocked WebGL context must not take down the shell. The text-only
+      // status strip and table remain the source of truth.
+      voxel = null;
+    }
+    if (!voxel.available) {
+      canvas.hidden = true;
+      const holder = el('stage-canvas');
+      if (holder) { holder.classList.add('voxel-unavailable'); holder.textContent = 'Voxel rendering is unavailable. Live state is listed in the table and status strip.'; }
+    }
+    voxelSignature = JSON.stringify(voxelState(snapshot));
+    updateVoxelSelection(snapshot);
+  }
+  function syncVoxelPrefs() {
+    if (!voxel) return;
+    voxel.setReducedMotion(state.prefs.reducedMotion);
+    setVoxelVisibility();
+  }
+  function setVoxelVisibility() {
+    if (!voxel) return;
+    const visible = ['project', 'sandboxes'].includes(routeKind(state.route));
+    voxel.setVisible(visible);
+  }
+  function updateVoxelSelection(snapshot) {
+    if (!voxel) return;
+    const key = snapshot?.instances?.find((item) => item.key === snapshot.selected)?.key || null;
+    voxel.setSelection(key);
+  }
+  studio.onRendererChange = (snapshot) => {
+    if (!voxel) return;
+    const signature = JSON.stringify(voxelState(snapshot));
+    if (signature !== voxelSignature) {
+      voxelSignature = signature;
+      voxel.setState(voxelState(snapshot));
+    }
+    updateVoxelSelection(snapshot);
+  };
+  if (root.addEventListener) root.addEventListener('beforeunload', () => { if (voxel) voxel.dispose(); });
+  if (root.ResizeObserver && el('voxel-canvas')) {
+    let lastWidth = 0;
+    let lastHeight = 0;
+    let queued = false;
+    const observer = new root.ResizeObserver((entries) => {
+      const box = entries[0]?.contentRect;
+      if (!box || !voxel || box.width <= 0 || box.height <= 0 || queued) return;
+      const width = Math.round(box.width);
+      const height = Math.round(box.height);
+      if (Math.abs(width - lastWidth) < 2 && Math.abs(height - lastHeight) < 2) return;
+      lastWidth = width; lastHeight = height;
+      queued = true;
+      // Resizing inside the observer callback can trigger another notification;
+      // coalesce to one frame so the browser never reports an undelivered loop.
+      root.requestAnimationFrame(() => { queued = false; if (voxel) voxel.resize(width, height); });
+    });
+    observer.observe(el('voxel-canvas'));
+    if (root.addEventListener) root.addEventListener('beforeunload', () => observer.disconnect());
+  }
+
+  // ---------- Events ----------
+
+  doc.querySelectorAll('[data-route]').forEach((item) => item.addEventListener('click', () => navigate(item.dataset.route)));
+  panel.addEventListener('keydown', (event) => {
+    if (!['ArrowDown', 'ArrowUp'].includes(event.key)) return;
+    const items = [...panel.querySelectorAll('[data-nav-key]')];
+    const index = items.indexOf(doc.activeElement);
+    if (index < 0) return;
+    event.preventDefault();
+    const next = items[event.key === 'ArrowDown' ? Math.min(index + 1, items.length - 1) : Math.max(index - 1, 0)];
+    next.focus();
+  });
+
+  async function startup() {
+    try { await applyPreferences(await api.getSettings()); } catch { applyPreferences(null); }
+    initVoxel();
+    navigate('project');
+  }
+  Object.assign(studio, { navigate, back, route: () => state.route, applyPreferences });
+  startup();
+}(typeof window !== 'undefined' ? window : null));
