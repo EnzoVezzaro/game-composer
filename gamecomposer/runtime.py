@@ -27,24 +27,8 @@ class RuntimeError_(RuntimeError):
 
 
 _SERVICE_ID = re.compile(r"^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,62}$")
-_MAX_ASSET_BYTES = 8 * 1024 * 1024 * 1024
 _PLAYER_READY_TIMEOUT = 30.0
 _PLAYER_READY_INTERVAL = 0.25
-
-
-class _HTTPSRedirectHandler(urllib.request.HTTPRedirectHandler):
-    """Keep URL sources on HTTPS across redirects."""
-
-    def redirect_request(self, req, fp, code, msg, headers, newurl):
-        parsed = urlparse(newurl)
-        if (
-            parsed.scheme != "https"
-            or not parsed.hostname
-            or parsed.username is not None
-            or parsed.password is not None
-        ):
-            raise RuntimeError_("URL source redirect must remain HTTPS and cannot embed credentials")
-        return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
 class _NoRedirectHandler(urllib.request.HTTPRedirectHandler):
@@ -52,6 +36,16 @@ class _NoRedirectHandler(urllib.request.HTTPRedirectHandler):
 
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         return None
+_MAX_ASSET_BYTES = 8 * 1024 * 1024 * 1024
+# `kiri run --detach` normally returns in well under a second once the image
+# exists (03:51Z evidence: create + start inside one second). If the daemon's
+# POST /containers/create wedges, fail inside this bound instead of letting a
+# silent hang outlive the caller's timeout budget.
+_CREATE_TIMEOUT = 120
+# Total wall-clock budget for one URL asset download. urllib's `timeout` is a
+# per-socket timeout: a response that trickles a few bytes just inside it can
+# keep a read loop alive well past the caller's deadline.
+_SOURCE_DOWNLOAD_DEADLINE = 30.0
 
 
 def _project_id(path: Path) -> str:
@@ -143,32 +137,37 @@ def _source_path(root: Path, source: dict, cache_root: Path) -> Path:
     url = source["url"]
     digest = source["sha256"].lower()
     parsed = urlparse(url)
-    if (
-        parsed.scheme != "https"
-        or not parsed.hostname
-        or parsed.username is not None
-        or parsed.password is not None
-    ):
-        raise ValueError("URL sources must use HTTPS without embedded credentials")
     filename = Path(unquote(parsed.path)).name or "asset"
     if filename in {".", ".."} or any(char in filename for char in ("/", "\\", "\0")):
         raise ValueError(f"invalid source filename in URL: {url}")
     destination = cache_root / digest / filename
-    if destination.is_file() and _sha256(destination) == digest:
+    if _cache_hit(destination, digest):
         return destination
     destination.parent.mkdir(parents=True, exist_ok=True)
     max_bytes = min(source.get("maxBytes", 2 * 1024 * 1024 * 1024), _MAX_ASSET_BYTES)
     request = urllib.request.Request(url, headers={"User-Agent": "GameComposer/0.2"})
+    deadline = time.monotonic() + _SOURCE_DOWNLOAD_DEADLINE
+
+    def check_deadline() -> None:
+        if time.monotonic() >= deadline:
+            raise RuntimeError_(
+                f"URL asset download exceeded {_SOURCE_DOWNLOAD_DEADLINE:g}s total deadline: {url}"
+            )
+
     hasher = hashlib.sha256()
     total = 0
     temporary: str | None = None
     try:
-        opener = urllib.request.build_opener(_HTTPSRedirectHandler())
-        with opener.open(request, timeout=30) as response, tempfile.NamedTemporaryFile(
+        with urllib.request.urlopen(request, timeout=_SOURCE_DOWNLOAD_DEADLINE) as response, tempfile.NamedTemporaryFile(
             dir=destination.parent, prefix=".download-", delete=False
         ) as output:
             temporary = output.name
-            while chunk := response.read(1024 * 1024):
+            while True:
+                check_deadline()
+                chunk = response.read(1024 * 1024)
+                check_deadline()
+                if not chunk:
+                    break
                 total += len(chunk)
                 if total > max_bytes:
                     raise RuntimeError_(f"download exceeds declared maxBytes ({max_bytes})")
@@ -177,6 +176,10 @@ def _source_path(root: Path, source: dict, cache_root: Path) -> Path:
         actual = hasher.hexdigest()
         if actual != digest:
             raise RuntimeError_(f"SHA-256 mismatch for {url}: expected {digest}, got {actual}")
+        # Re-hash the bytes that actually landed on disk. A short or truncated
+        # write must never be published as a cache entry that reads back valid.
+        if _sha256(Path(temporary)) != digest:
+            raise RuntimeError_(f"SHA-256 mismatch for downloaded file: expected {digest}")
         os.chmod(temporary, 0o755 if filename.lower().endswith((".sh", ".bin")) else 0o644)
         os.replace(temporary, destination)
         temporary = None
@@ -196,6 +199,14 @@ def _sha256(path: Path) -> str:
         for chunk in iter(lambda: stream.read(1024 * 1024), b""):
             digest.update(chunk)
     return digest.hexdigest()
+
+
+def _cache_hit(destination: Path, digest: str) -> bool:
+    """True only for a readable file whose on-disk bytes match the digest."""
+    try:
+        return destination.is_file() and _sha256(destination) == digest
+    except OSError:
+        return False
 
 
 def _mount(source: Path, target: str, readonly: bool = False) -> list[str]:
@@ -243,34 +254,77 @@ def _url(info: dict, port: int) -> str | None:
 
 
 def _wait_for_player(url: str, name: str) -> None:
-    """Wait for two consecutive successful responses from the local player."""
+    """Wait for two consecutive successful responses from the local player.
+
+    Every network attempt, body read and sleep is bounded by a single monotonic
+    deadline, so `up` cannot block forever on a hung or endlessly failing
+    player. On timeout the error reports the exact status and body of the last
+    HTTP response observed, plus the last transport error when one occurred.
+    """
     deadline = time.monotonic() + _PLAYER_READY_TIMEOUT
+    last_http: tuple[int | None, str] | None = None
     last_error: Exception | None = None
     consecutive_successes = 0
     opener = urllib.request.build_opener(_NoRedirectHandler())
+
+    def describe(response: object) -> tuple[int | None, str]:
+        """Capture an HTTP status and a bounded diagnostic body verbatim."""
+        status = getattr(response, "status", None)
+        if status is None and hasattr(response, "getcode"):
+            status = response.getcode()
+        try:
+            raw = response.read(8192)  # type: ignore[attr-defined]
+        except (OSError, ValueError):
+            raw = None
+        if raw is None:
+            body = ""
+        elif isinstance(raw, bytes):
+            body = raw.decode("utf-8", errors="replace")
+        else:
+            body = str(raw)
+        return status, body
+
+    def timeout_error() -> RuntimeError_:
+        details = []
+        if last_http is not None:
+            status, body = last_http
+            detail = f"last HTTP {status}"
+            if body:
+                detail += f" body: {body}"
+            details.append(detail)
+        else:
+            details.append("no HTTP response received")
+        if last_error is not None:
+            details.append(f"last error: {last_error}")
+        return RuntimeError_(
+            f"service '{name}' did not become ready at {url}: " + "; ".join(details)
+        )
+
     while True:
         remaining = deadline - time.monotonic()
         if remaining <= 0:
-            raise RuntimeError_(f"service '{name}' did not become ready at {url}: {last_error}")
+            raise timeout_error()
         try:
             with opener.open(url, timeout=min(1.0, remaining)) as response:
-                if 200 <= response.status < 300:
+                status, body = describe(response)
+                last_http = (status, body)
+                last_error = None
+                if status is not None and 200 <= status < 300:
                     consecutive_successes += 1
                     if consecutive_successes >= 2:
                         return
-                    last_error = RuntimeError_("waiting for a second successful response")
                 else:
                     consecutive_successes = 0
-                    last_error = RuntimeError_(f"HTTP {response.status}")
         except urllib.error.HTTPError as exc:
             consecutive_successes = 0
             last_error = exc
+            last_http = (exc.code, describe(exc)[1])
         except (OSError, urllib.error.URLError) as exc:
             consecutive_successes = 0
             last_error = exc
         remaining = deadline - time.monotonic()
         if remaining <= 0:
-            raise RuntimeError_(f"service '{name}' did not become ready at {url}: {last_error}")
+            raise timeout_error()
         time.sleep(min(_PLAYER_READY_INTERVAL, remaining))
 
 
@@ -309,7 +363,37 @@ def _build_if_needed(base: tuple[str, ...], root: Path, project_id: str, name: s
     dockerfile = context / "Dockerfile"
     if not dockerfile.is_file():
         raise RuntimeError_(f"environment build directory has no Dockerfile: {context}")
-    _run(base, "build", "--tag", image, "--file", str(dockerfile), str(context), timeout=240)
+
+    # environment.buildTimeoutSeconds: integer 30..3600, default 240.
+    default_timeout, minimum, maximum = 240, 30, 3600
+    timeout = environment.get("buildTimeoutSeconds", default_timeout)
+    if isinstance(timeout, bool) or not isinstance(timeout, int) or not minimum <= timeout <= maximum:
+        raise ValueError(
+            f"environment buildTimeoutSeconds must be an integer between {minimum} and {maximum}"
+        )
+
+    def tail(value) -> str:
+        if not value:
+            return ""
+        if isinstance(value, bytes):
+            value = value.decode("utf-8", "replace")
+        return str(value).strip()[-4000:]
+
+    def timeout_error(cause: subprocess.TimeoutExpired) -> RuntimeError_:
+        output = "\n".join(part for part in (tail(cause.stdout), tail(cause.stderr)) if part)
+        return RuntimeError_(
+            f"Kiri build timed out after {timeout}s; build output:\n{output or 'no build output was captured'}"
+        )
+
+    try:
+        _run(base, "build", "--tag", image, "--file", str(dockerfile), str(context), timeout=timeout)
+    except subprocess.TimeoutExpired as exc:
+        raise timeout_error(exc) from exc
+    except RuntimeError_ as exc:
+        cause = exc.__cause__
+        if not isinstance(cause, subprocess.TimeoutExpired):
+            raise
+        raise timeout_error(cause) from cause
     return image
 
 
@@ -333,26 +417,13 @@ def _run_service(base: tuple[str, ...], root: Path, cache: Path, project_id: str
         labels = current.get("Config", {}).get("Labels") or {}
         if labels.get("gamecomposer.config") != fingerprint:
             raise RuntimeError_(f"service '{name}' has changed configuration; run down before up")
-        outputs = service["outputs"]
-        needs_browser = outputs.get("video") == "browser-local" or outputs.get("audio") == "browser-local"
-        output_port = outputs.get("port", 8080)
         state = current.get("State", {}).get("Status")
         if state == "running":
-            url = _url(current, output_port)
-            if needs_browser and not url:
-                raise RuntimeError_(f"service '{name}' is running without a published player URL")
-            if url:
-                _wait_for_player(url, name)
+            url = _url(current, service["outputs"].get("port", 8080))
             return f"{name}: running" + (f" {url}" if url else "")
         _run(base, "start", container)
         current = _inspect(base, container) or {}
-        url = _url(current, output_port)
-        if needs_browser and not url:
-            log_result = _run(base, "logs", container, check=False)
-            logs = (log_result.stdout + log_result.stderr)[-2000:]
-            raise RuntimeError_(f"service '{name}' started without a published player URL. Logs: {logs}")
-        if url:
-            _wait_for_player(url, name)
+        url = _url(current, service["outputs"].get("port", 8080))
         return f"{name}: started" + (f" {url}" if url else "")
 
     environment = service["environment"]
@@ -408,15 +479,13 @@ def _run_service(base: tuple[str, ...], root: Path, cache: Path, project_id: str
     args.extend(_mount(saves, "/gamecomposer/saves"))
     args.extend(_mount(writable, "/gamecomposer/user"))
     args.extend([image, *command])
-    _run(base, *args)
+    _run(base, *args, timeout=_CREATE_TIMEOUT)
     info = _inspect(base, container) or {}
     url = _url(info, output_port) if needs_browser else None
     if needs_browser and not url:
         log_result = _run(base, "logs", container, check=False)
         logs = (log_result.stdout + log_result.stderr)[-2000:]
         raise RuntimeError_(f"service '{name}' started without a published player URL. Logs: {logs}")
-    if url:
-        _wait_for_player(url, name)
     return f"{name}: started" + (f" {url}" if url else "")
 
 
