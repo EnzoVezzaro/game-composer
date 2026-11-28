@@ -243,3 +243,14 @@ test("non-number timeout values are rejected", async () => {
   await assert.rejects(client.up({ timeoutMs: "5" }), RangeError);
   await assert.rejects(client.up({ timeoutMs: -1 }), RangeError);
 });
+
+test("services, instance and newInstance reach the transport unchanged", async () => {
+  const seen = [];
+  const client = createGameComposerClient({ invoke: async (request) => { seen.push(request); return "ok"; } });
+  await client.up({ configPath: "/p/gamecomposer.yml", services: ["nes"], newInstance: true });
+  await client.down({ configPath: "/p/gamecomposer.yml", services: ["nes"], instance: "2" });
+  assert.deepEqual(seen.map(({ operation, services, instance, newInstance }) => ({ operation, services, instance, newInstance })), [
+    { operation: "up", services: ["nes"], instance: undefined, newInstance: true },
+    { operation: "down", services: ["nes"], instance: "2", newInstance: undefined },
+  ]);
+});

@@ -11,6 +11,7 @@ export type {
 } from "./config.js";
 export { createGameComposerClient, GameComposerClient } from "./lifecycle.js";
 export type {
+  InstanceRecord,
   LifecycleOperation,
   LifecycleOptions,
   LifecycleRequest,
