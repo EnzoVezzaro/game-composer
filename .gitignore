@@ -6,3 +6,4 @@ dist/
 examples/nes/data/
 node_modules/
 .venv/
+.gamecomposer/
