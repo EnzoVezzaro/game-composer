@@ -1,6 +1,7 @@
 {
   "name": "@game-composer/sdk",
   "version": "0.1.0",
+  "license": "MIT",
   "description": "Typed SDK contract for Game Composer configuration and lifecycle operations",
   "type": "module",
   "exports": {
