@@ -1,0 +1,800 @@
+{
+  "session": 1,
+  "startedAt": "2026-11-28T18:03:41.543Z",
+  "container": "gc-b5f1ab054f81-nes",
+  "steps": [
+    {
+      "step": "click template 02-nes-local-homebrew",
+      "at": "2026-11-28T18:03:45.157Z"
+    },
+    {
+      "step": "sandboxes view shows the service row",
+      "at": "2026-11-28T18:03:46.137Z"
+    }
+  ],
+  "appScreenshots": [
+    {
+      "name": "01-project-view",
+      "file": "tests/e2e-desktop/artifacts/nes-sandbox/session-1/app-01-project-view.png",
+      "at": "2026-11-28T18:03:45.134Z"
+    }
+  ],
+  "streamFrames": [
+    {
+      "name": "60-after-stop-a",
+      "file": "tests/e2e-desktop/artifacts/nes-sandbox/session-1/60-after-stop-a.png",
+      "source": "canvas",
+      "at": "2026-11-28T18:04:48.602Z"
+    },
+    {
+      "name": "61-after-stop-b",
+      "file": "tests/e2e-desktop/artifacts/nes-sandbox/session-1/61-after-stop-b.png",
+      "source": "canvas",
+      "at": "2026-11-28T18:04:48.603Z"
+    }
+  ],
+  "consoleErrors": [],
+  "containerAbsentBefore": true,
+  "electronBinary": "/Users/mac/Desktop/Github/game-composer/desktop/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron",
+  "initScriptInstalledAt": "2026-11-28T18:03:43.526Z",
+  "app": {
+    "name": "game-composer-desktop-shell",
+    "version": "0.1.0",
+    "electron": "38.8.6",
+    "chrome": "140.0.7339.249"
+  },
+  "runtimeChip": "Python 3.12.9 · GAMECOMPOSER_PYTHON",
+  "containerA": {
+    "label": "A",
+    "steps": [
+      {
+        "step": "click \"Up nes\"",
+        "at": "2026-11-28T18:03:46.557Z"
+      },
+      {
+        "step": "click the player link in the sandbox row",
+        "at": "2026-11-28T18:03:56.161Z"
+      },
+      {
+        "step": "click player \"Play\" (opens the stream socket; not the NES Start button)",
+        "at": "2026-11-28T18:03:56.525Z"
+      },
+      {
+        "step": "click \"Down nes\"",
+        "at": "2026-11-28T18:04:17.654Z"
+      }
+    ],
+    "appScreenshots": [
+      {
+        "name": "02-running",
+        "file": "tests/e2e-desktop/artifacts/nes-sandbox/session-1/container-A/app-02-running.png",
+        "at": "2026-11-28T18:03:52.766Z"
+      },
+      {
+        "name": "03-after-down",
+        "file": "tests/e2e-desktop/artifacts/nes-sandbox/session-1/container-A/app-03-after-down.png",
+        "at": "2026-11-28T18:04:20.146Z"
+      }
+    ],
+    "inputs": [],
+    "consoleErrors": [
+      "WebSocket connection to 'ws://127.0.0.1:51279/stream' failed: Error during WebSocket handshake: Incorrect 'Sec-WebSocket-Accept' header value"
+    ],
+    "inspectBeforeUp": {
+      "command": "kiri container inspect --format {{.Id}} {{.State.Status}} gc-b5f1ab054f81-nes",
+      "at": "2026-11-28T18:03:46.459Z",
+      "status": 1,
+      "signal": null,
+      "stdout": "",
+      "stderr": "Error response from daemon: No such container: gc-b5f1ab054f81-nes",
+      "error": null
+    },
+    "absentBefore": true,
+    "launchClickedAt": "2026-11-28T18:03:46.557Z",
+    "uiRunningAt": "2026-11-28T18:03:49.845Z",
+    "ui": {
+      "status": "Running",
+      "url": "127.0.0.1:51279/",
+      "health": "responding",
+      "notice": "Status finished for nes at 13:03:49."
+    },
+    "info": {
+      "name": "gc-b5f1ab054f81-nes",
+      "id": "5438089c908d8e32ff23a172661fe161661408c077c588fe616015daa7265565",
+      "state": "running",
+      "startedAt": "2026-11-28T18:03:47.057769000Z",
+      "imageTag": "gamecomposer-b5f1ab054f81-nes:ctx-79b8e543390c7aad",
+      "imageId": "sha256:c30bcd187581c251f5ac9d785e8a0dddc54884a82c646e9461b6c2614106ba60",
+      "imageRepoDigests": [],
+      "ports": {
+        "8080/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "51279"
+          }
+        ]
+      }
+    },
+    "running": true,
+    "startedAfterClick": true,
+    "port": 51279,
+    "openedUrls": [
+      {
+        "url": "http://127.0.0.1:51279/",
+        "at": "2026-11-28T18:03:56.201Z"
+      }
+    ],
+    "playerUrl": "http://127.0.0.1:51279/",
+    "playerState": {
+      "jsnesGlobal": "undefined",
+      "title": "8-Bit Table Tennis · Game Composer",
+      "scripts": [
+        "(inline)"
+      ],
+      "probeInstalled": true,
+      "probeInstalledAt": 1795889036428
+    },
+    "playerResources": [],
+    "consoleErrorsAtStreamFailure": [
+      "WebSocket connection to 'ws://127.0.0.1:51279/stream' failed: Error during WebSocket handshake: Incorrect 'Sec-WebSocket-Accept' header value"
+    ],
+    "downButtonPresent": true,
+    "absentAfterDown": true,
+    "uiAfterDown": "Stopped"
+  },
+  "emulatorLocation": {
+    "kiriExecPs": {
+      "command": "kiri exec gc-b5f1ab054f81-nes ps",
+      "at": "2026-11-28T18:03:53.177Z",
+      "status": 0,
+      "signal": null,
+      "stdout": "PID   USER     TIME  COMMAND\n    1 root      0:00 /init\n    2 root      0:01 /usr/local/bin/node /opt/player/emulator-host.mjs /gamecomposer/game/table_tennis_v1.0.nes\n   11 root      0:00 ps",
+      "stderr": "",
+      "error": null
+    },
+    "windowsWhileHealthProbed": 1,
+    "healthPageClosed": [
+      {
+        "at": "2026-11-28T18:03:53.177Z",
+        "ok": true,
+        "status": 200,
+        "body": {
+          "frame": 280,
+          "pid": 2,
+          "pausedReason": null,
+          "clients": 0,
+          "emulator": "jsnes@2.1.0",
+          "emulatorSha256": "84946f0dae4bcf3b2dfebe84ad3bfeb1dbcb413bd9b1a69e1f45910a95fd7b41",
+          "sampleRate": 48000,
+          "frameHz": 60.0988,
+          "uptimeSeconds": 6
+        }
+      },
+      {
+        "at": "2026-11-28T18:03:55.213Z",
+        "ok": true,
+        "status": 200,
+        "body": {
+          "frame": 402,
+          "pid": 2,
+          "pausedReason": null,
+          "clients": 0,
+          "emulator": "jsnes@2.1.0",
+          "emulatorSha256": "84946f0dae4bcf3b2dfebe84ad3bfeb1dbcb413bd9b1a69e1f45910a95fd7b41",
+          "sampleRate": 48000,
+          "frameHz": 60.0988,
+          "uptimeSeconds": 8
+        }
+      }
+    ],
+    "windowsAfterHealthProbe": 1,
+    "handshakeFromHost": {
+      "via": "host 127.0.0.1:51279 (Kiri port forward)",
+      "key": "O4Gg3D4OHavDZ40fEPnh5A==",
+      "expected": "0Dh0Dbyx9iYpfD1TFflTMu7QYbk=",
+      "status": 101,
+      "headers": {
+        "upgrade": "websocket",
+        "connection": "Upgrade",
+        "sec-websocket-accept": "kGL4KAbLwomNt7Nr3ckeY9YHTG4=",
+        "sec-websocket-protocol": "gamecomposer.v1"
+      },
+      "acceptMatches": false
+    },
+    "handshakeInContainer": {
+      "command": "kiri exec gc-b5f1ab054f81-nes node -e const h=require('http'),c=require('crypto');const p=process.env.GAMECOMPOSER_PORT||'8080';\nconst k=c.randomBytes(16).toString('base64');const e=c.createHash('sha1').update(k+'258EAFA5-E914-47DA-95CA-C5AB0DC85B11').digest('base64');\nconst r=h.request({host:'127.0.0.1',port:p,path:'/stream',headers:{Connection:'Upgrade',Upgrade:'websocket','Sec-WebSocket-Version':'13','Sec-WebSocket-Key':k,'Sec-WebSocket-Protocol':'gamecomposer.v1',Origin:'http://127.0.0.1:'+p}});\nr.on('upgrade',(s,o)=>{console.log(JSON.stringify({port:p,status:s.statusCode,headers:s.headers,expected:e,acceptMatches:s.headers['sec-websocket-accept']===e}));process.exit(0)});\nr.on('response',s=>{console.log(JSON.stringify({port:p,status:s.statusCode,headers:s.headers,note:'no upgrade'}));process.exit(0)});\nr.on('error',x=>{console.log(JSON.stringify({port:p,error:x.message}));process.exit(0)});r.end();",
+      "at": "2026-11-28T18:03:56.134Z",
+      "status": 0,
+      "signal": null,
+      "stdout": "{\"port\":\"8080\",\"status\":101,\"headers\":{\"upgrade\":\"websocket\",\"connection\":\"Upgrade\",\"sec-websocket-accept\":\"BATc/3WOUZAla6eIYB4O/d0jjiw=\",\"sec-websocket-protocol\":\"gamecomposer.v1\"},\"expected\":\"SgGI6pqbhBP09VK+/MeAJuTnYn4=\",\"acceptMatches\":false}",
+      "stderr": "",
+      "error": null
+    },
+    "containerEnvPort": {
+      "command": "kiri exec gc-b5f1ab054f81-nes sh -c echo GAMECOMPOSER_PORT=$GAMECOMPOSER_PORT; sha256sum /opt/player/emulator-host.mjs /opt/player/player.html",
+      "at": "2026-11-28T18:03:56.159Z",
+      "status": 0,
+      "signal": null,
+      "stdout": "GAMECOMPOSER_PORT=8080\n6f4847b599b4012bf1d00d1ec2de7ec45586f3d274fe73901ca398aced054906  /opt/player/emulator-host.mjs\n34c35de3a9ac9ab428a9da7e16269e02a47a5e7e281f27b3bab49601c9ff0272  /opt/player/player.html",
+      "stderr": "",
+      "error": null
+    }
+  },
+  "streamErrorA": "page.waitForFunction: Timeout 20000ms exceeded.",
+  "probeA": {
+    "installedAt": 1795889036428,
+    "sockets": [
+      {
+        "url": "ws://127.0.0.1:51279/stream",
+        "protocols": "gamecomposer.v1",
+        "createdAt": 1795889037162,
+        "openedAt": null,
+        "closedAt": 1795889037172,
+        "closeCode": 1006,
+        "closeReason": "",
+        "wasClean": false
+      }
+    ],
+    "textCount": 0,
+    "text": [],
+    "sent": [],
+    "videoCount": 0,
+    "audioMsgCount": 0,
+    "pcmCount": 0,
+    "nonArrayBuffer": 0,
+    "marks": {},
+    "audioContextStates": [
+      {
+        "state": "running",
+        "sampleRate": 44100,
+        "currentTime": 19.934331065759636
+      }
+    ]
+  },
+  "kiriLogsA": {
+    "command": "kiri logs --tail 60 gc-b5f1ab054f81-nes",
+    "at": "2026-11-28T18:04:17.651Z",
+    "status": 0,
+    "signal": null,
+    "stdout": "",
+    "stderr": "emulator-host: pid 2 serving on :8080, pausedReason=null",
+    "error": null
+  },
+  "containerB": {
+    "label": "B",
+    "steps": [
+      {
+        "step": "click \"Up nes\"",
+        "at": "2026-11-28T18:04:20.201Z"
+      },
+      {
+        "step": "click the player link in the sandbox row",
+        "at": "2026-11-28T18:04:25.034Z"
+      },
+      {
+        "step": "click player \"Play\" (opens the stream socket; not the NES Start button)",
+        "at": "2026-11-28T18:04:25.200Z"
+      },
+      {
+        "step": "click \"Down nes\"",
+        "at": "2026-11-28T18:04:48.680Z"
+      }
+    ],
+    "appScreenshots": [
+      {
+        "name": "02-running",
+        "file": "tests/e2e-desktop/artifacts/nes-sandbox/session-1/container-B/app-02-running.png",
+        "at": "2026-11-28T18:04:24.859Z"
+      },
+      {
+        "name": "03-after-down",
+        "file": "tests/e2e-desktop/artifacts/nes-sandbox/session-1/container-B/app-03-after-down.png",
+        "at": "2026-11-28T18:04:50.974Z"
+      }
+    ],
+    "inputs": [],
+    "consoleErrors": [
+      "WebSocket connection to 'ws://127.0.0.1:51336/stream' failed: Error during WebSocket handshake: Incorrect 'Sec-WebSocket-Accept' header value"
+    ],
+    "inspectBeforeUp": {
+      "command": "kiri container inspect --format {{.Id}} {{.State.Status}} gc-b5f1ab054f81-nes",
+      "at": "2026-11-28T18:04:20.174Z",
+      "status": 1,
+      "signal": null,
+      "stdout": "",
+      "stderr": "Error response from daemon: No such container: gc-b5f1ab054f81-nes",
+      "error": null
+    },
+    "absentBefore": true,
+    "launchClickedAt": "2026-11-28T18:04:20.201Z",
+    "uiRunningAt": "2026-11-28T18:04:22.240Z",
+    "ui": {
+      "status": "Running",
+      "url": "127.0.0.1:51336/",
+      "health": "responding",
+      "notice": "Status finished for nes at 13:04:21."
+    },
+    "info": {
+      "name": "gc-b5f1ab054f81-nes",
+      "id": "48a67283e13fbe7909f03802291f217ed9c2cfa3deb94c7b3a9cfe9d4ee7d94f",
+      "state": "running",
+      "startedAt": "2026-11-28T18:04:20.465001000Z",
+      "imageTag": "gamecomposer-b5f1ab054f81-nes:ctx-79b8e543390c7aad",
+      "imageId": "sha256:c30bcd187581c251f5ac9d785e8a0dddc54884a82c646e9461b6c2614106ba60",
+      "imageRepoDigests": [],
+      "ports": {
+        "8080/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "51336"
+          }
+        ]
+      }
+    },
+    "running": true,
+    "startedAfterClick": true,
+    "port": 51336,
+    "newId": true,
+    "healthPageClosed": {
+      "at": "2026-11-28T18:04:25.029Z",
+      "ok": true,
+      "status": 200,
+      "body": {
+        "frame": 223,
+        "pid": 2,
+        "pausedReason": null,
+        "clients": 0,
+        "emulator": "jsnes@2.1.0",
+        "emulatorSha256": "84946f0dae4bcf3b2dfebe84ad3bfeb1dbcb413bd9b1a69e1f45910a95fd7b41",
+        "sampleRate": 48000,
+        "frameHz": 60.0988,
+        "uptimeSeconds": 4
+      }
+    },
+    "openedUrls": [
+      {
+        "url": "http://127.0.0.1:51279/",
+        "at": "2026-11-28T18:03:56.201Z"
+      },
+      {
+        "url": "http://127.0.0.1:51336/",
+        "at": "2026-11-28T18:04:25.052Z"
+      }
+    ],
+    "playerUrl": "http://127.0.0.1:51336/",
+    "playerState": {
+      "jsnesGlobal": "undefined",
+      "title": "8-Bit Table Tennis · Game Composer",
+      "scripts": [
+        "(inline)"
+      ],
+      "probeInstalled": true,
+      "probeInstalledAt": 1795889065179
+    },
+    "playerResources": [],
+    "handshakeFromHost": {
+      "via": "host 127.0.0.1:51336 (Kiri port forward)",
+      "key": "R0bKOCPBtAMPdSna9ImcEg==",
+      "expected": "88QKIH1BKk8dtdsKPTrPGJJ7Y4k=",
+      "status": 101,
+      "headers": {
+        "upgrade": "websocket",
+        "connection": "Upgrade",
+        "sec-websocket-accept": "b/oHFeF+V6OXZyviuKV2Pp3HIV4=",
+        "sec-websocket-protocol": "gamecomposer.v1"
+      },
+      "acceptMatches": false
+    },
+    "downButtonPresent": true,
+    "absentAfterDown": true,
+    "uiAfterDown": "Stopped"
+  },
+  "streamErrorB": "page.waitForFunction: Timeout 20000ms exceeded.",
+  "stopCheck": {
+    "healthBefore": {
+      "at": "2026-11-28T18:04:45.278Z",
+      "ok": true,
+      "status": 200,
+      "body": {
+        "frame": 1401,
+        "pid": 2,
+        "pausedReason": null,
+        "clients": 0,
+        "emulator": "jsnes@2.1.0",
+        "emulatorSha256": "84946f0dae4bcf3b2dfebe84ad3bfeb1dbcb413bd9b1a69e1f45910a95fd7b41",
+        "sampleRate": 48000,
+        "frameHz": 60.0988,
+        "uptimeSeconds": 25
+      }
+    },
+    "canvasBefore": {
+      "matchedFrame": null,
+      "ringSize": 0,
+      "at": 1795889085342
+    },
+    "videoCountBefore": 0,
+    "stopIssuedAt": "2026-11-28T18:04:45.343Z",
+    "kiriStop": {
+      "command": "kiri stop gc-b5f1ab054f81-nes",
+      "at": "2026-11-28T18:04:45.560Z",
+      "status": 0,
+      "signal": null,
+      "stdout": "gc-b5f1ab054f81-nes",
+      "stderr": "",
+      "error": null
+    },
+    "socket": {
+      "url": "ws://127.0.0.1:51336/stream",
+      "protocols": "gamecomposer.v1",
+      "createdAt": 1795889065261,
+      "openedAt": null,
+      "closedAt": 1795889065266,
+      "closeCode": 1006,
+      "closeReason": "",
+      "wasClean": false
+    },
+    "canvasIdenticalOver3s": true,
+    "canvasDiffOver3s": {
+      "comparable": true,
+      "changedPixels": 0,
+      "changedShare": 0
+    },
+    "videoMessagesAfterClose": 0,
+    "healthAfter": {
+      "at": "2026-11-28T18:04:48.606Z",
+      "ok": false,
+      "error": "ECONNREFUSED"
+    },
+    "inspectAfter": {
+      "command": "kiri container inspect --format {{.State.Status}} {{.State.FinishedAt}} gc-b5f1ab054f81-nes",
+      "at": "2026-11-28T18:04:48.636Z",
+      "status": 0,
+      "signal": null,
+      "stdout": "exited 2026-11-28T18:04:45.551386000Z",
+      "stderr": "",
+      "error": null
+    },
+    "statusText": "Disconnected from the emulator. Press Play to reconnect."
+  },
+  "probeB": {
+    "installedAt": 1795889065179,
+    "sockets": [
+      {
+        "url": "ws://127.0.0.1:51336/stream",
+        "protocols": "gamecomposer.v1",
+        "createdAt": 1795889065261,
+        "openedAt": null,
+        "closedAt": 1795889065266,
+        "closeCode": 1006,
+        "closeReason": "",
+        "wasClean": false
+      }
+    ],
+    "textCount": 0,
+    "text": [],
+    "sent": [],
+    "videoCount": 0,
+    "audioMsgCount": 0,
+    "pcmCount": 0,
+    "nonArrayBuffer": 0,
+    "marks": {},
+    "audioContextStates": [
+      {
+        "state": "running",
+        "sampleRate": 44100,
+        "currentTime": 23.34185941043084
+      }
+    ]
+  },
+  "kiriLogsB": {
+    "command": "kiri logs --tail 60 gc-b5f1ab054f81-nes",
+    "at": "2026-11-28T18:04:48.678Z",
+    "status": 0,
+    "signal": null,
+    "stdout": "",
+    "stderr": "emulator-host: pid 2 serving on :8080, pausedReason=null",
+    "error": null
+  },
+  "endedAt": "2026-11-28T18:04:51.252Z",
+  "assertions": {
+    "1-sandbox": {
+      "status": "OBSERVED",
+      "checks": [
+        {
+          "check": "container A absent before Up, running after, StartedAt > Up click",
+          "status": "OBSERVED",
+          "evidence": {
+            "absentBefore": true,
+            "inspectBeforeUp": {
+              "command": "kiri container inspect --format {{.Id}} {{.State.Status}} gc-b5f1ab054f81-nes",
+              "at": "2026-11-28T18:03:46.459Z",
+              "status": 1,
+              "signal": null,
+              "stdout": "",
+              "stderr": "Error response from daemon: No such container: gc-b5f1ab054f81-nes",
+              "error": null
+            },
+            "upClickedAt": "2026-11-28T18:03:46.557Z",
+            "id": "5438089c908d8e32ff23a172661fe161661408c077c588fe616015daa7265565",
+            "state": "running",
+            "startedAt": "2026-11-28T18:03:47.057769000Z",
+            "image": "gamecomposer-b5f1ab054f81-nes:ctx-79b8e543390c7aad"
+          }
+        },
+        {
+          "check": "container B (after Down) absent before Up, running after, StartedAt > Up click, new id",
+          "status": "OBSERVED",
+          "evidence": {
+            "absentAfterDownA": true,
+            "absentBefore": true,
+            "upClickedAt": "2026-11-28T18:04:20.201Z",
+            "id": "48a67283e13fbe7909f03802291f217ed9c2cfa3deb94c7b3a9cfe9d4ee7d94f",
+            "state": "running",
+            "startedAt": "2026-11-28T18:04:20.465001000Z",
+            "newId": true
+          }
+        }
+      ]
+    },
+    "2-emulator-location": {
+      "status": "FAILED",
+      "checks": [
+        {
+          "check": "kiri exec <container> ps shows the node emulator host",
+          "status": "OBSERVED",
+          "evidence": {
+            "command": "kiri exec gc-b5f1ab054f81-nes ps",
+            "at": "2026-11-28T18:03:53.177Z",
+            "status": 0,
+            "signal": null,
+            "stdout": "PID   USER     TIME  COMMAND\n    1 root      0:00 /init\n    2 root      0:01 /usr/local/bin/node /opt/player/emulator-host.mjs /gamecomposer/game/table_tennis_v1.0.nes\n   11 root      0:00 ps",
+            "stderr": "",
+            "error": null,
+            "healthPid": 2,
+            "psLine": "    2 root      0:01 /usr/local/bin/node /opt/player/emulator-host.mjs /gamecomposer/game/table_tennis_v1.0.nes",
+            "pidMatchesHealth": true
+          }
+        },
+        {
+          "check": "GET /health with no player page open: frame advances, clients=0",
+          "status": "OBSERVED",
+          "evidence": {
+            "samples": [
+              {
+                "at": "2026-11-28T18:03:53.177Z",
+                "ok": true,
+                "status": 200,
+                "body": {
+                  "frame": 280,
+                  "pid": 2,
+                  "pausedReason": null,
+                  "clients": 0,
+                  "emulator": "jsnes@2.1.0",
+                  "emulatorSha256": "84946f0dae4bcf3b2dfebe84ad3bfeb1dbcb413bd9b1a69e1f45910a95fd7b41",
+                  "sampleRate": 48000,
+                  "frameHz": 60.0988,
+                  "uptimeSeconds": 6
+                }
+              },
+              {
+                "at": "2026-11-28T18:03:55.213Z",
+                "ok": true,
+                "status": 200,
+                "body": {
+                  "frame": 402,
+                  "pid": 2,
+                  "pausedReason": null,
+                  "clients": 0,
+                  "emulator": "jsnes@2.1.0",
+                  "emulatorSha256": "84946f0dae4bcf3b2dfebe84ad3bfeb1dbcb413bd9b1a69e1f45910a95fd7b41",
+                  "sampleRate": 48000,
+                  "frameHz": 60.0988,
+                  "uptimeSeconds": 8
+                }
+              }
+            ],
+            "appWindowsOpen": 1
+          }
+        },
+        {
+          "check": "page carries no emulator (no /jsnes*.js, no /rom, typeof window.jsnes === \"undefined\")",
+          "status": "OBSERVED",
+          "evidence": {
+            "ok": true,
+            "jsnesRequested": false,
+            "romRequested": false,
+            "jsnesGlobal": "undefined",
+            "reason": "page loads no emulator script, no ROM, and has no window.jsnes",
+            "scripts": [
+              "(inline)"
+            ],
+            "resources": []
+          }
+        },
+        {
+          "check": "kiri stop causality (throwaway step on container B)",
+          "status": "FAILED",
+          "evidence": "see 3-causality stop check"
+        }
+      ]
+    },
+    "3-causality": {
+      "status": "FAILED",
+      "checks": [
+        {
+          "check": "frame correlation",
+          "status": "NOT_CHECKED",
+          "evidence": "not reached"
+        },
+        {
+          "check": "kiri stop freezes canvas and closes the socket; /health unreachable",
+          "status": "FAILED",
+          "evidence": {
+            "kiriStop": {
+              "command": "kiri stop gc-b5f1ab054f81-nes",
+              "at": "2026-11-28T18:04:45.560Z",
+              "status": 0,
+              "signal": null,
+              "stdout": "gc-b5f1ab054f81-nes",
+              "stderr": "",
+              "error": null
+            },
+            "stopIssuedAt": "2026-11-28T18:04:45.343Z",
+            "socket": {
+              "url": "ws://127.0.0.1:51336/stream",
+              "protocols": "gamecomposer.v1",
+              "createdAt": 1795889065261,
+              "openedAt": null,
+              "closedAt": 1795889065266,
+              "closeCode": 1006,
+              "closeReason": "",
+              "wasClean": false
+            },
+            "canvasIdenticalOver3s": true,
+            "canvasDiffOver3s": {
+              "comparable": true,
+              "changedPixels": 0,
+              "changedShare": 0
+            },
+            "closedByStop": false,
+            "videoMessagesBeforeStop": 0,
+            "videoMessagesAfterClose": 0,
+            "healthBefore": {
+              "at": "2026-11-28T18:04:45.278Z",
+              "ok": true,
+              "status": 200,
+              "body": {
+                "frame": 1401,
+                "pid": 2,
+                "pausedReason": null,
+                "clients": 0,
+                "emulator": "jsnes@2.1.0",
+                "emulatorSha256": "84946f0dae4bcf3b2dfebe84ad3bfeb1dbcb413bd9b1a69e1f45910a95fd7b41",
+                "sampleRate": 48000,
+                "frameHz": 60.0988,
+                "uptimeSeconds": 25
+              }
+            },
+            "healthAfter": {
+              "at": "2026-11-28T18:04:48.606Z",
+              "ok": false,
+              "error": "ECONNREFUSED"
+            },
+            "inspectAfter": {
+              "command": "kiri container inspect --format {{.State.Status}} {{.State.FinishedAt}} gc-b5f1ab054f81-nes",
+              "at": "2026-11-28T18:04:48.636Z",
+              "status": 0,
+              "signal": null,
+              "stdout": "exited 2026-11-28T18:04:45.551386000Z",
+              "stderr": "",
+              "error": null
+            },
+            "pageStatus": "Disconnected from the emulator. Press Play to reconnect."
+          }
+        }
+      ]
+    },
+    "4-input": {
+      "status": "NOT_CHECKED",
+      "checks": [
+        {
+          "check": "input",
+          "status": "NOT_CHECKED",
+          "evidence": "not reached"
+        }
+      ]
+    },
+    "5-video": {
+      "status": "NOT_CHECKED",
+      "checks": [
+        {
+          "check": "video",
+          "status": "NOT_CHECKED",
+          "evidence": "not reached"
+        }
+      ]
+    },
+    "6-audio": {
+      "status": "NOT_CHECKED",
+      "checks": [
+        {
+          "check": "audio",
+          "status": "NOT_CHECKED",
+          "evidence": "not reached"
+        }
+      ],
+      "humanListenCheck": "ABSENT — not performed, not claimed"
+    },
+    "7-saves": {
+      "status": "NOT_CHECKED",
+      "checks": [
+        {
+          "check": "save",
+          "status": "NOT_CHECKED",
+          "evidence": "not reached"
+        },
+        {
+          "check": "restore",
+          "status": "NOT_CHECKED",
+          "evidence": "not reached"
+        }
+      ]
+    },
+    "streamFailure": {
+      "streamErrorA": "page.waitForFunction: Timeout 20000ms exceeded.",
+      "streamErrorB": "page.waitForFunction: Timeout 20000ms exceeded.",
+      "pageConsoleErrorsA": [
+        "WebSocket connection to 'ws://127.0.0.1:51279/stream' failed: Error during WebSocket handshake: Incorrect 'Sec-WebSocket-Accept' header value"
+      ],
+      "pageConsoleErrorsB": [
+        "WebSocket connection to 'ws://127.0.0.1:51336/stream' failed: Error during WebSocket handshake: Incorrect 'Sec-WebSocket-Accept' header value"
+      ],
+      "handshakeFromHostA": {
+        "via": "host 127.0.0.1:51279 (Kiri port forward)",
+        "key": "O4Gg3D4OHavDZ40fEPnh5A==",
+        "expected": "0Dh0Dbyx9iYpfD1TFflTMu7QYbk=",
+        "status": 101,
+        "headers": {
+          "upgrade": "websocket",
+          "connection": "Upgrade",
+          "sec-websocket-accept": "kGL4KAbLwomNt7Nr3ckeY9YHTG4=",
+          "sec-websocket-protocol": "gamecomposer.v1"
+        },
+        "acceptMatches": false
+      },
+      "handshakeInContainerA": {
+        "command": "kiri exec gc-b5f1ab054f81-nes node -e const h=require('http'),c=require('crypto');const p=process.env.GAMECOMPOSER_PORT||'8080';\nconst k=c.randomBytes(16).toString('base64');const e=c.createHash('sha1').update(k+'258EAFA5-E914-47DA-95CA-C5AB0DC85B11').digest('base64');\nconst r=h.request({host:'127.0.0.1',port:p,path:'/stream',headers:{Connection:'Upgrade',Upgrade:'websocket','Sec-WebSocket-Version':'13','Sec-WebSocket-Key':k,'Sec-WebSocket-Protocol':'gamecomposer.v1',Origin:'http://127.0.0.1:'+p}});\nr.on('upgrade',(s,o)=>{console.log(JSON.stringify({port:p,status:s.statusCode,headers:s.headers,expected:e,acceptMatches:s.headers['sec-websocket-accept']===e}));process.exit(0)});\nr.on('response',s=>{console.log(JSON.stringify({port:p,status:s.statusCode,headers:s.headers,note:'no upgrade'}));process.exit(0)});\nr.on('error',x=>{console.log(JSON.stringify({port:p,error:x.message}));process.exit(0)});r.end();",
+        "at": "2026-11-28T18:03:56.134Z",
+        "status": 0,
+        "signal": null,
+        "stdout": "{\"port\":\"8080\",\"status\":101,\"headers\":{\"upgrade\":\"websocket\",\"connection\":\"Upgrade\",\"sec-websocket-accept\":\"BATc/3WOUZAla6eIYB4O/d0jjiw=\",\"sec-websocket-protocol\":\"gamecomposer.v1\"},\"expected\":\"SgGI6pqbhBP09VK+/MeAJuTnYn4=\",\"acceptMatches\":false}",
+        "stderr": "",
+        "error": null
+      },
+      "containerFilesA": {
+        "command": "kiri exec gc-b5f1ab054f81-nes sh -c echo GAMECOMPOSER_PORT=$GAMECOMPOSER_PORT; sha256sum /opt/player/emulator-host.mjs /opt/player/player.html",
+        "at": "2026-11-28T18:03:56.159Z",
+        "status": 0,
+        "signal": null,
+        "stdout": "GAMECOMPOSER_PORT=8080\n6f4847b599b4012bf1d00d1ec2de7ec45586f3d274fe73901ca398aced054906  /opt/player/emulator-host.mjs\n34c35de3a9ac9ab428a9da7e16269e02a47a5e7e281f27b3bab49601c9ff0272  /opt/player/player.html",
+        "stderr": "",
+        "error": null
+      },
+      "handshakeFromHostB": {
+        "via": "host 127.0.0.1:51336 (Kiri port forward)",
+        "key": "R0bKOCPBtAMPdSna9ImcEg==",
+        "expected": "88QKIH1BKk8dtdsKPTrPGJJ7Y4k=",
+        "status": 101,
+        "headers": {
+          "upgrade": "websocket",
+          "connection": "Upgrade",
+          "sec-websocket-accept": "b/oHFeF+V6OXZyviuKV2Pp3HIV4=",
+          "sec-websocket-protocol": "gamecomposer.v1"
+        },
+        "acceptMatches": false
+      },
+      "status": "FAILED"
+    }
+  },
+  "verdict": "FAIL"
+}

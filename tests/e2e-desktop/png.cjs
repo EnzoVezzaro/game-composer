@@ -104,4 +104,54 @@ function pixelDiff(bufferA, bufferB, threshold = 24) {
   return { comparable: true, changedPixels: changed, changedShare: Number((changed / total).toFixed(5)) };
 }
 
-module.exports = { decodePng, frameStats, pixelDiff };
+const CRC_TABLE = (() => {
+  const table = new Int32Array(256);
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+    table[n] = c;
+  }
+  return table;
+})();
+
+function crc32(buffer) {
+  let c = -1;
+  for (let i = 0; i < buffer.length; i++) c = CRC_TABLE[(c ^ buffer[i]) & 0xff] ^ (c >>> 8);
+  return (c ^ -1) >>> 0;
+}
+
+function chunk(type, data) {
+  const head = Buffer.alloc(8);
+  head.writeUInt32BE(data.length, 0);
+  head.write(type, 4, 'ascii');
+  const crc = Buffer.alloc(4);
+  crc.writeUInt32BE(crc32(Buffer.concat([head.subarray(4), data])), 0);
+  return Buffer.concat([head, data, crc]);
+}
+
+// Encodes raw RGBA (e.g. a container-stamped 256x240 stream frame) as an RGBA PNG.
+function encodePng(width, height, rgba) {
+  const ihdr = Buffer.alloc(13);
+  ihdr.writeUInt32BE(width, 0);
+  ihdr.writeUInt32BE(height, 4);
+  ihdr[8] = 8; ihdr[9] = 6; ihdr[10] = 0; ihdr[11] = 0; ihdr[12] = 0;
+  const stride = width * 4;
+  const raw = Buffer.alloc((stride + 1) * height);
+  for (let y = 0; y < height; y++) Buffer.from(rgba.buffer, rgba.byteOffset + y * stride, stride).copy(raw, y * (stride + 1) + 1);
+  const signature = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+  return Buffer.concat([signature, chunk('IHDR', ihdr), chunk('IDAT', zlib.deflateSync(raw)), chunk('IEND', Buffer.alloc(0))]);
+}
+
+// pixelDiff on two raw RGBA buffers of equal size.
+function rgbaDiff(a, b, threshold = 24) {
+  if (!a || !b || a.length !== b.length) return { comparable: false, reason: `length ${a && a.length} vs ${b && b.length}` };
+  let changed = 0;
+  for (let i = 0; i < a.length; i += 4) {
+    if (Math.abs(a[i] - b[i]) > threshold || Math.abs(a[i + 1] - b[i + 1]) > threshold
+      || Math.abs(a[i + 2] - b[i + 2]) > threshold) changed++;
+  }
+  const total = a.length / 4;
+  return { comparable: true, changedPixels: changed, changedShare: Number((changed / total).toFixed(5)) };
+}
+
+module.exports = { decodePng, frameStats, pixelDiff, encodePng, rgbaDiff };

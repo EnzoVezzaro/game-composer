@@ -2,16 +2,20 @@
 // Playwright's Electron driver, launches a real Kiri sandbox from the UI,
 // opens the player link the app shows, and records idle-vs-input frames.
 //
-//   node tests/e2e-desktop/run.cjs <snes|nes> [sessions=2]
+//   node tests/e2e-desktop/run.cjs <snes|nes|nes-sandbox> [sessions=2]
 //
 // Env: GAMECOMPOSER_PYTHON (default: <repo>/.venv/bin/python),
-//      PLAYWRIGHT_CORE (default: /private/tmp/gc2-e2e-playwright/node_modules/playwright-core).
+//      PLAYWRIGHT_CORE (default: /private/tmp/gc2-e2e-playwright/node_modules/playwright-core),
+//      GAMECOMPOSER_ELECTRON (default: the electron binary from desktop/node_modules).
+// nes-sandbox is the in-container emulator gate (flow at the end of this file).
 // Only the container derived from this checkout's config path is touched.
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
-const { execFileSync } = require('node:child_process');
-const { frameStats, pixelDiff } = require('./png.cjs');
+const { execFileSync, spawnSync } = require('node:child_process');
+const http = require('node:http');
+const { frameStats, pixelDiff, rgbaDiff, encodePng } = require('./png.cjs');
+const { hostSaveStat, pressSave, loadAndVerify } = require('./save-roundtrip.cjs');
 const { PROFILES } = require('./profiles.cjs');
 
 const ROOT = path.resolve(__dirname, '..', '..');
@@ -76,8 +80,9 @@ function recognisable(frame) {
   return frame.distinctColours > 2 && frame.significantColours >= 4 && frame.dominantColourShare < 0.97;
 }
 
-async function launchApp(record) {
-  const electronBinary = require(path.join(DESKTOP, 'node_modules', 'electron'));
+async function launchApp(record, initScript) {
+  const electronBinary = process.env.GAMECOMPOSER_ELECTRON || require(path.join(DESKTOP, 'node_modules', 'electron'));
+  record.electronBinary = electronBinary;
   const app = await _electron.launch({
     executablePath: electronBinary,
     args: [DESKTOP],
@@ -85,6 +90,11 @@ async function launchApp(record) {
     env: { ...process.env, GAMECOMPOSER_PYTHON: PYTHON },
   });
   const window = await app.firstWindow();
+  // Installed before any player page exists; applies to every new page in the context.
+  if (initScript) {
+    await app.context().addInitScript(initScript);
+    record.initScriptInstalledAt = iso();
+  }
   record.app = await app.evaluate(({ app: electronApp }) => ({
     name: electronApp.getName(),
     version: electronApp.getVersion(),
@@ -302,6 +312,7 @@ async function main() {
   const [id, count = '2'] = process.argv.slice(2);
   const profile = PROFILES[id];
   if (!profile) throw new Error(`usage: run.cjs <${Object.keys(PROFILES).join('|')}> [sessions]`);
+  if (profile.flow === 'sandbox') return sandboxMain(profile, Number(count));
   const outDir = path.join(__dirname, 'artifacts', profile.id);
   fs.rmSync(outDir, { recursive: true, force: true });
   fs.mkdirSync(outDir, { recursive: true });
@@ -331,6 +342,580 @@ async function main() {
   report.sessions = report.sessions.map((s) => ({ ...s, playerResources: s.playerResources?.slice(0, 60) }));
   fs.writeFileSync(path.join(outDir, 'report.json'), `${JSON.stringify(report, null, 2)}\n`);
   console.log(`${profile.id}: ${report.verdict} (${verdicts.join(', ')})`);
+}
+
+
+// ---------------------------------------------------------------------------
+// nes-sandbox: real Desktop App -> Kiri -> in-container emulator acceptance.
+// Every assertion is recorded as OBSERVED / FAILED / NOT_CHECKED with evidence.
+
+function kiriRaw(args, timeout = 60_000) {
+  const r = spawnSync('kiri', args, { encoding: 'utf8', timeout });
+  return {
+    command: `kiri ${args.join(' ')}`, at: iso(), status: r.status, signal: r.signal,
+    stdout: (r.stdout || '').trim().slice(0, 4000), stderr: (r.stderr || '').trim().slice(0, 4000), error: r.error ? String(r.error) : null,
+  };
+}
+
+function getHealth(port) {
+  return new Promise((resolve) => {
+    const at = iso();
+    if (!port) { resolve({ at, ok: false, error: 'no player port known' }); return; }
+    const req = http.get({ host: '127.0.0.1', port, path: '/health', timeout: 2500 }, (res) => {
+      let body = '';
+      res.setEncoding('utf8');
+      res.on('data', (c) => { body += c; });
+      res.on('end', () => {
+        let json = null;
+        try { json = JSON.parse(body); } catch { /* recorded as raw body */ }
+        resolve({ at, ok: res.statusCode === 200 && json !== null, status: res.statusCode, body: json ?? body.slice(0, 300) });
+      });
+    });
+    req.on('timeout', () => req.destroy(new Error('timeout')));
+    req.on('error', (error) => resolve({ at, ok: false, error: error.code || String(error.message) }));
+  });
+}
+
+const OBS = 'OBSERVED';
+const FAIL = 'FAILED';
+const NC = 'NOT_CHECKED';
+const check = (name, status, evidence) => ({ check: name, status, evidence });
+const okOr = (cond) => (cond ? OBS : FAIL);
+function rollup(checks) {
+  const status = checks.some((c) => c.status === FAIL) ? FAIL : checks.some((c) => c.status === NC) ? NC : OBS;
+  return { status, checks };
+}
+
+async function canvasRaw(page) {
+  return new Uint8Array(Buffer.from(await page.evaluate(() => window.__gcProbe.toB64(window.__gcProbe.canvasBytes())), 'base64'));
+}
+
+function saveRaw(dir, name, bytes, record, source) {
+  const file = path.join(dir, `${name}.png`);
+  fs.writeFileSync(file, encodePng(256, 240, bytes));
+  record.streamFrames.push({ name, file: path.relative(ROOT, file), source, at: iso() });
+}
+
+function colourShare(bytes, [r, g, b]) {
+  let n = 0;
+  for (let i = 0; i < bytes.length; i += 4) if (bytes[i] === r && bytes[i + 1] === g && bytes[i + 2] === b) n++;
+  return Number((n / (bytes.length / 4)).toFixed(5));
+}
+
+// Changed pixels and their bounding box inside the play field (below the score row).
+function playfieldChange(a, b, y0 = 30, y1 = 220) {
+  let changed = 0;
+  let box = null;
+  for (let y = y0; y < y1; y++) {
+    for (let x = 0; x < 256; x++) {
+      const o = (y * 256 + x) * 4;
+      if (Math.abs(a[o] - b[o]) > 24 || Math.abs(a[o + 1] - b[o + 1]) > 24 || Math.abs(a[o + 2] - b[o + 2]) > 24) {
+        changed++;
+        box = box ? { x0: Math.min(box.x0, x), y0: Math.min(box.y0, y), x1: Math.max(box.x1, x), y1: Math.max(box.y1, y) } : { x0: x, y0: y, x1: x, y1: y };
+      }
+    }
+  }
+  return { changedPixels: changed, box };
+}
+
+function playerPort(url, info) {
+  const m = /:(\d+)/.exec(url || '');
+  if (m) return Number(m[1]);
+  const ports = info?.ports || {};
+  for (const bindings of Object.values(ports)) if (bindings && bindings[0]?.HostPort) return Number(bindings[0].HostPort);
+  return null;
+}
+
+// RFC 6455 section 1.3 GUID (independent of the emulator host's own constant).
+// Raw RFC 6455 handshake (diagnostic only): what does the Accept header look like
+// from the host side of Kiri's port forward, and from inside the container?
+function handshakeFromHost(port) {
+  return new Promise((resolve) => {
+    const key = crypto.randomBytes(16).toString('base64');
+    const expected = crypto.createHash('sha1').update(`${key}258EAFA5-E914-47DA-95CA-C5AB0DC85B11`).digest('base64');
+    const req = http.request({ host: '127.0.0.1', port, path: '/stream', timeout: 5000, headers: {
+      Connection: 'Upgrade', Upgrade: 'websocket', 'Sec-WebSocket-Version': '13', 'Sec-WebSocket-Key': key,
+      'Sec-WebSocket-Protocol': 'gamecomposer.v1', Origin: `http://127.0.0.1:${port}` } });
+    const done = (out) => { req.destroy(); resolve({ via: `host 127.0.0.1:${port} (Kiri port forward)`, key, expected, ...out }); };
+    req.on('upgrade', (res, socket) => { socket.destroy(); done({ status: res.statusCode, headers: res.headers, acceptMatches: res.headers['sec-websocket-accept'] === expected }); });
+    req.on('response', (res) => done({ status: res.statusCode, headers: res.headers, acceptMatches: false, note: 'no upgrade' }));
+    req.on('timeout', () => done({ error: 'timeout' }));
+    req.on('error', (error) => done({ error: error.code || error.message }));
+    req.end();
+  });
+}
+
+const IN_CONTAINER_HANDSHAKE = `const h=require('http'),c=require('crypto');const p=process.env.GAMECOMPOSER_PORT||'8080';
+const k=c.randomBytes(16).toString('base64');const e=c.createHash('sha1').update(k+'258EAFA5-E914-47DA-95CA-C5AB0DC85B11').digest('base64');
+const r=h.request({host:'127.0.0.1',port:p,path:'/stream',headers:{Connection:'Upgrade',Upgrade:'websocket','Sec-WebSocket-Version':'13','Sec-WebSocket-Key':k,'Sec-WebSocket-Protocol':'gamecomposer.v1',Origin:'http://127.0.0.1:'+p}});
+r.on('upgrade',(s,o)=>{console.log(JSON.stringify({port:p,status:s.statusCode,headers:s.headers,expected:e,acceptMatches:s.headers['sec-websocket-accept']===e}));process.exit(0)});
+r.on('response',s=>{console.log(JSON.stringify({port:p,status:s.statusCode,headers:s.headers,note:'no upgrade'}));process.exit(0)});
+r.on('error',x=>{console.log(JSON.stringify({port:p,error:x.message}));process.exit(0)});r.end();`;
+
+async function upContainer(window, profile, container, dir, label) {
+  fs.mkdirSync(dir, { recursive: true });
+  const sub = { label, steps: [], appScreenshots: [], inputs: [], consoleErrors: [], requests: [] };
+  sub.inspectBeforeUp = kiriRaw(['container', 'inspect', '--format', '{{.Id}} {{.State.Status}}', container]);
+  sub.absentBefore = sub.inspectBeforeUp.status !== 0 && !containerInfo(container);
+  await launchSandbox(window, profile, dir, sub);
+  sub.info = containerInfo(container);
+  sub.running = sub.info?.state === 'running';
+  sub.startedAfterClick = Boolean(sub.info && Date.parse(sub.info.startedAt) > Date.parse(sub.launchClickedAt));
+  sub.port = playerPort(sub.ui?.url, sub.info);
+  console.log(`  [${label}] id=${sub.info?.id?.slice(0, 12)} state=${sub.info?.state} startedAt=${sub.info?.startedAt} click=${sub.launchClickedAt} port=${sub.port}`);
+  return sub;
+}
+
+async function openPlayer(app, window, profile, sub) {
+  const playerPromise = app.waitForEvent('window', { timeout: 30_000 });
+  sub.steps.push({ step: 'click the player link in the sandbox row', at: iso() });
+  await window.locator(`tr[data-name="${profile.service}"] button.link`).click();
+  const page = await playerPromise;
+  page.on('request', (request) => sub.requests.push(request.url()));
+  page.on('console', (message) => { if (message.type() === 'error') sub.consoleErrors.push(message.text()); });
+  page.on('pageerror', (error) => sub.consoleErrors.push(`PAGEERROR ${error.message}`));
+  await page.waitForLoadState('load');
+  sub.openedUrls = await app.evaluate(() => globalThis.__gcOpened);
+  sub.playerUrl = page.url();
+  sub.playerState = await page.evaluate(() => ({
+    jsnesGlobal: typeof window.jsnes, title: document.title,
+    scripts: [...document.scripts].map((s) => s.src || '(inline)'),
+    probeInstalled: Boolean(window.__gcProbe), probeInstalledAt: window.__gcProbe ? window.__gcProbe.installedAt : null,
+  }));
+  sub.playerResources = [...new Set([...sub.requests, ...await page.evaluate(() => performance.getEntriesByType('resource').map((e) => e.name))])];
+  return page;
+}
+
+async function pressPlay(page, sub) {
+  sub.steps.push({ step: 'click player "Play" (opens the stream socket; not the NES Start button)', at: iso() });
+  await page.locator('#start').click();
+  await page.waitForFunction(() => window.__gcProbe && window.__gcProbe.video.length > 5, null, { timeout: 20_000 });
+  sub.firstVideoAt = iso();
+}
+
+async function hold(page, key, ms, sub, control) {
+  await page.bringToFront().catch(() => {});
+  const at = Date.now();
+  await page.keyboard.down(key);
+  await page.waitForTimeout(ms);
+  await page.keyboard.up(key);
+  sub.inputs.push({ control, key, holdMs: ms, downAt: new Date(at).toISOString() });
+  return at;
+}
+
+function wav(pcm, sampleRate = 48000, channels = 2) {
+  const data = Buffer.from(pcm.buffer, pcm.byteOffset, pcm.byteLength);
+  const head = Buffer.alloc(44);
+  head.write('RIFF', 0); head.writeUInt32LE(36 + data.length, 4); head.write('WAVE', 8);
+  head.write('fmt ', 12); head.writeUInt32LE(16, 16); head.writeUInt16LE(1, 20); head.writeUInt16LE(channels, 22);
+  head.writeUInt32LE(sampleRate, 24); head.writeUInt32LE(sampleRate * channels * 2, 28); head.writeUInt16LE(channels * 2, 32);
+  head.writeUInt16LE(16, 34); head.write('data', 36); head.writeUInt32LE(data.length, 40);
+  return Buffer.concat([head, data]);
+}
+
+function pcmStats(pcm) {
+  let sum = 0; let sumSq = 0; let peak = 0; const distinct = new Set();
+  for (const v of pcm) { sum += v; sumSq += v * v; peak = Math.max(peak, Math.abs(v)); if (distinct.size < 5000) distinct.add(v); }
+  const n = pcm.length || 1;
+  const mean = sum / n;
+  return { samples: pcm.length, rms: Number(Math.sqrt(sumSq / n).toFixed(2)), acRms: Number(Math.sqrt(Math.max(0, sumSq / n - mean * mean)).toFixed(2)), mean: Number(mean.toFixed(2)), peak, distinctValues: distinct.size };
+}
+
+async function measureVideo(page, fromAt) {
+  const rows = await page.evaluate(([from]) => window.__gcProbe.videoBetween(from, Date.now()), [fromAt]);
+  if (rows.length < 2) return { messages: rows.length, error: 'fewer than 2 video messages in the window' };
+  const frames = rows.map((r) => r[0]);
+  const distinct = new Set(frames).size;
+  const durationMs = rows[rows.length - 1][1] - rows[0][1];
+  let maxGapMs = 0;
+  for (let i = 1; i < rows.length; i++) maxGapMs = Math.max(maxGapMs, rows[i][1] - rows[i - 1][1]);
+  return {
+    source: 'binary WebSocket type-1 messages, container frame stamp (u32 at byte 4), page-boundary arrival time',
+    window: { from: new Date(rows[0][1]).toISOString(), to: new Date(rows[rows.length - 1][1]).toISOString(), durationMs },
+    messages: rows.length, distinctContainerFrames: distinct, firstFrame: frames[0], lastFrame: frames[frames.length - 1],
+    distinctFramesPerSecond: Number(((distinct - 1) / (durationMs / 1000)).toFixed(2)),
+    containerStampRate: Number(((frames[frames.length - 1] - frames[0]) / (durationMs / 1000)).toFixed(2)),
+    droppedStamps: frames[frames.length - 1] - frames[0] + 1 - distinct, maxGapMs,
+  };
+}
+
+async function measureAudio(page, mark, dir, record) {
+  const SR = 48000;
+  const deadline = Date.now() + 10_000;
+  let len = 0;
+  while (Date.now() < deadline) {
+    len = await page.evaluate(() => window.__gcProbe.pcmLen);
+    if (len - mark.pcmLen >= SR * 2 * 2) break;
+    await page.waitForTimeout(250);
+  }
+  const available = len - mark.pcmLen;
+  if (available < SR * 2 * 2) return { error: `only ${available} int16 samples since the in-game mark (< 2 s stereo)` };
+  const b64 = await page.evaluate(([s, c]) => window.__gcProbe.pcmB64(s, c), [mark.pcmLen, available]);
+  const buf = Buffer.from(b64, 'base64');
+  const all = new Int16Array(buf.buffer, buf.byteOffset, buf.byteLength >> 1);
+  // 2 s window (stereo) with the highest AC RMS since the in-game mark, 0.25 s steps.
+  const win = SR * 2 * 2;
+  let best = { start: 0, acRms: -1 };
+  for (let s = 0; s + win <= all.length; s += SR / 2) {
+    const st = pcmStats(all.subarray(s, s + win));
+    if (st.acRms > best.acRms) best = { start: s, acRms: st.acRms };
+  }
+  const slice = all.slice(best.start, best.start + win);
+  const file = path.join(dir, '30-audio-2s.wav');
+  fs.writeFileSync(file, wav(slice));
+  const probe = await page.evaluate(() => ({ sumSq: window.__gcProbe.pcmSumSq, count: window.__gcProbe.pcmCount, peak: window.__gcProbe.pcmPeak,
+    audioMsgs: window.__gcProbe.audio.length, contexts: window.__gcProbe.audioContexts.map((c) => ({ state: c.state, sampleRate: c.sampleRate, currentTime: c.currentTime })) }));
+  record.audioFile = path.relative(ROOT, file);
+  return {
+    source: 'binary WebSocket type-2 messages (interleaved stereo int16) captured at the page boundary',
+    wav: path.relative(ROOT, file), wavWindowSelection: 'highest AC-RMS 2 s window since the in-game mark (0.25 s steps)',
+    wavWindowOffsetSeconds: best.start / (SR * 2), sinceInGameMark: pcmStats(all), wavWindow: pcmStats(slice),
+    allReceived: { samples: probe.count, rms: Number(Math.sqrt(probe.sumSq / (probe.count || 1)).toFixed(2)), peak: probe.peak, audioMessages: probe.audioMsgs },
+    audioContexts: probe.contexts,
+    humanListenCheck: 'ABSENT — no human listened; not claimed',
+  };
+}
+
+async function clickDown(window, profile, container, sub) {
+  const button = window.locator(`button[aria-label="Down ${profile.service}"]`);
+  sub.downButtonPresent = await button.count() > 0;
+  if (!sub.downButtonPresent) return false;
+  sub.steps.push({ step: `click "Down ${profile.service}"`, at: iso() });
+  await button.click();
+  const deadline = Date.now() + 90_000;
+  while (Date.now() < deadline && containerInfo(container)) await wait(1000);
+  await wait(1000);
+  sub.absentAfterDown = !containerInfo(container);
+  sub.uiAfterDown = await window.locator(`tr[data-name="${profile.service}"] .pill`).first().innerText().catch(() => null);
+  return sub.absentAfterDown;
+}
+
+async function sandboxFlow(app, window, profile, dir, container, record) {
+  const T = profile.thresholds;
+  await openProject(app, window, profile, dir, record);
+
+  // ---- container A -------------------------------------------------------
+  const A = record.containerA = await upContainer(window, profile, container, path.join(dir, 'container-A'), 'A');
+  const L = record.emulatorLocation = {};
+  L.kiriExecPs = kiriRaw(['exec', container, 'ps']);
+  L.windowsWhileHealthProbed = app.windows().length;
+  L.healthPageClosed = [await getHealth(A.port)];
+  await wait(2000);
+  L.healthPageClosed.push(await getHealth(A.port));
+  L.windowsAfterHealthProbe = app.windows().length;
+  console.log(`  exec ps status=${L.kiriExecPs.status} health frames ${L.healthPageClosed.map((h) => h.body?.frame).join(' -> ')}`);
+
+  L.handshakeFromHost = await handshakeFromHost(A.port);
+  L.handshakeInContainer = kiriRaw(['exec', container, 'node', '-e', IN_CONTAINER_HANDSHAKE]);
+  L.containerEnvPort = kiriRaw(['exec', container, 'sh', '-c', 'echo GAMECOMPOSER_PORT=$GAMECOMPOSER_PORT; sha256sum /opt/player/emulator-host.mjs /opt/player/player.html']);
+  console.log(`  handshake host acceptMatches=${L.handshakeFromHost.acceptMatches} in-container=${L.handshakeInContainer.stdout.slice(0, 160)}`);
+
+  const page = await openPlayer(app, window, profile, A);
+  try {
+    await pressPlay(page, A);
+    await page.waitForTimeout(2000);
+    const sdir = dir;
+    const idleA = await canvasRaw(page); saveRaw(sdir, '10-idle-a', idleA, record, 'canvas');
+    await page.waitForTimeout(3000);
+    const idleB = await canvasRaw(page); saveRaw(sdir, '11-idle-b', idleB, record, 'canvas');
+
+    const C = record.causality = { samples: [] };
+    for (let i = 0; i < 6; i++) {
+      const [h, m] = await Promise.all([getHealth(A.port), page.evaluate(() => window.__gcProbe.canvasMatch())]);
+      C.samples.push({ healthFrame: h.body?.frame ?? null, healthAt: h.at, canvasFrame: m.matchedFrame, newestReceived: m.newestFrame, canvasAt: new Date(m.at).toISOString() });
+      await page.waitForTimeout(400);
+    }
+
+    const I = record.input = {};
+    const startAt = await hold(page, profile.keys.start, 200, A, 'start');
+    await page.waitForTimeout(1500);
+    I.startContainerResponse = await page.evaluate(([at, s]) => window.__gcProbe.firstChangeAfter(at, s), [startAt, T.sceneMin]);
+    const afterStart = await canvasRaw(page); saveRaw(sdir, '20-after-start', afterStart, record, 'canvas');
+    I.idleControl = rgbaDiff(idleA, idleB);
+    I.startChange = rgbaDiff(idleB, afterStart);
+    I.courtShareAfterStart = colourShare(afterStart, profile.courtColour);
+    I.courtShareIdle = colourShare(idleB, profile.courtColour);
+    const gameMark = await page.evaluate(() => window.__gcProbe.mark('in-game'));
+
+    await page.waitForTimeout(1000);
+    const gameIdleA = await canvasRaw(page); saveRaw(sdir, '21-ingame-idle-a', gameIdleA, record, 'canvas');
+    await page.waitForTimeout(800);
+    const gameIdleB = await canvasRaw(page); saveRaw(sdir, '22-ingame-idle-b', gameIdleB, record, 'canvas');
+    await hold(page, profile.keys.up, 700, A, 'dpad.up');
+    await page.waitForTimeout(100);
+    const afterUp = await canvasRaw(page); saveRaw(sdir, '23-after-dpad-up', afterUp, record, 'canvas');
+    await hold(page, profile.keys.down, 700, A, 'dpad.down');
+    await page.waitForTimeout(100);
+    const afterDown = await canvasRaw(page); saveRaw(sdir, '24-after-dpad-down', afterDown, record, 'canvas');
+    I.inGameIdleControl = playfieldChange(gameIdleA, gameIdleB);
+    I.dpadUp = playfieldChange(gameIdleB, afterUp);
+    I.dpadDown = playfieldChange(afterUp, afterDown);
+    const aAt = await hold(page, profile.keys.a, 200, A, 'a');
+    await page.waitForTimeout(700);
+    I.aContainerResponse = await page.evaluate(([at]) => window.__gcProbe.firstChangeAfter(at, 0.0002), [aAt]);
+    const afterA = await canvasRaw(page); saveRaw(sdir, '25-after-a', afterA, record, 'canvas');
+    I.aChange = playfieldChange(afterDown, afterA);
+    // Rally D-pad: hold Up while the served ball is in play (supplementary).
+    const rallyA = await canvasRaw(page);
+    await hold(page, profile.keys.up, 500, A, 'dpad.up (rally)');
+    const rallyB = await canvasRaw(page); saveRaw(sdir, '26-rally-after-up', rallyB, record, 'canvas');
+    I.rallyUp = playfieldChange(rallyA, rallyB);
+    I.sent = await page.evaluate(() => window.__gcProbe.sent.slice());
+    I.healthFieldNames = Object.keys(L.healthPageClosed[1]?.body || {});
+
+    record.video = await measureVideo(page, gameMark.at);
+    record.audio = await measureAudio(page, gameMark, dir, record);
+    console.log(`  start=${I.startChange.changedShare} idle=${I.idleControl.changedShare} fps=${record.video.distinctFramesPerSecond} rms=${record.audio.wavWindow?.rms}`);
+
+    record.save = await pressSave(page, path.join(ROOT, profile.savePath), dir, record);
+    console.log(`  save changed=${record.save.changed} msg=${Boolean(record.save.savedMessage)}`);
+  } catch (error) {
+    record.streamErrorA = String(error.message || error);
+    A.consoleErrorsAtStreamFailure = [...A.consoleErrors];
+    console.error(`  stream phase A failed: ${record.streamErrorA}; continuing with sandbox/stop evidence`);
+  }
+  record.probeA = await page.evaluate(() => window.__gcProbe.summary());
+  await page.close();
+  record.kiriLogsA = kiriRaw(['logs', '--tail', '60', container]);
+  await clickDown(window, profile, container, A);
+  await appShot(window, path.join(dir, 'container-A'), '03-after-down', A);
+
+  // ---- container B (fresh) -----------------------------------------------
+  const B = record.containerB = await upContainer(window, profile, container, path.join(dir, 'container-B'), 'B');
+  B.newId = Boolean(B.info?.id && A.info?.id && B.info.id !== A.info.id);
+  B.healthPageClosed = await getHealth(B.port);
+  const page2 = await openPlayer(app, window, profile, B);
+  B.handshakeFromHost = await handshakeFromHost(B.port);
+  try {
+    await pressPlay(page2, B);
+    await page2.waitForTimeout(1500);
+    if (!record.save) throw new Error('no save from container A to restore');
+    record.restore = await loadAndVerify(page2, record.save, dir, T.restoreMax, record);
+    console.log(`  restore ok=${record.restore.ok} diff=${record.restore.restoredVsPreSave?.changedShare} canvas=${record.restore.canvasVsPreSave?.changedShare}`);
+  } catch (error) {
+    record.streamErrorB = String(error.message || error);
+    console.error(`  stream phase B failed: ${record.streamErrorB}`);
+  }
+
+  // ---- stop causality (throwaway step on container B) --------------------
+  const S = record.stopCheck = {};
+  S.healthBefore = await getHealth(B.port);
+  S.canvasBefore = await page2.evaluate(() => window.__gcProbe.canvasMatch());
+  S.videoCountBefore = await page2.evaluate(() => window.__gcProbe.video.length);
+  S.stopIssuedAt = iso();
+  S.kiriStop = kiriRaw(['stop', container], 90_000);
+  const closeDeadline = Date.now() + 15_000;
+  while (Date.now() < closeDeadline) {
+    const closed = await page2.evaluate(() => { const s = window.__gcProbe.sockets; return s.length && s[s.length - 1].closedAt; });
+    if (closed) break;
+    await page2.waitForTimeout(200);
+  }
+  S.socket = await page2.evaluate(() => { const s = window.__gcProbe.sockets; return s[s.length - 1]; });
+  const c1 = await canvasRaw(page2);
+  const v1 = await page2.evaluate(() => window.__gcProbe.video.length);
+  await page2.waitForTimeout(3000);
+  const c2 = await canvasRaw(page2);
+  const v2 = await page2.evaluate(() => window.__gcProbe.video.length);
+  saveRaw(dir, '60-after-stop-a', c1, record, 'canvas');
+  saveRaw(dir, '61-after-stop-b', c2, record, 'canvas');
+  S.canvasIdenticalOver3s = Buffer.compare(Buffer.from(c1), Buffer.from(c2)) === 0;
+  S.canvasDiffOver3s = rgbaDiff(c1, c2);
+  S.videoMessagesAfterClose = v2 - v1;
+  S.healthAfter = await getHealth(B.port);
+  S.inspectAfter = kiriRaw(['container', 'inspect', '--format', '{{.State.Status}} {{.State.FinishedAt}}', container]);
+  S.statusText = await page2.locator('#status').innerText().catch(() => null);
+  record.probeB = await page2.evaluate(() => window.__gcProbe.summary());
+  await page2.close();
+  record.kiriLogsB = kiriRaw(['logs', '--tail', '60', container]);
+  await clickDown(window, profile, container, B);
+  await appShot(window, path.join(dir, 'container-B'), '03-after-down', B).catch(() => {});
+}
+
+function assessSandbox(profile, r, prior) {
+  const T = profile.thresholds;
+  const A = r.containerA || {};
+  const B = r.containerB || {};
+  const L = r.emulatorLocation || {};
+  const I = r.input || {};
+  const C = r.causality || {};
+  const S = r.stopCheck || {};
+  const has = (v) => v !== undefined && v !== null;
+  const nc = (why) => check(why, NC, `not reached${r.error ? `: ${r.error}` : ''}`);
+  const out = {};
+
+  // 1. Sandbox
+  const c1 = [];
+  c1.push(has(A.info) ? check('container A absent before Up, running after, StartedAt > Up click', okOr(r.containerAbsentBefore && A.absentBefore && A.running && A.startedAfterClick),
+    { absentBefore: r.containerAbsentBefore && A.absentBefore, inspectBeforeUp: A.inspectBeforeUp, upClickedAt: A.launchClickedAt, id: A.info.id, state: A.info.state, startedAt: A.info.startedAt, image: A.info.imageTag })
+    : nc('container A up'));
+  c1.push(has(B.info) ? check('container B (after Down) absent before Up, running after, StartedAt > Up click, new id', okOr(A.absentAfterDown && B.absentBefore && B.running && B.startedAfterClick && B.newId),
+    { absentAfterDownA: A.absentAfterDown, absentBefore: B.absentBefore, upClickedAt: B.launchClickedAt, id: B.info.id, state: B.info.state, startedAt: B.info.startedAt, newId: B.newId })
+    : nc('container B up'));
+  if (prior) {
+    const ids = [A.info?.id, B.info?.id];
+    const fresh = ids.every((id) => id && !prior.includes(id));
+    c1.push(check('container ids fresh vs previous session(s)', okOr(fresh), { thisSession: ids, previous: prior }));
+  }
+  out['1-sandbox'] = rollup(c1);
+
+  // 2. Emulator location
+  const c2 = [];
+  const ps = L.kiriExecPs;
+  if (!ps) c2.push(nc('kiri exec ps'));
+  else if (ps.status === 0 && /emulator-host\.mjs/.test(ps.stdout)) {
+    const pid = L.healthPageClosed?.[1]?.body?.pid;
+    const pidLine = ps.stdout.split('\n').find((line) => /emulator-host\.mjs/.test(line));
+    c2.push(check('kiri exec <container> ps shows the node emulator host', OBS, { ...ps, healthPid: pid, psLine: pidLine,
+      pidMatchesHealth: pid !== undefined && new RegExp(`^\\s*${pid}\\s`).test(pidLine || '') }));
+  } else c2.push(check('kiri exec <container> ps', ps.status === 0 ? FAIL : NC, { ...ps, note: ps.status === 0 ? 'ps ran but no emulator-host.mjs process listed' : 'exec unsupported/failed: recorded verbatim; health+stop fallback below' }));
+  const h = L.healthPageClosed || [];
+  c2.push(h.length === 2 ? check('GET /health with no player page open: frame advances, clients=0', okOr(h[0].ok && h[1].ok && h[1].body.frame > h[0].body.frame && h[1].body.clients === 0 && h[1].body.pausedReason === null && L.windowsWhileHealthProbed === 1),
+    { samples: h, appWindowsOpen: L.windowsWhileHealthProbed }) : nc('health while page closed'));
+  const auth = A.playerState ? profile.authenticity(A) : null;
+  c2.push(auth ? check('page carries no emulator (no /jsnes*.js, no /rom, typeof window.jsnes === "undefined")', okOr(auth.ok), { ...auth, scripts: A.playerState.scripts, resources: A.playerResources }) : nc('page authenticity'));
+  const closedByStop = Boolean(S.socket?.openedAt && S.socket?.closedAt && S.socket.closedAt >= Date.parse(S.stopIssuedAt));
+  const stopOk = S.kiriStop && S.kiriStop.status === 0 && closedByStop && S.canvasIdenticalOver3s && S.healthBefore?.ok && !S.healthAfter?.ok;
+  c2.push(S.kiriStop ? check('kiri stop causality (throwaway step on container B)', okOr(stopOk), 'see 3-causality stop check') : nc('kiri stop causality'));
+  out['2-emulator-location'] = rollup(c2);
+
+  // 3. Causality
+  const c3 = [];
+  const samples = C.samples || [];
+  if (samples.length) {
+    const matched = samples.filter((s) => s.canvasFrame !== null);
+    const increasing = matched.every((s, i) => i === 0 || s.canvasFrame > matched[i - 1].canvasFrame);
+    const close = matched.every((s) => s.healthFrame !== null && Math.abs(s.healthFrame - s.canvasFrame) <= 30);
+    c3.push(check('canvas pixels equal a container-stamped frame; stamps advance and track /health frame (|delta| <= 30)', okOr(matched.length >= 4 && increasing && close), { samples, matched: matched.length, increasing, close }));
+  } else c3.push(nc('frame correlation'));
+  c3.push(S.kiriStop ? check('kiri stop freezes canvas and closes the socket; /health unreachable', okOr(stopOk && S.videoMessagesAfterClose === 0),
+    { kiriStop: S.kiriStop, stopIssuedAt: S.stopIssuedAt, socket: S.socket, canvasIdenticalOver3s: S.canvasIdenticalOver3s, canvasDiffOver3s: S.canvasDiffOver3s,
+      closedByStop, videoMessagesBeforeStop: S.videoCountBefore, videoMessagesAfterClose: S.videoMessagesAfterClose, healthBefore: S.healthBefore, healthAfter: S.healthAfter, inspectAfter: S.inspectAfter, pageStatus: S.statusText })
+    : nc('stop freeze'));
+  out['3-causality'] = rollup(c3);
+
+  // 4. Input
+  const c4 = [];
+  const sent = (I.sent || []).map((s) => s.data);
+  const sentHas = (b) => sent.includes(`{"t":"down","b":"${b}"}`) && sent.includes(`{"t":"up","b":"${b}"}`);
+  if (I.startChange) {
+    c4.push(check(`title idle control <= ${T.idleMax}`, okOr(I.idleControl.changedShare <= T.idleMax), I.idleControl));
+    c4.push(check(`Start: page sent START, container frames changed, canvas change >= ${T.sceneMin}, court colour present`,
+      okOr(sentHas('START') && I.startContainerResponse?.frame && I.startChange.changedShare >= T.sceneMin && I.courtShareAfterStart >= profile.courtShareMin && I.courtShareIdle < profile.courtShareMin),
+      { sentStart: sentHas('START'), containerResponse: I.startContainerResponse, canvasChange: I.startChange, courtShareAfterStart: I.courtShareAfterStart, courtShareIdle: I.courtShareIdle }));
+    c4.push(check('A: page sent A and container frames changed (serve)', okOr(sentHas('A') && I.aContainerResponse?.frame),
+      { sentA: sentHas('A'), containerResponse: I.aContainerResponse, playfieldChange: I.aChange }));
+    const ctl = I.inGameIdleControl.changedPixels;
+    const moved = sentHas('UP') && sentHas('DOWN') && I.dpadUp.changedPixels > ctl && I.dpadDown.changedPixels > ctl && ctl === 0;
+    c4.push(check('D-pad displaces the paddle between two in-game frames (pre-serve still court as control)', okOr(moved),
+      { sentUp: sentHas('UP'), sentDown: sentHas('DOWN'), inGameIdleControl: I.inGameIdleControl, afterUp: I.dpadUp, afterDown: I.dpadDown, rallyUpSupplementary: I.rallyUp,
+        note: moved ? 'play-field pixels moved only with D-pad held' : 'no play-field pixel moved with D-pad held beyond the idle control: no paddle displacement observed' }));
+    const logs = `${r.kiriLogsA?.stdout || ''}\n${r.kiriLogsA?.stderr || ''}`;
+    const buttonLog = /\b(START|BUTTON|buttonDown|down|input)\b/i.test(logs.replace(/emulator-host: pid .*$/m, ''));
+    c4.push(check('container-side button event record (health field or emulator-host log)', buttonLog ? OBS : NC,
+      { healthFieldNames: I.healthFieldNames, kiriLogs: r.kiriLogsA,
+        note: buttonLog ? 'log line present' : 'emulator-host.mjs exposes no button field in /health and logs no button events; template is outside this harness boundary. Container-side effect is shown only indirectly by container-stamped frames above.' }));
+  } else c4.push(nc('input'));
+  out['4-input'] = rollup(c4);
+
+  // 5. Video
+  const V = r.video;
+  out['5-video'] = rollup([V ? check(`>= ${T.fpsMin} distinct container-stamped frames/s from the binary stream`, okOr(V.distinctFramesPerSecond >= T.fpsMin && V.window?.durationMs >= 3000), V) : nc('video')]);
+
+  // 6. Audio
+  const Au = r.audio;
+  out['6-audio'] = rollup([Au && !Au.error
+    ? check('int16 PCM received at the page boundary is non-silent (AC RMS >= 1 in the WAV window); 2 s WAV stored', okOr(Au.wavWindow.acRms >= T.rmsMin && Au.wavWindow.distinctValues > 2), Au)
+    : Au ? check('audio capture', FAIL, Au) : nc('audio')]);
+  if (out['6-audio']) out['6-audio'].humanListenCheck = 'ABSENT — not performed, not claimed';
+
+  // 7. Saves
+  const c7 = [];
+  const sv = r.save;
+  c7.push(sv ? check('Save in container A changes host checkpoint.json (mtime/size)', okOr(sv.changed && sv.savedMessage), { ...sv, preSave: undefined }) : nc('save'));
+  const rs = r.restore;
+  c7.push(rs ? check(`Load in fresh container B restores the pre-save frame (diff < ${T.restoreMax}) without pressing NES Start`, okOr(rs.ok && B.newId), rs) : nc('restore'));
+  out['7-saves'] = rollup(c7);
+
+  if (r.streamErrorA || r.streamErrorB) {
+    out.streamFailure = { streamErrorA: r.streamErrorA || null, streamErrorB: r.streamErrorB || null, pageConsoleErrorsA: A.consoleErrors, pageConsoleErrorsB: B.consoleErrors,
+      handshakeFromHostA: L.handshakeFromHost, handshakeInContainerA: L.handshakeInContainer, containerFilesA: L.containerEnvPort, handshakeFromHostB: B.handshakeFromHost, status: FAIL };
+  }
+  const statuses = Object.values(out).map((a) => a.status);
+  const verdict = statuses.includes(FAIL) || r.error || r.streamErrorA || r.streamErrorB ? 'FAIL' : statuses.includes(NC) ? 'INCONCLUSIVE' : 'PASS';
+  return { assertions: out, verdict };
+}
+
+async function runSandboxSession(profile, n, outDir, priorIds) {
+  const dir = path.join(outDir, `session-${n}`);
+  fs.mkdirSync(dir, { recursive: true });
+  const configPath = path.join(ROOT, profile.configPath);
+  const container = `gc-${projectId(configPath)}-${profile.service}`;
+  const record = { session: n, startedAt: iso(), container, steps: [], appScreenshots: [], streamFrames: [], consoleErrors: [] };
+  console.log(`[${profile.id} s${n}] container ${container}`);
+  const preexisting = containerInfo(container);
+  record.containerAbsentBefore = !preexisting;
+  if (preexisting) {
+    record.error = `${container} already exists (${preexisting.state}) before the session; not touched`;
+  } else {
+    const { app, window } = await launchApp(record, profile.initScript);
+    try {
+      await sandboxFlow(app, window, profile, dir, container, record);
+    } catch (error) {
+      record.error = String(error.message || error);
+      console.error(`  session error: ${error.stack}`);
+      await appShot(window, dir, '99-error', record).catch(() => {});
+    } finally {
+      await app.close().catch(() => {});
+      if (containerInfo(container)) {
+        record.cleanupForced = kiriRaw(['rm', '-f', container]);
+      }
+    }
+  }
+  record.endedAt = iso();
+  Object.assign(record, assessSandbox(profile, record, priorIds.length ? priorIds : null));
+  for (const sub of [record.containerA, record.containerB]) if (sub) { delete sub.requests; sub.playerResources = sub.playerResources?.slice(0, 60); }
+  fs.writeFileSync(path.join(dir, 'session.json'), `${JSON.stringify(record, null, 2)}\n`);
+  console.log(`  session ${n} verdict ${record.verdict}: ${Object.entries(record.assertions).map(([k, v]) => `${k}=${v.status}`).join(' ')}`);
+  return record;
+}
+
+async function sandboxMain(profile, count) {
+  const outDir = path.join(__dirname, 'artifacts', profile.id);
+  fs.rmSync(outDir, { recursive: true, force: true });
+  fs.mkdirSync(outDir, { recursive: true });
+  const report = {
+    test: profile.title, generatedAt: iso(), commit: git(['rev-parse', 'HEAD']),
+    dirtyFiles: git(['status', '--porcelain']).split('\n').filter(Boolean),
+    command: `node tests/e2e-desktop/run.cjs ${profile.id} ${count}`,
+    env: { GAMECOMPOSER_PYTHON: PYTHON, PLAYWRIGHT_CORE: process.env.PLAYWRIGHT_CORE || null, GAMECOMPOSER_ELECTRON: process.env.GAMECOMPOSER_ELECTRON || null },
+    desktopPackageVersion: require(path.join(DESKTOP, 'package.json')).version,
+    configPath: profile.configPath, openedVia: profile.open, controlsMapping: profile.mapping, thresholds: profile.thresholds,
+    disclosedStub: 'shell.openExternal is overridden to open the player URL in an Electron BrowserWindow (instead of the system browser) so Playwright can drive it; the stream probe is a Playwright context init script that wraps the page WebSocket/AudioContext (observes only).',
+    hostSaveFile: profile.savePath, hostSaveBefore: hostSaveStat(path.join(ROOT, profile.savePath)),
+    sessions: [],
+  };
+  const ids = [];
+  for (let n = 1; n <= count; n++) {
+    let record;
+    try {
+      record = await runSandboxSession(profile, n, outDir, [...ids]);
+    } catch (error) {
+      console.error(`[${profile.id} s${n}] ${error.stack}`);
+      record = { session: n, error: String(error.message || error), verdict: 'FAIL', at: iso() };
+    }
+    ids.push(record.containerA?.info?.id, record.containerB?.info?.id);
+    report.sessions.push(record);
+  }
+  const verdicts = report.sessions.map((s) => s.verdict);
+  const twoSessions = count >= 2 && verdicts.length >= 2;
+  report.assertionTable = Object.fromEntries(['1-sandbox', '2-emulator-location', '3-causality', '4-input', '5-video', '6-audio', '7-saves']
+    .map((k) => [k, report.sessions.map((s) => s.assertions?.[k]?.status ?? NC)]));
+  report.assertionTable['8-two-sessions'] = [twoSessions && verdicts.every((v) => v === 'PASS') ? OBS : verdicts.includes('FAIL') ? FAIL : NC];
+  report.verdict = !twoSessions ? 'INCONCLUSIVE' : verdicts.every((v) => v === 'PASS') ? 'PASS' : verdicts.includes('FAIL') ? 'FAIL' : 'INCONCLUSIVE';
+  report.hostSaveAfter = hostSaveStat(path.join(ROOT, profile.savePath));
+  fs.writeFileSync(path.join(outDir, 'report.json'), `${JSON.stringify(report, null, 2)}\n`);
+  console.log(`${profile.id}: ${report.verdict} (${verdicts.join(', ')})`);
+  console.log(JSON.stringify(report.assertionTable));
 }
 
 main().catch((error) => { console.error(error); process.exit(1); });
