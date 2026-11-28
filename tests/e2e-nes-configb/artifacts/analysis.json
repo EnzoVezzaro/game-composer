@@ -1,0 +1,6699 @@
+{
+  "sourceArtifacts": {
+    "manifestValidationSha256": "b2436f3e60b73fe254ef92ff161b6b8d92cb7c28476a33c558ddb41195210bf7",
+    "httpVerificationSha256": "9b385edf8dac8cddcc1c710b9c32884262e743601f157bdbe98c36a5eb85dcf9",
+    "sessionsSha256": "b52b99fd33488be363bbf4ac82b595b8bbddb87158ce125e5ea4ef8dcf0baf67"
+  },
+  "method": "Pillow decode of canvas-only PNGs (raw 256x240 intrinsic canvas and canvas-element screenshot); exact SHA-256, exact + 4px-downsampled distinct-colour counts, and exact-RGB consecutive diffs with changed-pixel bounding boxes.",
+  "sessions": [
+    {
+      "session": 1,
+      "counts": {
+        "pageErrors": 0,
+        "consoleErrors": 0,
+        "httpGe400": 0,
+        "failedRequests": 0,
+        "crashes": 0
+      },
+      "canvasInfo": {
+        "intrinsicWidth": 256,
+        "intrinsicHeight": 240,
+        "cssWidth": 480,
+        "cssHeight": 450,
+        "controllerButtons": {
+          "A": 0,
+          "B": 1,
+          "SELECT": 2,
+          "START": 3,
+          "UP": 4,
+          "DOWN": 5,
+          "LEFT": 6,
+          "RIGHT": 7
+        }
+      },
+      "statusText": "Playing \u00b7 connect a controller or use the keyboard",
+      "contextStorageState": "fresh browser.newContext(), no storageState supplied",
+      "observedKeyEvents": [
+        {
+          "type": "keydown",
+          "key": "Enter",
+          "keyCode": 13,
+          "targetTag": "BODY",
+          "at": "2026-11-28T07:05:10.869Z"
+        },
+        {
+          "type": "keyup",
+          "key": "Enter",
+          "keyCode": 13,
+          "targetTag": "BODY",
+          "at": "2026-11-28T07:05:11.634Z"
+        },
+        {
+          "type": "keydown",
+          "key": "x",
+          "keyCode": 88,
+          "targetTag": "BODY",
+          "at": "2026-11-28T07:05:12.455Z"
+        },
+        {
+          "type": "keyup",
+          "key": "x",
+          "keyCode": 88,
+          "targetTag": "BODY",
+          "at": "2026-11-28T07:05:13.528Z"
+        },
+        {
+          "type": "keydown",
+          "key": "ArrowDown",
+          "keyCode": 40,
+          "targetTag": "BODY",
+          "at": "2026-11-28T07:05:14.607Z"
+        },
+        {
+          "type": "keyup",
+          "key": "ArrowDown",
+          "keyCode": 40,
+          "targetTag": "BODY",
+          "at": "2026-11-28T07:05:15.670Z"
+        },
+        {
+          "type": "keydown",
+          "key": "ArrowUp",
+          "keyCode": 38,
+          "targetTag": "BODY",
+          "at": "2026-11-28T07:05:16.470Z"
+        },
+        {
+          "type": "keyup",
+          "key": "ArrowUp",
+          "keyCode": 38,
+          "targetTag": "BODY",
+          "at": "2026-11-28T07:05:17.275Z"
+        }
+      ],
+      "jsnesButtonCalls": [
+        {
+          "method": "buttonDown",
+          "button": 3,
+          "at": "2026-11-28T07:05:10.872Z"
+        },
+        {
+          "method": "buttonUp",
+          "button": 3,
+          "at": "2026-11-28T07:05:11.634Z"
+        },
+        {
+          "method": "buttonDown",
+          "button": 0,
+          "at": "2026-11-28T07:05:12.455Z"
+        },
+        {
+          "method": "buttonUp",
+          "button": 0,
+          "at": "2026-11-28T07:05:13.528Z"
+        },
+        {
+          "method": "buttonDown",
+          "button": 5,
+          "at": "2026-11-28T07:05:14.607Z"
+        },
+        {
+          "method": "buttonUp",
+          "button": 5,
+          "at": "2026-11-28T07:05:15.670Z"
+        },
+        {
+          "method": "buttonDown",
+          "button": 4,
+          "at": "2026-11-28T07:05:16.470Z"
+        },
+        {
+          "method": "buttonUp",
+          "button": 4,
+          "at": "2026-11-28T07:05:17.276Z"
+        }
+      ],
+      "holdDurations": {
+        "Enter": {
+          "downAt": "2026-11-28T07:05:10.872Z",
+          "upAt": "2026-11-28T07:05:11.634Z",
+          "holdMs": 762,
+          "jsnesButton": "player 1 BUTTON_START",
+          "keyCode": 13
+        },
+        "x": {
+          "downAt": "2026-11-28T07:05:12.455Z",
+          "upAt": "2026-11-28T07:05:13.528Z",
+          "holdMs": 1073,
+          "jsnesButton": "player 1 BUTTON_A",
+          "keyCode": 88
+        },
+        "ArrowDown": {
+          "downAt": "2026-11-28T07:05:14.607Z",
+          "upAt": "2026-11-28T07:05:15.670Z",
+          "holdMs": 1063,
+          "jsnesButton": "player 1 BUTTON_DOWN",
+          "keyCode": 40
+        },
+        "ArrowUp": {
+          "downAt": "2026-11-28T07:05:16.470Z",
+          "upAt": "2026-11-28T07:05:17.276Z",
+          "holdMs": 806,
+          "jsnesButton": "player 1 BUTTON_UP",
+          "keyCode": 38
+        }
+      },
+      "frames": [
+        {
+          "index": 0,
+          "label": "title-idle-000",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "capturedStartIso": "2026-11-28T07:05:10.275Z",
+          "msSincePlaying": 176,
+          "rawCanvasPngSha256": "c8b9aac67c777407c998fc719dc810806fe69c1faf440b6ebc68fdc1e116d50a",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 4,
+          "rawDistinctColorsDownsample4": 4,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 53563
+            },
+            {
+              "rgb": [
+                3,
+                140,
+                0
+              ],
+              "pixels": 5476
+            },
+            {
+              "rgb": [
+                8,
+                74,
+                8
+              ],
+              "pixels": 1251
+            },
+            {
+              "rgb": [
+                117,
+                227,
+                0
+              ],
+              "pixels": 1150
+            }
+          ],
+          "elementScreenshotSha256": "73bd9ad0c4de2251150e2b4ecc08dc7585380ae35213ff34298a25edb5ee00f7",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 5,
+          "liveCanvasExactColors": 4
+        },
+        {
+          "index": 1,
+          "label": "title-idle-170",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "capturedStartIso": "2026-11-28T07:05:10.534Z",
+          "msSincePlaying": 435,
+          "rawCanvasPngSha256": "c8b9aac67c777407c998fc719dc810806fe69c1faf440b6ebc68fdc1e116d50a",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 4,
+          "rawDistinctColorsDownsample4": 4,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 53563
+            },
+            {
+              "rgb": [
+                3,
+                140,
+                0
+              ],
+              "pixels": 5476
+            },
+            {
+              "rgb": [
+                8,
+                74,
+                8
+              ],
+              "pixels": 1251
+            },
+            {
+              "rgb": [
+                117,
+                227,
+                0
+              ],
+              "pixels": 1150
+            }
+          ],
+          "elementScreenshotSha256": "73bd9ad0c4de2251150e2b4ecc08dc7585380ae35213ff34298a25edb5ee00f7",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 5,
+          "liveCanvasExactColors": 4
+        },
+        {
+          "index": 2,
+          "label": "title-idle-340",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "capturedStartIso": "2026-11-28T07:05:10.792Z",
+          "msSincePlaying": 693,
+          "rawCanvasPngSha256": "c8b9aac67c777407c998fc719dc810806fe69c1faf440b6ebc68fdc1e116d50a",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 4,
+          "rawDistinctColorsDownsample4": 4,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 53563
+            },
+            {
+              "rgb": [
+                3,
+                140,
+                0
+              ],
+              "pixels": 5476
+            },
+            {
+              "rgb": [
+                8,
+                74,
+                8
+              ],
+              "pixels": 1251
+            },
+            {
+              "rgb": [
+                117,
+                227,
+                0
+              ],
+              "pixels": 1150
+            }
+          ],
+          "elementScreenshotSha256": "73bd9ad0c4de2251150e2b4ecc08dc7585380ae35213ff34298a25edb5ee00f7",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 5,
+          "liveCanvasExactColors": 4
+        },
+        {
+          "index": 3,
+          "label": "enter-down-510",
+          "action": {
+            "press": null,
+            "down": "Enter",
+            "up": null
+          },
+          "capturedStartIso": "2026-11-28T07:05:11.045Z",
+          "msSincePlaying": 946,
+          "rawCanvasPngSha256": "ed6a1a75c516a08ecf5713abef7b9fdce0669402e5de51e5226b360e8337911c",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 6,
+          "rawDistinctColorsDownsample4": 5,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 57112
+            },
+            {
+              "rgb": [
+                215,
+                10,
+                104
+              ],
+              "pixels": 2160
+            },
+            {
+              "rgb": [
+                255,
+                109,
+                71
+              ],
+              "pixels": 2124
+            },
+            {
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "pixels": 24
+            },
+            {
+              "rgb": [
+                82,
+                82,
+                82
+              ],
+              "pixels": 12
+            },
+            {
+              "rgb": [
+                231,
+                213,
+                196
+              ],
+              "pixels": 8
+            }
+          ],
+          "elementScreenshotSha256": "a234f8e753dc9e4caec29fd6f5800cfc7c85d083784d10b8b1012456e273e61f",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 7,
+          "liveCanvasExactColors": 6
+        },
+        {
+          "index": 4,
+          "label": "enter-held-680",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "capturedStartIso": "2026-11-28T07:05:11.304Z",
+          "msSincePlaying": 1205,
+          "rawCanvasPngSha256": "ed6a1a75c516a08ecf5713abef7b9fdce0669402e5de51e5226b360e8337911c",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 6,
+          "rawDistinctColorsDownsample4": 5,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 57112
+            },
+            {
+              "rgb": [
+                215,
+                10,
+                104
+              ],
+              "pixels": 2160
+            },
+            {
+              "rgb": [
+                255,
+                109,
+                71
+              ],
+              "pixels": 2124
+            },
+            {
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "pixels": 24
+            },
+            {
+              "rgb": [
+                82,
+                82,
+                82
+              ],
+              "pixels": 12
+            },
+            {
+              "rgb": [
+                231,
+                213,
+                196
+              ],
+              "pixels": 8
+            }
+          ],
+          "elementScreenshotSha256": "a234f8e753dc9e4caec29fd6f5800cfc7c85d083784d10b8b1012456e273e61f",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 7,
+          "liveCanvasExactColors": 6
+        },
+        {
+          "index": 5,
+          "label": "enter-held-850",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "capturedStartIso": "2026-11-28T07:05:11.560Z",
+          "msSincePlaying": 1461,
+          "rawCanvasPngSha256": "ed6a1a75c516a08ecf5713abef7b9fdce0669402e5de51e5226b360e8337911c",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 6,
+          "rawDistinctColorsDownsample4": 5,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 57112
+            },
+            {
+              "rgb": [
+                215,
+                10,
+                104
+              ],
+              "pixels": 2160
+            },
+            {
+              "rgb": [
+                255,
+                109,
+                71
+              ],
+              "pixels": 2124
+            },
+            {
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "pixels": 24
+            },
+            {
+              "rgb": [
+                82,
+                82,
+                82
+              ],
+              "pixels": 12
+            },
+            {
+              "rgb": [
+                231,
+                213,
+                196
+              ],
+              "pixels": 8
+            }
+          ],
+          "elementScreenshotSha256": "a234f8e753dc9e4caec29fd6f5800cfc7c85d083784d10b8b1012456e273e61f",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 7,
+          "liveCanvasExactColors": 6
+        },
+        {
+          "index": 6,
+          "label": "enter-up-1020",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": "Enter"
+          },
+          "capturedStartIso": "2026-11-28T07:05:11.809Z",
+          "msSincePlaying": 1710,
+          "rawCanvasPngSha256": "ed6a1a75c516a08ecf5713abef7b9fdce0669402e5de51e5226b360e8337911c",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 6,
+          "rawDistinctColorsDownsample4": 5,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 57112
+            },
+            {
+              "rgb": [
+                215,
+                10,
+                104
+              ],
+              "pixels": 2160
+            },
+            {
+              "rgb": [
+                255,
+                109,
+                71
+              ],
+              "pixels": 2124
+            },
+            {
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "pixels": 24
+            },
+            {
+              "rgb": [
+                82,
+                82,
+                82
+              ],
+              "pixels": 12
+            },
+            {
+              "rgb": [
+                231,
+                213,
+                196
+              ],
+              "pixels": 8
+            }
+          ],
+          "elementScreenshotSha256": "a234f8e753dc9e4caec29fd6f5800cfc7c85d083784d10b8b1012456e273e61f",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 7,
+          "liveCanvasExactColors": 6
+        },
+        {
+          "index": 7,
+          "label": "after-enter-1190",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "capturedStartIso": "2026-11-28T07:05:12.069Z",
+          "msSincePlaying": 1970,
+          "rawCanvasPngSha256": "ed6a1a75c516a08ecf5713abef7b9fdce0669402e5de51e5226b360e8337911c",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 6,
+          "rawDistinctColorsDownsample4": 5,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 57112
+            },
+            {
+              "rgb": [
+                215,
+                10,
+                104
+              ],
+              "pixels": 2160
+            },
+            {
+              "rgb": [
+                255,
+                109,
+                71
+              ],
+              "pixels": 2124
+            },
+            {
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "pixels": 24
+            },
+            {
+              "rgb": [
+                82,
+                82,
+                82
+              ],
+              "pixels": 12
+            },
+            {
+              "rgb": [
+                231,
+                213,
+                196
+              ],
+              "pixels": 8
+            }
+          ],
+          "elementScreenshotSha256": "a234f8e753dc9e4caec29fd6f5800cfc7c85d083784d10b8b1012456e273e61f",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 7,
+          "liveCanvasExactColors": 6
+        },
+        {
+          "index": 8,
+          "label": "after-enter-1360",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "capturedStartIso": "2026-11-28T07:05:12.350Z",
+          "msSincePlaying": 2251,
+          "rawCanvasPngSha256": "ed6a1a75c516a08ecf5713abef7b9fdce0669402e5de51e5226b360e8337911c",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 6,
+          "rawDistinctColorsDownsample4": 5,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 57112
+            },
+            {
+              "rgb": [
+                215,
+                10,
+                104
+              ],
+              "pixels": 2160
+            },
+            {
+              "rgb": [
+                255,
+                109,
+                71
+              ],
+              "pixels": 2124
+            },
+            {
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "pixels": 24
+            },
+            {
+              "rgb": [
+                82,
+                82,
+                82
+              ],
+              "pixels": 12
+            },
+            {
+              "rgb": [
+                231,
+                213,
+                196
+              ],
+              "pixels": 8
+            }
+          ],
+          "elementScreenshotSha256": "a234f8e753dc9e4caec29fd6f5800cfc7c85d083784d10b8b1012456e273e61f",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 7,
+          "liveCanvasExactColors": 6
+        },
+        {
+          "index": 9,
+          "label": "x-down-1530",
+          "action": {
+            "press": null,
+            "down": "x",
+            "up": null
+          },
+          "capturedStartIso": "2026-11-28T07:05:12.629Z",
+          "msSincePlaying": 2530,
+          "rawCanvasPngSha256": "218a6b37b11b4fb4632994377c4256b1e5704b7d9d50ae3e6463458a7d4496d5",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 6,
+          "rawDistinctColorsDownsample4": 4,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 57112
+            },
+            {
+              "rgb": [
+                215,
+                10,
+                104
+              ],
+              "pixels": 2160
+            },
+            {
+              "rgb": [
+                255,
+                109,
+                71
+              ],
+              "pixels": 2124
+            },
+            {
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "pixels": 24
+            },
+            {
+              "rgb": [
+                82,
+                82,
+                82
+              ],
+              "pixels": 12
+            },
+            {
+              "rgb": [
+                231,
+                213,
+                196
+              ],
+              "pixels": 8
+            }
+          ],
+          "elementScreenshotSha256": "c2c84f892035462c4215646f31ea51a89613842d03865cd47c04a46b7ba5aa32",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 7,
+          "liveCanvasExactColors": 6
+        },
+        {
+          "index": 10,
+          "label": "x-held-1700",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "capturedStartIso": "2026-11-28T07:05:12.893Z",
+          "msSincePlaying": 2794,
+          "rawCanvasPngSha256": "d1c7e81158dfa080bbfeebe95952bda0b6df95c2cf5166b77b5bab397e9e64fe",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 6,
+          "rawDistinctColorsDownsample4": 4,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 57112
+            },
+            {
+              "rgb": [
+                215,
+                10,
+                104
+              ],
+              "pixels": 2160
+            },
+            {
+              "rgb": [
+                255,
+                109,
+                71
+              ],
+              "pixels": 2124
+            },
+            {
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "pixels": 24
+            },
+            {
+              "rgb": [
+                82,
+                82,
+                82
+              ],
+              "pixels": 12
+            },
+            {
+              "rgb": [
+                231,
+                213,
+                196
+              ],
+              "pixels": 8
+            }
+          ],
+          "elementScreenshotSha256": "4be92c0fa47344a4ac276616ba5e08176c116f9d2ca30d712a2f385f4fc4a09f",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 7,
+          "liveCanvasExactColors": 6
+        },
+        {
+          "index": 11,
+          "label": "x-held-1870",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "capturedStartIso": "2026-11-28T07:05:13.164Z",
+          "msSincePlaying": 3065,
+          "rawCanvasPngSha256": "b798b492db5cd31faf00181f7ba5d4dbe2fb3ad6b3dd7012804791d2f7878ed6",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 6,
+          "rawDistinctColorsDownsample4": 4,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 57112
+            },
+            {
+              "rgb": [
+                215,
+                10,
+                104
+              ],
+              "pixels": 2160
+            },
+            {
+              "rgb": [
+                255,
+                109,
+                71
+              ],
+              "pixels": 2124
+            },
+            {
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "pixels": 24
+            },
+            {
+              "rgb": [
+                82,
+                82,
+                82
+              ],
+              "pixels": 12
+            },
+            {
+              "rgb": [
+                231,
+                213,
+                196
+              ],
+              "pixels": 8
+            }
+          ],
+          "elementScreenshotSha256": "ecc2f1723ce75fa35e592cac33edfc57a560faefec30b2fd4e93c430ea4c0ed6",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 7,
+          "liveCanvasExactColors": 6
+        },
+        {
+          "index": 12,
+          "label": "x-held-2040",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "capturedStartIso": "2026-11-28T07:05:13.425Z",
+          "msSincePlaying": 3326,
+          "rawCanvasPngSha256": "4d5e9832ff56f867e1da1f9b37f7f225169be0319cdddf707d871e631c683625",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 6,
+          "rawDistinctColorsDownsample4": 4,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 57133
+            },
+            {
+              "rgb": [
+                215,
+                10,
+                104
+              ],
+              "pixels": 2160
+            },
+            {
+              "rgb": [
+                255,
+                109,
+                71
+              ],
+              "pixels": 2111
+            },
+            {
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "pixels": 22
+            },
+            {
+              "rgb": [
+                82,
+                82,
+                82
+              ],
+              "pixels": 8
+            },
+            {
+              "rgb": [
+                231,
+                213,
+                196
+              ],
+              "pixels": 6
+            }
+          ],
+          "elementScreenshotSha256": "c58eed5cc3758696f4ef389db67c37a601b8858ec6e031a272d65e594400b887",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 7,
+          "liveCanvasExactColors": 6
+        },
+        {
+          "index": 13,
+          "label": "x-up-2210",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": "x"
+          },
+          "capturedStartIso": "2026-11-28T07:05:13.699Z",
+          "msSincePlaying": 3600,
+          "rawCanvasPngSha256": "4d5e9832ff56f867e1da1f9b37f7f225169be0319cdddf707d871e631c683625",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 6,
+          "rawDistinctColorsDownsample4": 4,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 57133
+            },
+            {
+              "rgb": [
+                215,
+                10,
+                104
+              ],
+              "pixels": 2160
+            },
+            {
+              "rgb": [
+                255,
+                109,
+                71
+              ],
+              "pixels": 2111
+            },
+            {
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "pixels": 22
+            },
+            {
+              "rgb": [
+                82,
+                82,
+                82
+              ],
+              "pixels": 8
+            },
+            {
+              "rgb": [
+                231,
+                213,
+                196
+              ],
+              "pixels": 6
+            }
+          ],
+          "elementScreenshotSha256": "c58eed5cc3758696f4ef389db67c37a601b8858ec6e031a272d65e594400b887",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 7,
+          "liveCanvasExactColors": 6
+        },
+        {
+          "index": 14,
+          "label": "after-x-2380",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "capturedStartIso": "2026-11-28T07:05:13.975Z",
+          "msSincePlaying": 3876,
+          "rawCanvasPngSha256": "4d5e9832ff56f867e1da1f9b37f7f225169be0319cdddf707d871e631c683625",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 6,
+          "rawDistinctColorsDownsample4": 4,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 57133
+            },
+            {
+              "rgb": [
+                215,
+                10,
+                104
+              ],
+              "pixels": 2160
+            },
+            {
+              "rgb": [
+                255,
+                109,
+                71
+              ],
+              "pixels": 2111
+            },
+            {
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "pixels": 22
+            },
+            {
+              "rgb": [
+                82,
+                82,
+                82
+              ],
+              "pixels": 8
+            },
+            {
+              "rgb": [
+                231,
+                213,
+                196
+              ],
+              "pixels": 6
+            }
+          ],
+          "elementScreenshotSha256": "c58eed5cc3758696f4ef389db67c37a601b8858ec6e031a272d65e594400b887",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 7,
+          "liveCanvasExactColors": 6
+        },
+        {
+          "index": 15,
+          "label": "after-x-2550",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "capturedStartIso": "2026-11-28T07:05:14.246Z",
+          "msSincePlaying": 4147,
+          "rawCanvasPngSha256": "4d5e9832ff56f867e1da1f9b37f7f225169be0319cdddf707d871e631c683625",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 6,
+          "rawDistinctColorsDownsample4": 4,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 57133
+            },
+            {
+              "rgb": [
+                215,
+                10,
+                104
+              ],
+              "pixels": 2160
+            },
+            {
+              "rgb": [
+                255,
+                109,
+                71
+              ],
+              "pixels": 2111
+            },
+            {
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "pixels": 22
+            },
+            {
+              "rgb": [
+                82,
+                82,
+                82
+              ],
+              "pixels": 8
+            },
+            {
+              "rgb": [
+                231,
+                213,
+                196
+              ],
+              "pixels": 6
+            }
+          ],
+          "elementScreenshotSha256": "c58eed5cc3758696f4ef389db67c37a601b8858ec6e031a272d65e594400b887",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 7,
+          "liveCanvasExactColors": 6
+        },
+        {
+          "index": 16,
+          "label": "after-x-2720",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "capturedStartIso": "2026-11-28T07:05:14.513Z",
+          "msSincePlaying": 4414,
+          "rawCanvasPngSha256": "4d5e9832ff56f867e1da1f9b37f7f225169be0319cdddf707d871e631c683625",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 6,
+          "rawDistinctColorsDownsample4": 4,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 57133
+            },
+            {
+              "rgb": [
+                215,
+                10,
+                104
+              ],
+              "pixels": 2160
+            },
+            {
+              "rgb": [
+                255,
+                109,
+                71
+              ],
+              "pixels": 2111
+            },
+            {
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "pixels": 22
+            },
+            {
+              "rgb": [
+                82,
+                82,
+                82
+              ],
+              "pixels": 8
+            },
+            {
+              "rgb": [
+                231,
+                213,
+                196
+              ],
+              "pixels": 6
+            }
+          ],
+          "elementScreenshotSha256": "c58eed5cc3758696f4ef389db67c37a601b8858ec6e031a272d65e594400b887",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 7,
+          "liveCanvasExactColors": 6
+        },
+        {
+          "index": 17,
+          "label": "arrowdown-down-2890",
+          "action": {
+            "press": null,
+            "down": "ArrowDown",
+            "up": null
+          },
+          "capturedStartIso": "2026-11-28T07:05:14.779Z",
+          "msSincePlaying": 4680,
+          "rawCanvasPngSha256": "4d5e9832ff56f867e1da1f9b37f7f225169be0319cdddf707d871e631c683625",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 6,
+          "rawDistinctColorsDownsample4": 4,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 57133
+            },
+            {
+              "rgb": [
+                215,
+                10,
+                104
+              ],
+              "pixels": 2160
+            },
+            {
+              "rgb": [
+                255,
+                109,
+                71
+              ],
+              "pixels": 2111
+            },
+            {
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "pixels": 22
+            },
+            {
+              "rgb": [
+                82,
+                82,
+                82
+              ],
+              "pixels": 8
+            },
+            {
+              "rgb": [
+                231,
+                213,
+                196
+              ],
+              "pixels": 6
+            }
+          ],
+          "elementScreenshotSha256": "c58eed5cc3758696f4ef389db67c37a601b8858ec6e031a272d65e594400b887",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 7,
+          "liveCanvasExactColors": 6
+        },
+        {
+          "index": 18,
+          "label": "arrowdown-held-3060",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "capturedStartIso": "2026-11-28T07:05:15.044Z",
+          "msSincePlaying": 4945,
+          "rawCanvasPngSha256": "a2c12ad6911cb8e26b78a674b716aa496cd1ab6786d9af3106708315cfca7134",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 6,
+          "rawDistinctColorsDownsample4": 5,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 57125
+            },
+            {
+              "rgb": [
+                215,
+                10,
+                104
+              ],
+              "pixels": 2160
+            },
+            {
+              "rgb": [
+                255,
+                109,
+                71
+              ],
+              "pixels": 2111
+            },
+            {
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "pixels": 24
+            },
+            {
+              "rgb": [
+                82,
+                82,
+                82
+              ],
+              "pixels": 12
+            },
+            {
+              "rgb": [
+                231,
+                213,
+                196
+              ],
+              "pixels": 8
+            }
+          ],
+          "elementScreenshotSha256": "d9f6e3dc7e5dfdffa6465644c1fe91c647d6876eab9db23f9596d8dd4b26f563",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 7,
+          "liveCanvasExactColors": 6
+        },
+        {
+          "index": 19,
+          "label": "arrowdown-held-3230",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "capturedStartIso": "2026-11-28T07:05:15.309Z",
+          "msSincePlaying": 5210,
+          "rawCanvasPngSha256": "a2c12ad6911cb8e26b78a674b716aa496cd1ab6786d9af3106708315cfca7134",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 6,
+          "rawDistinctColorsDownsample4": 5,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 57125
+            },
+            {
+              "rgb": [
+                215,
+                10,
+                104
+              ],
+              "pixels": 2160
+            },
+            {
+              "rgb": [
+                255,
+                109,
+                71
+              ],
+              "pixels": 2111
+            },
+            {
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "pixels": 24
+            },
+            {
+              "rgb": [
+                82,
+                82,
+                82
+              ],
+              "pixels": 12
+            },
+            {
+              "rgb": [
+                231,
+                213,
+                196
+              ],
+              "pixels": 8
+            }
+          ],
+          "elementScreenshotSha256": "d9f6e3dc7e5dfdffa6465644c1fe91c647d6876eab9db23f9596d8dd4b26f563",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 7,
+          "liveCanvasExactColors": 6
+        },
+        {
+          "index": 20,
+          "label": "arrowdown-held-3400",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "capturedStartIso": "2026-11-28T07:05:15.579Z",
+          "msSincePlaying": 5480,
+          "rawCanvasPngSha256": "a2c12ad6911cb8e26b78a674b716aa496cd1ab6786d9af3106708315cfca7134",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 6,
+          "rawDistinctColorsDownsample4": 5,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 57125
+            },
+            {
+              "rgb": [
+                215,
+                10,
+                104
+              ],
+              "pixels": 2160
+            },
+            {
+              "rgb": [
+                255,
+                109,
+                71
+              ],
+              "pixels": 2111
+            },
+            {
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "pixels": 24
+            },
+            {
+              "rgb": [
+                82,
+                82,
+                82
+              ],
+              "pixels": 12
+            },
+            {
+              "rgb": [
+                231,
+                213,
+                196
+              ],
+              "pixels": 8
+            }
+          ],
+          "elementScreenshotSha256": "d9f6e3dc7e5dfdffa6465644c1fe91c647d6876eab9db23f9596d8dd4b26f563",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 7,
+          "liveCanvasExactColors": 6
+        },
+        {
+          "index": 21,
+          "label": "arrowdown-up-3570",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": "ArrowDown"
+          },
+          "capturedStartIso": "2026-11-28T07:05:15.841Z",
+          "msSincePlaying": 5742,
+          "rawCanvasPngSha256": "a2c12ad6911cb8e26b78a674b716aa496cd1ab6786d9af3106708315cfca7134",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 6,
+          "rawDistinctColorsDownsample4": 5,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 57125
+            },
+            {
+              "rgb": [
+                215,
+                10,
+                104
+              ],
+              "pixels": 2160
+            },
+            {
+              "rgb": [
+                255,
+                109,
+                71
+              ],
+              "pixels": 2111
+            },
+            {
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "pixels": 24
+            },
+            {
+              "rgb": [
+                82,
+                82,
+                82
+              ],
+              "pixels": 12
+            },
+            {
+              "rgb": [
+                231,
+                213,
+                196
+              ],
+              "pixels": 8
+            }
+          ],
+          "elementScreenshotSha256": "d9f6e3dc7e5dfdffa6465644c1fe91c647d6876eab9db23f9596d8dd4b26f563",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 7,
+          "liveCanvasExactColors": 6
+        },
+        {
+          "index": 22,
+          "label": "after-arrowdown-3740",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "capturedStartIso": "2026-11-28T07:05:16.114Z",
+          "msSincePlaying": 6015,
+          "rawCanvasPngSha256": "a2c12ad6911cb8e26b78a674b716aa496cd1ab6786d9af3106708315cfca7134",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 6,
+          "rawDistinctColorsDownsample4": 5,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 57125
+            },
+            {
+              "rgb": [
+                215,
+                10,
+                104
+              ],
+              "pixels": 2160
+            },
+            {
+              "rgb": [
+                255,
+                109,
+                71
+              ],
+              "pixels": 2111
+            },
+            {
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "pixels": 24
+            },
+            {
+              "rgb": [
+                82,
+                82,
+                82
+              ],
+              "pixels": 12
+            },
+            {
+              "rgb": [
+                231,
+                213,
+                196
+              ],
+              "pixels": 8
+            }
+          ],
+          "elementScreenshotSha256": "d9f6e3dc7e5dfdffa6465644c1fe91c647d6876eab9db23f9596d8dd4b26f563",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 7,
+          "liveCanvasExactColors": 6
+        },
+        {
+          "index": 23,
+          "label": "after-arrowdown-3910",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "capturedStartIso": "2026-11-28T07:05:16.377Z",
+          "msSincePlaying": 6278,
+          "rawCanvasPngSha256": "a2c12ad6911cb8e26b78a674b716aa496cd1ab6786d9af3106708315cfca7134",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 6,
+          "rawDistinctColorsDownsample4": 5,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 57125
+            },
+            {
+              "rgb": [
+                215,
+                10,
+                104
+              ],
+              "pixels": 2160
+            },
+            {
+              "rgb": [
+                255,
+                109,
+                71
+              ],
+              "pixels": 2111
+            },
+            {
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "pixels": 24
+            },
+            {
+              "rgb": [
+                82,
+                82,
+                82
+              ],
+              "pixels": 12
+            },
+            {
+              "rgb": [
+                231,
+                213,
+                196
+              ],
+              "pixels": 8
+            }
+          ],
+          "elementScreenshotSha256": "d9f6e3dc7e5dfdffa6465644c1fe91c647d6876eab9db23f9596d8dd4b26f563",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 7,
+          "liveCanvasExactColors": 6
+        },
+        {
+          "index": 24,
+          "label": "arrowup-down-4080",
+          "action": {
+            "press": null,
+            "down": "ArrowUp",
+            "up": null
+          },
+          "capturedStartIso": "2026-11-28T07:05:16.643Z",
+          "msSincePlaying": 6544,
+          "rawCanvasPngSha256": "a2c12ad6911cb8e26b78a674b716aa496cd1ab6786d9af3106708315cfca7134",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 6,
+          "rawDistinctColorsDownsample4": 5,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 57125
+            },
+            {
+              "rgb": [
+                215,
+                10,
+                104
+              ],
+              "pixels": 2160
+            },
+            {
+              "rgb": [
+                255,
+                109,
+                71
+              ],
+              "pixels": 2111
+            },
+            {
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "pixels": 24
+            },
+            {
+              "rgb": [
+                82,
+                82,
+                82
+              ],
+              "pixels": 12
+            },
+            {
+              "rgb": [
+                231,
+                213,
+                196
+              ],
+              "pixels": 8
+            }
+          ],
+          "elementScreenshotSha256": "d9f6e3dc7e5dfdffa6465644c1fe91c647d6876eab9db23f9596d8dd4b26f563",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 7,
+          "liveCanvasExactColors": 6
+        },
+        {
+          "index": 25,
+          "label": "arrowup-held-4250",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "capturedStartIso": "2026-11-28T07:05:16.911Z",
+          "msSincePlaying": 6812,
+          "rawCanvasPngSha256": "a2c12ad6911cb8e26b78a674b716aa496cd1ab6786d9af3106708315cfca7134",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 6,
+          "rawDistinctColorsDownsample4": 5,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 57125
+            },
+            {
+              "rgb": [
+                215,
+                10,
+                104
+              ],
+              "pixels": 2160
+            },
+            {
+              "rgb": [
+                255,
+                109,
+                71
+              ],
+              "pixels": 2111
+            },
+            {
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "pixels": 24
+            },
+            {
+              "rgb": [
+                82,
+                82,
+                82
+              ],
+              "pixels": 12
+            },
+            {
+              "rgb": [
+                231,
+                213,
+                196
+              ],
+              "pixels": 8
+            }
+          ],
+          "elementScreenshotSha256": "d9f6e3dc7e5dfdffa6465644c1fe91c647d6876eab9db23f9596d8dd4b26f563",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 7,
+          "liveCanvasExactColors": 6
+        },
+        {
+          "index": 26,
+          "label": "arrowup-held-4420",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "capturedStartIso": "2026-11-28T07:05:17.175Z",
+          "msSincePlaying": 7076,
+          "rawCanvasPngSha256": "a2c12ad6911cb8e26b78a674b716aa496cd1ab6786d9af3106708315cfca7134",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 6,
+          "rawDistinctColorsDownsample4": 5,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 57125
+            },
+            {
+              "rgb": [
+                215,
+                10,
+                104
+              ],
+              "pixels": 2160
+            },
+            {
+              "rgb": [
+                255,
+                109,
+                71
+              ],
+              "pixels": 2111
+            },
+            {
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "pixels": 24
+            },
+            {
+              "rgb": [
+                82,
+                82,
+                82
+              ],
+              "pixels": 12
+            },
+            {
+              "rgb": [
+                231,
+                213,
+                196
+              ],
+              "pixels": 8
+            }
+          ],
+          "elementScreenshotSha256": "d9f6e3dc7e5dfdffa6465644c1fe91c647d6876eab9db23f9596d8dd4b26f563",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 7,
+          "liveCanvasExactColors": 6
+        },
+        {
+          "index": 27,
+          "label": "arrowup-up-4590",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": "ArrowUp"
+          },
+          "capturedStartIso": "2026-11-28T07:05:17.448Z",
+          "msSincePlaying": 7349,
+          "rawCanvasPngSha256": "a2c12ad6911cb8e26b78a674b716aa496cd1ab6786d9af3106708315cfca7134",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 6,
+          "rawDistinctColorsDownsample4": 5,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 57125
+            },
+            {
+              "rgb": [
+                215,
+                10,
+                104
+              ],
+              "pixels": 2160
+            },
+            {
+              "rgb": [
+                255,
+                109,
+                71
+              ],
+              "pixels": 2111
+            },
+            {
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "pixels": 24
+            },
+            {
+              "rgb": [
+                82,
+                82,
+                82
+              ],
+              "pixels": 12
+            },
+            {
+              "rgb": [
+                231,
+                213,
+                196
+              ],
+              "pixels": 8
+            }
+          ],
+          "elementScreenshotSha256": "d9f6e3dc7e5dfdffa6465644c1fe91c647d6876eab9db23f9596d8dd4b26f563",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 7,
+          "liveCanvasExactColors": 6
+        },
+        {
+          "index": 28,
+          "label": "after-arrowup-4760",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "capturedStartIso": "2026-11-28T07:05:17.713Z",
+          "msSincePlaying": 7614,
+          "rawCanvasPngSha256": "a2c12ad6911cb8e26b78a674b716aa496cd1ab6786d9af3106708315cfca7134",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 6,
+          "rawDistinctColorsDownsample4": 5,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 57125
+            },
+            {
+              "rgb": [
+                215,
+                10,
+                104
+              ],
+              "pixels": 2160
+            },
+            {
+              "rgb": [
+                255,
+                109,
+                71
+              ],
+              "pixels": 2111
+            },
+            {
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "pixels": 24
+            },
+            {
+              "rgb": [
+                82,
+                82,
+                82
+              ],
+              "pixels": 12
+            },
+            {
+              "rgb": [
+                231,
+                213,
+                196
+              ],
+              "pixels": 8
+            }
+          ],
+          "elementScreenshotSha256": "d9f6e3dc7e5dfdffa6465644c1fe91c647d6876eab9db23f9596d8dd4b26f563",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 7,
+          "liveCanvasExactColors": 6
+        },
+        {
+          "index": 29,
+          "label": "after-arrowup-4930",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "capturedStartIso": "2026-11-28T07:05:17.980Z",
+          "msSincePlaying": 7881,
+          "rawCanvasPngSha256": "a2c12ad6911cb8e26b78a674b716aa496cd1ab6786d9af3106708315cfca7134",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 6,
+          "rawDistinctColorsDownsample4": 5,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 57125
+            },
+            {
+              "rgb": [
+                215,
+                10,
+                104
+              ],
+              "pixels": 2160
+            },
+            {
+              "rgb": [
+                255,
+                109,
+                71
+              ],
+              "pixels": 2111
+            },
+            {
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "pixels": 24
+            },
+            {
+              "rgb": [
+                82,
+                82,
+                82
+              ],
+              "pixels": 12
+            },
+            {
+              "rgb": [
+                231,
+                213,
+                196
+              ],
+              "pixels": 8
+            }
+          ],
+          "elementScreenshotSha256": "d9f6e3dc7e5dfdffa6465644c1fe91c647d6876eab9db23f9596d8dd4b26f563",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 7,
+          "liveCanvasExactColors": 6
+        },
+        {
+          "index": 30,
+          "label": "play-idle-5100",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "capturedStartIso": "2026-11-28T07:05:18.263Z",
+          "msSincePlaying": 8164,
+          "rawCanvasPngSha256": "a2c12ad6911cb8e26b78a674b716aa496cd1ab6786d9af3106708315cfca7134",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 6,
+          "rawDistinctColorsDownsample4": 5,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 57125
+            },
+            {
+              "rgb": [
+                215,
+                10,
+                104
+              ],
+              "pixels": 2160
+            },
+            {
+              "rgb": [
+                255,
+                109,
+                71
+              ],
+              "pixels": 2111
+            },
+            {
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "pixels": 24
+            },
+            {
+              "rgb": [
+                82,
+                82,
+                82
+              ],
+              "pixels": 12
+            },
+            {
+              "rgb": [
+                231,
+                213,
+                196
+              ],
+              "pixels": 8
+            }
+          ],
+          "elementScreenshotSha256": "d9f6e3dc7e5dfdffa6465644c1fe91c647d6876eab9db23f9596d8dd4b26f563",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 7,
+          "liveCanvasExactColors": 6
+        },
+        {
+          "index": 31,
+          "label": "play-idle-5270",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "capturedStartIso": "2026-11-28T07:05:18.524Z",
+          "msSincePlaying": 8425,
+          "rawCanvasPngSha256": "a2c12ad6911cb8e26b78a674b716aa496cd1ab6786d9af3106708315cfca7134",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 6,
+          "rawDistinctColorsDownsample4": 5,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 57125
+            },
+            {
+              "rgb": [
+                215,
+                10,
+                104
+              ],
+              "pixels": 2160
+            },
+            {
+              "rgb": [
+                255,
+                109,
+                71
+              ],
+              "pixels": 2111
+            },
+            {
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "pixels": 24
+            },
+            {
+              "rgb": [
+                82,
+                82,
+                82
+              ],
+              "pixels": 12
+            },
+            {
+              "rgb": [
+                231,
+                213,
+                196
+              ],
+              "pixels": 8
+            }
+          ],
+          "elementScreenshotSha256": "d9f6e3dc7e5dfdffa6465644c1fe91c647d6876eab9db23f9596d8dd4b26f563",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 7,
+          "liveCanvasExactColors": 6
+        },
+        {
+          "index": 32,
+          "label": "play-idle-5440",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "capturedStartIso": "2026-11-28T07:05:18.802Z",
+          "msSincePlaying": 8703,
+          "rawCanvasPngSha256": "a2c12ad6911cb8e26b78a674b716aa496cd1ab6786d9af3106708315cfca7134",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 6,
+          "rawDistinctColorsDownsample4": 5,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 57125
+            },
+            {
+              "rgb": [
+                215,
+                10,
+                104
+              ],
+              "pixels": 2160
+            },
+            {
+              "rgb": [
+                255,
+                109,
+                71
+              ],
+              "pixels": 2111
+            },
+            {
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "pixels": 24
+            },
+            {
+              "rgb": [
+                82,
+                82,
+                82
+              ],
+              "pixels": 12
+            },
+            {
+              "rgb": [
+                231,
+                213,
+                196
+              ],
+              "pixels": 8
+            }
+          ],
+          "elementScreenshotSha256": "d9f6e3dc7e5dfdffa6465644c1fe91c647d6876eab9db23f9596d8dd4b26f563",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 7,
+          "liveCanvasExactColors": 6
+        }
+      ],
+      "consecutiveRawCanvasDiffs": [
+        {
+          "changedPixels": 0,
+          "totalPixels": 61440,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "title-idle-000",
+          "to": "title-idle-170",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 61440,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "title-idle-170",
+          "to": "title-idle-340",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 12168,
+          "totalPixels": 61440,
+          "changedFraction": 0.198047,
+          "diffBoundingBox": [
+            8,
+            8,
+            248,
+            232
+          ],
+          "diffBoundingBoxArea": 53760,
+          "from": "title-idle-340",
+          "to": "enter-down-510",
+          "inputWindow": true
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 61440,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "enter-down-510",
+          "to": "enter-held-680",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 61440,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "enter-held-680",
+          "to": "enter-held-850",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 61440,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "enter-held-850",
+          "to": "enter-up-1020",
+          "inputWindow": true
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 61440,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "enter-up-1020",
+          "to": "after-enter-1190",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 61440,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "after-enter-1190",
+          "to": "after-enter-1360",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 88,
+          "totalPixels": 61440,
+          "changedFraction": 0.001432,
+          "diffBoundingBox": [
+            124,
+            117,
+            162,
+            140
+          ],
+          "diffBoundingBoxArea": 874,
+          "from": "after-enter-1360",
+          "to": "x-down-1530",
+          "inputWindow": true
+        },
+        {
+          "changedPixels": 88,
+          "totalPixels": 61440,
+          "changedFraction": 0.001432,
+          "diffBoundingBox": [
+            154,
+            132,
+            194,
+            156
+          ],
+          "diffBoundingBoxArea": 960,
+          "from": "x-down-1530",
+          "to": "x-held-1700",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 88,
+          "totalPixels": 61440,
+          "changedFraction": 0.001432,
+          "diffBoundingBox": [
+            186,
+            148,
+            226,
+            172
+          ],
+          "diffBoundingBoxArea": 960,
+          "from": "x-held-1700",
+          "to": "x-held-1870",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 113,
+          "totalPixels": 61440,
+          "changedFraction": 0.001839,
+          "diffBoundingBox": [
+            112,
+            16,
+            248,
+            184
+          ],
+          "diffBoundingBoxArea": 22848,
+          "from": "x-held-1870",
+          "to": "x-held-2040",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 61440,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "x-held-2040",
+          "to": "x-up-2210",
+          "inputWindow": true
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 61440,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "x-up-2210",
+          "to": "after-x-2380",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 61440,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "after-x-2380",
+          "to": "after-x-2550",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 61440,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "after-x-2550",
+          "to": "after-x-2720",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 61440,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "after-x-2720",
+          "to": "arrowdown-down-2890",
+          "inputWindow": true
+        },
+        {
+          "changedPixels": 80,
+          "totalPixels": 61440,
+          "changedFraction": 0.001302,
+          "diffBoundingBox": [
+            124,
+            117,
+            248,
+            184
+          ],
+          "diffBoundingBoxArea": 8308,
+          "from": "arrowdown-down-2890",
+          "to": "arrowdown-held-3060",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 61440,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "arrowdown-held-3060",
+          "to": "arrowdown-held-3230",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 61440,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "arrowdown-held-3230",
+          "to": "arrowdown-held-3400",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 61440,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "arrowdown-held-3400",
+          "to": "arrowdown-up-3570",
+          "inputWindow": true
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 61440,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "arrowdown-up-3570",
+          "to": "after-arrowdown-3740",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 61440,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "after-arrowdown-3740",
+          "to": "after-arrowdown-3910",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 61440,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "after-arrowdown-3910",
+          "to": "arrowup-down-4080",
+          "inputWindow": true
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 61440,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "arrowup-down-4080",
+          "to": "arrowup-held-4250",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 61440,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "arrowup-held-4250",
+          "to": "arrowup-held-4420",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 61440,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "arrowup-held-4420",
+          "to": "arrowup-up-4590",
+          "inputWindow": true
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 61440,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "arrowup-up-4590",
+          "to": "after-arrowup-4760",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 61440,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "after-arrowup-4760",
+          "to": "after-arrowup-4930",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 61440,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "after-arrowup-4930",
+          "to": "play-idle-5100",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 61440,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "play-idle-5100",
+          "to": "play-idle-5270",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 61440,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "play-idle-5270",
+          "to": "play-idle-5440",
+          "inputWindow": false
+        }
+      ],
+      "consecutiveElementScreenshotDiffs": [
+        {
+          "changedPixels": 0,
+          "totalPixels": 216480,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "title-idle-000",
+          "to": "title-idle-170",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 216480,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "title-idle-170",
+          "to": "title-idle-340",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 42469,
+          "totalPixels": 216480,
+          "changedFraction": 0.19618,
+          "diffBoundingBox": [
+            15,
+            15,
+            465,
+            435
+          ],
+          "diffBoundingBoxArea": 189000,
+          "from": "title-idle-340",
+          "to": "enter-down-510",
+          "inputWindow": true
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 216480,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "enter-down-510",
+          "to": "enter-held-680",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 216480,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "enter-held-680",
+          "to": "enter-held-850",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 216480,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "enter-held-850",
+          "to": "enter-up-1020",
+          "inputWindow": true
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 216480,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "enter-up-1020",
+          "to": "after-enter-1190",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 216480,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "after-enter-1190",
+          "to": "after-enter-1360",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 317,
+          "totalPixels": 216480,
+          "changedFraction": 0.001464,
+          "diffBoundingBox": [
+            233,
+            219,
+            300,
+            261
+          ],
+          "diffBoundingBoxArea": 2814,
+          "from": "after-enter-1360",
+          "to": "x-down-1530",
+          "inputWindow": true
+        },
+        {
+          "changedPixels": 306,
+          "totalPixels": 216480,
+          "changedFraction": 0.001414,
+          "diffBoundingBox": [
+            285,
+            246,
+            360,
+            291
+          ],
+          "diffBoundingBoxArea": 3375,
+          "from": "x-down-1530",
+          "to": "x-held-1700",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 314,
+          "totalPixels": 216480,
+          "changedFraction": 0.00145,
+          "diffBoundingBox": [
+            345,
+            276,
+            420,
+            321
+          ],
+          "diffBoundingBoxArea": 3375,
+          "from": "x-held-1700",
+          "to": "x-held-1870",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 389,
+          "totalPixels": 216480,
+          "changedFraction": 0.001797,
+          "diffBoundingBox": [
+            210,
+            30,
+            465,
+            345
+          ],
+          "diffBoundingBoxArea": 80325,
+          "from": "x-held-1870",
+          "to": "x-held-2040",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 216480,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "x-held-2040",
+          "to": "x-up-2210",
+          "inputWindow": true
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 216480,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "x-up-2210",
+          "to": "after-x-2380",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 216480,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "after-x-2380",
+          "to": "after-x-2550",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 216480,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "after-x-2550",
+          "to": "after-x-2720",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 216480,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "after-x-2720",
+          "to": "arrowdown-down-2890",
+          "inputWindow": true
+        },
+        {
+          "changedPixels": 289,
+          "totalPixels": 216480,
+          "changedFraction": 0.001335,
+          "diffBoundingBox": [
+            233,
+            219,
+            465,
+            345
+          ],
+          "diffBoundingBoxArea": 29232,
+          "from": "arrowdown-down-2890",
+          "to": "arrowdown-held-3060",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 216480,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "arrowdown-held-3060",
+          "to": "arrowdown-held-3230",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 216480,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "arrowdown-held-3230",
+          "to": "arrowdown-held-3400",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 216480,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "arrowdown-held-3400",
+          "to": "arrowdown-up-3570",
+          "inputWindow": true
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 216480,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "arrowdown-up-3570",
+          "to": "after-arrowdown-3740",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 216480,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "after-arrowdown-3740",
+          "to": "after-arrowdown-3910",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 216480,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "after-arrowdown-3910",
+          "to": "arrowup-down-4080",
+          "inputWindow": true
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 216480,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "arrowup-down-4080",
+          "to": "arrowup-held-4250",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 216480,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "arrowup-held-4250",
+          "to": "arrowup-held-4420",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 216480,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "arrowup-held-4420",
+          "to": "arrowup-up-4590",
+          "inputWindow": true
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 216480,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "arrowup-up-4590",
+          "to": "after-arrowup-4760",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 216480,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "after-arrowup-4760",
+          "to": "after-arrowup-4930",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 216480,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "after-arrowup-4930",
+          "to": "play-idle-5100",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 216480,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "play-idle-5100",
+          "to": "play-idle-5270",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 216480,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "play-idle-5270",
+          "to": "play-idle-5440",
+          "inputWindow": false
+        }
+      ],
+      "rawCanvasDistinctColors": {
+        "minExact": 4,
+        "maxExact": 6,
+        "minDownsample4": 4,
+        "maxDownsample4": 5,
+        "allFramesSingleFill": false
+      },
+      "distinctRawCanvasDigests": 7,
+      "identicalTitleFrames": true,
+      "inputWindowRawDiffsWithChanges": 2,
+      "nonzeroRawDiffs": 6,
+      "enterTransitionEvidence": [
+        {
+          "changedPixels": 12168,
+          "totalPixels": 61440,
+          "changedFraction": 0.198047,
+          "diffBoundingBox": [
+            8,
+            8,
+            248,
+            232
+          ],
+          "diffBoundingBoxArea": 53760,
+          "from": "title-idle-340",
+          "to": "enter-down-510",
+          "inputWindow": true
+        }
+      ],
+      "motionDiffEvidence": [
+        {
+          "changedPixels": 88,
+          "totalPixels": 61440,
+          "changedFraction": 0.001432,
+          "diffBoundingBox": [
+            124,
+            117,
+            162,
+            140
+          ],
+          "diffBoundingBoxArea": 874,
+          "from": "after-enter-1360",
+          "to": "x-down-1530",
+          "inputWindow": true
+        },
+        {
+          "changedPixels": 88,
+          "totalPixels": 61440,
+          "changedFraction": 0.001432,
+          "diffBoundingBox": [
+            154,
+            132,
+            194,
+            156
+          ],
+          "diffBoundingBoxArea": 960,
+          "from": "x-down-1530",
+          "to": "x-held-1700",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 88,
+          "totalPixels": 61440,
+          "changedFraction": 0.001432,
+          "diffBoundingBox": [
+            186,
+            148,
+            226,
+            172
+          ],
+          "diffBoundingBoxArea": 960,
+          "from": "x-held-1700",
+          "to": "x-held-1870",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 113,
+          "totalPixels": 61440,
+          "changedFraction": 0.001839,
+          "diffBoundingBox": [
+            112,
+            16,
+            248,
+            184
+          ],
+          "diffBoundingBoxArea": 22848,
+          "from": "x-held-1870",
+          "to": "x-held-2040",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 80,
+          "totalPixels": 61440,
+          "changedFraction": 0.001302,
+          "diffBoundingBox": [
+            124,
+            117,
+            248,
+            184
+          ],
+          "diffBoundingBoxArea": 8308,
+          "from": "arrowdown-down-2890",
+          "to": "arrowdown-held-3060",
+          "inputWindow": false
+        }
+      ],
+      "allRawShaMatchSessionsJson": true,
+      "allElementShaMatchSessionsJson": true
+    },
+    {
+      "session": 2,
+      "counts": {
+        "pageErrors": 0,
+        "consoleErrors": 0,
+        "httpGe400": 0,
+        "failedRequests": 0,
+        "crashes": 0
+      },
+      "canvasInfo": {
+        "intrinsicWidth": 256,
+        "intrinsicHeight": 240,
+        "cssWidth": 480,
+        "cssHeight": 450,
+        "controllerButtons": {
+          "A": 0,
+          "B": 1,
+          "SELECT": 2,
+          "START": 3,
+          "UP": 4,
+          "DOWN": 5,
+          "LEFT": 6,
+          "RIGHT": 7
+        }
+      },
+      "statusText": "Playing \u00b7 connect a controller or use the keyboard",
+      "contextStorageState": "fresh browser.newContext(), no storageState supplied",
+      "observedKeyEvents": [
+        {
+          "type": "keydown",
+          "key": "Enter",
+          "keyCode": 13,
+          "targetTag": "BODY",
+          "at": "2026-11-28T07:05:19.836Z"
+        },
+        {
+          "type": "keyup",
+          "key": "Enter",
+          "keyCode": 13,
+          "targetTag": "BODY",
+          "at": "2026-11-28T07:05:20.600Z"
+        },
+        {
+          "type": "keydown",
+          "key": "x",
+          "keyCode": 88,
+          "targetTag": "BODY",
+          "at": "2026-11-28T07:05:21.351Z"
+        },
+        {
+          "type": "keyup",
+          "key": "x",
+          "keyCode": 88,
+          "targetTag": "BODY",
+          "at": "2026-11-28T07:05:22.337Z"
+        },
+        {
+          "type": "keydown",
+          "key": "ArrowDown",
+          "keyCode": 40,
+          "targetTag": "BODY",
+          "at": "2026-11-28T07:05:23.341Z"
+        },
+        {
+          "type": "keyup",
+          "key": "ArrowDown",
+          "keyCode": 40,
+          "targetTag": "BODY",
+          "at": "2026-11-28T07:05:24.350Z"
+        },
+        {
+          "type": "keydown",
+          "key": "ArrowUp",
+          "keyCode": 38,
+          "targetTag": "BODY",
+          "at": "2026-11-28T07:05:25.101Z"
+        },
+        {
+          "type": "keyup",
+          "key": "ArrowUp",
+          "keyCode": 38,
+          "targetTag": "BODY",
+          "at": "2026-11-28T07:05:25.845Z"
+        }
+      ],
+      "jsnesButtonCalls": [
+        {
+          "method": "buttonDown",
+          "button": 3,
+          "at": "2026-11-28T07:05:19.836Z"
+        },
+        {
+          "method": "buttonUp",
+          "button": 3,
+          "at": "2026-11-28T07:05:20.600Z"
+        },
+        {
+          "method": "buttonDown",
+          "button": 0,
+          "at": "2026-11-28T07:05:21.351Z"
+        },
+        {
+          "method": "buttonUp",
+          "button": 0,
+          "at": "2026-11-28T07:05:22.337Z"
+        },
+        {
+          "method": "buttonDown",
+          "button": 5,
+          "at": "2026-11-28T07:05:23.341Z"
+        },
+        {
+          "method": "buttonUp",
+          "button": 5,
+          "at": "2026-11-28T07:05:24.350Z"
+        },
+        {
+          "method": "buttonDown",
+          "button": 4,
+          "at": "2026-11-28T07:05:25.101Z"
+        },
+        {
+          "method": "buttonUp",
+          "button": 4,
+          "at": "2026-11-28T07:05:25.845Z"
+        }
+      ],
+      "holdDurations": {
+        "Enter": {
+          "downAt": "2026-11-28T07:05:19.836Z",
+          "upAt": "2026-11-28T07:05:20.600Z",
+          "holdMs": 764,
+          "jsnesButton": "player 1 BUTTON_START",
+          "keyCode": 13
+        },
+        "x": {
+          "downAt": "2026-11-28T07:05:21.351Z",
+          "upAt": "2026-11-28T07:05:22.338Z",
+          "holdMs": 987,
+          "jsnesButton": "player 1 BUTTON_A",
+          "keyCode": 88
+        },
+        "ArrowDown": {
+          "downAt": "2026-11-28T07:05:23.341Z",
+          "upAt": "2026-11-28T07:05:24.350Z",
+          "holdMs": 1009,
+          "jsnesButton": "player 1 BUTTON_DOWN",
+          "keyCode": 40
+        },
+        "ArrowUp": {
+          "downAt": "2026-11-28T07:05:25.102Z",
+          "upAt": "2026-11-28T07:05:25.845Z",
+          "holdMs": 743,
+          "jsnesButton": "player 1 BUTTON_UP",
+          "keyCode": 38
+        }
+      },
+      "frames": [
+        {
+          "index": 0,
+          "label": "title-idle-000",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "capturedStartIso": "2026-11-28T07:05:19.242Z",
+          "msSincePlaying": 178,
+          "rawCanvasPngSha256": "c8b9aac67c777407c998fc719dc810806fe69c1faf440b6ebc68fdc1e116d50a",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 4,
+          "rawDistinctColorsDownsample4": 4,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 53563
+            },
+            {
+              "rgb": [
+                3,
+                140,
+                0
+              ],
+              "pixels": 5476
+            },
+            {
+              "rgb": [
+                8,
+                74,
+                8
+              ],
+              "pixels": 1251
+            },
+            {
+              "rgb": [
+                117,
+                227,
+                0
+              ],
+              "pixels": 1150
+            }
+          ],
+          "elementScreenshotSha256": "73bd9ad0c4de2251150e2b4ecc08dc7585380ae35213ff34298a25edb5ee00f7",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 5,
+          "liveCanvasExactColors": 4
+        },
+        {
+          "index": 1,
+          "label": "title-idle-170",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "capturedStartIso": "2026-11-28T07:05:19.506Z",
+          "msSincePlaying": 442,
+          "rawCanvasPngSha256": "c8b9aac67c777407c998fc719dc810806fe69c1faf440b6ebc68fdc1e116d50a",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 4,
+          "rawDistinctColorsDownsample4": 4,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 53563
+            },
+            {
+              "rgb": [
+                3,
+                140,
+                0
+              ],
+              "pixels": 5476
+            },
+            {
+              "rgb": [
+                8,
+                74,
+                8
+              ],
+              "pixels": 1251
+            },
+            {
+              "rgb": [
+                117,
+                227,
+                0
+              ],
+              "pixels": 1150
+            }
+          ],
+          "elementScreenshotSha256": "73bd9ad0c4de2251150e2b4ecc08dc7585380ae35213ff34298a25edb5ee00f7",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 5,
+          "liveCanvasExactColors": 4
+        },
+        {
+          "index": 2,
+          "label": "title-idle-340",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "capturedStartIso": "2026-11-28T07:05:19.748Z",
+          "msSincePlaying": 684,
+          "rawCanvasPngSha256": "c8b9aac67c777407c998fc719dc810806fe69c1faf440b6ebc68fdc1e116d50a",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 4,
+          "rawDistinctColorsDownsample4": 4,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 53563
+            },
+            {
+              "rgb": [
+                3,
+                140,
+                0
+              ],
+              "pixels": 5476
+            },
+            {
+              "rgb": [
+                8,
+                74,
+                8
+              ],
+              "pixels": 1251
+            },
+            {
+              "rgb": [
+                117,
+                227,
+                0
+              ],
+              "pixels": 1150
+            }
+          ],
+          "elementScreenshotSha256": "73bd9ad0c4de2251150e2b4ecc08dc7585380ae35213ff34298a25edb5ee00f7",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 5,
+          "liveCanvasExactColors": 4
+        },
+        {
+          "index": 3,
+          "label": "enter-down-510",
+          "action": {
+            "press": null,
+            "down": "Enter",
+            "up": null
+          },
+          "capturedStartIso": "2026-11-28T07:05:20.009Z",
+          "msSincePlaying": 945,
+          "rawCanvasPngSha256": "ed6a1a75c516a08ecf5713abef7b9fdce0669402e5de51e5226b360e8337911c",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 6,
+          "rawDistinctColorsDownsample4": 5,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 57112
+            },
+            {
+              "rgb": [
+                215,
+                10,
+                104
+              ],
+              "pixels": 2160
+            },
+            {
+              "rgb": [
+                255,
+                109,
+                71
+              ],
+              "pixels": 2124
+            },
+            {
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "pixels": 24
+            },
+            {
+              "rgb": [
+                82,
+                82,
+                82
+              ],
+              "pixels": 12
+            },
+            {
+              "rgb": [
+                231,
+                213,
+                196
+              ],
+              "pixels": 8
+            }
+          ],
+          "elementScreenshotSha256": "a234f8e753dc9e4caec29fd6f5800cfc7c85d083784d10b8b1012456e273e61f",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 7,
+          "liveCanvasExactColors": 6
+        },
+        {
+          "index": 4,
+          "label": "enter-held-680",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "capturedStartIso": "2026-11-28T07:05:20.269Z",
+          "msSincePlaying": 1205,
+          "rawCanvasPngSha256": "ed6a1a75c516a08ecf5713abef7b9fdce0669402e5de51e5226b360e8337911c",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 6,
+          "rawDistinctColorsDownsample4": 5,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 57112
+            },
+            {
+              "rgb": [
+                215,
+                10,
+                104
+              ],
+              "pixels": 2160
+            },
+            {
+              "rgb": [
+                255,
+                109,
+                71
+              ],
+              "pixels": 2124
+            },
+            {
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "pixels": 24
+            },
+            {
+              "rgb": [
+                82,
+                82,
+                82
+              ],
+              "pixels": 12
+            },
+            {
+              "rgb": [
+                231,
+                213,
+                196
+              ],
+              "pixels": 8
+            }
+          ],
+          "elementScreenshotSha256": "a234f8e753dc9e4caec29fd6f5800cfc7c85d083784d10b8b1012456e273e61f",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 7,
+          "liveCanvasExactColors": 6
+        },
+        {
+          "index": 5,
+          "label": "enter-held-850",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "capturedStartIso": "2026-11-28T07:05:20.518Z",
+          "msSincePlaying": 1454,
+          "rawCanvasPngSha256": "ed6a1a75c516a08ecf5713abef7b9fdce0669402e5de51e5226b360e8337911c",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 6,
+          "rawDistinctColorsDownsample4": 5,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 57112
+            },
+            {
+              "rgb": [
+                215,
+                10,
+                104
+              ],
+              "pixels": 2160
+            },
+            {
+              "rgb": [
+                255,
+                109,
+                71
+              ],
+              "pixels": 2124
+            },
+            {
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "pixels": 24
+            },
+            {
+              "rgb": [
+                82,
+                82,
+                82
+              ],
+              "pixels": 12
+            },
+            {
+              "rgb": [
+                231,
+                213,
+                196
+              ],
+              "pixels": 8
+            }
+          ],
+          "elementScreenshotSha256": "a234f8e753dc9e4caec29fd6f5800cfc7c85d083784d10b8b1012456e273e61f",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 7,
+          "liveCanvasExactColors": 6
+        },
+        {
+          "index": 6,
+          "label": "enter-up-1020",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": "Enter"
+          },
+          "capturedStartIso": "2026-11-28T07:05:20.772Z",
+          "msSincePlaying": 1708,
+          "rawCanvasPngSha256": "ed6a1a75c516a08ecf5713abef7b9fdce0669402e5de51e5226b360e8337911c",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 6,
+          "rawDistinctColorsDownsample4": 5,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 57112
+            },
+            {
+              "rgb": [
+                215,
+                10,
+                104
+              ],
+              "pixels": 2160
+            },
+            {
+              "rgb": [
+                255,
+                109,
+                71
+              ],
+              "pixels": 2124
+            },
+            {
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "pixels": 24
+            },
+            {
+              "rgb": [
+                82,
+                82,
+                82
+              ],
+              "pixels": 12
+            },
+            {
+              "rgb": [
+                231,
+                213,
+                196
+              ],
+              "pixels": 8
+            }
+          ],
+          "elementScreenshotSha256": "a234f8e753dc9e4caec29fd6f5800cfc7c85d083784d10b8b1012456e273e61f",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 7,
+          "liveCanvasExactColors": 6
+        },
+        {
+          "index": 7,
+          "label": "after-enter-1190",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "capturedStartIso": "2026-11-28T07:05:21.016Z",
+          "msSincePlaying": 1952,
+          "rawCanvasPngSha256": "ed6a1a75c516a08ecf5713abef7b9fdce0669402e5de51e5226b360e8337911c",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 6,
+          "rawDistinctColorsDownsample4": 5,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 57112
+            },
+            {
+              "rgb": [
+                215,
+                10,
+                104
+              ],
+              "pixels": 2160
+            },
+            {
+              "rgb": [
+                255,
+                109,
+                71
+              ],
+              "pixels": 2124
+            },
+            {
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "pixels": 24
+            },
+            {
+              "rgb": [
+                82,
+                82,
+                82
+              ],
+              "pixels": 12
+            },
+            {
+              "rgb": [
+                231,
+                213,
+                196
+              ],
+              "pixels": 8
+            }
+          ],
+          "elementScreenshotSha256": "a234f8e753dc9e4caec29fd6f5800cfc7c85d083784d10b8b1012456e273e61f",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 7,
+          "liveCanvasExactColors": 6
+        },
+        {
+          "index": 8,
+          "label": "after-enter-1360",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "capturedStartIso": "2026-11-28T07:05:21.272Z",
+          "msSincePlaying": 2208,
+          "rawCanvasPngSha256": "ed6a1a75c516a08ecf5713abef7b9fdce0669402e5de51e5226b360e8337911c",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 6,
+          "rawDistinctColorsDownsample4": 5,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 57112
+            },
+            {
+              "rgb": [
+                215,
+                10,
+                104
+              ],
+              "pixels": 2160
+            },
+            {
+              "rgb": [
+                255,
+                109,
+                71
+              ],
+              "pixels": 2124
+            },
+            {
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "pixels": 24
+            },
+            {
+              "rgb": [
+                82,
+                82,
+                82
+              ],
+              "pixels": 12
+            },
+            {
+              "rgb": [
+                231,
+                213,
+                196
+              ],
+              "pixels": 8
+            }
+          ],
+          "elementScreenshotSha256": "a234f8e753dc9e4caec29fd6f5800cfc7c85d083784d10b8b1012456e273e61f",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 7,
+          "liveCanvasExactColors": 6
+        },
+        {
+          "index": 9,
+          "label": "x-down-1530",
+          "action": {
+            "press": null,
+            "down": "x",
+            "up": null
+          },
+          "capturedStartIso": "2026-11-28T07:05:21.524Z",
+          "msSincePlaying": 2460,
+          "rawCanvasPngSha256": "1833c9497656224f27f57b29f866fec5b2c6b97e3c9fe30c4da3573f02b40d2c",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 6,
+          "rawDistinctColorsDownsample4": 6,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 57112
+            },
+            {
+              "rgb": [
+                215,
+                10,
+                104
+              ],
+              "pixels": 2160
+            },
+            {
+              "rgb": [
+                255,
+                109,
+                71
+              ],
+              "pixels": 2124
+            },
+            {
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "pixels": 24
+            },
+            {
+              "rgb": [
+                82,
+                82,
+                82
+              ],
+              "pixels": 12
+            },
+            {
+              "rgb": [
+                231,
+                213,
+                196
+              ],
+              "pixels": 8
+            }
+          ],
+          "elementScreenshotSha256": "689093a65f6c87bb714a4072151109cc245c8fc9ff830becbdad19d1575356a0",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 7,
+          "liveCanvasExactColors": 6
+        },
+        {
+          "index": 10,
+          "label": "x-held-1700",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "capturedStartIso": "2026-11-28T07:05:21.763Z",
+          "msSincePlaying": 2699,
+          "rawCanvasPngSha256": "cde84b26d63837202dec71400f01ae8d21dbad9b0c5e014eec1f5510be1ae2d9",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 6,
+          "rawDistinctColorsDownsample4": 5,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 57112
+            },
+            {
+              "rgb": [
+                215,
+                10,
+                104
+              ],
+              "pixels": 2160
+            },
+            {
+              "rgb": [
+                255,
+                109,
+                71
+              ],
+              "pixels": 2124
+            },
+            {
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "pixels": 24
+            },
+            {
+              "rgb": [
+                82,
+                82,
+                82
+              ],
+              "pixels": 12
+            },
+            {
+              "rgb": [
+                231,
+                213,
+                196
+              ],
+              "pixels": 8
+            }
+          ],
+          "elementScreenshotSha256": "81cae235f4ac849551287d9c7c7a67591a0ba7611608883b54cfa79fa3c7337a",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 7,
+          "liveCanvasExactColors": 6
+        },
+        {
+          "index": 11,
+          "label": "x-held-1870",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "capturedStartIso": "2026-11-28T07:05:22.016Z",
+          "msSincePlaying": 2952,
+          "rawCanvasPngSha256": "9559304dabef1ba52d168de8cc71588223e534c09fb3f2759331ecaa5b5d48da",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 6,
+          "rawDistinctColorsDownsample4": 4,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 57112
+            },
+            {
+              "rgb": [
+                215,
+                10,
+                104
+              ],
+              "pixels": 2160
+            },
+            {
+              "rgb": [
+                255,
+                109,
+                71
+              ],
+              "pixels": 2124
+            },
+            {
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "pixels": 24
+            },
+            {
+              "rgb": [
+                82,
+                82,
+                82
+              ],
+              "pixels": 12
+            },
+            {
+              "rgb": [
+                231,
+                213,
+                196
+              ],
+              "pixels": 8
+            }
+          ],
+          "elementScreenshotSha256": "23444b615720bf3edddc066b5ca78f486c541c82add2d0376d3a8c5ee7a85cf1",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 7,
+          "liveCanvasExactColors": 6
+        },
+        {
+          "index": 12,
+          "label": "x-held-2040",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "capturedStartIso": "2026-11-28T07:05:22.262Z",
+          "msSincePlaying": 3198,
+          "rawCanvasPngSha256": "1fbbefc5dc6d4fe3c9d4ba9f24cbba940afc4bc061f220b2c6cd0902e407b1b9",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 6,
+          "rawDistinctColorsDownsample4": 4,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 57112
+            },
+            {
+              "rgb": [
+                215,
+                10,
+                104
+              ],
+              "pixels": 2160
+            },
+            {
+              "rgb": [
+                255,
+                109,
+                71
+              ],
+              "pixels": 2124
+            },
+            {
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "pixels": 24
+            },
+            {
+              "rgb": [
+                82,
+                82,
+                82
+              ],
+              "pixels": 12
+            },
+            {
+              "rgb": [
+                231,
+                213,
+                196
+              ],
+              "pixels": 8
+            }
+          ],
+          "elementScreenshotSha256": "297b1aa27a3706ca285874e1c0be73b34886024ba32694e93c8903d5b0b37ba0",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 7,
+          "liveCanvasExactColors": 6
+        },
+        {
+          "index": 13,
+          "label": "x-up-2210",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": "x"
+          },
+          "capturedStartIso": "2026-11-28T07:05:22.509Z",
+          "msSincePlaying": 3445,
+          "rawCanvasPngSha256": "4d5e9832ff56f867e1da1f9b37f7f225169be0319cdddf707d871e631c683625",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 6,
+          "rawDistinctColorsDownsample4": 4,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 57133
+            },
+            {
+              "rgb": [
+                215,
+                10,
+                104
+              ],
+              "pixels": 2160
+            },
+            {
+              "rgb": [
+                255,
+                109,
+                71
+              ],
+              "pixels": 2111
+            },
+            {
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "pixels": 22
+            },
+            {
+              "rgb": [
+                82,
+                82,
+                82
+              ],
+              "pixels": 8
+            },
+            {
+              "rgb": [
+                231,
+                213,
+                196
+              ],
+              "pixels": 6
+            }
+          ],
+          "elementScreenshotSha256": "c58eed5cc3758696f4ef389db67c37a601b8858ec6e031a272d65e594400b887",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 7,
+          "liveCanvasExactColors": 6
+        },
+        {
+          "index": 14,
+          "label": "after-x-2380",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "capturedStartIso": "2026-11-28T07:05:22.766Z",
+          "msSincePlaying": 3702,
+          "rawCanvasPngSha256": "4d5e9832ff56f867e1da1f9b37f7f225169be0319cdddf707d871e631c683625",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 6,
+          "rawDistinctColorsDownsample4": 4,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 57133
+            },
+            {
+              "rgb": [
+                215,
+                10,
+                104
+              ],
+              "pixels": 2160
+            },
+            {
+              "rgb": [
+                255,
+                109,
+                71
+              ],
+              "pixels": 2111
+            },
+            {
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "pixels": 22
+            },
+            {
+              "rgb": [
+                82,
+                82,
+                82
+              ],
+              "pixels": 8
+            },
+            {
+              "rgb": [
+                231,
+                213,
+                196
+              ],
+              "pixels": 6
+            }
+          ],
+          "elementScreenshotSha256": "c58eed5cc3758696f4ef389db67c37a601b8858ec6e031a272d65e594400b887",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 7,
+          "liveCanvasExactColors": 6
+        },
+        {
+          "index": 15,
+          "label": "after-x-2550",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "capturedStartIso": "2026-11-28T07:05:23.018Z",
+          "msSincePlaying": 3954,
+          "rawCanvasPngSha256": "4d5e9832ff56f867e1da1f9b37f7f225169be0319cdddf707d871e631c683625",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 6,
+          "rawDistinctColorsDownsample4": 4,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 57133
+            },
+            {
+              "rgb": [
+                215,
+                10,
+                104
+              ],
+              "pixels": 2160
+            },
+            {
+              "rgb": [
+                255,
+                109,
+                71
+              ],
+              "pixels": 2111
+            },
+            {
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "pixels": 22
+            },
+            {
+              "rgb": [
+                82,
+                82,
+                82
+              ],
+              "pixels": 8
+            },
+            {
+              "rgb": [
+                231,
+                213,
+                196
+              ],
+              "pixels": 6
+            }
+          ],
+          "elementScreenshotSha256": "c58eed5cc3758696f4ef389db67c37a601b8858ec6e031a272d65e594400b887",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 7,
+          "liveCanvasExactColors": 6
+        },
+        {
+          "index": 16,
+          "label": "after-x-2720",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "capturedStartIso": "2026-11-28T07:05:23.261Z",
+          "msSincePlaying": 4197,
+          "rawCanvasPngSha256": "4d5e9832ff56f867e1da1f9b37f7f225169be0319cdddf707d871e631c683625",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 6,
+          "rawDistinctColorsDownsample4": 4,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 57133
+            },
+            {
+              "rgb": [
+                215,
+                10,
+                104
+              ],
+              "pixels": 2160
+            },
+            {
+              "rgb": [
+                255,
+                109,
+                71
+              ],
+              "pixels": 2111
+            },
+            {
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "pixels": 22
+            },
+            {
+              "rgb": [
+                82,
+                82,
+                82
+              ],
+              "pixels": 8
+            },
+            {
+              "rgb": [
+                231,
+                213,
+                196
+              ],
+              "pixels": 6
+            }
+          ],
+          "elementScreenshotSha256": "c58eed5cc3758696f4ef389db67c37a601b8858ec6e031a272d65e594400b887",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 7,
+          "liveCanvasExactColors": 6
+        },
+        {
+          "index": 17,
+          "label": "arrowdown-down-2890",
+          "action": {
+            "press": null,
+            "down": "ArrowDown",
+            "up": null
+          },
+          "capturedStartIso": "2026-11-28T07:05:23.517Z",
+          "msSincePlaying": 4453,
+          "rawCanvasPngSha256": "4d5e9832ff56f867e1da1f9b37f7f225169be0319cdddf707d871e631c683625",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 6,
+          "rawDistinctColorsDownsample4": 4,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 57133
+            },
+            {
+              "rgb": [
+                215,
+                10,
+                104
+              ],
+              "pixels": 2160
+            },
+            {
+              "rgb": [
+                255,
+                109,
+                71
+              ],
+              "pixels": 2111
+            },
+            {
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "pixels": 22
+            },
+            {
+              "rgb": [
+                82,
+                82,
+                82
+              ],
+              "pixels": 8
+            },
+            {
+              "rgb": [
+                231,
+                213,
+                196
+              ],
+              "pixels": 6
+            }
+          ],
+          "elementScreenshotSha256": "c58eed5cc3758696f4ef389db67c37a601b8858ec6e031a272d65e594400b887",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 7,
+          "liveCanvasExactColors": 6
+        },
+        {
+          "index": 18,
+          "label": "arrowdown-held-3060",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "capturedStartIso": "2026-11-28T07:05:23.768Z",
+          "msSincePlaying": 4704,
+          "rawCanvasPngSha256": "4d5e9832ff56f867e1da1f9b37f7f225169be0319cdddf707d871e631c683625",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 6,
+          "rawDistinctColorsDownsample4": 4,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 57133
+            },
+            {
+              "rgb": [
+                215,
+                10,
+                104
+              ],
+              "pixels": 2160
+            },
+            {
+              "rgb": [
+                255,
+                109,
+                71
+              ],
+              "pixels": 2111
+            },
+            {
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "pixels": 22
+            },
+            {
+              "rgb": [
+                82,
+                82,
+                82
+              ],
+              "pixels": 8
+            },
+            {
+              "rgb": [
+                231,
+                213,
+                196
+              ],
+              "pixels": 6
+            }
+          ],
+          "elementScreenshotSha256": "c58eed5cc3758696f4ef389db67c37a601b8858ec6e031a272d65e594400b887",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 7,
+          "liveCanvasExactColors": 6
+        },
+        {
+          "index": 19,
+          "label": "arrowdown-held-3230",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "capturedStartIso": "2026-11-28T07:05:24.015Z",
+          "msSincePlaying": 4951,
+          "rawCanvasPngSha256": "a2c12ad6911cb8e26b78a674b716aa496cd1ab6786d9af3106708315cfca7134",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 6,
+          "rawDistinctColorsDownsample4": 5,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 57125
+            },
+            {
+              "rgb": [
+                215,
+                10,
+                104
+              ],
+              "pixels": 2160
+            },
+            {
+              "rgb": [
+                255,
+                109,
+                71
+              ],
+              "pixels": 2111
+            },
+            {
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "pixels": 24
+            },
+            {
+              "rgb": [
+                82,
+                82,
+                82
+              ],
+              "pixels": 12
+            },
+            {
+              "rgb": [
+                231,
+                213,
+                196
+              ],
+              "pixels": 8
+            }
+          ],
+          "elementScreenshotSha256": "d9f6e3dc7e5dfdffa6465644c1fe91c647d6876eab9db23f9596d8dd4b26f563",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 7,
+          "liveCanvasExactColors": 6
+        },
+        {
+          "index": 20,
+          "label": "arrowdown-held-3400",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "capturedStartIso": "2026-11-28T07:05:24.264Z",
+          "msSincePlaying": 5200,
+          "rawCanvasPngSha256": "a2c12ad6911cb8e26b78a674b716aa496cd1ab6786d9af3106708315cfca7134",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 6,
+          "rawDistinctColorsDownsample4": 5,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 57125
+            },
+            {
+              "rgb": [
+                215,
+                10,
+                104
+              ],
+              "pixels": 2160
+            },
+            {
+              "rgb": [
+                255,
+                109,
+                71
+              ],
+              "pixels": 2111
+            },
+            {
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "pixels": 24
+            },
+            {
+              "rgb": [
+                82,
+                82,
+                82
+              ],
+              "pixels": 12
+            },
+            {
+              "rgb": [
+                231,
+                213,
+                196
+              ],
+              "pixels": 8
+            }
+          ],
+          "elementScreenshotSha256": "d9f6e3dc7e5dfdffa6465644c1fe91c647d6876eab9db23f9596d8dd4b26f563",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 7,
+          "liveCanvasExactColors": 6
+        },
+        {
+          "index": 21,
+          "label": "arrowdown-up-3570",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": "ArrowDown"
+          },
+          "capturedStartIso": "2026-11-28T07:05:24.523Z",
+          "msSincePlaying": 5459,
+          "rawCanvasPngSha256": "a2c12ad6911cb8e26b78a674b716aa496cd1ab6786d9af3106708315cfca7134",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 6,
+          "rawDistinctColorsDownsample4": 5,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 57125
+            },
+            {
+              "rgb": [
+                215,
+                10,
+                104
+              ],
+              "pixels": 2160
+            },
+            {
+              "rgb": [
+                255,
+                109,
+                71
+              ],
+              "pixels": 2111
+            },
+            {
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "pixels": 24
+            },
+            {
+              "rgb": [
+                82,
+                82,
+                82
+              ],
+              "pixels": 12
+            },
+            {
+              "rgb": [
+                231,
+                213,
+                196
+              ],
+              "pixels": 8
+            }
+          ],
+          "elementScreenshotSha256": "d9f6e3dc7e5dfdffa6465644c1fe91c647d6876eab9db23f9596d8dd4b26f563",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 7,
+          "liveCanvasExactColors": 6
+        },
+        {
+          "index": 22,
+          "label": "after-arrowdown-3740",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "capturedStartIso": "2026-11-28T07:05:24.778Z",
+          "msSincePlaying": 5714,
+          "rawCanvasPngSha256": "a2c12ad6911cb8e26b78a674b716aa496cd1ab6786d9af3106708315cfca7134",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 6,
+          "rawDistinctColorsDownsample4": 5,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 57125
+            },
+            {
+              "rgb": [
+                215,
+                10,
+                104
+              ],
+              "pixels": 2160
+            },
+            {
+              "rgb": [
+                255,
+                109,
+                71
+              ],
+              "pixels": 2111
+            },
+            {
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "pixels": 24
+            },
+            {
+              "rgb": [
+                82,
+                82,
+                82
+              ],
+              "pixels": 12
+            },
+            {
+              "rgb": [
+                231,
+                213,
+                196
+              ],
+              "pixels": 8
+            }
+          ],
+          "elementScreenshotSha256": "d9f6e3dc7e5dfdffa6465644c1fe91c647d6876eab9db23f9596d8dd4b26f563",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 7,
+          "liveCanvasExactColors": 6
+        },
+        {
+          "index": 23,
+          "label": "after-arrowdown-3910",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "capturedStartIso": "2026-11-28T07:05:25.020Z",
+          "msSincePlaying": 5956,
+          "rawCanvasPngSha256": "a2c12ad6911cb8e26b78a674b716aa496cd1ab6786d9af3106708315cfca7134",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 6,
+          "rawDistinctColorsDownsample4": 5,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 57125
+            },
+            {
+              "rgb": [
+                215,
+                10,
+                104
+              ],
+              "pixels": 2160
+            },
+            {
+              "rgb": [
+                255,
+                109,
+                71
+              ],
+              "pixels": 2111
+            },
+            {
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "pixels": 24
+            },
+            {
+              "rgb": [
+                82,
+                82,
+                82
+              ],
+              "pixels": 12
+            },
+            {
+              "rgb": [
+                231,
+                213,
+                196
+              ],
+              "pixels": 8
+            }
+          ],
+          "elementScreenshotSha256": "d9f6e3dc7e5dfdffa6465644c1fe91c647d6876eab9db23f9596d8dd4b26f563",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 7,
+          "liveCanvasExactColors": 6
+        },
+        {
+          "index": 24,
+          "label": "arrowup-down-4080",
+          "action": {
+            "press": null,
+            "down": "ArrowUp",
+            "up": null
+          },
+          "capturedStartIso": "2026-11-28T07:05:25.274Z",
+          "msSincePlaying": 6210,
+          "rawCanvasPngSha256": "a2c12ad6911cb8e26b78a674b716aa496cd1ab6786d9af3106708315cfca7134",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 6,
+          "rawDistinctColorsDownsample4": 5,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 57125
+            },
+            {
+              "rgb": [
+                215,
+                10,
+                104
+              ],
+              "pixels": 2160
+            },
+            {
+              "rgb": [
+                255,
+                109,
+                71
+              ],
+              "pixels": 2111
+            },
+            {
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "pixels": 24
+            },
+            {
+              "rgb": [
+                82,
+                82,
+                82
+              ],
+              "pixels": 12
+            },
+            {
+              "rgb": [
+                231,
+                213,
+                196
+              ],
+              "pixels": 8
+            }
+          ],
+          "elementScreenshotSha256": "d9f6e3dc7e5dfdffa6465644c1fe91c647d6876eab9db23f9596d8dd4b26f563",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 7,
+          "liveCanvasExactColors": 6
+        },
+        {
+          "index": 25,
+          "label": "arrowup-held-4250",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "capturedStartIso": "2026-11-28T07:05:25.517Z",
+          "msSincePlaying": 6453,
+          "rawCanvasPngSha256": "a2c12ad6911cb8e26b78a674b716aa496cd1ab6786d9af3106708315cfca7134",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 6,
+          "rawDistinctColorsDownsample4": 5,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 57125
+            },
+            {
+              "rgb": [
+                215,
+                10,
+                104
+              ],
+              "pixels": 2160
+            },
+            {
+              "rgb": [
+                255,
+                109,
+                71
+              ],
+              "pixels": 2111
+            },
+            {
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "pixels": 24
+            },
+            {
+              "rgb": [
+                82,
+                82,
+                82
+              ],
+              "pixels": 12
+            },
+            {
+              "rgb": [
+                231,
+                213,
+                196
+              ],
+              "pixels": 8
+            }
+          ],
+          "elementScreenshotSha256": "d9f6e3dc7e5dfdffa6465644c1fe91c647d6876eab9db23f9596d8dd4b26f563",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 7,
+          "liveCanvasExactColors": 6
+        },
+        {
+          "index": 26,
+          "label": "arrowup-held-4420",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "capturedStartIso": "2026-11-28T07:05:25.770Z",
+          "msSincePlaying": 6706,
+          "rawCanvasPngSha256": "a2c12ad6911cb8e26b78a674b716aa496cd1ab6786d9af3106708315cfca7134",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 6,
+          "rawDistinctColorsDownsample4": 5,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 57125
+            },
+            {
+              "rgb": [
+                215,
+                10,
+                104
+              ],
+              "pixels": 2160
+            },
+            {
+              "rgb": [
+                255,
+                109,
+                71
+              ],
+              "pixels": 2111
+            },
+            {
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "pixels": 24
+            },
+            {
+              "rgb": [
+                82,
+                82,
+                82
+              ],
+              "pixels": 12
+            },
+            {
+              "rgb": [
+                231,
+                213,
+                196
+              ],
+              "pixels": 8
+            }
+          ],
+          "elementScreenshotSha256": "d9f6e3dc7e5dfdffa6465644c1fe91c647d6876eab9db23f9596d8dd4b26f563",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 7,
+          "liveCanvasExactColors": 6
+        },
+        {
+          "index": 27,
+          "label": "arrowup-up-4590",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": "ArrowUp"
+          },
+          "capturedStartIso": "2026-11-28T07:05:26.018Z",
+          "msSincePlaying": 6954,
+          "rawCanvasPngSha256": "a2c12ad6911cb8e26b78a674b716aa496cd1ab6786d9af3106708315cfca7134",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 6,
+          "rawDistinctColorsDownsample4": 5,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 57125
+            },
+            {
+              "rgb": [
+                215,
+                10,
+                104
+              ],
+              "pixels": 2160
+            },
+            {
+              "rgb": [
+                255,
+                109,
+                71
+              ],
+              "pixels": 2111
+            },
+            {
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "pixels": 24
+            },
+            {
+              "rgb": [
+                82,
+                82,
+                82
+              ],
+              "pixels": 12
+            },
+            {
+              "rgb": [
+                231,
+                213,
+                196
+              ],
+              "pixels": 8
+            }
+          ],
+          "elementScreenshotSha256": "d9f6e3dc7e5dfdffa6465644c1fe91c647d6876eab9db23f9596d8dd4b26f563",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 7,
+          "liveCanvasExactColors": 6
+        },
+        {
+          "index": 28,
+          "label": "after-arrowup-4760",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "capturedStartIso": "2026-11-28T07:05:26.260Z",
+          "msSincePlaying": 7196,
+          "rawCanvasPngSha256": "a2c12ad6911cb8e26b78a674b716aa496cd1ab6786d9af3106708315cfca7134",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 6,
+          "rawDistinctColorsDownsample4": 5,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 57125
+            },
+            {
+              "rgb": [
+                215,
+                10,
+                104
+              ],
+              "pixels": 2160
+            },
+            {
+              "rgb": [
+                255,
+                109,
+                71
+              ],
+              "pixels": 2111
+            },
+            {
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "pixels": 24
+            },
+            {
+              "rgb": [
+                82,
+                82,
+                82
+              ],
+              "pixels": 12
+            },
+            {
+              "rgb": [
+                231,
+                213,
+                196
+              ],
+              "pixels": 8
+            }
+          ],
+          "elementScreenshotSha256": "d9f6e3dc7e5dfdffa6465644c1fe91c647d6876eab9db23f9596d8dd4b26f563",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 7,
+          "liveCanvasExactColors": 6
+        },
+        {
+          "index": 29,
+          "label": "after-arrowup-4930",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "capturedStartIso": "2026-11-28T07:05:26.524Z",
+          "msSincePlaying": 7460,
+          "rawCanvasPngSha256": "a2c12ad6911cb8e26b78a674b716aa496cd1ab6786d9af3106708315cfca7134",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 6,
+          "rawDistinctColorsDownsample4": 5,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 57125
+            },
+            {
+              "rgb": [
+                215,
+                10,
+                104
+              ],
+              "pixels": 2160
+            },
+            {
+              "rgb": [
+                255,
+                109,
+                71
+              ],
+              "pixels": 2111
+            },
+            {
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "pixels": 24
+            },
+            {
+              "rgb": [
+                82,
+                82,
+                82
+              ],
+              "pixels": 12
+            },
+            {
+              "rgb": [
+                231,
+                213,
+                196
+              ],
+              "pixels": 8
+            }
+          ],
+          "elementScreenshotSha256": "d9f6e3dc7e5dfdffa6465644c1fe91c647d6876eab9db23f9596d8dd4b26f563",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 7,
+          "liveCanvasExactColors": 6
+        },
+        {
+          "index": 30,
+          "label": "play-idle-5100",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "capturedStartIso": "2026-11-28T07:05:26.787Z",
+          "msSincePlaying": 7723,
+          "rawCanvasPngSha256": "a2c12ad6911cb8e26b78a674b716aa496cd1ab6786d9af3106708315cfca7134",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 6,
+          "rawDistinctColorsDownsample4": 5,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 57125
+            },
+            {
+              "rgb": [
+                215,
+                10,
+                104
+              ],
+              "pixels": 2160
+            },
+            {
+              "rgb": [
+                255,
+                109,
+                71
+              ],
+              "pixels": 2111
+            },
+            {
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "pixels": 24
+            },
+            {
+              "rgb": [
+                82,
+                82,
+                82
+              ],
+              "pixels": 12
+            },
+            {
+              "rgb": [
+                231,
+                213,
+                196
+              ],
+              "pixels": 8
+            }
+          ],
+          "elementScreenshotSha256": "d9f6e3dc7e5dfdffa6465644c1fe91c647d6876eab9db23f9596d8dd4b26f563",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 7,
+          "liveCanvasExactColors": 6
+        },
+        {
+          "index": 31,
+          "label": "play-idle-5270",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "capturedStartIso": "2026-11-28T07:05:27.034Z",
+          "msSincePlaying": 7970,
+          "rawCanvasPngSha256": "a2c12ad6911cb8e26b78a674b716aa496cd1ab6786d9af3106708315cfca7134",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 6,
+          "rawDistinctColorsDownsample4": 5,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 57125
+            },
+            {
+              "rgb": [
+                215,
+                10,
+                104
+              ],
+              "pixels": 2160
+            },
+            {
+              "rgb": [
+                255,
+                109,
+                71
+              ],
+              "pixels": 2111
+            },
+            {
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "pixels": 24
+            },
+            {
+              "rgb": [
+                82,
+                82,
+                82
+              ],
+              "pixels": 12
+            },
+            {
+              "rgb": [
+                231,
+                213,
+                196
+              ],
+              "pixels": 8
+            }
+          ],
+          "elementScreenshotSha256": "d9f6e3dc7e5dfdffa6465644c1fe91c647d6876eab9db23f9596d8dd4b26f563",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 7,
+          "liveCanvasExactColors": 6
+        },
+        {
+          "index": 32,
+          "label": "play-idle-5440",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "capturedStartIso": "2026-11-28T07:05:27.288Z",
+          "msSincePlaying": 8224,
+          "rawCanvasPngSha256": "a2c12ad6911cb8e26b78a674b716aa496cd1ab6786d9af3106708315cfca7134",
+          "rawCanvasPngMatchesSessionsJson": true,
+          "rawCanvasDimensions": [
+            256,
+            240
+          ],
+          "rawDistinctColorsExact": 6,
+          "rawDistinctColorsDownsample4": 5,
+          "rawTopColors": [
+            {
+              "rgb": [
+                0,
+                0,
+                0
+              ],
+              "pixels": 57125
+            },
+            {
+              "rgb": [
+                215,
+                10,
+                104
+              ],
+              "pixels": 2160
+            },
+            {
+              "rgb": [
+                255,
+                109,
+                71
+              ],
+              "pixels": 2111
+            },
+            {
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "pixels": 24
+            },
+            {
+              "rgb": [
+                82,
+                82,
+                82
+              ],
+              "pixels": 12
+            },
+            {
+              "rgb": [
+                231,
+                213,
+                196
+              ],
+              "pixels": 8
+            }
+          ],
+          "elementScreenshotSha256": "d9f6e3dc7e5dfdffa6465644c1fe91c647d6876eab9db23f9596d8dd4b26f563",
+          "elementScreenshotMatchesSessionsJson": true,
+          "elementDistinctColorsExact": 7,
+          "liveCanvasExactColors": 6
+        }
+      ],
+      "consecutiveRawCanvasDiffs": [
+        {
+          "changedPixels": 0,
+          "totalPixels": 61440,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "title-idle-000",
+          "to": "title-idle-170",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 61440,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "title-idle-170",
+          "to": "title-idle-340",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 12168,
+          "totalPixels": 61440,
+          "changedFraction": 0.198047,
+          "diffBoundingBox": [
+            8,
+            8,
+            248,
+            232
+          ],
+          "diffBoundingBoxArea": 53760,
+          "from": "title-idle-340",
+          "to": "enter-down-510",
+          "inputWindow": true
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 61440,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "enter-down-510",
+          "to": "enter-held-680",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 61440,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "enter-held-680",
+          "to": "enter-held-850",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 61440,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "enter-held-850",
+          "to": "enter-up-1020",
+          "inputWindow": true
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 61440,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "enter-up-1020",
+          "to": "after-enter-1190",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 61440,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "after-enter-1190",
+          "to": "after-enter-1360",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 88,
+          "totalPixels": 61440,
+          "changedFraction": 0.001432,
+          "diffBoundingBox": [
+            124,
+            117,
+            158,
+            138
+          ],
+          "diffBoundingBoxArea": 714,
+          "from": "after-enter-1360",
+          "to": "x-down-1530",
+          "inputWindow": true
+        },
+        {
+          "changedPixels": 88,
+          "totalPixels": 61440,
+          "changedFraction": 0.001432,
+          "diffBoundingBox": [
+            150,
+            130,
+            188,
+            153
+          ],
+          "diffBoundingBoxArea": 874,
+          "from": "x-down-1530",
+          "to": "x-held-1700",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 88,
+          "totalPixels": 61440,
+          "changedFraction": 0.001432,
+          "diffBoundingBox": [
+            180,
+            145,
+            218,
+            168
+          ],
+          "diffBoundingBoxArea": 874,
+          "from": "x-held-1700",
+          "to": "x-held-1870",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 88,
+          "totalPixels": 61440,
+          "changedFraction": 0.001432,
+          "diffBoundingBox": [
+            210,
+            160,
+            248,
+            183
+          ],
+          "diffBoundingBoxArea": 874,
+          "from": "x-held-1870",
+          "to": "x-held-2040",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 71,
+          "totalPixels": 61440,
+          "changedFraction": 0.001156,
+          "diffBoundingBox": [
+            112,
+            16,
+            248,
+            184
+          ],
+          "diffBoundingBoxArea": 22848,
+          "from": "x-held-2040",
+          "to": "x-up-2210",
+          "inputWindow": true
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 61440,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "x-up-2210",
+          "to": "after-x-2380",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 61440,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "after-x-2380",
+          "to": "after-x-2550",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 61440,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "after-x-2550",
+          "to": "after-x-2720",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 61440,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "after-x-2720",
+          "to": "arrowdown-down-2890",
+          "inputWindow": true
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 61440,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "arrowdown-down-2890",
+          "to": "arrowdown-held-3060",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 80,
+          "totalPixels": 61440,
+          "changedFraction": 0.001302,
+          "diffBoundingBox": [
+            124,
+            117,
+            248,
+            184
+          ],
+          "diffBoundingBoxArea": 8308,
+          "from": "arrowdown-held-3060",
+          "to": "arrowdown-held-3230",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 61440,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "arrowdown-held-3230",
+          "to": "arrowdown-held-3400",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 61440,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "arrowdown-held-3400",
+          "to": "arrowdown-up-3570",
+          "inputWindow": true
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 61440,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "arrowdown-up-3570",
+          "to": "after-arrowdown-3740",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 61440,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "after-arrowdown-3740",
+          "to": "after-arrowdown-3910",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 61440,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "after-arrowdown-3910",
+          "to": "arrowup-down-4080",
+          "inputWindow": true
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 61440,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "arrowup-down-4080",
+          "to": "arrowup-held-4250",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 61440,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "arrowup-held-4250",
+          "to": "arrowup-held-4420",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 61440,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "arrowup-held-4420",
+          "to": "arrowup-up-4590",
+          "inputWindow": true
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 61440,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "arrowup-up-4590",
+          "to": "after-arrowup-4760",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 61440,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "after-arrowup-4760",
+          "to": "after-arrowup-4930",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 61440,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "after-arrowup-4930",
+          "to": "play-idle-5100",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 61440,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "play-idle-5100",
+          "to": "play-idle-5270",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 61440,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "play-idle-5270",
+          "to": "play-idle-5440",
+          "inputWindow": false
+        }
+      ],
+      "consecutiveElementScreenshotDiffs": [
+        {
+          "changedPixels": 0,
+          "totalPixels": 216480,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "title-idle-000",
+          "to": "title-idle-170",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 216480,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "title-idle-170",
+          "to": "title-idle-340",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 42469,
+          "totalPixels": 216480,
+          "changedFraction": 0.19618,
+          "diffBoundingBox": [
+            15,
+            15,
+            465,
+            435
+          ],
+          "diffBoundingBoxArea": 189000,
+          "from": "title-idle-340",
+          "to": "enter-down-510",
+          "inputWindow": true
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 216480,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "enter-down-510",
+          "to": "enter-held-680",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 216480,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "enter-held-680",
+          "to": "enter-held-850",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 216480,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "enter-held-850",
+          "to": "enter-up-1020",
+          "inputWindow": true
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 216480,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "enter-up-1020",
+          "to": "after-enter-1190",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 216480,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "after-enter-1190",
+          "to": "after-enter-1360",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 321,
+          "totalPixels": 216480,
+          "changedFraction": 0.001483,
+          "diffBoundingBox": [
+            233,
+            219,
+            296,
+            259
+          ],
+          "diffBoundingBoxArea": 2520,
+          "from": "after-enter-1360",
+          "to": "x-down-1530",
+          "inputWindow": true
+        },
+        {
+          "changedPixels": 313,
+          "totalPixels": 216480,
+          "changedFraction": 0.001446,
+          "diffBoundingBox": [
+            281,
+            244,
+            353,
+            287
+          ],
+          "diffBoundingBoxArea": 3096,
+          "from": "x-down-1530",
+          "to": "x-held-1700",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 309,
+          "totalPixels": 216480,
+          "changedFraction": 0.001427,
+          "diffBoundingBox": [
+            338,
+            272,
+            409,
+            315
+          ],
+          "diffBoundingBoxArea": 3053,
+          "from": "x-held-1700",
+          "to": "x-held-1870",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 294,
+          "totalPixels": 216480,
+          "changedFraction": 0.001358,
+          "diffBoundingBox": [
+            394,
+            300,
+            465,
+            343
+          ],
+          "diffBoundingBoxArea": 3053,
+          "from": "x-held-1870",
+          "to": "x-held-2040",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 247,
+          "totalPixels": 216480,
+          "changedFraction": 0.001141,
+          "diffBoundingBox": [
+            210,
+            30,
+            465,
+            345
+          ],
+          "diffBoundingBoxArea": 80325,
+          "from": "x-held-2040",
+          "to": "x-up-2210",
+          "inputWindow": true
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 216480,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "x-up-2210",
+          "to": "after-x-2380",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 216480,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "after-x-2380",
+          "to": "after-x-2550",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 216480,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "after-x-2550",
+          "to": "after-x-2720",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 216480,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "after-x-2720",
+          "to": "arrowdown-down-2890",
+          "inputWindow": true
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 216480,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "arrowdown-down-2890",
+          "to": "arrowdown-held-3060",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 289,
+          "totalPixels": 216480,
+          "changedFraction": 0.001335,
+          "diffBoundingBox": [
+            233,
+            219,
+            465,
+            345
+          ],
+          "diffBoundingBoxArea": 29232,
+          "from": "arrowdown-held-3060",
+          "to": "arrowdown-held-3230",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 216480,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "arrowdown-held-3230",
+          "to": "arrowdown-held-3400",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 216480,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "arrowdown-held-3400",
+          "to": "arrowdown-up-3570",
+          "inputWindow": true
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 216480,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "arrowdown-up-3570",
+          "to": "after-arrowdown-3740",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 216480,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "after-arrowdown-3740",
+          "to": "after-arrowdown-3910",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 216480,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "after-arrowdown-3910",
+          "to": "arrowup-down-4080",
+          "inputWindow": true
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 216480,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "arrowup-down-4080",
+          "to": "arrowup-held-4250",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 216480,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "arrowup-held-4250",
+          "to": "arrowup-held-4420",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 216480,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "arrowup-held-4420",
+          "to": "arrowup-up-4590",
+          "inputWindow": true
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 216480,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "arrowup-up-4590",
+          "to": "after-arrowup-4760",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 216480,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "after-arrowup-4760",
+          "to": "after-arrowup-4930",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 216480,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "after-arrowup-4930",
+          "to": "play-idle-5100",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 216480,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "play-idle-5100",
+          "to": "play-idle-5270",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 0,
+          "totalPixels": 216480,
+          "changedFraction": 0.0,
+          "diffBoundingBox": null,
+          "diffBoundingBoxArea": null,
+          "from": "play-idle-5270",
+          "to": "play-idle-5440",
+          "inputWindow": false
+        }
+      ],
+      "rawCanvasDistinctColors": {
+        "minExact": 4,
+        "maxExact": 6,
+        "minDownsample4": 4,
+        "maxDownsample4": 6,
+        "allFramesSingleFill": false
+      },
+      "distinctRawCanvasDigests": 8,
+      "identicalTitleFrames": true,
+      "inputWindowRawDiffsWithChanges": 3,
+      "nonzeroRawDiffs": 7,
+      "enterTransitionEvidence": [
+        {
+          "changedPixels": 12168,
+          "totalPixels": 61440,
+          "changedFraction": 0.198047,
+          "diffBoundingBox": [
+            8,
+            8,
+            248,
+            232
+          ],
+          "diffBoundingBoxArea": 53760,
+          "from": "title-idle-340",
+          "to": "enter-down-510",
+          "inputWindow": true
+        }
+      ],
+      "motionDiffEvidence": [
+        {
+          "changedPixels": 88,
+          "totalPixels": 61440,
+          "changedFraction": 0.001432,
+          "diffBoundingBox": [
+            124,
+            117,
+            158,
+            138
+          ],
+          "diffBoundingBoxArea": 714,
+          "from": "after-enter-1360",
+          "to": "x-down-1530",
+          "inputWindow": true
+        },
+        {
+          "changedPixels": 88,
+          "totalPixels": 61440,
+          "changedFraction": 0.001432,
+          "diffBoundingBox": [
+            150,
+            130,
+            188,
+            153
+          ],
+          "diffBoundingBoxArea": 874,
+          "from": "x-down-1530",
+          "to": "x-held-1700",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 88,
+          "totalPixels": 61440,
+          "changedFraction": 0.001432,
+          "diffBoundingBox": [
+            180,
+            145,
+            218,
+            168
+          ],
+          "diffBoundingBoxArea": 874,
+          "from": "x-held-1700",
+          "to": "x-held-1870",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 88,
+          "totalPixels": 61440,
+          "changedFraction": 0.001432,
+          "diffBoundingBox": [
+            210,
+            160,
+            248,
+            183
+          ],
+          "diffBoundingBoxArea": 874,
+          "from": "x-held-1870",
+          "to": "x-held-2040",
+          "inputWindow": false
+        },
+        {
+          "changedPixels": 71,
+          "totalPixels": 61440,
+          "changedFraction": 0.001156,
+          "diffBoundingBox": [
+            112,
+            16,
+            248,
+            184
+          ],
+          "diffBoundingBoxArea": 22848,
+          "from": "x-held-2040",
+          "to": "x-up-2210",
+          "inputWindow": true
+        },
+        {
+          "changedPixels": 80,
+          "totalPixels": 61440,
+          "changedFraction": 0.001302,
+          "diffBoundingBox": [
+            124,
+            117,
+            248,
+            184
+          ],
+          "diffBoundingBoxArea": 8308,
+          "from": "arrowdown-held-3060",
+          "to": "arrowdown-held-3230",
+          "inputWindow": false
+        }
+      ],
+      "allRawShaMatchSessionsJson": true,
+      "allElementShaMatchSessionsJson": true
+    }
+  ]
+}

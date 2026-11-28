@@ -1,0 +1,51 @@
+{
+  "startedAt": "2026-11-28T07:05:08.643456Z",
+  "finishedAt": "2026-11-28T07:05:08.646888Z",
+  "manifest": "examples/nes/evidence-configb/config-b.manifest.yml",
+  "manifestSha256": "35c4e789640516e75caea579eb3b0676bb390af422b29f1cd2ce1df432a52263",
+  "manifestBytes": 1933,
+  "pathResolution": "source.path resolved relative to the manifest file's own directory",
+  "networkUsed": false,
+  "sources": {
+    "emulator": {
+      "declaredPath": "../image/jsnes.min.js",
+      "resolvedRepoRelativePath": "examples/nes/image/jsnes.min.js",
+      "insideRepo": true,
+      "existsRegularFile": true,
+      "pinnedSha256": "574f7181c68a3e26fd60744a09e9a7b671d1bc5a6a19f191d7362f10cd76578e",
+      "actualSha256": "574f7181c68a3e26fd60744a09e9a7b671d1bc5a6a19f191d7362f10cd76578e",
+      "sha256Match": true,
+      "pinnedBytes": 125207,
+      "actualBytes": 125207,
+      "bytesMatch": true,
+      "matchesExpectedCommittedBlob": true,
+      "hasUrlSource": false,
+      "valid": true
+    },
+    "game": {
+      "declaredPath": "../evidence-real/table_tennis_v1.0.nes",
+      "resolvedRepoRelativePath": "examples/nes/evidence-real/table_tennis_v1.0.nes",
+      "insideRepo": true,
+      "existsRegularFile": true,
+      "pinnedSha256": "05122457672f95fcf2ee518c3f37e506617725c2d031100b1b1c8b7785068ea3",
+      "actualSha256": "05122457672f95fcf2ee518c3f37e506617725c2d031100b1b1c8b7785068ea3",
+      "sha256Match": true,
+      "pinnedBytes": 40976,
+      "actualBytes": 40976,
+      "bytesMatch": true,
+      "matchesExpectedCommittedBlob": true,
+      "hasUrlSource": false,
+      "valid": true
+    }
+  },
+  "passed": true,
+  "romRehash": {
+    "path": "examples/nes/evidence-real/table_tennis_v1.0.nes",
+    "bytes": 40976,
+    "sha256": "05122457672f95fcf2ee518c3f37e506617725c2d031100b1b1c8b7785068ea3",
+    "matchesManifestGamePin": true,
+    "matchesKnownRealGame": true,
+    "method": "independent hashlib.sha256 over full on-disk file bytes"
+  },
+  "verdict": "PASS"
+}
