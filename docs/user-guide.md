@@ -1,24 +1,25 @@
 # Game Composer user guide
 
-This guide explains how to write a `gamecomposer.yml` manifest and drive its lifecycle with the **implemented** `gamecompose` CLI. Use the manifests in this repository (`gamecomposer.yml`, `examples/nes/gamecomposer.yml`, `examples/snes/gamecomposer.yml`) as the working reference; they are validated by the CLI itself.
-
-> **Evidence boundary.** Commands, flags, validation, download/checksum handling, and lifecycle behavior below are implemented in `gamecomposer/` and were checked locally during closeout (`gamecompose --help` plus `config` on all three manifests). A successful launch or `ps` line is **not** proof of playability: rendered frames, audible audio, controller response, and latency require the E2E evidence in `docs/acceptance.md`. Items that are descriptive or still unverified are labelled as such rather than presented as facts. The design contract for the earlier `version: 1` draft is `docs/GAMECOMPOSER-SPEC.md`; the CLI validates the v0.2 schema in `specs/game-compose.schema.json`.
+This guide explains how to write an implemented `gamecomposer.yml` manifest and drive its lifecycle with the `gamecompose` CLI. It describes the code at commit `321e188`. The `config` command was executed against both bundled examples to confirm the manifest format and flag surface; no `up` / end-to-end play session was run for this guide, so **playability is not claimed**. The authoritative schema is `specs/game-compose.schema.json`; where this guide disagrees with it, the schema wins.
 
 ## 1. Before you start
 
-| Item | What is actually required |
+| Item | What to expect |
 | --- | --- |
-| Host OS | macOS or Linux with a working Kiri install. The schema accepts `linux`, `windows`, `macos`, and `steamos` as `environment.os` values, but the **runtime adapter launches Linux container guests only**; the other values fail preflight before launch. Host-level Kiri support per OS is in `docs/PLATFORM-MATRIX.md` (locally evidenced on macOS; vendor-documented on Windows/Linux; UNKNOWN on SteamOS). |
-| Kiri runtime | Installed and running, discoverable as `kiri` on `PATH` or in the standard install locations. Read-only `kiri version` / `kiri ps` are used for diagnosis. Kiri must be able to build an image from a `Dockerfile`. |
-| Python | 3.10+. Install with `python -m pip install -e .`, which provides the `gamecompose` (and `game-compose`) entry points and installs PyYAML and `jsonschema`. |
-| Browser | A current browser with JavaScript/WebGL for the local player page. The SNES example additionally needs access to `cdn.emulatorjs.org` at play time. |
-| Assets | HTTPS URLs with SHA-256 digests (both shipped examples), or project-relative local paths. URL assets are fetched and verified before launch; local paths must stay inside the project directory. |
+| Manifest file | `apiVersion: gamecomposer.dev/v0.2` in `gamecomposer.yml` by default. Use `--file`/`-f` to pick another path. |
+| CLI | `pip install -e .` installs `gamecompose` (alias `game-compose`) via `pyproject.toml`; requires Python 3.10+, PyYAML, and jsonschema. `gamecompose --help` shows the exact flags. |
+| Kiri runtime | Must be installed and started. The adapter finds `kiri` on `PATH` or in the standard install locations; `kiri version` and `kiri ps` prove the engine is up. It calls the Kiri CLI, never the Docker CLI. |
+| Guest OS | Only Linux container environments launch. `windows`, `macos`, and `steamos` are accepted by the schema but rejected by preflight before launch. |
+| Sources | Either a project-relative `path` or an HTTPS `url` with `sha256`. URL assets are downloaded and verified on `up`; `config` never downloads. |
+| Player | `browser-local` outputs publish a loopback URL (`http://127.0.0.1:<port>/`) that `up` opens unless `--no-open` is set. This is local browser play, not remote streaming. |
 
-**Kiri, not Docker:** Game Composer has **no user-managed Docker dependency**. Kiri is a Docker-API-compatible container runtime; its CLI builds and runs the Linux container images defined by the examples. There is no Docker daemon, Docker CLI, or Compose file for the operator to install or manage. A running `gamecomposer-…:local` image is a Kiri artifact, not a Docker requirement imposed on the user.
+No Docker installation is required or used. Kiri is Docker-API-compatible and builds container images through its own CLI, but there is no user-managed Docker daemon, Compose file, or image to install.
 
 ## 2. The `gamecomposer.yml` manifest
 
-The implemented schema is `apiVersion: gamecomposer.dev/v0.2`: a single `runtime.engine: kiri` and one or more named `services`. Unknown fields fail validation (`additionalProperties: false`). The root project manifest is reproduced below (condensed formatting); it is the file `gamecompose config` reads by default.
+### Complete example
+
+This is the shape the validator requires: a top-level `apiVersion`, `name`, `runtime.engine: kiri`, and one or more named `services`. Every field below is present in the real [root manifest](../gamecomposer.yml) and the [NES example](../examples/nes/gamecomposer.yml).
 
 ```yaml
 apiVersion: gamecomposer.dev/v0.2
@@ -28,17 +29,18 @@ runtime:
 
 services:
   nes:
-    console:            { platform: nes, model: NES-compatible }
+    console:
+      platform: nes
+      model: NES-compatible
     environment:
       os: linux
-      distribution: alpine
-      build: ./examples/nes/image          # Dockerfile context; exclusive with image
+      build: ./image
       command: ["/usr/bin/env"]
       args: []
       workingDir: /gamecomposer
       env: {}
     emulator:
-      source:                              # either { path } or { url, sha256[, maxBytes] }
+      source:
         url: https://unpkg.com/jsnes@2.1.0/dist/jsnes.min.js
         sha256: 84946f0dae4bcf3b2dfebe84ad3bfeb1dbcb413bd9b1a69e1f45910a95fd7b41
         maxBytes: 1048576
@@ -53,115 +55,170 @@ services:
         maxBytes: 1048576
     controls:
       gamepads: 1
-      mapping: { a: south, b: east, start: start, select: back, dpad: dpad }
-    resources:          { cpus: 1, memory: 256MiB }
+      mapping:
+        a: south
+        b: east
+        start: start
+        select: back
+        dpad: dpad
+    resources:
+      cpus: 1
+      memory: 256MiB
     storage:
-      saves: ./examples/nes/data/saves
-      writable: ./examples/nes/data/user
-    network:            { mode: bridge }
-    outputs:            { video: browser-local, audio: browser-local, port: 8080 }
-    lifecycle:          { restart: never, stopGraceSeconds: 3 }
+      saves: ./data/saves
+      writable: ./data/user
+    network:
+      mode: bridge
+    outputs:
+      video: browser-local
+      audio: browser-local
+      port: 8080
+    lifecycle:
+      restart: never
+      stopGraceSeconds: 3
 ```
 
 ### Field reference
 
-| Field | Meaning / behavior | Status |
-| --- | --- | --- |
-| `apiVersion` | Must be `gamecomposer.dev/v0.2`. | Schema-validated |
-| `name` | Project name; constrained to a short safe character set. | Schema-validated |
-| `runtime.engine` | Must be `kiri`. | Schema-validated |
-| `services.<name>` | Named session; 1–64 services. Select by this key on the CLI. | Schema-validated |
-| `depends_on` | Optional list of service keys; start order is topological and selections include transitive dependencies; cycles are rejected. | Implemented in `core.order()` |
-| `console.platform` / `.model` | Console label (e.g. `nes`, `snes`). | Descriptive / schema-validated |
-| `environment.os` | `linux`, `windows`, `macos`, or `steamos`. Only `linux` launches; others fail preflight. | Enforced at launch |
-| `environment.image` **or** `environment.build` | Prebuilt image ref **or** a project-relative directory containing a `Dockerfile`. Exactly one is required; `build` images are named `gamecomposer-<project>-<service>:local`. | Enforced at launch |
-| `environment.command` / `.args` / `.workingDir` / `.env` | Executable prefix, arguments, workdir, and environment passed to the container. | Enforced at launch |
-| `emulator.source`, `game.source` | One of: `{ path: ./… }` (must exist, stay inside project) **or** `{ url: https://…, sha256: <64 hex>, maxBytes?: <int> }`. | Schema-validated; verified at launch |
-| `emulator.executable` / `.args` | Program and argument vector; `{game}` and `{emulator}` are substituted with the in-container asset paths. | Enforced at launch |
-| `game.title` / `.platform` | Display title and console tag. | Descriptive |
-| `controls.gamepads` / `.mapping` | Declared controller count and logical button mapping. | Descriptive; browser-side input is implemented in the example player, but physical gamepad behavior must be verified per device |
-| `resources.cpus` / `.memory` | CPU limit and memory string (e.g. `256MiB`) passed to Kiri `run`. | Enforced at launch |
-| `storage.saves` / `.writable` | Project-relative directories mounted at `/gamecomposer/saves` and `/gamecomposer/user`; created if absent, preserved on `down`. | Enforced at launch |
-| `network.mode` | `bridge` or `none`. `browser-local` outputs require `bridge`; other modes fail preflight. | Enforced at launch |
-| `outputs.video` / `.audio` / `.port` | `browser-local` publishes a loopback port for the local player page; `none` publishes nothing. | Enforced at launch |
-| `lifecycle.restart` / `.stopGraceSeconds` | Restart policy label and graceful-stop timeout. | Implemented |
+All service fields below are required unless marked optional. Unknown fields are rejected.
 
-`config` prints the normalized document (paths rewritten to `./…`), rejects duplicate YAML keys, rejects invalid fields, verifies dependencies and rejects cycles, and starts **no** processes.
+| Field | Meaning |
+| --- | --- |
+| `apiVersion` | Must be the literal `gamecomposer.dev/v0.2`. |
+| `name` | Project label (1–80 characters). |
+| `runtime.engine` | Must be `kiri`. |
+| `services.<id>` | Key must match `^[a-z][a-z0-9_-]{0,62}$`; 1–64 services. |
+| `depends_on` (optional) | Other service ids; start order is topological and selection includes transitive dependencies. Cycles and unknown references fail validation. |
+| `console.platform` / `.model` (optional) | Console label for the service. |
+| `environment.os` | `linux` works; `windows`, `macos`, `steamos` pass the schema but fail preflight. |
+| `environment.image` **or** `environment.build` | Exactly one. `build` is a `./` directory containing a Dockerfile; the adapter builds a local image with Kiri on first `up`. |
+| `environment.command` / `.args` / `.workingDir` / `.env` | Executable argument vector, its extra arguments, guest working directory, and guest environment variables. Arguments are passed as a vector, never a shell string. |
+| `emulator.source` | A `path` or `url` source (see below). |
+| `emulator.executable` / `.args` | Guest executable and arguments. `{game}` and `{emulator}` are replaced with the resolved guest mount paths. |
+| `game.title` / `.platform` (optional) / `.source` | Game label and its `path` or `url` source. |
+| `controls.gamepads` | Requested count, 0–8. A non-zero value requires a `browser-local` player; Kiri gamepad passthrough is unverified. |
+| `controls.mapping` | Descriptive button-to-action map; it does not pair or forward a physical controller. |
+| `resources.cpus` / `.memory` | CPU limit and memory string such as `256MiB`, passed to Kiri. |
+| `storage.saves` / `.writable` | `./` paths inside the project; created on `up`, mounted into the guest, and preserved by `down`. They must not overlap. |
+| `network.mode` | `none` or `bridge`. `bridge` is required for a `browser-local` player. |
+| `outputs.video` / `.audio` | `browser-local` or `none`; `port` (optional) is the published loopback port, default 8080. |
+| `lifecycle.restart` / `.stopGraceSeconds` | Restart policy and stop timeout passed to Kiri. |
 
-### Sources: local path vs HTTPS URL
+### Local `path` vs HTTPS `url` sources
 
-- **Local path:** `source: { path: ./… }`. The path must begin with `./`, exist, and resolve inside the manifest's directory. A missing or escaping path is an error. The original 8-bit title is available as a local mapper-0 cartridge at `examples/nes/green.nes`, generated by `examples/nes/make_rom.py`; the shipped NES manifest currently uses the URL source instead.
-- **HTTPS URL:** `source: { url: https://…, sha256: <64 hex chars>, maxBytes?: <int> }`. On `up`, the asset is downloaded to `.gamecomposer/cache/<sha256>/<filename>` in the project directory, hashed, and compared to the declared digest. A mismatch aborts launch; a matching cached copy is reused. `maxBytes` (default 2 GiB, hard cap 8 GiB) bounds the download. Credentials in the URL and non-HTTPS schemes are rejected.
+- **Local path:** `source: { path: ./roms/my-game.nes }`. The value must start with `./`, cannot contain `..` or absolute segments, must stay inside the manifest directory, and (for emulator/game files) must exist. `environment.build` must additionally be a directory containing a `Dockerfile`.
+- **HTTPS URL:** `source: { url: https://.../asset.nes, sha256: <64 hex chars> }`. The URL must be HTTPS with no embedded credentials, `sha256` is required, and `maxBytes` is optional (default 2 GiB, hard cap 8 GiB).
+- `up` downloads URL sources into `<project>/.gamecomposer/cache/<sha256>/<filename>`, verifies the digest, and mounts them read-only. A mismatch or oversized download aborts the launch. `config` performs no downloads.
+- Mixing source styles (local emulator with URL game, or the reverse) is supported because each source is resolved independently.
+
+### Config, resources, controls, storage, and outputs
+
+- `config` here means the manifest's `environment`/`emulator`/`game` settings, not the `gamecompose config` command.
+- `resources` and `network` become Kiri `run` flags; `storage` becomes two bind mounts plus the `GAMECOMPOSER_SAVE_DIR` / `GAMECOMPOSER_USER_DIR` guest variables.
+- A `browser-local` output publishes `127.0.0.1::<port>` only. The browser does the rendering and input; the container serves the pinned page, loader, and ROM.
+- See `specs/game-compose.schema.json` for exact types and limits, and [PLATFORM-MATRIX.md](PLATFORM-MATRIX.md) for the host/Kiri boundary.
 
 ## 3. Lifecycle with `gamecompose`
 
-Run from the directory containing `gamecomposer.yml`, or pass `--file`/`-f` for another manifest. `--no-open` suppresses the automatic browser open after `up`.
-
 ```text
-gamecompose [--file MANIFEST] [--no-open] config
-gamecompose [--file MANIFEST] up [SERVICE ...]
+gamecompose [--file MANIFEST] [--no-open] config [SERVICE ...]
+gamecompose [--file MANIFEST] [--no-open] up [SERVICE ...]
 gamecompose [--file MANIFEST] ps|status|logs|stop|down [SERVICE ...]
 ```
 
-| Command | Implemented behavior |
-| --- | --- |
-| `config` | Parse, schema-validate, normalize paths, check dependencies and cycles, print JSON. No process is started. |
-| `up [SERVICE …]` | Validate; fail closed on unsupported capabilities (non-Linux guest, missing image/build, non-bridge browser outputs, gamepads without a browser player); build the image if declared; download and verify URL assets; create save/writable dirs; start detached Kiri containers in dependency order; print `service: started <loopback URL>`. A container with an unchanged config that is already running is a no-op; a changed config requires `down` first. Adds transitive dependencies of selected services. By default the CLI opens the first loopback URL in a browser. |
-| `ps` / `status` | Inspect each selected service and print `service: running <URL>`, a state, or `service: absent`. Read-only. |
-| `logs [SERVICE …]` | Print Kiri container logs, labelled by service. |
-| `stop [SERVICE …]` | Stop services in reverse dependency order. Refuses to stop a service while an active dependent outside the selection remains. |
-| `down [SERVICE …]` | Stop and remove the selected containers. Save and user-data directories are preserved for a later `up`. |
+Run from the directory containing `gamecomposer.yml`, or pass `--file PATH` (short form `-f`). Service names are manifest keys; when you select one, its `depends_on` ancestors are included automatically.
 
-Exit codes: `0` on success, `2` for invalid input/validation errors, `1` for runtime/IO failures. Errors are written to stderr.
-
-Loopback URLs are of the form `http://127.0.0.1:<host-port>/`. They are local, not remotely reachable; remote/browser streaming is not implemented.
-
-## 4. Worked examples
-
-### NES — default project (JSNES)
-
-From the repository root, after `pip install -e .`:
+### `config` — inspect without launching
 
 ```sh
 gamecompose config
+gamecompose --file examples/snes/gamecomposer.yml config nes
+```
+
+Parses YAML or JSON, validates against the JSON Schema, checks dependency references and cycles, resolves project paths, and prints the normalized manifest as JSON. It starts no Kiri process and downloads no asset. With service names, only those services (plus dependencies) appear in the output.
+
+### `up` — start services
+
+```sh
 gamecompose up
+gamecompose --no-open up nes
+```
+
+Validates the manifest, resolves assets, builds the guest image if `environment.build` is set, creates the save/user directories, starts the Kiri containers in dependency order, and prints a line per service with its state and (for browser outputs) the loopback player URL. Re-running `up` on an unchanged, already-running service is idempotent. If the manifest changed since the container was created, `up` asks you to run `down` first. A started container whose player URL cannot be published is an error, and the last 2000 characters of its logs are printed. `--no-open` leaves the URL in the terminal instead of opening a browser.
+
+### `ps` / `status` — observe
+
+```sh
 gamecompose ps
+gamecompose status nes
+```
+
+Reports `absent`, `running`, or the observed container state per selected service, with the player URL when running. `ps` and `status` are aliases.
+
+### `logs` — read service output
+
+```sh
 gamecompose logs nes
+```
+
+Prints each selected service's Kiri logs under a `--- <service> ---` heading.
+
+### `stop` / `down` — tear down
+
+```sh
+gamecompose stop nes
 gamecompose down
 ```
 
-This uses the root `gamecomposer.yml`: the JSNES emulator is fetched from `unpkg`, the *8-Bit Table Tennis* cartridge from the publisher's release, and a small Alpine + Python image under `examples/nes/image/` serves `/`, `/jsnes.js`, `/rom`, `/license`, and a `/checkpoint` save endpoint. Keyboard controls are handled in the page; the page also polls the Gamepad API when a controller is connected. The controller mapping in the manifest is descriptive and does not itself pair or forward a physical controller.
+`stop` halts selected services in reverse dependency order but keeps the containers. It refuses to stop a service while an active dependent remains, so prerequisite ordering cannot be broken. `down` additionally removes the managed containers. Both preserve the declared saves and user-data directories for a later `up`. Containers are labelled `gamecomposer.managed=true` with the project id, service, and config fingerprint so commands only touch their own manifest's services.
 
-`examples/nes/gamecomposer.yml` is the same project with paths relative to its own directory (`./image`, `./data/…`); run it with `gamecompose --file examples/nes/gamecomposer.yml up`.
+### Exit codes
 
-### SNES — EmulatorJS / Pocket Bugs
+`0` success; `1` runtime/OS failure (Kiri error, failed download, capability rejection); `2` invalid input or manifest error (bad flag, schema/path/cycle error, unknown service).
+
+## 4. Worked examples
+
+### NES — pinned JSNES loader and homebrew ROM
+
+```sh
+gamecompose --file examples/nes/gamecomposer.yml config
+gamecompose --file examples/nes/gamecomposer.yml up
+```
+
+The [NES manifest](../examples/nes/gamecomposer.yml) builds its guest from `examples/nes/image` and serves a browser-local JSNES player. Both the loader and the 8-Bit Table Tennis ROM are HTTPS URLs with SHA-256 digests.
+
+### SNES — EmulatorJS and Pocket Bugs
 
 ```sh
 gamecompose --file examples/snes/gamecomposer.yml config
 gamecompose --file examples/snes/gamecomposer.yml up
 ```
 
-The manifest pins EmulatorJS 4.2.3's `loader.js` and the MIT/CC0 *Pocket Bugs* homebrew ROM by URL and SHA-256. The returned player URL binds to `127.0.0.1`; the page loads its SNES core and WebAssembly from `cdn.emulatorjs.org`, so the **browser** needs internet access to that CDN even though Game Composer itself only serves local files. See `examples/snes/README.md` for attribution and rights notes. No commercial ROM, BIOS, key, or firmware is bundled.
+The [SNES example](../examples/snes/README.md) pins EmulatorJS 4.2.3 and a homebrew ROM. Its page loads the core and WebAssembly from `cdn.emulatorjs.org`, so the host browser needs internet access even though the assets served by the container are local. See that example's README for attribution and license provenance.
 
-Both examples were validated with `config` during closeout. Launch orchestration has been exercised (Kiri images/containers named `gamecomposer-<id>-*:local` and `gc-<id>-*` were observed with loopback port mappings), but no completed E2E report proves rendered frames, audio, or controller response for either title.
+Both examples are included and `config` was verified for each; neither is evidence of playability until a launch → input → display run is recorded.
 
 ## 5. Troubleshooting
 
 | Symptom | What to check |
 | --- | --- |
-| `gamecompose` not found | Run `python -m pip install -e .` in the repo; the entry point is declared in `pyproject.toml`. |
-| Manifest validation failed | Read the field path in the error; all fields are strict for `apiVersion: gamecomposer.dev/v0.2`, and paths must start with `./` and stay inside the project. |
-| `Kiri CLI is required` | Install/start Kiri and ensure `kiri` is on `PATH` (or a standard install location). Verify with `kiri version` and `kiri ps`. |
-| `requests … guest OS` / capability error | Only Linux container guests are supported. `windows`, `macos`, and `steamos` are schema-valid but fail preflight. |
-| `needs network.mode: bridge` | A `browser-local` output requires `network.mode: bridge`. |
-| `sha256 mismatch` | The downloaded file does not match the manifest digest; check the URL and digest. The mismatched download is discarded. |
-| `service has changed configuration; run down before up` | A running container has a different config fingerprint. Run `gamecompose down [SERVICE]` first. |
-| `cannot stop selected services while active dependents remain` | Stop/down the dependent services first, or include them in the selection. |
-| `started without a published player URL` | The container started but no loopback port was published; the error includes the last 2000 characters of Kiri logs. Check `network.mode` and the image's player server. |
-| Blank player page | Confirm the browser can reach the pinned CDN (SNES) and that the page was opened from the printed loopback URL. This is a player/browser issue, not proof of a launch failure. |
+| `gamecompose` not found | Install the project (`python -m pip install -e .`); the console scripts are declared in `pyproject.toml`. |
+| `manifest validation failed: ...` | Check `apiVersion`, all required service fields, unknown keys, and that service ids match the required pattern. The message names the failing field path. |
+| `... must start with './'` / `escapes the manifest directory` | Local paths must be `./`-relative and cannot use `..` or absolute paths. |
+| `... is missing or is not a file/directory` | `environment.build` must be a directory with a `Dockerfile`; emulator/game paths must be existing files. |
+| `sha256 is required` / `SHA-256 mismatch` | URL sources need a 64-hex `sha256`; a mismatch aborts the launch rather than using the file. |
+| `download exceeds declared maxBytes` | Raise `maxBytes` in the manifest (up to the 8 GiB cap) or use a smaller asset. |
+| `Kiri CLI is required` | Install and start Kiri; confirm `kiri version` and `kiri ps` work. |
+| `requests guest OS '...'` | Only `os: linux` launches; other schema-accepted OS values are reserved. |
+| `needs network.mode: bridge` / `requests gamepads without a browser player` | Set `network.mode: bridge` for browser outputs, and use `browser-local` outputs when `gamepads > 0`. |
+| `has changed configuration; run down before up` | The container's config fingerprint differs from the manifest; run `down`, then `up`. |
+| `cannot stop selected services while active dependents remain` | Stop or down the dependents first, or select them too. |
+| `started without a published player URL` | Read the printed logs; check `outputs.port` and browser-output settings. |
+| No display, audio, or controller input | That is an end-to-end issue, not a manifest issue. See [PLAYER-UX.md](PLAYER-UX.md) and [acceptance.md](acceptance.md). |
 
 ## 6. Verification status and limits
 
-- **Implemented and locally checked:** CLI entry points and `--help`; `config` on all three shipped manifests; strict v0.2 schema validation; project-relative path and dependency checks; Kiri CLI discovery.
-- **Implemented in source, not proven playable here:** image build, verified HTTPS download/cache, read-only bind mounts, cpus/memory limits, loopback port publishing, idempotent `up`, dependency-safe `stop`/`down`, and the browser players in the example images.
-- **Not evidenced:** rendered frames, audible audio, physical gamepad behavior, reconnect/latency, host support on Windows/Linux/SteamOS, remote/browser streaming, and integration with the separate `sdk/` TypeScript scaffold or the Electron `desktop/` prototype. See `docs/acceptance.md` for the E2E bar and `docs/REVIEW-NOTES.md` for the review findings these updates address (R2, R5).
+- Implemented and exercised for this guide: the CLI flag surface (`gamecompose --help`) and `config` on `examples/nes/gamecomposer.yml` and `examples/snes/gamecomposer.yml`, both returning normalized JSON without starting a process.
+- Not exercised here: `up`, Kiri launches, asset downloads, browser rendering, audio, controller input, and saves. No playability claim is made.
+- The implemented lifecycle is in `gamecomposer/cli.py`, `gamecomposer/api.py`, `gamecomposer/core.py`, and `gamecomposer/runtime.py`. Review findings R2 and R5 are resolved with these artifacts in [REVIEW-NOTES.md](REVIEW-NOTES.md).
+- Normative details live in `specs/game-compose.schema.json`, `docs/GAMECOMPOSER-SPEC.md` (contract), `docs/PLATFORM-MATRIX.md` (OS/Kiri), and `docs/PLAYER-UX.md` (player target).

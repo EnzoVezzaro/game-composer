@@ -1,18 +1,17 @@
 # Game Composer
 
-Game Composer describes a game session in `gamecomposer.yml` and launches it through the local Kiri runtime. A manifest declares the guest environment, emulator, game asset, controls, resources, storage, network, and player output. Kiri is a Docker-API-compatible container runtime; Game Composer has **no user-managed Docker dependency** — no Docker daemon, Docker CLI, or Compose file to install. Its adapter builds and runs Linux container images through Kiri's own CLI on the operator's behalf.
+Game Composer describes a game session in `gamecomposer.yml` and launches it through the local Kiri runtime. A manifest declares the guest environment, emulator, game asset, controls, resources, storage, network, and player output. Game Composer invokes the Kiri CLI, not the Docker CLI: there is no user-managed Docker daemon, Compose file, or image to install. Kiri is a Docker-API-compatible container runtime, so the adapter builds and runs container images — through Kiri, not through Docker.
 
 ## Current status
 
-- **Working:** Python CLI manifest validation (`config`), SHA-256 checked HTTPS downloads, Kiri lifecycle (`up`, `ps`/`status`, `logs`, `stop`, `down`), and browser-player NES and SNES examples. Source-implemented but not yet proven playable: rendered frames, audio, and physical controller response.
-- **Locally checked at closeout:** `gamecompose --help` and `gamecompose config` on the root, NES, and SNES manifests (Python 3.10+ with PyYAML/jsonschema installed from `pyproject.toml`). Read-only `kiri version` / `kiri ps` confirmed the host runtime and observed launched `gamecomposer-…:local` images / `gc-…` containers with loopback port mappings.
-- **Prototype:** the Electron shell in `desktop/` shows an explicit unverified state and is not wired to the Python runtime. The separate `gamecomposer/desktop.py` is a small Tk client that *does* delegate to the same `gamecomposer.api.execute` as the CLI; the `sdk/` package is a TypeScript scaffold with unit tests, not an integrated host service.
-- **Not implemented:** native streaming from a remote host, public game catalog, cross-host scheduling, a web control surface, or a guest OS other than Linux containers.
-- **OS support:** the schema recognizes Linux, Windows, macOS, and SteamOS so manifests can describe intent, but the Kiri adapter currently launches Linux container guests only and fails preflight for the other OS values. Host-level Kiri support is tracked in `docs/PLATFORM-MATRIX.md`.
+- **Working:** Python CLI manifest validation, SHA-256 checked URL downloads, Kiri lifecycle (`config`, `up`, `ps`/`status`, `logs`, `stop`, `down`), a browser-based NES example, and a TypeScript SDK scaffold.
+- **Prototype:** Electron desktop shell. It currently shows an explicit unverified state; it is not yet wired to the Python runtime.
+- **Not implemented:** native streaming from a remote host, public game catalog, cross-host scheduling, or a guest OS other than Linux containers.
+- **OS support:** the schema recognizes Linux, Windows, macOS, and SteamOS so manifests can describe intent, but the Kiri adapter currently launches Linux container guests only and fails preflight for the other OS values.
 
 ## Quick start
 
-Requirements: macOS or Linux, Python 3.10+, and an installed, running Kiri CLI available as `kiri` on `PATH` (or a standard install location). Installing this package provides the `gamecompose` / `game-compose` entry points and pulls in PyYAML and `jsonschema`.
+Requirements: macOS or Linux, Python 3.10+, and an installed, running Kiri CLI available as `kiri` on `PATH`.
 
 ```sh
 python3 -m venv .venv
@@ -21,8 +20,6 @@ python -m pip install -e .
 gamecompose config
 gamecompose up
 ```
-
-`config` is safe to run first: it validates and normalizes the manifest without starting anything. For an explicit manifest, add `--file` / `-f`; use `--no-open` to keep the player URL in the terminal instead of opening a browser.
 
 `up` validates both remote assets against the manifest's SHA-256 values, builds the Kiri guest image, starts the service, and opens its loopback player URL. Use `gamecompose --no-open up` to keep the URL in the terminal. The default project is `gamecomposer.yml`.
 
@@ -46,7 +43,7 @@ For the SNES project, pass `--file examples/snes/gamecomposer.yml` to each comma
 
 ## Manifest
 
-`gamecomposer.yml` is the default project. `apiVersion: gamecomposer.dev/v0.2` supports a local project-relative `path` or an HTTPS `url`; URL sources require a SHA-256 digest and accept an optional `maxBytes`. Local paths must exist and resolve inside the project directory. This example is intentionally explicit:
+`gamecomposer.yml` is the default project. `apiVersion: gamecomposer.dev/v0.2` supports a local project-relative `path` or HTTPS `url` plus a required SHA-256 for each emulator/game source. This example is intentionally explicit:
 
 ```yaml
 services:
@@ -70,13 +67,15 @@ The real manifest includes the complete runtime and player settings. URL sources
 
 ## CLI
 
+The CLI is implemented in `gamecomposer/cli.py` and installed as `gamecompose` (alias `game-compose`) by `pyproject.toml`. `--file`/`-f` selects the manifest (default `gamecomposer.yml`), and `--no-open` prevents `up` from opening the player URL in a browser. `gamecompose --help` prints this same surface.
+
 ```text
-gamecompose [--file MANIFEST] [--no-open] config
-gamecompose [--file MANIFEST] up [SERVICE ...]
+gamecompose [--file MANIFEST] [--no-open] config [SERVICE ...]
+gamecompose [--file MANIFEST] [--no-open] up [SERVICE ...]
 gamecompose [--file MANIFEST] ps|status|logs|stop|down [SERVICE ...]
 ```
 
-`config` parses, schema-validates, resolves project paths, checks dependency order, and prints normalized JSON without starting a process. `up` starts requested services on Kiri (including their transitive dependencies), builds a declared image, and verifies URL assets against their digests. `ps`/`status`, `logs`, `stop`, and `down` report and manage services owned by that manifest; `stop`/`down` run in reverse dependency order and refuse to stop a prerequisite with an active dependent. `down` removes containers but keeps declared save and user-data directories. Exit codes are `0` success, `2` invalid input, `1` runtime failure.
+`config` parses, validates against `specs/game-compose.schema.json`, resolves project-relative paths, and prints normalized JSON without starting a process. `up` starts requested services on Kiri; selected services include transitive `depends_on` entries. `ps`/`status`, `logs`, `stop`, and `down` report and manage services owned by that manifest. `stop` refuses a request that would strand an active dependent; `down` removes the managed containers but keeps declared save and user-data directories. Exit codes are 0 on success, 1 for runtime/OS failures, and 2 for invalid input or manifest errors.
 
 ## Components and docs
 
@@ -91,7 +90,7 @@ gamecompose [--file MANIFEST] ps|status|logs|stop|down [SERVICE ...]
 
 ## Runtime and safety boundaries
 
-- Game Composer calls Kiri's CLI/API; it does not run Docker CLI or bring up a Docker daemon.
+- Game Composer calls the Kiri CLI through an argument vector (`gamecomposer/runtime.py`); it never invokes `docker` or brings up a Docker daemon. Kiri builds and runs the container images, so images exist as an implementation detail, not a user-managed dependency.
 - Kiri runs Linux containers. Windows, macOS, and SteamOS guest requests are accepted by the schema but rejected before launch by the current adapter.
 - This repository does not bundle commercial ROMs, BIOS files, proprietary keys, or console firmware. Example game sources are homebrew and identified with their licenses.
 - URL sources must use HTTPS and include SHA-256. Asset sizes can be bounded with `maxBytes`. Save paths must remain inside the project directory.
@@ -104,7 +103,7 @@ The `sdk/` package contains TypeScript manifest/configuration and lifecycle type
 
 ## Verification
 
-See `docs/acceptance.md` for evidence expectations. During closeout, `gamecompose --help` and `gamecompose config` were executed successfully against the root, NES, and SNES manifests; `kiri version` and `kiri ps` were run read-only. These establish CLI/schema wiring and Kiri container orchestration only. A successful Kiri start plus HTTP 200 for the player, emulator asset, and ROM would prove asset/runtime delivery — not controller compatibility, audible output, or low-latency remote streaming. No completed E2E pass record exists, so playability is **not** claimed for either example. These updates resolve review findings R2 (Docker wording) and R5 (CLI documented before it existed) with the implemented artifacts; the remaining findings stay tracked in `docs/REVIEW-NOTES.md`.
+See `docs/acceptance.md` for evidence expectations. At commit `321e188` the `config` command was executed against both `examples/nes/gamecomposer.yml` and `examples/snes/gamecomposer.yml` and returned normalized JSON without starting a Kiri process — this is the real artifact behind the "Working" status above and the resolution of review finding R5 in [review notes](docs/REVIEW-NOTES.md). No `up` / E2E launch was recorded for this documentation pass. A successful Kiri start plus HTTP 200 for the player, emulator asset, and ROM would prove asset/runtime delivery; it does not prove controller compatibility, audible output, or low-latency remote streaming, which require separate checks on the target host and browser.
 
 ## License
 
