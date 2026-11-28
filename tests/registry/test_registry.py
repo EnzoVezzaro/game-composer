@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 
 import pytest
+import yaml
 
 from gamecomposer import api
 from gamecomposer.library import Library, LibraryError
@@ -343,8 +344,14 @@ def test_create_from_parts_registry_and_local_games(registry, sandboxes, tmp_pat
     rom = tmp_path / "mine.nes"
     rom.write_bytes(b"NES\x1a mine")
     local = lib.add_local_game(rom, title="Mine", console_id="jsnes-nes", registry=registry)
-    mine = sandboxes.create_from_parts("Mine", console_id="jsnes-nes", game_id=local["id"], controller_id="nes-pad")
+    portable = compose(registry, name="mine", console_id="jsnes-nes", game={**local, "title": local["name"]}, controller_id="nes-pad")["document"]
+    portable["services"]["nes"]["game"]["source"]["sha256"] = local["sha256"]
+    from gamecomposer.sandboxes import _dump_yaml
+    mine = sandboxes.create_from_parts("Mine", console_id="jsnes-nes", game_id=local["id"], controller_id="nes-pad",
+                                       manifest_text=_dump_yaml(portable))
     assert (Path(mine["path"]) / "assets/mine.nes").read_bytes() == rom.read_bytes()
+    from gamecomposer.core import load
+    assert load(Path(mine["path"]) / "gamecomposer.yml")["services"]["nes"]["game"]["source"]["sha256"] == local["sha256"]
     Path(local["storedPath"]).write_bytes(b"changed")
     with pytest.raises(LibraryError, match="changed"):
         sandboxes.create_from_parts("Mine 2", console_id="jsnes-nes", game_id=local["id"], controller_id="nes-pad")
@@ -395,3 +402,146 @@ def test_api_request_envelope(net, tmp_path, monkeypatch):
     missing = api.request("registry.preview", payload)
     assert missing == {"ok": False, "error": {"type": "KeyError", "message": "missing field 'kind'"}}
     assert json.loads(api.request_json("sandbox.list", "{bad"))["error"]["type"] == "JSONDecodeError"
+
+
+def test_api_local_rom_detect_compose_and_create_persists_verified_path(tmp_path, net, monkeypatch):
+    import gamecomposer.registry as reg_mod
+    original_init = reg_mod.Registry.__post_init__
+    def with_fake_net(self):
+        self.fetch = net
+        original_init(self)
+    monkeypatch.setattr(reg_mod.Registry, "__post_init__", with_fake_net)
+    rom = tmp_path / "local-table-tennis.nes"
+    rom.write_bytes((REPO / "templates/02-nes-local-homebrew/assets/table_tennis_v1.0.nes").read_bytes())
+    payload = {"registryUrl": BASE + "index.json", "cacheDir": str(tmp_path / "cache"), "dataDir": str(tmp_path / "user-data")}
+    detected = api.request("library.detectLocalGame", {**payload, "path": str(rom)})
+    assert detected["ok"] and detected["data"]["platform"] == "nes"
+    assert "jsnes-nes" in [item["id"] for item in detected["data"]["consoles"]]
+    composed = api.request("sandbox.compose", {**payload, "localPath": str(rom), "consoleId": "jsnes-nes", "controllerId": "nes-pad"})
+    assert composed["ok"]
+    source = yaml.safe_load(composed["data"]["manifestText"])["services"]["nes"]["game"]["source"]
+    assert source["path"] == "./assets/local-table-tennis.nes" and source["sha256"] == sha(rom.read_bytes())
+    created = api.request("sandbox.createLocal", {**payload, "romPath": str(rom), "consoleId": "jsnes-nes",
+                           "controllerId": "nes-pad", "name": "Local ROM", "manifestText": composed["data"]["manifestText"]})
+    assert created["ok"]
+    manifest = Path(created["data"]["manifestPath"])
+    assert manifest.is_file() and (manifest.parent / "assets/local-table-tennis.nes").read_bytes() == rom.read_bytes()
+
+
+# ------------------------------------------------------- portable manifests
+
+def test_export_copies_local_files_and_runs_with_the_cli(sandboxes, tmp_path):
+    import os
+    import subprocess
+    import sys
+
+    project = sandboxes.create_from_template("02-nes-local-homebrew", "Portable")
+    exported = tmp_path / "elsewhere" / "gamecomposer.yml"
+    result = sandboxes.export_manifest(project["id"], str(exported))
+    assert Path(result["path"]).is_file()
+    assert "assets/table_tennis_v1.0.nes" in result["copiedFiles"]
+    assert (exported.parent / "assets/table_tennis_v1.0.nes").is_file()
+    assert (exported.parent / "image/Dockerfile").is_file()
+    env = {**os.environ, "PYTHONPATH": str(REPO)}
+    completed = subprocess.run([sys.executable, "-m", "gamecomposer.cli", "--file", str(exported), "config"],
+                               cwd=REPO, env=env, capture_output=True, text=True, timeout=60)
+    assert completed.returncode == 0, completed.stderr
+    assert "table_tennis_v1.0.nes" in completed.stdout
+
+
+def test_duplicate_copies_assets_and_renames_the_manifest(sandboxes):
+    project = sandboxes.create_from_template("02-nes-local-homebrew", "Original")
+    copy = sandboxes.duplicate(project["id"], "Second copy")
+    folder = Path(copy["path"])
+    assert copy["id"] == "second-copy" and copy["lastAction"] == "duplicated"
+    assert (folder / "assets/table_tennis_v1.0.nes").read_bytes() == (
+        Path(project["path"]) / "assets/table_tennis_v1.0.nes").read_bytes()
+    assert yaml.safe_load((folder / "gamecomposer.yml").read_text())["name"] == "second-copy"
+    assert (folder / "project.json").read_text().count("second-copy") >= 1
+
+
+def test_manifest_import_reports_missing_and_changed_local_files(tmp_path):
+    from gamecomposer.api import request
+
+    payload = b"rom-bytes"
+    document = yaml.safe_load((REPO / "tests/cli/gamecomposer.local.yml").read_text())
+    document["services"]["nes"]["game"]["source"]["sha256"] = sha(payload)
+    manifest = tmp_path / "portable" / "gamecomposer.yml"
+    manifest.parent.mkdir()
+    manifest.write_text(yaml.safe_dump(document, sort_keys=False))
+    imported = request("manifest.import", {"path": str(manifest)})
+    assert imported["ok"]
+    assert imported["data"]["missingFiles"] == [
+        {"path": "./image/jsnes.min.js", "sha256": None, "reason": "missing"},
+        {"path": "./green.nes", "sha256": sha(payload), "reason": "missing"},
+    ]
+    (manifest.parent / "image").mkdir()
+    (manifest.parent / "image/jsnes.min.js").write_bytes((REPO / "tests/cli/image/jsnes.min.js").read_bytes())
+    (manifest.parent / "green.nes").write_bytes(b"different")
+    changed = request("manifest.import", {"path": str(manifest)})
+    assert changed["data"]["missingFiles"] == [
+        {"path": "./green.nes", "sha256": sha(payload), "reason": "checksum"}]
+    (manifest.parent / "green.nes").write_bytes(payload)
+    assert request("manifest.import", {"path": str(manifest)})["data"]["missingFiles"] == []
+
+
+def test_import_from_url_without_a_base_dir_marks_every_path_source_missing(tmp_path, monkeypatch):
+    from gamecomposer import api
+
+    text = (REPO / "tests/cli/gamecomposer.local.yml").read_text()
+    monkeypatch.setattr(api, "urlopen", lambda url, timeout: __import__("io").BytesIO(text.encode()), raising=False)
+    imported = api.request("manifest.import", {"url": "https://example.test/gamecomposer.yml"})
+    assert imported["ok"]
+    assert {item["path"] for item in imported["data"]["missingFiles"]} == {"./image/jsnes.min.js", "./green.nes"}
+
+
+def test_create_from_parts_accepts_a_renamed_service_and_verifies_the_digest(tmp_path, net, registry, monkeypatch):
+    from gamecomposer import api
+    import gamecomposer.registry as reg_mod
+    original_init = reg_mod.Registry.__post_init__
+
+    def with_fake_net(self):
+        self.fetch = net
+        original_init(self)
+    monkeypatch.setattr(reg_mod.Registry, "__post_init__", with_fake_net)
+    rom = tmp_path / "renamed.nes"
+    rom.write_bytes((REPO / "templates/02-nes-local-homebrew/assets/table_tennis_v1.0.nes").read_bytes())
+    payload = {"registryUrl": BASE + "index.json", "cacheDir": str(tmp_path / "cache"), "dataDir": str(tmp_path / "data")}
+    composed = api.request("sandbox.compose", {**payload, "localPath": str(rom), "consoleId": "jsnes-nes",
+                                               "controllerId": "nes-pad", "name": "Renamed"})
+    assert composed["ok"]
+    document = yaml.safe_load(composed["data"]["manifestText"])
+    document["services"]["main"] = document["services"].pop("nes")
+    text = yaml.safe_dump(document, sort_keys=False)
+    created = api.request("sandbox.create", {**payload, "name": "Renamed", "consoleId": "jsnes-nes",
+                                             "gameId": "", "controllerId": "nes-pad", "manifestText": text})
+    assert not created["ok"]  # gameId is required for create_from_parts
+    created = api.request("sandbox.createLocal", {**payload, "romPath": str(rom), "consoleId": "jsnes-nes",
+                                                  "controllerId": "nes-pad", "name": "Renamed", "manifestText": text})
+    assert created["ok"], created
+    manifest = Path(created["data"]["manifestPath"])
+    saved = yaml.safe_load(manifest.read_text())
+    assert list(saved["services"]) == ["main"]
+    assert saved["services"]["main"]["game"]["source"]["sha256"] == sha(rom.read_bytes())
+    (manifest.parent / "assets/renamed.nes").write_bytes(b"tampered")
+    from gamecomposer.core import ManifestError, load
+    with pytest.raises(ManifestError, match="sha256 does not match"):
+        load(manifest)
+
+
+def test_detect_local_game_accepts_unknown_extensions(tmp_path, net, registry, monkeypatch):
+    from gamecomposer import api
+    import gamecomposer.registry as reg_mod
+    original_init = reg_mod.Registry.__post_init__
+
+    def with_fake_net(self):
+        self.fetch = net
+        original_init(self)
+    monkeypatch.setattr(reg_mod.Registry, "__post_init__", with_fake_net)
+    odd = tmp_path / "my-game.rom"
+    odd.write_bytes(b"anything")
+    payload = {"registryUrl": BASE + "index.json", "cacheDir": str(tmp_path / "cache"), "dataDir": str(tmp_path / "data")}
+    detected = api.request("library.detectLocalGame", {**payload, "path": str(odd)})
+    assert detected["ok"] and detected["data"]["platform"] is None
+    assert {item["id"] for item in detected["data"]["consoles"]} >= {"jsnes-nes"}
+    assert detected["data"]["controllers"]

@@ -14,6 +14,7 @@ const settingsSchema = require('../src/settings-schema.js');
 const wizard = require('../src/views/wizard.js');
 const html = require('../src/html.js');
 const registry = require('../src/views/registry.js');
+const settingsView = require('../src/views/settings.js');
 
 test('English and Spanish dictionaries have identical key sets and locale interpolation works', () => {
   assert.deepEqual(Object.keys(en).sort(), Object.keys(es).sort());
@@ -30,6 +31,15 @@ test('settings store loads defaults, saves, migrates v0, and resets groups', () 
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'gc-settings-')); const file=path.join(dir,'settings.json'); const store=createSettingsStore(file);
   assert.equal(store.load().version,1); store.save({...settingsSchema.defaults,language:'es'}); assert.equal(store.load().language,'es'); store.resetGroup('appearance'); assert.equal(store.load().appearance.theme,'system');
   fs.writeFileSync(file,JSON.stringify({version:0,language:'en'})); assert.equal(store.load().version,1); fs.rmSync(dir,{recursive:true,force:true});
+});
+test('settings renders all preference groups, keeps the menu-bar key, and escapes configured paths', () => {
+  const data={...settingsSchema.defaults,library:{dataFolder:'</script>'},showInMenuBar:true};
+  for (const group of settingsView.groups) assert.match(settingsView.render(data,key=>key,group),new RegExp(`data-group="${group}"`));
+  const menu=settingsView.render(data,key=>key,'menuBar');
+  assert.match(menu,/name="showInMenuBar"/); assert.match(menu,/checked/);
+  assert.match(settingsView.render(data,key=>key,'library'),/&lt;\/script&gt;/);
+  assert.match(settingsView.render(data,key=>key,'runtime'),/name="runtime\.pythonPath"/);
+  assert.match(settingsView.render(data,key=>key,'registry'),/name="registry\.offline"/);
 });
 test('HTML helpers and registry renderer escape user-provided values', () => {
   assert.equal(html.escapeHtml('<script>'), '&lt;script&gt;'); assert.match(registry.cards([{kind:'game',id:'x',name:'<img>'}]), /&lt;img&gt;/);

@@ -135,8 +135,14 @@ class Sandboxes:
 
     def create_from_parts(self, name: str, description: str = "", *, console_id: str, game_id: str,
                           controller_id: str, mapping: dict | None = None, overrides: dict | None = None,
-                          library: Library | None = None, start: bool = False) -> dict:
-        """Compose console + game + controller into a new sandbox."""
+                          library: Library | None = None, manifest_text: str | None = None, start: bool = False) -> dict:
+        """Compose console + game + controller into a new sandbox.
+
+        ``manifest_text`` is the wizard's edited manifest. The selected game's
+        path source must still point at ``./assets/<file>``; its verified
+        sha256 is written there, so the exported manifest is portable and
+        ``core.load`` checks the copy before the sandbox starts.
+        """
         library = library or Library(self.root)
         game = self._game(game_id, library)
         check = self.check_name(name)
@@ -144,8 +150,23 @@ class Sandboxes:
             raise SandboxError(check["error"])
         composed = compose(self.registry, name=check["slug"], console_id=console_id, game=game,
                            controller_id=controller_id, mapping=mapping)
-        document = deep_merge(composed["document"], overrides or {})
-        document["services"][composed["service"]]["game"]["source"]["sha256"] = game["sha256"]
+        if manifest_text:
+            checked = validate_text(manifest_text)
+            if not checked["ok"]:
+                raise SandboxError("manifest is not valid: " + "; ".join(
+                    f"{e['path']}: {e['message']}" for e in checked["errors"]))
+            document = checked["document"]
+        else:
+            document = composed["document"]
+        document = deep_merge(document, overrides or {})
+        expected = f"./assets/{game['fileName']}"
+        services = document.get("services") or {}
+        matches = [key for key, service in services.items()
+                   if isinstance(service, dict)
+                   and service.get("game", {}).get("source", {}).get("path") == expected]
+        if len(matches) != 1:
+            raise SandboxError(f"the manifest must keep exactly one game source at {expected}")
+        document["services"][matches[0]]["game"]["source"]["sha256"] = game["sha256"]
         text = _dump_yaml(document)
         checked = validate_text(text)
         if not checked["ok"]:
@@ -236,12 +257,32 @@ class Sandboxes:
         self._touch(project_id, "manifest saved", manifestSha256=manifest_sha256(text))
         return {"ok": True, "saved": True, "errors": []}
 
-    def export_manifest(self, project_id: str, destination: str) -> dict:
+    def export_manifest(self, project_id: str, destination: str, *, copy_files: bool = True) -> dict:
+        """Copy the manifest (and, by default, the local files it references) to ``destination``.
+
+        The exported folder runs as-is with ``gamecompose --file <destination> up``:
+        relative path sources and a local image build context travel with the yml.
+        """
         project = self.get(project_id)
+        source_dir = Path(project["path"])
         target = Path(destination).expanduser().resolve()
         target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(project["manifestPath"], target)
-        return {"path": str(target)}
+        document = parse_text((source_dir / MANIFEST).read_text(encoding="utf-8"))
+        copied: list[str] = []
+        if copy_files and target.parent != source_dir.resolve():
+            for relative in _referenced_paths(document):
+                source = source_dir / relative
+                if not source.exists():
+                    continue
+                destination_path = target.parent / relative
+                if source.is_dir():
+                    shutil.copytree(source, destination_path, dirs_exist_ok=True)
+                else:
+                    destination_path.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copyfile(source, destination_path)
+                copied.append(relative)
+        shutil.copyfile(source_dir / MANIFEST, target)
+        return {"path": str(target), "copiedFiles": copied}
 
     def duplicate(self, project_id: str, name: str, description: str = "") -> dict:
         source = self.get(project_id)
@@ -285,6 +326,20 @@ def _write(root: Path, relative: str, data: bytes) -> None:
     target = root / safe_relative(relative, "project file")
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_bytes(data)
+
+
+def _referenced_paths(document: dict) -> list[str]:
+    """Relative local paths a manifest needs beside it (game, emulator, build)."""
+    found: list[str] = []
+    for service in document.get("services", {}).values():
+        for component in ("emulator", "game"):
+            source = service.get(component, {}).get("source", {})
+            if isinstance(source, dict) and "path" in source:
+                found.append(source["path"][2:])
+        build = service.get("environment", {}).get("build")
+        if isinstance(build, str) and build.startswith("./"):
+            found.append(build[2:])
+    return list(dict.fromkeys(found))
 
 
 __all__ = ["Sandboxes", "SandboxError", "deep_merge", "slugify", "RegistryError"]

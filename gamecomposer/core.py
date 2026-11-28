@@ -88,7 +88,60 @@ def preflight_url_sources(document: dict) -> None:
         )
 
 
-preflight = preflight_url_sources
+def preflight_path_sources(document: dict, root: str | Path) -> None:
+    """Verify ``sha256`` on every local path source under ``root``.
+
+    Hashes the file on disk and raises :class:`ManifestError` on a mismatch or
+    a missing file, so ``load``/``up`` reject a tampered local game before any
+    network or runtime work. Path sources without ``sha256`` are allowed.
+    """
+    if not isinstance(document, dict):
+        raise ManifestError("manifest root must be a mapping")
+    root_path = Path(root).expanduser().resolve()
+    problems: list[str] = []
+    for label, source in _iter_path_sources(document):
+        digest = source.get("sha256")
+        if not digest:
+            continue
+        if not isinstance(digest, str) or not _SHA256_RE.fullmatch(digest):
+            problems.append(_problem(label + ".sha256", "expected exactly 64 hex characters"))
+            continue
+        value = source.get("path")
+        if not isinstance(value, str) or not value.startswith("./"):
+            problems.append(_problem(label + ".path", "'path' must be a './' project-relative string"))
+            continue
+        target = root_path / value[2:]
+        if not target.is_file():
+            problems.append(_problem(label + ".path", f"local file is missing: {value!r}"))
+            continue
+        actual = hashlib.sha256(target.read_bytes()).hexdigest()
+        if actual.lower() != digest.lower():
+            problems.append(_problem(label + ".sha256", "sha256 does not match the local file"))
+    if problems:
+        raise ManifestError("manifest path source preflight failed: " + "; ".join(problems))
+
+
+def _iter_path_sources(document: dict) -> Iterator[tuple[str, dict]]:
+    """Yield ``(manifest_path, source)`` for every local path source."""
+    services = document.get("services")
+    if isinstance(services, dict):
+        for name, service in services.items():
+            if not isinstance(service, dict):
+                continue
+            for component in _COMPONENTS:
+                holder = service.get(component)
+                if not isinstance(holder, dict):
+                    continue
+                source = holder.get("source")
+                if isinstance(source, dict) and "path" in source:
+                    yield f"services.{name}.{component}.source", source
+
+
+def preflight(document: dict, root: str | Path | None = None) -> None:
+    """Run URL-source preflight and, when ``root`` is given, local sha256 checks."""
+    preflight_url_sources(document)
+    if root is not None:
+        preflight_path_sources(document, root)
 
 
 def _yaml_load(text: str):

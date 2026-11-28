@@ -1,6 +1,28 @@
+// Library view: consoles, games (add file/folder, edit metadata, favorite),
+// controllers. Pure (UMD); every user/registry string is escaped; `t` localizes.
 (function (root, factory) { const value = factory(); if (typeof module === 'object' && module.exports) module.exports = value; else root.GCLibraryView = value; })(typeof window !== 'undefined' ? window : globalThis, function () {
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  function render(items, kind) { const list = items[kind] || []; if (!list.length) return `<section data-empty="${esc(kind)}"><p>Your ${esc(kind)} library is empty. Add one or browse the registry.</p></section>`; return list.map(item => `<article><h2>${esc(item.title || item.name)}</h2><p>${esc(item.consoleId || item.platform || '')}</p>${kind === 'games' ? `<button aria-pressed="${Boolean(item.favorite)}" data-favorite="${esc(item.id)}">${item.favorite ? '★' : '☆'}</button><button data-action="edit" data-id="${esc(item.id)}">Edit</button>` : ''}</article>`).join(''); }
-  function localGameInput() { return '<form data-action="add-local-game"><label>Game file or folder<input type="file"></label><label>Title<input name="title" required></label><label>Console<select name="consoleId" required></select></label><label>Cover<input name="cover" type="file" accept="image/*"></label><button>Add game</button></form>'; }
+
+  function render(items, kind, t = k => k) {
+    const list = (items && items[kind]) || [];
+    if (!list.length) return `<section data-empty="${esc(kind)}"><p>${esc(t('empty.library'))}</p></section>`;
+    return list.map(item => `<article data-id="${esc(item.id)}">
+  <h2>${esc(item.title || item.name)}</h2>
+  <p>${esc(item.consoleId || item.platform || '')}</p>
+  ${kind === 'games' ? `<button type="button" aria-pressed="${Boolean(item.favorite)}" data-favorite="${esc(item.id)}">${item.favorite ? '★' : '☆'}</button><button type="button" data-action="edit" data-id="${esc(item.id)}">${esc(t('library.edit'))}</button>` : ''}
+</article>`).join('');
+  }
+
+  // Adding a local game accepts ANY file or folder; console is a picker; cover optional.
+  function localGameInput(t = k => k) {
+    return `<form data-action="add-local-game">
+  <label>${esc(t('library.gameFile'))}<input type="file" name="file"></label>
+  <label>${esc(t('library.title'))}<input name="title" required></label>
+  <label>${esc(t('library.console'))}<select name="consoleId" required></select></label>
+  <label>${esc(t('library.cover'))}<input name="cover" type="file" accept="image/*"></label>
+  <button type="submit">${esc(t('library.addGame'))}</button>
+</form>`;
+  }
+
   return { render, localGameInput };
 });

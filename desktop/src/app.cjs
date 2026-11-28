@@ -3,6 +3,7 @@
 const path = require('node:path');
 const { app, BrowserWindow, dialog, ipcMain, shell, nativeImage } = require('electron');
 const { createDesktopHandlers } = require('./main.cjs');
+const { PRODUCT_NAME } = require('./product.js');
 
 const repositoryRoot = path.resolve(__dirname, '../..');
 const ICON_PATH = path.join(__dirname, '..', 'assets', 'brand', 'png', 'icon-512.png');
@@ -16,7 +17,7 @@ function boot(overrides = {}) {
       height: 800,
       minWidth: 640,
       minHeight: 560,
-      title: 'Game Composer',
+      title: PRODUCT_NAME,
       icon: ICON_PATH,
       backgroundColor: '#101411',
       webPreferences: {
