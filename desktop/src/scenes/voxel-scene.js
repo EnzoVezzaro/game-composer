@@ -163,6 +163,7 @@
     let height = Math.max(1, Math.floor(Number(options.height) || 400));
     let mesh = null;
     let selectionBox = null;
+    const SELECT_Y = -0.5;
     let planeGeometry = null;
     let planeMaterial = null;
     let observer = null;
@@ -247,14 +248,16 @@
       if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
 
       if (!selectionBox) {
+        // Selection is a filled lime base plate under the instance's pad
+        // (same solid-voxel language as the Studio island), not a wireframe.
         selectionBox = new THREE.Mesh(
-          new THREE.BoxGeometry(3.4, 3.4, 3.4),
-          new THREE.MeshBasicMaterial({ color: '#C2F04A', wireframe: true }),
+          new THREE.BoxGeometry(3.8, 0.3, 3.8),
+          new THREE.MeshLambertMaterial({ color: '#B8EC2C' }),
         );
         scene.add(selectionBox);
       }
       selectionBox.visible = Boolean(selectedPosition);
-      if (selectedPosition) selectionBox.position.set(selectedPosition.x, 0.5, selectedPosition.z);
+      if (selectedPosition) selectionBox.position.set(selectedPosition.x, SELECT_Y, selectedPosition.z);
     }
 
     function render() {
@@ -272,13 +275,13 @@
         animating = false;
         frameId = null;
         mesh.rotation.y = 0;
-        if (selectionBox) selectionBox.position.y = 0.5;
+        if (selectionBox) selectionBox.position.y = SELECT_Y;
         render();
         return;
       }
       const t = Number.isFinite(timestamp) ? timestamp : now();
       mesh.rotation.y = Math.sin(t / 3200) * 0.035; // one subtle idle turn, no constant spin
-      if (selectionBox && selectionBox.visible) selectionBox.position.y = 0.5 + Math.sin(t / 3200) * 0.04;
+      if (selectionBox && selectionBox.visible) selectionBox.position.y = SELECT_Y + Math.sin(t / 3200) * 0.04;
       render();
       frameId = requestFrame ? requestFrame(frame) : null;
     }
@@ -293,7 +296,7 @@
         if (frameId !== null && cancelFrame) cancelFrame(frameId);
         frameId = null;
         if (mesh) mesh.rotation.y = 0;
-        if (selectionBox) selectionBox.position.y = 0.5;
+        if (selectionBox) selectionBox.position.y = SELECT_Y;
         render();
       }
     }

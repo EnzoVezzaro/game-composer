@@ -454,9 +454,11 @@ code, pre, .mono { font-family: var(--mono); }
 .stage-canvas.voxel-unavailable { display: grid; place-items: center; padding: 20px; color: var(--muted); font: 400 13px/1.5 var(--mono); text-align: center; }
 .stage-legend { padding: 18px 20px; border-left: 1px solid var(--line); display: grid; gap: 10px; align-content: start; }
 .stage-legend h2 { font: 700 14px/1 var(--caps); letter-spacing: 0.05em; text-transform: uppercase; }
-.stage-legend dl { display: grid; grid-template-columns: repeat(3, auto); gap: 4px 14px; margin: 0; font: 400 13px/1.4 var(--mono); }
+/* Six columns = three label/value pairs per row, so a value never lands
+   beside the next state's label. */
+.stage-legend dl { display: grid; grid-template-columns: repeat(3, max-content minmax(3ch, 1fr)); gap: 4px 10px; margin: 0; font: 400 13px/1.4 var(--mono); }
 .stage-legend dt { color: var(--muted); }
-.stage-legend dd { margin: 0; font-weight: 500; color: var(--status-color, var(--ink)); }
+.stage-legend dd { margin: 0; font-weight: 600; text-align: left; color: var(--status-color, var(--ink)); }
 .stage-note { color: var(--muted); font-size: 13px; }
 .stage-keys { display: flex; gap: 12px; flex-wrap: wrap; }
 .stage-key { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
