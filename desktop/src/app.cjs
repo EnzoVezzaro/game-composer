@@ -40,7 +40,7 @@ function boot(overrides = {}) {
       const icon = nativeImage.createFromPath(ICON_PATH);
       if (!icon.isEmpty()) app.dock.setIcon(icon);
     }
-    handlers = createDesktopHandlers({ ipcMain, dialog, shell, repositoryRoot, ...overrides });
+    handlers = createDesktopHandlers({ ipcMain, dialog, shell, repositoryRoot, userDataPath: app.getPath('userData'), ...overrides });
     const window = createWindow();
     overrides.onWindow?.(window);
     app.on('activate', () => {

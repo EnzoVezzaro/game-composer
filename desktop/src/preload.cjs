@@ -39,4 +39,12 @@ contextBridge.exposeInMainWorld('gameComposerDesktop', Object.freeze({
   closeProject: (configPath) => ipcRenderer.invoke('project:close', String(configPath)),
   probeSandbox: (url) => ipcRenderer.invoke('sandbox:probe', String(url)),
   openSandboxUrl: (url) => ipcRenderer.invoke('sandbox:openUrl', String(url)),
+  registryRequest: (operation, payload = {}) => ipcRenderer.invoke('registry:request', { operation: String(operation), payload }),
+  getManifestSchema: () => ipcRenderer.invoke('manifest:schema'),
+  pickRom: () => ipcRenderer.invoke('file:pickRom'),
+  pickManifest: () => ipcRenderer.invoke('file:pickManifest'),
+  pickCover: () => ipcRenderer.invoke('file:pickCover'),
+  getSettings: () => ipcRenderer.invoke('settings:get'),
+  saveSettings: (value) => ipcRenderer.invoke('settings:save', value),
+  resetSettingsGroup: (group) => ipcRenderer.invoke('settings:resetGroup', String(group)),
 }));

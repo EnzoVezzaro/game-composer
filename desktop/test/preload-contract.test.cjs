@@ -94,8 +94,8 @@ test('every lifecycle request the UI sends through the real preload names a supp
 test('the preload exposes only the documented bridge functions', () => {
   const { api } = realBridge();
   assert.deepEqual(Object.keys(api).sort(), [
-    'cancelLifecycle', 'checkRuntime', 'closeProject', 'listSandboxes', 'listTemplates', 'openProject', 'openSandboxUrl', 'openTemplate',
-    'probeSandbox', 'restoreProject', 'runLifecycle',
+    'cancelLifecycle', 'checkRuntime', 'closeProject', 'getManifestSchema', 'getSettings', 'listSandboxes', 'listTemplates', 'openProject', 'openSandboxUrl', 'openTemplate',
+    'pickCover', 'pickManifest', 'pickRom', 'probeSandbox', 'registryRequest', 'resetSettingsGroup', 'restoreProject', 'runLifecycle', 'saveSettings',
   ]);
   assert.ok(Object.isFrozen(api));
 });
