@@ -1,5 +1,7 @@
 // IPC handlers for the desktop shell. Electron boot lives in app.cjs so this
 // module can be required by Node tests without starting a window.
+const crypto = require('node:crypto');
+const fs = require('node:fs');
 const path = require('node:path');
 const { createPythonApiTransport } = require('./python-api-bridge.cjs');
 const { locatePython } = require('./python-locator.cjs');
@@ -10,6 +12,14 @@ const DEFAULT_TIMEOUT_MS = 30_000;
 const UP_TIMEOUT_MS = 120_000;
 const PROBE_TIMEOUT_MS = 2_000;
 const LOOPBACK_HOSTS = new Set(['127.0.0.1', 'localhost', '[::1]']);
+const INSTANCE_ID = /^[a-z0-9]{1,16}$/;
+
+// Same id the Python runtime derives (sha256 of the resolved manifest path).
+function projectIdFor(configPath) {
+  let resolved = path.resolve(configPath);
+  try { resolved = fs.realpathSync(resolved); } catch { /* keep the resolved path */ }
+  return crypto.createHash('sha256').update(resolved, 'utf8').digest('hex').slice(0, 12);
+}
 
 // Electron IPC keeps only `message`, so the bridge code travels as a "[CODE] " prefix.
 function actionableError(error, operation = 'desktop operation') {
@@ -28,6 +38,12 @@ function actionableError(error, operation = 'desktop operation') {
 function typedResult(operation, output) {
   const text = String(output ?? '').trim();
   return Object.freeze({ operation, ok: true, output: text, lines: text ? text.split(/\r?\n/) : [] });
+}
+
+// `up --new` prints "instance: <id>" first.
+function newInstanceId(output) {
+  const match = /^instance: ([a-z0-9]{1,16})$/m.exec(String(output ?? ''));
+  return match ? match[1] : null;
 }
 
 function isLoopbackUrl(value) {
@@ -52,7 +68,10 @@ function createDesktopHandlers({
   sdkUrl = null,
 }) {
   if (!repositoryRoot) throw new TypeError('repositoryRoot is required.');
-  let project = null;
+  // Every project open in this window, by manifest path. Sandboxes are not
+  // stored here: the instance list is read from Kiri on every refresh.
+  const projects = new Map();
+  let knownManifests = new Set();
   let sdkPromise;
   let pythonPromise;
   const active = new Map();
@@ -88,8 +107,26 @@ function createDesktopHandlers({
     const source = await transport.invoke({ operation: 'config', configPath, projectDirectory: path.dirname(configPath), timeoutMs });
     const { parseConfig } = await loadSdk();
     const config = parseConfig(source, { sourceName: path.basename(configPath) });
-    project = { configPath, services: new Set(Object.keys(config?.services ?? {})) };
-    return { configPath, projectDirectory: path.dirname(configPath), config, origin };
+    const projectId = projectIdFor(configPath);
+    projects.set(configPath, { configPath, projectId, services: new Set(Object.keys(config?.services ?? {})) });
+    return { configPath, projectId, projectDirectory: path.dirname(configPath), config, origin };
+  }
+
+  function originFor(configPath) {
+    const template = listTemplates(repositoryRoot).find((entry) => path.resolve(entry.configPath) === path.resolve(configPath));
+    return template ? { kind: 'template', id: template.id, title: template.title } : { kind: 'file' };
+  }
+
+  function projectFor(request) {
+    const configPath = typeof request?.configPath === 'string' ? request.configPath : null;
+    if (configPath) {
+      const found = projects.get(configPath);
+      if (!found) throw new Error('That project is not open in this window. Open it from the Project view first.');
+      return found;
+    }
+    if (projects.size === 1) return [...projects.values()][0];
+    if (projects.size === 0) throw new Error('Open a valid gamecomposer.yml file first.');
+    throw new Error('Several projects are open; choose which project this action is for.');
   }
 
   ipcMain.handle('runtime:check', async (_event, request) => {
@@ -130,6 +167,37 @@ function createDesktopHandlers({
     }
   });
 
+  // Every Game Composer instance Kiri knows about (`gamecompose ls`), so the
+  // list survives an app restart. Manifest paths seen here may be restored.
+  ipcMain.handle('sandboxes:list', async () => {
+    try {
+      const transport = await transportFor(timeoutMs);
+      const raw = await transport.invoke({ operation: 'ls', configPath: '', projectDirectory: repositoryRoot, timeoutMs });
+      const records = JSON.parse(String(raw || '[]'));
+      if (!Array.isArray(records)) throw new Error('the instance list was not a JSON array');
+      knownManifests = new Set(records.map((record) => record && record.manifest).filter((value) => typeof value === 'string'));
+      return records;
+    } catch (error) {
+      throw actionableError(error?.cause ?? error, 'Listing sandboxes');
+    }
+  });
+
+  // Reopens a project whose manifest path came from the Kiri listing.
+  ipcMain.handle('project:restore', async (_event, configPath) => {
+    try {
+      if (typeof configPath !== 'string' || !knownManifests.has(configPath)) {
+        throw new Error('Only projects that own a listed sandbox can be reopened this way.');
+      }
+      if (!fs.existsSync(configPath)) throw new Error(`The manifest no longer exists: ${configPath}`);
+      return await loadProject(configPath, originFor(configPath));
+    } catch (error) {
+      throw actionableError(error, 'Reopening project');
+    }
+  });
+
+  // Closing a project only hides it here; its sandboxes keep running in Kiri.
+  ipcMain.handle('project:close', async (_event, configPath) => projects.delete(String(configPath)));
+
   ipcMain.handle('sandbox:probe', async (_event, url) => {
     if (!isLoopbackUrl(url) || typeof fetchImpl !== 'function') return { health: 'not checked' };
     try {
@@ -146,14 +214,34 @@ function createDesktopHandlers({
     return true;
   });
 
-  const requestKey = (event, operation, services) => `${event?.sender?.id ?? 'window'}:${operation}:${services.join(',')}`;
+  // One key per window + project + instance + operation + services, so
+  // requests for different sandboxes never cancel or replace each other.
+  const requestKey = (event, configPath, instance, operation, services) => [
+    event?.sender?.id ?? 'window', configPath, instance, operation, services.join(','),
+  ].join('\u0000');
 
-  // Cancels an in-flight request with the same operation and services from the same window.
+  function instanceFrom(request) {
+    if (request?.newInstance) return 'new';
+    const value = request?.instance;
+    if (value === undefined || value === null || value === '') return '1';
+    if (typeof value !== 'string' || !INSTANCE_ID.test(value)) {
+      throw new Error('Instance ids are 1-16 lowercase letters or digits.');
+    }
+    return value;
+  }
+
+  // Cancels the in-flight request for the same sandbox(es) and operation from the same window.
   ipcMain.handle('lifecycle:cancel', async (event, request) => {
     const operation = request?.operation;
     const services = Array.isArray(request?.services) ? request.services.filter((name) => typeof name === 'string') : [];
     if (!LIFECYCLE_OPERATIONS.includes(operation)) return false;
-    const controller = active.get(requestKey(event, operation, services));
+    let key;
+    try {
+      key = requestKey(event, projectFor(request).configPath, instanceFrom(request), operation, services);
+    } catch {
+      return false;
+    }
+    const controller = active.get(key);
     if (!controller) return false;
     controller.abort(new Error(`${operation} cancelled by the user. Press Refresh status to see the current state.`));
     return true;
@@ -169,13 +257,15 @@ function createDesktopHandlers({
     if (!LIFECYCLE_OPERATIONS.includes(operation)) {
       throw new Error(`Unsupported lifecycle operation: ${operation}. Choose up, status, logs, stop, or down.`);
     }
-    if (!project) throw new Error('Open a valid gamecomposer.yml file first.');
+    const project = projectFor(request);
+    const instance = instanceFrom(request);
+    if (instance === 'new' && operation !== 'up') throw new Error('A new instance can only be started with up.');
     const unknown = services.filter((name) => !project.services.has(name));
     if (unknown.length) throw new Error(`Unknown sandbox: ${unknown.join(', ')}. Choose one from the open manifest.`);
 
     const limitMs = operation === 'up' ? upTimeoutMs : timeoutMs;
     const controller = new AbortController();
-    const key = requestKey(event, operation, services);
+    const key = requestKey(event, project.configPath, instance, operation, services);
     active.get(key)?.abort();
     active.set(key, controller);
     const timer = setTimeout(() => controller.abort(new Error(`${operation} timed out after ${limitMs} ms`)), limitMs);
@@ -194,11 +284,12 @@ function createDesktopHandlers({
         timeoutMs: limitMs,
         signal: controller.signal,
         ...(services.length ? { services } : {}),
+        ...(instance === 'new' ? { newInstance: true } : instance !== '1' ? { instance } : {}),
       };
       report(operation, 'running');
       const output = await Promise.race([client[operation](options), aborted]);
       report(operation, 'done');
-      return typedResult(operation, output);
+      return { ...typedResult(operation, output), configPath: project.configPath, instance: newInstanceId(output) ?? instance };
     } catch (error) {
       if (controller.signal.aborted) throw controller.signal.reason ?? new Error('Operation cancelled.');
       throw actionableError(error?.cause ?? error, operation);
@@ -221,5 +312,6 @@ module.exports = {
   typedResult,
   actionableError,
   isLoopbackUrl,
+  projectIdFor,
   LIFECYCLE_OPERATIONS,
 };

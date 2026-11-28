@@ -1,5 +1,7 @@
-// Sandbox list model: rows built from the manifest, statuses only from real
-// status results. DOM-free so it runs in Node tests and in the renderer.
+// Sandbox list model. Rows come from the open manifests plus the instance list
+// read from Kiri (`gamecompose ls`), so what the app shows survives restarts.
+// A row is one service of one instance of one project, keyed
+// "<configPath>#<instance>#<service>". DOM-free: runs in Node tests and the renderer.
 (function defineSandboxModel(root, factory) {
   'use strict';
   const api = factory();
@@ -14,10 +16,12 @@
   });
   const OPERATIONS = Object.freeze(['up', 'status', 'logs', 'stop', 'down']);
   const MAX_LOG_CHARS = 20_000;
+  const DEFAULT_INSTANCE = '1';
+  const INSTANCE_ID = /^[a-z0-9]{1,16}$/;
 
-  // Container states reported by `kiri container inspect` (Docker API vocabulary).
+  // Container states reported by Kiri (Docker API vocabulary).
   const RUNTIME_STATES = Object.freeze({
-    running: ['running', 'Running; URL reported by the runtime'],
+    running: ['running', 'Running'],
     restarting: ['starting', 'Restarting'],
     created: ['stopped', 'Created, not started'],
     paused: ['stopped', 'Paused'],
@@ -90,11 +94,33 @@
     });
   }
 
-  function emptyRow(spec) {
-    return Object.freeze({
+  function rowKey(configPath, instance, service) {
+    return `${configPath}#${instance}#${service}`;
+  }
+
+  function groupKey(configPath, instance) {
+    return `${configPath}#${instance}`;
+  }
+
+  function instanceRank(id) {
+    return /^\d+$/.test(id) ? [0, Number(id), id] : [1, 0, id];
+  }
+
+  function compareInstances(a, b) {
+    const [x, y] = [instanceRank(a), instanceRank(b)];
+    return x[0] - y[0] || x[1] - y[1] || (x[2] < y[2] ? -1 : x[2] > y[2] ? 1 : 0);
+  }
+
+  function emptyRow(key, project, instance, spec) {
+    return {
+      key,
+      configPath: project.configPath,
+      instance,
+      service: spec.name,
       spec,
-      status: 'unknown',
-      detail: 'No status checked yet',
+      container: null,
+      status: 'stopped',
+      detail: 'Not created yet',
       url: null,
       health: 'not checked',
       pending: null,
@@ -103,63 +129,141 @@
       logs: '',
       logsError: null,
       error: null,
+    };
+  }
+
+  const EMPTY = Object.freeze({
+    projects: Object.freeze([]), groups: Object.freeze([]), order: Object.freeze([]),
+    rows: Object.freeze({}), others: Object.freeze([]), checkedAt: null,
+  });
+
+  function createSandboxState() {
+    return EMPTY;
+  }
+
+  // Keeps what only the app knows (pending action, logs, last action, health)
+  // and takes container state from the Kiri listing.
+  function carry(previous, fresh) {
+    if (!previous) return fresh;
+    const kept = {
+      pending: previous.pending,
+      lastAction: previous.lastAction,
+      lastActionAt: previous.lastActionAt,
+      logs: previous.logs,
+      logsError: previous.logsError,
+      error: fresh.status === 'running' ? null : previous.error,
+      health: fresh.status === 'running' && previous.url === fresh.url ? previous.health : 'not checked',
+    };
+    // While `up` is in flight a not-yet-running row stays "starting".
+    if (previous.pending === 'up' && fresh.status !== 'running') {
+      return { ...fresh, ...kept, status: 'starting', detail: 'Up requested' };
+    }
+    if (previous.status === 'error' && fresh.detail === 'Not created yet') {
+      return { ...fresh, ...kept, status: 'error', detail: previous.detail };
+    }
+    return { ...fresh, ...kept };
+  }
+
+  // projects: [{ configPath, projectId, config, origin }] in the order they were opened.
+  // records: instance records from `gamecompose ls --json` (see docs/instances.md).
+  function buildSandboxState(projects, records, previous = EMPTY, at = null) {
+    const prevRows = previous.rows || {};
+    const list = Array.isArray(records) ? records : [];
+    const claimed = new Set();
+    const groups = [];
+    const order = [];
+    const rows = {};
+    for (const project of projects) {
+      const services = project.config && typeof project.config.services === 'object' && project.config.services
+        ? project.config.services : {};
+      const mine = list.filter((record) => record.project === project.projectId
+        || (record.manifest && record.manifest === project.configPath));
+      mine.forEach((record) => claimed.add(record));
+      const ids = [...new Set(mine.map((record) => record.instance))].sort(compareInstances);
+      const placeholder = ids.length === 0;
+      if (placeholder) ids.push(DEFAULT_INSTANCE);
+      for (const instance of ids) {
+        const names = Object.keys(services);
+        for (const record of mine) {
+          if (record.instance === instance && !names.includes(record.service)) names.push(record.service);
+        }
+        const rowKeys = [];
+        for (const name of names) {
+          const key = rowKey(project.configPath, instance, name);
+          const record = mine.find((item) => item.instance === instance && item.service === name);
+          const fresh = emptyRow(key, project, instance, describeService(name, services[name]));
+          if (record) {
+            const mapped = mapRuntimeState(record.state);
+            Object.assign(fresh, {
+              container: record.container,
+              status: mapped.status,
+              detail: mapped.detail,
+              url: mapped.status === 'running' ? record.url : null,
+            });
+          }
+          rows[key] = Object.freeze(carry(prevRows[key], fresh));
+          rowKeys.push(key);
+          order.push(key);
+        }
+        groups.push(Object.freeze({
+          key: groupKey(project.configPath, instance),
+          configPath: project.configPath,
+          instance,
+          placeholder,
+          rowKeys: Object.freeze(rowKeys),
+        }));
+      }
+    }
+    const others = Object.freeze(list.filter((record) => !claimed.has(record)).map((record) => Object.freeze({ ...record })));
+    return Object.freeze({
+      projects: Object.freeze([...projects]),
+      groups: Object.freeze(groups),
+      order: Object.freeze(order),
+      rows: Object.freeze(rows),
+      others,
+      checkedAt: at ?? previous.checkedAt ?? null,
     });
   }
 
-  function createSandboxState(config) {
-    const services = config && typeof config.services === 'object' && config.services ? config.services : {};
-    const order = Object.keys(services);
-    const rows = Object.fromEntries(order.map((name) => [name, emptyRow(describeService(name, services[name]))]));
-    return Object.freeze({ order: Object.freeze(order), rows: Object.freeze(rows), checkedAt: null });
-  }
-
-  function patchRows(state, names, patch) {
+  function patchRows(state, keys, patch) {
     const rows = { ...state.rows };
-    for (const name of names) {
-      if (!rows[name]) continue;
-      const current = rows[name];
-      rows[name] = Object.freeze({ ...current, ...(typeof patch === 'function' ? patch(current, name) : patch) });
+    for (const key of keys) {
+      if (!rows[key]) continue;
+      const current = rows[key];
+      rows[key] = Object.freeze({ ...current, ...(typeof patch === 'function' ? patch(current) : patch) });
     }
     return Object.freeze({ ...state, rows: Object.freeze(rows) });
   }
 
-  function targets(state, names) {
-    return Array.isArray(names) && names.length ? names.filter((name) => state.rows[name]) : [...state.order];
-  }
-
-  function applyStatus(state, output, at) {
-    const parsed = parseStatusOutput(output);
-    const next = patchRows(state, Object.keys(parsed), (row, name) => {
-      const mapped = mapRuntimeState(parsed[name].state);
-      return {
-        status: mapped.status,
-        detail: mapped.detail,
-        url: mapped.status === 'running' ? parsed[name].url : null,
-        health: mapped.status === 'running' ? row.health : 'not checked',
-        error: null,
-      };
-    });
-    return Object.freeze({ ...next, checkedAt: at });
+  function targets(state, keys) {
+    return (Array.isArray(keys) ? keys : []).filter((key) => state.rows[key]);
   }
 
   function reduceSuccess(state, event) {
-    const names = targets(state, event.names);
+    const keys = targets(state, event.keys);
     const done = { pending: null, lastAction: event.operation, lastActionAt: event.at };
-    if (event.operation === 'status') return applyStatus(patchRows(state, names, { pending: null }), event.output, event.at);
     if (event.operation === 'logs') {
       const logs = parseLogsOutput(event.output);
-      const unchanged = names.every((name) => (logs[name] ?? state.rows[name].logs) === state.rows[name].logs && !state.rows[name].logsError);
+      const tail = (row) => (logs[row.service] ?? row.logs).slice(-MAX_LOG_CHARS);
+      const unchanged = keys.every((key) => tail(state.rows[key]) === state.rows[key].logs && !state.rows[key].logsError);
       if (event.quiet && unchanged) return state;
-      return patchRows(state, names, (row, name) => ({
-        ...(event.quiet ? {} : done), logs: (logs[name] ?? row.logs).slice(-MAX_LOG_CHARS), logsError: null,
-      }));
+      return patchRows(state, keys, (row) => ({ ...(event.quiet ? {} : done), logs: tail(row), logsError: null }));
+    }
+    if (event.operation === 'status') {
+      const parsed = parseStatusOutput(event.output);
+      return patchRows(state, keys, (row) => {
+        const entry = parsed[row.service];
+        if (!entry) return { pending: null };
+        const mapped = mapRuntimeState(entry.state);
+        return { pending: null, status: mapped.status, detail: mapped.detail, url: mapped.status === 'running' ? entry.url : null, error: null };
+      });
     }
     if (event.operation === 'up') {
-      // `up` returning is not proof of a running sandbox; a status check decides.
-      return patchRows(state, names, { ...done, status: 'starting', detail: 'Up finished; waiting for a status check', error: null });
+      // `up` returning is not proof of a running sandbox; the Kiri listing decides.
+      return patchRows(state, keys, { ...done, status: 'starting', detail: 'Up finished; checking Kiri', error: null });
     }
     const removed = event.operation === 'down';
-    return patchRows(state, names, {
+    return patchRows(state, keys, {
       ...done,
       status: 'stopped',
       detail: removed ? 'Removed; saves and user data kept' : 'Stopped',
@@ -170,31 +274,32 @@
   }
 
   function reduceFailure(state, event) {
-    const names = targets(state, event.names);
+    const keys = targets(state, event.keys);
     const base = { pending: null, lastAction: event.operation, lastActionAt: event.at };
-    if (event.operation === 'logs') return patchRows(state, names, { ...(event.quiet ? {} : base), logsError: event.error });
+    if (event.operation === 'logs') return patchRows(state, keys, { ...(event.quiet ? {} : base), logsError: event.error });
     if (event.operation === 'status' || (event.error && event.error.cancelled)) {
-      const detail = event.error && event.error.cancelled ? `${event.operation} cancelled; status not checked` : 'Status unavailable';
-      return patchRows(state, names, { ...base, status: 'unknown', detail, url: null, error: event.error });
+      const detail = event.error && event.error.cancelled ? `${event.operation} cancelled; press Refresh status` : 'Status unavailable';
+      return patchRows(state, keys, { ...base, status: 'unknown', detail, url: null, error: event.error });
     }
-    return patchRows(state, names, { ...base, status: 'error', detail: `${event.operation} failed`, url: null, error: event.error });
+    return patchRows(state, keys, { ...base, status: 'error', detail: `${event.operation} failed`, url: null, error: event.error });
   }
 
   function reduceSandboxes(state, event) {
     switch (event.type) {
+      case 'listing':
+        return buildSandboxState(event.projects, event.records, state, event.at);
       case 'action-start': {
         if (!OPERATIONS.includes(event.operation)) return state;
-        const names = targets(state, event.names);
         const patch = { pending: event.operation };
         if (event.operation === 'up') Object.assign(patch, { status: 'starting', detail: 'Up requested', error: null });
-        return patchRows(state, names, patch);
+        return patchRows(state, targets(state, event.keys), patch);
       }
       case 'action-success':
         return reduceSuccess(state, event);
       case 'action-failure':
         return reduceFailure(state, event);
       case 'health':
-        return patchRows(state, [event.name], (row) => (row.status === 'running' ? { health: event.health } : {}));
+        return patchRows(state, [event.key], (row) => (row.status === 'running' ? { health: event.health } : {}));
       default:
         return state;
     }
@@ -202,7 +307,7 @@
 
   function summarize(state) {
     const counts = Object.fromEntries(STATUSES.map((status) => [status, 0]));
-    for (const name of state.order) counts[state.rows[name].status] += 1;
+    for (const key of state.order) counts[state.rows[key].status] += 1;
     return Object.freeze({ total: state.order.length, ...counts });
   }
 
@@ -211,13 +316,18 @@
     return `${cpu} · ${spec.memory ?? '—'}`;
   }
 
-  function isBusy(state) {
-    return state.order.some((name) => state.rows[name].pending);
+  function isBusy(state, keys = state.order) {
+    return keys.some((key) => state.rows[key] && state.rows[key].pending);
+  }
+
+  function groupFor(state, key) {
+    return state.groups.find((group) => group.rowKeys.includes(key)) || null;
   }
 
   return Object.freeze({
-    STATUSES, STATUS_LABELS, OPERATIONS, RUNTIME_STATES,
+    STATUSES, STATUS_LABELS, OPERATIONS, RUNTIME_STATES, DEFAULT_INSTANCE, INSTANCE_ID,
     mapRuntimeState, parseStatusOutput, parseLogsOutput, describeService,
-    createSandboxState, reduceSandboxes, summarize, resourcesLabel, isBusy,
+    rowKey, groupKey, compareInstances,
+    createSandboxState, buildSandboxState, reduceSandboxes, summarize, resourcesLabel, isBusy, groupFor,
   });
 }));

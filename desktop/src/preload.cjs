@@ -1,10 +1,19 @@
 const { contextBridge, ipcRenderer } = require('electron');
 
+// Which project and instance a request is for; only plain strings/booleans cross IPC.
+function target(request) {
+  const out = {};
+  if (typeof request.configPath === 'string') out.configPath = request.configPath;
+  if (typeof request.instance === 'string') out.instance = request.instance;
+  if (request.newInstance === true) out.newInstance = true;
+  return out;
+}
+
 function runLifecycle(options) {
   const request = typeof options === 'string' ? { operation: options } : (options || {});
   const { operation, onPhase } = request;
   const services = Array.isArray(request.services) ? request.services.filter((name) => typeof name === 'string') : [];
-  const payload = { operation, services, phases: typeof onPhase === 'function' };
+  const payload = { operation, services, phases: typeof onPhase === 'function', ...target(request) };
   if (typeof onPhase !== 'function') return ipcRenderer.invoke('lifecycle:run', payload);
   const listener = (_event, event) => {
     if (event && typeof event.phase === 'string') onPhase(event.phase, event.detail);
@@ -23,7 +32,11 @@ contextBridge.exposeInMainWorld('gameComposerDesktop', Object.freeze({
   cancelLifecycle: (options) => ipcRenderer.invoke('lifecycle:cancel', {
     operation: options?.operation,
     services: Array.isArray(options?.services) ? options.services.filter((name) => typeof name === 'string') : [],
+    ...target(options || {}),
   }),
+  listSandboxes: () => ipcRenderer.invoke('sandboxes:list'),
+  restoreProject: (configPath) => ipcRenderer.invoke('project:restore', String(configPath)),
+  closeProject: (configPath) => ipcRenderer.invoke('project:close', String(configPath)),
   probeSandbox: (url) => ipcRenderer.invoke('sandbox:probe', String(url)),
   openSandboxUrl: (url) => ipcRenderer.invoke('sandbox:openUrl', String(url)),
 }));

@@ -17,9 +17,10 @@ function realBridge() {
   const ipcMain = { handle: (name, callback) => handlers.set(name, callback) };
   const transportFactory = () => ({
     invoke: async (request) => {
-      sent.push({ operation: request.operation, services: request.services ?? [] });
+      sent.push({ operation: request.operation, services: request.services ?? [], newInstance: request.newInstance });
       if (request.operation === 'config') return JSON.stringify({ name: 'console-duo', services: { nes: {}, snes: {} } });
       if (request.operation === 'status') return 'nes: absent\nsnes: absent';
+      if (request.operation === 'ls') return '[]';
       return `${request.operation}: ok`;
     },
   });
@@ -60,20 +61,30 @@ test('every lifecycle request the UI sends through the real preload names a supp
   await el('template-list').querySelector('[data-id="10-console-duo"]').click();
   await settle();
   const rows = el('sandbox-rows');
-  for (const key of ['nes:up', 'nes:stop', 'nes:logs', 'snes:down']) {
-    await rows.querySelector(`[data-focus-key="${key}"]`).click();
+  const project = invoked.find((call) => call.channel === 'project:openTemplate');
+  assert.ok(project, 'template opened through the preload');
+  const configPath = path.join(ROOT, 'templates', '10-console-duo', 'gamecomposer.yml');
+  for (const key of ['nes|up', 'nes|stop', 'nes|logs', 'snes|down']) {
+    const [service, action] = key.split('|');
+    await rows.querySelector(`[data-focus-key="${configPath}#1#${service}|${action}"]`).click();
     await settle();
   }
+  await rows.querySelector(`[data-focus-key="${configPath}|new"]`).click();
+  await settle();
   for (const id of ['refresh-status', 'up-all', 'stop-all', 'down-all', 'refresh-logs']) {
     await el(id).click();
     await settle();
   }
   const runs = invoked.filter((call) => call.channel === 'lifecycle:run');
-  assert.ok(runs.length >= 10, `expected at least 10 lifecycle requests, saw ${runs.length}`);
+  assert.ok(runs.length >= 8, `expected at least 8 lifecycle requests, saw ${runs.length}`);
   for (const { payload } of runs) {
     assert.ok(LIFECYCLE_OPERATIONS.includes(payload.operation), `unsupported operation: ${payload.operation}`);
     assert.ok(Array.isArray(payload.services));
+    assert.equal(payload.configPath, configPath, 'every request names its project');
+    assert.ok(payload.instance === '1' || payload.newInstance === true, 'every request names its instance');
   }
+  assert.ok(invoked.some((call) => call.channel === 'sandboxes:list'), 'Refresh status reads the Kiri list');
+  assert.ok(sent.some((call) => call.operation === 'up' && call.newInstance === true), 'New instance reached the transport');
   assert.equal(el('sandbox-error').hidden, true, 'no request was rejected by main.cjs');
   const nesStop = sent.find((call) => call.operation === 'stop' && call.services.join() === 'nes');
   assert.ok(nesStop, 'row Stop reached the transport with its service name');
@@ -83,7 +94,8 @@ test('every lifecycle request the UI sends through the real preload names a supp
 test('the preload exposes only the documented bridge functions', () => {
   const { api } = realBridge();
   assert.deepEqual(Object.keys(api).sort(), [
-    'cancelLifecycle', 'checkRuntime', 'listTemplates', 'openProject', 'openSandboxUrl', 'openTemplate', 'probeSandbox', 'runLifecycle',
+    'cancelLifecycle', 'checkRuntime', 'closeProject', 'listSandboxes', 'listTemplates', 'openProject', 'openSandboxUrl', 'openTemplate',
+    'probeSandbox', 'restoreProject', 'runLifecycle',
   ]);
   assert.ok(Object.isFrozen(api));
 });
