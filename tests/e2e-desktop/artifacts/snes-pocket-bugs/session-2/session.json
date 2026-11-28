@@ -1,0 +1,273 @@
+{
+  "session": 2,
+  "startedAt": "2026-11-28T15:34:59.013Z",
+  "container": "gc-fb63f5655c2f-snes",
+  "steps": [
+    {
+      "step": "click \"Open file…\" (dialog answered with examples/snes/gamecomposer.yml)",
+      "at": "2026-11-28T15:34:59.952Z"
+    },
+    {
+      "step": "sandboxes view shows the service row",
+      "at": "2026-11-28T15:35:00.161Z"
+    },
+    {
+      "step": "click \"Up snes\"",
+      "at": "2026-11-28T15:35:00.342Z"
+    },
+    {
+      "step": "click the player link in the sandbox row",
+      "at": "2026-11-28T15:35:05.073Z"
+    },
+    {
+      "step": "click EmulatorJS \"START GAME\"",
+      "at": "2026-11-28T15:35:05.477Z"
+    },
+    {
+      "step": "click \"Down snes\"",
+      "at": "2026-11-28T15:35:29.623Z"
+    }
+  ],
+  "appScreenshots": [
+    {
+      "name": "01-project-view",
+      "file": "tests/e2e-desktop/artifacts/snes-pocket-bugs/session-2/app-01-project-view.png",
+      "at": "2026-11-28T15:34:59.946Z"
+    },
+    {
+      "name": "02-running",
+      "file": "tests/e2e-desktop/artifacts/snes-pocket-bugs/session-2/app-02-running.png",
+      "at": "2026-11-28T15:35:05.008Z"
+    },
+    {
+      "name": "03-after-down",
+      "file": "tests/e2e-desktop/artifacts/snes-pocket-bugs/session-2/app-03-after-down.png",
+      "at": "2026-11-28T15:35:32.569Z"
+    }
+  ],
+  "frames": [
+    {
+      "name": "10-idle-start",
+      "file": "tests/e2e-desktop/artifacts/snes-pocket-bugs/session-2/10-idle-start.png",
+      "at": "2026-11-28T15:35:10.493Z",
+      "frameNum": 249,
+      "sha256": "fbe462ff3c326ad1b0f89830505fc237ab70dd954cee1bd5ad315a4e2c0c423b",
+      "bytes": 28553,
+      "width": 1856,
+      "height": 930,
+      "distinctColours": 14,
+      "dominantColourShare": 0.387,
+      "significantColours": 14
+    },
+    {
+      "name": "11-idle-end",
+      "file": "tests/e2e-desktop/artifacts/snes-pocket-bugs/session-2/11-idle-end.png",
+      "at": "2026-11-28T15:35:17.694Z",
+      "frameNum": 681,
+      "sha256": "fbe462ff3c326ad1b0f89830505fc237ab70dd954cee1bd5ad315a4e2c0c423b",
+      "bytes": 28553,
+      "width": 1856,
+      "height": 930,
+      "distinctColours": 14,
+      "dominantColourShare": 0.387,
+      "significantColours": 14
+    },
+    {
+      "name": "20-before-input",
+      "file": "tests/e2e-desktop/artifacts/snes-pocket-bugs/session-2/20-before-input.png",
+      "at": "2026-11-28T15:35:17.869Z",
+      "frameNum": 692,
+      "sha256": "fbe462ff3c326ad1b0f89830505fc237ab70dd954cee1bd5ad315a4e2c0c423b",
+      "bytes": 28553,
+      "width": 1856,
+      "height": 930,
+      "distinctColours": 14,
+      "dominantColourShare": 0.387,
+      "significantColours": 14
+    },
+    {
+      "name": "21-after-input",
+      "file": "tests/e2e-desktop/artifacts/snes-pocket-bugs/session-2/21-after-input.png",
+      "at": "2026-11-28T15:35:25.050Z",
+      "frameNum": 1123,
+      "sha256": "66ddfcb784b47d54c3b22afb8d2bd4502193e2a07962cdaab512067372e8d90f",
+      "bytes": 7637,
+      "width": 1856,
+      "height": 930,
+      "distinctColours": 2,
+      "dominantColourShare": 0.9978,
+      "significantColours": 2
+    },
+    {
+      "name": "22-after-input-settled",
+      "file": "tests/e2e-desktop/artifacts/snes-pocket-bugs/session-2/22-after-input-settled.png",
+      "at": "2026-11-28T15:35:29.240Z",
+      "frameNum": 1374,
+      "sha256": "66ddfcb784b47d54c3b22afb8d2bd4502193e2a07962cdaab512067372e8d90f",
+      "bytes": 7637,
+      "width": 1856,
+      "height": 930,
+      "distinctColours": 2,
+      "dominantColourShare": 0.9978,
+      "significantColours": 2
+    }
+  ],
+  "inputs": [
+    {
+      "control": "start",
+      "key": "Enter",
+      "holdMs": 150,
+      "at": "2026-11-28T15:35:18.024Z",
+      "frameNumBefore": 692
+    },
+    {
+      "control": "a",
+      "key": "z",
+      "holdMs": 150,
+      "at": "2026-11-28T15:35:19.683Z",
+      "frameNumBefore": 791
+    },
+    {
+      "control": "dpad.up",
+      "key": "ArrowUp",
+      "holdMs": 1500,
+      "at": "2026-11-28T15:35:22.390Z",
+      "frameNumBefore": 873
+    },
+    {
+      "control": "dpad.right",
+      "key": "ArrowRight",
+      "holdMs": 1000,
+      "at": "2026-11-28T15:35:23.407Z",
+      "frameNumBefore": 963
+    }
+  ],
+  "consoleErrors": [],
+  "containerAbsentBefore": true,
+  "app": {
+    "name": "game-composer-desktop-shell",
+    "version": "0.1.0",
+    "electron": "38.8.6",
+    "chrome": "140.0.7339.249"
+  },
+  "runtimeChip": "Python 3.12.9 · GAMECOMPOSER_PYTHON",
+  "launchClickedAt": "2026-11-28T15:35:00.342Z",
+  "uiRunningAt": "2026-11-28T15:35:02.380Z",
+  "ui": {
+    "status": "Running",
+    "url": "127.0.0.1:57713/",
+    "health": "responding",
+    "notice": "Status finished for snes at 10:35:01."
+  },
+  "kiri": {
+    "name": "gc-fb63f5655c2f-snes",
+    "id": "03798e470832ca81f8085aa4f65d242574920502923ef14828146996905aafc1",
+    "state": "running",
+    "startedAt": "2026-11-28T15:35:00.528463000Z",
+    "imageTag": "gamecomposer-fb63f5655c2f-snes:local",
+    "imageId": "sha256:55b0fc28c67c7d388f12842802a9c646d5589975a2c918364ee97d84559ef618",
+    "imageRepoDigests": [],
+    "ports": {
+      "8080/tcp": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "57713"
+        }
+      ]
+    }
+  },
+  "kiriPs": "gc-fb63f5655c2f-snes\tUp 4 seconds\t127.0.0.1:57713->8080/tcp",
+  "freshStart": true,
+  "playerResources": [
+    "http://127.0.0.1:57713/emulator.js",
+    "https://cdn.emulatorjs.org/4.2.3/data/emulator.min.js",
+    "https://cdn.emulatorjs.org/4.2.3/data/emulator.min.css",
+    "https://cdn.emulatorjs.org/4.2.3/data/localization/en-US.json",
+    "https://cdn.emulatorjs.org/stable/data/version.json",
+    "https://cdn.emulatorjs.org/4.2.3/data/cores/reports/snes9x.json",
+    "https://cdn.emulatorjs.org/4.2.3/data/cores/snes9x-legacy-wasm.data",
+    "https://cdn.emulatorjs.org/4.2.3/data/compression/extract7z.js",
+    "blob:http://127.0.0.1:57713/7259dcad-09d5-4c7d-a763-b6bc47ba2802",
+    "blob:http://127.0.0.1:57713/afe90b66-9250-490e-87b8-c54ff46f4e8b",
+    "blob:http://127.0.0.1:57713/b6efae18-8339-4554-b47a-485ea5b495a8",
+    "http://127.0.0.1:57713/rom"
+  ],
+  "openedUrls": [
+    {
+      "url": "http://127.0.0.1:57713/",
+      "at": "2026-11-28T15:35:05.114Z"
+    }
+  ],
+  "playerUrl": "http://127.0.0.1:57713/",
+  "startClicks": [
+    {
+      "attempt": 1,
+      "at": "2026-11-28T15:35:05.505Z"
+    }
+  ],
+  "playerState": {
+    "started": true,
+    "paused": false,
+    "failedToStart": false,
+    "core": "snes9x",
+    "gameUrl": "/rom",
+    "frameNum": 240,
+    "keyMap": {
+      "3": "enter",
+      "4": "up arrow",
+      "5": "down arrow",
+      "6": "left arrow",
+      "7": "right arrow",
+      "8": "z"
+    }
+  },
+  "inputElapsedMs": 7002,
+  "playerStateAfter": {
+    "started": true,
+    "paused": false,
+    "failedToStart": false,
+    "core": "snes9x",
+    "gameUrl": "/rom",
+    "frameNum": 1374,
+    "keyMap": {
+      "3": "enter",
+      "4": "up arrow",
+      "5": "down arrow",
+      "6": "left arrow",
+      "7": "right arrow",
+      "8": "z"
+    }
+  },
+  "analysis": {
+    "verdict": "FAIL",
+    "reason": "frame is blank, near-blank or 2-colour",
+    "idleDiff": {
+      "comparable": true,
+      "changedPixels": 0,
+      "changedShare": 0
+    },
+    "inputDiff": {
+      "comparable": true,
+      "changedPixels": 1142988,
+      "changedShare": 0.66219
+    },
+    "inputSettledDiff": {
+      "comparable": true,
+      "changedPixels": 1142988,
+      "changedShare": 0.66219
+    },
+    "recognisableFrame": false,
+    "counterAdvanced": true,
+    "correlated": true,
+    "authenticity": {
+      "ok": true,
+      "romRequested": true,
+      "coreLoaded": true,
+      "reason": "snes9x core loaded and /rom fetched"
+    }
+  },
+  "kiriLogs": "",
+  "uiAfterDown": "Stopped",
+  "containerAbsentAfter": true,
+  "endedAt": "2026-11-28T15:35:32.866Z"
+}
