@@ -1,0 +1,7 @@
+(function (root, factory) { const value = factory(); if (typeof module === 'object' && module.exports) module.exports = value; else root.GCi18nEs = value; })(typeof window !== 'undefined' ? window : globalThis, function () { return Object.freeze({
+  'nav.registry':'Catálogo','nav.consoles':'Consolas','nav.games':'Juegos','nav.controllers':'Mandos','nav.sandboxes':'Entornos','nav.settings':'Ajustes',
+  'wizard.source':'Origen','wizard.details':'Nombre y descripción','wizard.configure':'Configurar','wizard.manifest':'Manifiesto','wizard.review':'Revisar y crear','action.back':'Atrás','action.next':'Continuar','action.create':'Crear','action.cancel':'Cancelar',
+  'empty.registry':'No hay resultados. Cambia la búsqueda o los filtros.','empty.library':'Tu biblioteca está vacía. Añade un juego o explora el catálogo.','empty.sandboxes':'Aún no hay entornos. Empieza con una plantilla o tu biblioteca.',
+  'settings.appearance':'Apariencia','settings.language':'Idioma','settings.runtime':'Entorno de ejecución','settings.registry':'Catálogo','settings.library':'Biblioteca','settings.sandboxes':'Entornos','settings.controllers':'Mandos','settings.menuBar':'Barra de menú','settings.about':'Actualizaciones y acerca de',
+  'field.required':'Obligatorio','field.advanced':'Avanzado','status.valid':'Manifiesto válido','status.invalid':'El manifiesto tiene errores','notice.missingFile':'Archivo necesario en otro equipo: {path}'
+}); });

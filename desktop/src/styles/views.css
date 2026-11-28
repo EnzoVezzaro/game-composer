@@ -1,0 +1,6 @@
+.registry-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space)}
+.registry-grid article,.library-list article{background:var(--surface-muted);border:1px solid var(--border);border-radius:var(--radius);padding:var(--space)}
+.wizard-steps{display:flex;gap:var(--space);border-bottom:1px solid var(--border);padding:12px 0}
+.wizard-steps [aria-current="step"]{color:var(--accent);font-weight:700}
+.summary{display:flex;gap:12px;padding:12px;background:var(--surface-muted)}
+.controller-layout svg{max-width:100%;height:auto}

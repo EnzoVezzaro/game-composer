@@ -18,7 +18,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable
 
-from .core import ManifestError, load
+from .core import ManifestError, load, parse_text
 from .library import Library, game_source
 from .preview import compose, manifest_sha256, validate_text
 from .registry import Registry, RegistryError, data_dir, safe_relative
@@ -145,6 +145,7 @@ class Sandboxes:
         composed = compose(self.registry, name=check["slug"], console_id=console_id, game=game,
                            controller_id=controller_id, mapping=mapping)
         document = deep_merge(composed["document"], overrides or {})
+        document["services"][composed["service"]]["game"]["source"]["sha256"] = game["sha256"]
         text = _dump_yaml(document)
         checked = validate_text(text)
         if not checked["ok"]:
@@ -234,6 +235,44 @@ class Sandboxes:
         os.replace(candidate, manifest)
         self._touch(project_id, "manifest saved", manifestSha256=manifest_sha256(text))
         return {"ok": True, "saved": True, "errors": []}
+
+    def export_manifest(self, project_id: str, destination: str) -> dict:
+        project = self.get(project_id)
+        target = Path(destination).expanduser().resolve()
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(project["manifestPath"], target)
+        return {"path": str(target)}
+
+    def duplicate(self, project_id: str, name: str, description: str = "") -> dict:
+        source = self.get(project_id)
+        check = self.check_name(name)
+        if not check["ok"]:
+            raise SandboxError(check["error"])
+        description = (description or "").strip()
+        if len(description) > 500:
+            raise SandboxError("Description must be 500 characters or fewer.")
+        final = self.projects_dir / check["slug"]
+        if final.exists():
+            raise SandboxError(f"A sandbox named {name.strip()!r} already exists.")
+        shutil.copytree(source["path"], final)
+        try:
+            manifest = final / MANIFEST
+            document = parse_text(manifest.read_text(encoding="utf-8"))
+            document["name"] = check["slug"]
+            text = _dump_yaml(document)
+            if not validate_text(text)["ok"]:
+                raise SandboxError("manifest is not valid")
+            manifest.write_text(text, encoding="utf-8")
+            meta_path = final / PROJECT_FILE
+            meta = json.loads(meta_path.read_text(encoding="utf-8"))
+            meta.update(name=name.strip(), description=description, slug=check["slug"],
+                        createdAt=int(time.time()), lastAction="duplicated",
+                        manifestSha256=manifest_sha256(text))
+            meta_path.write_text(json.dumps(meta, indent=2), encoding="utf-8")
+        except BaseException:
+            shutil.rmtree(final, ignore_errors=True)
+            raise
+        return self.get(check["slug"])
 
     def _touch(self, project_id: str, action: str, **fields) -> None:
         meta_path = self.projects_dir / project_id / PROJECT_FILE

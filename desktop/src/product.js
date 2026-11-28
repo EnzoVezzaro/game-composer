@@ -1,0 +1,1 @@
+(function (root, factory) { const value = factory(); if (typeof module === 'object' && module.exports) module.exports = value; else root.GCProduct = value; })(typeof window !== 'undefined' ? window : globalThis, function () { return Object.freeze({ PRODUCT_NAME: 'Game Composer' }); });

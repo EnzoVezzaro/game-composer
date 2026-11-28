@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import hashlib
 import re
 from pathlib import Path, PurePosixPath
 from urllib.parse import urlparse
@@ -141,6 +142,10 @@ def _normalize_source(source: dict, root: Path, label: str, *, directory: bool =
             root, source["path"], f"{label}.path", must_exist=True,
             directory=directory if label.endswith("environment.build") else None,
         )
+        if source.get("sha256"):
+            digest = hashlib.sha256((root / source["path"][2:]).read_bytes()).hexdigest()
+            if digest.lower() != source["sha256"].lower():
+                raise ManifestError(f"{label}.sha256 does not match the local file")
         return
     parsed = urlparse(source["url"])
     if parsed.scheme != "https" or not parsed.netloc or parsed.username or parsed.password:

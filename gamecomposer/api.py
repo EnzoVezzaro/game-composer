@@ -1,5 +1,6 @@
 """Shared API for the CLI, desktop app, and embedding applications."""
 import json
+from urllib.request import urlopen
 from pathlib import Path
 
 from .core import load, order
@@ -40,6 +41,7 @@ REGISTRY_OPERATIONS = (
     "library.remove", "library.favorite",
     "manifest.validate", "sandbox.checkName", "sandbox.planTemplate", "sandbox.compose",
     "sandbox.create", "sandbox.list", "sandbox.get", "sandbox.readManifest", "sandbox.saveManifest",
+    "manifest.parse", "manifest.dump", "manifest.import", "sandbox.export", "sandbox.duplicate",
 )
 
 
@@ -86,6 +88,38 @@ def _dispatch(operation, p):
     if operation == "manifest.validate":
         checked = validate_text(p["text"])
         return {"ok": checked["ok"], "errors": checked["errors"]}
+    if operation == "manifest.parse":
+        checked = validate_text(p["text"])
+        return {"ok": checked["ok"], "document": checked["document"], "errors": checked["errors"]}
+    if operation == "manifest.dump":
+        from .sandboxes import _dump_yaml
+        document = p["document"]
+        text = _dump_yaml(document)
+        checked = validate_text(text)
+        return {"manifestText": text, "ok": checked["ok"], "errors": checked["errors"]}
+    if operation == "manifest.import":
+        if p.get("url"):
+            if not p["url"].startswith("https://"):
+                raise ValueError("manifest URL must use HTTPS")
+            with urlopen(p["url"], timeout=15) as response:
+                raw = response.read(2 * 1024 * 1024 + 1)
+            if len(raw) > 2 * 1024 * 1024:
+                raise ValueError("manifest exceeds 2 MiB")
+            text = raw.decode("utf-8")
+        else:
+            text = Path(p["path"]).expanduser().read_text(encoding="utf-8")
+        checked = validate_text(text)
+        missing = []
+        if checked["ok"]:
+            import re
+            for service in checked["document"].get("services", {}).values():
+                for component in ("emulator", "game"):
+                    source = service.get(component, {}).get("source", {})
+                    if "path" in source:
+                        candidate = Path(p.get("baseDir") or Path(p.get("path", ".")).expanduser().parent) / source["path"][2:]
+                        if not candidate.is_file():
+                            missing.append({"path": source["path"], "sha256": source.get("sha256")})
+        return {"manifestText": text, "ok": checked["ok"], "errors": checked["errors"], "missingFiles": missing}
     if operation == "sandbox.checkName":
         return sandboxes.check_name(p.get("name", ""))
     if operation == "sandbox.planTemplate":
@@ -114,6 +148,10 @@ def _dispatch(operation, p):
         return sandboxes.read_manifest(p["id"])
     if operation == "sandbox.saveManifest":
         return sandboxes.save_manifest(p["id"], p["text"])
+    if operation == "sandbox.export":
+        return sandboxes.export_manifest(p["id"], p["path"])
+    if operation == "sandbox.duplicate":
+        return sandboxes.duplicate(p["id"], p["name"], p.get("description", ""))
     raise ValueError(f"Unknown operation: {operation}")
 
 

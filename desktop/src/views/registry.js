@@ -1,0 +1,7 @@
+(function (root, factory) { const value = factory(); if (typeof module === 'object' && module.exports) module.exports = value; else root.GCRegistryView = value; })(typeof window !== 'undefined' ? window : globalThis, function () {
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function filter(entries, {kind = '', consoleId = '', query = ''} = {}) { const q = query.toLowerCase(); return entries.filter(e => (!kind || e.kind === kind) && (!consoleId || (e.consoles || []).includes(consoleId)) && (!q || `${e.name} ${e.publisher || ''} ${e.description || ''}`.toLowerCase().includes(q))); }
+  function cards(entries) { if (!entries.length) return '<p data-empty="registry">No entries found.</p>'; return entries.map(e => `<article data-kind="${esc(e.kind)}"><h2>${esc(e.name)}</h2><p>${esc(e.publisher)} · ${esc(e.version)} · ${esc(e.license)}</p>${e.verified ? '<span>Verified checksum</span>' : ''}<button data-action="detail" data-id="${esc(e.id)}">Details</button></article>`).join(''); }
+  function detail(entry) { return `<article><h1>${esc(entry.name)}</h1><p>${esc(entry.description)}</p><p>${esc(entry.license)} · ${esc(entry.version)}</p><a href="${esc(entry.sourceUrl || '#')}">Source</a><button data-action="add">Add to library</button><button data-action="use">Use in new sandbox</button></article>`; }
+  return { filter, cards, detail };
+});

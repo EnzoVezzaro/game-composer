@@ -1,0 +1,7 @@
+(function (root, factory) { const value = factory(); if (typeof module === 'object' && module.exports) module.exports = value; else root.GCWizardView = value; })(typeof window !== 'undefined' ? window : globalThis, function () {
+  const steps = ['source','details','configure','manifest','review'];
+  const initialState = () => ({ step:0, source:null, name:'', description:'', document:{}, manifestText:'', errors:[] });
+  function reducer(state, action) { switch(action.type) { case 'NEXT': return {...state,step:Math.min(steps.length-1,state.step+1)}; case 'BACK': return {...state,step:Math.max(0,state.step-1)}; case 'SET': return {...state,[action.key]:action.value}; case 'VALIDATION': return {...state,errors:action.errors || []}; case 'RESET': return initialState(); default:return state; } }
+  function render(state, t = key => key) { const step = steps[state.step]; return `<nav aria-label="Wizard">${steps.map((s,i)=>`<span aria-current="${i===state.step?'step':'false'}">${i+1}. ${t(`wizard.${s === 'details' ? 'details' : s}`)}</span>`).join('')}</nav><main data-step="${step}"><h1>${t(`wizard.${step === 'details' ? 'details' : step}`)}</h1><div data-errors>${(state.errors || []).map(e=>`<p>${e.path}: ${e.message}</p>`).join('')}</div></main><button data-action="back"${state.step===0?' disabled':''}>${t('action.back')}</button><button data-action="next">${state.step===4?t('action.create'):t('action.next')}</button>`; }
+  return { steps, initialState, reducer, render };
+});
