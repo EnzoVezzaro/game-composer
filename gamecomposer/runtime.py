@@ -564,6 +564,8 @@ def _run_service(base: tuple[str, ...], root: Path, cache: Path, project_id: str
         log_result = _run(base, "logs", container, check=False)
         logs = (log_result.stdout + log_result.stderr)[-2000:]
         raise RuntimeError_(f"service '{name}' started without a published player URL. Logs: {logs}")
+    if url:
+        _wait_for_player(url, name)
     return f"{name}: started" + (f" {url}" if url else "")
 
 
