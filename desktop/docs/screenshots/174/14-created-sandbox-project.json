@@ -1,0 +1,16 @@
+{
+  "name": "gc174 acceptance void lancer",
+  "description": "Acceptance run: one sandbox from the MIT-licensed local NES ROM.",
+  "slug": "gc174-acceptance-void-lancer",
+  "createdAt": 1795897046,
+  "source": {
+    "kind": "parts",
+    "consoleId": "jsnes-nes",
+    "gameId": "local-5eb801aca681",
+    "controllerId": "nes-pad"
+  },
+  "registry": "https://raw.githubusercontent.com/EnzoVezzaro/game-composer-registry/fddd40bd15b9646b41bc1b55983f3a19ee3ee0c7/index.json",
+  "manifestSha256": "ccd3acda09c6758862240567ad2d68c699e9b3a9c7ca9b9148bc486880462ae6",
+  "lastAction": "up",
+  "lastActionAt": 1795897049
+}
