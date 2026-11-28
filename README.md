@@ -1,6 +1,6 @@
 # Game Composer
 
-Game Composer describes a game session in `gamecomposer.yml` and launches it through the local Kiri runtime. A manifest declares the guest environment, emulator, game asset, controls, resources, storage, network, and player output. The runtime is Kiri; Game Composer does not invoke Docker CLI.
+Game Composer describes a game session in `gamecomposer.yml` and launches it through the local Kiri runtime. A manifest declares the guest environment, emulator, game asset, controls, resources, storage, network, and player output. Game Composer invokes the Kiri CLI, not the Docker CLI: there is no user-managed Docker daemon, Compose file, or image to install. Kiri is a Docker-API-compatible container runtime, so the adapter builds and runs container images — through Kiri, not through Docker.
 
 ## Current status
 
@@ -67,13 +67,15 @@ The real manifest includes the complete runtime and player settings. URL sources
 
 ## CLI
 
+The CLI is implemented in `gamecomposer/cli.py` and installed as `gamecompose` (alias `game-compose`) by `pyproject.toml`. `--file`/`-f` selects the manifest (default `gamecomposer.yml`), and `--no-open` prevents `up` from opening the player URL in a browser. `gamecompose --help` prints this same surface.
+
 ```text
-gamecompose [--file MANIFEST] [--no-open] config
-gamecompose [--file MANIFEST] up [SERVICE ...]
+gamecompose [--file MANIFEST] [--no-open] config [SERVICE ...]
+gamecompose [--file MANIFEST] [--no-open] up [SERVICE ...]
 gamecompose [--file MANIFEST] ps|status|logs|stop|down [SERVICE ...]
 ```
 
-`config` parses, schema-validates, resolves project paths, and prints normalized configuration without starting a process. `up` starts requested services on Kiri. `ps`/`status`, `logs`, `stop`, and `down` report and manage services owned by that manifest. `down` keeps declared save and user-data directories.
+`config` parses, validates against `specs/game-compose.schema.json`, resolves project-relative paths, and prints normalized JSON without starting a process. `up` starts requested services on Kiri; selected services include transitive `depends_on` entries. `ps`/`status`, `logs`, `stop`, and `down` report and manage services owned by that manifest. `stop` refuses a request that would strand an active dependent; `down` removes the managed containers but keeps declared save and user-data directories. Exit codes are 0 on success, 1 for runtime/OS failures, and 2 for invalid input or manifest errors.
 
 ## Components and docs
 
@@ -88,7 +90,7 @@ gamecompose [--file MANIFEST] ps|status|logs|stop|down [SERVICE ...]
 
 ## Runtime and safety boundaries
 
-- Game Composer calls Kiri's CLI/API; it does not run Docker CLI or bring up a Docker daemon.
+- Game Composer calls the Kiri CLI through an argument vector (`gamecomposer/runtime.py`); it never invokes `docker` or brings up a Docker daemon. Kiri builds and runs the container images, so images exist as an implementation detail, not a user-managed dependency.
 - Kiri runs Linux containers. Windows, macOS, and SteamOS guest requests are accepted by the schema but rejected before launch by the current adapter.
 - This repository does not bundle commercial ROMs, BIOS files, proprietary keys, or console firmware. Example game sources are homebrew and identified with their licenses.
 - URL sources must use HTTPS and include SHA-256. Asset sizes can be bounded with `maxBytes`. Save paths must remain inside the project directory.
@@ -101,7 +103,7 @@ The `sdk/` package contains TypeScript manifest/configuration and lifecycle type
 
 ## Verification
 
-See `docs/acceptance.md` for evidence expectations. A successful Kiri start plus HTTP 200 for the player, emulator asset, and ROM proves asset/runtime delivery. It does not prove controller compatibility, audible output, or low-latency remote streaming; those require separate checks on the target host and browser.
+See `docs/acceptance.md` for evidence expectations. At commit `321e188` the `config` command was executed against both `examples/nes/gamecomposer.yml` and `examples/snes/gamecomposer.yml` and returned normalized JSON without starting a Kiri process — this is the real artifact behind the "Working" status above and the resolution of review finding R5 in [review notes](docs/REVIEW-NOTES.md). No `up` / E2E launch was recorded for this documentation pass. A successful Kiri start plus HTTP 200 for the player, emulator asset, and ROM would prove asset/runtime delivery; it does not prove controller compatibility, audible output, or low-latency remote streaming, which require separate checks on the target host and browser.
 
 ## License
 

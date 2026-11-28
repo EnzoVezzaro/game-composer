@@ -1,6 +1,6 @@
 # Game Composer roadmap
 
-**Status:** proposed sequence. No milestone below is implemented or completed yet. Dates and effort estimates are intentionally omitted until the first capability spike is measured.
+**Status:** sequence with implementation status recorded at commit `321e188`. The schema/validator (Phase 1) and CLI + Kiri runtime adapter (Phase 2) are implemented; Phase 0 evidence and the SDK/desktop/web/streaming milestones remain open. Dates and effort estimates are intentionally omitted until the first capability spike is measured. Review findings R2 and R5 are resolved with real artifacts in [REVIEW-NOTES.md](REVIEW-NOTES.md).
 
 ## Principles
 
@@ -11,7 +11,21 @@
 - Use public source and docs for architecture research; use REA only where behavior depends on a shipped binary or runtime evidence.
 - Track docs/spec decisions separately from implementation evidence.
 
-## Phase 0 — feasibility spike (first engineering gate)
+## Implementation status at `321e188`
+
+| Phase | Status | Real artifact |
+| --- | --- | --- |
+| 0 — feasibility spike | Open — no E2E report | Kiri container evidence in [PLATFORM-MATRIX.md](PLATFORM-MATRIX.md); no launch/input/display record |
+| 1 — manifest and validation core | Implemented | `specs/game-compose.schema.json`, `gamecomposer/core.py` (jsonschema, path/cycle checks) |
+| 2 — CLI and local runtime adapter | Implemented; E2E verification open | `gamecomposer/cli.py`, `api.py`, `runtime.py`; `config` executed on both examples |
+| 3 — SDK and adapter contract | Scaffold | `sdk/` TypeScript types and tests; Python `RuntimeAdapter` facade |
+| 4 — desktop and browser control | Scaffold / proposed | `desktop/` Electron shell; no host service or web app at this commit |
+| 5 — interactive streaming | Not started | — |
+| 6 — compatibility and distribution | Not started | — |
+
+"Implemented" means the code exists and `config` was executed against the NES and SNES examples; it does not mean an end-to-end session passed. See [acceptance.md](acceptance.md).
+
+## Phase 0 — feasibility spike (open; first engineering gate)
 
 **Goal:** prove or disprove a complete local game session on a named host/runtime combination.
 
@@ -27,7 +41,7 @@
 
 **Gate:** do not promise native acceleration, broad controller support, or browser streaming based on Docker/Compose compatibility alone.
 
-## Phase 1 — manifest and validation core
+## Phase 1 — manifest and validation core (implemented)
 
 **Goal:** establish the stable contract in [Game Compose v0.1](../specs/game-compose-v0.1.md) and its schema.
 
