@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Game Composer"><title>Game Composer</title>
-  <path fill="#000000" fill-rule="evenodd" d="M10 33 L14 3 L27 17 L37 17 L50 3 L54 33 Z M20 20 h7 v7 h-7 Z M37 20 h7 v7 h-7 Z"/>
-  <rect x="5" y="37" width="54" height="24" rx="5" fill="#000000"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" shape-rendering="crispEdges" role="img" aria-label="Kitty"><title>Kitty</title><path fill="#000000" fill-rule="evenodd" d="M12 24 16 5l10 11h12L48 5l4 19c-2 9-8 14-20 14S14 33 12 24Z M19 18h6v7h-6Zm20 0h6v7h-6Z"/><path fill="#000000" d="M8 17q0-13 24-13t24 13v8h-6v-7q0-9-18-9T14 18v7H8Z"/><rect x="7" y="18" width="7" height="14" rx="2" fill="#000000"/><rect x="50" y="18" width="7" height="14" rx="2" fill="#000000"/><rect x="10" y="43" width="44" height="15" rx="3" fill="#000000"/></svg>

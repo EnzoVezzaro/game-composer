@@ -23,8 +23,15 @@ test('every brand SVG is an accessible, self-contained svg document', () => {
 });
 
 test('marks use the Kitty palette and wordmark', () => {
-  assert.match(read('mark-dark.svg').toLowerCase(), /#f28c45[\s\S]*#b0f078/);
-  assert.match(read('mark-light.svg').toLowerCase(), /#ee7a30/);
+  // The pixel cat from kitty_logo.png: plum fur, white blaze, lime accents.
+  const art = require('../src/pixel-art.js');
+  for (const file of ['mark-dark.svg', 'mark-light.svg']) {
+    const svg = read(file).toLowerCase();
+    assert.ok(svg.includes(art.PALETTE.D.toLowerCase()), `${file} fur`);
+    assert.ok(svg.includes(art.PALETTE.W.toLowerCase()), `${file} blaze`);
+  }
+  assert.match(read('mark-light.svg').toLowerCase(), /#b8f03a/);
+  assert.match(read('mark-dark.svg').toLowerCase(), /#c6f75a/);
   assert.match(read('lockup-dark.svg'), />Kitty<\/text>/);
   assert.match(read('lockup-light.svg'), />Kitty<\/text>/);
 });
@@ -42,7 +49,7 @@ test('the PNG icon set covers 16 to 1024 px with the right pixel sizes', () => {
 test('the app header, favicon and window icon point at the brand set; no second logo remains', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'src', 'index.html'), 'utf8');
   const app = fs.readFileSync(path.join(__dirname, '..', 'src', 'app.cjs'), 'utf8');
-  assert.match(html, /<img class="rail-mark" src="\.\.\/assets\/brand\/mark-dark\.svg" alt="Kitty"/);
+  assert.match(html, /<img class="rail-mark" src="\.\.\/assets\/brand\/logo\/kitty-cat\.png" alt="Kitty"/);
   assert.match(html, /<link rel="icon" href="\.\.\/assets\/brand\/png\/icon-32\.png"/);
   assert.match(app, /'assets', 'brand', 'png', 'icon-512\.png'/);
   const assets = fs.readdirSync(path.join(__dirname, '..', 'assets'));
