@@ -1,0 +1,8 @@
+schema: specs/game-compose.schema.json | check_schema: PASS
+PASS examples/nes: examples/nes/gamecomposer.yml | errors: 0
+PASS examples/snes: examples/snes/gamecomposer.yml | errors: 0
+PASS root: gamecomposer.yml | errors: 0
+
+SUMMARY: 3/3 manifests passed
+FAILED: none
+EXIT_CODE=0

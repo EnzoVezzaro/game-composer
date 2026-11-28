@@ -1,0 +1,4 @@
+NEGATIVE CONTROL (in-memory copy, no file changed): 2 errors expected
+  - <root>: 'runtime' is a required property
+  - apiVersion: 'gamecomposer.dev/v0.2' was expected
+EXIT_CODE=0
