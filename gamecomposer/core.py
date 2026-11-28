@@ -2,13 +2,92 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path, PurePosixPath
 from urllib.parse import urlparse
-from typing import Iterable
+from typing import Iterable, Iterator
 
 
 class ManifestError(ValueError):
     """The manifest is malformed, unsafe, or inconsistent."""
+
+class UrlSourcePreflightError(ManifestError):
+    """A URL source lacks a reachable, well-formed integrity declaration."""
+
+
+_SHA256_RE = re.compile(r"^[0-9a-fA-F]{64}$")
+_MIN_MAX_BYTES = 1
+_MAX_MAX_BYTES = 8 * 1024**3
+_FIX_HINT = (
+    "declare both 'sha256' (exactly 64 hex characters) and 'maxBytes' "
+    f"(integer {_MIN_MAX_BYTES}..{_MAX_MAX_BYTES}) directly on the URL source "
+    "object before any download or runtime work"
+)
+_COMPONENTS = ("emulator", "game")
+
+
+def iter_url_sources(document: dict) -> Iterator[tuple[str, dict]]:
+    """Yield ``(manifest_path, source)`` for every reachable URL source."""
+    services = document.get("services") if isinstance(document, dict) else None
+    if isinstance(services, dict):
+        for name, service in services.items():
+            if not isinstance(service, dict):
+                continue
+            for component in _COMPONENTS:
+                holder = service.get(component)
+                if not isinstance(holder, dict):
+                    continue
+                source = holder.get("source")
+                if isinstance(source, dict) and "url" in source:
+                    yield f"services.{name}.{component}.source", source
+    if isinstance(document, dict):
+        for component in _COMPONENTS:
+            holder = document.get(component)
+            if not isinstance(holder, dict):
+                continue
+            source = holder.get("source")
+            if isinstance(source, dict) and "url" in source:
+                yield f"{component}.source", source
+
+
+def _problem(path: str, detail: str) -> str:
+    return f"{path}: {detail}"
+
+
+def preflight_url_sources(document: dict) -> None:
+    """Reject URL sources lacking a reachable, bounded integrity declaration.
+
+    Pure and side-effect-free: reads only the in-memory document, performs no
+    I/O, and either returns or raises :class:`UrlSourcePreflightError`.
+    """
+    if not isinstance(document, dict):
+        raise ManifestError("manifest root must be a mapping")
+    problems: list[str] = []
+    for path, source in iter_url_sources(document):
+        url = source.get("url")
+        if not isinstance(url, str) or not url:
+            problems.append(_problem(path, "'url' must be a non-empty string"))
+        else:
+            parsed = urlparse(url)
+            if (parsed.scheme != "https" or not parsed.hostname
+                    or parsed.username is not None or parsed.password is not None):
+                problems.append(_problem(path, "'url' must be an HTTPS URL without embedded credentials"))
+        digest = source.get("sha256")
+        if not isinstance(digest, str) or not _SHA256_RE.fullmatch(digest):
+            problems.append(_problem(path + ".sha256", "missing or malformed (expected exactly 64 hex characters)"))
+        max_bytes = source.get("maxBytes")
+        if isinstance(max_bytes, bool) or not isinstance(max_bytes, int):
+            problems.append(_problem(path + ".maxBytes", "missing or not an integer"))
+        elif not _MIN_MAX_BYTES <= max_bytes <= _MAX_MAX_BYTES:
+            problems.append(_problem(path + ".maxBytes", f"out of range (expected {_MIN_MAX_BYTES}..{_MAX_MAX_BYTES})"))
+    if problems:
+        raise UrlSourcePreflightError(
+            "manifest URL source preflight failed; no network or runtime work was "
+            "started. " + "; ".join(problems) + ". Fix: " + _FIX_HINT
+        )
+
+
+preflight = preflight_url_sources
 
 
 def _yaml_load(text: str):
@@ -191,6 +270,7 @@ def load(path: str | Path) -> dict:
                 raise ManifestError(
                     f"services.{name}.{component}.source.url must be a valid HTTPS URL without embedded credentials"
                 )
+    preflight_url_sources(document)  # bounded gate before any runtime work
     order(document)  # verifies dependency references and rejects cycles
     _normalize_paths(document, manifest.parent)
     return document
