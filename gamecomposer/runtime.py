@@ -13,6 +13,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+import time
 import urllib.request
 from pathlib import Path
 from typing import Iterable
@@ -27,6 +28,8 @@ class RuntimeError_(RuntimeError):
 
 _SERVICE_ID = re.compile(r"^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,62}$")
 _MAX_ASSET_BYTES = 8 * 1024 * 1024 * 1024
+_PLAYER_READY_TIMEOUT = 30.0
+_PLAYER_READY_INTERVAL = 0.25
 
 
 class _HTTPSRedirectHandler(urllib.request.HTTPRedirectHandler):
@@ -42,6 +45,13 @@ class _HTTPSRedirectHandler(urllib.request.HTTPRedirectHandler):
         ):
             raise RuntimeError_("URL source redirect must remain HTTPS and cannot embed credentials")
         return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+class _NoRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Treat redirects as an HTTP response without following them."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
 
 
 def _project_id(path: Path) -> str:
@@ -230,6 +240,27 @@ def _url(info: dict, port: int) -> str | None:
         return None
 
 
+def _wait_for_player(url: str, name: str) -> None:
+    """Wait until the published local HTTP player accepts requests."""
+    deadline = time.monotonic() + _PLAYER_READY_TIMEOUT
+    last_error: Exception | None = None
+    while True:
+        try:
+            opener = urllib.request.build_opener(_NoRedirectHandler())
+            with opener.open(url, timeout=1):
+                return
+        except urllib.error.HTTPError:
+            # Any HTTP response proves that the server is accepting requests;
+            # the player may choose a non-200 response for its root path.
+            return
+        except (OSError, urllib.error.URLError) as exc:
+            last_error = exc
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise RuntimeError_(f"service '{name}' did not become ready at {url}: {last_error}")
+        time.sleep(min(_PLAYER_READY_INTERVAL, remaining))
+
+
 def _capability_check(name: str, service: dict) -> None:
     environment = service["environment"]
     guest_os = environment["os"]
@@ -292,10 +323,14 @@ def _run_service(base: tuple[str, ...], root: Path, cache: Path, project_id: str
         state = current.get("State", {}).get("Status")
         if state == "running":
             url = _url(current, service["outputs"].get("port", 8080))
+            if url:
+                _wait_for_player(url, name)
             return f"{name}: running" + (f" {url}" if url else "")
         _run(base, "start", container)
         current = _inspect(base, container) or {}
         url = _url(current, service["outputs"].get("port", 8080))
+        if url:
+            _wait_for_player(url, name)
         return f"{name}: started" + (f" {url}" if url else "")
 
     environment = service["environment"]
@@ -358,6 +393,8 @@ def _run_service(base: tuple[str, ...], root: Path, cache: Path, project_id: str
         log_result = _run(base, "logs", container, check=False)
         logs = (log_result.stdout + log_result.stderr)[-2000:]
         raise RuntimeError_(f"service '{name}' started without a published player URL. Logs: {logs}")
+    if url:
+        _wait_for_player(url, name)
     return f"{name}: started" + (f" {url}" if url else "")
 
 
