@@ -1,11 +1,43 @@
 # Redesign captures
 
-All frames in this directory were written by the real Electron app through
-`desktop/scripts/capture.cjs`, which boots `scripts/qa-launch.cjs`: the real renderer, preload and
-IPC handlers, with `up`/`stop`/`down` guarded so no container is created, started or stopped.
-Registry data, Kiri status, project paths, ports and logs are real values from this workspace.
+## Current set — `v6-*` (voxel studio, follows `kitti_screen.png`, logo = `kitty_logo.png`)
 
-## Final set — `v4-*`
+Written by the real Electron app through `desktop/scripts/capture.cjs` (real renderer, preload,
+IPC, Python bridge and Kiri; `up`/`stop`/`down` blocked by `scripts/qa-launch.cjs`, so nothing is
+created, started or stopped). Step module: `capture-v6-steps.cjs`. Every frame is asserted on the
+visible view's `h1`, the active rail item and expected phrases before it is written; each frame is
+captured twice (after a size nudge) so a stale compositor frame cannot be saved. Themes, locale and
+reduced motion go through the app's own `GCStudio.applyPreferences` with an in-memory settings
+copy (nothing saved). The tour card is hidden by a harness style except on Studio frames.
+Data is live from this workspace on 2026-11-28: one restored project (`gc174-acceptance`, one
+running NES instance), the real registry catalog (17 entries, online), Python 3.14.7 from the repo
+`.venv`, Kiri listing 12 records.
+
+| Folder | Content |
+| --- | --- |
+| `v6-light-1280/` (1280×832) | 01 Studio home + tour · 02 Worlds · 03 Discover · 04 Discover detail · 05–07 Library consoles/games/controllers · 08–10 Create Select/Configure/Review · 11 Manifest editor · 12 Settings appearance · 13 Settings about (logo lockup) · 14 Discover filtered-empty · 15 Tour step 3 (Discover highlighted) · 16 Studio lower (recent, templates) |
+| `v6-dark-1280/` | Same 16 frames, dark grade |
+| `v6-light-1024/`, `v6-dark-1024/` (1024×720) | Studio, Worlds, Discover |
+| `v6-reduced-motion/` | Studio, Worlds, Discover with `appearance.reducedMotion` (island is a still frame) |
+| `v6-es-1280/` | Studio, Worlds, Discover in Spanish |
+| `v6-error/` | Runtime missing (`GC_QA_NO_VENV=1`): banner light + dark, Worlds without runtime |
+| `v6-compare/studio-home-vs-reference.png` | `kitti_screen.png` (left) beside the shipped Studio home (right) |
+
+Reproduce from `desktop/`:
+
+```sh
+for s in light1280 dark1280 compact reduced es; do V6_SETS=$s npx electron scripts/capture.cjs docs/screenshots/redesign docs/screenshots/redesign/capture-v6-steps.cjs; done
+V6_SETS=error GC_QA_NO_VENV=1 npx electron scripts/capture.cjs docs/screenshots/redesign docs/screenshots/redesign/capture-v6-steps.cjs
+```
+
+Known differences from the reference: the cat is the `kitty_logo.png` tuxedo cat (owner
+decision), not the orange placeholder; covers are procedural pixel landscapes, not illustrated
+art; recent-project times are "opened in this session" (no history store exists); Studio shows
+one extra real status line (`Open: <manifest path>`) and an "Active sandboxes" list when Kiri
+reports running instances; v5 frames are superseded (several were duplicates).
+
+## Previous set — `v4-*`
+
 
 `capture-v4-steps.cjs` is the step module. Every frame is asserted against the visible view's
 `h1` and the active rail item before capture, so a stale hidden panel cannot be mistaken for the
