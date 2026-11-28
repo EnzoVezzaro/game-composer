@@ -40,7 +40,7 @@ index b0cb07e..6f5b8f2 100644
 +      const config = parseConfig(source, { sourceName: configPath });
 +      return { configPath, config, preview: source };
      },
- 
+
 -    async runLifecycle(...args) {
 -      if (typeof lifecycleRunner !== 'function') {
 -        throw new Error('Lifecycle runner is not connected to a verified SDK contract.');
@@ -64,7 +64,7 @@ index 1b97bdb..b80b790 100644
 -          <div class="connection"><span class="status-dot"></span> LOCAL SHELL</div>
 +          <div class="connection"><span class="status-dot"></span> <button id="open-project" type="button">OPEN PROJECT</button></div>
          </header>
- 
+
          <section class="content" aria-labelledby="page-title">
 @@ -30,7 +30,7 @@
                <h1 id="page-title">Your next world<br /><span>starts here.</span></h1>
@@ -73,7 +73,7 @@ index 1b97bdb..b80b790 100644
 -            <div class="version-chip"><span class="pulse"></span> CONTRACT <b>UNVERIFIED</b></div>
 +            <div class="version-chip"><span class="pulse"></span> CONTRACT <b id="contract-status">LOADING</b></div>
            </div>
- 
+
            <section class="project-card" aria-labelledby="project-heading">
 @@ -38,9 +38,9 @@
              <div class="card-body">
@@ -90,7 +90,7 @@ index 1b97bdb..b80b790 100644
                  <div class="code-top"><span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span><span class="code-title">gamecomposer.yml</span><span class="lock">◇</span></div>
 @@ -51,8 +51,9 @@
            </section>
- 
+
            <section class="actions" aria-label="Project actions">
 -            <div class="action-copy"><span class="eyebrow">NEXT STEP</span><p>Connect the verified SDK contract to enable project actions.</p></div>
 -            <button class="run-button" id="run-button" type="button" disabled><span aria-hidden="true">▶</span> Run lifecycle <span class="button-lock" aria-hidden="true">⌑</span></button>
@@ -98,7 +98,7 @@ index 1b97bdb..b80b790 100644
 +            <select id="lifecycle-operation" aria-label="Lifecycle operation"><option value="up">Start</option><option value="status">Status</option><option value="down">Stop</option></select>
 +            <button class="run-button" id="run-button" type="button" disabled><span aria-hidden="true">▶</span> Run</button>
            </section>
- 
+
            <footer class="footer-note"><span>DESKTOP SHELL <i>•</i> EARLY ACCESS</span><span>CONTRACT SHAPE PENDING VERIFICATION</span></footer>
 diff --git a/desktop/src/main.cjs b/desktop/src/main.cjs
 index 1bb0c79..ad4d00d 100644
@@ -126,13 +126,13 @@ index 1bb0c79..ad4d00d 100644
 +  });
 +  adapter = createContractAdapter(client, process.cwd(), parseConfig);
 +}
- 
+
  function createWindow() {
    const window = new BrowserWindow({
 @@ -19,7 +37,25 @@ function createWindow() {
    window.loadFile(path.join(__dirname, 'index.html'));
  }
- 
+
 -app.whenReady().then(() => {
 +app.whenReady().then(async () => {
 +  await initializeAdapter();
@@ -154,7 +154,7 @@ index 1bb0c79..ad4d00d 100644
 +    return adapter.describeContract();
 +  });
    createWindow();
- 
+
    app.on('activate', () => {
 diff --git a/desktop/src/preload.cjs b/desktop/src/preload.cjs
 index 593784f..d8a50f6 100644
@@ -189,7 +189,7 @@ index 6ca3db2..04dd1fc 100644
 +const projectName = document.getElementById('project-name');
 +const projectPath = document.getElementById('project-path');
 +const status = document.getElementById('contract-status');
- 
+
 -const desktop = window.gameComposerDesktop;
 -
 -if (desktop && desktop.contractStatus !== 'UNVERIFIED') {
@@ -203,7 +203,7 @@ index 6ca3db2..04dd1fc 100644
 +  adapterMessage.textContent = `Manifest parsed: ${Object.keys(contract.config).length} top-level fields`;
 +  runButton.disabled = false;
  }
- 
+
 +document.getElementById('open-project').addEventListener('click', async () => {
 +  try {
 +    const contract = await desktop.openProject();

@@ -3,7 +3,7 @@ index 378a170..ebd6fcf 100644
 --- a/README.md
 +++ b/README.md
 @@ -95,7 +95,7 @@ gamecompose [--json] ls
- 
+
  - Kitty calls the Kiri CLI through an argument vector (`gamecomposer/runtime.py`); it never invokes `docker` or brings up a Docker daemon. Kiri builds and runs the container images, so images exist as an implementation detail, not a user-managed dependency.
  - Kiri runs Linux containers. Windows, macOS, and SteamOS guest requests are accepted by the schema but rejected before launch by the current adapter.
 -- This repository does not bundle commercial ROMs, BIOS files, proprietary keys, or console firmware. Example game sources are homebrew and identified with their licenses.
@@ -16,27 +16,27 @@ index a0dba7f..76e2c71 100644
 --- a/docs/PS3-ADAPTER-FEASIBILITY.md
 +++ b/docs/PS3-ADAPTER-FEASIBILITY.md
 @@ -24,7 +24,7 @@ kiri image ls
- 
+
  At report time, the filename and content searches returned no PS3/RPCS3 title, firmware, or disc/game asset hits. Manifest discovery returned the root manifest and NES/SNES examples only; declarations point to the NES and SNES browser setups, not RPCS3. `kiri image ls` showed Game Composer NES/SNES images, BuildKit, and Ubuntu, and no RPCS3/PS3 image. The runtime does not download an emulator image automatically: a manifest must name an image or a build context.
- 
+
 -The absence of a **legal redistributable PS3 game** is intentionally scoped: the repo has no PS3 title, provenance, or redistribution license to inspect, and no PS3 manifest references a game. This proves there is no repo-supplied legal fixture; it does not claim that no separately licensed homebrew/authorized title exists. The spec also requires game and system assets to be operator supplied and forbids Game Composer from fetching or redistributing ROMs, BIOS, keys, firmware, or proprietary system files (`specs/game-compose-v0.1.md`, asset policy and example).
 +The repo has no PS3 title or PS3 manifest to inspect. This is an inventory observation, not a project rule limiting game sources to homebrew or non-commercial assets. The v0.1 asset contract permits declared HTTPS URLs with SHA-256 verification as well as local paths (`specs/game-compose-v0.1.md`).
- 
+
  ## Why EmulatorJS does not satisfy PS3
- 
+
 diff --git a/docs/architecture.md b/docs/architecture.md
 index c015bf9..410c15a 100644
 --- a/docs/architecture.md
 +++ b/docs/architecture.md
 @@ -40,7 +40,7 @@ Known Kiri evidence must be stated narrowly: Kiri documents beta USB passthrough
- 
+
  The emulator image contains the emulator software and its dependencies. In the implemented v0.2 contract a source is either a project-relative `./path` supplied by the operator or an HTTPS `url` with a required SHA-256; on explicit `up` the adapter downloads and verifies URL sources into `.gamecomposer/cache/<sha256>/<filename>` and mounts them read-only. `config` never downloads. All local paths are canonicalized and confined to the project root, and only the declared `storage.saves` / `storage.writable` directories are created and preserved on shutdown. This is stronger than the v0.1 "no URL fetch" rule while keeping asset fetch off the read/validation path.
- 
+
 -Do not package, redistribute, or imply the right to distribute commercial ROMs, BIOS, console keys, or proprietary firmware. The `license` field is descriptive provenance supplied by the operator, not a legal determination.
 +Game assets are not limited by this project to homebrew or non-commercial content, and the project does not impose a source-site allowlist or rights-metadata checklist. The `license` field, when supplied, is descriptive metadata; SHA-256 on URL sources verifies downloaded bytes against the manifest.
- 
+
  ### Controls and local outputs
- 
+
 diff --git a/docs/roadmap.md b/docs/roadmap.md
 index 28a2e6c..4d07252 100644
 --- a/docs/roadmap.md
@@ -49,7 +49,7 @@ index 28a2e6c..4d07252 100644
 +| Game asset sourcing and firmware distribution | Asset sources and distribution choices may vary by project and operator. | URL sources remain explicit, HTTPS-only, bounded, and SHA-256 verified; no homebrew-only or non-commercial restriction is imposed by Game Composer. |
  | Runtime socket exposure or unsafe manifests | A container/runtime endpoint is highly privileged, and manifests can request host resources. | Local narrow API, explicit launch, least privilege, path checks, isolated network, and visible plan. |
  | Runtime lock-in | Kiri details could leak into the manifest and block alternate backends. | Runtime adapter interface and capability negotiation in Phase 1/2. |
- 
+
 diff --git a/examples/snes/README.md b/examples/snes/README.md
 index ca58d1d..2e32cfc 100644
 --- a/examples/snes/README.md
@@ -57,12 +57,12 @@ index ca58d1d..2e32cfc 100644
 @@ -20,7 +20,7 @@ The returned player URL is bound to `127.0.0.1`. The page itself contacts the Em
  - Game: [`eoinjordan/snes-studio` Pocket Bugs ROM](https://github.com/eoinjordan/snes-studio/blob/6582d92d990ab91bed24064a431c757c576b16f4/web/public/roms/pocket-bugs.sfc). The source project is MIT-licensed; its README describes its sample assets as CC0. The manifest pins the repository commit and ROM SHA-256.
  - Emulator: [EmulatorJS 4.2.3 CDN](https://cdn.emulatorjs.org/4.2.3/data/loader.js). EmulatorJS documents CDN embedding and the SNES core. Its own license and third-party core notices remain applicable.
- 
+
 -No commercial game ROM or BIOS is included. The selected homebrew title and its attribution are explicit so the example can be redistributed with provenance.
 +This example currently uses a homebrew title. That describes this example's asset; Game Composer does not restrict users to homebrew or non-commercial sources.
- 
+
  ## Scope
- 
+
 diff --git a/specs/game-compose-v0.1.md b/specs/game-compose-v0.1.md
 index bdea00b..ee1a1a7 100644
 --- a/specs/game-compose-v0.1.md
@@ -73,12 +73,12 @@ index bdea00b..ee1a1a7 100644
  - Paths are relative to the manifest directory. They must resolve within that project after symlink resolution.
 -- Game and system assets are supplied by the operator. The manifest never fetches or redistributes ROMs, BIOS, keys, firmware, or proprietary system files.
 +- Game and system assets may be supplied locally or fetched from declared HTTPS sources. Source selection and redistribution are not restricted to homebrew or non-commercial material; URL integrity is checked against the manifest's SHA-256.
- 
+
  ## Top-level model
- 
+
 @@ -159,7 +159,7 @@ Adapters report concrete capabilities independently, at minimum: `oci.run`, `res
  ## Security and content boundaries
- 
+
  - V0.1 is for emulated console environments. Physical-console OS replacement and firmware flashing are out of scope.
 -- Do not fetch game assets from arbitrary URLs during `up`. Do not bundle or redistribute copyrighted ROMs, BIOS, keys, firmware, or system files. The operator supplies files they are authorized to use.
 +- Fetch only explicitly declared HTTPS asset URLs during `up`, verify their SHA-256, and keep downloads bounded. This spec imposes no homebrew-only, non-commercial, ROM-site, or rights-metadata requirement on game assets.
@@ -92,6 +92,6 @@ index 750e3cb..43b6c1d 100644
 @@ -21,4 +21,4 @@ gamecompose --file templates/<template>/gamecomposer.yml up
  | 09 | `09-snes-audio-off` | Browser video with audio disabled |
  | 10 | `10-console-duo` | Two sandboxes in one manifest (NES + SNES, dependency ordered) |
- 
+
 -Games are real homebrew titles with pinned provenance: 8-Bit Table Tennis (mike42, SHA `05122457672f95...`) and Pocket Bugs (eoinjordan/snes-studio, SHA `f1e3c67382b2de...`). No commercial ROMs, BIOS, firmware or credentials are included. PS3 and non-Linux guest targets are out of scope (schema preflight blocks them). Each template passed the authoritative v0.2 schema and local asset checks; no playability PASS is asserted without a real Kiri create/start plus input-correlated frames.
 +The bundled game examples are 8-Bit Table Tennis (mike42, SHA `05122457672f95...`) and Pocket Bugs (eoinjordan/snes-studio, SHA `f1e3c67382b2de...`). These describe the current template assets and do not restrict game sources users may select. PS3 and non-Linux guest targets are out of scope (schema preflight blocks them). Each template passed the authoritative v0.2 schema and local asset checks; no playability PASS is asserted without a real Kiri create/start plus input-correlated frames.
