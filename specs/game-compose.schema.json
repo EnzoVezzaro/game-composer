@@ -3,11 +3,12 @@
   "$id": "https://gamecompose.dev/schema/v0.2/game-composer.schema.json",
   "title": "Game Composer v0.2 manifest",
   "description": "Kiri-backed, declarative game environment. Kiri currently executes Linux container environments; other OS values are reserved and fail preflight.",
+  "$comment": "AUTHORITY: this is the implemented, authoritative structural schema. It replaces the superseded proposals in specs/game-compose-v0.1.md and the old version:1 single-service form. R7 (validator gap): field-level validation is enforced in gamecomposer/core.py via jsonschema.Draft202012Validator against this file (package copy is a symlink); the TypeScript SDK (sdk/src/config.ts) is schema-agnostic and has no identified validator owner, so R7 is only partially closed. Validation was not executed in the authoring session (jsonschema not installed here): runtime behavior is UNKNOWN. R3 (manifest-to-descriptor ownership): this schema does NOT define the player launch descriptor, sessionId minting, or the status-enum reconciliation; those are unowned/UNKNOWN and are documented in docs/GAMECOMPOSER-SPEC.md section 6. No playability claim is made: there is no launch/input/display E2E pass record.",
   "type": "object",
   "additionalProperties": false,
   "required": ["apiVersion", "name", "runtime", "services"],
   "properties": {
-    "apiVersion": { "const": "gamecomposer.dev/v0.2" },
+    "apiVersion": { "const": "gamecomposer.dev/v0.2", "$comment": "Only v0.2 is accepted. The v0.1 value 'gamecompose.dev/v0.1' from specs/game-compose-v0.1.md is superseded." },
     "name": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._ -]*$" },
     "runtime": {
       "type": "object",
@@ -36,6 +37,7 @@
       "pattern": "^\\.\\/(?!\\.\\.?($|/))[^\\u0000]+$"
     },
     "source": {
+      "$comment": "Exactly one of local path or HTTPS URL with sha256. The URL digest may inform a player descriptor's bundle.checksum, but that transform is unowned/UNKNOWN (R3); see docs/GAMECOMPOSER-SPEC.md section 6.",
       "oneOf": [
         {
           "type": "object",
@@ -159,6 +161,7 @@
         },
         "outputs": {
           "type": "object",
+          "$comment": "browser-local is browser-executed emulation on a loopback-served page, not relayed video. The v0.1 'web-stream'/remote-streaming output is not represented here; native remote streaming is not implemented. No playability claim.",
           "additionalProperties": false,
           "required": ["video", "audio"],
           "properties": {

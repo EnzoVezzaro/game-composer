@@ -1,30 +1,91 @@
-# Game Composer interfaces v0.1
+# Game Composer interfaces — implemented surfaces and targets
 
-**Status:** Proposed. The [manifest contract](game-compose-v0.1.md) defines the input and lifecycle shared by all clients.
+**Status:** reconciled with the reviewed implementation. The manifest contract is [`game-compose.schema.json`](game-compose.schema.json) (`apiVersion: gamecomposer.dev/v0.2`); see [`docs/GAMECOMPOSER-SPEC.md`](../docs/GAMECOMPOSER-SPEC.md). This file was previously a proposal labelled v0.1; it now distinguishes **implemented** surfaces (`EVIDENCED`, code-reviewed) from **target / UNKNOWN** surfaces.
 
-## CLI and SDK
+> **No playability claim.** No launch → input → display E2E pass record exists. Code-level review is not execution and is not evidence that any game is playable. Facts not established by a reviewed artifact are **UNKNOWN**.
 
-The proposed executable is `game-compose`. It discovers `game-compose.yaml` in the current directory or accepts `--file PATH`. `config` prints normalized configuration, `up` reports launch results by service, `ps` reports observed state, `logs` reads service output, and `stop` and `down` apply the lifecycle rules in the manifest contract. Services are selected by their manifest key. Machine-readable responses use `--json` on configuration, status, and mutation commands. Exit codes are 0 for success, 1 for operation failures, and 2 for invalid input or command usage.
+## 1. CLI (implemented)
 
-The Rust SDK exposes parsing, semantic validation, normalized planning, and lifecycle operations. The adapter contract supports capability probing, create/start, inspect, log retrieval, stop, and remove. Probes describe the current host and selected runtime context. Status and replacement decisions use the effective configuration, including its immutable image reference. Cancellation reports the observed state of outstanding operations so a client can safely reconcile.
+The installed executable is `gamecompose`, with `game-compose` as an installed alias (`pyproject.toml` scripts). Both dispatch to `gamecomposer.cli:main`. `EVIDENCED` (`gamecomposer/cli.py`, `pyproject.toml`).
 
-Diagnostics include a stable code, message, and applicable service and field path. Initial codes cover invalid manifests, unknown services, dependency cycles, missing assets, unsupported capabilities, runtime failures, and configuration changes that require teardown. Clients should display the message and use the code for branching. The TypeScript SDK provides manifest types and a client for the host API. It shares schema and error semantics with Rust.
+```text
+gamecompose [--file MANIFEST] [--no-open] config
+gamecompose [--file MANIFEST] up [SERVICE ...]
+gamecompose [--file MANIFEST] ps|status|logs|stop|down [SERVICE ...]
+```
 
-## Desktop and web control
+| Behavior | Status |
+| --- | --- |
+| `--file` / `-f` selects the manifest; default `gamecomposer.yml`. | `EVIDENCED` (argparse) |
+| Actions: `config`, `up`, `ps`, `status`, `logs`, `stop`, `down`; optional service names select services. | `EVIDENCED` |
+| `config` prints normalized configuration as **JSON** and starts no process. | `EVIDENCED` (`gamecomposer/api.py`) |
+| `up` prints one line per service (`name: started|running|…` plus a `http://127.0.0.1:` URL when browser output is requested) and opens the first URL unless `--no-open` is set. | `EVIDENCED` (`cli.py`, `runtime.py`) |
+| `ps` / `status` print Kiri-observed state per service; `logs` prints labelled output and errors on a failed read; `stop` / `down` stop in reverse order and preserve saves/user data. | `EVIDENCED` (code); exact state strings `UNKNOWN` |
+| Exit 0 success; 1 operation/runtime failure (`RuntimeError`, `OSError`); 2 invalid input or validation (`ValueError`, including `ManifestError`). | `EVIDENCED` (`cli.py`) |
+| `--json` machine-readable flag; structured per-service result objects; stable diagnostic codes; plan revision / stale-revision rejection. | **Not implemented — target / `UNKNOWN`** |
+| Manifest discovery beyond `--file` (ancestor search, alternate filenames). | `UNKNOWN` |
 
-The proposed host service owns project registration, runtime credentials, and lifecycle state. The desktop app can register a project chosen by the user and edit its manifest through the host service. The browser sees only registered projects authorized for its session. Both show validation results, effective launch settings, service status, logs, and stop controls.
+Selection rules implemented: no service arguments selects all services; explicit names include transitive `depends_on` dependencies; a partial `stop` / `down` that would strand an active dependent is refused. `EVIDENCED` (`gamecomposer/core.py` `order`, `gamecomposer/runtime.py` `_dependents_outside`). Serialization of concurrent mutating commands is `UNKNOWN` (no lock found).
 
-| Host API operation | Behavior |
-|---|---|
-| `GET /v1/projects` | List authorized local project IDs and display names. |
-| `GET /v1/projects/{project}/services` | Read the observed state of each service. |
-| `POST /v1/projects/{project}/plan` | Return a plan and actionable diagnostics without starting a game. |
-| `POST /v1/projects/{project}/operations` | Submit an explicit lifecycle action with selected service IDs. Return an operation ID and serialize mutations per project. |
-| `GET /v1/operations/{operation}` | Read progress or terminal results, including per-service failures. |
-| `GET /v1/projects/{project}/services/{service}/logs` | Read service-labeled logs within that project's access scope. |
+## 2. SDKs (implemented boundaries)
 
-Lifecycle requests include the plan revision for `up`. Reject a stale revision so a changed manifest cannot launch under an old preview. Authorize every project and operation request. Bind the local service to loopback by default and enforce authentication and browser origin checks. Keep raw runtime credentials and host device access in the host service.
+### Python (`gamecomposer/sdk.py`) — `EVIDENCED`
 
-## Browser play
+| Symbol | Behavior | Status |
+| --- | --- | --- |
+| `load_manifest(path)` | Load, schema-validate, normalize, and return the manifest without starting a process. | `EVIDENCED` |
+| `run_project(path, action="config", services=())` | Use the same validation and runtime path as the CLI/desktop (`gamecomposer.api.execute`). | `EVIDENCED` |
+| `RuntimeAdapter` protocol | Declares `name`, `capabilities() -> set[str]`, and `invoke(manifest_path, action, services)`. | `EVIDENCED` (declaration) |
+| Capability negotiation via `capabilities()` | Declared but **not consulted** by the reviewed Kiri adapter; no CLI/API surface reports capabilities. | `UNKNOWN` / target |
 
-The browser player is a later capability. Its authenticated media session binds one viewer and controller grant to one authorized game session. The host runs the emulator and captures/encodes video and audio. The client decodes those streams and sends controller events to the host. Release held controls when the client disconnects and revoke its input grant when the session ends. WebRTC is the initial transport candidate. Browser playback and latency have their own acceptance gate.
+### TypeScript (`sdk/`) — `EVIDENCED` boundary, `UNKNOWN` results
+
+| Symbol | Behavior | Status |
+| --- | --- | --- |
+| `parseConfig(source, options?)` | Parses YAML, requires a mapping root, rejects duplicate keys, freezes result; `ConfigParseError` carries a source name. **Schema-agnostic** — no field-level validation. | `EVIDENCED` (`sdk/src/config.ts`) |
+| `GameComposerClient.up/down/status()` | Forward `{operation, projectDirectory?, configPath?, signal?}` to a generic `LifecycleTransport.invoke<Result>`; result shapes supplied by the adapter (`Result = unknown`). | `EVIDENCED` (`sdk/src/lifecycle.ts`) |
+| Concrete transport / adapter | None bundled; no host API client implementation. | `UNKNOWN` |
+| Field-level validation (R7) | Absent in TS; the Python loader validates against the shared JSON Schema. Owner of a TS-side validator is unidentified. | `UNKNOWN` (R7 open) |
+
+Cancellation: the TS SDK forwards an optional `AbortSignal`; whether an adapter honours it and what partial state remains are `UNKNOWN`. Session identifiers are not present in the SDK request; correlation with a player descriptor is `UNKNOWN` (R3).
+
+## 3. Desktop
+
+| Surface | Behavior | Status |
+| --- | --- | --- |
+| Tk client (`gamecomposer.desktop`) | In-process client over `api.execute`; choose a manifest, list services, run `config` / `up` / `status` / `logs` / `stop` / `down`, show output, open the loopback player URL after `up`. | `EVIDENCED` (`gamecomposer/desktop.py`) |
+| Electron shell (`desktop/`) | Prototype; displays an unverified state and is not wired to the Python runtime. | `EVIDENCED` as prototype; integration `UNKNOWN` |
+| Project registration, browser sessions, authorization, host credentials | Not implemented in reviewed code. | `UNKNOWN` / target |
+
+## 4. Host API — target only (not implemented)
+
+The following operations were proposed in the earlier draft. **No HTTP host service exists in the reviewed code**; the Tk client calls `api.execute` in-process. These routes are `UNKNOWN` and must not be treated as available.
+
+| Proposed operation | Behavior (target) | Status |
+| --- | --- | --- |
+| `GET /v1/projects` | List authorized local project IDs and display names. | `UNKNOWN` |
+| `GET /v1/projects/{project}/services` | Read observed state of each service. | `UNKNOWN` |
+| `POST /v1/projects/{project}/plan` | Return a plan and diagnostics without starting a game. | `UNKNOWN` |
+| `POST /v1/projects/{project}/operations` | Submit a lifecycle action with selected service IDs; return an operation ID and serialize mutations. | `UNKNOWN` |
+| `GET /v1/operations/{operation}` | Read progress or terminal results, including per-service failures. | `UNKNOWN` |
+| `GET /v1/projects/{project}/services/{service}/logs` | Read service-labelled logs within the project's access scope. | `UNKNOWN` |
+
+Plan-revision freshness, per-project authorization, loopback binding, authentication, and browser-origin checks are **target requirements**, not implemented behavior. `UNKNOWN`.
+
+## 5. Browser play (R3)
+
+A descriptor-driven browser player is **not implemented**. `docs/PLAYER-UX.md` §5.1 defines the launch descriptor the player would consume; no producer exists in the reviewed code. The implemented NES/SNES examples instead serve a loopback page **inside the Kiri guest** and open it in the operator's browser — browser-executed emulation, not remote video streaming and not a descriptor-driven player.
+
+- Manifest → launch descriptor transform and `sessionId` minting are **unowned / `UNKNOWN`** (review finding R3). This spec/schema does not own them; the authoritative descriptor field set is owned by the schema/player-UX owners, and the producer was to be supplied by a host/runtime owner with no implementation here. See `docs/GAMECOMPOSER-SPEC.md` §6.
+- Native streaming from a remote host (`web-stream` in the superseded v0.1 draft) is not represented in the v0.2 schema and is **not implemented**. `UNKNOWN` / out of scope.
+- Player states (`docs/PLAYER-UX.md` §5.2, eight states) and CLI/runtime status strings are two unreconciled vocabularies; which is authoritative and who owns the mapping are `UNKNOWN` (R3).
+
+## 6. Diagnostics
+
+Stable diagnostic codes (invalid manifests, unknown services, dependency cycles, missing assets, unsupported capabilities, runtime failures, required teardown) were proposed but are **not implemented**. The CLI surfaces exception text on stderr and an exit code; the TS SDK has no typed error taxonomy beyond `ConfigParseError`. Exact codes, fields, and UI display rules are `UNKNOWN` / target.
+
+## 7. Findings carried into closeout
+
+- **R7 (validator gap):** the Python loader (`gamecomposer/core.py`) now performs field-level validation against `specs/game-compose.schema.json` via `jsonschema`; it was not executed in this session (dependency absent here), so runtime behavior is `UNKNOWN` at execution level. The TypeScript SDK remains schema-agnostic with no identified validator owner — R7 is **partially closed**.
+- **R3 (manifest→descriptor ownership):** transform, `sessionId` minting, and status-enum reconciliation remain **unowned / `UNKNOWN`**. Documented, not resolved.
+- **R1 (no playability evidence):** no E2E pass record; nothing in this file supports a playability claim.
