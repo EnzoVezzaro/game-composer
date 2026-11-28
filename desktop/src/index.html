@@ -19,8 +19,8 @@
 
       <main class="workspace">
         <header class="topbar">
-          <div class="breadcrumb"><span>WORKSPACE</span><span class="slash">/</span><strong>Untitled project</strong></div>
-          <div class="connection"><span class="status-dot"></span> LOCAL SHELL</div>
+          <div class="breadcrumb"><span>WORKSPACE</span><span class="slash">/</span><strong id="project-name">No project open</strong></div>
+          <button class="open-button" id="open-project" type="button">Open project</button>
         </header>
 
         <section class="content" aria-labelledby="page-title">
@@ -30,32 +30,32 @@
               <h1 id="page-title">Your next world<br /><span>starts here.</span></h1>
               <p class="intro">A focused workspace for composing and running game projects.</p>
             </div>
-            <div class="version-chip"><span class="pulse"></span> CONTRACT <b>UNVERIFIED</b></div>
+            <div class="version-chip"><span class="pulse"></span> SDK CONTRACT <b>CONNECTED</b></div>
           </div>
 
           <section class="project-card" aria-labelledby="project-heading">
-            <div class="card-topline"><div class="file-icon">YML</div><div class="card-label"><span>PROJECT CONTRACT</span><h2 id="project-heading">gamecomposer.yml</h2></div><span class="empty-tag">NOT CONNECTED</span></div>
+            <div class="card-topline"><div class="file-icon">YML</div><div class="card-label"><span>PROJECT CONTRACT</span><h2 id="project-heading">gamecomposer.yml</h2></div><span class="empty-tag" id="contract-state">NO PROJECT</span></div>
             <div class="card-body">
               <div class="empty-state">
                 <div class="orbit" aria-hidden="true"><div class="orbit-core">✳</div><i></i><i></i></div>
-                <h3>Waiting for the contract adapter</h3>
-                <p>The schema and SDK contract are being defined. This shell will display their injected object once it is available.</p>
-                <div class="adapter-state"><span class="state-dot"></span><span id="adapter-message" role="status">No contract object injected</span></div>
+                <h3 id="project-heading-state">Open a Game Composer project</h3>
+                <p id="adapter-message" role="status">Choose a gamecomposer.yml file. The SDK parses the YAML contract before lifecycle actions are enabled.</p>
+                <div class="adapter-state"><span class="state-dot"></span><span id="project-path">SDK parser ready</span></div>
               </div>
               <div class="code-preview" aria-label="Contract preview unavailable">
                 <div class="code-top"><span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span><span class="code-title">gamecomposer.yml</span><span class="lock">◇</span></div>
-                <div class="code-lines" aria-hidden="true"><span>01</span><span class="comment">// Contract preview</span><br /><span>02</span><span class="comment">// appears when the</span><br /><span>03</span><span class="comment">// adapter is connected</span><br /><span>04</span><span class="cursor"></span></div>
+                <pre class="code-lines" id="contract-preview">// Parsed contract appears here</pre>
               </div>
             </div>
-            <div class="card-footer"><span><span class="tiny-dot"></span> Adapter boundary ready</span><span>SDK CONNECTION <b>OFFLINE</b></span></div>
+            <div class="card-footer"><span><span class="tiny-dot"></span> SDK config parser connected</span><span>LIFECYCLE <b id="sdk-state">IDLE</b></span></div>
           </section>
 
           <section class="actions" aria-label="Project actions">
-            <div class="action-copy"><span class="eyebrow">NEXT STEP</span><p>Connect the verified SDK contract to enable project actions.</p></div>
-            <button class="run-button" id="run-button" type="button" disabled><span aria-hidden="true">▶</span> Run lifecycle <span class="button-lock" aria-hidden="true">⌑</span></button>
+            <div class="action-copy"><span class="eyebrow">PROJECT LIFECYCLE</span><p>Operations use the SDK client and local gamecompose runtime adapter.</p></div>
+            <div class="lifecycle-actions"><button class="run-button" data-operation="up" type="button" disabled>Start</button><button class="run-button secondary" data-operation="status" type="button" disabled>Status</button><button class="run-button secondary" data-operation="down" type="button" disabled>Stop</button></div>
           </section>
 
-          <footer class="footer-note"><span>DESKTOP SHELL <i>•</i> EARLY ACCESS</span><span>CONTRACT SHAPE PENDING VERIFICATION</span></footer>
+          <footer class="footer-note"><span>DESKTOP SHELL <i>•</i> SDK INTEGRATED</span><span id="footer-message">OPEN A PROJECT TO BEGIN</span></footer>
         </section>
       </main>
     </div>

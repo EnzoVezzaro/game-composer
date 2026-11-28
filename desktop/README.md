@@ -1,22 +1,30 @@
-# Game Composer Desktop Shell
+# Game Composer Desktop
 
-This is an isolated Electron shell for a future desktop workflow around `gamecomposer.yml`. The desktop surface is deliberately independent of runtime, CLI, core, SDK, docs, and E2E packages.
+Electron desktop shell for opening a `gamecomposer.yml` project, parsing it with the Game Composer SDK, and invoking the SDK lifecycle client.
 
-## Run
+## Development setup
 
-Install the package dependency, then start Electron from this directory:
+From the repository root, build the SDK and install the local CLI and desktop dependencies:
 
 ```sh
-npm install
-npm start
+npm --prefix sdk ci
+npm --prefix sdk run build
+python3 -m pip install -e .
+npm --prefix desktop install
 ```
 
-`npm run check` performs Node syntax checks on the shell entry points. It does not install dependencies or validate the eventual SDK integration.
+Then start the desktop shell:
 
-## Adapter boundary
+```sh
+npm --prefix desktop start
+```
 
-`src/contract-adapter.cjs` exports `createContractAdapter(contractObject, lifecycleRunner)`. Its adapter exposes `describeContract()` and `runLifecycle()` and passes injected values through without inspecting contract fields or naming lifecycle steps. The preload currently injects neither value, so the UI marks the contract **UNVERIFIED** and lifecycle execution remains unavailable.
+The desktop host imports `parseConfig` and `createGameComposerClient` from `sdk/dist/index.js`. Its `LifecycleTransport` invokes `gamecomposer.api.execute` through the selected Python interpreter for both project inspection and `up`, `down`, and `status`. The bridge adds the repository root to `PYTHONPATH`, uses the selected manifest and project directory, and surfaces Python API errors in the project status area. Set `GAMECOMPOSER_PYTHON` when the Python environment with the project dependencies is not the system default.
 
-The SDK/schema owners must confirm the contract representation, lifecycle invocation and result shape, error handling, and how the desktop host supplies the injected object and runner before this seam is connected.
+Run the static syntax check with:
 
-See [`docs/assumptions.md`](docs/assumptions.md) for the assumptions requiring confirmation and [`docs/review-note.md`](docs/review-note.md) for observed versus placeholder behavior.
+```sh
+npm --prefix desktop run check
+```
+
+`check` verifies JavaScript syntax, and `npm --prefix desktop test` exercises the Python API bridge against the repository manifest and checks error propagation. Starting the shell also requires Electron, the built SDK, the Python package dependencies, and a working Kiri runtime for operations that launch game environments.
