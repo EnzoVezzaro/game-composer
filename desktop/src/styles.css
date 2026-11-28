@@ -384,6 +384,16 @@ h1 { font-size: 24px; font-weight: 650; letter-spacing: -.4px; }
 .mono { font-family: var(--mono); font-size: 12px; }
 .sandbox-table td.mono, .sandbox-table td[data-label="Health"] { white-space: nowrap; }
 .row-actions { white-space: nowrap; text-align: right; }
+.sandbox-table tr.project-row th { padding-top: 18px; text-align: left; border-bottom: 1px solid var(--line, #2a332a); }
+.project-title { font: 600 15px var(--mono); }
+.project-actions { float: right; }
+.project-actions .button + .button { margin-left: 4px; }
+.sandbox-table tr.instance-row th, .sandbox-table tr.instance-row td { padding-top: 10px; padding-bottom: 6px; text-align: left; }
+.sandbox-table tr.instance-row td.row-actions { text-align: right; }
+.instance-id { font-weight: 600; color: var(--accent); }
+.others { margin-top: 24px; display: grid; gap: 8px; }
+.other-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.other { display: grid; grid-template-columns: minmax(0, 2fr) auto minmax(0, 3fr) auto; gap: 10px; align-items: center; overflow-wrap: anywhere; }
 .row-actions .button + .button { margin-left: 4px; }
 
 .detail {
@@ -449,6 +459,9 @@ h1 { font-size: 24px; font-weight: 650; letter-spacing: -.4px; }
 /* Narrow windows: the table becomes one card per sandbox. */
 @media (max-width: 860px) {
   .view { padding: 20px 16px 32px; }
+  .sandbox-table tbody tr.project-row, .sandbox-table tbody tr.instance-row { grid-template-columns: 1fr; border: 0; background: none; }
+  .project-actions { float: none; display: block; margin-top: 6px; }
+  .other { grid-template-columns: 1fr; }
   .topbar { padding: 0 16px; }
   .sandbox-table, .sandbox-table tbody, .sandbox-table tr, .sandbox-table th, .sandbox-table td { display: block; }
   .sandbox-table { border: 0; background: none; }

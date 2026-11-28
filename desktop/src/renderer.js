@@ -52,6 +52,8 @@
     goProject: el('go-project'),
     layout: el('sandbox-layout'),
     rows: el('sandbox-rows'),
+    others: el('sandbox-others'),
+    othersList: el('sandbox-others-list'),
     detailTitle: el('detail-title'),
     detailStatus: el('detail-status'),
     detailSub: el('detail-sub'),
@@ -65,17 +67,20 @@
     view: 'project',
     runtime: null,
     templates: [],
-    project: null,
+    projects: [], // open projects, in the order they were opened
     openingId: null,
     projectError: null,
-    sandboxes: model.createSandboxState(null),
-    selected: null,
+    sandboxes: model.createSandboxState(),
+    selected: null, // row key
     actionError: null,
     notice: '',
+    creating: {}, // configPath -> true while "New instance" runs
   };
   let logTimer = null;
-  const inFlight = new Map(); // sandbox name -> { operation, names } of the request it waits on
+  const inFlight = new Map(); // row key -> request it waits on
   let followInFlight = false;
+  let refreshSeq = 0;
+  let restored = false;
 
   function setState(patch) {
     if (Object.keys(patch).every((key) => state[key] === patch[key])) return;
@@ -105,7 +110,7 @@
     if (!key) return;
     const match = [...container.querySelectorAll('[data-focus-key]')].find((item) => item.dataset.focusKey === key);
     if (match && !match.disabled) match.focus();
-    else if (match) container.querySelector(`[data-focus-key="${key.split(':')[0]}:select"]`)?.focus();
+    else if (match) container.querySelector(`[data-focus-key="${key.split('|')[0]}|select"]`)?.focus();
   }
 
   // ---------- Runtime (Python interpreter) ----------
@@ -165,42 +170,65 @@
     }
   }
 
+  function projectFor(configPath) {
+    return state.projects.find((project) => project.configPath === configPath) || null;
+  }
+
+  function addProject(project) {
+    const projects = projectFor(project.configPath)
+      ? state.projects.map((item) => (item.configPath === project.configPath ? project : item))
+      : [...state.projects, project];
+    return projects;
+  }
+
+  // Opening adds a project; projects already open stay open with their sandboxes.
   async function openProject(opener, id) {
     if (state.openingId) return;
     setState({ openingId: id || 'file', projectError: null });
     try {
       const project = await opener();
       if (!project) { setState({ openingId: null }); return; }
-      const sandboxes = model.createSandboxState(project.config);
-      setState({
-        openingId: null,
-        project,
-        sandboxes,
-        selected: sandboxes.order[0] || null,
-        actionError: null,
-        notice: '',
-        view: 'sandboxes',
-      });
+      const projects = addProject(project);
+      const sandboxes = model.buildSandboxState(projects, currentRecords(), state.sandboxes);
+      const first = sandboxes.order.find((key) => sandboxes.rows[key].configPath === project.configPath);
+      setState({ openingId: null, projects, sandboxes, selected: first || state.selected, actionError: null, notice: '', view: 'sandboxes' });
       el('sandboxes-title').focus();
-      runAction('status');
+      refresh();
     } catch (error) {
       setState({ openingId: null, projectError: describeError(error) });
     }
   }
 
+  async function closeProject(configPath) {
+    try { await desktop.closeProject(configPath); } catch { /* the renderer copy is what matters here */ }
+    const projects = state.projects.filter((project) => project.configPath !== configPath);
+    const sandboxes = model.buildSandboxState(projects, currentRecords(), state.sandboxes);
+    setState({
+      projects,
+      sandboxes,
+      selected: sandboxes.rows[state.selected] ? state.selected : sandboxes.order[0] || null,
+      notice: 'Project closed here. Its sandboxes keep running in Kiri until you stop them.',
+    });
+  }
+
+  function openTemplateIds() {
+    return new Set(state.projects.filter((project) => project.origin?.kind === 'template').map((project) => project.origin.id));
+  }
+
   function renderTemplates() {
     ui.templatesEmpty.hidden = state.templates.length > 0;
-    const openId = state.project?.origin?.kind === 'template' ? state.project.origin.id : null;
+    const open = openTemplateIds();
     const items = state.templates.map((template) => {
       const loading = state.openingId === template.id;
+      const isOpen = open.has(template.id);
       const button = node('button', {
         type: 'button',
         className: 'template',
-        'aria-current': openId === template.id ? 'true' : null,
+        'aria-current': isOpen ? 'true' : null,
         'aria-busy': loading ? 'true' : null,
         disabled: Boolean(state.openingId) || !runtimeReady(),
-        dataset: { id: template.id, focusKey: `${template.id}:select` },
-        onClick: () => openProject(() => desktop.openTemplate(template.id), template.id),
+        dataset: { id: template.id, focusKey: `${template.id}|select` },
+        onClick: () => (isOpen ? showView('sandboxes') : openProject(() => desktop.openTemplate(template.id), template.id)),
       }, [
         node('span', { className: 'template-number', text: template.number, 'aria-hidden': 'true' }),
         node('span', { className: 'template-body' }, [
@@ -208,7 +236,7 @@
           node('span', { className: 'template-desc', text: template.description }),
         ]),
         node('span', { className: 'template-tags' }, template.platforms.map((platform) => node('span', { className: 'tag', text: platform }))),
-        node('span', { className: 'template-state', text: loading ? 'Opening…' : openId === template.id ? 'Open' : '' }),
+        node('span', { className: 'template-state', text: loading ? 'Opening…' : isOpen ? 'Open' : '' }),
       ]);
       return node('li', {}, [button]);
     });
@@ -224,74 +252,175 @@
     const ready = runtimeReady();
     ui.openFile.disabled = busy || !ready;
     const checking = !state.runtime || state.runtime.checking;
+    const count = state.projects.length;
     ui.projectStatus.textContent = busy
       ? 'Opening and validating the manifest…'
       : checking ? 'Checking the Python environment…'
         : !ready ? 'Projects open once the Python setup above is fixed.'
-          : state.project ? `Open: ${state.project.configPath}` : '';
+          : count === 1 ? `Open: ${state.projects[0].configPath}`
+            : count > 1 ? `${count} projects open. Open more to run them side by side.` : '';
     renderError(state.projectError, ui.projectError, ui.projectErrorTitle, ui.projectErrorNext, ui.projectErrorDetail);
     renderTemplates();
+  }
+
+  // ---------- Kiri listing ----------
+
+  function currentRecords() {
+    const s = state.sandboxes;
+    const records = [...s.others];
+    for (const key of s.order) {
+      const row = s.rows[key];
+      if (!row.container) continue;
+      const project = projectFor(row.configPath);
+      records.push({
+        container: row.container, project: project ? project.projectId : '', instance: row.instance, service: row.service,
+        manifest: row.configPath, state: row.status === 'running' ? 'running' : 'exited', url: row.url,
+      });
+    }
+    return records;
+  }
+
+  // Reads every instance from Kiri. Only the newest refresh may apply its result.
+  async function refresh({ quiet = false } = {}) {
+    const seq = ++refreshSeq;
+    try {
+      const records = await desktop.listSandboxes();
+      if (seq !== refreshSeq) return null;
+      const sandboxes = model.reduceSandboxes(state.sandboxes, { type: 'listing', projects: state.projects, records, at: Date.now() });
+      setState({
+        sandboxes,
+        selected: sandboxes.rows[state.selected] ? state.selected : sandboxes.order[0] || null,
+        ...(quiet ? {} : { notice: `Status read from Kiri at ${formatTime(Date.now())}.` }),
+      });
+      probeHealth();
+      return records;
+    } catch (error) {
+      if (seq !== refreshSeq) return null;
+      const described = describeError(error);
+      setState({ actionError: { ...described, operation: 'status', target: null }, notice: `Status failed at ${formatTime(Date.now())}.` });
+      return null;
+    }
+  }
+
+  // After an app restart, reopen every project that still owns a sandbox in Kiri.
+  async function restoreFromKiri() {
+    if (restored || !runtimeReady()) return;
+    restored = true;
+    const records = await refresh({ quiet: true });
+    if (!records) return;
+    const manifests = [...new Set(records.map((record) => record.manifest).filter(Boolean))];
+    let projects = state.projects;
+    for (const manifest of manifests) {
+      if (projects.some((project) => project.configPath === manifest)) continue;
+      try {
+        projects = [...projects, await desktop.restoreProject(manifest)];
+      } catch {
+        // A manifest that moved or no longer validates stays under "Other sandboxes".
+      }
+    }
+    if (projects !== state.projects) {
+      setState({ projects, notice: `Reopened ${projects.length} project${projects.length === 1 ? '' : 's'} with sandboxes in Kiri.` });
+      await refresh({ quiet: true });
+    }
   }
 
   // ---------- Sandboxes ----------
 
   const capital = (text) => text.charAt(0).toUpperCase() + text.slice(1);
 
-  function namesLabel(names) {
-    return names && names.length ? names.join(', ') : 'all sandboxes';
+  function projectLabel(configPath) {
+    const project = projectFor(configPath);
+    return project ? (project.config?.name ?? 'Project') : configPath;
+  }
+
+  function targetLabel(target) {
+    if (!target) return 'all sandboxes';
+    const where = `${projectLabel(target.configPath)} #${target.newInstance ? 'new' : target.instance}`;
+    return target.services && target.services.length ? `${target.services.join(', ')} in ${where}` : where;
+  }
+
+  // target: { configPath, instance | newInstance, services } — one project instance.
+  function keysFor(target) {
+    if (target.newInstance) return [];
+    const group = state.sandboxes.groups.find((item) => item.configPath === target.configPath && item.instance === target.instance);
+    if (!group) return [];
+    if (!target.services || !target.services.length) return [...group.rowKeys];
+    return group.rowKeys.filter((key) => target.services.includes(state.sandboxes.rows[key].service));
+  }
+
+  function request(operation, target) {
+    return {
+      operation,
+      configPath: target.configPath,
+      services: target.services || [],
+      ...(target.newInstance ? { newInstance: true } : { instance: target.instance }),
+    };
   }
 
   // quiet: background refresh (log follow) that must not disable controls or move focus.
-  async function runAction(operation, names = [], { quiet = false } = {}) {
-    if (!state.project) return;
+  async function runAction(operation, target, { quiet = false } = {}) {
+    const keys = keysFor(target);
     const at = () => Date.now();
     if (quiet) {
       try {
-        const result = await desktop.runLifecycle({ operation, services: names });
+        const result = await desktop.runLifecycle(request(operation, target));
         const output = result && typeof result === 'object' ? result.output : String(result ?? '');
-        setState({ sandboxes: model.reduceSandboxes(state.sandboxes, { type: 'action-success', operation, names, output, quiet, at: at() }) });
+        setState({ sandboxes: model.reduceSandboxes(state.sandboxes, { type: 'action-success', operation, keys, output, quiet, at: at() }) });
       } catch (error) {
-        setState({ sandboxes: model.reduceSandboxes(state.sandboxes, { type: 'action-failure', operation, names, error: describeError(error), quiet, at: at() }) });
+        setState({ sandboxes: model.reduceSandboxes(state.sandboxes, { type: 'action-failure', operation, keys, error: describeError(error), quiet, at: at() }) });
       }
       return;
     }
-    const request = { operation, names };
-    for (const name of names.length ? names : state.sandboxes.order) inFlight.set(name, request);
+    const pending = { operation, target };
+    for (const key of keys) inFlight.set(key, pending);
+    if (target.newInstance) setState({ creating: { ...state.creating, [target.configPath]: true } });
     setState({
-      sandboxes: model.reduceSandboxes(state.sandboxes, { type: 'action-start', operation, names, at: at() }),
-      notice: `${capital(operation)} requested for ${namesLabel(names)}…`,
+      sandboxes: model.reduceSandboxes(state.sandboxes, { type: 'action-start', operation, keys, at: at() }),
+      notice: `${capital(operation)} requested for ${targetLabel(target)}…`,
     });
     const release = () => {
-      for (const [name, value] of inFlight) if (value === request) inFlight.delete(name);
+      for (const [key, value] of inFlight) if (value === pending) inFlight.delete(key);
+      if (target.newInstance) {
+        const creating = { ...state.creating };
+        delete creating[target.configPath];
+        state = { ...state, creating };
+      }
     };
     try {
-      const result = await desktop.runLifecycle({ operation, services: names });
+      const result = await desktop.runLifecycle(request(operation, target));
       const output = result && typeof result === 'object' ? result.output : String(result ?? '');
       release();
+      const label = target.newInstance && result?.instance ? targetLabel({ ...target, newInstance: false, instance: result.instance }) : targetLabel(target);
       setState({
-        sandboxes: model.reduceSandboxes(state.sandboxes, { type: 'action-success', operation, names, output, at: at() }),
+        sandboxes: model.reduceSandboxes(state.sandboxes, { type: 'action-success', operation, keys, output, at: at() }),
         actionError: operation === 'logs' ? state.actionError : null,
-        notice: `${capital(operation)} finished for ${namesLabel(names)} at ${formatTime(at())}.`,
+        notice: `${capital(operation)} finished for ${label} at ${formatTime(at())}.`,
       });
-      if (operation === 'up') runAction('status', names);
-      if (operation === 'status') probeHealth();
     } catch (error) {
       const described = describeError(error);
       release();
       setState({
-        sandboxes: model.reduceSandboxes(state.sandboxes, { type: 'action-failure', operation, names, error: described, at: at() }),
-        actionError: { ...described, operation, names },
-        notice: `${capital(operation)} failed for ${namesLabel(names)} at ${formatTime(at())}.`,
+        sandboxes: model.reduceSandboxes(state.sandboxes, { type: 'action-failure', operation, keys, error: described, at: at() }),
+        actionError: { ...described, operation, target },
+        notice: `${capital(operation)} failed for ${targetLabel(target)} at ${formatTime(at())}.`,
       });
     }
+    if (operation !== 'logs') await refresh({ quiet: true });
+  }
+
+  // Toolbar actions run once per instance of every open project, in parallel,
+  // so each instance keeps its own request, result and Cancel.
+  function runEverywhere(operation) {
+    const groups = state.sandboxes.groups.filter((group) => projectFor(group.configPath));
+    return Promise.all(groups.map((group) => runAction(operation, { configPath: group.configPath, instance: group.instance, services: [] })));
   }
 
   async function probeHealth() {
-    for (const name of state.sandboxes.order) {
-      const row = state.sandboxes.rows[name];
-      if (row.status !== 'running' || !row.url) continue;
+    for (const key of state.sandboxes.order) {
+      const row = state.sandboxes.rows[key];
+      if (!row || row.status !== 'running' || !row.url) continue;
       const { health } = await desktop.probeSandbox(row.url);
-      setState({ sandboxes: model.reduceSandboxes(state.sandboxes, { type: 'health', name, health }) });
+      setState({ sandboxes: model.reduceSandboxes(state.sandboxes, { type: 'health', key, health }) });
     }
   }
 
@@ -314,117 +443,212 @@
     return node('span', { className: 'pill', dataset: { status }, text: `${model.STATUS_LABELS[status]}${extra}` });
   }
 
-  function cancelRequest(name) {
-    const request = inFlight.get(name);
-    if (request && desktop.cancelLifecycle) desktop.cancelLifecycle({ operation: request.operation, services: request.names });
+  function cancelRequest(key) {
+    const pending = inFlight.get(key);
+    if (pending && desktop.cancelLifecycle) desktop.cancelLifecycle(request(pending.operation, pending.target));
   }
 
-  function actionButton(label, operation, name, row, variant = '') {
-    if (row.pending === operation && inFlight.has(name)) {
+  function rowTarget(row) {
+    return { configPath: row.configPath, instance: row.instance, services: [row.service] };
+  }
+
+  function actionButton(label, operation, row, variant = '') {
+    const who = `${row.service} #${row.instance} in ${projectLabel(row.configPath)}`;
+    const focusKey = `${row.key}|${operation}`;
+    const pending = inFlight.get(row.key);
+    if (row.pending === operation && pending && pending.target.services.length === 1) {
       return node('button', {
-        type: 'button',
-        className: 'button small',
-        'aria-label': `Cancel ${label.toLowerCase()} for ${name}`,
-        dataset: { focusKey: `${name}:${operation}` },
-        text: 'Cancel',
-        onClick: () => cancelRequest(name),
+        type: 'button', className: 'button small', 'aria-label': `Cancel ${label.toLowerCase()} for ${who}`,
+        dataset: { focusKey }, text: 'Cancel', onClick: () => cancelRequest(row.key),
       });
     }
     return node('button', {
       type: 'button',
       className: `button small ${variant}`.trim(),
       disabled: Boolean(row.pending) || null,
-      'aria-label': `${label} ${name}`,
-      dataset: { focusKey: `${name}:${operation}` },
+      'aria-label': `${label} ${who}`,
+      dataset: { focusKey },
       text: row.pending === operation ? `${label}…` : label,
       onClick: () => {
-        setState({ selected: name });
-        runAction(operation, [name]);
+        setState({ selected: row.key });
+        runAction(operation, rowTarget(row));
       },
     });
   }
 
   function urlCell(row) {
-    const port = row.spec.port === null ? '—' : `:${row.spec.port}`;
     if (!row.url) {
+      const port = row.spec.port === null ? '—' : `container :${row.spec.port}`;
       return node('td', { 'data-label': 'Port / URL' }, [
         node('span', { className: 'mono', text: port }),
-        node('span', { className: 'cell-sub', text: 'no URL until running' }),
+        node('span', { className: 'cell-sub', text: 'host port assigned on start' }),
       ]);
     }
     const link = node('button', {
       type: 'button',
       className: 'link mono',
       text: row.url.replace(/^https?:\/\//, ''),
-      'aria-label': `Open ${row.spec.name} player at ${row.url}`,
-      dataset: { focusKey: `${row.spec.name}:url` },
+      'aria-label': `Open ${row.service} #${row.instance} player at ${row.url}`,
+      dataset: { focusKey: `${row.key}|url` },
       onClick: () => desktop.openSandboxUrl(row.url),
     });
     return node('td', { 'data-label': 'Port / URL' }, [link]);
   }
 
-  function renderRows() {
-    const rows = state.sandboxes.order.map((name, index) => {
-      const row = state.sandboxes.rows[name];
-      const selected = state.selected === name;
-      const select = node('button', {
-        type: 'button',
-        className: 'row-select',
-        'aria-pressed': selected ? 'true' : 'false',
-        dataset: { index: String(index), focusKey: `${name}:select` },
-        onClick: () => setState({ selected: name }),
-      }, [
-        node('span', { className: 'row-name', text: name }),
-        node('span', { className: 'row-sub', text: `${row.spec.platform} · ${row.spec.game}` }),
-      ]);
-      const statusDetail = row.error ? row.error.title : row.detail;
-      return node('tr', { className: selected ? 'selected' : '', dataset: { name } }, [
-        node('th', { scope: 'row', 'data-label': 'Sandbox' }, [select]),
-        node('td', { 'data-label': 'Status' }, [pill(row.status), node('span', { className: 'cell-sub', text: statusDetail })]),
-        node('td', { 'data-label': 'Resources', className: 'mono', text: model.resourcesLabel(row.spec) }),
-        urlCell(row),
-        node('td', { 'data-label': 'Health', text: row.health }),
-        node('td', { 'data-label': 'Last action', className: 'mono' }, [
-          node('span', { text: row.lastAction ? `${row.lastAction} · ${formatTime(row.lastActionAt)}` : '—' }),
-        ]),
-        node('td', { className: 'row-actions', 'data-label': 'Actions' }, [
-          actionButton('Up', 'up', name, row, 'primary'),
-          actionButton('Stop', 'stop', name, row),
-          actionButton('Logs', 'logs', name, row),
-          actionButton('Down', 'down', name, row, 'danger'),
-        ]),
-      ]);
+  function groupButton(label, operation, group, variant = '') {
+    const busy = model.isBusy(state.sandboxes, group.rowKeys);
+    return node('button', {
+      type: 'button',
+      className: `button small ${variant}`.trim(),
+      disabled: busy || null,
+      'aria-label': `${label} instance #${group.instance} of ${projectLabel(group.configPath)}`,
+      dataset: { focusKey: `${group.key}|group-${operation}` },
+      text: label,
+      onClick: () => runAction(operation, { configPath: group.configPath, instance: group.instance, services: [] }),
     });
-    preserveFocus(ui.rows, () => ui.rows.replaceChildren(...rows));
+  }
+
+  function projectHeader(project) {
+    const creating = Boolean(state.creating[project.configPath]);
+    const count = state.sandboxes.groups.filter((group) => group.configPath === project.configPath && !group.placeholder).length;
+    return node('tr', { className: 'project-row', dataset: { project: project.configPath } }, [
+      node('th', { scope: 'rowgroup', colspan: '7' }, [
+        node('span', { className: 'project-title', text: project.config?.name ?? 'Project' }),
+        node('span', { className: 'cell-sub', text: ` ${count} instance${count === 1 ? '' : 's'} · ${project.configPath}` }),
+        node('span', { className: 'project-actions' }, [
+          node('button', {
+            type: 'button',
+            className: 'button small primary',
+            disabled: creating || null,
+            'aria-label': `Start a new instance of ${project.config?.name ?? 'this project'}`,
+            dataset: { focusKey: `${project.configPath}|new` },
+            text: creating ? 'Starting…' : 'New instance',
+            onClick: () => runAction('up', { configPath: project.configPath, newInstance: true, services: [] }),
+          }),
+          node('button', {
+            type: 'button',
+            className: 'button small',
+            'aria-label': `Close ${project.config?.name ?? 'this project'}; its sandboxes keep running`,
+            dataset: { focusKey: `${project.configPath}|close` },
+            text: 'Close',
+            onClick: () => closeProject(project.configPath),
+          }),
+        ]),
+      ]),
+    ]);
+  }
+
+  function instanceHeader(group) {
+    const rows = group.rowKeys.map((key) => state.sandboxes.rows[key]);
+    const running = rows.filter((row) => row.status === 'running').length;
+    return node('tr', { className: 'instance-row', dataset: { group: group.key } }, [
+      node('th', { scope: 'rowgroup', colspan: '6' }, [
+        node('span', { className: 'instance-id mono', text: `#${group.instance}` }),
+        node('span', { className: 'cell-sub', text: group.placeholder ? ' not started yet' : ` ${running}/${rows.length} running` }),
+      ]),
+      node('td', { className: 'row-actions' }, [
+        groupButton('Up', 'up', group, 'primary'),
+        groupButton('Stop', 'stop', group),
+        groupButton('Down', 'down', group, 'danger'),
+      ]),
+    ]);
+  }
+
+  function serviceRow(row, index) {
+    const selected = state.selected === row.key;
+    const select = node('button', {
+      type: 'button',
+      className: 'row-select',
+      'aria-pressed': selected ? 'true' : 'false',
+      dataset: { index: String(index), focusKey: `${row.key}|select` },
+      onClick: () => setState({ selected: row.key }),
+    }, [
+      node('span', { className: 'row-name', text: row.service }),
+      node('span', { className: 'row-sub', text: `${row.spec.platform} · ${row.spec.game}` }),
+    ]);
+    const statusDetail = row.error ? row.error.title : row.detail;
+    return node('tr', { className: selected ? 'selected' : '', dataset: { name: row.service, key: row.key, instance: row.instance } }, [
+      node('th', { scope: 'row', 'data-label': 'Sandbox' }, [select]),
+      node('td', { 'data-label': 'Status' }, [pill(row.status), node('span', { className: 'cell-sub', text: statusDetail })]),
+      node('td', { 'data-label': 'Resources', className: 'mono', text: model.resourcesLabel(row.spec) }),
+      urlCell(row),
+      node('td', { 'data-label': 'Health', text: row.health }),
+      node('td', { 'data-label': 'Last action', className: 'mono' }, [
+        node('span', { text: row.lastAction ? `${row.lastAction} · ${formatTime(row.lastActionAt)}` : '—' }),
+      ]),
+      node('td', { className: 'row-actions', 'data-label': 'Actions' }, [
+        actionButton('Up', 'up', row, 'primary'),
+        actionButton('Stop', 'stop', row),
+        actionButton('Logs', 'logs', row),
+        actionButton('Down', 'down', row, 'danger'),
+      ]),
+    ]);
+  }
+
+  function renderRows() {
+    const out = [];
+    let index = 0;
+    for (const project of state.projects) {
+      out.push(projectHeader(project));
+      for (const group of state.sandboxes.groups.filter((item) => item.configPath === project.configPath)) {
+        out.push(instanceHeader(group));
+        for (const key of group.rowKeys) out.push(serviceRow(state.sandboxes.rows[key], index++));
+      }
+    }
+    preserveFocus(ui.rows, () => ui.rows.replaceChildren(...out));
+  }
+
+  // Sandboxes Kiri reports for projects not open here (another checkout, or
+  // created before instance labels). Listed read-only; ones with a known
+  // manifest can be opened to manage them.
+  function renderOthers() {
+    const others = state.sandboxes.others;
+    ui.others.hidden = others.length === 0;
+    const items = others.map((record) => node('li', { className: 'other' }, [
+      node('span', { className: 'mono', text: record.container }),
+      pill(model.mapRuntimeState(record.state).status),
+      node('span', { className: 'cell-sub', text: record.manifest || 'manifest unknown (made by an older version)' }),
+      record.manifest ? node('button', {
+        type: 'button', className: 'button small', text: 'Open project',
+        'aria-label': `Open the project that owns ${record.container}`,
+        onClick: () => openProject(() => desktop.restoreProject(record.manifest), null),
+      }) : node('span'),
+    ]));
+    ui.othersList.replaceChildren(...items);
   }
 
   function renderDetail() {
     const row = state.selected ? state.sandboxes.rows[state.selected] : null;
-    ui.refreshLogs.disabled = !row || Boolean(row.pending);
+    ui.refreshLogs.disabled = !row || Boolean(row.pending) || !row.container;
     if (!row) {
       ui.detailTitle.textContent = 'Select a sandbox';
       ui.detailSub.textContent = '';
       ui.detailConfig.replaceChildren();
       ui.detailLog.hidden = true;
+      ui.logNote.textContent = 'Logs appear here after you load them.';
       return;
     }
     const spec = row.spec;
-    ui.detailTitle.textContent = spec.name;
+    ui.detailTitle.textContent = `${spec.name} #${row.instance}`;
     ui.detailStatus.dataset.status = row.status;
     ui.detailStatus.textContent = model.STATUS_LABELS[row.status];
     ui.detailSub.textContent = row.error ? `${row.error.title}. ${row.error.next}` : row.detail;
     const fields = [
+      ['Project', projectLabel(row.configPath)],
+      ['Instance', `#${row.instance}`],
+      ['Container', row.container || 'not created'],
+      ['URL', row.url || '—'],
       ['Console', spec.model ? `${spec.platform} (${spec.model})` : spec.platform],
       ['Game', spec.game],
       ['Emulator', spec.emulator],
       ['Resources', model.resourcesLabel(spec)],
-      ['Port', spec.port === null ? '—' : String(spec.port)],
+      ['Container port', spec.port === null ? '—' : String(spec.port)],
       ['Output', `video ${spec.video} · audio ${spec.audio}`],
       ['Network', spec.network],
       ['Gamepads', spec.gamepads === null ? '—' : String(spec.gamepads)],
       ['Restart', spec.restart],
       ['Depends on', spec.dependsOn.length ? spec.dependsOn.join(', ') : 'none'],
-      ['Saves', spec.saves],
+      ['Saves', row.instance === model.DEFAULT_INSTANCE ? spec.saves : `.gamecomposer/instances/${row.instance}/${String(spec.saves).replace(/^\.\//, '')}`],
     ];
     ui.detailConfig.replaceChildren(...fields.flatMap(([term, value]) => [node('dt', { text: term }), node('dd', { text: value })]));
     const hasLogs = Boolean(row.logs);
@@ -435,8 +659,9 @@
     }
     ui.logNote.textContent = row.logsError
       ? `Logs unavailable: ${row.logsError.title}. ${row.logsError.next}`
-      : row.status === 'running' ? `Following logs every ${LOG_POLL_MS / 1000} s while running.`
-        : hasLogs ? 'Showing the last loaded logs.' : 'No logs loaded. Press Refresh logs to read them.';
+      : !row.container ? 'No container yet, so there are no logs. Press Up to start it.'
+        : row.status === 'running' ? `Following logs every ${LOG_POLL_MS / 1000} s while running.`
+          : hasLogs ? 'Showing the last loaded logs.' : 'No logs loaded. Press Refresh logs to read them.';
   }
 
   function syncLogPolling() {
@@ -445,9 +670,9 @@
     if (follow && !logTimer) {
       logTimer = root.setInterval(() => {
         const current = state.selected ? state.sandboxes.rows[state.selected] : null;
-        if (current && !current.pending && !followInFlight) {
+        if (current && !current.pending && current.status === 'running' && !followInFlight) {
           followInFlight = true;
-          runAction('logs', [state.selected], { quiet: true }).finally(() => { followInFlight = false; });
+          runAction('logs', rowTarget(current), { quiet: true }).finally(() => { followInFlight = false; });
         }
       }, LOG_POLL_MS);
     } else if (!follow && logTimer) {
@@ -465,19 +690,24 @@
   }
 
   function renderSandboxes() {
-    const open = Boolean(state.project);
+    const open = state.projects.length > 0;
     const busy = model.isBusy(state.sandboxes);
     ui.sandboxEmpty.hidden = open;
     ui.layout.hidden = !open;
     ui.summary.hidden = !open;
-    for (const button of [ui.refreshStatus, ui.upAll, ui.stopAll, ui.downAll, ui.retryAction]) button.disabled = !open || busy;
-    ui.sandboxesSub.textContent = open
-      ? `${state.project.config?.name ?? 'Project'} · ${state.project.configPath}`
-      : 'Open a project to see its sandboxes.';
+    ui.refreshStatus.disabled = !runtimeReady();
+    for (const button of [ui.upAll, ui.stopAll, ui.downAll]) button.disabled = !open || busy;
+    ui.retryAction.disabled = !state.actionError || (state.actionError.target ? model.isBusy(state.sandboxes, keysFor(state.actionError.target)) : false);
+    const count = state.projects.length;
+    ui.sandboxesSub.textContent = !open
+      ? 'Open a project to see its sandboxes.'
+      : count === 1 ? `${state.projects[0].config?.name ?? 'Project'} · ${state.projects[0].configPath}`
+        : `${count} projects · ${state.sandboxes.groups.filter((group) => !group.placeholder).length} instances`;
     ui.notice.textContent = state.notice;
     const error = state.actionError;
     renderError(error ? { ...error, title: `${capital(error.operation)}: ${error.title}` } : null,
       ui.sandboxError, ui.sandboxErrorTitle, ui.sandboxErrorNext, ui.sandboxErrorDetail);
+    renderOthers();
     if (!open) return;
     renderSummary();
     renderRows();
@@ -496,7 +726,9 @@
     const total = state.sandboxes.order.length;
     ui.navCount.hidden = total === 0;
     ui.navCount.textContent = String(total);
-    ui.projectName.textContent = state.project ? (state.project.config?.name ?? 'Project') : 'No project open';
+    const count = state.projects.length;
+    ui.projectName.textContent = count === 0 ? 'No project open'
+      : count === 1 ? (state.projects[0].config?.name ?? 'Project') : `${count} projects`;
   }
 
   function render() {
@@ -536,8 +768,13 @@
       const index = selects.indexOf(current);
       const target = selects[event.key === 'ArrowDown' ? Math.min(index + 1, selects.length - 1) : Math.max(index - 1, 0)];
       target.focus();
-      setState({ selected: target.closest('tr').dataset.name });
+      setState({ selected: target.closest('tr').dataset.key });
     });
+  }
+
+  async function startup() {
+    await checkRuntime(false);
+    await restoreFromKiri();
   }
 
   function init() {
@@ -549,17 +786,19 @@
     ui.navProject.addEventListener('click', () => showView('project'));
     ui.navSandboxes.addEventListener('click', () => showView('sandboxes'));
     ui.goProject.addEventListener('click', () => showView('project'));
-    ui.runtimeChip.addEventListener('click', () => { showView('project'); checkRuntime(true); });
-    ui.recheckRuntime.addEventListener('click', () => checkRuntime(true));
+    ui.runtimeChip.addEventListener('click', () => { showView('project'); checkRuntime(true).then(restoreFromKiri); });
+    ui.recheckRuntime.addEventListener('click', () => checkRuntime(true).then(restoreFromKiri));
     ui.copyCommand.addEventListener('click', copyCommand);
     ui.openFile.addEventListener('click', () => openProject(() => desktop.openProject(), null));
-    ui.refreshStatus.addEventListener('click', () => runAction('status'));
-    ui.upAll.addEventListener('click', () => runAction('up'));
-    ui.stopAll.addEventListener('click', () => runAction('stop'));
-    ui.downAll.addEventListener('click', () => runAction('down'));
+    ui.refreshStatus.addEventListener('click', () => refresh());
+    ui.upAll.addEventListener('click', () => runEverywhere('up'));
+    ui.stopAll.addEventListener('click', () => runEverywhere('stop'));
+    ui.downAll.addEventListener('click', () => runEverywhere('down'));
     ui.retryAction.addEventListener('click', () => {
       const failed = state.actionError;
-      if (failed) runAction(failed.operation, failed.names || []);
+      if (!failed) return;
+      if (failed.target) runAction(failed.operation, failed.target);
+      else refresh();
     });
     ui.copyError.addEventListener('click', async () => {
       const failed = state.actionError;
@@ -573,10 +812,13 @@
       }
       root.setTimeout(() => { ui.copyError.textContent = 'Copy details'; }, 2500);
     });
-    ui.refreshLogs.addEventListener('click', () => state.selected && runAction('logs', [state.selected]));
+    ui.refreshLogs.addEventListener('click', () => {
+      const row = state.selected ? state.sandboxes.rows[state.selected] : null;
+      if (row) runAction('logs', rowTarget(row));
+    });
     initKeyboard();
     render();
-    checkRuntime(false);
+    startup();
     loadTemplates();
   }
 
