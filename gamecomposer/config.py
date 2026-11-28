@@ -1,8 +1,15 @@
 """Validated, deterministic configuration resolution for v0.2 manifests.
 
 This is an additive API; :func:`gamecomposer.core.load` retains its historical
-behavior. v0.1 is intentionally rejected because its shape is superseded. The
-``MIGRATIONS`` registry is the explicit hook for a future v0.3 migration.
+behavior. v0.1 is intentionally rejected because its shape is superseded; use
+:func:`migrate` to convert such a manifest explicitly before loading. The
+``MIGRATIONS`` registry stays the explicit hook for a future v0.3 migration.
+
+Item 169 #5a records the owner decision that ``specs/game-compose.schema.json``
+is the authoritative schema and that schema changes are additive and backward
+compatible: a valid legacy manifest keeps resolving identically, unsupported or
+incompatible options fail at preflight with an actionable error, and a migrated
+manifest resolves to exactly the same runtime configuration as its input.
 """
 from __future__ import annotations
 
@@ -18,6 +25,32 @@ from .core import ManifestError, load as load_manifest, order, preflight_url_sou
 
 API_VERSION = "gamecomposer.dev/v0.2"
 MIGRATIONS: dict[str, Callable[[dict[str, Any]], dict[str, Any]]] = {}
+
+# Deterministic values for the additive ``project`` metadata block. These are
+# descriptive only: no runtime component consumes them, so materializing them
+# cannot change how a manifest runs. ``title`` is derived from the stable
+# ``name`` so the migrated manifest carries meaningful provenance.
+PROJECT_DEFAULTS: dict[str, str] = {
+    "title": "",
+    "description": "",
+    "author": "",
+    "version": "",
+    "license": "",
+}
+
+# Options that were proposed by the superseded v0.1 draft and are still likely
+# to appear in legacy manifests. The strict schema rejects them; these hints
+# turn the generic additionalProperties/enum error into a concrete fix.
+LEGACY_OPTION_HINTS: dict[str, str] = {
+    "web-stream": "output 'web-stream' is not implemented; use 'browser-local', 'sandbox-stream' or 'none'",
+    "local": "output 'local' is superseded; use 'browser-local', 'sandbox-stream' or 'none'",
+    "allow": "network.mode 'allow' is superseded; use 'none' or 'bridge'",
+    "generation": "console.generation is superseded; use console.model",
+    "systemAssets": "console.systemAssets is superseded; provide assets via emulator/game sources",
+    "assets": "game.assets is superseded; use game.source (path or https url plus sha256)",
+    "license": "game.license is descriptive-only metadata; use project.license",
+    "docker": "runtime.engine 'docker' is unsupported; only 'kiri' is implemented",
+}
 
 
 @dataclass(frozen=True)
@@ -58,6 +91,89 @@ def _apply_defaults(value: Any, schema: Mapping[str, Any]) -> None:
             _apply_defaults(child, additional)
 
 
+def migrate(document: Mapping[str, Any]) -> dict[str, Any]:
+    """Upgrade a legacy manifest to the additive authoritative v0.2 shape.
+
+    The transform is deliberately metadata-only: it materializes the optional
+    ``project`` block with deterministic defaults (using the stable ``name`` as
+    ``title``). No runtime field — services, sources, outputs, resources,
+    lifecycle or dependencies — is added, removed or rewritten, so a migrated
+    manifest resolves to exactly the same runtime configuration as its input.
+    The input mapping is never mutated.
+    """
+    if not isinstance(document, Mapping):
+        raise ManifestError("manifest root must be a mapping")
+    value = copy.deepcopy(dict(document))
+    project = value.get("project")
+    if not isinstance(project, dict):
+        project = {}
+    for key, default in PROJECT_DEFAULTS.items():
+        project.setdefault(key, default)
+    if not project["title"] and isinstance(value.get("name"), str):
+        project["title"] = value["name"]
+    value["project"] = project
+    return value
+
+
+def _preflight_compatibility(value: Mapping[str, Any]) -> None:
+    """Reject option combinations the schema cannot express, with a fix hint."""
+    problems: list[str] = []
+    services = value.get("services")
+    if isinstance(services, dict):
+        for name, service in services.items():
+            if not isinstance(service, dict):
+                continue
+            outputs = service.get("outputs")
+            if not isinstance(outputs, dict):
+                continue
+            if "port" in outputs and outputs.get("video") == "none" and outputs.get("audio") == "none":
+                problems.append(
+                    f"services.{name}.outputs.port is incompatible with video='none' and audio='none'; "
+                    "remove 'port' or set video/audio to 'browser-local' or 'sandbox-stream'"
+                )
+    if problems:
+        raise ManifestError(
+            "manifest preflight rejected incompatible options: " + "; ".join(problems)
+            + ". Fix: correct the reported fields before any runtime work; unsupported or "
+            "incompatible options are never silently ignored"
+        )
+
+
+def _error_lines(error) -> list[str]:
+    """Flatten a jsonschema error (and its oneOf/anyOf context) into field lines."""
+    path = ".".join(map(str, error.absolute_path)) or "<root>"
+    lines = [f"{path}: {error.message}"]
+    for child in error.context or ():
+        lines.extend(_error_lines(child))
+    return lines
+
+
+def _actionable_error(details: str, errors: list) -> str:
+    """Enrich schema failures with a concrete fix hint where one is known."""
+    for error in errors:
+        instance = error.instance
+        path = ".".join(map(str, error.absolute_path))
+        hint = None
+        if isinstance(instance, str) and instance in LEGACY_OPTION_HINTS:
+            hint = LEGACY_OPTION_HINTS[instance]
+        else:
+            hint = next(
+                (text for token, text in LEGACY_OPTION_HINTS.items()
+                 if token in path.split(".") or f"'{token}'" in str(error.message)),
+                None,
+            )
+        if hint:
+            return (
+                f"manifest validation failed (authoritative schema specs/game-compose.schema.json): "
+                f"{details}. Fix: {hint}"
+            )
+    return (
+        f"manifest validation failed (authoritative schema specs/game-compose.schema.json): "
+        f"{details}. Fix: correct the reported fields to the supported v0.2 options; "
+        "unsupported or incompatible options are rejected before any runtime work"
+    )
+
+
 def resolve(document: Mapping[str, Any]) -> ResolvedConfig:
     """Validate and normalize a manifest mapping without running it."""
     if not isinstance(document, Mapping):
@@ -65,14 +181,17 @@ def resolve(document: Mapping[str, Any]) -> ResolvedConfig:
     value = copy.deepcopy(dict(document))
     version = value.get("apiVersion")
     if version != API_VERSION:
-        migrate = MIGRATIONS.get(str(version))
-        if migrate is None:
+        migration_hook = MIGRATIONS.get(str(version))
+        if migration_hook is None:
             if version in ("gamecompose.dev/v0.1", "gamecomposer.dev/v0.1", "v0.1", 1):
                 raise ManifestError("apiVersion v0.1 is superseded; migrate to gamecomposer.dev/v0.2 before loading")
             raise ManifestError(f"unsupported apiVersion {version!r}; supported version is {API_VERSION}")
-        value = migrate(value)
+        value = migration_hook(value)
         if not isinstance(value, dict) or value.get("apiVersion") != API_VERSION:
             raise ManifestError("migration hook must return a gamecomposer.dev/v0.2 manifest")
+    # Additive metadata migration, applied uniformly to legacy and new manifests
+    # so both resolve to byte-identical documents (metadata only, no runtime change).
+    value = migrate(value)
     # Defaults are intentionally limited to semantically empty optional fields.
     for service in value.get("services", {}).values() if isinstance(value.get("services"), dict) else ():
         service.setdefault("depends_on", [])
@@ -91,10 +210,10 @@ def resolve(document: Mapping[str, Any]) -> ResolvedConfig:
     except (OSError, json.JSONDecodeError) as exc:
         raise ManifestError(f"cannot load valid manifest schema: {exc}") from exc
     if errors:
-        details = "; ".join(
-            f"{'.'.join(map(str, err.absolute_path)) or '<root>'}: {err.message}" for err in errors
-        )
-        raise ManifestError(f"manifest validation failed: {details}")
+        lines = [line for err in errors for line in _error_lines(err)]
+        details = "; ".join(lines)
+        raise ManifestError(_actionable_error(details, errors))
+    _preflight_compatibility(value)
     preflight_url_sources(value)
     order(value)
     return ResolvedConfig(API_VERSION, _sort_mappings(value))

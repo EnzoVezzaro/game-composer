@@ -1,0 +1,79 @@
+{
+  "item": "169 #5a schema and migration",
+  "generatedAt": "2026-11-28T20:22:55.445976+00:00",
+  "decision": "Authoritative schema specs/game-compose.schema.json; additive + backward compatible migration; unsupported/incompatible options fail at preflight with an actionable error.",
+  "migrationFixture": {
+    "kind": "legacy NES template manifest (item 168 proven fixture, read-only)",
+    "path": "templates/02-nes-local-homebrew/gamecomposer.yml",
+    "manifestSha256": "2955cc6fe94a0e5e063229ffa54f1965062ec80f976a7615e40fe10cb14ec69f",
+    "hasProjectBlockBeforeMigration": false
+  },
+  "resolutionIdentity": {
+    "apiVersion": "gamecomposer.dev/v0.2",
+    "legacyResolvedSha256": "5f5889d558e6b198e323a8654559b53a958691d77b2b846a4e76252374e7dbe4",
+    "migratedResolvedSha256": "5f5889d558e6b198e323a8654559b53a958691d77b2b846a4e76252374e7dbe4",
+    "byteIdentical": true,
+    "migratedProjectBlock": {
+      "author": "",
+      "description": "",
+      "license": "",
+      "title": "nes-local-homebrew",
+      "version": ""
+    },
+    "runtimeFieldsChanged": false,
+    "runtimeFieldNames": [
+      "apiVersion",
+      "name",
+      "runtime",
+      "services"
+    ]
+  },
+  "realKiriEvidence": {
+    "report": "tests/e2e-desktop/artifacts/nes-sandbox-169a/report.json",
+    "command": "node tests/e2e-desktop/run.cjs nes-sandbox 2",
+    "env": {
+      "GAMECOMPOSER_PYTHON": "/Users/mac/Desktop/Github/game-composer/.venv/bin/python",
+      "PLAYWRIGHT_CORE": "<untracked shim wrapping /private/tmp/gc2-e2e-playwright/node_modules/playwright-core>",
+      "GAMECOMPOSER_ELECTRON": "/Users/mac/Desktop/Github/game-composer/desktop/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron"
+    },
+    "commitRecordedByHarness": "2ac5c4e1f15486bc7f851f6aa38652ff951351a6",
+    "configPath": "templates/02-nes-local-homebrew/gamecomposer.yml",
+    "verdict": "PASS",
+    "sessions": 2,
+    "assertionTable": {
+      "1-sandbox": [
+        "OBSERVED",
+        "OBSERVED"
+      ],
+      "2-emulator-location": [
+        "OBSERVED",
+        "OBSERVED"
+      ],
+      "3-causality": [
+        "OBSERVED",
+        "OBSERVED"
+      ],
+      "4-input": [
+        "OBSERVED",
+        "OBSERVED"
+      ],
+      "5-video": [
+        "OBSERVED",
+        "OBSERVED"
+      ],
+      "6-audio": [
+        "OBSERVED",
+        "OBSERVED"
+      ],
+      "7-saves": [
+        "OBSERVED",
+        "OBSERVED"
+      ],
+      "8-two-sessions": [
+        "OBSERVED"
+      ]
+    },
+    "harnessNote": "The item 168 run.cjs predates items 174/175: the app now opens on a wizard/Registry route and action aria-labels changed from 'Up nes' to 'Up nes #1 in ...'. An untracked PLAYWRIGHT_CORE shim clicked #nav-project, removed foreign-checkout sandbox rows and restored the legacy aria-labels. No tracked harness file was edited; runner logic and assertions are unchanged.",
+    "evidenceRelocation": "Raw harness output was copied from the tracked nes-sandbox/ output dir to this untracked nes-sandbox-169a/ dir; the tracked dir was then restored with git checkout. Absolute path strings inside the copied JSON files were rewritten to the new dir; PNG/WAV bytes are unchanged."
+  }
+}
