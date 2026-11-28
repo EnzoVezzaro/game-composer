@@ -1,8 +1,8 @@
-<p><img src="assets/brand/lockup-light.svg" alt="Game Composer" width="304" /></p>
+<p><img src="assets/brand/lockup-light.svg" alt="Kitty" width="304" /></p>
 
-# Game Composer Desktop
+# Kitty Desktop
 
-Electron app for opening a `gamecomposer.yml` project (one of the showcase templates or your own file) and managing its sandboxes through the Game Composer SDK and the shared Python API.
+Electron app for opening a `gamecomposer.yml` project (one of the showcase templates or your own file) and managing its sandboxes through the Kitty SDK and the shared Python API.
 
 ## Development setup
 

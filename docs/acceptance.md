@@ -1,35 +1,32 @@
-# End-to-end acceptance and evidence
+# Kitty acceptance and evidence tracking
 
-The release claim is tied to a recorded run on a named host, runtime version, image digest, homebrew game, and controller. Store the manifest, asset checksum and provenance, command results, and observations together. Record graphics, audio, controls, and saves separately so a partial pass stays visible. `tests/e2e-strategy/STRATEGY.md` and `REPORT_TEMPLATE.md` define the pass bar: **PASS — playable path evidenced** requires real launch, input, before/after display captures, a fresh-session repeat, and reproducible artifacts. Source inspection, a successful build, a running container, or an HTTP 200 is a prerequisite, not playability evidence.
+The release claim is tied to a recorded run on a named host, Linux guest image, Kiri version, emulator and game digests, and controller. Record launch, input-correlated display, audio, saves, and teardown separately. A container start or HTTP response alone is not a playability pass.
 
-## Current evidence status
+## Per-host emulator acceptance
 
-| Claim | Evidence in this checkout | Status |
-| --- | --- | --- |
-| CLI exists and validates all shipped manifests | `pyproject.toml` declares `gamecompose` / `game-compose`; `gamecompose --help` and `config` on `gamecomposer.yml`, `examples/nes/gamecomposer.yml`, `examples/snes/gamecomposer.yml` succeeded locally during closeout (Python 3.10+, PyYAML + jsonschema). | Implemented and locally checked (resolves R5) |
-| Strict v0.2 schema, path containment, dependency order/cycle checks | `specs/game-compose.schema.json` (`additionalProperties: false`), `gamecomposer/core.py` (`_resolve_project_path`, `order`). | Implemented and locally checked via `config` |
-| Kiri is available on this host | Read-only `kiri version` / `kiri ps`; `docs/PLATFORM-MATRIX.md` local evidence. | Locally evidenced for Kiri, **not** for playability |
-| Image build, SHA-256 verified download/cache, mounts, loopback publish, lifecycle | `gamecomposer/runtime.py`; `kiri ps` showed launched `gamecomposer-<id>-*:local` images and `gc-<id>-*` containers with `127.0.0.1` port mappings. | Implemented; launch orchestration observed, not a playability pass |
-| Playability of NES / SNES examples (frames, audio, input) | No completed `REPORT_TEMPLATE.md` exists. | **UNKNOWN — not claimed** (R1 stays open) |
-| Docker dependency | None for the operator: Kiri is Docker-API-compatible and the adapter drives Kiri's CLI; no Docker CLI/daemon/Compose file is required. | Contract clarified across owned docs (resolves R2) |
+Each cell is an evidence state. Keep **UNKNOWN** and **BLOCKED** visible until a qualifying run updates it. A complete playability pass requires every row for that host and console to pass in a real run; browser-side emulation does not satisfy the in-sandbox gate.
 
-A passing `config` or `ps` must never be quoted as a game-session pass. The Docker wording above is the consistent phrasing used in `README.md`, `docs/user-guide.md`, `docs/architecture.md`, and `docs/roadmap.md`.
+| Host OS | Console | Launch in sandbox | Input-correlated display | Audible audio | Save / restore | Teardown | Overall |
+|---|---|---|---|---|---|---|---|
+| macOS | NES | **REPORTED** — container starts; emulator executes in host browser | **REPORTED** — browser-side input changes display; not sandboxed emulation | **UNKNOWN** | **UNKNOWN** | **REPORTED** — container lifecycle exercised, not a full acceptance record | **BLOCKED** — fails in-sandbox emulator gate |
+| macOS | SNES | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** |
+| Windows | NES | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** |
+| Windows | SNES | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** |
+| Linux | NES | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** |
+| Linux | SNES | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** |
+| SteamOS | NES | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** |
+| SteamOS | SNES | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** |
 
-## Local play
+Host compatibility is tracked separately in the [platform matrix](PLATFORM-MATRIX.md). Windows, Linux, and SteamOS host support remain UNKNOWN until observed on those hosts. Linux is the only guest target for the first milestone.
 
-Run these from one host with the chosen runtime and a redistributable homebrew fixture (the repo ships JSNES + *8-Bit Table Tennis* and EmulatorJS 4.2.3 + *Pocket Bugs*). Record exact versions and digests.
+## Evidence labels and provenance
 
-1. Start on a clean supported host with Kiri and the chosen runtime. Run `gamecompose --file <manifest> config` and inspect the normalized output; confirm it starts no processes. *(Executable today.)*
-2. Run `up` for one service. Confirm `ps` reports it and `logs` identifies its output. Verify rendered frames, audible game audio, and gameplay input from the selected controller. *(Commands are implemented; the graphics/audio/input observations require a recorded E2E pass and are not yet evidenced.)*
-3. Create an in-game save, run `stop`, start again, and load the save. Run `up` a second time and confirm there is still one running instance. *(Idempotent `up`, unchanged-config no-op, preserved save/writable mounts, and reverse-order `stop` are implemented in `runtime.py`; the in-game save/load observation is not yet recorded.)*
-4. Run `down`. Verify the service's owned Kiri objects are removed and the save still loads after a fresh `up`. *(Container removal with preserved `saves`/`writable` directories is implemented; the reload observation needs E2E evidence.)*
-5. Repeat with two services, a declared `depends_on`, and distinct saves and output assignments. Observe dependency startup and reverse shutdown order. Attempt to stop only a live prerequisite and confirm the request fails without changing state. *(Topological ordering, transitive selection, and the active-dependent guard are implemented; no two-service example is shipped, so this remains an acceptance task.)*
-6. Run negative cases for a cyclic dependency, missing local asset, checksum mismatch, unsupported OS/device/output capability, and a failed prerequisite. Record which services start and which errors appear. *(Cycle, path, checksum, and capability errors are implemented; confirm each with a recorded run.)*
+**OBSERVED** means directly inspected or executed. **REPORTED** means described in an existing report but not independently rerun. **UNKNOWN** means no qualifying evidence is recorded. **BLOCKED** means a dependency prevents the check.
 
-## Desktop and web
+Registry attestations bind manifest/template, image, emulator, and game digests to a runner identity. They are **PROVENANCE only**, not proof of correctness or playability.
 
-The Tk client `gamecomposer/desktop.py` calls the same `gamecomposer.api.execute` as the CLI; it is implemented but has no recorded E2E run. Preview and launch from one surface, observe live state and logs from the other, then stop, and record whether opening a project leaves it stopped. The Electron shell in `desktop/` is a separate prototype showing an explicit **UNVERIFIED** state with lifecycle actions disabled; it is not yet wired to the Python runtime. The TypeScript `sdk/` scaffold supplies types and unit tests but no integrated host service.
+## Run record required for each pass
 
-A browser control surface (authenticated local host API, project authorization, origin checks) is **not implemented**; when it is, verify that an unauthorized browser session cannot start, stop, or read logs.
+Record host OS/version and hardware, Kiri version, Linux guest image digest, manifest/template digest, emulator and game digests, runner identity, controller, exact commands, timestamps, and artifacts. For display, capture before/after frames correlated with the input event. For audio, record a captured output and listener observation. For saves, create and restore one across stop/start or teardown/recreate as the acceptance target requires. For teardown, verify Kitty-owned runtime objects are removed and persistent save data behaves as expected.
 
-For browser play, the shipped `browser-local` examples serve the player from a loopback Kiri-published port; the SNES page also fetches its core from `cdn.emulatorjs.org`. Run the game on the host and play from a separate device where applicable, then record browser, network, resolution, frame rate, and latency measurement method. Verify video, audible audio, controller response, reconnect behavior, and input release on disconnect. Publish measured median and tail latency against a target agreed for that host and network. An HTTPS tunnel or a dashboard that only forwards a web port is control-plane evidence only; native remote/browser streaming is not implemented and must not be claimed.
+The existing NES desktop report is browser-local emulation: JSNES runs in the host browser, while the sandbox serves assets. The [sandbox gate audit](MVP-SANDBOX-GATE-AUDIT.md) explicitly says this does not meet the in-sandbox emulator gate. Do not promote this report to a sandboxed playability PASS.

@@ -1,8 +1,8 @@
-<p><img src="desktop/assets/brand/lockup-light.svg" alt="Game Composer" width="304" /></p>
+<p><img src="desktop/assets/brand/lockup-light.svg" alt="Kitty" width="304" /></p>
 
-# Game Composer
+# Kitty
 
-Game Composer describes a game session in `gamecomposer.yml` and launches it through the local Kiri runtime. A manifest declares the guest environment, emulator, game asset, controls, resources, storage, network, and player output. Game Composer invokes the Kiri CLI, not the Docker CLI: there is no user-managed Docker daemon, Compose file, or image to install. Kiri is a Docker-API-compatible container runtime, so the adapter builds and runs container images — through Kiri, not through Docker.
+Kitty describes a game session in `gamecomposer.yml` and launches it through the local Kiri runtime. A manifest declares the guest environment, emulator, game asset, controls, resources, storage, network, and player output. Kitty invokes the Kiri CLI, not the Docker CLI: there is no user-managed Docker daemon, Compose file, or image to install. Kiri is a Docker-API-compatible container runtime, so the adapter builds and runs container images — through Kiri, not through Docker.
 
 ## Current status
 
@@ -92,7 +92,7 @@ gamecompose [--file MANIFEST] ps|status|logs|stop|down [SERVICE ...]
 
 ## Runtime and safety boundaries
 
-- Game Composer calls the Kiri CLI through an argument vector (`gamecomposer/runtime.py`); it never invokes `docker` or brings up a Docker daemon. Kiri builds and runs the container images, so images exist as an implementation detail, not a user-managed dependency.
+- Kitty calls the Kiri CLI through an argument vector (`gamecomposer/runtime.py`); it never invokes `docker` or brings up a Docker daemon. Kiri builds and runs the container images, so images exist as an implementation detail, not a user-managed dependency.
 - Kiri runs Linux containers. Windows, macOS, and SteamOS guest requests are accepted by the schema but rejected before launch by the current adapter.
 - This repository does not bundle commercial ROMs, BIOS files, proprietary keys, or console firmware. Example game sources are homebrew and identified with their licenses.
 - URL sources must use HTTPS and include SHA-256. Asset sizes can be bounded with `maxBytes`. Save paths must remain inside the project directory.

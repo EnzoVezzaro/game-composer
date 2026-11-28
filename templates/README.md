@@ -1,6 +1,6 @@
-# Game Composer showcase templates
+# Kitty showcase templates
 
-Ten complete, runnable `gamecomposer.yml` templates. A single manifest is the whole template: Game Composer reads it, downloads and SHA-256 verifies pinned assets, builds the local Kiri sandbox image, provisions resources/controls/network/outputs, and runs the game in an isolated container.
+Ten complete, runnable `gamecomposer.yml` templates. A single manifest is the whole template: Kitty reads it, downloads and SHA-256 verifies pinned assets, builds the local Kiri sandbox image, provisions resources/controls/network/outputs, and runs the game in an isolated container.
 
 Run any one with:
 
