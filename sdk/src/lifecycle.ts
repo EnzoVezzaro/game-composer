@@ -22,8 +22,16 @@ export interface StatusRequest extends LifecycleOptions {
   readonly operation: "status";
 }
 
-export type LifecycleOperation = "up" | "down" | "status";
-export type LifecycleRequest = UpRequest | DownRequest | StatusRequest;
+export interface LogsRequest extends LifecycleOptions {
+  readonly operation: "logs";
+}
+
+export interface StopRequest extends LifecycleOptions {
+  readonly operation: "stop";
+}
+
+export type LifecycleOperation = "up" | "down" | "status" | "logs" | "stop";
+export type LifecycleRequest = UpRequest | DownRequest | StatusRequest | LogsRequest | StopRequest;
 
 /** Base class for every error the lifecycle client raises. */
 export class LifecycleError extends Error {
@@ -94,6 +102,14 @@ export class GameComposerClient {
 
   status<Result = unknown>(options: LifecycleOptions = {}): Promise<Result> {
     return this.invoke<Result>({ ...options, operation: "status" });
+  }
+
+  logs<Result = unknown>(options: LifecycleOptions = {}): Promise<Result> {
+    return this.invoke<Result>({ ...options, operation: "logs" });
+  }
+
+  stop<Result = unknown>(options: LifecycleOptions = {}): Promise<Result> {
+    return this.invoke<Result>({ ...options, operation: "stop" });
   }
 
   private invoke<Result>(request: LifecycleRequest): Promise<Result> {
