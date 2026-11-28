@@ -364,7 +364,37 @@ def _build_if_needed(base: tuple[str, ...], root: Path, project_id: str, name: s
     dockerfile = context / "Dockerfile"
     if not dockerfile.is_file():
         raise RuntimeError_(f"environment build directory has no Dockerfile: {context}")
-    _run(base, "build", "--tag", image, "--file", str(dockerfile), str(context), timeout=240)
+
+    # environment.buildTimeoutSeconds: integer 30..3600, default 240.
+    default_timeout, minimum, maximum = 240, 30, 3600
+    timeout = environment.get("buildTimeoutSeconds", default_timeout)
+    if isinstance(timeout, bool) or not isinstance(timeout, int) or not minimum <= timeout <= maximum:
+        raise ValueError(
+            f"environment buildTimeoutSeconds must be an integer between {minimum} and {maximum}"
+        )
+
+    def tail(value) -> str:
+        if not value:
+            return ""
+        if isinstance(value, bytes):
+            value = value.decode("utf-8", "replace")
+        return str(value).strip()[-4000:]
+
+    def timeout_error(cause: subprocess.TimeoutExpired) -> RuntimeError_:
+        output = "\n".join(part for part in (tail(cause.stdout), tail(cause.stderr)) if part)
+        return RuntimeError_(
+            f"Kiri build timed out after {timeout}s; build output:\n{output or 'no build output was captured'}"
+        )
+
+    try:
+        _run(base, "build", "--tag", image, "--file", str(dockerfile), str(context), timeout=timeout)
+    except subprocess.TimeoutExpired as exc:
+        raise timeout_error(exc) from exc
+    except RuntimeError_ as exc:
+        cause = exc.__cause__
+        if not isinstance(cause, subprocess.TimeoutExpired):
+            raise
+        raise timeout_error(cause) from cause
     return image
 
 
