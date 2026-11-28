@@ -17,7 +17,7 @@ gamecomposer-desktop = "gamecomposer.desktop:main"
 game-compose-desktop = "gamecomposer.desktop:main"
 
 [tool.setuptools]
-packages = ["gamecomposer"]
+packages = ["gamecomposer", "gamecomposer.input"]
 
 [tool.setuptools.package-data]
 gamecomposer = ["*.json"]
