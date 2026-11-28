@@ -1,0 +1,8 @@
+  1  gameManager.simulateInput  player=0 index=7 value=1 t=11894ms
+  2  cwrap(simulate_input)  player=0 index=7 value=1 t=11895ms
+  3  gameManager.simulateInput  player=0 index=7 value=0 t=12148ms
+  4  cwrap(simulate_input)  player=0 index=7 value=0 t=12148ms
+  5  gameManager.simulateInput  player=0 index=8 value=1 t=16598ms
+  6  cwrap(simulate_input)  player=0 index=8 value=1 t=16598ms
+  7  gameManager.simulateInput  player=0 index=8 value=0 t=16851ms
+  8  cwrap(simulate_input)  player=0 index=8 value=0 t=16851ms
