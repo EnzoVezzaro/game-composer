@@ -1,12 +1,8 @@
-const { contextBridge } = require('electron');
-const { createContractAdapter } = require('./contract-adapter.cjs');
-
-// The host injects the eventual contract object and lifecycle runner here.
-// Both are absent in this scaffold until their owning packages are available.
-const adapter = createContractAdapter(undefined, undefined);
+const { contextBridge, ipcRenderer } = require('electron');
 
 contextBridge.exposeInMainWorld('gameComposerDesktop', {
-  contractStatus: 'UNVERIFIED',
-  describeContract: () => adapter.describeContract(),
-  runLifecycle: (...args) => adapter.runLifecycle(...args),
+  contractStatus: 'CONNECTED',
+  chooseConfig: () => ipcRenderer.invoke('gamecomposer:choose-config'),
+  describeContract: (configPath) => ipcRenderer.invoke('gamecomposer:describe', configPath),
+  runLifecycle: (request) => ipcRenderer.invoke('gamecomposer:lifecycle', request),
 });

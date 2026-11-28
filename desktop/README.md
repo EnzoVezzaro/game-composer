@@ -1,22 +1,17 @@
 # Game Composer Desktop Shell
 
-This is an isolated Electron shell for a future desktop workflow around `gamecomposer.yml`. The desktop surface is deliberately independent of runtime, CLI, core, SDK, docs, and E2E packages.
+Electron desktop client for selecting a `gamecomposer.yml`, inspecting its validated configuration, and running `up`, `status`, or `down` through the shared `gamecomposer.api.execute` Python API.
 
 ## Run
 
-Install the package dependency, then start Electron from this directory:
+From the repository root, install the desktop dependency and start the shell:
 
 ```sh
+cd desktop
 npm install
 npm start
 ```
 
-`npm run check` performs Node syntax checks on the shell entry points. It does not install dependencies or validate the eventual SDK integration.
+The shell expects the repository's Python package and dependencies to be importable from the repository root. Set `GAME_COMPOSER_PYTHON` to use a different Python executable. `npm run check` performs syntax checks and runs adapter tests against the real Python API.
 
-## Adapter boundary
-
-`src/contract-adapter.cjs` exports `createContractAdapter(contractObject, lifecycleRunner)`. Its adapter exposes `describeContract()` and `runLifecycle()` and passes injected values through without inspecting contract fields or naming lifecycle steps. The preload currently injects neither value, so the UI marks the contract **UNVERIFIED** and lifecycle execution remains unavailable.
-
-The SDK/schema owners must confirm the contract representation, lifecycle invocation and result shape, error handling, and how the desktop host supplies the injected object and runner before this seam is connected.
-
-See [`docs/assumptions.md`](docs/assumptions.md) for the assumptions requiring confirmation and [`docs/review-note.md`](docs/review-note.md) for observed versus placeholder behavior.
+See [`docs/assumptions.md`](docs/assumptions.md) for lifecycle contract mapping, cancellation behavior, and packaging limitations.

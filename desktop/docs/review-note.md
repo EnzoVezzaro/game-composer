@@ -1,17 +1,14 @@
-# Desktop shell review note
+# Desktop shell integration note
 
-## Observed in this checkout
+## Implemented
 
-- The repository currently contains only its root README; no `gamecomposer.yml`, SDK package, runtime, or schema contract is available here.
-- The desktop area is a standalone Electron scaffold with context isolation enabled and Node integration disabled in the renderer.
-- The adapter exports the requested `describeContract()` and `runLifecycle()` methods and passes injected values through without reading contract properties.
+- The preload exposes a narrow IPC API for choosing a YAML manifest, describing it, and invoking the supported SDK lifecycle operations (`up`, `down`, `status`).
+- The main-process adapter runs `gamecomposer.api.execute` in a Python child process rooted at the repository. Config requests return the API's normalized JSON mapping; lifecycle requests return its text output.
+- Adapter tests cover a valid manifest through the real Python API, invalid operation rejection, and API error propagation.
 
-## Placeholder behavior
+## Limits and evidence
 
-- The preload injects `undefined` for both the contract object and lifecycle runner. The UI therefore shows **UNVERIFIED**, and calling `runLifecycle()` rejects with a clear unavailable message.
-- The contract preview, project connection state, and disabled lifecycle control are presentation placeholders; no YAML parsing, contract validation, SDK calls, or game execution is implemented.
-- Adapter parameters and pass-through semantics are scaffolding only. The SDK/schema owners need to confirm the shape and lifecycle behavior before integration.
-
-## Scope boundary
-
-Only files under `desktop/` were added. No root README, runtime, CLI, core, SDK, docs outside this area, or E2E files were edited. No push, merge, or deploy was performed.
+- `npm run check` validates JavaScript syntax and runs the adapter tests. It does not start Electron or call a live Kiri runtime lifecycle operation.
+- The Python package and its dependencies must be installed in the selected interpreter. Use `GAME_COMPOSER_PYTHON` when `python3` is not the environment containing `gamecomposer`.
+- Packaged app distribution remains outside this change; Python bundling and locating the API in a packaged install still need a packaging design.
+- The SDK lifecycle transport's generic result is runtime-defined; the Python API currently returns human-readable text.
