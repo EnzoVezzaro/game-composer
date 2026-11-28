@@ -1,5 +1,6 @@
 """Shared API for the CLI, desktop app, and embedding applications."""
 import json
+from urllib.request import urlopen
 from pathlib import Path
 
 from .core import load, order
@@ -29,3 +30,220 @@ def execute(path, action="config", names=(), instance=None, new_instance=False):
     if instance or new_instance:
         return invoke(path, action, names, instance=instance or None, new_instance=bool(new_instance))
     return invoke(path, action, names)
+
+
+# ------------------------------------------------------------------ registry
+# JSON entry points for the desktop app and SDKs.  ``request`` returns an
+# envelope {"ok": true, "data": ...} or {"ok": false, "error": {type, message}}.
+REGISTRY_OPERATIONS = (
+    "registry.catalog", "registry.list", "registry.preview",
+    "library.list", "library.add", "library.addLocalGame", "library.addLocalFolder", "library.updateGame",
+    "library.remove", "library.favorite",
+    "manifest.validate", "sandbox.checkName", "sandbox.planTemplate", "sandbox.compose",
+    "sandbox.create", "sandbox.list", "sandbox.get", "sandbox.readManifest", "sandbox.saveManifest",
+    "manifest.parse", "manifest.dump", "manifest.import", "sandbox.export", "sandbox.duplicate",
+    "library.detectLocalGame", "sandbox.createLocal",
+)
+
+# ROM extension -> registry platform. Used only to pre-select a console in the
+# wizard; the library accepts any file, including unknown extensions.
+LOCAL_GAME_PLATFORMS = {
+    ".nes": "nes", ".fds": "nes", ".sfc": "snes", ".smc": "snes", ".gb": "gb",
+    ".gbc": "gbc", ".gba": "gba", ".md": "megadrive", ".gen": "megadrive",
+    ".sms": "mastersystem", ".gg": "gamegear", ".n64": "n64", ".z64": "n64",
+    ".v64": "n64", ".nds": "nds", ".pce": "pcengine", ".a26": "atari2600",
+    ".iso": "psx", ".cue": "psx", ".chd": "psx",
+}
+
+
+def _dedupe(items):
+    seen, result = set(), []
+    for item in items:
+        key = item.get("id")
+        if key in seen:
+            continue
+        seen.add(key)
+        result.append(item)
+    return result
+
+
+def _local_game(path, title, console_id, registry):
+    """Describe a ROM on disk the way ``compose`` expects, without copying it."""
+    from .library import file_sha256, safe_file_name
+    rom_path = Path(path).expanduser().resolve()
+    if not rom_path.is_file():
+        raise ValueError("Choose a ROM file from disk.")
+    console = registry.entry("console", console_id)
+    return {"id": "local-preview", "source": "local", "title": title or rom_path.stem,
+            "platform": console["platform"], "fileName": safe_file_name(rom_path.name),
+            "sha256": file_sha256(rom_path), "path": str(rom_path)}
+
+
+def _import_missing_files(document, base):
+    """Path sources that cannot be satisfied on this machine: [{path, sha256, reason}]."""
+    from .library import file_sha256
+    missing = []
+    for service in document.get("services", {}).values():
+        for component in ("emulator", "game"):
+            source = service.get(component, {}).get("source", {})
+            if "path" not in source:
+                continue
+            candidate = base / source["path"][2:] if base is not None else None
+            if candidate is None or not candidate.is_file():
+                missing.append({"path": source["path"], "sha256": source.get("sha256"), "reason": "missing"})
+            elif source.get("sha256") and file_sha256(candidate) != source["sha256"].lower():
+                missing.append({"path": source["path"], "sha256": source.get("sha256"), "reason": "checksum"})
+    return missing
+
+
+def _context(payload):
+    from .library import Library
+    from .registry import Registry, cache_dir, data_dir
+    from .sandboxes import Sandboxes
+    registry = Registry(
+        index_url=payload.get("registryUrl") or Registry().index_url,
+        cache=Path(payload["cacheDir"]) if payload.get("cacheDir") else cache_dir(),
+    )
+    root = Path(payload["dataDir"]) if payload.get("dataDir") else data_dir()
+    return registry, Library(root), Sandboxes(registry=registry, root=root)
+
+
+def _dispatch(operation, p):
+    from .preview import compose, preview, validate_text
+    registry, library, sandboxes = _context(p)
+    if operation == "registry.catalog":
+        catalog = registry.catalog(refresh=bool(p.get("refresh")))
+        index = catalog["index"]
+        return {**{k: v for k, v in catalog.items() if k != "index"},
+                "entries": index["entries"], "kinds": index.get("kinds"), "policy": index.get("policy")}
+    if operation == "registry.list":
+        return registry.entries(p.get("kind"), p.get("query", ""), p.get("platform"))
+    if operation == "registry.preview":
+        return preview(registry, p["kind"], p["id"])
+    if operation == "library.list":
+        return library.load()
+    if operation == "library.add":
+        return library.add_from_registry(registry, p["kind"], p["id"], favorite=p.get("favorite", True))
+    if operation == "library.addLocalGame":
+        return library.add_local_game(p["path"], title=p.get("title"), console_id=p["consoleId"], registry=registry,
+                                      cover_path=p.get("coverPath"), notes=p.get("notes", ""))
+    if operation == "library.detectLocalGame":
+        candidate = Path(p["path"]).expanduser().resolve()
+        if not candidate.is_file():
+            raise ValueError("Choose a ROM file from disk.")
+        platform = LOCAL_GAME_PLATFORMS.get(candidate.suffix.lower())
+        consoles = registry.entries("console")
+        matching = [entry for entry in consoles if entry.get("platform") == platform] if platform else []
+        controllers = [entry for entry in registry.entries("controller")
+                       if platform in entry.get("defaultMapping", {})] if platform else []
+        known_consoles = [entry for entry in library.load().get("consoles", [])
+                          if entry.get("platform") == platform] if platform else []
+        # An unknown extension (or a platform with no registry console) still
+        # gets the full list: the library accepts any game.
+        return {"path": str(candidate), "title": candidate.stem, "extension": candidate.suffix.lower(),
+                "platform": platform, "consoles": _dedupe(known_consoles + matching) or consoles,
+                "controllers": controllers or registry.entries("controller")}
+    if operation == "library.addLocalFolder":
+        return library.add_local_folder(p["path"], console_id=p["consoleId"], registry=registry)
+    if operation == "library.updateGame":
+        return library.update_game(p["id"], registry, **p.get("fields", {}))
+    if operation == "library.remove":
+        library.remove(p["kind"], p["id"])
+        return library.load()
+    if operation == "library.favorite":
+        return library.set_favorite(p["kind"], p["id"], bool(p.get("favorite", True)))
+    if operation == "manifest.validate":
+        checked = validate_text(p["text"])
+        return {"ok": checked["ok"], "errors": checked["errors"]}
+    if operation == "manifest.parse":
+        checked = validate_text(p["text"])
+        return {"ok": checked["ok"], "document": checked["document"], "errors": checked["errors"]}
+    if operation == "manifest.dump":
+        from .sandboxes import _dump_yaml
+        document = p["document"]
+        text = _dump_yaml(document)
+        checked = validate_text(text)
+        return {"manifestText": text, "ok": checked["ok"], "errors": checked["errors"]}
+    if operation == "manifest.import":
+        if p.get("url"):
+            if not p["url"].startswith("https://"):
+                raise ValueError("manifest URL must use HTTPS")
+            with urlopen(p["url"], timeout=15) as response:
+                raw = response.read(2 * 1024 * 1024 + 1)
+            if len(raw) > 2 * 1024 * 1024:
+                raise ValueError("manifest exceeds 2 MiB")
+            text = raw.decode("utf-8")
+        else:
+            text = Path(p["path"]).expanduser().read_text(encoding="utf-8")
+        checked = validate_text(text)
+        base = Path(p["baseDir"]).expanduser() if p.get("baseDir") else (
+            Path(p["path"]).expanduser().parent if p.get("path") else None)
+        missing = _import_missing_files(checked["document"], base) if checked["ok"] else []
+        return {"manifestText": text, "ok": checked["ok"], "errors": checked["errors"], "missingFiles": missing}
+    if operation == "sandbox.checkName":
+        return sandboxes.check_name(p.get("name", ""))
+    if operation == "sandbox.planTemplate":
+        return sandboxes.plan_template(p["templateId"], overrides=p.get("overrides"), manifest_text=p.get("manifestText"))
+    if operation == "sandbox.compose":
+        if p.get("localPath"):
+            game = _local_game(p["localPath"], p.get("title"), p["consoleId"], registry)
+        else:
+            game = sandboxes._game(p["gameId"], library)
+        composed = compose(registry, name=p.get("name") or "new-sandbox", console_id=p["consoleId"], game=game,
+                           controller_id=p["controllerId"], mapping=p.get("mapping"))
+        if p.get("localPath"):
+            composed["document"]["services"][composed["service"]]["game"]["source"]["sha256"] = game["sha256"]
+        from .sandboxes import _dump_yaml
+        text = _dump_yaml(composed["document"])
+        return {"manifestText": text, **{k: v for k, v in validate_text(text).items() if k != "document"}}
+    if operation == "sandbox.create":
+        common = dict(start=bool(p.get("start")))
+        if p.get("templateId"):
+            return sandboxes.create_from_template(p["templateId"], p["name"], p.get("description", ""),
+                                                  overrides=p.get("overrides"), manifest_text=p.get("manifestText"), **common)
+        return sandboxes.create_from_parts(p["name"], p.get("description", ""), console_id=p["consoleId"],
+                                           game_id=p["gameId"], controller_id=p["controllerId"],
+                                           mapping=p.get("mapping"), overrides=p.get("overrides"),
+                                           library=library, manifest_text=p.get("manifestText"), **common)
+    if operation == "sandbox.createLocal":
+        game = library.add_local_game(p["romPath"], title=p.get("title"), console_id=p["consoleId"],
+                                      registry=registry, cover_path=p.get("coverPath"), notes=p.get("notes", ""))
+        return sandboxes.create_from_parts(p["name"], p.get("description", ""), console_id=p["consoleId"],
+                                           game_id=game["id"], controller_id=p["controllerId"], mapping=p.get("mapping"),
+                                           overrides=p.get("overrides"), library=library, manifest_text=p.get("manifestText"), start=bool(p.get("start")))
+    if operation == "sandbox.list":
+        return sandboxes.list()
+    if operation == "sandbox.get":
+        return sandboxes.get(p["id"])
+    if operation == "sandbox.readManifest":
+        return sandboxes.read_manifest(p["id"])
+    if operation == "sandbox.saveManifest":
+        return sandboxes.save_manifest(p["id"], p["text"])
+    if operation == "sandbox.export":
+        return sandboxes.export_manifest(p["id"], p["path"], copy_files=bool(p.get("copyFiles", True)))
+    if operation == "sandbox.duplicate":
+        return sandboxes.duplicate(p["id"], p["name"], p.get("description", ""))
+    raise ValueError(f"Unknown operation: {operation}")
+
+
+def request(operation, payload=None):
+    """Run one registry/library/sandbox operation and return a JSON-safe envelope."""
+    if operation not in REGISTRY_OPERATIONS:
+        return {"ok": False, "error": {"type": "ValueError", "message": f"Unknown operation: {operation}"}}
+    if payload is not None and not isinstance(payload, dict):
+        return {"ok": False, "error": {"type": "TypeError", "message": "payload must be an object"}}
+    try:
+        return {"ok": True, "data": _dispatch(operation, payload or {})}
+    except KeyError as exc:
+        return {"ok": False, "error": {"type": "KeyError", "message": f"missing field {exc.args[0]!r}"}}
+    except (ValueError, OSError, RuntimeError) as exc:
+        return {"ok": False, "error": {"type": type(exc).__name__, "message": str(exc)}}
+
+
+def request_json(operation, payload_json="{}"):
+    """String in, string out: used by the desktop bridge (``python -c``)."""
+    try:
+        payload = json.loads(payload_json or "{}")
+    except json.JSONDecodeError as exc:
+        return json.dumps({"ok": False, "error": {"type": "JSONDecodeError", "message": str(exc)}})
+    return json.dumps(request(operation, payload))

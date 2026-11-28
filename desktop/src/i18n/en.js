@@ -1,0 +1,18 @@
+(function (root, factory) { const value = factory(); if (typeof module === 'object' && module.exports) module.exports = value; else root.GCi18nEn = value; })(typeof window !== 'undefined' ? window : globalThis, function () { return Object.freeze({
+  'nav.registry':'Registry','nav.consoles':'Consoles','nav.games':'Games','nav.controllers':'Controllers','nav.sandboxes':'Sandboxes','nav.settings':'Settings','nav.wizard':'Create sandbox',
+  'kind.all':'All','kind.template':'Templates','kind.console':'Consoles','kind.game':'Games','kind.controller':'Controllers',
+  'wizard.source':'Source','wizard.details':'Name and description','wizard.configure':'Configure','wizard.manifest':'Manifest','wizard.review':'Review and create','wizard.stepper':'Wizard steps',
+  'action.back':'Back','action.next':'Continue','action.create':'Create','action.cancel':'Cancel',
+  'empty.registry':'No entries found. Change your search or filters.','empty.library':'Your library is empty. Add a game or browse the registry.','empty.sandboxes':'No sandboxes yet. Start from a template or your library.',
+  'registry.filters':'Filters','registry.search':'Search','registry.verified':'Verified checksum','registry.version':'Version','registry.source':'Source','registry.details':'Details','registry.add':'Add to library','registry.use':'Use in new sandbox',
+  'library.edit':'Edit','library.addGame':'Add game','library.gameFile':'Game file or folder','library.title':'Title','library.console':'Console','library.cover':'Cover',
+  'settings.appearance':'Appearance','settings.language':'Language','settings.runtime':'Runtime','settings.registry':'Registry','settings.library':'Library','settings.sandboxes':'Sandboxes','settings.controllers':'Controllers','settings.menuBar':'Menu bar','settings.about':'Updates and About',
+  'settings.groups':'Settings sections','settings.theme':'Color theme','settings.accent':'Accent','settings.density':'Density','settings.reducedMotion':'Reduced motion',
+  'settings.kiriPath':'Kiri executable','settings.kiriVersion':'Detected Kiri version','settings.socket':'Kiri socket','settings.pythonPath':'Python executable','settings.redetect':'Re-detect',
+  'settings.defaultCpus':'Default CPUs','settings.defaultMemory':'Default memory','settings.portRange':'Starting port','settings.portEnd':'Ending port',
+  'settings.registryUrl':'Registry URL','settings.pinnedVersion':'Pinned version','settings.cacheSize':'Cache size (MB)','settings.clearCache':'Clear cache','settings.offline':'Offline mode',
+  'settings.dataFolder':'Library data folder','settings.openInFinder':'Open in Finder','settings.restart':'Default restart policy','settings.confirmDown':'Confirm before removing','settings.keepData':'Keep data when removing',
+  'settings.controllerDefaults':'Default controller by console','settings.noControllers':'No controller defaults configured.','settings.showInMenuBar':'Show in menu bar',
+  'settings.aboutCopy':'{product} desktop application.','settings.versions':'Versions','settings.licenses':'Licenses','settings.resetGroup':'Reset this section','settings.saved':'Saved','settings.restartNeeded':'Restart needed',
+  'field.required':'Required','field.advanced':'Advanced','status.valid':'Manifest is valid','status.invalid':'Manifest has errors','notice.missingFile':'File needed on the other machine: {path}','settings.themeSystem':'System','settings.themeLight':'Light','settings.themeDark':'Dark','settings.densityComfortable':'Comfortable','settings.densityCompact':'Compact','settings.langEn':'English','settings.langEs':'Español','settings.restartNever':'Never','settings.restartOnLaunch':'On launch','settings.restartAlways':'Always','library.favorite':'Favorite'
+}); });

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import hashlib
 import re
 from pathlib import Path, PurePosixPath
 from urllib.parse import urlparse
@@ -87,7 +88,60 @@ def preflight_url_sources(document: dict) -> None:
         )
 
 
-preflight = preflight_url_sources
+def preflight_path_sources(document: dict, root: str | Path) -> None:
+    """Verify ``sha256`` on every local path source under ``root``.
+
+    Hashes the file on disk and raises :class:`ManifestError` on a mismatch or
+    a missing file, so ``load``/``up`` reject a tampered local game before any
+    network or runtime work. Path sources without ``sha256`` are allowed.
+    """
+    if not isinstance(document, dict):
+        raise ManifestError("manifest root must be a mapping")
+    root_path = Path(root).expanduser().resolve()
+    problems: list[str] = []
+    for label, source in _iter_path_sources(document):
+        digest = source.get("sha256")
+        if not digest:
+            continue
+        if not isinstance(digest, str) or not _SHA256_RE.fullmatch(digest):
+            problems.append(_problem(label + ".sha256", "expected exactly 64 hex characters"))
+            continue
+        value = source.get("path")
+        if not isinstance(value, str) or not value.startswith("./"):
+            problems.append(_problem(label + ".path", "'path' must be a './' project-relative string"))
+            continue
+        target = root_path / value[2:]
+        if not target.is_file():
+            problems.append(_problem(label + ".path", f"local file is missing: {value!r}"))
+            continue
+        actual = hashlib.sha256(target.read_bytes()).hexdigest()
+        if actual.lower() != digest.lower():
+            problems.append(_problem(label + ".sha256", "sha256 does not match the local file"))
+    if problems:
+        raise ManifestError("manifest path source preflight failed: " + "; ".join(problems))
+
+
+def _iter_path_sources(document: dict) -> Iterator[tuple[str, dict]]:
+    """Yield ``(manifest_path, source)`` for every local path source."""
+    services = document.get("services")
+    if isinstance(services, dict):
+        for name, service in services.items():
+            if not isinstance(service, dict):
+                continue
+            for component in _COMPONENTS:
+                holder = service.get(component)
+                if not isinstance(holder, dict):
+                    continue
+                source = holder.get("source")
+                if isinstance(source, dict) and "path" in source:
+                    yield f"services.{name}.{component}.source", source
+
+
+def preflight(document: dict, root: str | Path | None = None) -> None:
+    """Run URL-source preflight and, when ``root`` is given, local sha256 checks."""
+    preflight_url_sources(document)
+    if root is not None:
+        preflight_path_sources(document, root)
 
 
 def _yaml_load(text: str):
@@ -141,6 +195,16 @@ def _normalize_source(source: dict, root: Path, label: str, *, directory: bool =
             root, source["path"], f"{label}.path", must_exist=True,
             directory=directory if label.endswith("environment.build") else None,
         )
+        if source.get("sha256"):
+            target = root / source["path"][2:]
+            if not target.is_file():
+                raise ManifestError(f"{label}.path is missing or is not a file: {source['path']!r}")
+            try:
+                actual = hashlib.sha256(target.read_bytes()).hexdigest()
+            except OSError as exc:
+                raise ManifestError(f"{label}.path cannot be read for sha256 verification: {exc}") from exc
+            if actual.lower() != source["sha256"].lower():
+                raise ManifestError(f"{label}.sha256 does not match the local file")
         return
     parsed = urlparse(source["url"])
     if parsed.scheme != "https" or not parsed.netloc or parsed.username or parsed.password:
@@ -213,25 +277,8 @@ def order(document: dict, names: Iterable[str] | None = None) -> list[str]:
     return result
 
 
-def load(path: str | Path) -> dict:
-    """Parse, strictly validate, and normalize a YAML/JSON manifest; never runs it."""
-    manifest = Path(path).expanduser().resolve(strict=True)
-    if not manifest.is_file():
-        raise ManifestError(f"manifest is not a file: {manifest}")
-    try:
-        text = manifest.read_text(encoding="utf-8")
-    except OSError as exc:
-        raise ManifestError(f"cannot read manifest: {exc}") from exc
-    if manifest.suffix.lower() == ".json":
-        try:
-            document = json.loads(text)
-        except json.JSONDecodeError as exc:
-            raise ManifestError(f"invalid JSON: {exc}") from exc
-    else:
-        document = _yaml_load(text)
-    if not isinstance(document, dict):
-        raise ManifestError("manifest root must be an object")
-    preflight_url_sources(document)  # fail fast before schema/network/runtime work
+def _schema_errors(document) -> list:
+    """Return jsonschema errors for document, sorted by location."""
     try:
         import jsonschema
         # The package-local link points at the canonical schema in ../specs.
@@ -250,6 +297,23 @@ def load(path: str | Path) -> dict:
         raise ManifestError("jsonschema is required to validate manifests") from exc
     except (OSError, json.JSONDecodeError, jsonschema.SchemaError) as exc:
         raise ManifestError(f"cannot load valid manifest schema: {exc}") from exc
+    return errors
+
+
+def schema_problems(document) -> list[dict]:
+    """Structured schema problems for editors: [{"path": "services.nes.resources", "message": ...}]."""
+    return [
+        {"path": ".".join(map(str, error.absolute_path)) or "<root>", "message": error.message}
+        for error in _schema_errors(document)
+    ]
+
+
+def validate_document(document) -> dict:
+    """Schema, URL-source and dependency checks without touching the filesystem."""
+    if not isinstance(document, dict):
+        raise ManifestError("manifest root must be an object")
+    preflight_url_sources(document)  # fail fast before schema/network/runtime work
+    errors = _schema_errors(document)
     if errors:
         details = "; ".join(
             f"{'.'.join(map(str, error.absolute_path)) or '<root>'}: {error.message}"
@@ -272,5 +336,35 @@ def load(path: str | Path) -> dict:
                     f"services.{name}.{component}.source.url must be a valid HTTPS URL without embedded credentials"
                 )
     order(document)  # verifies dependency references and rejects cycles
+    return document
+
+
+def load(path: str | Path) -> dict:
+    """Parse, strictly validate, and normalize a YAML/JSON manifest; never runs it."""
+    manifest = Path(path).expanduser().resolve(strict=True)
+    if not manifest.is_file():
+        raise ManifestError(f"manifest is not a file: {manifest}")
+    try:
+        text = manifest.read_text(encoding="utf-8")
+    except OSError as exc:
+        raise ManifestError(f"cannot read manifest: {exc}") from exc
+    if manifest.suffix.lower() == ".json":
+        try:
+            document = json.loads(text)
+        except json.JSONDecodeError as exc:
+            raise ManifestError(f"invalid JSON: {exc}") from exc
+    else:
+        document = _yaml_load(text)
+    validate_document(document)
     _normalize_paths(document, manifest.parent)
     return document
+
+
+def parse_text(text: str, *, json_format: bool = False):
+    """Parse manifest text (YAML by default) with the same strict loader as load()."""
+    if json_format:
+        try:
+            return json.loads(text)
+        except json.JSONDecodeError as exc:
+            raise ManifestError(f"invalid JSON: {exc}") from exc
+    return _yaml_load(text)

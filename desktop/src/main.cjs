@@ -4,6 +4,9 @@ const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 const { createPythonApiTransport } = require('./python-api-bridge.cjs');
+const { createPythonRequestTransport } = require('./python-request-bridge.cjs');
+const { createSettingsStore } = require('./settings-store.cjs');
+const { defaults: DEFAULT_SETTINGS } = require('./settings-schema.js');
 const { locatePython } = require('./python-locator.cjs');
 const { listTemplates, resolveTemplate } = require('./templates.cjs');
 
@@ -66,6 +69,7 @@ function createDesktopHandlers({
   timeoutMs = DEFAULT_TIMEOUT_MS,
   upTimeoutMs = UP_TIMEOUT_MS,
   sdkUrl = null,
+  userDataPath = null,
 }) {
   if (!repositoryRoot) throw new TypeError('repositoryRoot is required.');
   // Every project open in this window, by manifest path. Sandboxes are not
@@ -75,6 +79,7 @@ function createDesktopHandlers({
   let knownSandboxes = new Set();
   let sdkPromise;
   let pythonPromise;
+  const settingsStore = userDataPath ? createSettingsStore(path.join(userDataPath, 'settings.json')) : null;
   const active = new Map();
 
   function loadSdk() {
@@ -136,6 +141,37 @@ function createDesktopHandlers({
     } catch (error) {
       throw actionableError(error, 'Checking Python');
     }
+  });
+
+  ipcMain.handle('registry:request', async (_event, request) => {
+    if (!request || typeof request.operation !== 'string' || !request.payload || typeof request.payload !== 'object') {
+      throw new TypeError('A registry operation and payload are required.');
+    }
+    const python = await checkRuntime();
+    if (!python.ok) throw new Error(python.message);
+    return createPythonRequestTransport({ repositoryRoot, pythonExecutable: python.executable }).invoke(request.operation, request.payload);
+  });
+  ipcMain.handle('manifest:schema', async () => JSON.parse(fs.readFileSync(path.join(repositoryRoot, 'specs/game-compose.schema.json'), 'utf8')));
+  ipcMain.handle('file:pickRom', async () => {
+    const result = await dialog.showOpenDialog({ properties: ['openFile'], filters: [{ name: 'Game ROM', extensions: ['nes','fds','sfc','smc','gb','gbc','gba','md','gen','sms','gg','n64','z64','v64','nds','iso','cue','chd','pce','a26','zip','7z'] }] });
+    return result.canceled ? null : result.filePaths[0] || null;
+  });
+  ipcMain.handle('file:pickManifest', async () => {
+    const result = await dialog.showOpenDialog({ properties: ['openFile'], filters: [{ name: 'Game Composer manifest', extensions: ['yml','yaml'] }] });
+    return result.canceled ? null : result.filePaths[0] || null;
+  });
+  ipcMain.handle('file:pickCover', async () => {
+    const result = await dialog.showOpenDialog({ properties: ['openFile'], filters: [{ name: 'Cover image', extensions: ['png','jpg','jpeg','webp','gif'] }] });
+    return result.canceled ? null : result.filePaths[0] || null;
+  });
+  ipcMain.handle('settings:get', async () => settingsStore ? settingsStore.load() : { ...DEFAULT_SETTINGS });
+  ipcMain.handle('settings:save', async (_event, value) => {
+    if (!settingsStore) throw new Error('Settings storage is unavailable.');
+    return settingsStore.save(value);
+  });
+  ipcMain.handle('settings:resetGroup', async (_event, group) => {
+    if (!settingsStore) throw new Error('Settings storage is unavailable.');
+    return settingsStore.resetGroup(String(group));
   });
 
   ipcMain.handle('templates:list', async () => {

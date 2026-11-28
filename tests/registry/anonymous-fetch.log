@@ -1,0 +1,5 @@
+# Anonymous fetch proof (2026-11-28T18:02:37Z), no auth headers, GITHUB_TOKEN/GH_TOKEN unset
+GET index.json -> HTTP 200, 47896 bytes
+index sha256 2cbb974fba9cb28b0349e6801158100408ff46dceb3efe0a51957a368a40e09b
+GET templates/02-nes-local-homebrew/assets/table_tennis_v1.0.nes -> HTTP 200, 40976 bytes
+all index files: 88 fetched anonymously, 0 size/sha256 mismatches (python urllib, no auth)

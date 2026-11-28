@@ -6,6 +6,7 @@ const { createDesktopHandlers, isLoopbackUrl } = require('./main.cjs');
 const { createInsight } = require('./insight.cjs');
 const { createTrayController } = require('./tray.cjs');
 const { createSettingsStore } = require('./settings.cjs');
+const { PRODUCT_NAME } = require('./product.js');
 
 const repositoryRoot = path.resolve(__dirname, '../..');
 const ICON_PATH = path.join(__dirname, '..', 'assets', 'brand', 'png', 'icon-512.png');
@@ -39,7 +40,7 @@ function boot(overrides = {}) {
       height: 800,
       minWidth: 640,
       minHeight: 560,
-      title: 'Game Composer',
+      title: PRODUCT_NAME,
       icon: ICON_PATH,
       backgroundColor: '#101411',
       webPreferences: {
@@ -68,7 +69,7 @@ function boot(overrides = {}) {
       const icon = nativeImage.createFromPath(ICON_PATH);
       if (!icon.isEmpty()) app.dock.setIcon(icon);
     }
-    handlers = createDesktopHandlers({ ipcMain, dialog, shell, repositoryRoot, ...overrides });
+    handlers = createDesktopHandlers({ ipcMain, dialog, shell, repositoryRoot, userDataPath: app.getPath('userData'), ...overrides });
     const window = createWindow();
     overrides.onWindow?.(window);
     settings = createSettingsStore({ directory: app.getPath('userData'), onError: (error) => console.error(error) });

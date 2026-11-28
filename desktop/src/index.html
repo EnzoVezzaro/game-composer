@@ -8,6 +8,8 @@
     <title>Game Composer</title>
     <link rel="icon" href="../assets/brand/png/icon-32.png" />
     <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./styles/tokens.css" />
+    <link rel="stylesheet" href="./styles/views.css" />
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -23,6 +25,11 @@
           <span>Sandboxes</span>
           <span class="rail-count" id="nav-sandbox-count" hidden></span>
         </button>
+        <button class="rail-button" type="button" data-route="registry"><span>Registry</span></button>
+        <button class="rail-button" type="button" data-route="consoles"><span>Consoles</span></button>
+        <button class="rail-button" type="button" data-route="games"><span>Games</span></button>
+        <button class="rail-button" type="button" data-route="controllers"><span>Controllers</span></button>
+        <button class="rail-button settings-button" type="button" data-route="settings"><span aria-hidden="true">⚙</span><span>Settings</span></button>
       </nav>
 
       <main class="workspace" id="main-content" tabindex="-1">
@@ -142,5 +149,20 @@
     <script src="./ui-core.js"></script>
     <script src="./sandbox-model.js"></script>
     <script src="./renderer.js"></script>
+    <script src="./product.js"></script>
+    <script src="./i18n/en.js"></script>
+    <script src="./i18n/es.js"></script>
+    <script src="./i18n.js"></script>
+    <script src="./html.js"></script>
+    <script src="./nav.js"></script>
+    <script src="./schema-form.js"></script>
+    <script src="./settings-schema.js"></script>
+    <script src="./views/registry.js"></script>
+    <script src="./views/library.js"></script>
+    <script src="./views/controller.js"></script>
+    <script src="./views/wizard.js"></script>
+    <script src="./views/sandboxes.js"></script>
+    <script src="./views/settings.js"></script>
+    <script src="./wizard-shell.js"></script>
   </body>
 </html>
