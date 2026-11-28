@@ -1,0 +1,286 @@
+{
+  "session": 2,
+  "url": "http://127.0.0.1:5599/",
+  "events": [
+    {
+      "event": "browser-launched",
+      "iso": "2026-11-28T05:10:10.442Z",
+      "ms": 394,
+      "channel": "chrome",
+      "headless": false,
+      "version": "158.0.8127.38"
+    },
+    {
+      "event": "page-ready",
+      "iso": "2026-11-28T05:10:11.561Z",
+      "ms": 1513
+    },
+    {
+      "event": "start-clicked",
+      "iso": "2026-11-28T05:10:13.303Z",
+      "ms": 3255
+    },
+    {
+      "event": "settled-before-frame",
+      "iso": "2026-11-28T05:10:20.569Z",
+      "ms": 10521,
+      "msSettle": 7171,
+      "distinctColors": 4061,
+      "stableSamples": 3
+    },
+    {
+      "event": "frame-samples",
+      "iso": "2026-11-28T05:10:22.585Z",
+      "ms": 12537,
+      "frameA": 4,
+      "frameB": 430,
+      "frameC": 551
+    },
+    {
+      "event": "dpad-right-delivered",
+      "iso": "2026-11-28T05:10:22.840Z",
+      "ms": 12792
+    },
+    {
+      "event": "settled-after-dpad-frame",
+      "iso": "2026-11-28T05:10:27.287Z",
+      "ms": 17239,
+      "msSettle": 4447,
+      "distinctColors": 4061,
+      "stableSamples": 3
+    },
+    {
+      "event": "button1-delivered",
+      "iso": "2026-11-28T05:10:27.543Z",
+      "ms": 17496
+    },
+    {
+      "event": "button1-frame-captured",
+      "iso": "2026-11-28T05:10:33.760Z",
+      "ms": 23712,
+      "frameE": 1221,
+      "distinctColors": 2
+    }
+  ],
+  "consoleErrors": [],
+  "httpErrors": [],
+  "failedRequests": [],
+  "before": {
+    "started": false,
+    "paused": true,
+    "buttonText": "START GAME",
+    "buttonVisible": true,
+    "ejsVersion": "4.2.3"
+  },
+  "config": {
+    "started": true,
+    "paused": false,
+    "failedToStart": false,
+    "ejsVersion": "4.2.3",
+    "gameUrl": "/rom",
+    "canvas": [
+      2176,
+      1632
+    ],
+    "activeElement": "game",
+    "frameFn": "function"
+  },
+  "keyMap": {
+    "defaultController0": [
+      [
+        0,
+        "x",
+        "BUTTON_2"
+      ],
+      [
+        1,
+        "s",
+        "BUTTON_4"
+      ],
+      [
+        2,
+        "v",
+        "SELECT"
+      ],
+      [
+        3,
+        "enter",
+        "START"
+      ],
+      [
+        4,
+        "up arrow",
+        "DPAD_UP"
+      ],
+      [
+        5,
+        "down arrow",
+        "DPAD_DOWN"
+      ],
+      [
+        6,
+        "left arrow",
+        "DPAD_LEFT"
+      ],
+      [
+        7,
+        "right arrow",
+        "DPAD_RIGHT"
+      ],
+      [
+        8,
+        "z",
+        "BUTTON_1"
+      ],
+      [
+        9,
+        "a",
+        "BUTTON_3"
+      ],
+      [
+        10,
+        "q",
+        "LEFT_TOP_SHOULDER"
+      ],
+      [
+        11,
+        "e",
+        "RIGHT_TOP_SHOULDER"
+      ],
+      [
+        24,
+        "1",
+        null
+      ],
+      [
+        25,
+        "2",
+        null
+      ],
+      [
+        26,
+        "3",
+        null
+      ],
+      [
+        27,
+        null,
+        null
+      ],
+      [
+        28,
+        null,
+        null
+      ],
+      [
+        29,
+        null,
+        null
+      ]
+    ]
+  },
+  "frameA": 4,
+  "beforeFrame": {
+    "file": "02-before-frame.png",
+    "sha256": "03f2007b91a48c0b7ae9a4b74efd253d7017e5455586d07adb9c9b99a9910d68",
+    "bytes": 37610,
+    "distinctColors": 4061
+  },
+  "frameB": 430,
+  "frameC": 551,
+  "dpadInput": {
+    "key": "ArrowRight",
+    "button": "DPAD_RIGHT",
+    "index": 7,
+    "at": "2026-11-28T05:10:22.585Z"
+  },
+  "afterFrame": {
+    "file": "03-after-dpad-frame.png",
+    "sha256": "03f2007b91a48c0b7ae9a4b74efd253d7017e5455586d07adb9c9b99a9910d68",
+    "bytes": 37610,
+    "distinctColors": 4061
+  },
+  "frameD": 833,
+  "button1Input": {
+    "key": "z",
+    "button": "BUTTON_1",
+    "index": 8,
+    "at": "2026-11-28T05:10:27.289Z"
+  },
+  "afterButton1": {
+    "file": "04-after-button1.png",
+    "sha256": "00de8237ee5be308614ddce89b099eeadbcb401e530b3b70add6286080395748",
+    "bytes": 14164,
+    "distinctColors": 2
+  },
+  "frameE": 1221,
+  "inputLog": [
+    {
+      "layer": "gameManager.simulateInput",
+      "player": 0,
+      "index": 7,
+      "value": 1,
+      "t": 11894.399999976158
+    },
+    {
+      "layer": "cwrap(simulate_input)",
+      "player": 0,
+      "index": 7,
+      "value": 1,
+      "t": 11894.5
+    },
+    {
+      "layer": "gameManager.simulateInput",
+      "player": 0,
+      "index": 7,
+      "value": 0,
+      "t": 12147.899999976158
+    },
+    {
+      "layer": "cwrap(simulate_input)",
+      "player": 0,
+      "index": 7,
+      "value": 0,
+      "t": 12147.899999976158
+    },
+    {
+      "layer": "gameManager.simulateInput",
+      "player": 0,
+      "index": 8,
+      "value": 1,
+      "t": 16597.700000047684
+    },
+    {
+      "layer": "cwrap(simulate_input)",
+      "player": 0,
+      "index": 8,
+      "value": 1,
+      "t": 16597.700000047684
+    },
+    {
+      "layer": "gameManager.simulateInput",
+      "player": 0,
+      "index": 8,
+      "value": 0,
+      "t": 16851.299999952316
+    },
+    {
+      "layer": "cwrap(simulate_input)",
+      "player": 0,
+      "index": 8,
+      "value": 0,
+      "t": 16851.299999952316
+    }
+  ],
+  "stateAtEnd": {
+    "started": true,
+    "paused": false,
+    "active": "game"
+  },
+  "consoleErrorCount": 0,
+  "httpErrorCount": 0,
+  "failedRequestCount": 0,
+  "durationMs": 23825,
+  "verdict": "INCONCLUSIVE_PLAYABILITY",
+  "reason": "Recognisable in-game frame after isolated DPAD_RIGHT, but BUTTON_1 leaves a 2-colour blank canvas; no recognisable frame after the full input sequence."
+}
