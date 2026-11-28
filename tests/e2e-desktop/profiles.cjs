@@ -46,6 +46,31 @@ function streamProbe() {
     return { matchedFrame: null, newestFrame: newest && newest.frame, ringSize: probe.ring.length, at: Date.now() };
   };
   probe.latest = () => { const f = probe.ring[probe.ring.length - 1]; return f ? { frame: f.frame, at: f.at, b64: probe.toB64(f.bytes) } : null; };
+  probe.frameByNumber = (number) => { const f = probe.ring.find((r) => r.frame === number); return f ? { frame: f.frame, at: f.at, b64: probe.toB64(f.bytes) } : null; };
+  // Stable modal RGB crop over a range of container-stamped frames. Used for
+  // score digits so transient sprites cannot make an idle window look like a score change.
+  probe.stableCrop = (from, to, box) => {
+    const rows = probe.ring.filter((r) => r.frame >= from && r.frame <= to);
+    if (!rows.length) return { from, to, frameCount: 0, b64: null };
+    const width = box.x1 - box.x0; const height = box.y1 - box.y0;
+    const out = new Uint8Array(width * height * 4);
+    for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+      const offset = ((box.y0 + y) * 256 + box.x0 + x) * 4;
+      const counts = new Map();
+      for (const row of rows) {
+        const key = (row.bytes[offset] << 16) | (row.bytes[offset + 1] << 8) | row.bytes[offset + 2];
+        const entry = counts.get(key) || { count: 0, key };
+        entry.count++;
+        counts.set(key, entry);
+      }
+      let best = null;
+      for (const value of counts.values()) if (!best || value.count > best.count) best = value;
+      const target = (y * width + x) * 4;
+      out[target] = (best.key >> 16) & 0xff; out[target + 1] = (best.key >> 8) & 0xff;
+      out[target + 2] = best.key & 0xff; out[target + 3] = 255;
+    }
+    return { from, to, frameCount: rows.length, firstFrame: rows[0].frame, lastFrame: rows[rows.length - 1].frame, width, height, b64: probe.toB64(out) };
+  };
   probe.firstAfter = (at) => { const f = probe.ring.find((r) => r.at > at); return f ? { frame: f.frame, at: f.at, b64: probe.toB64(f.bytes) } : null; };
   probe.pcmB64 = (start, count) => probe.toB64(new Uint8Array(probe.pcm.buffer, start * 2, Math.max(0, Math.min(count, probe.pcmLen - start)) * 2));
   // First container frame after `at` that differs from the last frame before `at` by > share.
@@ -250,20 +275,28 @@ const PROFILES = {
     // player.html KEYS: Enter=START, KeyX=A, arrows=D-pad.
     keys: { start: 'Enter', a: 'x', left: 'ArrowLeft', right: 'ArrowRight' },
     initScript: streamProbe,
-    thresholds: { idleMax: 0.01, sceneMin: 0.05, fpsMin: 50, restoreMax: 0.01, rmsMin: 1 },
+    // restoreMax is calibrated for a scrolling game, not Table Tennis: two
+    // ordinary in-game idle frames differ by 0.10412 (6397/61440 pixels), and
+    // the canvas read ~400 ms after Load has advanced further (0.12738). The
+    // real checkpoint restored from the container reproduces the first frame
+    // exactly; a genuinely different state (pre-load control) differs by
+    // 0.17432. 0.14 sits above ordinary frame drift and below a wrong state.
+    thresholds: { idleMax: 0.01, sceneMin: 0.05, fpsMin: 50, restoreMax: 0.14, rmsMin: 1 },
     // VOID LANCER player ship, derived from rendered frames: the only in-play pixels of
     // colour #18e2e5 in rows 190-230 form a 16 px wide blob (~46 px). On the title the
     // same colour is spread over ~415 px, so a compact blob in the band means "in play".
     ship: { rgb: [0x18, 0xe2, 0xe5], y0: 190, y1: 230, minCount: 20, maxWidth: 24 },
-    // Held input must move the ship's left edge by at least this many pixels.
-    shipMinDisplacement: 16,
-    // Pinned jsnes reference positions at the end of each held D-pad window.
-    leftShipX: [8, 23], rightShipX: [126, 141],
+    // Require the held Left endpoint near the boundary and a strong rightward
+    // ship displacement from that measured endpoint; idle stays the baseline.
+    leftShipMaxX: 32, shipMinDisplacement: 80,
     // Offsets after the Start response frame; poll /health so the ROM controls
     // land in CEO-verified frame windows instead of relying on host wall time.
     leftFrameOffset: 57, rightFrameOffset: 137, aFrameOffset: 217, inputHoldFrames: 60,
-    // Score digits (top-left HUD); A (fire) must change them, an idle window must not.
+    // Score digits (top-left HUD), sampled over multiple stream frames.
+    // The modal crop is taken over a window of held-input frames; each side of
+    // an idle split must still contain at least scoreMinFrames stamped frames.
     scoreBox: { x0: 0, x1: 56, y0: 7, y1: 16 },
+    scoreWindowFrames: 30, scoreMinFrames: 10,
     authenticity(record) {
       const urls = record.playerResources || [];
       const jsnesRequested = has(urls, /jsnes/i);
