@@ -1,0 +1,4 @@
+PASS examples/nes: examples/nes/gamecomposer.yml (services=['nes'])
+PASS examples/snes: examples/snes/gamecomposer.yml (services=['snes'])
+PASS root: gamecomposer.yml (services=['nes'])
+EXIT_CODE=0
