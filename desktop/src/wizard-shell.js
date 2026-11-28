@@ -8,14 +8,31 @@
   const state={route:'registry',catalog:[],library:{},entry:null,wizard:null,settings:null};
   const node=(tag, attrs={}, children=[])=>{const n=d.createElement(tag);for(const [k,v] of Object.entries(attrs)){if(k==='text')n.textContent=v;else if(k==='class')n.className=v;else if(k.startsWith('on'))n.addEventListener(k.slice(2).toLowerCase(),v);else n.setAttribute(k,String(v));}for(const c of children)n.append(c);return n;};
   function btn(label, click, primary=false){return node('button',{type:'button',class:primary?'button primary':'button',text:label,onclick:click});}
-  function setRoute(route){state.route=route;nav.go(route);d.querySelector('#view-project').hidden=true;d.querySelector('#view-project').style.display='none';d.querySelector('#view-sandboxes').hidden=true;d.querySelector('#view-sandboxes').style.display='none';panel.hidden=false;panel.style.display='block';render().catch(showError);}
+  // The shell owns the five catalog routes; keep the rail's active marker in
+  // sync with the content the person is actually looking at. Ids, labels and
+  // route names are untouched.
+  function markRail(route){d.querySelectorAll('.rail-button').forEach(button=>{
+    const active=button.id==='nav-project'?route==='project'
+      :button.id==='nav-sandboxes'?route==='sandboxes'
+      :button.dataset.route===route;
+    if(active)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');
+  });}
+  function setRoute(route){state.route=route;markRail(route);nav.go(route);d.querySelector('#view-project').hidden=true;d.querySelector('#view-project').style.display='none';d.querySelector('#view-sandboxes').hidden=true;d.querySelector('#view-sandboxes').style.display='none';panel.hidden=false;panel.style.display='block';render().catch(showError);}
   function showError(error){panel.replaceChildren(node('h1',{text:'Something went wrong'}),node('p',{role:'alert',text:error?.message||String(error)}),btn('Back',()=>nav.back()));}
   async function request(op,payload={}){const result=await api.registryRequest(op,payload);if(!result?.ok)throw new Error(result?.error?.message||'Request failed');return result.data;}
   function section(title,sub){panel.replaceChildren(node('h1',{text:title}),node('p',{class:'lede',text:sub||''}));return panel;}
   function registryView(){section('Registry','Browse templates, consoles, games, and controllers. Preview details before creating a sandbox.');
-    const controls=node('div',{class:'registry-controls'}); const search=node('input',{type:'search','aria-label':'Search registry',placeholder:'Search'}); const kind=node('select',{'aria-label':'Filter by kind'}); for(const v of ['all','template','console','game','controller'])kind.append(node('option',{value:v,text:v==='all'?'All kinds':`${v[0].toUpperCase()}${v.slice(1)}s`})); controls.append(search,kind); panel.append(controls);
-    const cards=node('div',{class:'registry-grid'}); panel.append(cards); const paint=()=>{cards.replaceChildren();const q=search.value.toLowerCase();let entries=state.catalog.filter(e=>(kind.value==='all'||e.kind===kind.value)&&`${e.name||''} ${e.publisher||''}`.toLowerCase().includes(q)); if(!entries.length)cards.append(node('p',{text:t('empty.registry')})); for(const item of entries){const card=node('article',{class:'registry-card'});card.append(node('h2',{text:item.name}),node('p',{text:`${item.kind} · ${item.publisher||'Community'} · ${item.version||''}`}));if(item.license)card.append(node('span',{class:'pill',text:item.license})); card.append(btn('Preview',()=>preview(item)));cards.append(card);}}; search.addEventListener('input',paint);kind.addEventListener('change',paint);paint();
-    panel.append(btn('Create from local ROM',()=>startWizard({type:'local'}),true));
+    // Marketplace header: the counts are computed from the real catalog, never invented.
+    const counts=state.catalog.reduce((a,e)=>(a[e.kind]=(a[e.kind]||0)+1,a),{});
+    const hero=node('div',{class:'market-hero'});
+    for(const k of ['template','console','game','controller'])hero.append(node('span',{class:'market-stat'},[node('b',{text:String(counts[k]||0)}),node('small',{text:k})]));
+    const controls=node('div',{class:'registry-controls'}); const search=node('input',{type:'search','aria-label':'Search registry',placeholder:'Search'}); const kind=node('select',{'aria-label':'Filter by kind'}); for(const v of ['all','template','console','game','controller'])kind.append(node('option',{value:v,text:v==='all'?'All kinds':`${v[0].toUpperCase()}${v.slice(1)}s`})); controls.append(search,kind);
+    const cards=node('div',{class:'registry-grid'}); const paint=()=>{cards.replaceChildren();const q=search.value.toLowerCase();let entries=state.catalog.filter(e=>(kind.value==='all'||e.kind===kind.value)&&`${e.name||''} ${e.publisher||''}`.toLowerCase().includes(q)); if(!entries.length)cards.append(node('p',{text:t('empty.registry')})); for(const item of entries){const card=node('article',{class:'registry-card','data-kind':item.kind||''});card.append(node('h2',{text:item.name}),node('p',{text:`${item.kind} · ${item.publisher||'Community'} · ${item.version||''}`}));if(item.license)card.append(node('span',{class:'pill',text:item.license})); card.append(btn('Preview',()=>preview(item)));cards.append(card);}}; search.addEventListener('input',paint);kind.addEventListener('change',paint);
+    // Category chips drive the same filter as the select; both stay accessible.
+    const chips=node('div',{class:'market-chips',role:'group','aria-label':'Filter by kind'});
+    for(const v of ['all','template','console','game','controller']){const chip=node('button',{type:'button',class:'market-chip','data-kind':v,'aria-pressed':String(v==='all'),text:v==='all'?'All kinds':`${v[0].toUpperCase()}${v.slice(1)}s`});chip.addEventListener('click',()=>{kind.value=v;paint();chips.querySelectorAll('.market-chip').forEach(c=>c.setAttribute('aria-pressed',String(c===chip)));});chips.append(chip);}
+    paint();
+    panel.append(hero,chips,controls,cards,btn('Create from local ROM',()=>startWizard({type:'local'}),true));
   }
   async function preview(item){const detail=await request('registry.preview',{kind:item.kind,id:item.id});state.entry=item;section(item.name,detail.entry?.description||'Registry preview');panel.append(node('pre',{class:'manifest-preview',text:detail.manifestText||JSON.stringify(detail.entry,null,2)}));panel.append(btn('Back to Registry',()=>setRoute('registry')),btn('Use in new sandbox',()=>startWizard({type:'template',id:item.id}),true));}
   async function loadLibrary(){state.library=await request('library.list');}
@@ -69,7 +86,7 @@ const setPath=(object,path,value)=>{const parts=path.split('.');let target=objec
   async function render(){if(state.route==='registry'){const result=await request('registry.catalog');state.catalog=result.entries||[];registryView();}else if(['games','consoles','controllers'].includes(state.route))await libraryView(state.route);else if(state.route==='settings')await settingsView();}
   d.querySelectorAll('[data-route]').forEach(button=>button.addEventListener('click',()=>setRoute(button.dataset.route)));
   // Keep existing item 173 Sandboxes view intact; other sections use the new module shell.
-  d.querySelector('#nav-project').addEventListener('click',()=>{panel.hidden=true;panel.style.display='none';d.querySelector('#view-project').hidden=false;d.querySelector('#view-project').style.display='';d.querySelector('#view-sandboxes').hidden=true;d.querySelector('#view-sandboxes').style.display='none';});
-  d.querySelector('#nav-sandboxes').addEventListener('click',()=>{panel.hidden=true;panel.style.display='none';d.querySelector('#view-project').hidden=true;d.querySelector('#view-project').style.display='none';d.querySelector('#view-sandboxes').hidden=false;d.querySelector('#view-sandboxes').style.display='';});
+  d.querySelector('#nav-project').addEventListener('click',()=>{markRail('project');panel.hidden=true;panel.style.display='none';d.querySelector('#view-project').hidden=false;d.querySelector('#view-project').style.display='';d.querySelector('#view-sandboxes').hidden=true;d.querySelector('#view-sandboxes').style.display='none';});
+  d.querySelector('#nav-sandboxes').addEventListener('click',()=>{markRail('sandboxes');panel.hidden=true;panel.style.display='none';d.querySelector('#view-project').hidden=true;d.querySelector('#view-project').style.display='none';d.querySelector('#view-sandboxes').hidden=false;d.querySelector('#view-sandboxes').style.display='';});
   api.getManifestSchema().then(schema=>{state.schema=schema;setRoute('registry');}).catch(showError);
 })(typeof window !== 'undefined' ? window : null);
