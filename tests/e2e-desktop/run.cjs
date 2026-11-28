@@ -442,6 +442,8 @@ function summariseShip(rows, ship) {
     tailMedianX: tailXs.length ? tailXs[Math.floor(tailXs.length / 2)] : null,
     minX: xs.length ? xs[0] : null, maxX: xs.length ? xs[xs.length - 1] : null,
     minXFrame: leftmost?.frame ?? null,
+    lastCompactX: seen.length ? seen[seen.length - 1].minX : null,
+    lastCompactFrame: seen.length ? seen[seen.length - 1].frame : null,
     firstFrame: rows[0]?.frame ?? null, lastFrame: rows[rows.length - 1]?.frame ?? null,
   };
 }
@@ -804,8 +806,19 @@ async function sandboxFlow(app, window, profile, dir, container, record) {
       ...shipBlob(rightFinal, profile.ship),
       frame: await page.evaluate(() => window.__gcProbe.latest()?.frame ?? null),
       heldUntilFrame: right.endFrame, releaseObserved: right.releaseObserved,
+      lastCompactX: I.shipAfterRight.lastCompactX, lastCompactFrame: I.shipAfterRight.lastCompactFrame,
     };
     saveRaw(sdir, '24-after-hold-right', rightFinal, record, 'canvas');
+    // The canvas at release can land on a non-rendering (blink) frame, so also
+    // persist the last stamped frame of the hold that actually has the blob.
+    if (I.shipAfterRight.lastCompactFrame != null) {
+      const released = await page.evaluate((n) => window.__gcProbe.frameByNumber(n), I.shipAfterRight.lastCompactFrame);
+      if (released?.b64) {
+        const bytes = Buffer.from(released.b64, 'base64');
+        saveRaw(sdir, '24-right-released', bytes, record, `container frame ${I.shipAfterRight.lastCompactFrame} at final compact ship x=${I.shipAfterRight.lastCompactX}`);
+        I.shipAtRightRelease.releasedBlob = { ...shipBlob(bytes, profile.ship), frame: I.shipAfterRight.lastCompactFrame };
+      }
+    }
     await waitForHealthFrame(A.port, startFrame + profile.aFrameOffset);
     const a = await holdForFrames(page, profile.keys.a, profile.inputHoldFrames, A.port, A, 'a (hold, fire)');
     I.aContainerResponse = await page.evaluate(([at]) => window.__gcProbe.firstChangeAfter(at, 0.0002), [a.at]);
@@ -970,13 +983,17 @@ function assessSandbox(profile, r, prior) {
     // The track window extends past RIGHT-up, so its last-10 median is still
     // sampling the approach. Use the final canvas frame at release instead.
     const rr = I.shipAtRightRelease;
-    const rightFinalX = rr?.compact && Number.isInteger(rr.minX) ? rr.minX : null;
+    // Prefer the last stamped frame with a visible compact blob; a bare canvas
+    // read at release can land on a blink frame with no ship pixels at all.
+    const rightFinalX = rr?.releasedBlob?.compact && Number.isInteger(rr.releasedBlob.minX) ? rr.releasedBlob.minX
+      : rr?.compact && Number.isInteger(rr.minX) ? rr.minX
+        : Number.isInteger(rr?.lastCompactX) ? rr.lastCompactX : null;
     const directionalDisplacement = Boolean(leftNearBoundary && rightFinalX !== null && rightFinalX - leftReachedX >= d);
-    c4.push(check(`D-pad: held Left reaches x <= ${profile.leftShipMaxX}, then held Right displaces ship >= ${d} px (RIGHT release frame x=${rightFinalX ?? 'n/a'})`,
+    c4.push(check(`D-pad: held Left reaches x <= ${profile.leftShipMaxX}, then held Right displaces ship >= ${d} px (final compact RIGHT frame x=${rightFinalX ?? 'n/a'})`,
       okOr(sentHas('LEFT') && sentHas('RIGHT') && idleSteady && leftMoved && leftNearBoundary && directionalDisplacement),
       { sentLeft: sentHas('LEFT'), sentRight: sentHas('RIGHT'), shipIdle: si, shipAfterHoldLeft: sl, shipAfterHoldRight: sr, shipAtRightRelease: rr,
         leftReachedX, rightFinalX, idleSteady, leftMoved, leftNearBoundary, directionalDisplacement,
-        method: 'exact-colour ship blob (#18e2e5, rows 190-230, <= 24 px wide); Left endpoint = leftmost compact blob in the held window (its stamped frame is saved), Right endpoint = final release frame tied to a stamped frame by assertion 3; no state injected' }));
+        method: 'exact-colour ship blob (#18e2e5, rows 190-230, <= 24 px wide); Left endpoint = leftmost compact blob in the held window, Right endpoint = last compact stamped frame before/at release (both frames saved as evidence); no state injected' }));
     // Transient sprites crossing the HUD can dominate a per-pixel modal, so
     // judge the stable white score glyphs rather than raw crop pixels.
     const scoreWindowsStable = Boolean(I.scoreIdleControl?.comparable && I.scoreIdleControl.before?.frameCount >= profile.scoreMinFrames
