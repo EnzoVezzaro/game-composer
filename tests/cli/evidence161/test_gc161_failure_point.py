@@ -153,12 +153,17 @@ def test_up_success_path_passes_bounded_create_timeout(monkeypatch, project):
     root, service = project
     fake = _FakeKiri()
     monkeypatch.setattr(runtime.subprocess, "run", fake)
+    # Readiness is strict on the product path; the fake daemon serves no HTTP,
+    # so record the readiness call instead of contacting a dead port.
+    waited = []
+    monkeypatch.setattr(runtime, "_wait_for_player", lambda url, name, *a, **k: waited.append(url))
 
     result = runtime._run_service(
         ("kiri",), root, root / "cache", _PROJECT_ID, _SERVICE_NAME, service
     )
 
     assert result == f"{_SERVICE_NAME}: started http://127.0.0.1:43210/"
+    assert waited == ["http://127.0.0.1:43210/"]
     create, kwargs = fake.create_call()
     assert create[1:4] == ("run", "--detach", "--init")
     assert "--publish" in create and "127.0.0.1::8080" in create
