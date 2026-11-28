@@ -40,7 +40,8 @@
         BUTTON_1: 8, BUTTON_3: 9,
         LEFT_TOP_SHOULDER: 10, RIGHT_TOP_SHOULDER: 11
       };
-      const index = buttonIndexes[buttonName];
+      const index = Object.prototype.hasOwnProperty.call(buttonIndexes, buttonName)
+        ? buttonIndexes[buttonName] : undefined;
       const gameManager = window.EJS_emulator && window.EJS_emulator.gameManager;
       if (index === undefined || !gameManager || typeof gameManager.simulateInput !== 'function') {
         return false;
