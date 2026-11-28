@@ -17,3 +17,19 @@ export type {
   LifecycleRequest,
   LifecycleTransport,
 } from "./lifecycle.js";
+export type {
+  ConsoleEntry,
+  ControllerEntry,
+  GameEntry,
+  LibraryGame,
+  ManifestProblem,
+  RegistryAsset,
+  RegistryCatalog,
+  RegistryEntry,
+  RegistryFile,
+  RegistryKind,
+  RegistryOperation,
+  RegistryResponse,
+  SandboxProject,
+  TemplateEntry,
+} from "./registry.js";

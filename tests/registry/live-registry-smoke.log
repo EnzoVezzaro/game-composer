@@ -1,0 +1,25 @@
+registry: https://raw.githubusercontent.com/EnzoVezzaro/game-composer-registry/fddd40bd15b9646b41bc1b55983f3a19ee3ee0c7/index.json
+catalog: True online version 1.0.0 entries 17
+preview template   01-nes-url-homebrew      ok=True valid=True services=[('nes', 8080)]
+preview template   02-nes-local-homebrew    ok=True valid=True services=[('nes', 8080)]
+preview template   03-nes-keyboard-first    ok=True valid=True services=[('nes', 8081)]
+preview template   04-nes-resource-boost    ok=True valid=True services=[('nes', 8082)]
+preview template   05-nes-no-network        ok=True valid=True services=[('nes', 8083)]
+preview template   06-snes-url-homebrew     ok=True valid=True services=[('snes', 8084)]
+preview template   07-snes-local-homebrew   ok=True valid=True services=[('snes', 8085)]
+preview template   08-snes-six-button       ok=True valid=True services=[('snes', 8086)]
+preview template   09-snes-audio-off        ok=True valid=True services=[('snes', 8087)]
+preview template   10-console-duo           ok=True valid=True services=[('nes', 8080), ('snes', 8088)]
+preview console    jsnes-nes                ok=True
+preview console    emulatorjs-snes          ok=True
+preview game       8bit-table-tennis        ok=True
+preview game       pocket-bugs              ok=True
+preview controller nes-pad                  ok=True
+preview controller snes-pad                 ok=True
+preview controller keyboard                 ok=True
+sandboxes before create: []
+create template 07: True smoke-snes None
+create parts: True smoke-parts None
+smoke-parts ['assets/table_tennis_v1.0.nes', 'gamecomposer.yml', 'image/Dockerfile', 'image/JSNES-LICENSE', 'image/jsnes.min.js', 'image/player.html', 'image/serve.py', 'project.json']
+smoke-snes ['README.md', 'assets/pocket-bugs.sfc', 'gamecomposer.yml', 'image/Dockerfile', 'image/player.html', 'image/serve.py', 'project.json']
+offline check (unreachable URL) -> Registry is unreachable and nothing is cached yet. cannot reach https://127.0.0.1:9/index.

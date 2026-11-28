@@ -213,25 +213,8 @@ def order(document: dict, names: Iterable[str] | None = None) -> list[str]:
     return result
 
 
-def load(path: str | Path) -> dict:
-    """Parse, strictly validate, and normalize a YAML/JSON manifest; never runs it."""
-    manifest = Path(path).expanduser().resolve(strict=True)
-    if not manifest.is_file():
-        raise ManifestError(f"manifest is not a file: {manifest}")
-    try:
-        text = manifest.read_text(encoding="utf-8")
-    except OSError as exc:
-        raise ManifestError(f"cannot read manifest: {exc}") from exc
-    if manifest.suffix.lower() == ".json":
-        try:
-            document = json.loads(text)
-        except json.JSONDecodeError as exc:
-            raise ManifestError(f"invalid JSON: {exc}") from exc
-    else:
-        document = _yaml_load(text)
-    if not isinstance(document, dict):
-        raise ManifestError("manifest root must be an object")
-    preflight_url_sources(document)  # fail fast before schema/network/runtime work
+def _schema_errors(document) -> list:
+    """Return jsonschema errors for document, sorted by location."""
     try:
         import jsonschema
         # The package-local link points at the canonical schema in ../specs.
@@ -250,6 +233,23 @@ def load(path: str | Path) -> dict:
         raise ManifestError("jsonschema is required to validate manifests") from exc
     except (OSError, json.JSONDecodeError, jsonschema.SchemaError) as exc:
         raise ManifestError(f"cannot load valid manifest schema: {exc}") from exc
+    return errors
+
+
+def schema_problems(document) -> list[dict]:
+    """Structured schema problems for editors: [{"path": "services.nes.resources", "message": ...}]."""
+    return [
+        {"path": ".".join(map(str, error.absolute_path)) or "<root>", "message": error.message}
+        for error in _schema_errors(document)
+    ]
+
+
+def validate_document(document) -> dict:
+    """Schema, URL-source and dependency checks without touching the filesystem."""
+    if not isinstance(document, dict):
+        raise ManifestError("manifest root must be an object")
+    preflight_url_sources(document)  # fail fast before schema/network/runtime work
+    errors = _schema_errors(document)
     if errors:
         details = "; ".join(
             f"{'.'.join(map(str, error.absolute_path)) or '<root>'}: {error.message}"
@@ -272,5 +272,35 @@ def load(path: str | Path) -> dict:
                     f"services.{name}.{component}.source.url must be a valid HTTPS URL without embedded credentials"
                 )
     order(document)  # verifies dependency references and rejects cycles
+    return document
+
+
+def load(path: str | Path) -> dict:
+    """Parse, strictly validate, and normalize a YAML/JSON manifest; never runs it."""
+    manifest = Path(path).expanduser().resolve(strict=True)
+    if not manifest.is_file():
+        raise ManifestError(f"manifest is not a file: {manifest}")
+    try:
+        text = manifest.read_text(encoding="utf-8")
+    except OSError as exc:
+        raise ManifestError(f"cannot read manifest: {exc}") from exc
+    if manifest.suffix.lower() == ".json":
+        try:
+            document = json.loads(text)
+        except json.JSONDecodeError as exc:
+            raise ManifestError(f"invalid JSON: {exc}") from exc
+    else:
+        document = _yaml_load(text)
+    validate_document(document)
     _normalize_paths(document, manifest.parent)
     return document
+
+
+def parse_text(text: str, *, json_format: bool = False):
+    """Parse manifest text (YAML by default) with the same strict loader as load()."""
+    if json_format:
+        try:
+            return json.loads(text)
+        except json.JSONDecodeError as exc:
+            raise ManifestError(f"invalid JSON: {exc}") from exc
+    return _yaml_load(text)

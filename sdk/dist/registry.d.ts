@@ -1,0 +1,147 @@
+export type RegistryKind = "template" | "console" | "game" | "controller";
+export interface RegistryFile {
+    readonly path: string;
+    readonly size: number;
+    readonly sha256: string;
+}
+interface RegistryEntryBase {
+    readonly kind: RegistryKind;
+    readonly id: string;
+    readonly name: string;
+    readonly version?: string;
+    readonly publisher?: string;
+    readonly description?: string;
+    readonly license?: string;
+    readonly tags?: readonly string[];
+    readonly size?: number;
+    readonly verified?: boolean;
+    readonly files: readonly RegistryFile[];
+}
+export interface RegistryAsset {
+    readonly kind: "game" | "emulator";
+    readonly title?: string;
+    readonly target?: string;
+    readonly bundled: boolean;
+    readonly path?: string;
+    readonly url?: string;
+    readonly sha256: string;
+    readonly size?: number;
+    readonly license?: string;
+    readonly sourceUrl?: string;
+}
+export interface TemplateEntry extends RegistryEntryBase {
+    readonly kind: "template";
+    readonly consoles: readonly string[];
+    readonly manifest: RegistryFile;
+    readonly assets: readonly RegistryAsset[];
+    readonly uses?: {
+        readonly consoles: readonly string[];
+        readonly games: readonly string[];
+        readonly controllers: readonly string[];
+    };
+    readonly icon?: RegistryFile;
+}
+export interface ConsoleEntry extends RegistryEntryBase {
+    readonly kind: "console";
+    readonly platform: string;
+    readonly model?: string;
+    readonly emulator: {
+        readonly name: string;
+        readonly version: string;
+        readonly source: {
+            readonly url: string;
+            readonly sha256: string;
+        };
+        readonly license?: string;
+        readonly sourceUrl?: string;
+    };
+    readonly supportedControls: readonly string[];
+    readonly buildContext: string;
+    readonly icon?: RegistryFile;
+}
+export interface GameEntry extends RegistryEntryBase {
+    readonly kind: "game";
+    readonly platform: string;
+    readonly consoles: readonly string[];
+    readonly sourceUrl?: string;
+    readonly cover?: RegistryFile;
+    readonly rom: {
+        readonly fileName: string;
+        readonly bundled: boolean;
+        readonly path?: string;
+        readonly url?: string;
+        readonly sha256: string;
+        readonly size?: number;
+    };
+}
+export interface ControllerEntry extends RegistryEntryBase {
+    readonly kind: "controller";
+    readonly gamepads: number;
+    readonly buttons: readonly string[];
+    readonly defaultMapping: Readonly<Record<string, Readonly<Record<string, string>>>>;
+    readonly keyboardFallback?: Readonly<Record<string, string>>;
+    readonly targets?: readonly string[];
+    readonly layout?: RegistryFile;
+}
+export type RegistryEntry = TemplateEntry | ConsoleEntry | GameEntry | ControllerEntry;
+export interface RegistryCatalog {
+    readonly state: "online" | "offline";
+    /** "Offline, showing cached catalog" when state is offline. */
+    readonly message: string;
+    readonly url: string;
+    readonly version?: string;
+    readonly fetchedAt?: number;
+    readonly entries: readonly RegistryEntry[];
+}
+export interface ManifestProblem {
+    readonly path: string;
+    readonly message: string;
+}
+export interface LibraryGame {
+    readonly id: string;
+    readonly source: "registry" | "local";
+    readonly name: string;
+    readonly platform: string;
+    readonly consoleId: string | null;
+    readonly fileName: string;
+    readonly sha256: string;
+    readonly size?: number;
+    readonly favorite: boolean;
+    readonly notes?: string;
+    readonly lastPlayedAt?: number | null;
+    readonly coverPath?: string | null;
+    readonly storedPath?: string;
+    readonly originalPath?: string;
+}
+export interface SandboxProject {
+    readonly id: string;
+    readonly name: string;
+    readonly description: string;
+    readonly path: string;
+    readonly manifestPath: string;
+    readonly createdAt: number;
+    readonly lastAction?: string;
+    readonly source: {
+        readonly kind: "template";
+        readonly templateId: string;
+        readonly templateVersion?: string | null;
+    } | {
+        readonly kind: "parts";
+        readonly consoleId: string;
+        readonly gameId: string;
+        readonly controllerId: string;
+    };
+}
+export type RegistryOperation = "registry.catalog" | "registry.list" | "registry.preview" | "library.list" | "library.add" | "library.addLocalGame" | "library.addLocalFolder" | "library.updateGame" | "library.remove" | "library.favorite" | "manifest.validate" | "sandbox.checkName" | "sandbox.planTemplate" | "sandbox.compose" | "sandbox.create" | "sandbox.list" | "sandbox.get" | "sandbox.readManifest" | "sandbox.saveManifest";
+export type RegistryResponse<T> = {
+    readonly ok: true;
+    readonly data: T;
+} | {
+    readonly ok: false;
+    readonly error: {
+        readonly type: string;
+        readonly message: string;
+    };
+};
+export {};
+//# sourceMappingURL=registry.d.ts.map
