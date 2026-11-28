@@ -24,7 +24,7 @@ Side-by-side evidence: `desktop/docs/screenshots/redesign/v6-compare/studio-home
 - All cat imagery is cut from `kitty_logo.png` by `desktop/scripts/build-brand-assets.cjs`
   (ImageMagick): flat logo ground removed by corner flood fill, original colours kept.
   - `assets/brand/logo/kitty-cat.png` — cat on its console with gamepad and blocks: rail mark.
-  - `assets/brand/logo/kitty-head.png` — head with headphones: top-bar icon.
+  - `assets/brand/logo/kitty-head.png` — head with headphones: kept in the brand set, not shown in the app (the top-bar mark was removed on 2026-11-28).
   - `assets/brand/logo/kitty-peek.png` — head and paws: onboarding card, Worlds empty state.
   - `assets/brand/logo/kitty-lockup.png` — full lockup (cat, KITTY, THE GAME COMPOSER): Settings › About.
   - `assets/brand/png/icon-*.png`, `app-icon.icns` — logo cat on the logo's own ground
@@ -85,7 +85,7 @@ filling the row; card title 16–18px; body 15px; mono meta 12–13px.
 - **Rail**: logo cat on top; caps groups STUDIO (Studio, Worlds + live count badge) and FIND
   (Discover, Library); Settings pinned at the bottom behind a hairline. Active item = lime pill,
   dark text, 5px dark accent bar at the rail edge. Arrow/Home/End move focus.
-- **Top bar**: cat head + `Kitty / <route>` breadcrumb, the open project name as a muted crumb
+- **Top bar**: `Kitty / <route>` breadcrumb (no cat mark; the rail mascot is the only cat in the chrome), the open project name as a muted crumb
   (hidden when none), and two outlined pills: Kiri (last listing result: unknown / ready · N /
   unavailable) and Python (version + interpreter source; activates a re-check).
 - **Buttons**: primary = lime fill, 1.5–2px dark border, 10–12px radius, icon + label; secondary =
