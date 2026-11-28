@@ -68,3 +68,49 @@ test('keyboard events start, move, release, and serve the game', () => {
   listeners.keydown({ key: 'x', preventDefault() {} });
   assert.equal(api.snapshot().served, true);
 });
+
+function loadPlayerWithFrames(getGamepads = () => []) {
+  const queue = [];
+  const listeners = {};
+  const context2d = new Proxy({}, { get: () => () => {}, set: () => true });
+  const el = id => ({ width: id === 'screen' ? 640 : undefined, height: id === 'screen' ? 360 : undefined, textContent: '', addEventListener() {}, getContext: () => context2d });
+  const elements = new Map(['screen', 'status', 'start', 'save', 'load'].map(id => [`#${id}`, el(id)]));
+  const raf = cb => queue.push(cb);
+  const window = { addEventListener(type, cb) { listeners[type] = cb; }, requestAnimationFrame: raf };
+  const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
+  vm.runInNewContext(script, { window, document: { querySelector: s => elements.get(s) }, navigator: { getGamepads }, requestAnimationFrame: raf, fetch: async () => ({ ok: true }), console });
+  const runFrames = n => { for (let i = 0; i < n; i++) queue.splice(0).forEach(cb => cb()); };
+  return { api: window.__gameComposerInput, listeners, runFrames };
+}
+
+test('gamepad polling without a pad does not clear held keyboard input', () => {
+  const { api, listeners, runFrames } = loadPlayerWithFrames();
+  listeners.keydown({ key: 'ArrowDown', preventDefault() {} });
+  runFrames(4);
+  assert.equal(api.snapshot().input.down, true);
+  assert.ok(api.snapshot().playerY > 180, 'paddle should keep moving while key is held');
+});
+
+test('automation hook input survives real animation frames between steps', () => {
+  const { api, runFrames } = loadPlayerWithFrames();
+  api.press('up');
+  runFrames(5);
+  const before = api.snapshot();
+  assert.equal(before.frame, 0, 'manual mode freezes wall-clock ticks');
+  assert.equal(before.input.up, true);
+  assert.equal(api.step(2).playerY, 170);
+});
+
+test('gamepad d-pad moves and releases the paddle on edges', () => {
+  const pad = { buttons: Array.from({ length: 16 }, () => ({ pressed: false })), axes: [0, 0] };
+  const { api, runFrames } = loadPlayerWithFrames(() => [pad]);
+  pad.buttons[13].pressed = true;
+  runFrames(2);
+  assert.equal(api.snapshot().input.down, true);
+  pad.buttons[13].pressed = false;
+  runFrames(1);
+  assert.equal(api.snapshot().input.down, false);
+  pad.buttons[0].pressed = true;
+  runFrames(1);
+  assert.equal(api.snapshot().served, true);
+});

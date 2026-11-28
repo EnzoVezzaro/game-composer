@@ -159,24 +159,25 @@
         else if (key === 'arrowdown' || key === 's') setInput('down', false, false);
       });
 
-      // Controller polling is kept outside the deterministic hook; tests can use the hook directly.
+      // Controller polling is kept outside the deterministic hook and paused while automation drives input.
+      // It only writes direction input on gamepad edges so it never clobbers keyboard or hook input.
+      const gamepadButtons = { a: false, start: false, up: false, down: false };
       function pollGamepad() {
-        const pad = Array.from(navigator.getGamepads?.() || []).find(Boolean);
-        if (pad) {
-          input.up = Boolean(pad.buttons[12]?.pressed || pad.axes[1] < -0.5);
-          input.down = Boolean(pad.buttons[13]?.pressed || pad.axes[1] > 0.5);
-          if (pad.buttons[0]?.pressed && !gamepadButtons.a) serve();
-          if (pad.buttons[9]?.pressed && !gamepadButtons.start) start();
-          gamepadButtons.a = Boolean(pad.buttons[0]?.pressed);
-          gamepadButtons.start = Boolean(pad.buttons[9]?.pressed);
-        } else {
-          input.up = input.down = false;
-          gamepadButtons.a = gamepadButtons.start = false;
+        const pad = window.__gameComposerInput.manual ? null : Array.from(navigator.getGamepads?.() || []).find(Boolean);
+        const next = {
+          up: Boolean(pad && (pad.buttons[12]?.pressed || pad.axes[1] < -0.5)),
+          down: Boolean(pad && (pad.buttons[13]?.pressed || pad.axes[1] > 0.5)),
+          a: Boolean(pad?.buttons[0]?.pressed),
+          start: Boolean(pad?.buttons[9]?.pressed)
+        };
+        for (const action of ['up', 'down']) {
+          if (next[action] !== gamepadButtons[action]) setInput(action, next[action], false);
         }
+        if (next.a && !gamepadButtons.a) serve();
+        if (next.start && !gamepadButtons.start) start();
+        Object.assign(gamepadButtons, next);
         requestAnimationFrame(pollGamepad);
       }
-
-      const gamepadButtons = { a: false, start: false };
 
       document.querySelector('#save').addEventListener('click', async () => {
         try {
