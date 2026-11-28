@@ -459,6 +459,14 @@ function boxChange(a, b, box) {
   return { box, changedPixels: changed };
 }
 
+// Near-white pixels in the HUD crop are the score glyphs; coloured transient
+// sprites crossing the crop are excluded by this count.
+function scoreGlyphCount(bytes) {
+  let n = 0;
+  for (let i = 0; i < bytes.length; i += 4) if (bytes[i] > 240 && bytes[i + 1] > 240 && bytes[i + 2] > 240) n++;
+  return n;
+}
+
 function stableCropChange(a, b) {
   if (!a?.b64 || !b?.b64 || a.width !== b.width || a.height !== b.height) {
     return { comparable: false, reason: 'stable score crop missing or dimensions differ', beforeFrames: a?.frameCount ?? 0, afterFrames: b?.frameCount ?? 0 };
@@ -468,11 +476,7 @@ function stableCropChange(a, b) {
   for (let i = 0; i < before.length; i += 4) {
     if (Math.abs(before[i] - after[i]) > 24 || Math.abs(before[i + 1] - after[i + 1]) > 24 || Math.abs(before[i + 2] - after[i + 2]) > 24) changedPixels++;
   }
-  // The score glyphs are the near-white pixels in this HUD crop; the coloured
-  // transient sprites that cross it are excluded by this count. Modal crops
-  // already suppress sprites that occupy a pixel for less than half a window.
-  const glyphCount = (buf) => { let n = 0; for (let i = 0; i < buf.length; i += 4) if (buf[i] > 240 && buf[i + 1] > 240 && buf[i + 2] > 240) n++; return n; };
-  const beforeGlyphs = glyphCount(before); const afterGlyphs = glyphCount(after);
+  const beforeGlyphs = scoreGlyphCount(before); const afterGlyphs = scoreGlyphCount(after);
   return {
     comparable: true, changedPixels, width: a.width, height: a.height,
     glyphPixels: { before: beforeGlyphs, after: afterGlyphs, delta: afterGlyphs - beforeGlyphs },
@@ -825,7 +829,18 @@ async function sandboxFlow(app, window, profile, dir, container, record) {
     const afterA = await canvasRaw(page); saveRaw(sdir, '25-after-hold-a', afterA, record, 'canvas');
     const scoreBeforeFire = await stableScoreCrop(a.startFrame - profile.scoreWindowFrames, a.startFrame - 1);
     const scoreAfterFire = await stableScoreCrop(a.endFrame - profile.scoreWindowFrames + 1, a.endFrame);
-    I.scoreAfterA = stableCropChange(scoreBeforeFire, scoreAfterFire);
+    const scoreWindows = stableCropChange(scoreBeforeFire, scoreAfterFire);
+    // A hit can score only in the last few frames of the hold; a modal over the
+    // whole window would keep the old majority glyph. Sample the final frame
+    // (tied to a container stamp by assertion 3) for the post-fire glyph count.
+    const afterAGlyphs = scoreGlyphCount(afterA);
+    I.scoreAfterA = {
+      comparable: true,
+      glyphPixels: { before: scoreWindows.glyphPixels.before, after: afterAGlyphs, delta: afterAGlyphs - scoreWindows.glyphPixels.before },
+      windows: scoreWindows, finalCanvasGlyphs: afterAGlyphs,
+      finalFrame: await page.evaluate(() => window.__gcProbe.latest()?.frame ?? null),
+      source: 'near-white score glyphs: modal crop before held A vs final canvas frame after A (canvas matched to a stamped frame by assertion 3)',
+    };
     I.sent = await page.evaluate(() => window.__gcProbe.sent.slice());
     I.healthFieldNames = Object.keys(L.healthPageClosed[1]?.body || {});
     I.healthBeforeInputs = L.healthPageClosed[1] || null;
@@ -1003,7 +1018,7 @@ function assessSandbox(profile, r, prior) {
     c4.push(check('A (held fire): multi-frame modal score crop has stable white glyphs across idle windows and a changed glyph count after A',
       okOr(sentHas('A') && scoreWindowsStable && scoreChangedAfterFire),
       { sentA: sentHas('A'), scoreWindowsStable, scoreChangedAfterFire, scoreIdleControl: I.scoreIdleControl, scoreAfterHoldA: I.scoreAfterA, containerResponse: I.aContainerResponse,
-        method: 'per-pixel modal RGB over 30 stamped frames per window, then count near-white score glyph pixels; coloured transient sprites are excluded from the glyph count' }));
+        method: 'idle: per-pixel modal RGB over two 30-stamped-frame windows; after A: same pre-fire modal vs the final post-fire frame; count near-white score glyph pixels so coloured transient sprites are excluded' }));
     // Container-side input: `kiri logs` lines "emulator-host: input down|up <BUTTON> frame=<n>"
     // plus /health inputEvents/lastInput before vs after the inputs.
     const logs = `${r.kiriLogsA?.stdout || ''}\n${r.kiriLogsA?.stderr || ''}`;
