@@ -191,6 +191,26 @@ test('sandboxes:list reads Kiri, and only listed manifests can be restored', asy
   await assert.rejects(handlers.get('lifecycle:run')(event, 'status'), /Open a valid gamecomposer.yml/);
 });
 
+test('tray lifecycle targets only the listed manifest instance and service', async () => {
+  const manifest = path.resolve(__dirname, '../../templates/01-nes-url-homebrew/gamecomposer.yml');
+  const calls = [];
+  const { handlers, desktop } = multiHarness(async (request) => {
+    calls.push(request);
+    if (request.operation === 'ls') return JSON.stringify([{ manifest, instance: '2', service: 'nes' }]);
+    return SVC(request) ?? 'ok';
+  });
+  await handlers.get('sandboxes:list')();
+  await desktop.trayLifecycle({ operation: 'stop', configPath: manifest, instance: '2', service: 'nes' });
+  const stop = calls.findLast((call) => call.operation === 'stop');
+  assert.equal(stop.operation, 'stop');
+  assert.equal(stop.configPath, manifest);
+  assert.equal(stop.instance, '2');
+  assert.deepEqual(stop.services, ['nes']);
+  await assert.rejects(desktop.trayLifecycle({ operation: 'stop', configPath: '/tmp/other.yml', instance: '2', service: 'nes' }), /no longer in Kiri/);
+  await assert.rejects(desktop.trayLifecycle({ operation: 'down', configPath: manifest, instance: '1', service: 'nes' }), /no longer in Kiri/);
+  await assert.rejects(desktop.trayLifecycle({ operation: 'down', configPath: manifest, instance: '2', service: 'snes' }), /no longer in Kiri/);
+});
+
 test('projectIdFor matches the Python runtime id for the same manifest', async () => {
   const { projectIdFor } = require('../src/main.cjs');
   const { execFileSync } = require('node:child_process');

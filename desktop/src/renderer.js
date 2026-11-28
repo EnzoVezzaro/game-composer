@@ -825,6 +825,18 @@
       const row = state.selected ? state.sandboxes.rows[state.selected] : null;
       if (row) runAction('logs', rowTarget(row));
     });
+    desktop.onTrayNavigate?.(async (request) => {
+      if (!request || typeof request !== 'object') return;
+      if (request.kind === 'newSandbox') { showView('project'); return; }
+      if (!['sandbox', 'logs'].includes(request.kind) || typeof request.manifest !== 'string' || typeof request.instance !== 'string' || typeof request.service !== 'string') return;
+      await refresh({ quiet: true });
+      const row = Object.values(state.sandboxes.rows).find((item) => item.configPath === request.manifest && item.instance === request.instance && item.service === request.service);
+      showView('sandboxes');
+      if (row) {
+        setState({ selected: row.key });
+        if (request.kind === 'logs') runAction('logs', rowTarget(row));
+      }
+    });
     initKeyboard();
     render();
     startup();

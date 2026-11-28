@@ -94,8 +94,29 @@ test('every lifecycle request the UI sends through the real preload names a supp
 test('the preload exposes only the documented bridge functions', () => {
   const { api } = realBridge();
   assert.deepEqual(Object.keys(api).sort(), [
-    'cancelLifecycle', 'checkRuntime', 'closeProject', 'listSandboxes', 'listTemplates', 'openProject', 'openSandboxUrl', 'openTemplate',
+    'cancelLifecycle', 'checkRuntime', 'closeProject', 'listSandboxes', 'listTemplates', 'onTrayNavigate', 'openProject', 'openSandboxUrl', 'openTemplate',
     'probeSandbox', 'restoreProject', 'runLifecycle',
   ]);
   assert.ok(Object.isFrozen(api));
+});
+
+test('tray navigation subscription uses the dedicated IPC channel and can be removed', () => {
+  const listeners = new Map();
+  const api = {};
+  const electron = {
+    contextBridge: { exposeInMainWorld: (_name, value) => Object.assign(api, value) },
+    ipcRenderer: {
+      on: (channel, listener) => listeners.set(channel, listener),
+      removeListener: (channel, listener) => { if (listeners.get(channel) === listener) listeners.delete(channel); },
+      invoke: async () => null,
+    },
+  };
+  const source = fs.readFileSync(path.join(__dirname, '..', 'src', 'preload.cjs'), 'utf8');
+  vm.runInNewContext(source, { require: (id) => (id === 'electron' ? electron : require(id)), Object, Array, String, Boolean });
+  const received = [];
+  const unsubscribe = api.onTrayNavigate((request) => received.push(request));
+  listeners.get('tray:navigate')({}, { kind: 'newSandbox' });
+  assert.deepEqual(received, [{ kind: 'newSandbox' }]);
+  unsubscribe();
+  assert.equal(listeners.has('tray:navigate'), false);
 });
