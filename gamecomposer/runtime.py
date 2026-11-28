@@ -46,6 +46,19 @@ _CREATE_TIMEOUT = 120
 # per-socket timeout: a response that trickles a few bytes just inside it can
 # keep a read loop alive well past the caller's deadline.
 _SOURCE_DOWNLOAD_DEADLINE = 30.0
+# A transient "daemon busy" answer from `container inspect` is retried a
+# bounded number of times with short backoff. Both the attempt count and the
+# total wait are fixed so a wedged daemon cannot stall a lifecycle command.
+_INSPECT_ATTEMPTS = 4
+_INSPECT_BACKOFF_SECONDS = (0.05, 0.10, 0.20)
+_DAEMON_BUSY = re.compile(
+    r"(?i)"
+    r"\b(daemon|server|engine|backend)\b[\s\S]{0,80}?\bbusy\b"
+    r"|\bbusy\b[\s\S]{0,80}?\b(daemon|server|engine|backend)\b"
+    r"|\btemporarily unavailable\b"
+    r"|\btry again later\b"
+    r"|\btoo many (open )?connections\b"
+)
 
 
 def _project_id(path: Path) -> str:
@@ -231,16 +244,39 @@ def _ensure_dirs(root: Path, service: dict) -> tuple[Path, Path]:
 
 
 def _inspect(base: tuple[str, ...], container: str) -> dict | None:
-    # Kiri 0.2.2's top-level `inspect` hangs for missing names; the Docker
-    # compatible `container inspect` form returns a normal not-found error.
-    result = _run(base, "container", "inspect", "--format", "json", container, check=False)
-    if result.returncode:
-        return None
-    try:
-        data = json.loads(result.stdout)
-        return data[0] if isinstance(data, list) else data
-    except (ValueError, IndexError, KeyError) as exc:
-        raise RuntimeError_(f"could not read Kiri state for {container}") from exc
+    """Inspect a container, retrying transient daemon-busy failures.
+
+    Keeps the Docker-compatible ``container inspect`` form from baddf2b: the
+    top-level ``kiri inspect`` hangs for missing names on Kiri 0.2.2. A real
+    not-found error still maps to ``None`` immediately. A transient busy
+    error is retried a bounded number of times with short backoff; if the
+    daemon is still busy on the last attempt, a clear error is raised so a
+    busy daemon is never mistaken for an absent container (which could
+    otherwise trigger a duplicate create).
+    """
+    for attempt in range(_INSPECT_ATTEMPTS):
+        result = _run(base, "container", "inspect", "--format", "json", container, check=False)
+        if not result.returncode:
+            try:
+                data = json.loads(result.stdout)
+                return data[0] if isinstance(data, list) else data
+            except (ValueError, IndexError, KeyError) as exc:
+                raise RuntimeError_(f"could not read Kiri state for {container}") from exc
+
+        detail = result.stderr.strip() or result.stdout.strip() or f"exit {result.returncode}"
+        if not _DAEMON_BUSY.search(detail):
+            # Not a transient busy state (e.g. "No such container"): keep the
+            # existing absent-container behaviour and do not retry.
+            return None
+        if attempt + 1 < _INSPECT_ATTEMPTS:
+            delay = _INSPECT_BACKOFF_SECONDS[min(attempt, len(_INSPECT_BACKOFF_SECONDS) - 1)]
+            time.sleep(delay)
+            continue
+        raise RuntimeError_(
+            f"Kiri daemon is still busy while inspecting {container} after "
+            f"{_INSPECT_ATTEMPTS} attempts: {detail}"
+        )
+    return None
 
 
 def _url(info: dict, port: int) -> str | None:
