@@ -40,7 +40,7 @@ test('menu template snapshot for two running, one stopped and one failed sandbox
   const clock = labels[1];
   assert.match(clock, /^Updated \d\d:\d\d:\d\d$/);
   assert.deepEqual(labels, [
-    'Game Composer: 2 running, 1 in error',
+    'Kitty: 2 running, 1 in error',
     clock,
     '---',
     'Kiri: reachable · v0.2.2',
@@ -57,11 +57,11 @@ test('menu template snapshot for two running, one stopped and one failed sandbox
     'Recent errors',
     `${clockOf('2026-11-28T18:05:00Z')}  gba-demo: exited with code 2`,
     '---',
-    'Open Game Composer',
+    'Open Kitty',
     'New sandbox…',
     'Refresh',
     '---',
-    'Quit Game Composer',
+    'Quit Kitty',
   ]);
   const first = template[9];
   assert.deepEqual(first.submenu, [
@@ -117,7 +117,7 @@ test('menu items call the action for exactly that sandbox', async () => {
 test('unreachable engine: warning badge and n/a, no fake sandboxes', async () => {
   const snap = await snapshotFrom({ failWith: 'kiri version failed: connection refused' });
   const state = trayState(snap);
-  assert.deepEqual(state, { title: '', warning: true, tooltip: 'Game Composer: Kiri unreachable' });
+  assert.deepEqual(state, { title: '', warning: true, tooltip: 'Kitty: Kiri unreachable' });
   const labels = describeTemplate(buildMenuTemplate(snap, noopActions().actions)).map((i) => i.label ?? i);
   assert.ok(labels.includes('Kiri: unreachable'));
   assert.ok(labels.includes('kiri version failed: connection refused'));
@@ -127,9 +127,9 @@ test('unreachable engine: warning badge and n/a, no fake sandboxes', async () =>
 
 test('badge shows running count, warns on errors, stays empty when idle', async () => {
   const snap = await snapshotFrom();
-  assert.deepEqual(trayState(snap), { title: '2', warning: true, tooltip: 'Game Composer: 2 running, 1 in error' });
+  assert.deepEqual(trayState(snap), { title: '2', warning: true, tooltip: 'Kitty: 2 running, 1 in error' });
   const healthy = { ...snap, totals: { running: 3, stopped: 0, error: 0, other: 0 } };
-  assert.deepEqual(trayState(healthy), { title: '3', warning: false, tooltip: 'Game Composer: 3 running' });
+  assert.deepEqual(trayState(healthy), { title: '3', warning: false, tooltip: 'Kitty: 3 running' });
   const idle = { ...snap, totals: { running: 0, stopped: 1, error: 0, other: 0 } };
   assert.equal(trayState(idle).title, '');
   assert.equal(trayState(null).warning, false);
@@ -213,7 +213,7 @@ test('controller sets template icon, badge and tooltip from a real refresh', asy
   await tray.refresh();
   const [instance] = electron.trays;
   assert.equal(instance.title, '2');
-  assert.equal(instance.tooltip, 'Game Composer: 2 running, 1 in error');
+  assert.equal(instance.tooltip, 'Kitty: 2 running, 1 in error');
   assert.equal(path.basename(instance.image.file), 'trayWarningTemplate.png');
   assert.equal(instance.image.template, true);
 });

@@ -157,7 +157,7 @@ function createDesktopHandlers({
     return result.canceled ? null : result.filePaths[0] || null;
   });
   ipcMain.handle('file:pickManifest', async () => {
-    const result = await dialog.showOpenDialog({ properties: ['openFile'], filters: [{ name: 'Game Composer manifest', extensions: ['yml','yaml'] }] });
+    const result = await dialog.showOpenDialog({ properties: ['openFile'], filters: [{ name: 'Kitty manifest', extensions: ['yml','yaml'] }] });
     return result.canceled ? null : result.filePaths[0] || null;
   });
   ipcMain.handle('file:pickCover', async () => {
@@ -195,7 +195,7 @@ function createDesktopHandlers({
     try {
       const result = await dialog.showOpenDialog({
         properties: ['openFile'],
-        filters: [{ name: 'Game Composer project', extensions: ['yml', 'yaml'] }],
+        filters: [{ name: 'Kitty project', extensions: ['yml', 'yaml'] }],
       });
       if (result.canceled || !result.filePaths[0]) return null;
       return await loadProject(result.filePaths[0], { kind: 'file' });
