@@ -1,0 +1,7 @@
+# BEGIN status
+# UTC 2026-11-28T03:50:46Z
+# CMD /Users/mac/orca/workspaces/game-composer/gc2-hy4-cli/tests/cli/.venv/bin/python -m gamecomposer.cli --file /Users/mac/orca/workspaces/game-composer/gc2-hy4-cli/tests/cli/gamecomposer.local.yml --no-open status
+nes: running http://127.0.0.1:54107/
+# EXIT 0
+# UTC 2026-11-28T03:50:47Z
+# END status

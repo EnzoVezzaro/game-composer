@@ -1,0 +1,5 @@
+.venv/
+.gamecomposer/
+data/
+.http-body-*
+.http-headers-*

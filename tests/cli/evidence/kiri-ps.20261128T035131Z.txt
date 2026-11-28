@@ -1,0 +1,16 @@
+# BEGIN kiri-ps
+# UTC 2026-11-28T03:51:33Z
+# CMD kiri ps
+CONTAINER ID   IMAGE                                  COMMAND                   CREATED                  STATUS                  PORTS                       NAMES
+713e132c5d59   gamecomposer-19bdbea938a0-nes:local    "/usr/bin/env /usr/l…"    Less than a second ago   Up Less than a second   127.0.0.1:54288->8080/tcp   gc-19bdbea938a0-nes
+542fe470709f   gamecomposer-fecce042e34a-nes:local    "/usr/bin/env /usr/l…"    About a minute ago       Up 1 minutes            127.0.0.1:54085->8080/tcp   gc-fecce042e34a-nes
+0985248e07d8   gamecomposer-c3936b76d0a4-nes:local    "/usr/bin/env /usr/l…"    2 minutes ago            Up 2 minutes            127.0.0.1:53556->8080/tcp   gc-c3936b76d0a4-nes
+5ab55d524124   gamecomposer-da3372f8c341-nes:local    "/usr/bin/env /usr/l…"    13 minutes ago           Up 13 minutes           127.0.0.1:50661->8080/tcp   gc-da3372f8c341-nes
+401afecf1ad9   gamecomposer-bac27303af6d-snes:local   "/usr/bin/env /usr/l…"    18 minutes ago           Up 18 minutes           127.0.0.1:49501->8080/tcp   gc-bac27303af6d-snes
+f26cc0249cc7   gamecomposer-2fd5246ce9d1-nes:local    "/usr/bin/env /usr/l…"    35 minutes ago           Up 35 minutes           127.0.0.1:64025->8080/tcp   gc-2fd5246ce9d1-nes
+934b74ece71c   gamecomposer-e7b05b83e5f0-nes:local    "/usr/bin/env /usr/l…"    59 minutes ago           Up 59 minutes           127.0.0.1:61777->8080/tcp   gc-e7b05b83e5f0-nes
+c3fce73affbe   moby/buildkit:buildx-stable-1          "/usr/bin/buildkitd-…"    59 minutes ago           Up 59 minutes                                       buildx_buildkit_kiri-build0
+eb5943218063   ubuntu:24.04                           "/bin/sh -c set -e\ni…"   About an hour ago        Up 1 hours                                          machine-gamecomposer-probe
+# EXIT 0
+# UTC 2026-11-28T03:51:33Z
+# END kiri-ps
