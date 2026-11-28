@@ -1,0 +1,2707 @@
+{
+  "startedAt": "2026-11-28T06:40:41.988Z",
+  "finishedAt": "2026-11-28T06:41:00.469Z",
+  "port": 56368,
+  "base": "http://127.0.0.1:56368",
+  "browserVersion": "156.0.8078.4",
+  "playwrightModule": "/Users/mac/.local/lib/node_modules/playwright",
+  "rom": {
+    "path": "/Users/mac/orca/workspaces/game-composer/gc2-hy4-player/examples/nes/evidence-real/table_tennis_v1.0.nes",
+    "bytes": 40976,
+    "sha256": "05122457672f95fcf2ee518c3f37e506617725c2d031100b1b1c8b7785068ea3"
+  },
+  "jsnesKeyMap": {
+    "88 (X)": "player 1 BUTTON_A",
+    "89 (Y)": "player 1 BUTTON_B",
+    "90 (Z)": "player 1 BUTTON_B",
+    "17 (Right Ctrl)": "player 1 BUTTON_SELECT",
+    "13 (Enter)": "player 1 BUTTON_START",
+    "38 (ArrowUp)": "player 1 BUTTON_UP",
+    "40 (ArrowDown)": "player 1 BUTTON_DOWN",
+    "37 (ArrowLeft)": "player 1 BUTTON_LEFT",
+    "39 (ArrowRight)": "player 1 BUTTON_RIGHT",
+    "83 (S)": "player 1 BUTTON_TURBO_A",
+    "65 (A)": "player 1 BUTTON_TURBO_B",
+    "103/105/99/97/104/98/100/102 (numpad)": "player 2 A/B/SELECT/START/UP/DOWN/LEFT/RIGHT"
+  },
+  "jsnesKeyMapSourceSnippet": "const ht={88:[1,o.BUTTON_A,\"X\"],89:[1,o.BUTTON_B,\"Y\"],90:[1,o.BUTTON_B,\"Z\"],17:[1,o.BUTTON_SELECT,\"Right Ctrl\"],13:[1,o.BUTTON_START,\"Enter\"],38:[1,o.BUTTON_UP,\"Up\"],40:[1,o.BUTTON_DOWN,\"Down\"],37:[1,o.BUTTON_LEFT,\"Left\"],39:[1,o.BUTTON_RIGHT,\"Right\"],83:[1,o.BUTTON_TURBO_A,\"S\"],65:[1,o.BUTTON_TURBO_B,\"A\"],103:[2,o.BUTTON_A,\"Num-7\"],105:[2,o.BUTTON_B,\"Num-9\"],99:[2,o.BUTTON_SELECT,\"Num-3\"],97:[2,o.BUTTON_START,\"Num-1\"],104:[2,o.BUTTON_UP,\"Num-8\"],98:[2,o.BUTTON_DOWN,\"Num-2\"],100:[2,o.BUTTON_LEFT,\"Num-4\"],102:[2,o.BUTTON_RIGHT,\"Num-6\"]};class rt",
+  "jsnesDocumentKeydownListenerSnippet": "document.addEventListener(\"keydown\",this.keyboard.handleKeyDown)",
+  "httpVerification": {
+    "responses": {
+      "/": {
+        "status": 200,
+        "bytes": 3544,
+        "sha256": "757dd3e2d16ea03fff7e31a71dacd11dbcbcddbfce5108997e9b72abe543ee97",
+        "digestMatch": true
+      },
+      "/rom": {
+        "status": 200,
+        "bytes": 40976,
+        "sha256": "05122457672f95fcf2ee518c3f37e506617725c2d031100b1b1c8b7785068ea3",
+        "digestMatch": true
+      },
+      "/jsnes.js": {
+        "status": 200,
+        "bytes": 125207,
+        "sha256": "574f7181c68a3e26fd60744a09e9a7b671d1bc5a6a19f191d7362f10cd76578e",
+        "digestMatch": true
+      },
+      "/license": {
+        "status": 200,
+        "bytes": 10758,
+        "sha256": "530136cec696ac1fcdeb792a77472cb273f9f814ad0ed795dccdc95db7423e0a",
+        "digestMatch": true
+      }
+    },
+    "romMatchesPinned": true,
+    "serveCopySha256": "bdae96f6efbee002f5fd3b9a7fde0635aa716b06e1414ca575d3a94d9716b43f"
+  },
+  "sessions": [
+    {
+      "session": 1,
+      "openedAt": "2026-11-28T06:40:43.259Z",
+      "playingAt": "2026-11-28T06:40:43.720Z",
+      "closedAt": "2026-11-28T06:40:52.006Z",
+      "statusText": "Playing · connect a controller or use the keyboard",
+      "canvasInfo": {
+        "intrinsicWidth": 256,
+        "intrinsicHeight": 240,
+        "cssWidth": 480,
+        "cssHeight": 450,
+        "controllerButtons": {
+          "A": 0,
+          "B": 1,
+          "SELECT": 2,
+          "START": 3,
+          "UP": 4,
+          "DOWN": 5,
+          "LEFT": 6,
+          "RIGHT": 7
+        }
+      },
+      "contextStorageState": "fresh browser.newContext(), no storageState supplied",
+      "waitBetweenFramesMs": 170,
+      "events": {
+        "pageErrors": [],
+        "consoleErrors": [],
+        "httpGe400": [],
+        "failedRequests": [],
+        "crashes": []
+      },
+      "frames": [
+        {
+          "index": 0,
+          "label": "title-idle-000",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-1/00-title-idle-000.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-1/raw-canvas/00-title-idle-000.png",
+          "capturedStartIso": "2026-11-28T06:40:43.895Z",
+          "capturedEndIso": "2026-11-28T06:40:43.969Z",
+          "msSincePlaying": 175,
+          "elementScreenshot": {
+            "bytes": 2915,
+            "sha256": "73bd9ad0c4de2251150e2b4ecc08dc7585380ae35213ff34298a25edb5ee00f7"
+          },
+          "rawCanvasPng": {
+            "bytes": 3862,
+            "sha256": "c8b9aac67c777407c998fc719dc810806fe69c1faf440b6ebc68fdc1e116d50a"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 4,
+            "distinctColorsDownsample4": 4,
+            "topColors": [
+              "0,0,0",
+              "117,227,0",
+              "8,74,8",
+              "3,140,0"
+            ]
+          }
+        },
+        {
+          "index": 1,
+          "label": "title-idle-170",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-1/01-title-idle-170.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-1/raw-canvas/01-title-idle-170.png",
+          "capturedStartIso": "2026-11-28T06:40:44.149Z",
+          "capturedEndIso": "2026-11-28T06:40:44.216Z",
+          "msSincePlaying": 429,
+          "elementScreenshot": {
+            "bytes": 2915,
+            "sha256": "73bd9ad0c4de2251150e2b4ecc08dc7585380ae35213ff34298a25edb5ee00f7"
+          },
+          "rawCanvasPng": {
+            "bytes": 3862,
+            "sha256": "c8b9aac67c777407c998fc719dc810806fe69c1faf440b6ebc68fdc1e116d50a"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 4,
+            "distinctColorsDownsample4": 4,
+            "topColors": [
+              "0,0,0",
+              "117,227,0",
+              "8,74,8",
+              "3,140,0"
+            ]
+          }
+        },
+        {
+          "index": 2,
+          "label": "title-idle-340",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-1/02-title-idle-340.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-1/raw-canvas/02-title-idle-340.png",
+          "capturedStartIso": "2026-11-28T06:40:44.394Z",
+          "capturedEndIso": "2026-11-28T06:40:44.469Z",
+          "msSincePlaying": 674,
+          "elementScreenshot": {
+            "bytes": 2915,
+            "sha256": "73bd9ad0c4de2251150e2b4ecc08dc7585380ae35213ff34298a25edb5ee00f7"
+          },
+          "rawCanvasPng": {
+            "bytes": 3862,
+            "sha256": "c8b9aac67c777407c998fc719dc810806fe69c1faf440b6ebc68fdc1e116d50a"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 4,
+            "distinctColorsDownsample4": 4,
+            "topColors": [
+              "0,0,0",
+              "117,227,0",
+              "8,74,8",
+              "3,140,0"
+            ]
+          }
+        },
+        {
+          "index": 3,
+          "label": "enter-down-510",
+          "action": {
+            "press": null,
+            "down": "Enter",
+            "up": null
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-1/03-enter-down-510.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-1/raw-canvas/03-enter-down-510.png",
+          "capturedStartIso": "2026-11-28T06:40:44.651Z",
+          "capturedEndIso": "2026-11-28T06:40:44.719Z",
+          "msSincePlaying": 931,
+          "elementScreenshot": {
+            "bytes": 2323,
+            "sha256": "a234f8e753dc9e4caec29fd6f5800cfc7c85d083784d10b8b1012456e273e61f"
+          },
+          "rawCanvasPng": {
+            "bytes": 3893,
+            "sha256": "ed6a1a75c516a08ecf5713abef7b9fdce0669402e5de51e5226b360e8337911c"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 6,
+            "distinctColorsDownsample4": 5,
+            "topColors": [
+              "0,0,0",
+              "255,109,71",
+              "215,10,104",
+              "82,82,82",
+              "231,213,196",
+              "255,255,255"
+            ]
+          }
+        },
+        {
+          "index": 4,
+          "label": "enter-held-680",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-1/04-enter-held-680.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-1/raw-canvas/04-enter-held-680.png",
+          "capturedStartIso": "2026-11-28T06:40:44.897Z",
+          "capturedEndIso": "2026-11-28T06:40:44.970Z",
+          "msSincePlaying": 1177,
+          "elementScreenshot": {
+            "bytes": 2323,
+            "sha256": "a234f8e753dc9e4caec29fd6f5800cfc7c85d083784d10b8b1012456e273e61f"
+          },
+          "rawCanvasPng": {
+            "bytes": 3893,
+            "sha256": "ed6a1a75c516a08ecf5713abef7b9fdce0669402e5de51e5226b360e8337911c"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 6,
+            "distinctColorsDownsample4": 5,
+            "topColors": [
+              "0,0,0",
+              "255,109,71",
+              "215,10,104",
+              "82,82,82",
+              "231,213,196",
+              "255,255,255"
+            ]
+          }
+        },
+        {
+          "index": 5,
+          "label": "enter-held-850",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-1/05-enter-held-850.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-1/raw-canvas/05-enter-held-850.png",
+          "capturedStartIso": "2026-11-28T06:40:45.151Z",
+          "capturedEndIso": "2026-11-28T06:40:45.222Z",
+          "msSincePlaying": 1431,
+          "elementScreenshot": {
+            "bytes": 2323,
+            "sha256": "a234f8e753dc9e4caec29fd6f5800cfc7c85d083784d10b8b1012456e273e61f"
+          },
+          "rawCanvasPng": {
+            "bytes": 3893,
+            "sha256": "ed6a1a75c516a08ecf5713abef7b9fdce0669402e5de51e5226b360e8337911c"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 6,
+            "distinctColorsDownsample4": 5,
+            "topColors": [
+              "0,0,0",
+              "255,109,71",
+              "215,10,104",
+              "82,82,82",
+              "231,213,196",
+              "255,255,255"
+            ]
+          }
+        },
+        {
+          "index": 6,
+          "label": "enter-up-1020",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": "Enter"
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-1/06-enter-up-1020.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-1/raw-canvas/06-enter-up-1020.png",
+          "capturedStartIso": "2026-11-28T06:40:45.403Z",
+          "capturedEndIso": "2026-11-28T06:40:45.485Z",
+          "msSincePlaying": 1683,
+          "elementScreenshot": {
+            "bytes": 2323,
+            "sha256": "a234f8e753dc9e4caec29fd6f5800cfc7c85d083784d10b8b1012456e273e61f"
+          },
+          "rawCanvasPng": {
+            "bytes": 3893,
+            "sha256": "ed6a1a75c516a08ecf5713abef7b9fdce0669402e5de51e5226b360e8337911c"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 6,
+            "distinctColorsDownsample4": 5,
+            "topColors": [
+              "0,0,0",
+              "255,109,71",
+              "215,10,104",
+              "82,82,82",
+              "231,213,196",
+              "255,255,255"
+            ]
+          }
+        },
+        {
+          "index": 7,
+          "label": "after-enter-1190",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-1/07-after-enter-1190.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-1/raw-canvas/07-after-enter-1190.png",
+          "capturedStartIso": "2026-11-28T06:40:45.663Z",
+          "capturedEndIso": "2026-11-28T06:40:45.738Z",
+          "msSincePlaying": 1943,
+          "elementScreenshot": {
+            "bytes": 2323,
+            "sha256": "a234f8e753dc9e4caec29fd6f5800cfc7c85d083784d10b8b1012456e273e61f"
+          },
+          "rawCanvasPng": {
+            "bytes": 3893,
+            "sha256": "ed6a1a75c516a08ecf5713abef7b9fdce0669402e5de51e5226b360e8337911c"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 6,
+            "distinctColorsDownsample4": 5,
+            "topColors": [
+              "0,0,0",
+              "255,109,71",
+              "215,10,104",
+              "82,82,82",
+              "231,213,196",
+              "255,255,255"
+            ]
+          }
+        },
+        {
+          "index": 8,
+          "label": "after-enter-1360",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-1/08-after-enter-1360.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-1/raw-canvas/08-after-enter-1360.png",
+          "capturedStartIso": "2026-11-28T06:40:45.918Z",
+          "capturedEndIso": "2026-11-28T06:40:45.988Z",
+          "msSincePlaying": 2198,
+          "elementScreenshot": {
+            "bytes": 2323,
+            "sha256": "a234f8e753dc9e4caec29fd6f5800cfc7c85d083784d10b8b1012456e273e61f"
+          },
+          "rawCanvasPng": {
+            "bytes": 3893,
+            "sha256": "ed6a1a75c516a08ecf5713abef7b9fdce0669402e5de51e5226b360e8337911c"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 6,
+            "distinctColorsDownsample4": 5,
+            "topColors": [
+              "0,0,0",
+              "255,109,71",
+              "215,10,104",
+              "82,82,82",
+              "231,213,196",
+              "255,255,255"
+            ]
+          }
+        },
+        {
+          "index": 9,
+          "label": "x-down-1530",
+          "action": {
+            "press": null,
+            "down": "x",
+            "up": null
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-1/09-x-down-1530.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-1/raw-canvas/09-x-down-1530.png",
+          "capturedStartIso": "2026-11-28T06:40:46.170Z",
+          "capturedEndIso": "2026-11-28T06:40:46.235Z",
+          "msSincePlaying": 2450,
+          "elementScreenshot": {
+            "bytes": 2323,
+            "sha256": "689093a65f6c87bb714a4072151109cc245c8fc9ff830becbdad19d1575356a0"
+          },
+          "rawCanvasPng": {
+            "bytes": 3890,
+            "sha256": "1833c9497656224f27f57b29f866fec5b2c6b97e3c9fe30c4da3573f02b40d2c"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 6,
+            "distinctColorsDownsample4": 6,
+            "topColors": [
+              "0,0,0",
+              "255,109,71",
+              "215,10,104",
+              "82,82,82",
+              "231,213,196",
+              "255,255,255"
+            ]
+          }
+        },
+        {
+          "index": 10,
+          "label": "x-held-1700",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-1/10-x-held-1700.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-1/raw-canvas/10-x-held-1700.png",
+          "capturedStartIso": "2026-11-28T06:40:46.412Z",
+          "capturedEndIso": "2026-11-28T06:40:46.488Z",
+          "msSincePlaying": 2692,
+          "elementScreenshot": {
+            "bytes": 2322,
+            "sha256": "81cae235f4ac849551287d9c7c7a67591a0ba7611608883b54cfa79fa3c7337a"
+          },
+          "rawCanvasPng": {
+            "bytes": 3886,
+            "sha256": "cde84b26d63837202dec71400f01ae8d21dbad9b0c5e014eec1f5510be1ae2d9"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 6,
+            "distinctColorsDownsample4": 5,
+            "topColors": [
+              "0,0,0",
+              "255,109,71",
+              "215,10,104",
+              "82,82,82",
+              "231,213,196",
+              "255,255,255"
+            ]
+          }
+        },
+        {
+          "index": 11,
+          "label": "x-held-1870",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-1/11-x-held-1870.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-1/raw-canvas/11-x-held-1870.png",
+          "capturedStartIso": "2026-11-28T06:40:46.668Z",
+          "capturedEndIso": "2026-11-28T06:40:46.737Z",
+          "msSincePlaying": 2948,
+          "elementScreenshot": {
+            "bytes": 2310,
+            "sha256": "23444b615720bf3edddc066b5ca78f486c541c82add2d0376d3a8c5ee7a85cf1"
+          },
+          "rawCanvasPng": {
+            "bytes": 3879,
+            "sha256": "9559304dabef1ba52d168de8cc71588223e534c09fb3f2759331ecaa5b5d48da"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 6,
+            "distinctColorsDownsample4": 4,
+            "topColors": [
+              "0,0,0",
+              "255,109,71",
+              "215,10,104",
+              "82,82,82",
+              "231,213,196",
+              "255,255,255"
+            ]
+          }
+        },
+        {
+          "index": 12,
+          "label": "x-held-2040",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-1/12-x-held-2040.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-1/raw-canvas/12-x-held-2040.png",
+          "capturedStartIso": "2026-11-28T06:40:46.917Z",
+          "capturedEndIso": "2026-11-28T06:40:46.988Z",
+          "msSincePlaying": 3197,
+          "elementScreenshot": {
+            "bytes": 2312,
+            "sha256": "c58eed5cc3758696f4ef389db67c37a601b8858ec6e031a272d65e594400b887"
+          },
+          "rawCanvasPng": {
+            "bytes": 3868,
+            "sha256": "4d5e9832ff56f867e1da1f9b37f7f225169be0319cdddf707d871e631c683625"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 6,
+            "distinctColorsDownsample4": 4,
+            "topColors": [
+              "0,0,0",
+              "255,109,71",
+              "215,10,104",
+              "82,82,82",
+              "231,213,196",
+              "255,255,255"
+            ]
+          }
+        },
+        {
+          "index": 13,
+          "label": "x-up-2210",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": "x"
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-1/13-x-up-2210.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-1/raw-canvas/13-x-up-2210.png",
+          "capturedStartIso": "2026-11-28T06:40:47.171Z",
+          "capturedEndIso": "2026-11-28T06:40:47.254Z",
+          "msSincePlaying": 3451,
+          "elementScreenshot": {
+            "bytes": 2312,
+            "sha256": "c58eed5cc3758696f4ef389db67c37a601b8858ec6e031a272d65e594400b887"
+          },
+          "rawCanvasPng": {
+            "bytes": 3868,
+            "sha256": "4d5e9832ff56f867e1da1f9b37f7f225169be0319cdddf707d871e631c683625"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 6,
+            "distinctColorsDownsample4": 4,
+            "topColors": [
+              "0,0,0",
+              "255,109,71",
+              "215,10,104",
+              "82,82,82",
+              "231,213,196",
+              "255,255,255"
+            ]
+          }
+        },
+        {
+          "index": 14,
+          "label": "after-x-2380",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-1/14-after-x-2380.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-1/raw-canvas/14-after-x-2380.png",
+          "capturedStartIso": "2026-11-28T06:40:47.434Z",
+          "capturedEndIso": "2026-11-28T06:40:47.502Z",
+          "msSincePlaying": 3714,
+          "elementScreenshot": {
+            "bytes": 2312,
+            "sha256": "c58eed5cc3758696f4ef389db67c37a601b8858ec6e031a272d65e594400b887"
+          },
+          "rawCanvasPng": {
+            "bytes": 3868,
+            "sha256": "4d5e9832ff56f867e1da1f9b37f7f225169be0319cdddf707d871e631c683625"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 6,
+            "distinctColorsDownsample4": 4,
+            "topColors": [
+              "0,0,0",
+              "255,109,71",
+              "215,10,104",
+              "82,82,82",
+              "231,213,196",
+              "255,255,255"
+            ]
+          }
+        },
+        {
+          "index": 15,
+          "label": "after-x-2550",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-1/15-after-x-2550.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-1/raw-canvas/15-after-x-2550.png",
+          "capturedStartIso": "2026-11-28T06:40:47.680Z",
+          "capturedEndIso": "2026-11-28T06:40:47.755Z",
+          "msSincePlaying": 3960,
+          "elementScreenshot": {
+            "bytes": 2312,
+            "sha256": "c58eed5cc3758696f4ef389db67c37a601b8858ec6e031a272d65e594400b887"
+          },
+          "rawCanvasPng": {
+            "bytes": 3868,
+            "sha256": "4d5e9832ff56f867e1da1f9b37f7f225169be0319cdddf707d871e631c683625"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 6,
+            "distinctColorsDownsample4": 4,
+            "topColors": [
+              "0,0,0",
+              "255,109,71",
+              "215,10,104",
+              "82,82,82",
+              "231,213,196",
+              "255,255,255"
+            ]
+          }
+        },
+        {
+          "index": 16,
+          "label": "after-x-2720",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-1/16-after-x-2720.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-1/raw-canvas/16-after-x-2720.png",
+          "capturedStartIso": "2026-11-28T06:40:47.936Z",
+          "capturedEndIso": "2026-11-28T06:40:48.005Z",
+          "msSincePlaying": 4216,
+          "elementScreenshot": {
+            "bytes": 2312,
+            "sha256": "c58eed5cc3758696f4ef389db67c37a601b8858ec6e031a272d65e594400b887"
+          },
+          "rawCanvasPng": {
+            "bytes": 3868,
+            "sha256": "4d5e9832ff56f867e1da1f9b37f7f225169be0319cdddf707d871e631c683625"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 6,
+            "distinctColorsDownsample4": 4,
+            "topColors": [
+              "0,0,0",
+              "255,109,71",
+              "215,10,104",
+              "82,82,82",
+              "231,213,196",
+              "255,255,255"
+            ]
+          }
+        },
+        {
+          "index": 17,
+          "label": "arrowdown-down-2890",
+          "action": {
+            "press": null,
+            "down": "ArrowDown",
+            "up": null
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-1/17-arrowdown-down-2890.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-1/raw-canvas/17-arrowdown-down-2890.png",
+          "capturedStartIso": "2026-11-28T06:40:48.188Z",
+          "capturedEndIso": "2026-11-28T06:40:48.252Z",
+          "msSincePlaying": 4468,
+          "elementScreenshot": {
+            "bytes": 2312,
+            "sha256": "c58eed5cc3758696f4ef389db67c37a601b8858ec6e031a272d65e594400b887"
+          },
+          "rawCanvasPng": {
+            "bytes": 3868,
+            "sha256": "4d5e9832ff56f867e1da1f9b37f7f225169be0319cdddf707d871e631c683625"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 6,
+            "distinctColorsDownsample4": 4,
+            "topColors": [
+              "0,0,0",
+              "255,109,71",
+              "215,10,104",
+              "82,82,82",
+              "231,213,196",
+              "255,255,255"
+            ]
+          }
+        },
+        {
+          "index": 18,
+          "label": "arrowdown-held-3060",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-1/18-arrowdown-held-3060.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-1/raw-canvas/18-arrowdown-held-3060.png",
+          "capturedStartIso": "2026-11-28T06:40:48.431Z",
+          "capturedEndIso": "2026-11-28T06:40:48.504Z",
+          "msSincePlaying": 4711,
+          "elementScreenshot": {
+            "bytes": 2312,
+            "sha256": "c58eed5cc3758696f4ef389db67c37a601b8858ec6e031a272d65e594400b887"
+          },
+          "rawCanvasPng": {
+            "bytes": 3868,
+            "sha256": "4d5e9832ff56f867e1da1f9b37f7f225169be0319cdddf707d871e631c683625"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 6,
+            "distinctColorsDownsample4": 4,
+            "topColors": [
+              "0,0,0",
+              "255,109,71",
+              "215,10,104",
+              "82,82,82",
+              "231,213,196",
+              "255,255,255"
+            ]
+          }
+        },
+        {
+          "index": 19,
+          "label": "arrowdown-held-3230",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-1/19-arrowdown-held-3230.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-1/raw-canvas/19-arrowdown-held-3230.png",
+          "capturedStartIso": "2026-11-28T06:40:48.685Z",
+          "capturedEndIso": "2026-11-28T06:40:48.749Z",
+          "msSincePlaying": 4965,
+          "elementScreenshot": {
+            "bytes": 2333,
+            "sha256": "d9f6e3dc7e5dfdffa6465644c1fe91c647d6876eab9db23f9596d8dd4b26f563"
+          },
+          "rawCanvasPng": {
+            "bytes": 3892,
+            "sha256": "a2c12ad6911cb8e26b78a674b716aa496cd1ab6786d9af3106708315cfca7134"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 6,
+            "distinctColorsDownsample4": 5,
+            "topColors": [
+              "0,0,0",
+              "255,109,71",
+              "215,10,104",
+              "82,82,82",
+              "231,213,196",
+              "255,255,255"
+            ]
+          }
+        },
+        {
+          "index": 20,
+          "label": "arrowdown-held-3400",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-1/20-arrowdown-held-3400.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-1/raw-canvas/20-arrowdown-held-3400.png",
+          "capturedStartIso": "2026-11-28T06:40:48.926Z",
+          "capturedEndIso": "2026-11-28T06:40:49.002Z",
+          "msSincePlaying": 5206,
+          "elementScreenshot": {
+            "bytes": 2333,
+            "sha256": "d9f6e3dc7e5dfdffa6465644c1fe91c647d6876eab9db23f9596d8dd4b26f563"
+          },
+          "rawCanvasPng": {
+            "bytes": 3892,
+            "sha256": "a2c12ad6911cb8e26b78a674b716aa496cd1ab6786d9af3106708315cfca7134"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 6,
+            "distinctColorsDownsample4": 5,
+            "topColors": [
+              "0,0,0",
+              "255,109,71",
+              "215,10,104",
+              "82,82,82",
+              "231,213,196",
+              "255,255,255"
+            ]
+          }
+        },
+        {
+          "index": 21,
+          "label": "arrowdown-up-3570",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": "ArrowDown"
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-1/21-arrowdown-up-3570.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-1/raw-canvas/21-arrowdown-up-3570.png",
+          "capturedStartIso": "2026-11-28T06:40:49.183Z",
+          "capturedEndIso": "2026-11-28T06:40:49.248Z",
+          "msSincePlaying": 5463,
+          "elementScreenshot": {
+            "bytes": 2333,
+            "sha256": "d9f6e3dc7e5dfdffa6465644c1fe91c647d6876eab9db23f9596d8dd4b26f563"
+          },
+          "rawCanvasPng": {
+            "bytes": 3892,
+            "sha256": "a2c12ad6911cb8e26b78a674b716aa496cd1ab6786d9af3106708315cfca7134"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 6,
+            "distinctColorsDownsample4": 5,
+            "topColors": [
+              "0,0,0",
+              "255,109,71",
+              "215,10,104",
+              "82,82,82",
+              "231,213,196",
+              "255,255,255"
+            ]
+          }
+        },
+        {
+          "index": 22,
+          "label": "after-arrowdown-3740",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-1/22-after-arrowdown-3740.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-1/raw-canvas/22-after-arrowdown-3740.png",
+          "capturedStartIso": "2026-11-28T06:40:49.426Z",
+          "capturedEndIso": "2026-11-28T06:40:49.500Z",
+          "msSincePlaying": 5706,
+          "elementScreenshot": {
+            "bytes": 2333,
+            "sha256": "d9f6e3dc7e5dfdffa6465644c1fe91c647d6876eab9db23f9596d8dd4b26f563"
+          },
+          "rawCanvasPng": {
+            "bytes": 3892,
+            "sha256": "a2c12ad6911cb8e26b78a674b716aa496cd1ab6786d9af3106708315cfca7134"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 6,
+            "distinctColorsDownsample4": 5,
+            "topColors": [
+              "0,0,0",
+              "255,109,71",
+              "215,10,104",
+              "82,82,82",
+              "231,213,196",
+              "255,255,255"
+            ]
+          }
+        },
+        {
+          "index": 23,
+          "label": "after-arrowdown-3910",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-1/23-after-arrowdown-3910.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-1/raw-canvas/23-after-arrowdown-3910.png",
+          "capturedStartIso": "2026-11-28T06:40:49.677Z",
+          "capturedEndIso": "2026-11-28T06:40:49.754Z",
+          "msSincePlaying": 5957,
+          "elementScreenshot": {
+            "bytes": 2333,
+            "sha256": "d9f6e3dc7e5dfdffa6465644c1fe91c647d6876eab9db23f9596d8dd4b26f563"
+          },
+          "rawCanvasPng": {
+            "bytes": 3892,
+            "sha256": "a2c12ad6911cb8e26b78a674b716aa496cd1ab6786d9af3106708315cfca7134"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 6,
+            "distinctColorsDownsample4": 5,
+            "topColors": [
+              "0,0,0",
+              "255,109,71",
+              "215,10,104",
+              "82,82,82",
+              "231,213,196",
+              "255,255,255"
+            ]
+          }
+        },
+        {
+          "index": 24,
+          "label": "arrowup-down-4080",
+          "action": {
+            "press": null,
+            "down": "ArrowUp",
+            "up": null
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-1/24-arrowup-down-4080.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-1/raw-canvas/24-arrowup-down-4080.png",
+          "capturedStartIso": "2026-11-28T06:40:49.937Z",
+          "capturedEndIso": "2026-11-28T06:40:49.999Z",
+          "msSincePlaying": 6217,
+          "elementScreenshot": {
+            "bytes": 2333,
+            "sha256": "d9f6e3dc7e5dfdffa6465644c1fe91c647d6876eab9db23f9596d8dd4b26f563"
+          },
+          "rawCanvasPng": {
+            "bytes": 3892,
+            "sha256": "a2c12ad6911cb8e26b78a674b716aa496cd1ab6786d9af3106708315cfca7134"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 6,
+            "distinctColorsDownsample4": 5,
+            "topColors": [
+              "0,0,0",
+              "255,109,71",
+              "215,10,104",
+              "82,82,82",
+              "231,213,196",
+              "255,255,255"
+            ]
+          }
+        },
+        {
+          "index": 25,
+          "label": "arrowup-held-4250",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-1/25-arrowup-held-4250.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-1/raw-canvas/25-arrowup-held-4250.png",
+          "capturedStartIso": "2026-11-28T06:40:50.177Z",
+          "capturedEndIso": "2026-11-28T06:40:50.253Z",
+          "msSincePlaying": 6457,
+          "elementScreenshot": {
+            "bytes": 2333,
+            "sha256": "d9f6e3dc7e5dfdffa6465644c1fe91c647d6876eab9db23f9596d8dd4b26f563"
+          },
+          "rawCanvasPng": {
+            "bytes": 3892,
+            "sha256": "a2c12ad6911cb8e26b78a674b716aa496cd1ab6786d9af3106708315cfca7134"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 6,
+            "distinctColorsDownsample4": 5,
+            "topColors": [
+              "0,0,0",
+              "255,109,71",
+              "215,10,104",
+              "82,82,82",
+              "231,213,196",
+              "255,255,255"
+            ]
+          }
+        },
+        {
+          "index": 26,
+          "label": "arrowup-held-4420",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-1/26-arrowup-held-4420.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-1/raw-canvas/26-arrowup-held-4420.png",
+          "capturedStartIso": "2026-11-28T06:40:50.433Z",
+          "capturedEndIso": "2026-11-28T06:40:50.504Z",
+          "msSincePlaying": 6713,
+          "elementScreenshot": {
+            "bytes": 2333,
+            "sha256": "d9f6e3dc7e5dfdffa6465644c1fe91c647d6876eab9db23f9596d8dd4b26f563"
+          },
+          "rawCanvasPng": {
+            "bytes": 3892,
+            "sha256": "a2c12ad6911cb8e26b78a674b716aa496cd1ab6786d9af3106708315cfca7134"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 6,
+            "distinctColorsDownsample4": 5,
+            "topColors": [
+              "0,0,0",
+              "255,109,71",
+              "215,10,104",
+              "82,82,82",
+              "231,213,196",
+              "255,255,255"
+            ]
+          }
+        },
+        {
+          "index": 27,
+          "label": "arrowup-up-4590",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": "ArrowUp"
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-1/27-arrowup-up-4590.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-1/raw-canvas/27-arrowup-up-4590.png",
+          "capturedStartIso": "2026-11-28T06:40:50.685Z",
+          "capturedEndIso": "2026-11-28T06:40:50.750Z",
+          "msSincePlaying": 6965,
+          "elementScreenshot": {
+            "bytes": 2333,
+            "sha256": "d9f6e3dc7e5dfdffa6465644c1fe91c647d6876eab9db23f9596d8dd4b26f563"
+          },
+          "rawCanvasPng": {
+            "bytes": 3892,
+            "sha256": "a2c12ad6911cb8e26b78a674b716aa496cd1ab6786d9af3106708315cfca7134"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 6,
+            "distinctColorsDownsample4": 5,
+            "topColors": [
+              "0,0,0",
+              "255,109,71",
+              "215,10,104",
+              "82,82,82",
+              "231,213,196",
+              "255,255,255"
+            ]
+          }
+        },
+        {
+          "index": 28,
+          "label": "after-arrowup-4760",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-1/28-after-arrowup-4760.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-1/raw-canvas/28-after-arrowup-4760.png",
+          "capturedStartIso": "2026-11-28T06:40:50.928Z",
+          "capturedEndIso": "2026-11-28T06:40:51.002Z",
+          "msSincePlaying": 7208,
+          "elementScreenshot": {
+            "bytes": 2333,
+            "sha256": "d9f6e3dc7e5dfdffa6465644c1fe91c647d6876eab9db23f9596d8dd4b26f563"
+          },
+          "rawCanvasPng": {
+            "bytes": 3892,
+            "sha256": "a2c12ad6911cb8e26b78a674b716aa496cd1ab6786d9af3106708315cfca7134"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 6,
+            "distinctColorsDownsample4": 5,
+            "topColors": [
+              "0,0,0",
+              "255,109,71",
+              "215,10,104",
+              "82,82,82",
+              "231,213,196",
+              "255,255,255"
+            ]
+          }
+        },
+        {
+          "index": 29,
+          "label": "after-arrowup-4930",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-1/29-after-arrowup-4930.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-1/raw-canvas/29-after-arrowup-4930.png",
+          "capturedStartIso": "2026-11-28T06:40:51.181Z",
+          "capturedEndIso": "2026-11-28T06:40:51.252Z",
+          "msSincePlaying": 7461,
+          "elementScreenshot": {
+            "bytes": 2333,
+            "sha256": "d9f6e3dc7e5dfdffa6465644c1fe91c647d6876eab9db23f9596d8dd4b26f563"
+          },
+          "rawCanvasPng": {
+            "bytes": 3892,
+            "sha256": "a2c12ad6911cb8e26b78a674b716aa496cd1ab6786d9af3106708315cfca7134"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 6,
+            "distinctColorsDownsample4": 5,
+            "topColors": [
+              "0,0,0",
+              "255,109,71",
+              "215,10,104",
+              "82,82,82",
+              "231,213,196",
+              "255,255,255"
+            ]
+          }
+        },
+        {
+          "index": 30,
+          "label": "play-idle-5100",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-1/30-play-idle-5100.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-1/raw-canvas/30-play-idle-5100.png",
+          "capturedStartIso": "2026-11-28T06:40:51.432Z",
+          "capturedEndIso": "2026-11-28T06:40:51.504Z",
+          "msSincePlaying": 7712,
+          "elementScreenshot": {
+            "bytes": 2333,
+            "sha256": "d9f6e3dc7e5dfdffa6465644c1fe91c647d6876eab9db23f9596d8dd4b26f563"
+          },
+          "rawCanvasPng": {
+            "bytes": 3892,
+            "sha256": "a2c12ad6911cb8e26b78a674b716aa496cd1ab6786d9af3106708315cfca7134"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 6,
+            "distinctColorsDownsample4": 5,
+            "topColors": [
+              "0,0,0",
+              "255,109,71",
+              "215,10,104",
+              "82,82,82",
+              "231,213,196",
+              "255,255,255"
+            ]
+          }
+        },
+        {
+          "index": 31,
+          "label": "play-idle-5270",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-1/31-play-idle-5270.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-1/raw-canvas/31-play-idle-5270.png",
+          "capturedStartIso": "2026-11-28T06:40:51.684Z",
+          "capturedEndIso": "2026-11-28T06:40:51.754Z",
+          "msSincePlaying": 7964,
+          "elementScreenshot": {
+            "bytes": 2333,
+            "sha256": "d9f6e3dc7e5dfdffa6465644c1fe91c647d6876eab9db23f9596d8dd4b26f563"
+          },
+          "rawCanvasPng": {
+            "bytes": 3892,
+            "sha256": "a2c12ad6911cb8e26b78a674b716aa496cd1ab6786d9af3106708315cfca7134"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 6,
+            "distinctColorsDownsample4": 5,
+            "topColors": [
+              "0,0,0",
+              "255,109,71",
+              "215,10,104",
+              "82,82,82",
+              "231,213,196",
+              "255,255,255"
+            ]
+          }
+        },
+        {
+          "index": 32,
+          "label": "play-idle-5440",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-1/32-play-idle-5440.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-1/raw-canvas/32-play-idle-5440.png",
+          "capturedStartIso": "2026-11-28T06:40:51.934Z",
+          "capturedEndIso": "2026-11-28T06:40:52.000Z",
+          "msSincePlaying": 8214,
+          "elementScreenshot": {
+            "bytes": 2333,
+            "sha256": "d9f6e3dc7e5dfdffa6465644c1fe91c647d6876eab9db23f9596d8dd4b26f563"
+          },
+          "rawCanvasPng": {
+            "bytes": 3892,
+            "sha256": "a2c12ad6911cb8e26b78a674b716aa496cd1ab6786d9af3106708315cfca7134"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 6,
+            "distinctColorsDownsample4": 5,
+            "topColors": [
+              "0,0,0",
+              "255,109,71",
+              "215,10,104",
+              "82,82,82",
+              "231,213,196",
+              "255,255,255"
+            ]
+          }
+        }
+      ],
+      "observedKeys": [
+        {
+          "type": "keydown",
+          "key": "Enter",
+          "keyCode": 13,
+          "targetTag": "BODY",
+          "at": "2026-11-28T06:40:44.476Z"
+        },
+        {
+          "type": "keyup",
+          "key": "Enter",
+          "keyCode": 13,
+          "targetTag": "BODY",
+          "at": "2026-11-28T06:40:45.231Z"
+        },
+        {
+          "type": "keydown",
+          "key": "x",
+          "keyCode": 88,
+          "targetTag": "BODY",
+          "at": "2026-11-28T06:40:45.997Z"
+        },
+        {
+          "type": "keyup",
+          "key": "x",
+          "keyCode": 88,
+          "targetTag": "BODY",
+          "at": "2026-11-28T06:40:46.998Z"
+        },
+        {
+          "type": "keydown",
+          "key": "ArrowDown",
+          "keyCode": 40,
+          "targetTag": "BODY",
+          "at": "2026-11-28T06:40:48.015Z"
+        },
+        {
+          "type": "keyup",
+          "key": "ArrowDown",
+          "keyCode": 40,
+          "targetTag": "BODY",
+          "at": "2026-11-28T06:40:49.011Z"
+        },
+        {
+          "type": "keydown",
+          "key": "ArrowUp",
+          "keyCode": 38,
+          "targetTag": "BODY",
+          "at": "2026-11-28T06:40:49.765Z"
+        },
+        {
+          "type": "keyup",
+          "key": "ArrowUp",
+          "keyCode": 38,
+          "targetTag": "BODY",
+          "at": "2026-11-28T06:40:50.512Z"
+        }
+      ],
+      "buttonCalls": [
+        {
+          "method": "buttonDown",
+          "button": 3,
+          "at": "2026-11-28T06:40:44.478Z"
+        },
+        {
+          "method": "buttonUp",
+          "button": 3,
+          "at": "2026-11-28T06:40:45.231Z"
+        },
+        {
+          "method": "buttonDown",
+          "button": 0,
+          "at": "2026-11-28T06:40:45.997Z"
+        },
+        {
+          "method": "buttonUp",
+          "button": 0,
+          "at": "2026-11-28T06:40:46.998Z"
+        },
+        {
+          "method": "buttonDown",
+          "button": 5,
+          "at": "2026-11-28T06:40:48.015Z"
+        },
+        {
+          "method": "buttonUp",
+          "button": 5,
+          "at": "2026-11-28T06:40:49.011Z"
+        },
+        {
+          "method": "buttonDown",
+          "button": 4,
+          "at": "2026-11-28T06:40:49.765Z"
+        },
+        {
+          "method": "buttonUp",
+          "button": 4,
+          "at": "2026-11-28T06:40:50.512Z"
+        }
+      ],
+      "counts": {
+        "pageErrors": 0,
+        "consoleErrors": 0,
+        "httpGe400": 0,
+        "failedRequests": 0,
+        "crashes": 0
+      }
+    },
+    {
+      "session": 2,
+      "openedAt": "2026-11-28T06:40:52.051Z",
+      "playingAt": "2026-11-28T06:40:52.148Z",
+      "closedAt": "2026-11-28T06:41:00.430Z",
+      "statusText": "Playing · connect a controller or use the keyboard",
+      "canvasInfo": {
+        "intrinsicWidth": 256,
+        "intrinsicHeight": 240,
+        "cssWidth": 480,
+        "cssHeight": 450,
+        "controllerButtons": {
+          "A": 0,
+          "B": 1,
+          "SELECT": 2,
+          "START": 3,
+          "UP": 4,
+          "DOWN": 5,
+          "LEFT": 6,
+          "RIGHT": 7
+        }
+      },
+      "contextStorageState": "fresh browser.newContext(), no storageState supplied",
+      "waitBetweenFramesMs": 170,
+      "events": {
+        "pageErrors": [],
+        "consoleErrors": [],
+        "httpGe400": [],
+        "failedRequests": [],
+        "crashes": []
+      },
+      "frames": [
+        {
+          "index": 0,
+          "label": "title-idle-000",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-2/00-title-idle-000.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-2/raw-canvas/00-title-idle-000.png",
+          "capturedStartIso": "2026-11-28T06:40:52.326Z",
+          "capturedEndIso": "2026-11-28T06:40:52.403Z",
+          "msSincePlaying": 178,
+          "elementScreenshot": {
+            "bytes": 2915,
+            "sha256": "73bd9ad0c4de2251150e2b4ecc08dc7585380ae35213ff34298a25edb5ee00f7"
+          },
+          "rawCanvasPng": {
+            "bytes": 3862,
+            "sha256": "c8b9aac67c777407c998fc719dc810806fe69c1faf440b6ebc68fdc1e116d50a"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 4,
+            "distinctColorsDownsample4": 4,
+            "topColors": [
+              "0,0,0",
+              "117,227,0",
+              "8,74,8",
+              "3,140,0"
+            ]
+          }
+        },
+        {
+          "index": 1,
+          "label": "title-idle-170",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-2/01-title-idle-170.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-2/raw-canvas/01-title-idle-170.png",
+          "capturedStartIso": "2026-11-28T06:40:52.583Z",
+          "capturedEndIso": "2026-11-28T06:40:52.650Z",
+          "msSincePlaying": 435,
+          "elementScreenshot": {
+            "bytes": 2915,
+            "sha256": "73bd9ad0c4de2251150e2b4ecc08dc7585380ae35213ff34298a25edb5ee00f7"
+          },
+          "rawCanvasPng": {
+            "bytes": 3862,
+            "sha256": "c8b9aac67c777407c998fc719dc810806fe69c1faf440b6ebc68fdc1e116d50a"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 4,
+            "distinctColorsDownsample4": 4,
+            "topColors": [
+              "0,0,0",
+              "117,227,0",
+              "8,74,8",
+              "3,140,0"
+            ]
+          }
+        },
+        {
+          "index": 2,
+          "label": "title-idle-340",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-2/02-title-idle-340.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-2/raw-canvas/02-title-idle-340.png",
+          "capturedStartIso": "2026-11-28T06:40:52.829Z",
+          "capturedEndIso": "2026-11-28T06:40:52.903Z",
+          "msSincePlaying": 681,
+          "elementScreenshot": {
+            "bytes": 2915,
+            "sha256": "73bd9ad0c4de2251150e2b4ecc08dc7585380ae35213ff34298a25edb5ee00f7"
+          },
+          "rawCanvasPng": {
+            "bytes": 3862,
+            "sha256": "c8b9aac67c777407c998fc719dc810806fe69c1faf440b6ebc68fdc1e116d50a"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 4,
+            "distinctColorsDownsample4": 4,
+            "topColors": [
+              "0,0,0",
+              "117,227,0",
+              "8,74,8",
+              "3,140,0"
+            ]
+          }
+        },
+        {
+          "index": 3,
+          "label": "enter-down-510",
+          "action": {
+            "press": null,
+            "down": "Enter",
+            "up": null
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-2/03-enter-down-510.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-2/raw-canvas/03-enter-down-510.png",
+          "capturedStartIso": "2026-11-28T06:40:53.084Z",
+          "capturedEndIso": "2026-11-28T06:40:53.155Z",
+          "msSincePlaying": 936,
+          "elementScreenshot": {
+            "bytes": 2323,
+            "sha256": "a234f8e753dc9e4caec29fd6f5800cfc7c85d083784d10b8b1012456e273e61f"
+          },
+          "rawCanvasPng": {
+            "bytes": 3893,
+            "sha256": "ed6a1a75c516a08ecf5713abef7b9fdce0669402e5de51e5226b360e8337911c"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 6,
+            "distinctColorsDownsample4": 5,
+            "topColors": [
+              "0,0,0",
+              "255,109,71",
+              "215,10,104",
+              "82,82,82",
+              "231,213,196",
+              "255,255,255"
+            ]
+          }
+        },
+        {
+          "index": 4,
+          "label": "enter-held-680",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-2/04-enter-held-680.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-2/raw-canvas/04-enter-held-680.png",
+          "capturedStartIso": "2026-11-28T06:40:53.335Z",
+          "capturedEndIso": "2026-11-28T06:40:53.403Z",
+          "msSincePlaying": 1187,
+          "elementScreenshot": {
+            "bytes": 2323,
+            "sha256": "a234f8e753dc9e4caec29fd6f5800cfc7c85d083784d10b8b1012456e273e61f"
+          },
+          "rawCanvasPng": {
+            "bytes": 3893,
+            "sha256": "ed6a1a75c516a08ecf5713abef7b9fdce0669402e5de51e5226b360e8337911c"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 6,
+            "distinctColorsDownsample4": 5,
+            "topColors": [
+              "0,0,0",
+              "255,109,71",
+              "215,10,104",
+              "82,82,82",
+              "231,213,196",
+              "255,255,255"
+            ]
+          }
+        },
+        {
+          "index": 5,
+          "label": "enter-held-850",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-2/05-enter-held-850.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-2/raw-canvas/05-enter-held-850.png",
+          "capturedStartIso": "2026-11-28T06:40:53.583Z",
+          "capturedEndIso": "2026-11-28T06:40:53.650Z",
+          "msSincePlaying": 1435,
+          "elementScreenshot": {
+            "bytes": 2323,
+            "sha256": "a234f8e753dc9e4caec29fd6f5800cfc7c85d083784d10b8b1012456e273e61f"
+          },
+          "rawCanvasPng": {
+            "bytes": 3893,
+            "sha256": "ed6a1a75c516a08ecf5713abef7b9fdce0669402e5de51e5226b360e8337911c"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 6,
+            "distinctColorsDownsample4": 5,
+            "topColors": [
+              "0,0,0",
+              "255,109,71",
+              "215,10,104",
+              "82,82,82",
+              "231,213,196",
+              "255,255,255"
+            ]
+          }
+        },
+        {
+          "index": 6,
+          "label": "enter-up-1020",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": "Enter"
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-2/06-enter-up-1020.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-2/raw-canvas/06-enter-up-1020.png",
+          "capturedStartIso": "2026-11-28T06:40:53.831Z",
+          "capturedEndIso": "2026-11-28T06:40:53.899Z",
+          "msSincePlaying": 1683,
+          "elementScreenshot": {
+            "bytes": 2323,
+            "sha256": "a234f8e753dc9e4caec29fd6f5800cfc7c85d083784d10b8b1012456e273e61f"
+          },
+          "rawCanvasPng": {
+            "bytes": 3893,
+            "sha256": "ed6a1a75c516a08ecf5713abef7b9fdce0669402e5de51e5226b360e8337911c"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 6,
+            "distinctColorsDownsample4": 5,
+            "topColors": [
+              "0,0,0",
+              "255,109,71",
+              "215,10,104",
+              "82,82,82",
+              "231,213,196",
+              "255,255,255"
+            ]
+          }
+        },
+        {
+          "index": 7,
+          "label": "after-enter-1190",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-2/07-after-enter-1190.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-2/raw-canvas/07-after-enter-1190.png",
+          "capturedStartIso": "2026-11-28T06:40:54.076Z",
+          "capturedEndIso": "2026-11-28T06:40:54.150Z",
+          "msSincePlaying": 1928,
+          "elementScreenshot": {
+            "bytes": 2323,
+            "sha256": "a234f8e753dc9e4caec29fd6f5800cfc7c85d083784d10b8b1012456e273e61f"
+          },
+          "rawCanvasPng": {
+            "bytes": 3893,
+            "sha256": "ed6a1a75c516a08ecf5713abef7b9fdce0669402e5de51e5226b360e8337911c"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 6,
+            "distinctColorsDownsample4": 5,
+            "topColors": [
+              "0,0,0",
+              "255,109,71",
+              "215,10,104",
+              "82,82,82",
+              "231,213,196",
+              "255,255,255"
+            ]
+          }
+        },
+        {
+          "index": 8,
+          "label": "after-enter-1360",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-2/08-after-enter-1360.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-2/raw-canvas/08-after-enter-1360.png",
+          "capturedStartIso": "2026-11-28T06:40:54.328Z",
+          "capturedEndIso": "2026-11-28T06:40:54.397Z",
+          "msSincePlaying": 2180,
+          "elementScreenshot": {
+            "bytes": 2323,
+            "sha256": "a234f8e753dc9e4caec29fd6f5800cfc7c85d083784d10b8b1012456e273e61f"
+          },
+          "rawCanvasPng": {
+            "bytes": 3893,
+            "sha256": "ed6a1a75c516a08ecf5713abef7b9fdce0669402e5de51e5226b360e8337911c"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 6,
+            "distinctColorsDownsample4": 5,
+            "topColors": [
+              "0,0,0",
+              "255,109,71",
+              "215,10,104",
+              "82,82,82",
+              "231,213,196",
+              "255,255,255"
+            ]
+          }
+        },
+        {
+          "index": 9,
+          "label": "x-down-1530",
+          "action": {
+            "press": null,
+            "down": "x",
+            "up": null
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-2/09-x-down-1530.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-2/raw-canvas/09-x-down-1530.png",
+          "capturedStartIso": "2026-11-28T06:40:54.579Z",
+          "capturedEndIso": "2026-11-28T06:40:54.651Z",
+          "msSincePlaying": 2431,
+          "elementScreenshot": {
+            "bytes": 2320,
+            "sha256": "c2c84f892035462c4215646f31ea51a89613842d03865cd47c04a46b7ba5aa32"
+          },
+          "rawCanvasPng": {
+            "bytes": 3889,
+            "sha256": "2986d037fcbc6bb3269468010293add18777f47f4a62ca3f6ef8e6224caabb1d"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 6,
+            "distinctColorsDownsample4": 4,
+            "topColors": [
+              "0,0,0",
+              "255,109,71",
+              "215,10,104",
+              "82,82,82",
+              "231,213,196",
+              "255,255,255"
+            ]
+          }
+        },
+        {
+          "index": 10,
+          "label": "x-held-1700",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-2/10-x-held-1700.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-2/raw-canvas/10-x-held-1700.png",
+          "capturedStartIso": "2026-11-28T06:40:54.829Z",
+          "capturedEndIso": "2026-11-28T06:40:54.900Z",
+          "msSincePlaying": 2681,
+          "elementScreenshot": {
+            "bytes": 2324,
+            "sha256": "50a7c830b00997580d072e1b74fb30152573e5ab0bc1448670d29f030de8003a"
+          },
+          "rawCanvasPng": {
+            "bytes": 3892,
+            "sha256": "b4efd6c3abf546adf36cae4014f921bfd6c4f137db3b5cb433ecb05f58fea70e"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 6,
+            "distinctColorsDownsample4": 6,
+            "topColors": [
+              "0,0,0",
+              "255,109,71",
+              "215,10,104",
+              "82,82,82",
+              "231,213,196",
+              "255,255,255"
+            ]
+          }
+        },
+        {
+          "index": 11,
+          "label": "x-held-1870",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-2/11-x-held-1870.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-2/raw-canvas/11-x-held-1870.png",
+          "capturedStartIso": "2026-11-28T06:40:55.076Z",
+          "capturedEndIso": "2026-11-28T06:40:55.149Z",
+          "msSincePlaying": 2928,
+          "elementScreenshot": {
+            "bytes": 2321,
+            "sha256": "937d70fb083ed8a3c146deb3dfd9525321bf88f0b255198c10f99eab00081a20"
+          },
+          "rawCanvasPng": {
+            "bytes": 3876,
+            "sha256": "5503d73905d833804d987fa180d1d4baece9899f83581c4631980198c1924e8d"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 6,
+            "distinctColorsDownsample4": 5,
+            "topColors": [
+              "0,0,0",
+              "255,109,71",
+              "215,10,104",
+              "82,82,82",
+              "231,213,196",
+              "255,255,255"
+            ]
+          }
+        },
+        {
+          "index": 12,
+          "label": "x-held-2040",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-2/12-x-held-2040.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-2/raw-canvas/12-x-held-2040.png",
+          "capturedStartIso": "2026-11-28T06:40:55.326Z",
+          "capturedEndIso": "2026-11-28T06:40:55.403Z",
+          "msSincePlaying": 3178,
+          "elementScreenshot": {
+            "bytes": 2312,
+            "sha256": "c58eed5cc3758696f4ef389db67c37a601b8858ec6e031a272d65e594400b887"
+          },
+          "rawCanvasPng": {
+            "bytes": 3868,
+            "sha256": "4d5e9832ff56f867e1da1f9b37f7f225169be0319cdddf707d871e631c683625"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 6,
+            "distinctColorsDownsample4": 4,
+            "topColors": [
+              "0,0,0",
+              "255,109,71",
+              "215,10,104",
+              "82,82,82",
+              "231,213,196",
+              "255,255,255"
+            ]
+          }
+        },
+        {
+          "index": 13,
+          "label": "x-up-2210",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": "x"
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-2/13-x-up-2210.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-2/raw-canvas/13-x-up-2210.png",
+          "capturedStartIso": "2026-11-28T06:40:55.583Z",
+          "capturedEndIso": "2026-11-28T06:40:55.653Z",
+          "msSincePlaying": 3435,
+          "elementScreenshot": {
+            "bytes": 2312,
+            "sha256": "c58eed5cc3758696f4ef389db67c37a601b8858ec6e031a272d65e594400b887"
+          },
+          "rawCanvasPng": {
+            "bytes": 3868,
+            "sha256": "4d5e9832ff56f867e1da1f9b37f7f225169be0319cdddf707d871e631c683625"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 6,
+            "distinctColorsDownsample4": 4,
+            "topColors": [
+              "0,0,0",
+              "255,109,71",
+              "215,10,104",
+              "82,82,82",
+              "231,213,196",
+              "255,255,255"
+            ]
+          }
+        },
+        {
+          "index": 14,
+          "label": "after-x-2380",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-2/14-after-x-2380.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-2/raw-canvas/14-after-x-2380.png",
+          "capturedStartIso": "2026-11-28T06:40:55.833Z",
+          "capturedEndIso": "2026-11-28T06:40:55.902Z",
+          "msSincePlaying": 3685,
+          "elementScreenshot": {
+            "bytes": 2312,
+            "sha256": "c58eed5cc3758696f4ef389db67c37a601b8858ec6e031a272d65e594400b887"
+          },
+          "rawCanvasPng": {
+            "bytes": 3868,
+            "sha256": "4d5e9832ff56f867e1da1f9b37f7f225169be0319cdddf707d871e631c683625"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 6,
+            "distinctColorsDownsample4": 4,
+            "topColors": [
+              "0,0,0",
+              "255,109,71",
+              "215,10,104",
+              "82,82,82",
+              "231,213,196",
+              "255,255,255"
+            ]
+          }
+        },
+        {
+          "index": 15,
+          "label": "after-x-2550",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-2/15-after-x-2550.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-2/raw-canvas/15-after-x-2550.png",
+          "capturedStartIso": "2026-11-28T06:40:56.083Z",
+          "capturedEndIso": "2026-11-28T06:40:56.154Z",
+          "msSincePlaying": 3935,
+          "elementScreenshot": {
+            "bytes": 2312,
+            "sha256": "c58eed5cc3758696f4ef389db67c37a601b8858ec6e031a272d65e594400b887"
+          },
+          "rawCanvasPng": {
+            "bytes": 3868,
+            "sha256": "4d5e9832ff56f867e1da1f9b37f7f225169be0319cdddf707d871e631c683625"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 6,
+            "distinctColorsDownsample4": 4,
+            "topColors": [
+              "0,0,0",
+              "255,109,71",
+              "215,10,104",
+              "82,82,82",
+              "231,213,196",
+              "255,255,255"
+            ]
+          }
+        },
+        {
+          "index": 16,
+          "label": "after-x-2720",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-2/16-after-x-2720.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-2/raw-canvas/16-after-x-2720.png",
+          "capturedStartIso": "2026-11-28T06:40:56.334Z",
+          "capturedEndIso": "2026-11-28T06:40:56.404Z",
+          "msSincePlaying": 4186,
+          "elementScreenshot": {
+            "bytes": 2312,
+            "sha256": "c58eed5cc3758696f4ef389db67c37a601b8858ec6e031a272d65e594400b887"
+          },
+          "rawCanvasPng": {
+            "bytes": 3868,
+            "sha256": "4d5e9832ff56f867e1da1f9b37f7f225169be0319cdddf707d871e631c683625"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 6,
+            "distinctColorsDownsample4": 4,
+            "topColors": [
+              "0,0,0",
+              "255,109,71",
+              "215,10,104",
+              "82,82,82",
+              "231,213,196",
+              "255,255,255"
+            ]
+          }
+        },
+        {
+          "index": 17,
+          "label": "arrowdown-down-2890",
+          "action": {
+            "press": null,
+            "down": "ArrowDown",
+            "up": null
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-2/17-arrowdown-down-2890.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-2/raw-canvas/17-arrowdown-down-2890.png",
+          "capturedStartIso": "2026-11-28T06:40:56.585Z",
+          "capturedEndIso": "2026-11-28T06:40:56.654Z",
+          "msSincePlaying": 4437,
+          "elementScreenshot": {
+            "bytes": 2312,
+            "sha256": "c58eed5cc3758696f4ef389db67c37a601b8858ec6e031a272d65e594400b887"
+          },
+          "rawCanvasPng": {
+            "bytes": 3868,
+            "sha256": "4d5e9832ff56f867e1da1f9b37f7f225169be0319cdddf707d871e631c683625"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 6,
+            "distinctColorsDownsample4": 4,
+            "topColors": [
+              "0,0,0",
+              "255,109,71",
+              "215,10,104",
+              "82,82,82",
+              "231,213,196",
+              "255,255,255"
+            ]
+          }
+        },
+        {
+          "index": 18,
+          "label": "arrowdown-held-3060",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-2/18-arrowdown-held-3060.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-2/raw-canvas/18-arrowdown-held-3060.png",
+          "capturedStartIso": "2026-11-28T06:40:56.834Z",
+          "capturedEndIso": "2026-11-28T06:40:56.903Z",
+          "msSincePlaying": 4686,
+          "elementScreenshot": {
+            "bytes": 2312,
+            "sha256": "c58eed5cc3758696f4ef389db67c37a601b8858ec6e031a272d65e594400b887"
+          },
+          "rawCanvasPng": {
+            "bytes": 3868,
+            "sha256": "4d5e9832ff56f867e1da1f9b37f7f225169be0319cdddf707d871e631c683625"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 6,
+            "distinctColorsDownsample4": 4,
+            "topColors": [
+              "0,0,0",
+              "255,109,71",
+              "215,10,104",
+              "82,82,82",
+              "231,213,196",
+              "255,255,255"
+            ]
+          }
+        },
+        {
+          "index": 19,
+          "label": "arrowdown-held-3230",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-2/19-arrowdown-held-3230.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-2/raw-canvas/19-arrowdown-held-3230.png",
+          "capturedStartIso": "2026-11-28T06:40:57.083Z",
+          "capturedEndIso": "2026-11-28T06:40:57.151Z",
+          "msSincePlaying": 4935,
+          "elementScreenshot": {
+            "bytes": 2333,
+            "sha256": "d9f6e3dc7e5dfdffa6465644c1fe91c647d6876eab9db23f9596d8dd4b26f563"
+          },
+          "rawCanvasPng": {
+            "bytes": 3892,
+            "sha256": "a2c12ad6911cb8e26b78a674b716aa496cd1ab6786d9af3106708315cfca7134"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 6,
+            "distinctColorsDownsample4": 5,
+            "topColors": [
+              "0,0,0",
+              "255,109,71",
+              "215,10,104",
+              "82,82,82",
+              "231,213,196",
+              "255,255,255"
+            ]
+          }
+        },
+        {
+          "index": 20,
+          "label": "arrowdown-held-3400",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-2/20-arrowdown-held-3400.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-2/raw-canvas/20-arrowdown-held-3400.png",
+          "capturedStartIso": "2026-11-28T06:40:57.328Z",
+          "capturedEndIso": "2026-11-28T06:40:57.403Z",
+          "msSincePlaying": 5180,
+          "elementScreenshot": {
+            "bytes": 2333,
+            "sha256": "d9f6e3dc7e5dfdffa6465644c1fe91c647d6876eab9db23f9596d8dd4b26f563"
+          },
+          "rawCanvasPng": {
+            "bytes": 3892,
+            "sha256": "a2c12ad6911cb8e26b78a674b716aa496cd1ab6786d9af3106708315cfca7134"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 6,
+            "distinctColorsDownsample4": 5,
+            "topColors": [
+              "0,0,0",
+              "255,109,71",
+              "215,10,104",
+              "82,82,82",
+              "231,213,196",
+              "255,255,255"
+            ]
+          }
+        },
+        {
+          "index": 21,
+          "label": "arrowdown-up-3570",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": "ArrowDown"
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-2/21-arrowdown-up-3570.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-2/raw-canvas/21-arrowdown-up-3570.png",
+          "capturedStartIso": "2026-11-28T06:40:57.587Z",
+          "capturedEndIso": "2026-11-28T06:40:57.666Z",
+          "msSincePlaying": 5439,
+          "elementScreenshot": {
+            "bytes": 2333,
+            "sha256": "d9f6e3dc7e5dfdffa6465644c1fe91c647d6876eab9db23f9596d8dd4b26f563"
+          },
+          "rawCanvasPng": {
+            "bytes": 3892,
+            "sha256": "a2c12ad6911cb8e26b78a674b716aa496cd1ab6786d9af3106708315cfca7134"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 6,
+            "distinctColorsDownsample4": 5,
+            "topColors": [
+              "0,0,0",
+              "255,109,71",
+              "215,10,104",
+              "82,82,82",
+              "231,213,196",
+              "255,255,255"
+            ]
+          }
+        },
+        {
+          "index": 22,
+          "label": "after-arrowdown-3740",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-2/22-after-arrowdown-3740.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-2/raw-canvas/22-after-arrowdown-3740.png",
+          "capturedStartIso": "2026-11-28T06:40:57.843Z",
+          "capturedEndIso": "2026-11-28T06:40:57.922Z",
+          "msSincePlaying": 5695,
+          "elementScreenshot": {
+            "bytes": 2333,
+            "sha256": "d9f6e3dc7e5dfdffa6465644c1fe91c647d6876eab9db23f9596d8dd4b26f563"
+          },
+          "rawCanvasPng": {
+            "bytes": 3892,
+            "sha256": "a2c12ad6911cb8e26b78a674b716aa496cd1ab6786d9af3106708315cfca7134"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 6,
+            "distinctColorsDownsample4": 5,
+            "topColors": [
+              "0,0,0",
+              "255,109,71",
+              "215,10,104",
+              "82,82,82",
+              "231,213,196",
+              "255,255,255"
+            ]
+          }
+        },
+        {
+          "index": 23,
+          "label": "after-arrowdown-3910",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-2/23-after-arrowdown-3910.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-2/raw-canvas/23-after-arrowdown-3910.png",
+          "capturedStartIso": "2026-11-28T06:40:58.103Z",
+          "capturedEndIso": "2026-11-28T06:40:58.169Z",
+          "msSincePlaying": 5955,
+          "elementScreenshot": {
+            "bytes": 2333,
+            "sha256": "d9f6e3dc7e5dfdffa6465644c1fe91c647d6876eab9db23f9596d8dd4b26f563"
+          },
+          "rawCanvasPng": {
+            "bytes": 3892,
+            "sha256": "a2c12ad6911cb8e26b78a674b716aa496cd1ab6786d9af3106708315cfca7134"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 6,
+            "distinctColorsDownsample4": 5,
+            "topColors": [
+              "0,0,0",
+              "255,109,71",
+              "215,10,104",
+              "82,82,82",
+              "231,213,196",
+              "255,255,255"
+            ]
+          }
+        },
+        {
+          "index": 24,
+          "label": "arrowup-down-4080",
+          "action": {
+            "press": null,
+            "down": "ArrowUp",
+            "up": null
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-2/24-arrowup-down-4080.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-2/raw-canvas/24-arrowup-down-4080.png",
+          "capturedStartIso": "2026-11-28T06:40:58.350Z",
+          "capturedEndIso": "2026-11-28T06:40:58.417Z",
+          "msSincePlaying": 6202,
+          "elementScreenshot": {
+            "bytes": 2333,
+            "sha256": "d9f6e3dc7e5dfdffa6465644c1fe91c647d6876eab9db23f9596d8dd4b26f563"
+          },
+          "rawCanvasPng": {
+            "bytes": 3892,
+            "sha256": "a2c12ad6911cb8e26b78a674b716aa496cd1ab6786d9af3106708315cfca7134"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 6,
+            "distinctColorsDownsample4": 5,
+            "topColors": [
+              "0,0,0",
+              "255,109,71",
+              "215,10,104",
+              "82,82,82",
+              "231,213,196",
+              "255,255,255"
+            ]
+          }
+        },
+        {
+          "index": 25,
+          "label": "arrowup-held-4250",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-2/25-arrowup-held-4250.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-2/raw-canvas/25-arrowup-held-4250.png",
+          "capturedStartIso": "2026-11-28T06:40:58.594Z",
+          "capturedEndIso": "2026-11-28T06:40:58.670Z",
+          "msSincePlaying": 6446,
+          "elementScreenshot": {
+            "bytes": 2333,
+            "sha256": "d9f6e3dc7e5dfdffa6465644c1fe91c647d6876eab9db23f9596d8dd4b26f563"
+          },
+          "rawCanvasPng": {
+            "bytes": 3892,
+            "sha256": "a2c12ad6911cb8e26b78a674b716aa496cd1ab6786d9af3106708315cfca7134"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 6,
+            "distinctColorsDownsample4": 5,
+            "topColors": [
+              "0,0,0",
+              "255,109,71",
+              "215,10,104",
+              "82,82,82",
+              "231,213,196",
+              "255,255,255"
+            ]
+          }
+        },
+        {
+          "index": 26,
+          "label": "arrowup-held-4420",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-2/26-arrowup-held-4420.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-2/raw-canvas/26-arrowup-held-4420.png",
+          "capturedStartIso": "2026-11-28T06:40:58.850Z",
+          "capturedEndIso": "2026-11-28T06:40:58.918Z",
+          "msSincePlaying": 6702,
+          "elementScreenshot": {
+            "bytes": 2333,
+            "sha256": "d9f6e3dc7e5dfdffa6465644c1fe91c647d6876eab9db23f9596d8dd4b26f563"
+          },
+          "rawCanvasPng": {
+            "bytes": 3892,
+            "sha256": "a2c12ad6911cb8e26b78a674b716aa496cd1ab6786d9af3106708315cfca7134"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 6,
+            "distinctColorsDownsample4": 5,
+            "topColors": [
+              "0,0,0",
+              "255,109,71",
+              "215,10,104",
+              "82,82,82",
+              "231,213,196",
+              "255,255,255"
+            ]
+          }
+        },
+        {
+          "index": 27,
+          "label": "arrowup-up-4590",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": "ArrowUp"
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-2/27-arrowup-up-4590.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-2/raw-canvas/27-arrowup-up-4590.png",
+          "capturedStartIso": "2026-11-28T06:40:59.098Z",
+          "capturedEndIso": "2026-11-28T06:40:59.171Z",
+          "msSincePlaying": 6950,
+          "elementScreenshot": {
+            "bytes": 2333,
+            "sha256": "d9f6e3dc7e5dfdffa6465644c1fe91c647d6876eab9db23f9596d8dd4b26f563"
+          },
+          "rawCanvasPng": {
+            "bytes": 3892,
+            "sha256": "a2c12ad6911cb8e26b78a674b716aa496cd1ab6786d9af3106708315cfca7134"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 6,
+            "distinctColorsDownsample4": 5,
+            "topColors": [
+              "0,0,0",
+              "255,109,71",
+              "215,10,104",
+              "82,82,82",
+              "231,213,196",
+              "255,255,255"
+            ]
+          }
+        },
+        {
+          "index": 28,
+          "label": "after-arrowup-4760",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-2/28-after-arrowup-4760.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-2/raw-canvas/28-after-arrowup-4760.png",
+          "capturedStartIso": "2026-11-28T06:40:59.352Z",
+          "capturedEndIso": "2026-11-28T06:40:59.420Z",
+          "msSincePlaying": 7204,
+          "elementScreenshot": {
+            "bytes": 2333,
+            "sha256": "d9f6e3dc7e5dfdffa6465644c1fe91c647d6876eab9db23f9596d8dd4b26f563"
+          },
+          "rawCanvasPng": {
+            "bytes": 3892,
+            "sha256": "a2c12ad6911cb8e26b78a674b716aa496cd1ab6786d9af3106708315cfca7134"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 6,
+            "distinctColorsDownsample4": 5,
+            "topColors": [
+              "0,0,0",
+              "255,109,71",
+              "215,10,104",
+              "82,82,82",
+              "231,213,196",
+              "255,255,255"
+            ]
+          }
+        },
+        {
+          "index": 29,
+          "label": "after-arrowup-4930",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-2/29-after-arrowup-4930.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-2/raw-canvas/29-after-arrowup-4930.png",
+          "capturedStartIso": "2026-11-28T06:40:59.601Z",
+          "capturedEndIso": "2026-11-28T06:40:59.668Z",
+          "msSincePlaying": 7453,
+          "elementScreenshot": {
+            "bytes": 2333,
+            "sha256": "d9f6e3dc7e5dfdffa6465644c1fe91c647d6876eab9db23f9596d8dd4b26f563"
+          },
+          "rawCanvasPng": {
+            "bytes": 3892,
+            "sha256": "a2c12ad6911cb8e26b78a674b716aa496cd1ab6786d9af3106708315cfca7134"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 6,
+            "distinctColorsDownsample4": 5,
+            "topColors": [
+              "0,0,0",
+              "255,109,71",
+              "215,10,104",
+              "82,82,82",
+              "231,213,196",
+              "255,255,255"
+            ]
+          }
+        },
+        {
+          "index": 30,
+          "label": "play-idle-5100",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-2/30-play-idle-5100.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-2/raw-canvas/30-play-idle-5100.png",
+          "capturedStartIso": "2026-11-28T06:40:59.846Z",
+          "capturedEndIso": "2026-11-28T06:40:59.916Z",
+          "msSincePlaying": 7698,
+          "elementScreenshot": {
+            "bytes": 2333,
+            "sha256": "d9f6e3dc7e5dfdffa6465644c1fe91c647d6876eab9db23f9596d8dd4b26f563"
+          },
+          "rawCanvasPng": {
+            "bytes": 3892,
+            "sha256": "a2c12ad6911cb8e26b78a674b716aa496cd1ab6786d9af3106708315cfca7134"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 6,
+            "distinctColorsDownsample4": 5,
+            "topColors": [
+              "0,0,0",
+              "255,109,71",
+              "215,10,104",
+              "82,82,82",
+              "231,213,196",
+              "255,255,255"
+            ]
+          }
+        },
+        {
+          "index": 31,
+          "label": "play-idle-5270",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-2/31-play-idle-5270.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-2/raw-canvas/31-play-idle-5270.png",
+          "capturedStartIso": "2026-11-28T06:41:00.096Z",
+          "capturedEndIso": "2026-11-28T06:41:00.169Z",
+          "msSincePlaying": 7948,
+          "elementScreenshot": {
+            "bytes": 2333,
+            "sha256": "d9f6e3dc7e5dfdffa6465644c1fe91c647d6876eab9db23f9596d8dd4b26f563"
+          },
+          "rawCanvasPng": {
+            "bytes": 3892,
+            "sha256": "a2c12ad6911cb8e26b78a674b716aa496cd1ab6786d9af3106708315cfca7134"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 6,
+            "distinctColorsDownsample4": 5,
+            "topColors": [
+              "0,0,0",
+              "255,109,71",
+              "215,10,104",
+              "82,82,82",
+              "231,213,196",
+              "255,255,255"
+            ]
+          }
+        },
+        {
+          "index": 32,
+          "label": "play-idle-5440",
+          "action": {
+            "press": null,
+            "down": null,
+            "up": null
+          },
+          "screenshotFile": "examples/nes/evidence-real/session-2/32-play-idle-5440.png",
+          "rawCanvasFile": "examples/nes/evidence-real/session-2/raw-canvas/32-play-idle-5440.png",
+          "capturedStartIso": "2026-11-28T06:41:00.350Z",
+          "capturedEndIso": "2026-11-28T06:41:00.418Z",
+          "msSincePlaying": 8202,
+          "elementScreenshot": {
+            "bytes": 2333,
+            "sha256": "d9f6e3dc7e5dfdffa6465644c1fe91c647d6876eab9db23f9596d8dd4b26f563"
+          },
+          "rawCanvasPng": {
+            "bytes": 3892,
+            "sha256": "a2c12ad6911cb8e26b78a674b716aa496cd1ab6786d9af3106708315cfca7134"
+          },
+          "liveCanvas": {
+            "width": 256,
+            "height": 240,
+            "distinctColorsExact": 6,
+            "distinctColorsDownsample4": 5,
+            "topColors": [
+              "0,0,0",
+              "255,109,71",
+              "215,10,104",
+              "82,82,82",
+              "231,213,196",
+              "255,255,255"
+            ]
+          }
+        }
+      ],
+      "observedKeys": [
+        {
+          "type": "keydown",
+          "key": "Enter",
+          "keyCode": 13,
+          "targetTag": "BODY",
+          "at": "2026-11-28T06:40:52.911Z"
+        },
+        {
+          "type": "keyup",
+          "key": "Enter",
+          "keyCode": 13,
+          "targetTag": "BODY",
+          "at": "2026-11-28T06:40:53.658Z"
+        },
+        {
+          "type": "keydown",
+          "key": "x",
+          "keyCode": 88,
+          "targetTag": "BODY",
+          "at": "2026-11-28T06:40:54.403Z"
+        },
+        {
+          "type": "keyup",
+          "key": "x",
+          "keyCode": 88,
+          "targetTag": "BODY",
+          "at": "2026-11-28T06:40:55.410Z"
+        },
+        {
+          "type": "keydown",
+          "key": "ArrowDown",
+          "keyCode": 40,
+          "targetTag": "BODY",
+          "at": "2026-11-28T06:40:56.413Z"
+        },
+        {
+          "type": "keyup",
+          "key": "ArrowDown",
+          "keyCode": 40,
+          "targetTag": "BODY",
+          "at": "2026-11-28T06:40:57.413Z"
+        },
+        {
+          "type": "keydown",
+          "key": "ArrowUp",
+          "keyCode": 38,
+          "targetTag": "BODY",
+          "at": "2026-11-28T06:40:58.177Z"
+        },
+        {
+          "type": "keyup",
+          "key": "ArrowUp",
+          "keyCode": 38,
+          "targetTag": "BODY",
+          "at": "2026-11-28T06:40:58.926Z"
+        }
+      ],
+      "buttonCalls": [
+        {
+          "method": "buttonDown",
+          "button": 3,
+          "at": "2026-11-28T06:40:52.912Z"
+        },
+        {
+          "method": "buttonUp",
+          "button": 3,
+          "at": "2026-11-28T06:40:53.658Z"
+        },
+        {
+          "method": "buttonDown",
+          "button": 0,
+          "at": "2026-11-28T06:40:54.403Z"
+        },
+        {
+          "method": "buttonUp",
+          "button": 0,
+          "at": "2026-11-28T06:40:55.410Z"
+        },
+        {
+          "method": "buttonDown",
+          "button": 5,
+          "at": "2026-11-28T06:40:56.413Z"
+        },
+        {
+          "method": "buttonUp",
+          "button": 5,
+          "at": "2026-11-28T06:40:57.413Z"
+        },
+        {
+          "method": "buttonDown",
+          "button": 4,
+          "at": "2026-11-28T06:40:58.177Z"
+        },
+        {
+          "method": "buttonUp",
+          "button": 4,
+          "at": "2026-11-28T06:40:58.927Z"
+        }
+      ],
+      "counts": {
+        "pageErrors": 0,
+        "consoleErrors": 0,
+        "httpGe400": 0,
+        "failedRequests": 0,
+        "crashes": 0
+      }
+    }
+  ]
+}

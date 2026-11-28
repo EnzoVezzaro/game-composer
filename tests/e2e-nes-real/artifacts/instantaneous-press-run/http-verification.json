@@ -1,0 +1,70 @@
+{
+  "startedAt": "2026-11-28T06:37:04.915Z",
+  "port": 56153,
+  "base": "http://127.0.0.1:56153",
+  "committed": {
+    "/": {
+      "path": "/Users/mac/orca/workspaces/game-composer/gc2-hy4-player/examples/nes/image/player.html",
+      "bytes": 3544,
+      "sha256": "757dd3e2d16ea03fff7e31a71dacd11dbcbcddbfce5108997e9b72abe543ee97"
+    },
+    "/rom": {
+      "path": "/Users/mac/orca/workspaces/game-composer/gc2-hy4-player/examples/nes/evidence-real/table_tennis_v1.0.nes",
+      "bytes": 40976,
+      "sha256": "05122457672f95fcf2ee518c3f37e506617725c2d031100b1b1c8b7785068ea3"
+    },
+    "/jsnes.js": {
+      "path": "/Users/mac/orca/workspaces/game-composer/gc2-hy4-player/examples/nes/image/jsnes.min.js",
+      "bytes": 125207,
+      "sha256": "574f7181c68a3e26fd60744a09e9a7b671d1bc5a6a19f191d7362f10cd76578e"
+    },
+    "/license": {
+      "path": "/Users/mac/orca/workspaces/game-composer/gc2-hy4-player/examples/nes/image/JSNES-LICENSE",
+      "bytes": 10758,
+      "sha256": "530136cec696ac1fcdeb792a77472cb273f9f814ad0ed795dccdc95db7423e0a"
+    }
+  },
+  "responses": {
+    "/": {
+      "status": 200,
+      "bytes": 3544,
+      "sha256": "757dd3e2d16ea03fff7e31a71dacd11dbcbcddbfce5108997e9b72abe543ee97",
+      "digestMatch": true
+    },
+    "/rom": {
+      "status": 200,
+      "bytes": 40976,
+      "sha256": "05122457672f95fcf2ee518c3f37e506617725c2d031100b1b1c8b7785068ea3",
+      "digestMatch": true
+    },
+    "/jsnes.js": {
+      "status": 200,
+      "bytes": 125207,
+      "sha256": "574f7181c68a3e26fd60744a09e9a7b671d1bc5a6a19f191d7362f10cd76578e",
+      "digestMatch": true
+    },
+    "/license": {
+      "status": 200,
+      "bytes": 10758,
+      "sha256": "530136cec696ac1fcdeb792a77472cb273f9f814ad0ed795dccdc95db7423e0a",
+      "digestMatch": true
+    }
+  },
+  "romMatchesPinned": true,
+  "serveCopy": {
+    "path": "/var/folders/lt/lfbc4_451gg2pb0vvbz8lc4m0000gn/T/nes-real-game-FpH4Zm/serve.py",
+    "sha256": "94a61a6d443c261075ca07c34f3575d44d0a9fa0a2fc7392137a9b60cf1ad981",
+    "originalSha256": "6f96b09713208e747e31bddd1021469800cb2e1b03907ba76946c5e0eb9414d1",
+    "unifiedDiff": "--- /Users/mac/orca/workspaces/game-composer/gc2-hy4-player/examples/nes/image/serve.py\t2026-11-27 22:36:41\n+++ /var/folders/lt/lfbc4_451gg2pb0vvbz8lc4m0000gn/T/nes-real-game-FpH4Zm/serve.py\t2026-11-28 01:37:04\n@@ -49,4 +49,4 @@\n         self.end_headers()\n         self.wfile.write(data)\n \n-ThreadingHTTPServer((\"0.0.0.0\",8080),Player).serve_forever()\n+ThreadingHTTPServer((\"0.0.0.0\",56153),Player).serve_forever()\n",
+    "staticFileSymlinks": [
+      {
+        "name": "player.html",
+        "target": "/Users/mac/orca/workspaces/game-composer/gc2-hy4-player/examples/nes/image/player.html"
+      },
+      {
+        "name": "JSNES-LICENSE",
+        "target": "/Users/mac/orca/workspaces/game-composer/gc2-hy4-player/examples/nes/image/JSNES-LICENSE"
+      }
+    ]
+  }
+}
