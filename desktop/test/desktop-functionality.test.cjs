@@ -203,3 +203,15 @@ test('projectIdFor matches the Python runtime id for the same manifest', async (
   }).trim();
   assert.equal(projectIdFor(manifest), expected);
 });
+
+test('each lifecycle request removes its window-destroyed listener when it settles', async () => {
+  const { EventEmitter } = require('node:events');
+  const sender = new EventEmitter();
+  sender.id = 3;
+  const { handlers, open } = multiHarness(async (request) => SVC(request) ?? 'ok');
+  await open('/tmp/a/gamecomposer.yml');
+  for (let i = 0; i < 15; i += 1) {
+    await handlers.get('lifecycle:run')({ sender }, { operation: 'logs', configPath: '/tmp/a/gamecomposer.yml', services: ['nes'] });
+  }
+  assert.equal(sender.listenerCount('destroyed'), 0);
+});

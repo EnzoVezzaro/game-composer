@@ -327,6 +327,7 @@
   // ---------- Sandboxes ----------
 
   const capital = (text) => text.charAt(0).toUpperCase() + text.slice(1);
+  const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
   function projectLabel(configPath) {
     const project = projectFor(configPath);
@@ -410,9 +411,17 @@
 
   // Toolbar actions run once per instance of every open project, in parallel,
   // so each instance keeps its own request, result and Cancel.
-  function runEverywhere(operation) {
+  async function runEverywhere(operation) {
     const groups = state.sandboxes.groups.filter((group) => projectFor(group.configPath));
-    return Promise.all(groups.map((group) => runAction(operation, { configPath: group.configPath, instance: group.instance, services: [] })));
+    await Promise.all(groups.map((group) => runAction(operation, { configPath: group.configPath, instance: group.instance, services: [] })));
+    // Each instance reported on its own; sum them up so the last one does not hide the rest.
+    const failed = groups.filter((group) => group.rowKeys.some((key) => state.sandboxes.rows[key]?.lastAction === operation && state.sandboxes.rows[key]?.status === 'error'));
+    const count = (n) => `${n} instance${n === 1 ? '' : 's'}`;
+    setState({
+      notice: failed.length
+        ? `${capital(operation)} failed for ${count(failed.length)} of ${count(groups.length)} at ${formatTime(Date.now())}.`
+        : `${capital(operation)} finished for ${count(groups.length)} at ${formatTime(Date.now())}.`,
+    });
   }
 
   async function probeHealth() {
@@ -514,7 +523,7 @@
     return node('tr', { className: 'project-row', dataset: { project: project.configPath } }, [
       node('th', { scope: 'rowgroup', colspan: '7' }, [
         node('span', { className: 'project-title', text: project.config?.name ?? 'Project' }),
-        node('span', { className: 'cell-sub', text: ` ${count} instance${count === 1 ? '' : 's'} · ${project.configPath}` }),
+        node('span', { className: 'group-sub', text: `${count} instance${count === 1 ? '' : 's'} · ${project.configPath}` }),
         node('span', { className: 'project-actions' }, [
           node('button', {
             type: 'button',
@@ -544,7 +553,7 @@
     return node('tr', { className: 'instance-row', dataset: { group: group.key } }, [
       node('th', { scope: 'rowgroup', colspan: '6' }, [
         node('span', { className: 'instance-id mono', text: `#${group.instance}` }),
-        node('span', { className: 'cell-sub', text: group.placeholder ? ' not started yet' : ` ${running}/${rows.length} running` }),
+        node('span', { className: 'group-sub', text: group.placeholder ? 'not started yet' : `${running}/${rows.length} running` }),
       ]),
       node('td', { className: 'row-actions' }, [
         groupButton('Up', 'up', group, 'primary'),
@@ -702,7 +711,7 @@
     ui.sandboxesSub.textContent = !open
       ? 'Open a project to see its sandboxes.'
       : count === 1 ? `${state.projects[0].config?.name ?? 'Project'} · ${state.projects[0].configPath}`
-        : `${count} projects · ${state.sandboxes.groups.filter((group) => !group.placeholder).length} instances`;
+        : `${count} projects · ${plural(state.sandboxes.groups.filter((group) => !group.placeholder).length, 'instance')}`;
     ui.notice.textContent = state.notice;
     const error = state.actionError;
     renderError(error ? { ...error, title: `${capital(error.operation)}: ${error.title}` } : null,
