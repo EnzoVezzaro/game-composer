@@ -1,6 +1,6 @@
-# SNES: Pocket Bugs
+# SNES: Kit’s Rooftop Run
 
-This example demonstrates a browser-local SNES session using the Kiri runtime, EmulatorJS 4.2.3, and the *Pocket Bugs* homebrew game. It requires no local ROM or emulator download: `gamecomposer.yml` declares HTTPS URLs and SHA-256 digests for both assets. `gamecompose up` fetches and verifies them before starting the session.
+This example demonstrates a browser-local SNES session using the Kiri runtime, EmulatorJS 4.2.3, and the *Kit’s Rooftop Run* homebrew game. It requires no local ROM or emulator download: `gamecomposer.yml` declares HTTPS URLs and SHA-256 digests for both assets. `gamecompose up` fetches and verifies them before starting the session.
 
 ## Run
 
@@ -17,7 +17,7 @@ The returned player URL is bound to `127.0.0.1`. The page itself contacts the Em
 
 ## Sources and rights
 
-- Game: [`eoinjordan/snes-studio` Pocket Bugs ROM](https://github.com/eoinjordan/snes-studio/blob/6582d92d990ab91bed24064a431c757c576b16f4/web/public/roms/pocket-bugs.sfc). The source project is MIT-licensed; its README describes its sample assets as CC0. The manifest pins the repository commit and ROM SHA-256.
+- Game: [`k0b3n4irb/opensnes` Kit’s Rooftop Run ROM](https://github.com/k0b3n4irb/opensnes/tree/079994ea6903d7bad19f66ed674c4afef8cff277/examples/games/rooftop_run). The source project is MIT-licensed; its README describes its sample assets as CC0. The manifest pins the repository commit and ROM SHA-256.
 - Emulator: [EmulatorJS 4.2.3 CDN](https://cdn.emulatorjs.org/4.2.3/data/loader.js). EmulatorJS documents CDN embedding and the SNES core. Its own license and third-party core notices remain applicable.
 
 No commercial game ROM or BIOS is included. The selected homebrew title and its attribution are explicit so the example can be redistributed with provenance.

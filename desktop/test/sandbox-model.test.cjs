@@ -21,7 +21,7 @@ const DUO = {
       depends_on: ['nes'],
       console: { platform: 'snes' },
       emulator: { source: { path: './assets/loader.js' } },
-      game: { title: 'Pocket Bugs' },
+      game: { title: 'Kit’s Rooftop Run' },
       resources: { cpus: 2, memory: '512MiB' },
       outputs: { port: 8088 },
     },

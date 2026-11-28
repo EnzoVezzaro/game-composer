@@ -10,8 +10,8 @@ const EJS_FRAME = `(() => {
 
 const PROFILES = {
   snes: {
-    id: 'snes-pocket-bugs',
-    title: 'Test 1 (SNES substitute): Pocket Bugs homebrew, EmulatorJS 4.2.3 snes9x',
+    id: 'snes-rooftop-run',
+    title: 'Test 1 (SNES): Kit’s Rooftop Run homebrew, EmulatorJS 4.2.3 snes9x',
     configPath: 'examples/snes/gamecomposer.yml',
     open: { kind: 'file', path: 'examples/snes/gamecomposer.yml' },
     service: 'snes',
@@ -20,14 +20,11 @@ const PROFILES = {
     frameCounter: EJS_FRAME,
     settleMs: 4000,
     intervalMs: 7000,
-    // EmulatorJS default keyboard layout for player 1: Enter=START, z=A (index 8), arrows=D-pad.
+    // OpenSNES Rooftop Run: Enter starts play, arrows move Kit.
     inputs: [
       { control: 'start', key: 'Enter', hold: 150 },
-      { wait: 1500 },
-      { control: 'a', key: 'z', hold: 150 },
-      { wait: 1200 },
-      { control: 'dpad.up', key: 'ArrowUp', hold: 1500 },
-      { control: 'dpad.right', key: 'ArrowRight', hold: 1000 },
+      { wait: 500 },
+      { control: 'dpad.right', key: 'ArrowRight', hold: 2000 },
     ],
     async prepare(page, record) {
       const start = page.locator('.ejs_start_button');
