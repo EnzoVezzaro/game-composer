@@ -926,7 +926,7 @@
         state: voxelState(snapshot),
         visible: false,
         reducedMotion: state.prefs.reducedMotion,
-        groundColor: themeGround() || '#ebeade',
+        groundColor: themeGround() || '#edf8cc',
         extent: 4.5, // one instance fills the stage; the camera never implies scale as data
         width: 640, height: 240,
       });
@@ -944,7 +944,7 @@
     updateVoxelSelection(snapshot);
   }
   function themeGround() {
-    try { return root.getComputedStyle(doc.documentElement).getPropertyValue('--raised').trim() || null; } catch { return null; }
+    try { return root.getComputedStyle(doc.documentElement).getPropertyValue('--lime-soft').trim() || null; } catch { return null; }
   }
   function syncVoxelPrefs() {
     if (!voxel) return;

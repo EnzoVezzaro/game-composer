@@ -169,8 +169,17 @@ module.exports = {
       compact: async () => { await core('v6-light-1024', 'light', 1024, 720, { short: true }); await core('v6-dark-1024', 'dark', 1024, 720, { short: true }); },
       reduced: () => core('v6-reduced-motion', 'light', 1280, 832, { reducedMotion: true, short: true }),
       es: () => core('v6-es-1280', 'light', 1280, 832, { locale: 'es', short: true }),
+      // Worlds only, all four grade/width combinations (stage legend check).
+      worlds: async () => {
+        for (const [theme, width, height] of [['light', 1280, 832], ['dark', 1280, 832], ['light', 1024, 720], ['dark', 1024, 720]]) {
+          await prefs({ theme });
+          await go('sandboxes');
+          await confirm(`worlds ${theme} ${width}`, 'Sandboxes', 'Worlds', 'total');
+          await snap(`v6-${theme}-${width}`, '02-worlds', width, height);
+        }
+      },
     };
-    for (const name of Object.keys(plan)) if (sets.includes(name) || sets.includes('main')) await plan[name]();
+    for (const name of Object.keys(plan)) if (sets.includes(name) || (sets.includes('main') && name !== 'worlds')) await plan[name]();
     if (sets.includes('error')) {
       await prefs({ theme: 'light' });
       await go('project');
