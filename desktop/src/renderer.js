@@ -1,52 +1,60 @@
 const desktop = window.gameComposerDesktop;
-const chooseButton = document.getElementById('choose-button');
+const openButton = document.getElementById('open-project');
 const message = document.getElementById('adapter-message');
 const pathLabel = document.getElementById('project-path');
 const preview = document.getElementById('contract-preview');
-const statusLabel = document.getElementById('contract-status');
-const actionButtons = [...document.querySelectorAll('[data-operation]')];
-let configPath = null;
+const projectName = document.getElementById('project-name');
+const contractState = document.getElementById('contract-state');
+const lifecycleState = document.getElementById('sdk-state');
+const footerMessage = document.getElementById('footer-message');
+const lifecycleButtons = [...document.querySelectorAll('[data-operation]')];
 
-function setBusy(busy) {
-  chooseButton.disabled = busy;
-  for (const button of actionButtons) button.disabled = busy || !configPath;
+function showError(error) {
+  message.textContent = error instanceof Error ? error.message : String(error);
+  footerMessage.textContent = 'ACTION FAILED';
+  lifecycleState.textContent = 'ERROR';
 }
 
-chooseButton.addEventListener('click', async () => {
-  const selected = await desktop.chooseConfig();
-  if (!selected) return;
-  configPath = selected;
-  pathLabel.textContent = selected;
-  document.getElementById('project-name').textContent = selected.split(/[\\/]/).slice(-2, -1)[0] || 'Project';
-  document.getElementById('adapter-heading').textContent = 'Project contract loaded';
-  setBusy(true);
+openButton.addEventListener('click', async () => {
+  openButton.disabled = true;
+  message.textContent = 'Reading and parsing the project…';
   try {
-    const config = await desktop.describeContract(configPath);
-    preview.textContent = JSON.stringify(config, null, 2);
-    message.textContent = 'Manifest parsed and validated by gamecomposer.api.';
-    statusLabel.textContent = 'VALID';
-    for (const button of actionButtons) button.disabled = false;
+    const project = await desktop.openProject();
+    if (!project) {
+      message.textContent = 'Choose a gamecomposer.yml file to connect a project.';
+      return;
+    }
+    projectName.textContent = project.config.name || 'Game Composer project';
+    document.getElementById('project-heading').textContent = project.configPath.split(/[\\/]/).pop();
+    document.getElementById('project-heading-state').textContent = project.config.name || 'Project contract parsed';
+    pathLabel.textContent = project.configPath;
+    preview.textContent = JSON.stringify(project.config, null, 2);
+    contractState.textContent = 'PARSED';
+    message.textContent = 'Project contract parsed successfully with the Game Composer SDK.';
+    lifecycleButtons.forEach((button) => { button.disabled = false; });
+    footerMessage.textContent = 'PROJECT READY';
   } catch (error) {
-    preview.textContent = '';
-    message.textContent = error instanceof Error ? error.message : String(error);
-    statusLabel.textContent = 'ERROR';
+    showError(error);
   } finally {
-    chooseButton.disabled = false;
+    openButton.disabled = false;
   }
 });
 
-for (const button of actionButtons) {
+lifecycleButtons.forEach((button) => {
   button.addEventListener('click', async () => {
-    setBusy(true);
+    lifecycleButtons.forEach((item) => { item.disabled = true; });
     const operation = button.dataset.operation;
+    lifecycleState.textContent = operation.toUpperCase();
+    message.textContent = `Running ${operation}…`;
     try {
-      const result = await desktop.runLifecycle({ operation, configPath });
-      message.textContent = `${operation} completed.`;
-      preview.textContent = String(result);
+      const result = await desktop.runLifecycle(operation);
+      message.textContent = result || `${operation} completed.`;
+      footerMessage.textContent = `${operation.toUpperCase()} COMPLETED`;
+      lifecycleState.textContent = 'READY';
     } catch (error) {
-      message.textContent = `${operation} failed: ${error instanceof Error ? error.message : String(error)}`;
+      showError(error);
     } finally {
-      setBusy(false);
+      lifecycleButtons.forEach((item) => { item.disabled = false; });
     }
   });
-}
+});

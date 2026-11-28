@@ -1,24 +1,31 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('node:path');
-const { createContractAdapter } = require('../src/contract-adapter.cjs');
+const { createPythonApiTransport } = require('../src/python-api-bridge.cjs');
 
-const root = path.resolve(__dirname, '../..');
-const adapter = createContractAdapter({ projectRoot: root });
+const repositoryRoot = path.resolve(__dirname, '../..');
+const transport = createPythonApiTransport({ repositoryRoot });
 
-test('describes a manifest through the shared Python API', async () => {
-  const config = await adapter.describeContract(path.join(root, 'gamecomposer.yml'));
+test('desktop bridge describes a manifest through the shared Python API', async () => {
+  const raw = await transport.invoke({
+    operation: 'config',
+    configPath: path.join(repositoryRoot, 'gamecomposer.yml'),
+  });
+  const config = JSON.parse(raw);
   assert.equal(config.name, 'color-arcade');
   assert.ok(config.services.nes);
 });
 
-test('rejects operations outside the SDK lifecycle contract', async () => {
-  await assert.rejects(adapter.runLifecycle({ operation: 'logs' }), /must be up, down, or status/);
+test('desktop bridge rejects operations outside the lifecycle API', async () => {
+  await assert.rejects(
+    transport.invoke({ operation: 'invalid-action', configPath: path.join(repositoryRoot, 'gamecomposer.yml') }),
+    /Unknown action: invalid-action/,
+  );
 });
 
-test('surfaces Python API validation errors', async () => {
+test('desktop bridge surfaces manifest validation failures', async () => {
   await assert.rejects(
-    adapter.describeContract(path.join(root, 'missing-gamecomposer.yml')),
+    transport.invoke({ operation: 'config', configPath: path.join(repositoryRoot, 'missing-gamecomposer.yml') }),
     /No such file|cannot open/i,
   );
 });
