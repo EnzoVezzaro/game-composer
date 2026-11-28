@@ -628,8 +628,9 @@ async function sandboxFlow(app, window, profile, dir, container, record) {
 
     const I = record.input = {};
     const startAt = await hold(page, profile.keys.start, 200, A, 'start');
-    await page.waitForTimeout(1500);
+    await page.waitForTimeout(500);
     I.startContainerResponse = await page.evaluate(([at, s]) => window.__gcProbe.firstChangeAfter(at, s), [startAt, T.sceneMin]);
+    await page.waitForTimeout(1000);
     const afterStart = await canvasRaw(page); saveRaw(sdir, '20-after-start', afterStart, record, 'canvas');
     I.idleControl = rgbaDiff(idleA, idleB);
     I.startChange = rgbaDiff(idleB, afterStart);

@@ -16,7 +16,7 @@ function streamProbe() {
   if (location.protocol !== 'http:' || !/^(127\.0\.0\.1|localhost)$/.test(location.hostname) || window.__gcProbe) return;
   const NativeSocket = window.WebSocket;
   const PCM_CAP = 48000 * 2 * 120;
-  const RING = 120;
+  const RING = 300; // ~5 s at 60 Hz: keeps a pre-input baseline for latency checks
   const probe = {
     installedAt: Date.now(), href: location.href, sockets: [], text: [], sent: [], video: [], audio: [], ring: [],
     pcm: new Int16Array(PCM_CAP), pcmLen: 0, pcmCount: 0, pcmSumSq: 0, pcmPeak: 0, nonArrayBuffer: 0,
