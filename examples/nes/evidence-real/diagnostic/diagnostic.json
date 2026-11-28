@@ -1,0 +1,413 @@
+{
+  "startedAt": "2026-11-28T06:39:39.249Z",
+  "port": 56288,
+  "base": "http://127.0.0.1:56288",
+  "romSha256": "05122457672f95fcf2ee518c3f37e506617725c2d031100b1b1c8b7785068ea3",
+  "emulatorSha256": "574f7181c68a3e26fd60744a09e9a7b671d1bc5a6a19f191d7362f10cd76578e",
+  "pageErrors": [],
+  "samples": [
+    {
+      "label": "before-input",
+      "at": "2026-11-28T06:39:35.273Z",
+      "msSincePlaying": 86,
+      "status": "Playing · connect a controller or use the keyboard",
+      "frameCount": 0,
+      "rafCalls": 27,
+      "emulator": null,
+      "buttonCalls": 0,
+      "keyEvents": 0,
+      "buttonDetail": [],
+      "keyDetail": [],
+      "png": {
+        "bytes": 2915,
+        "sha256": "73bd9ad0c4de2251150e2b4ecc08dc7585380ae35213ff34298a25edb5ee00f7"
+      }
+    },
+    {
+      "label": "enter-held-220ms",
+      "at": "2026-11-28T06:39:35.561Z",
+      "msSincePlaying": 374,
+      "status": "Playing · connect a controller or use the keyboard",
+      "frameCount": 0,
+      "rafCalls": 81,
+      "emulator": null,
+      "buttonCalls": 1,
+      "keyEvents": 1,
+      "buttonDetail": [
+        {
+          "method": "buttonDown",
+          "button": 3,
+          "at": 1795847975274
+        }
+      ],
+      "keyDetail": [
+        {
+          "type": "keydown",
+          "key": "Enter",
+          "keyCode": 13,
+          "at": 1795847975274
+        }
+      ],
+      "png": {
+        "bytes": 2323,
+        "sha256": "a234f8e753dc9e4caec29fd6f5800cfc7c85d083784d10b8b1012456e273e61f"
+      }
+    },
+    {
+      "label": "after-enter-released",
+      "at": "2026-11-28T06:39:36.130Z",
+      "msSincePlaying": 944,
+      "status": "Playing · connect a controller or use the keyboard",
+      "frameCount": 0,
+      "rafCalls": 183,
+      "emulator": null,
+      "buttonCalls": 2,
+      "keyEvents": 2,
+      "buttonDetail": [
+        {
+          "method": "buttonDown",
+          "button": 3,
+          "at": 1795847975274
+        },
+        {
+          "method": "buttonUp",
+          "button": 3,
+          "at": 1795847975562
+        }
+      ],
+      "keyDetail": [
+        {
+          "type": "keydown",
+          "key": "Enter",
+          "keyCode": 13,
+          "at": 1795847975274
+        },
+        {
+          "type": "keyup",
+          "key": "Enter",
+          "keyCode": 13,
+          "at": 1795847975562
+        }
+      ],
+      "png": {
+        "bytes": 2323,
+        "sha256": "a234f8e753dc9e4caec29fd6f5800cfc7c85d083784d10b8b1012456e273e61f"
+      }
+    },
+    {
+      "label": "idle-1s",
+      "at": "2026-11-28T06:39:37.218Z",
+      "msSincePlaying": 2031,
+      "status": "Playing · connect a controller or use the keyboard",
+      "frameCount": 0,
+      "rafCalls": 378,
+      "emulator": null,
+      "buttonCalls": 2,
+      "keyEvents": 2,
+      "buttonDetail": [
+        {
+          "method": "buttonDown",
+          "button": 3,
+          "at": 1795847975274
+        },
+        {
+          "method": "buttonUp",
+          "button": 3,
+          "at": 1795847975562
+        }
+      ],
+      "keyDetail": [
+        {
+          "type": "keydown",
+          "key": "Enter",
+          "keyCode": 13,
+          "at": 1795847975274
+        },
+        {
+          "type": "keyup",
+          "key": "Enter",
+          "keyCode": 13,
+          "at": 1795847975562
+        }
+      ],
+      "png": {
+        "bytes": 2323,
+        "sha256": "a234f8e753dc9e4caec29fd6f5800cfc7c85d083784d10b8b1012456e273e61f"
+      }
+    },
+    {
+      "label": "x-held-220ms",
+      "at": "2026-11-28T06:39:37.516Z",
+      "msSincePlaying": 2329,
+      "status": "Playing · connect a controller or use the keyboard",
+      "frameCount": 0,
+      "rafCalls": 432,
+      "emulator": null,
+      "buttonCalls": 3,
+      "keyEvents": 3,
+      "buttonDetail": [
+        {
+          "method": "buttonDown",
+          "button": 3,
+          "at": 1795847975274
+        },
+        {
+          "method": "buttonUp",
+          "button": 3,
+          "at": 1795847975562
+        },
+        {
+          "method": "buttonDown",
+          "button": 0,
+          "at": 1795847977220
+        }
+      ],
+      "keyDetail": [
+        {
+          "type": "keydown",
+          "key": "Enter",
+          "keyCode": 13,
+          "at": 1795847975274
+        },
+        {
+          "type": "keyup",
+          "key": "Enter",
+          "keyCode": 13,
+          "at": 1795847975562
+        },
+        {
+          "type": "keydown",
+          "key": "x",
+          "keyCode": 88,
+          "at": 1795847977220
+        }
+      ],
+      "png": {
+        "bytes": 2323,
+        "sha256": "fab2947a116b297cdb432842ff4e9fd2d4dd834d7359cefa9738f82b446f6d70"
+      }
+    },
+    {
+      "label": "after-x-released",
+      "at": "2026-11-28T06:39:38.085Z",
+      "msSincePlaying": 2898,
+      "status": "Playing · connect a controller or use the keyboard",
+      "frameCount": 0,
+      "rafCalls": 534,
+      "emulator": null,
+      "buttonCalls": 4,
+      "keyEvents": 4,
+      "buttonDetail": [
+        {
+          "method": "buttonDown",
+          "button": 3,
+          "at": 1795847975274
+        },
+        {
+          "method": "buttonUp",
+          "button": 3,
+          "at": 1795847975562
+        },
+        {
+          "method": "buttonDown",
+          "button": 0,
+          "at": 1795847977220
+        },
+        {
+          "method": "buttonUp",
+          "button": 0,
+          "at": 1795847977517
+        }
+      ],
+      "keyDetail": [
+        {
+          "type": "keydown",
+          "key": "Enter",
+          "keyCode": 13,
+          "at": 1795847975274
+        },
+        {
+          "type": "keyup",
+          "key": "Enter",
+          "keyCode": 13,
+          "at": 1795847975562
+        },
+        {
+          "type": "keydown",
+          "key": "x",
+          "keyCode": 88,
+          "at": 1795847977220
+        },
+        {
+          "type": "keyup",
+          "key": "x",
+          "keyCode": 88,
+          "at": 1795847977517
+        }
+      ],
+      "png": {
+        "bytes": 2313,
+        "sha256": "0394edb6e3cfdf94b002454c0ac18d820351ce8b6fb98090a1635d0249725f6b"
+      }
+    },
+    {
+      "label": "arrowdown-held",
+      "at": "2026-11-28T06:39:38.667Z",
+      "msSincePlaying": 3480,
+      "status": "Playing · connect a controller or use the keyboard",
+      "frameCount": 0,
+      "rafCalls": 639,
+      "emulator": null,
+      "buttonCalls": 5,
+      "keyEvents": 5,
+      "buttonDetail": [
+        {
+          "method": "buttonDown",
+          "button": 3,
+          "at": 1795847975274
+        },
+        {
+          "method": "buttonUp",
+          "button": 3,
+          "at": 1795847975562
+        },
+        {
+          "method": "buttonDown",
+          "button": 0,
+          "at": 1795847977220
+        },
+        {
+          "method": "buttonUp",
+          "button": 0,
+          "at": 1795847977517
+        },
+        {
+          "method": "buttonDown",
+          "button": 5,
+          "at": 1795847978085
+        }
+      ],
+      "keyDetail": [
+        {
+          "type": "keydown",
+          "key": "Enter",
+          "keyCode": 13,
+          "at": 1795847975274
+        },
+        {
+          "type": "keyup",
+          "key": "Enter",
+          "keyCode": 13,
+          "at": 1795847975562
+        },
+        {
+          "type": "keydown",
+          "key": "x",
+          "keyCode": 88,
+          "at": 1795847977220
+        },
+        {
+          "type": "keyup",
+          "key": "x",
+          "keyCode": 88,
+          "at": 1795847977517
+        },
+        {
+          "type": "keydown",
+          "key": "ArrowDown",
+          "keyCode": 40,
+          "at": 1795847978085
+        }
+      ],
+      "png": {
+        "bytes": 2312,
+        "sha256": "c58eed5cc3758696f4ef389db67c37a601b8858ec6e031a272d65e594400b887"
+      }
+    },
+    {
+      "label": "final",
+      "at": "2026-11-28T06:39:39.249Z",
+      "msSincePlaying": 4062,
+      "status": "Playing · connect a controller or use the keyboard",
+      "frameCount": 0,
+      "rafCalls": 744,
+      "emulator": null,
+      "buttonCalls": 6,
+      "keyEvents": 6,
+      "buttonDetail": [
+        {
+          "method": "buttonDown",
+          "button": 3,
+          "at": 1795847975274
+        },
+        {
+          "method": "buttonUp",
+          "button": 3,
+          "at": 1795847975562
+        },
+        {
+          "method": "buttonDown",
+          "button": 0,
+          "at": 1795847977220
+        },
+        {
+          "method": "buttonUp",
+          "button": 0,
+          "at": 1795847977517
+        },
+        {
+          "method": "buttonDown",
+          "button": 5,
+          "at": 1795847978085
+        },
+        {
+          "method": "buttonUp",
+          "button": 5,
+          "at": 1795847978668
+        }
+      ],
+      "keyDetail": [
+        {
+          "type": "keydown",
+          "key": "Enter",
+          "keyCode": 13,
+          "at": 1795847975274
+        },
+        {
+          "type": "keyup",
+          "key": "Enter",
+          "keyCode": 13,
+          "at": 1795847975562
+        },
+        {
+          "type": "keydown",
+          "key": "x",
+          "keyCode": 88,
+          "at": 1795847977220
+        },
+        {
+          "type": "keyup",
+          "key": "x",
+          "keyCode": 88,
+          "at": 1795847977517
+        },
+        {
+          "type": "keydown",
+          "key": "ArrowDown",
+          "keyCode": 40,
+          "at": 1795847978085
+        },
+        {
+          "type": "keyup",
+          "key": "ArrowDown",
+          "keyCode": 40,
+          "at": 1795847978668
+        }
+      ],
+      "png": {
+        "bytes": 2312,
+        "sha256": "c58eed5cc3758696f4ef389db67c37a601b8858ec6e031a272d65e594400b887"
+      }
+    }
+  ]
+}
