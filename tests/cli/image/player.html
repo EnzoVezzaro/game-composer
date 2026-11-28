@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>8-Bit Table Tennis · Game Composer</title>
+<style>body{background:#171b23;color:#fafafa;font:18px system-ui;max-width:40rem;margin:5vh auto;padding:1rem}button{font:inherit;padding:.6rem 1.3rem}#screen{height:50vh;margin:1rem 0}canvas{image-rendering:pixelated}</style>
+<h1>8-Bit Table Tennis</h1><p>Press Enter or Start to begin. Use Up/Down to move; press X or gamepad A to serve. Connect a gamepad before pressing Play, or use the keyboard.</p><button id="start">Play</button><button id="save" disabled>Save</button> <button id="load" disabled>Load save</button><div id="screen"></div><output id="status" aria-live="polite"></output><script src="/jsnes.js"></script>
+<script>
+document.querySelector('#start').onclick = async function () {
+  this.disabled = true;
+  const status = document.querySelector('#status');
+  try {
+    const response = await fetch('/rom');
+    if (!response.ok) throw Error('Cartridge unavailable');
+    const bytes = new Uint8Array(await response.arrayBuffer());
+    const romData = Array.from(bytes, b => String.fromCharCode(b)).join('');
+    const player = new jsnes.Browser({container:document.querySelector('#screen'),romData,onError:e=>status.textContent=e.message});
+    for (const action of ['save','load']) {
+      const button = document.getElementById(action);
+      button.disabled = false;
+      button.onclick = async () => {
+        try {
+          const saving = action === 'save';
+          const reply = await fetch('/checkpoint', saving ? {method:'POST', headers:{'X-Game-Composer':'checkpoint'},body:JSON.stringify(player.nes.toJSON())} : {cache:'no-store'});
+          if (!reply.ok) throw Error('Checkpoint unavailable (' + reply.status + ')');
+          if (!saving) player.nes.fromJSON(await reply.json());
+          status.textContent = saving ? 'Saved' : 'Restored';
+        } catch (error) { status.textContent = error.message; }
+      };
+    }
+    status.textContent = Array.from(navigator.getGamepads?.() || []).some(Boolean)
+      ? 'Playing · controller connected'
+      : 'Playing · connect a controller or use the keyboard';
+    const buttonMap = [
+      [0, jsnes.Controller.BUTTON_A], [1, jsnes.Controller.BUTTON_B],
+      [8, jsnes.Controller.BUTTON_SELECT], [9, jsnes.Controller.BUTTON_START],
+      [12, jsnes.Controller.BUTTON_UP], [13, jsnes.Controller.BUTTON_DOWN],
+      [14, jsnes.Controller.BUTTON_LEFT], [15, jsnes.Controller.BUTTON_RIGHT]
+    ];
+    let previous = new Set();
+    const pollController = () => {
+      const pads = navigator.getGamepads?.() || [];
+      const pad = Array.from(pads).find(Boolean);
+      const pressed = new Set();
+      if (pad) {
+        for (const [index, button] of buttonMap) {
+          if (pad.buttons[index]?.pressed) pressed.add(button);
+        }
+        if (pad.axes[0] < -0.5) pressed.add(jsnes.Controller.BUTTON_LEFT);
+        if (pad.axes[0] > 0.5) pressed.add(jsnes.Controller.BUTTON_RIGHT);
+        if (pad.axes[1] < -0.5) pressed.add(jsnes.Controller.BUTTON_UP);
+        if (pad.axes[1] > 0.5) pressed.add(jsnes.Controller.BUTTON_DOWN);
+      }
+      for (const button of pressed) if (!previous.has(button)) player.nes.buttonDown(1, button);
+      for (const button of previous) if (!pressed.has(button)) player.nes.buttonUp(1, button);
+      previous = pressed;
+      requestAnimationFrame(pollController);
+    };
+    requestAnimationFrame(pollController);
+  } catch (error) { status.textContent = error.message; this.disabled = false; }
+};
+</script></html>

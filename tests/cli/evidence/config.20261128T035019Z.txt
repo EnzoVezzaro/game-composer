@@ -1,0 +1,79 @@
+# BEGIN config
+# UTC 2026-11-28T03:50:19Z
+# CMD /Users/mac/orca/workspaces/game-composer/gc2-hy4-cli/tests/cli/.venv/bin/python -m gamecomposer.cli --file /Users/mac/orca/workspaces/game-composer/gc2-hy4-cli/tests/cli/gamecomposer.local.yml --no-open config
+{
+  "apiVersion": "gamecomposer.dev/v0.2",
+  "name": "gc-cli-local-evidence",
+  "runtime": {
+    "engine": "kiri"
+  },
+  "services": {
+    "nes": {
+      "console": {
+        "platform": "nes",
+        "model": "NES-compatible"
+      },
+      "environment": {
+        "os": "linux",
+        "distribution": "alpine",
+        "build": "./image",
+        "command": [
+          "/usr/bin/env"
+        ],
+        "args": [],
+        "workingDir": "/gamecomposer",
+        "env": {}
+      },
+      "emulator": {
+        "source": {
+          "path": "./image/jsnes.min.js"
+        },
+        "executable": "/usr/local/bin/python",
+        "args": [
+          "/opt/player/serve.py",
+          "{game}"
+        ]
+      },
+      "game": {
+        "title": "8-Bit Table Tennis (local fixtures)",
+        "platform": "nes",
+        "source": {
+          "path": "./green.nes"
+        }
+      },
+      "controls": {
+        "gamepads": 1,
+        "mapping": {
+          "a": "south",
+          "b": "east",
+          "start": "start",
+          "select": "back",
+          "dpad": "dpad"
+        }
+      },
+      "resources": {
+        "cpus": 1,
+        "memory": "256MiB"
+      },
+      "storage": {
+        "saves": "./data/saves",
+        "writable": "./data/user"
+      },
+      "network": {
+        "mode": "bridge"
+      },
+      "outputs": {
+        "video": "browser-local",
+        "audio": "browser-local",
+        "port": 8080
+      },
+      "lifecycle": {
+        "restart": "never",
+        "stopGraceSeconds": 3
+      }
+    }
+  }
+}
+# EXIT 0
+# UTC 2026-11-28T03:50:20Z
+# END config

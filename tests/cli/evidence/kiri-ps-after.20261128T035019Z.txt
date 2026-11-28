@@ -1,0 +1,7 @@
+# BEGIN kiri-ps-after
+# UTC 2026-11-28T03:50:48Z
+# CMD kiri ps --filter name=gc-19bdbea938a0-nes
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+# EXIT 0
+# UTC 2026-11-28T03:50:48Z
+# END kiri-ps-after

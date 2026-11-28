@@ -1,0 +1,9 @@
+# BEGIN kiri-logs
+# UTC 2026-11-28T03:50:45Z
+# CMD kiri logs gc-19bdbea938a0-nes
+172.17.0.1 - - [28/Nov/2026 03:50:04] "GET /jsnes.js HTTP/1.1" 200 -
+172.17.0.1 - - [28/Nov/2026 03:50:05] "GET /rom HTTP/1.1" 200 -
+172.17.0.1 - - [28/Nov/2026 03:50:05] "GET /license HTTP/1.1" 200 -
+# EXIT 0
+# UTC 2026-11-28T03:50:46Z
+# END kiri-logs

@@ -1,0 +1,11 @@
+# BEGIN environment
+# UTC 2026-11-28T03:51:31Z
+# CMD sh -c uname -a; "/Users/mac/orca/workspaces/game-composer/gc2-hy4-cli/tests/cli/.venv/bin/python" --version; kiri --version 2>&1 | head -3
+Darwin Enzo-MacBook-Pro-2022.local 25.6.0 Darwin Kernel Version 25.6.0: Fri Jul 31 19:18:43 PDT 2026; root:xnu-12377.161.14~5/RELEASE_ARM64_T8112 arm64
+Python 3.14.7
+usage: kiri COMMAND          docker's commands, on Kiri: kiri run, ps, exec,
+                             logs, stop, rm, images, pull, build, compose…
+       kiri daemon
+# EXIT 0
+# UTC 2026-11-28T03:51:31Z
+# END environment

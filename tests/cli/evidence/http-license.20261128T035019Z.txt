@@ -1,0 +1,15 @@
+# BEGIN http:license
+# UTC 2026-11-28T03:50:45Z
+# URL http://127.0.0.1:54107/license
+HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.12.16
+Date: Sat, 28 Nov 2026 03:50:05 GMT
+Content-Type: text/plain
+Content-Length: 10758
+
+# HTTP_EXIT 0
+# BODY_BYTES 10758
+# BODY_SHA256 530136cec696ac1fcdeb792a77472cb273f9f814ad0ed795dccdc95db7423e0a
+# LOCAL_SHA256 530136cec696ac1fcdeb792a77472cb273f9f814ad0ed795dccdc95db7423e0a
+# UTC 2026-11-28T03:50:45Z
+# END http:license

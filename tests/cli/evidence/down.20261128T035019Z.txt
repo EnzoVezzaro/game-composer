@@ -1,0 +1,7 @@
+# BEGIN down
+# UTC 2026-11-28T03:50:47Z
+# CMD /Users/mac/orca/workspaces/game-composer/gc2-hy4-cli/tests/cli/.venv/bin/python -m gamecomposer.cli --file /Users/mac/orca/workspaces/game-composer/gc2-hy4-cli/tests/cli/gamecomposer.local.yml --no-open down
+nes: removed; saves and user data preserved
+# EXIT 0
+# UTC 2026-11-28T03:50:48Z
+# END down
