@@ -1,0 +1,55 @@
+/* Motion tokens for the Kitty studio console. Linked by the shell in phase 5.
+   Values mirror desktop/src/motion.js; that module is the testable source. */
+:root {
+  --motion-feedback: 120ms;
+  --motion-state: 180ms;
+  --motion-panel: 220ms;
+  --motion-press: 90ms;
+  --ease-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.transition-state {
+  transition-property: background-color, color, border-color, opacity;
+  transition-duration: var(--motion-state);
+  transition-timing-function: var(--ease-ui);
+}
+
+.transition-panel {
+  transition-property: opacity, transform;
+  transition-duration: var(--motion-panel);
+  transition-timing-function: var(--ease-ui);
+}
+
+.transition-feedback {
+  transition-property: background-color, color, border-color, transform;
+  transition-duration: var(--motion-feedback);
+  transition-timing-function: var(--ease-ui);
+}
+
+/* The focus ring appears at once and never animates. */
+:focus-visible {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-feedback: 0ms;
+    --motion-state: 0ms;
+    --motion-panel: 0ms;
+    --motion-press: 0ms;
+    --ease-ui: linear;
+  }
+  .transition-state,
+  .transition-panel,
+  .transition-feedback {
+    transition-duration: 0ms !important;
+  }
+}
+
+[data-reduced-motion="true"] {
+  --motion-feedback: 0ms;
+  --motion-state: 0ms;
+  --motion-panel: 0ms;
+  --motion-press: 0ms;
+  --ease-ui: linear;
+}
