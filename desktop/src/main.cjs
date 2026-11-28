@@ -60,7 +60,12 @@ function createDesktopHandlers({ ipcMain, dialog, repositoryRoot, transportFacto
     }
   });
 
-  ipcMain.handle('lifecycle:run', async (event, operation) => {
+  ipcMain.handle('lifecycle:run', async (event, request) => {
+    const operation = typeof request === 'string' ? request : request?.operation;
+    const phases = typeof request === 'object' && Boolean(request?.phases);
+    const report = (phase, detail) => {
+      if (phases) event?.sender?.send?.('lifecycle:phase', { phase, detail, at: new Date().toISOString() });
+    };
     if (!LIFECYCLE_OPERATIONS.includes(operation)) {
       throw new Error(`Unsupported lifecycle operation: ${operation}. Choose up, status, logs, stop, or down.`);
     }
@@ -86,6 +91,7 @@ function createDesktopHandlers({ ipcMain, dialog, repositoryRoot, transportFacto
     key?.once?.('destroyed', () => controller.abort(new Error('The desktop window closed.')));
 
     try {
+      report(operation, 'starting');
       const { createGameComposerClient } = await loadSdk();
       const transport = transportFactory({ repositoryRoot, timeoutMs });
       const client = createGameComposerClient(transport);
@@ -95,7 +101,9 @@ function createDesktopHandlers({ ipcMain, dialog, repositoryRoot, transportFacto
         timeoutMs,
         signal: controller.signal,
       };
+      report(operation, 'running');
       const output = await Promise.race([client[operation](options), aborted]);
+      report(operation, 'done');
       if (controller.signal.aborted) throw controller.signal.reason ?? new Error('Operation cancelled.');
       return typedResult(operation, output);
     } catch (error) {
@@ -124,7 +132,7 @@ if (require.main === module) {
     const window = new BrowserWindow({
       width: 1180,
       height: 780,
-      minWidth: 760,
+      minWidth: 640,
       minHeight: 560,
       title: 'Game Composer',
       backgroundColor: '#101411',
