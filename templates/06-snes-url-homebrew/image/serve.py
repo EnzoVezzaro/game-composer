@@ -55,4 +55,7 @@ class Player(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
 
-ThreadingHTTPServer(("0.0.0.0", 8080), Player).serve_forever()
+port = int(os.environ.get("GAMECOMPOSER_PORT", "8080"))
+if not 1 <= port <= 65535:
+    raise ValueError("GAMECOMPOSER_PORT must be between 1 and 65535")
+ThreadingHTTPServer(("0.0.0.0", port), Player).serve_forever()

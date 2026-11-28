@@ -324,9 +324,6 @@ def _wait_for_player(url: str, name: str, best_effort: bool = False) -> None:
     player. On timeout the error reports the exact status and body of the last
     HTTP response observed, plus the last transport error when one occurred.
 
-    With ``best_effort`` the first phase is a short liveness probe: a URL that
-    never answers returns quietly instead of failing (or stalling) `up`, while
-    a URL that does answer is promoted to the full strict readiness budget.
     """
     probe_budget = 2.0
     deadline = time.monotonic() + (probe_budget if best_effort else _PLAYER_READY_TIMEOUT)
@@ -369,7 +366,7 @@ def _wait_for_player(url: str, name: str, best_effort: bool = False) -> None:
         if last_error is not None:
             details.append(f"last error: {last_error}")
         return RuntimeError_(
-            f"service '{name}' did not become ready at {url}: " + "; ".join(details)
+            f"service '{name}' did not become ready at {url}: stage: player readiness; " + "; ".join(details)
         )
 
     while True:
@@ -559,6 +556,7 @@ def _run_service(base: tuple[str, ...], root: Path, cache: Path, project_id: str
         args.extend(["--workdir", environment["workingDir"]])
     env_values = {
         **environment.get("env", {}),
+        "GAMECOMPOSER_PORT": str(output_port),
         "GAMECOMPOSER_GAME": game_target,
         "GAMECOMPOSER_EMULATOR_SOURCE": emulator_target,
         "GAMECOMPOSER_SAVE_DIR": "/gamecomposer/saves",
@@ -581,10 +579,7 @@ def _run_service(base: tuple[str, ...], root: Path, cache: Path, project_id: str
         logs = (log_result.stdout + log_result.stderr)[-2000:]
         raise RuntimeError_(f"service '{name}' started without a published player URL. Logs: {logs}")
     if url:
-        # A freshly created container may publish a port before the player
-        # listens. Probe briefly and, once it answers, apply the strict wait;
-        # a dead published port must not stall `up` behind a fake daemon.
-        _wait_for_player(url, name, True)
+        _wait_for_player(url, f"{name} (container start)")
     return f"{name}: started" + (f" {url}" if url else "")
 
 
