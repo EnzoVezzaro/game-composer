@@ -17,7 +17,7 @@ const MAX_CLIENT_BUFFER = 64 * 1024;
 const MAX_CLIENTS = 4;
 const MAX_CLIENT_BACKLOG = 2 * 1024 * 1024;
 const SUBPROTOCOL = "gamecomposer.v1";
-const WS_GUID = "258EAFA5-E914-47DA-95CA-C5AB0DC11D85";
+const WS_GUID = "258EAFA5-E914-47DA-95CA-C5AB0DC85B11"; // RFC 6455 section 1.3;
 const FRAME_HZ = 60.0988; // NTSC frame rate; keeps emitted audio matched to wall time
 const SAMPLE_RATE = 48_000;
 const WIDTH = 256;
@@ -104,12 +104,21 @@ try {
 // ---- input ----------------------------------------------------------------
 const clients = new Set();
 const held = new Set();
+let inputEvents = 0;
+let lastInput = null;
+
+// Each applied edge is logged to stdout so `kiri logs` proves input reached the core.
+function recordInput(kind, button) {
+  inputEvents++;
+  lastInput = { kind, button, frame };
+  process.stdout.write(`emulator-host: input ${kind} ${button} frame=${frame}\n`);
+}
 
 function applyInput() {
   const wanted = new Set();
   for (const client of clients) for (const b of client.pressed) wanted.add(b);
-  for (const b of wanted) if (!held.has(b)) nes.buttonDown(1, BUTTONS.get(b));
-  for (const b of held) if (!wanted.has(b)) nes.buttonUp(1, BUTTONS.get(b));
+  for (const b of wanted) if (!held.has(b)) { nes.buttonDown(1, BUTTONS.get(b)); recordInput("down", b); }
+  for (const b of held) if (!wanted.has(b)) { nes.buttonUp(1, BUTTONS.get(b)); recordInput("up", b); }
   held.clear();
   for (const b of wanted) held.add(b);
 }
@@ -123,6 +132,11 @@ function tick() {
     try {
       audioLen = 0;
       frameReady = false;
+      // jsnes defaults ppu.clipToTvSize=true, which zeroes columns 248-255 plus the top/bottom
+      // 8 rows (and forces the left 8 columns off). 8-Bit Table Tennis draws both paddles in
+      // those edge columns, so the crop hides them. Re-applied each frame because reset()/
+      // loadROM() construct a new PPU. Game-requested left-column clipping still applies.
+      nes.ppu.clipToTvSize = false;
       nes.frame();
       frame++;
       broadcastFrame();
@@ -345,7 +359,7 @@ function onRequest(req, res) {
   const path = (req.url ?? "").split("?")[0];
   if (req.method !== "GET" && req.method !== "HEAD") return send(res, 405, "text/plain", Buffer.from("method not allowed"), { Allow: "GET, HEAD" });
   if (path === "/health") {
-    const body = { frame, pid: process.pid, pausedReason, clients: clients.size, emulator: "jsnes@2.1.0",
+    const body = { frame, pid: process.pid, pausedReason, clients: clients.size, inputEvents, lastInput, held: [...held], emulator: "jsnes@2.1.0",
       emulatorSha256: PINNED_SHA256, sampleRate: SAMPLE_RATE, frameHz: FRAME_HZ, uptimeSeconds: Math.round(process.uptime()) };
     return send(res, 200, "application/json", Buffer.from(JSON.stringify(body)));
   }
