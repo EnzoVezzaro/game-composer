@@ -222,4 +222,3 @@ test('status output parsing keeps the URL only when it is an http(s) URL', () =>
   assert.deepEqual({ ...parsed.snes }, { state: 'absent', url: null });
   assert.equal(parsed.x.url, null);
 });
-
