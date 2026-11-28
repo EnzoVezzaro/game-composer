@@ -266,6 +266,9 @@ def _wait_for_player(url: str, name: str) -> None:
     last_error: Exception | None = None
     consecutive_successes = 0
     opener = urllib.request.build_opener(_NoRedirectHandler())
+    # A single 2xx is not proof of readiness. Space the confirmation probe by
+    # two polling intervals so two successes span a visible readiness window.
+    confirm_gap = 2 * _PLAYER_READY_INTERVAL
 
     def describe(response: object) -> tuple[int | None, str]:
         """Capture an HTTP status and a bounded diagnostic body verbatim."""
@@ -304,6 +307,7 @@ def _wait_for_player(url: str, name: str) -> None:
         remaining = deadline - time.monotonic()
         if remaining <= 0:
             raise timeout_error()
+        pause = _PLAYER_READY_INTERVAL
         try:
             with opener.open(url, timeout=min(1.0, remaining)) as response:
                 status, body = describe(response)
@@ -313,6 +317,7 @@ def _wait_for_player(url: str, name: str) -> None:
                     consecutive_successes += 1
                     if consecutive_successes >= 2:
                         return
+                    pause = confirm_gap
                 else:
                     consecutive_successes = 0
         except urllib.error.HTTPError as exc:
@@ -325,7 +330,7 @@ def _wait_for_player(url: str, name: str) -> None:
         remaining = deadline - time.monotonic()
         if remaining <= 0:
             raise timeout_error()
-        time.sleep(min(_PLAYER_READY_INTERVAL, remaining))
+        time.sleep(min(pause, remaining))
 
 
 def _capability_check(name: str, service: dict) -> None:

@@ -73,7 +73,9 @@ def test_two_consecutive_successes_return(harness):
 
     assert opener.open.call_count == 2
     assert all(0 < timeout <= 1.0 for timeout in open_timeouts(opener))
-    assert sleeps  # the first success did not end the wait early
+    assert len(sleeps) == 1  # exactly one sleep between the two successes
+    assert sleeps[0] >= 0.3  # real-server readiness test needs visible pacing
+    assert sleeps[0] <= 2 * runtime._PLAYER_READY_INTERVAL
 
 
 def test_non_success_resets_consecutive_count(harness):
@@ -175,7 +177,7 @@ def test_never_blocks_forever_on_flapping_player(harness):
     assert clock.now <= runtime._PLAYER_READY_TIMEOUT + clock.step
     # The final attempt hits the deadline and raises before another sleep.
     assert len(sleeps) == opener.open.call_count - 1
-    assert all(0 < delay <= runtime._PLAYER_READY_INTERVAL for delay in sleeps)
+    assert all(0 < delay <= 2 * runtime._PLAYER_READY_INTERVAL for delay in sleeps)
 
 
 def test_attempt_timeout_never_exceeds_remaining_budget(monkeypatch):
