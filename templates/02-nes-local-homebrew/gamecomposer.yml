@@ -21,9 +21,9 @@ services:
         url: https://unpkg.com/jsnes@2.1.0/dist/jsnes.min.js
         sha256: 84946f0dae4bcf3b2dfebe84ad3bfeb1dbcb413bd9b1a69e1f45910a95fd7b41
         maxBytes: 1048576
-      executable: /usr/local/bin/python
+      executable: /usr/local/bin/node
       args:
-        - /opt/player/serve.py
+        - /opt/player/emulator-host.mjs
         - "{game}"
     game:
       title: 8-Bit Table Tennis
@@ -47,8 +47,8 @@ services:
     network:
       mode: bridge
     outputs:
-      video: browser-local
-      audio: browser-local
+      video: sandbox-stream
+      audio: sandbox-stream
       port: 8080
     lifecycle:
       restart: never

@@ -1,58 +1,107 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><title>8-Bit Table Tennis · Game Composer</title>
-<style>body{background:#171b23;color:#fafafa;font:18px system-ui;max-width:40rem;margin:5vh auto;padding:1rem}button{font:inherit;padding:.6rem 1.3rem}#screen{height:50vh;margin:1rem 0}canvas{image-rendering:pixelated}</style>
-<h1>8-Bit Table Tennis</h1><p>Press Enter or Start to begin. Use Up/Down to move; press X or gamepad A to serve. Connect a gamepad before pressing Play, or use the keyboard.</p><button id="start">Play</button><button id="save" disabled>Save</button> <button id="load" disabled>Load save</button><div id="screen"></div><output id="status" aria-live="polite"></output><script src="/jsnes.js"></script>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>8-Bit Table Tennis · Game Composer</title>
+<style>body{background:#171b23;color:#fafafa;font:18px system-ui;max-width:40rem;margin:5vh auto;padding:1rem}button{font:inherit;padding:.6rem 1.3rem}#screen{display:block;width:100%;max-width:512px;aspect-ratio:256/240;margin:1rem 0;background:#000;image-rendering:pixelated}</style>
+<h1>8-Bit Table Tennis</h1><p>Press Enter or Start to begin. Use Up/Down to move; press X or gamepad A to serve. Z is B, Shift is Select. The game runs inside the container; this page only shows its picture and sound and sends your buttons.</p><button id="start">Play</button><button id="save" disabled>Save</button> <button id="load" disabled>Load save</button><canvas id="screen" width="256" height="240"></canvas><output id="status" aria-live="polite"></output>
 <script>
-document.querySelector('#start').onclick = async function () {
-  this.disabled = true;
+(() => {
   const status = document.querySelector('#status');
-  try {
-    const response = await fetch('/rom');
-    if (!response.ok) throw Error('Cartridge unavailable');
-    const bytes = new Uint8Array(await response.arrayBuffer());
-    const romData = Array.from(bytes, b => String.fromCharCode(b)).join('');
-    const player = new jsnes.Browser({container:document.querySelector('#screen'),romData,onError:e=>status.textContent=e.message});
-    for (const action of ['save','load']) {
-      const button = document.getElementById(action);
-      button.disabled = false;
-      button.onclick = async () => {
-        try {
-          const saving = action === 'save';
-          const reply = await fetch('/checkpoint', saving ? {method:'POST', headers:{'X-Game-Composer':'checkpoint'},body:JSON.stringify(player.nes.toJSON())} : {cache:'no-store'});
-          if (!reply.ok) throw Error('Checkpoint unavailable (' + reply.status + ')');
-          if (!saving) player.nes.fromJSON(await reply.json());
-          status.textContent = saving ? 'Saved' : 'Restored';
-        } catch (error) { status.textContent = error.message; }
-      };
+  const canvas = document.querySelector('#screen');
+  const ctx = canvas.getContext('2d');
+  const image = ctx.createImageData(256, 240);
+  const startButton = document.querySelector('#start');
+  const actionButtons = ['save', 'load'].map(id => document.getElementById(id));
+  const KEYS = { ArrowUp: 'UP', ArrowDown: 'DOWN', ArrowLeft: 'LEFT', ArrowRight: 'RIGHT', Enter: 'START',
+    ShiftLeft: 'SELECT', ShiftRight: 'SELECT', KeyX: 'A', KeyZ: 'B', KeyY: 'B' };
+  const PAD = [[0, 'A'], [1, 'B'], [8, 'SELECT'], [9, 'START'], [12, 'UP'], [13, 'DOWN'], [14, 'LEFT'], [15, 'RIGHT']];
+  let socket = null, audio = null, audioAt = 0, pendingFrame = null, sent = new Set();
+  const keys = new Set();
+
+  const say = text => { status.textContent = text; };
+  const send = msg => { if (socket && socket.readyState === WebSocket.OPEN) socket.send(JSON.stringify(msg)); };
+
+  function draw() {
+    if (pendingFrame) { image.data.set(pendingFrame); ctx.putImageData(image, 0, 0); pendingFrame = null; }
+  }
+
+  function playAudio(view) {
+    if (!audio || audio.state !== 'running') return;
+    const pcm = new Int16Array(view.buffer, view.byteOffset + 8, (view.byteLength - 8) >> 1);
+    const frames = pcm.length >> 1;
+    if (!frames) return;
+    const buffer = audio.createBuffer(2, frames, audio.sampleRateIn);
+    const l = buffer.getChannelData(0), r = buffer.getChannelData(1);
+    for (let i = 0; i < frames; i++) { l[i] = pcm[2 * i] / 32768; r[i] = pcm[2 * i + 1] / 32768; }
+    const now = audio.currentTime;
+    if (audioAt < now + 0.02 || audioAt > now + 0.3) audioAt = now + 0.06; // resync on underrun/drift
+    const node = audio.createBufferSource();
+    node.buffer = buffer; node.connect(audio.destination); node.start(audioAt);
+    audioAt += buffer.duration;
+  }
+
+  function onMessage(event) {
+    if (typeof event.data === 'string') {
+      const msg = JSON.parse(event.data);
+      if (msg.t === 'hello') {
+        if (audio) audio.sampleRateIn = msg.sampleRate;
+        say(msg.pausedReason ? 'Emulator paused: ' + msg.pausedReason : 'Playing · emulator running in the container');
+      } else if (msg.t === 'saved') say('Saved');
+      else if (msg.t === 'loaded') say('Restored');
+      else if (msg.t === 'status') say('Emulator paused: ' + msg.pausedReason);
+      else if (msg.t === 'error') say(msg.message);
+      return;
     }
-    status.textContent = Array.from(navigator.getGamepads?.() || []).some(Boolean)
-      ? 'Playing · controller connected'
-      : 'Playing · connect a controller or use the keyboard';
-    const buttonMap = [
-      [0, jsnes.Controller.BUTTON_A], [1, jsnes.Controller.BUTTON_B],
-      [8, jsnes.Controller.BUTTON_SELECT], [9, jsnes.Controller.BUTTON_START],
-      [12, jsnes.Controller.BUTTON_UP], [13, jsnes.Controller.BUTTON_DOWN],
-      [14, jsnes.Controller.BUTTON_LEFT], [15, jsnes.Controller.BUTTON_RIGHT]
-    ];
-    let previous = new Set();
-    const pollController = () => {
-      const pads = navigator.getGamepads?.() || [];
-      const pad = Array.from(pads).find(Boolean);
-      const pressed = new Set();
-      if (pad) {
-        for (const [index, button] of buttonMap) {
-          if (pad.buttons[index]?.pressed) pressed.add(button);
-        }
-        if (pad.axes[0] < -0.5) pressed.add(jsnes.Controller.BUTTON_LEFT);
-        if (pad.axes[0] > 0.5) pressed.add(jsnes.Controller.BUTTON_RIGHT);
-        if (pad.axes[1] < -0.5) pressed.add(jsnes.Controller.BUTTON_UP);
-        if (pad.axes[1] > 0.5) pressed.add(jsnes.Controller.BUTTON_DOWN);
-      }
-      for (const button of pressed) if (!previous.has(button)) player.nes.buttonDown(1, button);
-      for (const button of previous) if (!pressed.has(button)) player.nes.buttonUp(1, button);
-      previous = pressed;
-      requestAnimationFrame(pollController);
+    const view = new Uint8Array(event.data);
+    if (view[0] === 1 && view.byteLength === 8 + 256 * 240 * 4) pendingFrame = view.subarray(8);
+    else if (view[0] === 2) playAudio(view);
+  }
+
+  function pressed() {
+    const now = new Set(keys);
+    const pad = Array.from(navigator.getGamepads?.() || []).find(Boolean);
+    if (pad) {
+      for (const [index, name] of PAD) if (pad.buttons[index]?.pressed) now.add(name);
+      if (pad.axes[0] < -0.5) now.add('LEFT');
+      if (pad.axes[0] > 0.5) now.add('RIGHT');
+      if (pad.axes[1] < -0.5) now.add('UP');
+      if (pad.axes[1] > 0.5) now.add('DOWN');
+    }
+    return now;
+  }
+
+  function loop() {
+    const now = pressed();
+    for (const b of now) if (!sent.has(b)) send({ t: 'down', b });
+    for (const b of sent) if (!now.has(b)) send({ t: 'up', b });
+    sent = now;
+    draw();
+    requestAnimationFrame(loop);
+  }
+
+  addEventListener('keydown', e => { const b = KEYS[e.code]; if (b && socket) { keys.add(b); e.preventDefault(); } });
+  addEventListener('keyup', e => { const b = KEYS[e.code]; if (b) { keys.delete(b); e.preventDefault(); } });
+  addEventListener('blur', () => keys.clear());
+
+  for (const button of actionButtons) button.onclick = () => send({ t: button.id });
+
+  startButton.onclick = () => {
+    startButton.disabled = true;
+    try {
+      audio = new AudioContext();
+      audio.sampleRateIn = 48000;
+      audio.resume();
+    } catch { audio = null; }
+    socket = new WebSocket('ws://' + location.host + '/stream', 'gamecomposer.v1');
+    socket.binaryType = 'arraybuffer';
+    socket.onopen = () => { actionButtons.forEach(b => { b.disabled = false; }); };
+    socket.onmessage = onMessage;
+    socket.onclose = () => {
+      socket = null; sent = new Set(); keys.clear();
+      actionButtons.forEach(b => { b.disabled = true; });
+      startButton.disabled = false;
+      say('Disconnected from the emulator. Press Play to reconnect.');
     };
-    requestAnimationFrame(pollController);
-  } catch (error) { status.textContent = error.message; this.disabled = false; }
-};
+    say('Connecting to the emulator…');
+  };
+
+  requestAnimationFrame(loop);
+})();
 </script></html>
