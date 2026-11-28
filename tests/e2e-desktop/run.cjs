@@ -436,10 +436,12 @@ function summariseShip(rows, ship) {
   const seen = rows.filter((r) => r.count >= ship.minCount && r.maxX - r.minX + 1 <= ship.maxWidth);
   const xs = seen.map((r) => r.minX).sort((a, b) => a - b);
   const tailXs = seen.slice(-10).map((r) => r.minX).sort((a, b) => a - b);
+  const leftmost = seen.find((r) => r.minX === xs[0]);
   return {
     frames: rows.length, framesWithShip: seen.length, medianX: xs.length ? xs[Math.floor(xs.length / 2)] : null,
     tailMedianX: tailXs.length ? tailXs[Math.floor(tailXs.length / 2)] : null,
     minX: xs.length ? xs[0] : null, maxX: xs.length ? xs[xs.length - 1] : null,
+    minXFrame: leftmost?.frame ?? null,
     firstFrame: rows[0]?.frame ?? null, lastFrame: rows[rows.length - 1]?.frame ?? null,
   };
 }
@@ -464,8 +466,14 @@ function stableCropChange(a, b) {
   for (let i = 0; i < before.length; i += 4) {
     if (Math.abs(before[i] - after[i]) > 24 || Math.abs(before[i + 1] - after[i + 1]) > 24 || Math.abs(before[i + 2] - after[i + 2]) > 24) changedPixels++;
   }
+  // The score glyphs are the near-white pixels in this HUD crop; the coloured
+  // transient sprites that cross it are excluded by this count. Modal crops
+  // already suppress sprites that occupy a pixel for less than half a window.
+  const glyphCount = (buf) => { let n = 0; for (let i = 0; i < buf.length; i += 4) if (buf[i] > 240 && buf[i + 1] > 240 && buf[i + 2] > 240) n++; return n; };
+  const beforeGlyphs = glyphCount(before); const afterGlyphs = glyphCount(after);
   return {
     comparable: true, changedPixels, width: a.width, height: a.height,
+    glyphPixels: { before: beforeGlyphs, after: afterGlyphs, delta: afterGlyphs - beforeGlyphs },
     before: { from: a.from, to: a.to, firstFrame: a.firstFrame, lastFrame: a.lastFrame, frameCount: a.frameCount },
     after: { from: b.from, to: b.to, firstFrame: b.firstFrame, lastFrame: b.lastFrame, frameCount: b.frameCount },
   };
@@ -778,6 +786,13 @@ async function sandboxFlow(app, window, profile, dir, container, record) {
     const left = await holdForFrames(page, profile.keys.left, profile.inputHoldFrames, A.port, A, 'dpad.left');
     I.shipAfterLeft = summariseShip(await track(left.at, Date.now()), profile.ship);
     saveRaw(sdir, '23-after-hold-left', await canvasRaw(page), record, 'canvas');
+    // The leftmost compact blob during the hold is the directional-reach
+    // endpoint; persist that exact container-stamped frame as evidence.
+    if (I.shipAfterLeft.minXFrame != null) {
+      const reached = await page.evaluate((n) => window.__gcProbe.frameByNumber(n), I.shipAfterLeft.minXFrame);
+      if (reached?.b64) saveRaw(sdir, '23-left-reached', Buffer.from(reached.b64, 'base64'), record,
+        `container frame ${I.shipAfterLeft.minXFrame} at leftmost ship x=${I.shipAfterLeft.minX}`);
+    }
     await waitForHealthFrame(A.port, startFrame + profile.rightFrameOffset);
     const right = await holdForFrames(page, profile.keys.right, profile.inputHoldFrames, A.port, A, 'dpad.right');
     I.shipAfterRight = summariseShip(await track(right.at, Date.now()), profile.ship);
@@ -946,23 +961,32 @@ function assessSandbox(profile, r, prior) {
     const d = profile.shipMinDisplacement;
     const si = I.shipIdle; const sl = I.shipAfterLeft; const sr = I.shipAfterRight;
     const idleSteady = Boolean(si && si.framesWithShip >= 10 && si.maxX - si.minX <= 1);
-    const leftMoved = Boolean(idleSteady && sl?.tailMedianX !== null && sl?.framesWithShip >= 5 && si.medianX - sl.tailMedianX >= d);
-    const leftNearBoundary = Boolean(sl?.tailMedianX <= profile.leftShipMaxX);
+    // Use the leftmost compact blob reached during the held Left window: the
+    // ship can drift right again before release, so the last-10 median is not
+    // the directional-reach endpoint. The reached frame is saved as evidence.
+    const leftReachedX = sl?.minX ?? null;
+    const leftMoved = Boolean(idleSteady && leftReachedX !== null && sl.framesWithShip >= 5 && si.medianX - leftReachedX >= d);
+    const leftNearBoundary = Boolean(leftReachedX !== null && leftReachedX <= profile.leftShipMaxX);
     // The track window extends past RIGHT-up, so its last-10 median is still
     // sampling the approach. Use the final canvas frame at release instead.
     const rr = I.shipAtRightRelease;
     const rightFinalX = rr?.compact && Number.isInteger(rr.minX) ? rr.minX : null;
-    const directionalDisplacement = Boolean(leftNearBoundary && rightFinalX !== null && rightFinalX - sl.tailMedianX >= d);
-    c4.push(check(`D-pad: held Left reaches x <= ${profile.leftShipMaxX}, then held Right displaces ship >= ${d} px (final frame at RIGHT release, x=${rightFinalX ?? 'n/a'})`,
+    const directionalDisplacement = Boolean(leftNearBoundary && rightFinalX !== null && rightFinalX - leftReachedX >= d);
+    c4.push(check(`D-pad: held Left reaches x <= ${profile.leftShipMaxX}, then held Right displaces ship >= ${d} px (RIGHT release frame x=${rightFinalX ?? 'n/a'})`,
       okOr(sentHas('LEFT') && sentHas('RIGHT') && idleSteady && leftMoved && leftNearBoundary && directionalDisplacement),
-      { sentLeft: sentHas('LEFT'), sentRight: sentHas('RIGHT'), shipIdle: si, shipAfterHoldLeft: sl, shipAfterHoldRight: sr, shipAtRightRelease: rr, rightFinalX,
-        idleSteady, leftMoved, leftNearBoundary, directionalDisplacement,
-        method: 'exact-colour ship blob (#18e2e5, rows 190-230, <= 24 px wide); Left endpoint from the last-10 median, Right endpoint from the final release frame tied to a container-stamped frame by assertion 3; no state injected' }));
-    const scoreWindowsStable = Boolean(I.scoreIdleControl?.comparable && I.scoreIdleControl.before?.frameCount >= profile.scoreMinFrames && I.scoreIdleControl.after?.frameCount >= profile.scoreMinFrames && I.scoreIdleControl.changedPixels === 0);
-    const scoreChangedAfterFire = Boolean(I.scoreAfterA?.comparable && I.scoreAfterA.before?.frameCount >= profile.scoreMinFrames && I.scoreAfterA.after?.frameCount >= profile.scoreMinFrames && I.scoreAfterA.changedPixels > 0);
-    c4.push(check('A (held fire): multi-frame modal score crop is stable across idle windows and changes after A',
+      { sentLeft: sentHas('LEFT'), sentRight: sentHas('RIGHT'), shipIdle: si, shipAfterHoldLeft: sl, shipAfterHoldRight: sr, shipAtRightRelease: rr,
+        leftReachedX, rightFinalX, idleSteady, leftMoved, leftNearBoundary, directionalDisplacement,
+        method: 'exact-colour ship blob (#18e2e5, rows 190-230, <= 24 px wide); Left endpoint = leftmost compact blob in the held window (its stamped frame is saved), Right endpoint = final release frame tied to a stamped frame by assertion 3; no state injected' }));
+    // Transient sprites crossing the HUD can dominate a per-pixel modal, so
+    // judge the stable white score glyphs rather than raw crop pixels.
+    const scoreWindowsStable = Boolean(I.scoreIdleControl?.comparable && I.scoreIdleControl.before?.frameCount >= profile.scoreMinFrames
+      && I.scoreIdleControl.after?.frameCount >= profile.scoreMinFrames && I.scoreIdleControl.glyphPixels?.delta === 0);
+    const scoreChangedAfterFire = Boolean(I.scoreAfterA?.comparable && I.scoreAfterA.before?.frameCount >= profile.scoreMinFrames
+      && I.scoreAfterA.after?.frameCount >= profile.scoreMinFrames && I.scoreAfterA.glyphPixels?.delta !== 0);
+    c4.push(check('A (held fire): multi-frame modal score crop has stable white glyphs across idle windows and a changed glyph count after A',
       okOr(sentHas('A') && scoreWindowsStable && scoreChangedAfterFire),
-      { sentA: sentHas('A'), scoreWindowsStable, scoreChangedAfterFire, scoreIdleControl: I.scoreIdleControl, scoreAfterHoldA: I.scoreAfterA, containerResponse: I.aContainerResponse }));
+      { sentA: sentHas('A'), scoreWindowsStable, scoreChangedAfterFire, scoreIdleControl: I.scoreIdleControl, scoreAfterHoldA: I.scoreAfterA, containerResponse: I.aContainerResponse,
+        method: 'per-pixel modal RGB over 30 stamped frames per window, then count near-white score glyph pixels; coloured transient sprites are excluded from the glyph count' }));
     // Container-side input: `kiri logs` lines "emulator-host: input down|up <BUTTON> frame=<n>"
     // plus /health inputEvents/lastInput before vs after the inputs.
     const logs = `${r.kiriLogsA?.stdout || ''}\n${r.kiriLogsA?.stderr || ''}`;
