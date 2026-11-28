@@ -1,0 +1,106 @@
+{
+  "startedAt": "2026-11-28T07:05:08.907Z",
+  "port": 57811,
+  "base": "http://127.0.0.1:57811",
+  "configBManifest": "examples/nes/evidence-configb/config-b.manifest.yml",
+  "manifestValidationSha256": "b2436f3e60b73fe254ef92ff161b6b8d92cb7c28476a33c558ddb41195210bf7",
+  "committed": {
+    "/": {
+      "repoRelativePath": "examples/nes/image/player.html",
+      "bytes": 3544,
+      "sha256": "757dd3e2d16ea03fff7e31a71dacd11dbcbcddbfce5108997e9b72abe543ee97"
+    },
+    "/rom": {
+      "repoRelativePath": "examples/nes/evidence-real/table_tennis_v1.0.nes",
+      "bytes": 40976,
+      "sha256": "05122457672f95fcf2ee518c3f37e506617725c2d031100b1b1c8b7785068ea3"
+    },
+    "/jsnes.js": {
+      "repoRelativePath": "examples/nes/image/jsnes.min.js",
+      "bytes": 125207,
+      "sha256": "574f7181c68a3e26fd60744a09e9a7b671d1bc5a6a19f191d7362f10cd76578e"
+    },
+    "/license": {
+      "repoRelativePath": "examples/nes/image/JSNES-LICENSE",
+      "bytes": 10758,
+      "sha256": "530136cec696ac1fcdeb792a77472cb273f9f814ad0ed795dccdc95db7423e0a"
+    }
+  },
+  "responses": {
+    "/": {
+      "status": 200,
+      "bytes": 3544,
+      "sha256": "757dd3e2d16ea03fff7e31a71dacd11dbcbcddbfce5108997e9b72abe543ee97",
+      "digestMatchesCommittedBlob": true,
+      "digestMatchesManifestPin": null,
+      "bytesMatchManifestPin": null
+    },
+    "/rom": {
+      "status": 200,
+      "bytes": 40976,
+      "sha256": "05122457672f95fcf2ee518c3f37e506617725c2d031100b1b1c8b7785068ea3",
+      "digestMatchesCommittedBlob": true,
+      "digestMatchesManifestPin": true,
+      "bytesMatchManifestPin": true
+    },
+    "/jsnes.js": {
+      "status": 200,
+      "bytes": 125207,
+      "sha256": "574f7181c68a3e26fd60744a09e9a7b671d1bc5a6a19f191d7362f10cd76578e",
+      "digestMatchesCommittedBlob": true,
+      "digestMatchesManifestPin": true,
+      "bytesMatchManifestPin": true
+    },
+    "/license": {
+      "status": 200,
+      "bytes": 10758,
+      "sha256": "530136cec696ac1fcdeb792a77472cb273f9f814ad0ed795dccdc95db7423e0a",
+      "digestMatchesCommittedBlob": true,
+      "digestMatchesManifestPin": null,
+      "bytesMatchManifestPin": null
+    }
+  },
+  "romMatchesPinnedRealGame": true,
+  "serveCopy": {
+    "tempPath": "<temp>/serve.py",
+    "sha256": "5adfcf59043aa6925cc4c54d6182f3adbe0dce74ada6183fe4546ffb8b4078a6",
+    "originalRepoRelativePath": "examples/nes/image/serve.py",
+    "originalSha256": "6f96b09713208e747e31bddd1021469800cb2e1b03907ba76946c5e0eb9414d1",
+    "changedLine": {
+      "from": "(\"0.0.0.0\",8080)",
+      "to": "(\"0.0.0.0\",57811)"
+    },
+    "onlyPortLiteralChanged": true,
+    "unifiedDiffSanitized": "--- <repo>/examples/nes/image/serve.py\t2026-11-27 22:36:41\n+++ <temp>/serve.py\t2026-11-28 02:05:08\n@@ -49,4 +49,4 @@\n         self.end_headers()\n         self.wfile.write(data)\n \n-ThreadingHTTPServer((\"0.0.0.0\",8080),Player).serve_forever()\n+ThreadingHTTPServer((\"0.0.0.0\",57811),Player).serve_forever()\n",
+    "tempAssetSymlinks": [
+      {
+        "tempName": "<temp>/player.html",
+        "route": "/",
+        "committedRepoRelativePath": "examples/nes/image/player.html",
+        "bytes": 3544,
+        "sha256": "757dd3e2d16ea03fff7e31a71dacd11dbcbcddbfce5108997e9b72abe543ee97"
+      },
+      {
+        "tempName": "<temp>/jsnes.min.js",
+        "route": "/jsnes.js",
+        "committedRepoRelativePath": "examples/nes/image/jsnes.min.js",
+        "bytes": 125207,
+        "sha256": "574f7181c68a3e26fd60744a09e9a7b671d1bc5a6a19f191d7362f10cd76578e"
+      },
+      {
+        "tempName": "<temp>/JSNES-LICENSE",
+        "route": "/license",
+        "committedRepoRelativePath": "examples/nes/image/JSNES-LICENSE",
+        "bytes": 10758,
+        "sha256": "530136cec696ac1fcdeb792a77472cb273f9f814ad0ed795dccdc95db7423e0a"
+      },
+      {
+        "tempName": "<temp>/table_tennis_v1.0.nes",
+        "route": "/rom",
+        "committedRepoRelativePath": "examples/nes/evidence-real/table_tennis_v1.0.nes",
+        "bytes": 40976,
+        "sha256": "05122457672f95fcf2ee518c3f37e506617725c2d031100b1b1c8b7785068ea3"
+      }
+    ]
+  }
+}

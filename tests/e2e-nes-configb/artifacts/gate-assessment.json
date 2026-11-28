@@ -1,0 +1,486 @@
+{
+  "verdict": "PASS",
+  "scope": "macOS host-local only: shipped player.html + committed jsnes.min.js + real pinned game, local project-relative manifest sources, two fresh browser sessions, real held keyboard input, recognisable canvas-only frame change correlated to input.",
+  "gates": {
+    "G1_manifest_local_sources_validated": {
+      "passed": true,
+      "evidence": {
+        "passed": true,
+        "emulator": "examples/nes/image/jsnes.min.js",
+        "game": "examples/nes/evidence-real/table_tennis_v1.0.nes",
+        "hasUrlSource": [
+          false,
+          false
+        ],
+        "romRehash": {
+          "path": "examples/nes/evidence-real/table_tennis_v1.0.nes",
+          "bytes": 40976,
+          "sha256": "05122457672f95fcf2ee518c3f37e506617725c2d031100b1b1c8b7785068ea3",
+          "matchesManifestGamePin": true,
+          "matchesKnownRealGame": true,
+          "method": "independent hashlib.sha256 over full on-disk file bytes"
+        }
+      }
+    },
+    "G2_server_copy_only_port_changed": {
+      "passed": true,
+      "evidence": {
+        "onlyPortLiteralChanged": true,
+        "changedLine": {
+          "from": "(\"0.0.0.0\",8080)",
+          "to": "(\"0.0.0.0\",57811)"
+        },
+        "originalSha256": "6f96b09713208e747e31bddd1021469800cb2e1b03907ba76946c5e0eb9414d1",
+        "tempAssetSymlinks": [
+          {
+            "tempName": "<temp>/player.html",
+            "route": "/",
+            "committedRepoRelativePath": "examples/nes/image/player.html",
+            "bytes": 3544,
+            "sha256": "757dd3e2d16ea03fff7e31a71dacd11dbcbcddbfce5108997e9b72abe543ee97"
+          },
+          {
+            "tempName": "<temp>/jsnes.min.js",
+            "route": "/jsnes.js",
+            "committedRepoRelativePath": "examples/nes/image/jsnes.min.js",
+            "bytes": 125207,
+            "sha256": "574f7181c68a3e26fd60744a09e9a7b671d1bc5a6a19f191d7362f10cd76578e"
+          },
+          {
+            "tempName": "<temp>/JSNES-LICENSE",
+            "route": "/license",
+            "committedRepoRelativePath": "examples/nes/image/JSNES-LICENSE",
+            "bytes": 10758,
+            "sha256": "530136cec696ac1fcdeb792a77472cb273f9f814ad0ed795dccdc95db7423e0a"
+          },
+          {
+            "tempName": "<temp>/table_tennis_v1.0.nes",
+            "route": "/rom",
+            "committedRepoRelativePath": "examples/nes/evidence-real/table_tennis_v1.0.nes",
+            "bytes": 40976,
+            "sha256": "05122457672f95fcf2ee518c3f37e506617725c2d031100b1b1c8b7785068ea3"
+          }
+        ],
+        "unifiedDiffSanitized": "--- <repo>/examples/nes/image/serve.py\t2026-11-27 22:36:41\n+++ <temp>/serve.py\t2026-11-28 02:05:08\n@@ -49,4 +49,4 @@\n         self.end_headers()\n         self.wfile.write(data)\n \n-ThreadingHTTPServer((\"0.0.0.0\",8080),Player).serve_forever()\n+ThreadingHTTPServer((\"0.0.0.0\",57811),Player).serve_forever()\n"
+      }
+    },
+    "G3_http_routes_byte_identical": {
+      "passed": true,
+      "evidence": {
+        "/": {
+          "status": 200,
+          "bytes": 3544,
+          "sha256": "757dd3e2d16ea03fff7e31a71dacd11dbcbcddbfce5108997e9b72abe543ee97",
+          "digestMatchesCommittedBlob": true,
+          "digestMatchesManifestPin": null,
+          "bytesMatchManifestPin": null
+        },
+        "/rom": {
+          "status": 200,
+          "bytes": 40976,
+          "sha256": "05122457672f95fcf2ee518c3f37e506617725c2d031100b1b1c8b7785068ea3",
+          "digestMatchesCommittedBlob": true,
+          "digestMatchesManifestPin": true,
+          "bytesMatchManifestPin": true
+        },
+        "/jsnes.js": {
+          "status": 200,
+          "bytes": 125207,
+          "sha256": "574f7181c68a3e26fd60744a09e9a7b671d1bc5a6a19f191d7362f10cd76578e",
+          "digestMatchesCommittedBlob": true,
+          "digestMatchesManifestPin": true,
+          "bytesMatchManifestPin": true
+        },
+        "/license": {
+          "status": 200,
+          "bytes": 10758,
+          "sha256": "530136cec696ac1fcdeb792a77472cb273f9f814ad0ed795dccdc95db7423e0a",
+          "digestMatchesCommittedBlob": true,
+          "digestMatchesManifestPin": null,
+          "bytesMatchManifestPin": null
+        }
+      }
+    },
+    "G4_two_fresh_sessions_playing": {
+      "passed": true,
+      "evidence": [
+        {
+          "session": 1,
+          "canvas": {
+            "intrinsicWidth": 256,
+            "intrinsicHeight": 240,
+            "cssWidth": 480,
+            "cssHeight": 450,
+            "controllerButtons": {
+              "A": 0,
+              "B": 1,
+              "SELECT": 2,
+              "START": 3,
+              "UP": 4,
+              "DOWN": 5,
+              "LEFT": 6,
+              "RIGHT": 7
+            }
+          },
+          "status": "Playing \u00b7 connect a controller or use the keyboard",
+          "storage": "fresh browser.newContext(), no storageState supplied"
+        },
+        {
+          "session": 2,
+          "canvas": {
+            "intrinsicWidth": 256,
+            "intrinsicHeight": 240,
+            "cssWidth": 480,
+            "cssHeight": 450,
+            "controllerButtons": {
+              "A": 0,
+              "B": 1,
+              "SELECT": 2,
+              "START": 3,
+              "UP": 4,
+              "DOWN": 5,
+              "LEFT": 6,
+              "RIGHT": 7
+            }
+          },
+          "status": "Playing \u00b7 connect a controller or use the keyboard",
+          "storage": "fresh browser.newContext(), no storageState supplied"
+        }
+      ]
+    },
+    "G5_zero_runtime_errors": {
+      "passed": true,
+      "evidence": [
+        {
+          "pageErrors": 0,
+          "consoleErrors": 0,
+          "httpGe400": 0,
+          "failedRequests": 0,
+          "crashes": 0
+        },
+        {
+          "pageErrors": 0,
+          "consoleErrors": 0,
+          "httpGe400": 0,
+          "failedRequests": 0,
+          "crashes": 0
+        }
+      ]
+    },
+    "G6_real_held_input_reached_jsnes": {
+      "passed": true,
+      "evidence": [
+        {
+          "session": 1,
+          "keys": {
+            "Enter": {
+              "keydown": true,
+              "keyup": true,
+              "buttonDown": true,
+              "buttonUp": true,
+              "heldMs": 762
+            },
+            "x": {
+              "keydown": true,
+              "keyup": true,
+              "buttonDown": true,
+              "buttonUp": true,
+              "heldMs": 1073
+            },
+            "ArrowDown": {
+              "keydown": true,
+              "keyup": true,
+              "buttonDown": true,
+              "buttonUp": true,
+              "heldMs": 1063
+            },
+            "ArrowUp": {
+              "keydown": true,
+              "keyup": true,
+              "buttonDown": true,
+              "buttonUp": true,
+              "heldMs": 806
+            }
+          }
+        },
+        {
+          "session": 2,
+          "keys": {
+            "Enter": {
+              "keydown": true,
+              "keyup": true,
+              "buttonDown": true,
+              "buttonUp": true,
+              "heldMs": 764
+            },
+            "x": {
+              "keydown": true,
+              "keyup": true,
+              "buttonDown": true,
+              "buttonUp": true,
+              "heldMs": 987
+            },
+            "ArrowDown": {
+              "keydown": true,
+              "keyup": true,
+              "buttonDown": true,
+              "buttonUp": true,
+              "heldMs": 1009
+            },
+            "ArrowUp": {
+              "keydown": true,
+              "keyup": true,
+              "buttonDown": true,
+              "buttonUp": true,
+              "heldMs": 743
+            }
+          }
+        }
+      ]
+    },
+    "G7_recognisable_input_correlated_canvas_change": {
+      "passed": true,
+      "evidence": [
+        {
+          "session": 1,
+          "dimensions": [
+            [
+              256,
+              240
+            ]
+          ],
+          "all256x240": true,
+          "minExactColors": 4,
+          "allFramesSingleFill": false,
+          "identicalTitleFrames": true,
+          "distinctRawCanvasDigests": 7,
+          "enterTransition": [
+            {
+              "changedPixels": 12168,
+              "totalPixels": 61440,
+              "changedFraction": 0.198047,
+              "diffBoundingBox": [
+                8,
+                8,
+                248,
+                232
+              ],
+              "diffBoundingBoxArea": 53760,
+              "from": "title-idle-340",
+              "to": "enter-down-510",
+              "inputWindow": true
+            }
+          ],
+          "motionDiffs": [
+            {
+              "changedPixels": 88,
+              "totalPixels": 61440,
+              "changedFraction": 0.001432,
+              "diffBoundingBox": [
+                124,
+                117,
+                162,
+                140
+              ],
+              "diffBoundingBoxArea": 874,
+              "from": "after-enter-1360",
+              "to": "x-down-1530",
+              "inputWindow": true
+            },
+            {
+              "changedPixels": 88,
+              "totalPixels": 61440,
+              "changedFraction": 0.001432,
+              "diffBoundingBox": [
+                154,
+                132,
+                194,
+                156
+              ],
+              "diffBoundingBoxArea": 960,
+              "from": "x-down-1530",
+              "to": "x-held-1700",
+              "inputWindow": false
+            },
+            {
+              "changedPixels": 88,
+              "totalPixels": 61440,
+              "changedFraction": 0.001432,
+              "diffBoundingBox": [
+                186,
+                148,
+                226,
+                172
+              ],
+              "diffBoundingBoxArea": 960,
+              "from": "x-held-1700",
+              "to": "x-held-1870",
+              "inputWindow": false
+            },
+            {
+              "changedPixels": 113,
+              "totalPixels": 61440,
+              "changedFraction": 0.001839,
+              "diffBoundingBox": [
+                112,
+                16,
+                248,
+                184
+              ],
+              "diffBoundingBoxArea": 22848,
+              "from": "x-held-1870",
+              "to": "x-held-2040",
+              "inputWindow": false
+            },
+            {
+              "changedPixels": 80,
+              "totalPixels": 61440,
+              "changedFraction": 0.001302,
+              "diffBoundingBox": [
+                124,
+                117,
+                248,
+                184
+              ],
+              "diffBoundingBoxArea": 8308,
+              "from": "arrowdown-down-2890",
+              "to": "arrowdown-held-3060",
+              "inputWindow": false
+            }
+          ],
+          "allRawShaMatch": true,
+          "allElementShaMatch": true,
+          "passed": true
+        },
+        {
+          "session": 2,
+          "dimensions": [
+            [
+              256,
+              240
+            ]
+          ],
+          "all256x240": true,
+          "minExactColors": 4,
+          "allFramesSingleFill": false,
+          "identicalTitleFrames": true,
+          "distinctRawCanvasDigests": 8,
+          "enterTransition": [
+            {
+              "changedPixels": 12168,
+              "totalPixels": 61440,
+              "changedFraction": 0.198047,
+              "diffBoundingBox": [
+                8,
+                8,
+                248,
+                232
+              ],
+              "diffBoundingBoxArea": 53760,
+              "from": "title-idle-340",
+              "to": "enter-down-510",
+              "inputWindow": true
+            }
+          ],
+          "motionDiffs": [
+            {
+              "changedPixels": 88,
+              "totalPixels": 61440,
+              "changedFraction": 0.001432,
+              "diffBoundingBox": [
+                124,
+                117,
+                158,
+                138
+              ],
+              "diffBoundingBoxArea": 714,
+              "from": "after-enter-1360",
+              "to": "x-down-1530",
+              "inputWindow": true
+            },
+            {
+              "changedPixels": 88,
+              "totalPixels": 61440,
+              "changedFraction": 0.001432,
+              "diffBoundingBox": [
+                150,
+                130,
+                188,
+                153
+              ],
+              "diffBoundingBoxArea": 874,
+              "from": "x-down-1530",
+              "to": "x-held-1700",
+              "inputWindow": false
+            },
+            {
+              "changedPixels": 88,
+              "totalPixels": 61440,
+              "changedFraction": 0.001432,
+              "diffBoundingBox": [
+                180,
+                145,
+                218,
+                168
+              ],
+              "diffBoundingBoxArea": 874,
+              "from": "x-held-1700",
+              "to": "x-held-1870",
+              "inputWindow": false
+            },
+            {
+              "changedPixels": 88,
+              "totalPixels": 61440,
+              "changedFraction": 0.001432,
+              "diffBoundingBox": [
+                210,
+                160,
+                248,
+                183
+              ],
+              "diffBoundingBoxArea": 874,
+              "from": "x-held-1870",
+              "to": "x-held-2040",
+              "inputWindow": false
+            },
+            {
+              "changedPixels": 71,
+              "totalPixels": 61440,
+              "changedFraction": 0.001156,
+              "diffBoundingBox": [
+                112,
+                16,
+                248,
+                184
+              ],
+              "diffBoundingBoxArea": 22848,
+              "from": "x-held-2040",
+              "to": "x-up-2210",
+              "inputWindow": true
+            },
+            {
+              "changedPixels": 80,
+              "totalPixels": 61440,
+              "changedFraction": 0.001302,
+              "diffBoundingBox": [
+                124,
+                117,
+                248,
+                184
+              ],
+              "diffBoundingBoxArea": 8308,
+              "from": "arrowdown-held-3060",
+              "to": "arrowdown-held-3230",
+              "inputWindow": false
+            }
+          ],
+          "allRawShaMatch": true,
+          "allElementShaMatch": true,
+          "passed": true
+        }
+      ]
+    }
+  },
+  "failedGates": [],
+  "analysisSha256": "f23494b700e5bf579aa654a1ce40edf930f3a4a8cdc4e4245ed3433599cf8e1d"
+}
