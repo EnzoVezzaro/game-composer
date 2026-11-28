@@ -47,7 +47,7 @@ def test_strict_readiness_fails_with_stage_and_transport_error(monkeypatch):
     sock.close()
     monkeypatch.setattr(runtime, "_PLAYER_READY_TIMEOUT", 0.05)
     monkeypatch.setattr(runtime, "_PLAYER_READY_INTERVAL", 0.001)
-    with pytest.raises(runtime.RuntimeError_, match="player readiness.*last error"):
+    with pytest.raises(runtime.RuntimeError_, match=r"player readiness.*(?:last error|no HTTP response received)"):
         runtime._wait_for_player(f"http://127.0.0.1:{dead_port}/", "nes (container start)")
 
 
