@@ -1,0 +1,176 @@
+{
+  "runId": "g3-20261128T045431.347Z",
+  "startedAt": "2026-11-28T04:54:31.347Z",
+  "timezone": "America/New_York",
+  "repositoryRevision": "c99b4ded6a576f52e54f7d8ee850892add1bfb13",
+  "cli": {
+    "command": "/tmp/gc2-g3-venv/bin/gamecompose --no-open up nes",
+    "exitCode": 0,
+    "stdoutAndStderr": "nes: running http://127.0.0.1:50661/",
+    "outcome": "CLI returned service state",
+    "source": "CLI invocation completed earlier in this task; returned running, so this was an existing container rather than a fresh launch"
+  },
+  "service": {
+    "url": "http://127.0.0.1:50661/",
+    "endpoint": "/",
+    "playerHtmlServed": true,
+    "playableCanvasAvailable": false,
+    "kiriContainer": {
+      "id": "5ab55d524124fbb19198a387779c88a0ee0979b35533cdc4dc2eebc4417061ae",
+      "name": "gc-da3372f8c341-nes",
+      "createdAt": "2026-11-27 22:38:00 -0500 EST",
+      "status": "Up 1 hours",
+      "ports": "127.0.0.1:50661->8080/tcp",
+      "observedAt": "2026-11-28T04:54:31.347Z"
+    }
+  },
+  "controlPlane": {
+    "playerHttpStatus": 200,
+    "playerContentType": "text/html",
+    "playerHtmlSha256": "757dd3e2d16ea03fff7e31a71dacd11dbcbcddbfce5108997e9b72abe543ee97",
+    "playerTitle": "8-Bit Table Tennis",
+    "statusEndpoint": {
+      "path": "/status",
+      "httpStatus": 404,
+      "available": false
+    },
+    "initialCheckpointEndpoint": {
+      "method": "GET",
+      "path": "/checkpoint",
+      "outcome": "timeout",
+      "timeoutMs": 3000,
+      "error": "The operation was aborted due to timeout"
+    },
+    "streamEndpoints": {
+      "/rom": {
+        "outcome": "timeout",
+        "timeoutMs": 3000,
+        "error": "The operation was aborted due to timeout"
+      },
+      "/jsnes.js": {
+        "outcome": "timeout",
+        "timeoutMs": 3000,
+        "error": "The operation was aborted due to timeout"
+      }
+    }
+  },
+  "browser": {
+    "name": "Playwright Chromium",
+    "version": "159.0.8154.6",
+    "headless": false,
+    "mode": "visible desktop browser window"
+  },
+  "sessions": [
+    {
+      "id": 1,
+      "openedAt": "2026-11-28T04:54:41.071Z",
+      "url": "http://127.0.0.1:50661/",
+      "navigation": {
+        "httpStatus": 200,
+        "observedAt": "2026-11-28T04:54:41.100Z"
+      },
+      "page": {
+        "title": "8-Bit Table Tennis · Game Composer",
+        "heading": "8-Bit Table Tennis",
+        "buttons": [
+          {
+            "text": "Play",
+            "disabled": false
+          },
+          {
+            "text": "Save",
+            "disabled": true
+          },
+          {
+            "text": "Load save",
+            "disabled": true
+          }
+        ],
+        "status": "",
+        "canvases": 0
+      },
+      "statusAfterPlayClick": "",
+      "input": {
+        "control": "Up arrow (NES Up)",
+        "downAt": "2026-11-28T04:54:42.010Z",
+        "upAt": "2026-11-28T04:54:42.414Z",
+        "delivery": "visible browser keyboard, held 400ms"
+      },
+      "frames": {
+        "before": {
+          "path": "tests/e2e/artifacts/session-1-before.png",
+          "capturedAt": "2026-11-28T04:54:41.956Z",
+          "sha256": "6e3536d55c25b5e7d33e709543f254c5a46d86bd7edc9037c54278b01d744812"
+        },
+        "after": {
+          "path": "tests/e2e/artifacts/session-1-after.png",
+          "capturedAt": "2026-11-28T04:54:42.414Z",
+          "sha256": "7eb89e91db4a5d88b031bd7b3add675f9595047f1cce5640e8ac929ade18f3da"
+        },
+        "captureKind": "browser viewport page screenshots; these are not emulator display frames",
+        "canvas": null
+      },
+      "browserErrors": [],
+      "failedRequests": [],
+      "displayChange": "NOT OBSERVED: no usable emulator canvas",
+      "closedAt": "2026-11-28T04:54:42.495Z"
+    },
+    {
+      "id": 2,
+      "openedAt": "2026-11-28T04:54:42.696Z",
+      "url": "http://127.0.0.1:50661/",
+      "navigation": {
+        "httpStatus": 200,
+        "observedAt": "2026-11-28T04:54:42.717Z"
+      },
+      "page": {
+        "title": "8-Bit Table Tennis · Game Composer",
+        "heading": "8-Bit Table Tennis",
+        "buttons": [
+          {
+            "text": "Play",
+            "disabled": false
+          },
+          {
+            "text": "Save",
+            "disabled": true
+          },
+          {
+            "text": "Load save",
+            "disabled": true
+          }
+        ],
+        "status": "",
+        "canvases": 0
+      },
+      "statusAfterPlayClick": "",
+      "input": {
+        "control": "Up arrow (NES Up)",
+        "downAt": "2026-11-28T04:54:43.657Z",
+        "upAt": "2026-11-28T04:54:44.061Z",
+        "delivery": "visible browser keyboard, held 400ms"
+      },
+      "frames": {
+        "before": {
+          "path": "tests/e2e/artifacts/session-2-before.png",
+          "capturedAt": "2026-11-28T04:54:43.591Z",
+          "sha256": "6e3536d55c25b5e7d33e709543f254c5a46d86bd7edc9037c54278b01d744812"
+        },
+        "after": {
+          "path": "tests/e2e/artifacts/session-2-after.png",
+          "capturedAt": "2026-11-28T04:54:44.061Z",
+          "sha256": "7eb89e91db4a5d88b031bd7b3add675f9595047f1cce5640e8ac929ade18f3da"
+        },
+        "captureKind": "browser viewport page screenshots; these are not emulator display frames",
+        "canvas": null
+      },
+      "browserErrors": [],
+      "failedRequests": [],
+      "displayChange": "NOT OBSERVED: no usable emulator canvas",
+      "closedAt": "2026-11-28T04:54:44.101Z"
+    }
+  ],
+  "playableStreamOutcome": "INCONCLUSIVE — player did not produce a usable emulator canvas after the visible browser input",
+  "status": "INCONCLUSIVE",
+  "finishedAt": "2026-11-28T04:54:44.220Z"
+}

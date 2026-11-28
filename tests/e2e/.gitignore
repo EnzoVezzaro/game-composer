@@ -1,1 +1,6 @@
-artifacts/
+artifacts/*
+!artifacts/report.json
+!artifacts/session-1-before.png
+!artifacts/session-1-after.png
+!artifacts/session-2-before.png
+!artifacts/session-2-after.png
