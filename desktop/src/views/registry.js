@@ -21,21 +21,30 @@
     return `<div class="registry-controls" role="group" aria-label="${esc(t('registry.filters'))}">${kinds}${cons}<input type="search" data-query placeholder="${esc(t('registry.search'))}" aria-label="${esc(t('registry.search'))}"></div>`;
   }
 
-  function cards(entries, t = k => k) {
+  // `coverFor(entry)` may return an image URL (the shell passes a local
+  // procedural pixel cover); without it the card has no cover band.
+  const cover = (e, t, coverFor) => {
+    const src = typeof coverFor === 'function' ? coverFor(e) : '';
+    if (!src) return '';
+    return `<div class="cover"><img src="${esc(src)}" alt="" aria-hidden="true">${e.kind ? `<span class="kind-tag">${esc(t(`kindOne.${e.kind}`))}</span>` : ''}</div>`;
+  };
+
+  function cards(entries, t = k => k, coverFor = null) {
     const list = entries || [];
     if (!list.length) return `<p data-empty="registry">${esc(t('empty.registry'))}</p>`;
     return list.map(e => `<article data-kind="${esc(e.kind)}" data-id="${esc(e.id)}">
-  <h2>${esc(e.name)}</h2>
+  ${cover(e, t, coverFor)}<h2>${esc(e.name)}</h2>
   <p>${esc(e.publisher || '')} · ${esc(e.version || '')} · ${esc(e.license || '')}</p>
   <p class="registry-badges">${e.verified ? `<span class="pill" data-verified>${esc(t('registry.verified'))}</span>` : ''}${e.kind ? `<span class="pill">${esc(t(`kind.${e.kind}`))}</span>` : ''}</p>
   <button type="button" data-action="detail" data-id="${esc(e.id)}">${esc(t('registry.details'))}</button>
 </article>`).join('');
   }
 
-  function detail(entry, t = k => k) {
+  function detail(entry, t = k => k, coverFor = null) {
     const e = entry || {};
     return `<article class="registry-detail">
-  <h1>${esc(e.name)}</h1>
+  ${cover(e, t, coverFor)}
+  <h2>${esc(e.name)}</h2>
   <p>${esc(e.description || '')}</p>
   <p>${esc(e.publisher || '')} · ${esc(t('registry.version'))} ${esc(e.version || '')} · ${esc(e.license || '')}</p>
   ${e.verified ? `<p data-verified>${esc(t('registry.verified'))}</p>` : ''}

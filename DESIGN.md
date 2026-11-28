@@ -1,215 +1,147 @@
-# Design — Kitty desktop app redesign
+# Design — Kitty voxel studio (v6, shipped)
 
 <!-- impeccable:design-schema 1 -->
 
-Product truth, routes, terminology and the existing Kitty cat logo asset are governed by
-[PRODUCT.md](PRODUCT.md). This document records the visual direction only. There is no marketing
-or landing page: the system below is applied inside the existing Electron app, across all seven
-destinations (Project, Sandboxes, Registry, Consoles, Games, Controllers, Settings) and the wizard
-state.
+Product truth, routes, IPC and Kiri rules are governed by `PRODUCT.md`, `README.md` and
+`docs/UX-ARCHITECTURE.md`. This file describes the visual system that ships in `desktop/src/`
+after the v6 rebuild. It replaces the graphite "studio console" system of phases 3–5 (dark
+default, 0–2px radius, no pixel fonts), which the owner overruled.
 
-## Mode
+## Binding references
 
-**Operate.** Both audiences — creators publishing console sandboxes and developers debugging
-manifests, ports and instances — use these screens at a desk, often with real Kiri state beside
-them. Scanability, real data, state clarity and native Electron expectations still outrank
-expression. The owner's later instruction replaced the earlier editorial/brutalist brief with a
-gaming-product brief; legibility and keyboard accessibility still bind.
+| Reference | Role |
+| --- | --- |
+| `desktop/assets/brand/kitti_screen.png` | Layout and style direction for **every** view: warm light ground, thin-bordered rail, lime active pill, chunky pixel headings, rounded lime-bordered cards, voxel floating island, onboarding card. |
+| `desktop/assets/brand/kitty_logo.png` | **The** logo. The tuxedo pixel cat with lime headphones is the only cat in the app. The orange cat in `kitti_screen.png` is a placeholder and is never used. |
 
-## Before state (evidence)
+Placeholder content in the reference ("My Awesome Game", "2 days ago", "2 Projects", the template
+names and covers) is never shipped: every value comes from real state or an honest empty state.
 
-Real-app captures under `desktop/docs/screenshots/174/` and `175/` document the structural defect
-the first pass fixed: shell and view tokens shared names with different values, so headings
-rendered dark-on-dark under system-light appearance while cards flipped white.
+Side-by-side evidence: `desktop/docs/screenshots/redesign/v6-compare/studio-home-vs-reference.png`.
 
-The first redesign pass is committed at `7dcb0c8`; its frames are kept under
-`desktop/docs/screenshots/redesign/` as historical evidence. Several of those frames were captured
-mid-transition or after a stale route click, so they are not proof of any final direction. A second
-set (`v2-*`) proved the editorial/cream direction and its rail/layout fixes; it is superseded by
-the owner's redirect. A `v3-*` set proved the first gaming pass, which the owner said still only
-changed colours. The current proof is the `v4-*` set: the app was structurally rebuilt — lime
-window bezel, square console rail with framed keys, 64px display headings with a lime rule,
-catalog-derived marketplace stat strip and category chips, storefront card covers and chunky
-dashboard panels — and captured with visible-heading and active-route assertions, with animations
-suppressed in the capture harness only. See `desktop/docs/screenshots/redesign/README.md`.
+## Brand
 
-## Superseded brief (2026-11-28, first reading)
+- All cat imagery is cut from `kitty_logo.png` by `desktop/scripts/build-brand-assets.cjs`
+  (ImageMagick): flat logo ground removed by corner flood fill, original colours kept.
+  - `assets/brand/logo/kitty-cat.png` — cat on its console with gamepad and blocks: rail mark.
+  - `assets/brand/logo/kitty-head.png` — head with headphones: top-bar icon.
+  - `assets/brand/logo/kitty-peek.png` — head and paws: onboarding card, Worlds empty state.
+  - `assets/brand/logo/kitty-lockup.png` — full lockup (cat, KITTY, THE GAME COMPOSER): Settings › About.
+  - `assets/brand/png/icon-*.png`, `app-icon.icns` — logo cat on the logo's own ground
+    (`#100b18`); 16/32px use the head crop.
+- The vector marks (`mark-*.svg`, `lockup-*.svg`, `app-icon.svg`) are pixel redraws kept only for
+  SVG-only contexts; no view references them. Tray icons stay monochrome template silhouettes
+  because macOS requires template images.
 
-The owner first named Bun, Convex and Analogue landing pages. They were inspected and mapped:
-Bun gave heavy display type, a hot single accent, a dark install box and benchmark-style proof;
-Convex gave a warm cream/espresso/ember identity, hard stripes and letterspaced eyebrows; Analogue
-gave one object per screen, a grey studio stage and almost no chrome. That system was implemented
-and captured (`v2-*`). It is recorded here for provenance but is **not** the final direction: the
-owner then said they wanted "something more like" the six gaming shots below, especially for the
-marketplace / registry. Where the two briefs conflict, the gaming brief wins.
+## Colour
 
-## Final references inspected (2026-11-28, owner redirect)
+Light is the primary grade (`:root`); dark is derived from the same roles
+(`[data-theme=dark]`, and `[data-theme=system]` under `prefers-color-scheme: dark`). Every grade
+defines the whole set in `desktop/src/styles/tokens.css`. Lime is the logo's lime (sampled
+`#b7e92a` → `#b8ec2c`) and is the only filled action colour.
 
-Dribbble blocks automated page reads with an AWS WAF challenge. Each shot's text and palette were
-read through the public `r.jina.ai` mirror and each shot's main image was downloaded from
-`cdn.dribbble.com` and inspected directly. No image or copy from a reference was copied into the
-app; the app still has no new brand asset and no invented product fact.
+| Role | Light | Dark | Use |
+| --- | --- | --- | --- |
+| `--ground` | `#f5f4ec` | `#15161a` | window and workspace |
+| `--rail` | `#f0efe5` | `#191a1f` | rail, table heads |
+| `--surface` | `#fcfbf6` | `#1e2025` | cards, panels |
+| `--raised` | `#ebeade` | `#282a31` | chips, tabs, hover |
+| `--line` | `#d9d8ca` | `#363941` | 1px borders, hairlines |
+| `--line-strong` | `#23251d` | `#0b0c0e` | primary-button border, rail accent |
+| `--ink` | `#1a1b16` | `#f1f2ea` | text |
+| `--muted` | `#595b51` | `#a9ad9f` | secondary text |
+| `--lime` | `#b8ec2c` | `#b8ec2c` | primary button, active rail pill, current stage, total count |
+| `--lime-line` | `#a4d936` | `#86b02a` | quick-start / tour / selected card borders |
+| `--lime-soft` | `#edf8cc` | `#28331a` | selected row, running pill, drop zone |
+| `--focus` | `#3f5600` | `#b8ec2c` | 2px focus ring |
+| `--ok` / `--info` / `--warn` / `--danger` | `#2f6b12` / `#175f75` / `#855400` / `#b3261e` | `#a8e06a` / `#7fd1ea` / `#f4c867` / `#ff8a80` | running / starting / warning / error |
+| `--terminal-bg` / `--terminal-ink` | `#1d1b29` / `#eef0e6` | `#111017` / `#eef0e6` | manifests, logs, commands (dark in both grades) |
 
-### 27677450 — Gaming SaaS Web UI Design → dark console field + acid lime
+Measured WCAG ratios (v6): light ink/ground 15.70, muted/ground 6.26, muted/raised 5.71,
+on-lime/lime 12.43, focus/ground 7.49, ok/surface 6.27, info/surface 6.92, danger/danger-soft 5.58,
+warn/raised 5.32, terminal 14.70. Dark ink/ground 16.04, muted/ground 7.89, muted/raised 6.25,
+on-lime/lime 12.43, focus/ground 12.98, ok 10.50, info 9.48, danger 6.54, warn 9.08. State is also
+carried by label and a square dot, never by colour alone.
 
-The shot describes a dark gaming platform with "bold typography, data visualization, dark themes,
-vibrant accents"; its palette includes `#050802`, `#BCE234`, `#EEFBB0`, `#335403`. The image shows
-a near-black surface, very large white display type, pill navigation, lime filled CTA and lime
-feature cards around a 3D console object.
+## Type
 
-Adopted:
-- Near-black `#050802` dark grade and pastel light grade; acid lime `#bce234` as the **only filled
-  action** colour. Secondary controls are framed keys, not tonal greys.
-- Display type at weight 900, −0.045em tracking, 0.92 leading, uppercase; small mono step labels.
-- Real numbers (sandbox counts, ports, resources) are the proof, set large and tabular like the
-  shot's analytics cards.
-- Why: the owner wants this to feel like a gaming product, and this is the closest dark SaaS
-  language that still carries dense developer state.
+All faces are local `.woff2` under `desktop/src/assets/fonts/` with OFL texts and
+`LICENSES.md`; no remote font request.
 
-Not adopted: 3D renders, neon gradients and glassmorphism — no such asset is in scope and they
-would obscure Kiri data.
+| Token | Face | Use |
+| --- | --- | --- |
+| `--display` | Pixelify Sans 700 (500) | page titles ("Studio home"), card/tour headings, empty-state titles |
+| `--caps` | Silkscreen 700/400 | rail group labels, section labels with hairline ("QUICK START"), table heads, stepper numbers |
+| `--mono` | JetBrains Mono 400/500 | ledes and intro copy, paths, ids, ports, logs, manifests |
+| `--ui` | Source Sans 3 400/500/600 | card text, buttons, form labels, body |
 
-### 27898498 — CTRL+C: Gaming Desktop-OS Brand Identity → terminal frames + pixel steps
+Page title 44–66px (Studio) / 40–58px (other views); section label 17px caps with a 1px hairline
+filling the row; card title 16–18px; body 15px; mono meta 12–13px.
 
-The shot's own description: pixel art, glitch art, a retro computer palette and "UI elements"
-built from terminal windows, copy/paste dialogs and blocky green type.
+## Layout and components
 
-Adopted:
-- A hard terminal frame for the runtime install command, manifest preview and log tail: fixed dark
-  field, lime mono text, square corners, no glass.
-- Eyebrow labels and wizard steps in mono, uppercase, letterspaced, like the shot's menu chrome.
-- Why: the app's own manifest/command data is literally terminal text, so this reference gives it a
-  native visual home without changing any string.
+- **Shell**: 200px rail (184px ≤1180px; bottom bar ≤700px) + 58px top bar + scrolling workspace,
+  content max 1180px.
+- **Rail**: logo cat on top; caps groups STUDIO (Studio, Worlds + live count badge) and FIND
+  (Discover, Library); Settings pinned at the bottom behind a hairline. Active item = lime pill,
+  dark text, 5px dark accent bar at the rail edge. Arrow/Home/End move focus.
+- **Top bar**: cat head + `Kitty / <route>` breadcrumb, the open project name as a muted crumb
+  (hidden when none), and two outlined pills: Kiri (last listing result: unknown / ready · N /
+  unavailable) and Python (version + interpreter source; activates a re-check).
+- **Buttons**: primary = lime fill, 1.5–2px dark border, 10–12px radius, icon + label; secondary =
+  surface with line border; danger text; ghost for "Skip tour". Icons are local SVG masks
+  (`.icon-*` in `styles.css`) that inherit `currentColor`.
+- **Status chips** (Studio): rounded 12px pills with icons — Runtime (Python check), Registry
+  (`registry.catalog` state: online / offline (cached) / unavailable), Projects (open count).
+  Mapping lives in `desktop/src/studio-status.js`.
+- **Quick-start cards**: 2px lime border, 16px radius, isometric pixel illustration (grass block,
+  gamepad, bookshelf from `pixel-art.js`), title, one line, arrow; lift 2px on hover.
+- **Recent projects**: thumbnail (procedural cover), name, "Opened <relative time>" from the time
+  this session opened or restored it, lime "Open" pill, kebab menu (Open worlds / Edit manifest /
+  Close project; Escape and outside click close it).
+- **Featured templates / catalog / library cards**: procedural 64×32 pixel cover seeded by the
+  entry id (`pixel-art.js#coverSvg`, data-URI SVG), kind tag top-right (Template / Game / Console /
+  Controller), title, subtitle, arrow or Preview. Covers make no claim about the entry.
+- **Onboarding tour** (`desktop/src/tour.js` + `shell.js`): card bottom-right on Studio home with
+  the peeking logo cat, title, body, `01 / 05` counter with dots, "Skip tour" + lime "Next" (last
+  step "Done"). Steps highlight the rail, Discover, Worlds and Create a sandbox. ←/→ step, Escape
+  skips. Completion is stored in `localStorage` (`kitty.tour.v1`); Settings › About offers "Show
+  the tour again".
+- **Worlds**: stage panel (voxel state cubes on a theme-coloured ground, counts, legend), lime
+  total chip + status chips, table in a rounded frame, sticky detail with declared/measured facts,
+  dark log terminal.
+- **Create**: three-stage stepper (current = lime, complete = lime border), two-column body
+  (form | read-only manifest), actions Cancel / Back / Continue → Create.
+- **Settings**: grouped nav (lime current), form rows with hairlines, About shows the logo lockup.
+- **States**: skeleton cards while the registry loads; dashed empty blocks with one next step;
+  error panels with title, next step, mono detail and Retry; runtime banner with copyable command.
 
-Not adopted: the skull mascot and glitch animation — the Kitty cat is the binding mark and motion
-stays limited to hover/press.
+## Voxel hero
 
-### 22049166 — Pixel Gaming Dashboard Design → framed panels + icon rail
+`desktop/src/scenes/voxel-island.js` builds a deterministic floating island (grass plateau over
+dirt and stone, trees, a retro computer whose screen shows the Kitty cat face, a tuxedo cat,
+crates, ladders, clouds, floating sparks) as instanced Three.js cubes (`three@0.158.0`, local
+`src/assets/vendor/three.min.js`). It carries no product state. One slow float and cloud drift run
+only when visible, the document is visible and motion is allowed; `prefers-reduced-motion` or the
+`appearance.reducedMotion` setting renders one still frame. Without WebGL the committed still
+`assets/brand/pixel/island.png` (rendered from the same scene by
+`scripts/render-island-still.cjs`) is shown.
 
-The shot shows a yellow outer frame, mint inner frame, square icon rail, heavy black outlines and
-pixel-art icons around a central live object.
+## Motion
 
-Adopted:
-- Square 0px-radius panels with 1px strong borders, a left rail of square buttons, and a mint
-  studio tile behind the unchanged cat mark.
-- Chunky, unmistakable borders on the registry product cards instead of hairline-only rows.
-- Why: it translates "gaming desktop" into plain HTML/CSS without needing pixel-art assets.
+Tokens in `styles/motion.css`, published to `:root` from `motion.js` via CSSOM: feedback 120ms,
+state 180ms, panel 220ms, press 90ms. Only colour, opacity and transform animate. Reduced motion
+zeroes all durations and stops the island and the starting-state blink.
 
-Not adopted: the game screenshot stage and chat panel — those are not product facts here.
+## Accessibility
 
-### 27662852 — Pixel Art Gaming Website → pastel light grade + product-card covers
+Skip link first; route headings receive focus on navigation (no ring for programmatic focus);
+visible 2px focus ring elsewhere; rail, cards, kebab menu and tour are keyboard operable; live
+regions unchanged; EN/ES for all v6 copy (static markup via `data-i18n`, applied by the shell).
 
-The shot shows a pale yellow/green field, white rounded product cards, large black type, pixel-art
-covers and pill category tags. Palette includes `#F5F7FD`, `#A5CBC0`, `#F7E09D`, `#EBC35A`.
+## Verification (v6)
 
-Adopted:
-- The explicit light grade is the pixel-pastel `#f5f7fd` ground with `#a5cbc0` stage, not the old
-  cream field. Dark ink `#010101`, muted `#41444b`.
-- Registry cards get a large flat "cover" band whose text is the real catalog `kind` (`template`,
-  `console`, `game`, `controller`), coloured lime / mint / ash / surface. No artwork is invented.
-- Why: this is the marketplace language the owner pointed at, and it keeps the light theme legible
-  at 9:1 or better.
-
-Not adopted: Pokémon art, prices and sale labels — Kitty has no such catalog data.
-
-### 27299177 — Undertale Inspired Pixel Art Dating App → pixel-red signal
-
-The shot uses a black field, blocky white display type, pixel hearts and `#BC1018` red accents
-with tiny white mono copy.
-
-Adopted:
-- Pixel red `#bc1018` (light grade) / `#ff5a5f` (dark grade) as the single hot signal: section-label
-  square, current wizard step, drop-target drag outline, danger actions, error accents.
-- Why: it gives a second identity colour with real contrast (6.08:1 light, 6.6:1 dark) without
-  competing with the lime action.
-
-Not adopted: hearts, character cards and violet scene glow — those are someone else's product.
-
-### 27579317 — Nebula Vault → marketplace grid, search, category control
-
-The shot shows a dark storefront with a bold promotional banner, featured product grid, category
-navigation, search field and outlined "Add to Cart" buttons on cards.
-
-Adopted:
-- Registry is a grid of framed product cards with a search input and a kind filter control at the
-  top; each card has one clear Preview action. The cards use the catalog's own name, kind,
-  publisher, version and license fields.
-- Why: this is the specific "for the marketplace / registry" instruction from the owner.
-- Light grade: `#f5f7fd` / `#ebedf1`; dark grade: `#050802` / `#14180f`; a neutral slate `#abb3cc`
-  for dark muted text at 9.65:1.
-
-Not adopted: prices, discounts, cart and reviews — Kitty does not sell or rate catalog entries.
-
-## Structural rebuild (the v4 correction)
-
-The owner's second correction was that recolouring was not enough. These are composition changes,
-not palette changes:
-
-- **Window.** A 6px lime bezel and 2px ink frame around the whole Electron content; the topbar is a
-  title bar with three hard window squares, a framed runtime HUD tile and a 72px height.
-- **Rail.** 112px console rail; the unchanged cat sits on a mint studio tile inside a lime frame;
-  the seven destinations are 90×62px framed keys with mono uppercase labels, a divider after
-  Sandboxes and Settings pinned to the foot. Active key is a solid lime tile with ink text.
-- **Typography.** 64px/900 display headings at −0.05em and 0.9 leading with a fixed 72×8px lime
-  rule; mono eyebrow labels and step chips; 17px lede; 13px mono data.
-- **Registry.** A real storefront: a stat strip computed from the catalog (10 templates, 2
-  consoles, 2 games, 3 controllers in this capture), clickable category chips driving the same
-  filter as the select, framed search/kind fields, and product cards whose cover band is the
-  catalog's own `kind`. The first card spans two columns as the featured object.
-- **Project.** Templates become framed cards whose cover is the real template number in a lime
-  band, with platform tags as framed chips.
-- **Sandboxes.** Summary counts become bordered stat tiles with a lime top rule; the table gets a
-  lime header band and a hard frame; the detail panel is a framed terminal module.
-- **Wizard and settings.** Steps are chunky bordered keys with the current step filled lime;
-  settings groups are framed keys and the active group is a lime tile; the controller object sits
-  on a lime-framed studio stage.
-
-No route, id, aria-label, IPC message, test, data string or brand file was changed by this rebuild;
-the added stat strip and chips are computed from the existing catalog and existing kind names.
-
-## Direction contract
-
-**THESIS.** A game-console studio for launching and inspecting real Kiri sandboxes. The registry
-reads like a game marketplace; the working views read like a dark gaming SaaS console. Both use the
-same hard-edged identity: near-black or pixel-pastel ground, acid lime action, pixel-red signal and
-the app's real data as the object on the page.
-
-**OWN-WORLD.** Ground `#050802` (dark) / `#f5f7fd` (light), studio stage `#191c14` / `#a5cbc0`,
-surface `#14180f` / `#ebedf1`, ink `#f5f7fd` / `#010101`, lime action `#bce234`, red signal
-`#bc1018` / `#ff5a5f`, 0–2px radius, 1px strong borders, mono step labels and tabular data. With
-all content removed the system is still recognisable: a dark rail with a striped cat tile, framed
-cards, heavy display type, lime action and red pixel signal. Each theme owns a whole palette.
-
-**STORY.** A creator sees the registry as a searchable catalog and the wizard as a five-step path:
-preview first, create only on Create. A developer sees sandboxes as live state: status, resources,
-port, health and last action, in a terminal-framed workspace with no simulated values.
-
-**FIRST VIEWPORT.** Dark rail at the left with the cat mark, identity stripe and seven square
-destinations; field-coloured topbar on the same 40px edge; 52px display heading, short lede and one
-lime action; a status line or large mono summary immediately under; square data panels. Only one
-button in the viewport is filled.
-
-**FORM.** Source of record is the six gaming shots above, layered by job: Gaming SaaS for
-dark/lime system, CTRL+C for terminal/step labels, Pixel Gaming Dashboard for framed panels and
-rail, Pixel Art Gaming Website for the light grade and product covers, Undertale for red signal,
-Nebula Vault for the registry grid. The earlier Bun/Convex/Analogue layer is retained only where it
-does not conflict (one object per screen, command box as proof). The dealt `offwhite-bottle-yellow`
-seed is retired.
-
-**FINISH.** Unreviewed and undocumented is unfinished; this build ends with the finish review, the
-verdict, DESIGN.md, and every shipping raster carrying its provenance.
-
-## Implementation invariants
-
-- Keep every element id, aria-label, route, IPC contract, test, product fact and the Kitty cat
-  brand asset intact. No landing page and no new brand assets.
-- One token system: raw palette in `desktop/src/styles/tokens.css` is the single source; shell and
-  view tokens are aliases. System-light, explicit light and explicit dark each define a whole
-  palette.
-- Equal content edges; 13px minimum for small labels, 11px for mono status chips/counts and
-  responsive data labels, 17px lede, 16px body, 13px mono data; visible 2px focus ring;
-  hover/press feedback only, no scroll-reveal animation.
-- Contrast: 18.81:1 ink/dark ground, 19.49:1 ink/light ground, 13.5:1 lime/dark ground and
-  13.5:1 dark ink/lime, 9.65:1 muted/dark ground, 9.11:1 muted/light ground, 6.08–6.6:1 red
-  signal/ground. Lime is never used as small text on the light grade.
-- Detector (`impeccable detect`) runs once at the end, on the changed targets.
+`npm --prefix desktop test` 220/220, `npm --prefix desktop run check`, `npm --prefix sdk test`
+18/18, Python `pytest` 215 passed (live URL-source suites under `tests/url-source`,
+`tests/url-swarm` excluded as before), `git diff --check`. Screenshots:
+`desktop/docs/screenshots/redesign/v6-*/` (see its README).

@@ -1,28 +1,25 @@
 # Kitty brand assets
 
-The mark pairs a cat with a game crate. Its ears, face, and crate controls keep the silhouette recognizable at small sizes; the cat silhouette also works in monochrome.
+**The logo is `kitty_logo.png`** (owner asset, 1080×1080): a tuxedo pixel cat with lime headphones
+on a console, with the KITTY / THE GAME COMPOSER wordmark. Every raster the app shows is cut from
+that file by `node scripts/build-brand-assets.cjs` (needs ImageMagick `magick` and macOS
+`iconutil`); nothing is redrawn and the colours are the logo's own.
 
 | File | Use |
 |---|---|
-| `mark-light.svg` / `mark-dark.svg` | Cat and game crate for light / dark backgrounds |
-| `lockup-light.svg` / `lockup-dark.svg` | Mark with Kitty wordmark |
-| `mark-small.svg` | Simplified high-contrast mark for small sizes |
-| `app-icon.svg` | Dark app tile source |
-| `png/icon-{16,32,48,64,128,256,512,1024}.png` | Raster icon set |
-| `app-icon.icns` | macOS icon set |
-
-The wordmark is live SVG text in a system sans stack (Inter, -apple-system, Segoe UI, Helvetica, Arial), weight 700. Convert it to outlines before using the lockup outside a browser or an SVG renderer with those fonts.
-
-Rebuild the rasters after editing an SVG:
-
-```sh
-for s in 16 32; do rsvg-convert -w $s -h $s mark-small.svg -o png/icon-$s.png; done
-for s in 48 64 128 256 512 1024; do rsvg-convert -w $s -h $s app-icon.svg -o png/icon-$s.png; done
-```
+| `kitty_logo.png` | Source logo (do not edit) |
+| `kitti_screen.png` | UI direction reference only — its orange cat is a placeholder, never used |
+| `logo/kitty-cat.png` | Rail mark (cat on console, transparent) |
+| `logo/kitty-head.png` | Top-bar icon, 16/32px app icon source |
+| `logo/kitty-peek.png` | Onboarding tour card, Worlds empty state |
+| `logo/kitty-lockup.png` | Full lockup for Settings › About / splash |
+| `png/icon-{16,32,48,64,128,256,512,1024}.png`, `app-icon.icns` | App and window icons (logo cat on the logo ground `#100b18`) |
+| `pixel/*.svg`, `pixel/island.png` | Local pixel-art props (grass block, gamepad, bookshelf, crate) from `src/pixel-art.js` (`node scripts/build-pixel-art.cjs`) and the hero island still (`npx electron scripts/render-island-still.cjs`) |
+| `mark-*.svg`, `lockup-*.svg`, `app-icon.svg` | Vector pixel redraws of the same cat for SVG-only contexts; no view uses them |
 
 ## Menu bar (tray) icons
 
-`tray/tray-template.svg` and `tray/tray-warning-template.svg` are black-only silhouettes of the mark (fox head with eye cut-outs over the crate; the warning variant cuts a "!" into the crate). macOS tints `*Template.png` files for light and dark menu bars, so they must stay single-colour with alpha.
+`tray/tray-template.svg` and `tray/tray-warning-template.svg` are black-only silhouettes of the mark (cat head with headphones over the console; the warning variant cuts a "!" into the crate). macOS tints `*Template.png` files for light and dark menu bars, so they must stay single-colour with alpha.
 
 ```sh
 cd tray

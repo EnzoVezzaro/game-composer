@@ -1,140 +1,178 @@
-/* Gaming identity derived from the owner's six Dribbble references (see
-   DESIGN.md): dark-console ground + acid lime (Gaming SaaS), pixel pastel light
-   grade (Pixel Art Gaming Website), hard terminal frames and pixel-step labels
-   (CTRL+C / Undertale), marketplace cards and category chips (Nebula Vault).
-   Raw tokens are the only colour source; each host state owns a whole palette. */
+/* Kitty voxel studio — the single token source.
+   DESIGN.md owns the palette and the contrast table. Light is the primary
+   grade; dark is derived from the same roles. Every grade defines the whole
+   set. Locally bundled faces only (see src/assets/fonts/LICENSES.md). */
+@font-face {
+  font-family: 'Kitty Pixel';
+  src: url('../assets/fonts/pixelify-sans-700.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Kitty Pixel';
+  src: url('../assets/fonts/pixelify-sans-500.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Kitty Caps';
+  src: url('../assets/fonts/silkscreen-700.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Kitty Caps';
+  src: url('../assets/fonts/silkscreen-400.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Kitty UI';
+  src: url('../assets/fonts/source-sans-3-400.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Kitty UI';
+  src: url('../assets/fonts/source-sans-3-500.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Kitty UI';
+  src: url('../assets/fonts/source-sans-3-600.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Kitty Mono';
+  src: url('../assets/fonts/jetbrains-mono-400.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Kitty Mono';
+  src: url('../assets/fonts/jetbrains-mono-500.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
 :root {
+  --display: 'Kitty Pixel', 'Kitty Mono', monospace;
+  --caps: 'Kitty Caps', 'Kitty Mono', monospace;
+  --ui: 'Kitty UI', system-ui, -apple-system, sans-serif;
+  --mono: 'Kitty Mono', ui-monospace, 'SFMono-Regular', monospace;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --rail-width: 200px;
+  --hud-height: 58px;
+  --radius-s: 8px;
+  --radius: 12px;
+  --radius-l: 16px;
+  --pill: 999px;
+  --content-max: 1180px;
+
+  /* Light — primary grade. */
   color-scheme: light;
-
-  /* Pixel-pastel studio grade (Pixel Art Gaming Website / Nebula Vault). */
-  --p-bg: #f5f7fd;
-  --p-stage: #a5cbc0;
-  --p-surface: #ebedf1;
-  --p-ink: #010101;
-  --p-ink-soft: #41444b;
-  --p-muted: #41444b;
-  --p-line: #c6cad3;
-  --p-line-strong: #7c8290;
-
-  /* Acid lime action from Gaming SaaS; red pixel heart from Undertale. */
-  --p-lime: #bce234;
-  --p-red: #bc1018;
-  --p-action: #bce234;
-  --p-action-ink: #050802;
-  --p-focus: #010101;
-
-  /* Console-dark rail in both grades. */
-  --p-rail-bg: #050802;
-  --p-rail-ink: #f5f7fd;
-  --p-rail-muted: #989bac;
-
-  /* Terminal / BIOS field from CTRL+C. */
-  --p-terminal-bg: #050802;
-  --p-terminal-ink: #bce234;
-
-  /* Three hard identity bands: lime / pixel red / cream. */
-  --p-stripe-1: #bce234;
-  --p-stripe-2: #bc1018;
-  --p-stripe-3: #f5f7fd;
-
-  --p-status-unknown: #41444b;
-  --p-status-starting: #8a5a00;
-  --p-status-running: #3c8f22;
-  --p-status-stopped: #3d5a80;
-  --p-status-error: #bc1018;
+  --ground: #f5f4ec;
+  --rail: #f0efe5;
+  --surface: #fcfbf6;
+  --raised: #ebeade;
+  --line: #d9d8ca;
+  --line-strong: #23251d;
+  --ink: #1a1b16;
+  --muted: #595b51;
+  --lime: #b8ec2c;
+  --lime-hover: #a8dc1e;
+  --lime-soft: #edf8cc;
+  --lime-line: #a4d936;
+  --lime-ink: #3f5600;
+  --on-lime: #1a1b16;
+  --focus: #3f5600;
+  --ok: #2f6b12;
+  --info: #175f75;
+  --warn: #855400;
+  --danger: #b3261e;
+  --danger-soft: #fbe9e7;
+  --terminal-bg: #1d1b29;
+  --terminal-ink: #eef0e6;
+  --terminal-line: #3a3650;
+  --shadow: 0 1px 0 rgba(26, 27, 22, 0.04), 0 8px 24px rgba(26, 27, 22, 0.06);
+  --status-color: var(--muted);
 }
 
-/* Explicit light: the pixel-pastel grade, independent of host appearance. */
-:root[data-theme="light"] {
-  color-scheme: light;
-  --p-bg: #f5f7fd;
-  --p-stage: #a5cbc0;
-  --p-surface: #ebedf1;
-  --p-ink: #010101;
-  --p-ink-soft: #41444b;
-  --p-muted: #41444b;
-  --p-line: #c6cad3;
-  --p-line-strong: #7c8290;
-  --p-lime: #bce234;
-  --p-red: #bc1018;
-  --p-action: #bce234;
-  --p-action-ink: #050802;
-  --p-focus: #010101;
-  --p-rail-bg: #050802;
-  --p-rail-ink: #f5f7fd;
-  --p-rail-muted: #989bac;
-  --p-terminal-bg: #050802;
-  --p-terminal-ink: #bce234;
-  --p-stripe-1: #bce234;
-  --p-stripe-2: #bc1018;
-  --p-stripe-3: #f5f7fd;
-  --p-status-unknown: #41444b;
-  --p-status-starting: #8a5a00;
-  --p-status-running: #3c8f22;
-  --p-status-stopped: #3d5a80;
-  --p-status-error: #bc1018;
-}
-
-/* Explicit dark: the gaming-console grade, same identity, inverted ground. */
-:root[data-theme="dark"] {
+/* Dark — derived from the same roles; lime stays the one filled action. */
+:root[data-theme='dark'] {
   color-scheme: dark;
-  --p-bg: #050802;
-  --p-stage: #191c14;
-  --p-surface: #14180f;
-  --p-ink: #f5f7fd;
-  --p-ink-soft: #abb3cc;
-  --p-muted: #abb3cc;
-  --p-line: #41444b;
-  --p-line-strong: #5c6996;
-  --p-lime: #bce234;
-  --p-red: #ff5a5f;
-  --p-action: #bce234;
-  --p-action-ink: #050802;
-  --p-focus: #bce234;
-  --p-rail-bg: #010101;
-  --p-rail-ink: #f5f7fd;
-  --p-rail-muted: #989bac;
-  --p-terminal-bg: #010101;
-  --p-terminal-ink: #bce234;
-  --p-stripe-1: #bce234;
-  --p-stripe-2: #ff5a5f;
-  --p-stripe-3: #f5f7fd;
-  --p-status-unknown: #abb3cc;
-  --p-status-starting: #ebc35a;
-  --p-status-running: #58d12d;
-  --p-status-stopped: #8c93a8;
-  --p-status-error: #ff5a5f;
+  --ground: #15161a;
+  --rail: #191a1f;
+  --surface: #1e2025;
+  --raised: #282a31;
+  --line: #363941;
+  --line-strong: #0b0c0e;
+  --ink: #f1f2ea;
+  --muted: #a9ad9f;
+  --lime: #b8ec2c;
+  --lime-hover: #a8dc1e;
+  --lime-soft: #28331a;
+  --lime-line: #86b02a;
+  --lime-ink: #b8ec2c;
+  --on-lime: #1a1b16;
+  --focus: #b8ec2c;
+  --ok: #a8e06a;
+  --info: #7fd1ea;
+  --warn: #f4c867;
+  --danger: #ff8a80;
+  --danger-soft: #3a2020;
+  --terminal-bg: #111017;
+  --terminal-ink: #eef0e6;
+  --terminal-line: #34304a;
+  --shadow: 0 1px 0 rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
+  --status-color: var(--muted);
 }
 
-/* System appearance while "system" is selected (data-theme="" or absent). */
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="dark"]):not([data-theme="light"]) {
+  :root[data-theme='system'] {
     color-scheme: dark;
-    --p-bg: #050802;
-    --p-stage: #191c14;
-    --p-surface: #14180f;
-    --p-ink: #f5f7fd;
-    --p-ink-soft: #abb3cc;
-    --p-muted: #abb3cc;
-    --p-line: #41444b;
-    --p-line-strong: #5c6996;
-    --p-lime: #bce234;
-    --p-red: #ff5a5f;
-    --p-action: #bce234;
-    --p-action-ink: #050802;
-    --p-focus: #bce234;
-    --p-rail-bg: #010101;
-    --p-rail-ink: #f5f7fd;
-    --p-rail-muted: #989bac;
-    --p-terminal-bg: #010101;
-    --p-terminal-ink: #bce234;
-    --p-stripe-1: #bce234;
-    --p-stripe-2: #ff5a5f;
-    --p-stripe-3: #f5f7fd;
-    --p-status-unknown: #abb3cc;
-    --p-status-starting: #ebc35a;
-    --p-status-running: #58d12d;
-    --p-status-stopped: #8c93a8;
-    --p-status-error: #ff5a5f;
+    --ground: #15161a;
+    --rail: #191a1f;
+    --surface: #1e2025;
+    --raised: #282a31;
+    --line: #363941;
+    --line-strong: #0b0c0e;
+    --ink: #f1f2ea;
+    --muted: #a9ad9f;
+    --lime: #b8ec2c;
+  --lime-hover: #a8dc1e;
+    --lime-soft: #28331a;
+    --lime-line: #86b02a;
+    --lime-ink: #b8ec2c;
+    --on-lime: #1a1b16;
+    --focus: #b8ec2c;
+    --ok: #a8e06a;
+    --info: #7fd1ea;
+    --warn: #f4c867;
+    --danger: #ff8a80;
+    --danger-soft: #3a2020;
+    --terminal-bg: #111017;
+    --terminal-ink: #eef0e6;
+    --terminal-line: #34304a;
+    --shadow: 0 1px 0 rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
+    --status-color: var(--muted);
   }
 }
