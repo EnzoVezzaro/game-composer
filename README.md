@@ -31,7 +31,7 @@ To launch the SNES homebrew example instead:
 gamecompose --file examples/snes/gamecomposer.yml up
 ```
 
-The SNES example uses EmulatorJS 4.2.3 and the open-source *Pocket Bugs* ROM. The manifest pins exact URLs and digests. See [the SNES example notes](examples/snes/README.md) for attribution and external CDN requirements.
+The SNES example uses EmulatorJS 4.2.3 and the open-source *Kit’s Rooftop Run* ROM. The manifest pins exact URLs and digests. See [the SNES example notes](examples/snes/README.md) for attribution and external CDN requirements.
 
 Stop or remove runtime sessions with:
 

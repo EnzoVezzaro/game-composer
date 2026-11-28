@@ -11,7 +11,7 @@ particular, the `gc-snes-hy4-e2e` worktree and its files are not touched, and
 
 `test_url_source.py` loads `examples/snes/gamecomposer.yml` through the real
 manifest loader and checks both declared URL sources (EmulatorJS loader and
-Pocket Bugs ROM):
+Kit’s Rooftop Run ROM):
 
 1. both sources survive load/normalization as HTTPS URL sources with `sha256`
    and `maxBytes`, and no local `path`;

@@ -26,11 +26,11 @@ services:
         - /opt/player/serve.py
         - "{game}"
     game:
-      title: Pocket Bugs
+      title: Kit’s Rooftop Run
       platform: snes
       source:
-        url: https://raw.githubusercontent.com/eoinjordan/snes-studio/6582d92d990ab91bed24064a431c757c576b16f4/web/public/roms/pocket-bugs.sfc
-        sha256: f1e3c67382b2de3a4dc25fffe0f026085977b0ab4169d9b5181b93674a69efad
+        url: https://raw.githubusercontent.com/EnzoVezzaro/game-composer-registry/dfe0f4fe54983167c409440da088b138a5302e8b/games/rooftop-run/rooftop_run.sfc
+        sha256: fef8d65fa090e183034632fb336ce9e017e435c4f1fcaf25def9b8808139309f
         maxBytes: 1048576
     controls:
       gamepads: 2

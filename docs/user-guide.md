@@ -187,7 +187,7 @@ gamecompose --file examples/nes/gamecomposer.yml up
 
 The [NES manifest](../examples/nes/gamecomposer.yml) builds its guest from `examples/nes/image` and serves a browser-local JSNES player. Both the loader and the 8-Bit Table Tennis ROM are HTTPS URLs with SHA-256 digests.
 
-### SNES — EmulatorJS and Pocket Bugs
+### SNES — EmulatorJS and Kit’s Rooftop Run
 
 ```sh
 gamecompose --file examples/snes/gamecomposer.yml config

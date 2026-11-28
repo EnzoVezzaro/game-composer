@@ -42,7 +42,7 @@ report: dict[str, object] = {
 }
 for name, spec, filename in (
     ("emulatorjs-loader-4.2.3", loader, "emulator.js"),
-    ("pocket-bugs-rom", rom, "rom.sfc"),
+    ("rooftop-run-rom", rom, "rom.sfc"),
 ):
     request = urllib.request.Request(spec["url"], headers={"User-Agent": "curl/8.7.1"})
     with urllib.request.urlopen(request, timeout=180) as response:

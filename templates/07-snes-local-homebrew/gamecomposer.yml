@@ -26,10 +26,10 @@ services:
         - /opt/player/serve.py
         - "{game}"
     game:
-      title: Pocket Bugs
+      title: Kit’s Rooftop Run
       platform: snes
       source:
-        path: ./assets/pocket-bugs.sfc
+        path: ./assets/rooftop_run.sfc
     controls:
       gamepads: 1
       mapping:

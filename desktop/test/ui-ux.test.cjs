@@ -113,7 +113,7 @@ const DUO = {
   name: 'console-duo',
   services: {
     nes: { console: { platform: 'nes' }, game: { title: 'Table Tennis' }, resources: { cpus: 1, memory: '256MiB' }, outputs: { port: 8080 } },
-    snes: { console: { platform: 'snes' }, game: { title: 'Pocket Bugs' }, resources: { cpus: 1, memory: '512MiB' }, outputs: { port: 8088 } },
+    snes: { console: { platform: 'snes' }, game: { title: 'Kit’s Rooftop Run' }, resources: { cpus: 1, memory: '512MiB' }, outputs: { port: 8088 } },
   },
 };
 const NES = { name: 'nes-url-homebrew', services: { nes: DUO.services.nes } };

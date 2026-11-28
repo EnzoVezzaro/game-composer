@@ -10,7 +10,7 @@ const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
 const inlineScript = scripts.map((match) => match[1]).find((script) => script.includes('__GC_SNES_INPUT__'));
 
 test('player offers a visible emulator surface and gesture-gated startup', () => {
-  assert.match(html, /<div id="game"[^>]*aria-label="Pocket Bugs SNES emulator"/);
+  assert.match(html, /<div id="game"[^>]*aria-label="Kit’s Rooftop Run SNES emulator"/);
   assert.match(html, /#game canvas\s*\{[^}]*display:\s*block/);
   assert.match(html, /#game canvas\s*\{[^}]*width:\s*100%/);
   assert.match(html, /EJS_player\s*=\s*'#game'/);
