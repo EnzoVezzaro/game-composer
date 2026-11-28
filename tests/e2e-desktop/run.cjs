@@ -353,7 +353,7 @@ function kiriRaw(args, timeout = 60_000) {
   const r = spawnSync('kiri', args, { encoding: 'utf8', timeout });
   return {
     command: `kiri ${args.join(' ')}`, at: iso(), status: r.status, signal: r.signal,
-    stdout: (r.stdout || '').trim().slice(0, 4000), stderr: (r.stderr || '').trim().slice(0, 4000), error: r.error ? String(r.error) : null,
+    stdout: (r.stdout || '').trim().slice(0, 20000), stderr: (r.stderr || '').trim().slice(0, 4000), error: r.error ? String(r.error) : null,
   };
 }
 
@@ -662,6 +662,8 @@ async function sandboxFlow(app, window, profile, dir, container, record) {
     I.rallyUp = playfieldChange(rallyA, rallyB);
     I.sent = await page.evaluate(() => window.__gcProbe.sent.slice());
     I.healthFieldNames = Object.keys(L.healthPageClosed[1]?.body || {});
+    I.healthBeforeInputs = L.healthPageClosed[1] || null;
+    I.healthAfterInputs = await getHealth(A.port);
 
     record.video = await measureVideo(page, gameMark.at);
     record.audio = await measureAudio(page, gameMark, dir, record);
@@ -676,7 +678,7 @@ async function sandboxFlow(app, window, profile, dir, container, record) {
   }
   record.probeA = await page.evaluate(() => window.__gcProbe.summary());
   await page.close();
-  record.kiriLogsA = kiriRaw(['logs', '--tail', '60', container]);
+  record.kiriLogsA = kiriRaw(['logs', '--tail', '2000', container]);
   await clickDown(window, profile, container, A);
   await appShot(window, path.join(dir, 'container-A'), '03-after-down', A);
 
@@ -809,11 +811,23 @@ function assessSandbox(profile, r, prior) {
     c4.push(check('D-pad displaces the paddle between two in-game frames (pre-serve still court as control)', okOr(moved),
       { sentUp: sentHas('UP'), sentDown: sentHas('DOWN'), inGameIdleControl: I.inGameIdleControl, afterUp: I.dpadUp, afterDown: I.dpadDown, rallyUpSupplementary: I.rallyUp,
         note: moved ? 'play-field pixels moved only with D-pad held' : 'no play-field pixel moved with D-pad held beyond the idle control: no paddle displacement observed' }));
+    // Container-side input: `kiri logs` lines "emulator-host: input down|up <BUTTON> frame=<n>"
+    // plus /health inputEvents/lastInput before vs after the inputs.
     const logs = `${r.kiriLogsA?.stdout || ''}\n${r.kiriLogsA?.stderr || ''}`;
-    const buttonLog = /\b(START|BUTTON|buttonDown|down|input)\b/i.test(logs.replace(/emulator-host: pid .*$/m, ''));
-    c4.push(check('container-side button event record (health field or emulator-host log)', buttonLog ? OBS : NC,
-      { healthFieldNames: I.healthFieldNames, kiriLogs: r.kiriLogsA,
-        note: buttonLog ? 'log line present' : 'emulator-host.mjs exposes no button field in /health and logs no button events; template is outside this harness boundary. Container-side effect is shown only indirectly by container-stamped frames above.' }));
+    const inputLines = [...logs.matchAll(/emulator-host: input (down|up) ([A-Z]+) frame=(\d+)/g)].map((m) => ({ kind: m[1], button: m[2], frame: Number(m[3]) }));
+    const logged = (b) => inputLines.some((l) => l.kind === 'down' && l.button === b) && inputLines.some((l) => l.kind === 'up' && l.button === b);
+    const loggedButtons = Object.fromEntries(['START', 'A', 'UP', 'DOWN'].map((b) => [b, logged(b)]));
+    const hb = I.healthBeforeInputs?.body;
+    const ha = I.healthAfterInputs?.body;
+    const healthOk = Boolean(hb && ha && Number.isFinite(ha.inputEvents) && ha.inputEvents > (hb.inputEvents ?? 0) && ha.lastInput && Number.isFinite(ha.lastInput.frame));
+    const allLogged = Object.values(loggedButtons).every(Boolean);
+    const startLine = inputLines.find((l) => l.kind === 'down' && l.button === 'START');
+    const startOrdered = Boolean(startLine && I.startContainerResponse?.frame && startLine.frame <= I.startContainerResponse.frame);
+    c4.push(check('container-side button events: kiri logs "emulator-host: input down|up <BUTTON> frame=<n>" for START/A/UP/DOWN, /health inputEvents rises, START logged at or before the first changed container frame',
+      okOr(allLogged && healthOk && startOrdered),
+      { loggedButtons, inputLines: inputLines.slice(0, 40), inputLineCount: inputLines.length, healthBeforeInputs: hb ? { frame: hb.frame, inputEvents: hb.inputEvents, lastInput: hb.lastInput, held: hb.held } : null,
+        healthAfterInputs: ha ? { frame: ha.frame, inputEvents: ha.inputEvents, lastInput: ha.lastInput, held: ha.held } : I.healthAfterInputs,
+        startDownLoggedFrame: startLine?.frame ?? null, firstChangedContainerFrameAfterStart: I.startContainerResponse?.frame ?? null, startOrdered, kiriLogsCommand: r.kiriLogsA?.command, kiriLogsStatus: r.kiriLogsA?.status }));
   } else c4.push(nc('input'));
   out['4-input'] = rollup(c4);
 
