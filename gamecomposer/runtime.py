@@ -433,17 +433,37 @@ def _image_name(project_id: str, service_name: str) -> str:
     return f"gamecomposer-{project_id}-{service_name}:local"
 
 
+def _build_context_digest(context: Path) -> str:
+    """Hash every regular file in a build context by relative path and content."""
+    digest = hashlib.sha256()
+    for path in sorted(p for p in context.rglob("*") if p.is_file() and not p.is_symlink()):
+        relative = path.relative_to(context).as_posix()
+        if relative.split("/", 1)[0] == ".gamecomposer":
+            continue
+        digest.update(relative.encode("utf-8") + b"\0")
+        digest.update(hashlib.sha256(path.read_bytes()).digest())
+    return digest.hexdigest()
+
+
 def _build_if_needed(base: tuple[str, ...], root: Path, project_id: str, name: str, environment: dict) -> str:
     if not environment.get("build"):
         return environment["image"]
-    image = environment.get("image") or _image_name(project_id, name)
-    existing = _run(base, "image", "inspect", image, check=False)
-    if existing.returncode == 0:
-        return image
     context = _safe_project_path(root, environment["build"])
     dockerfile = context / "Dockerfile"
     if not dockerfile.is_file():
         raise RuntimeError_(f"environment build directory has no Dockerfile: {context}")
+    # Reuse a local image only when it was built from this exact build context;
+    # otherwise an edited player or Dockerfile would keep serving a stale image.
+    # Kiri image metadata does not retain build labels, so the context digest
+    # is carried in the cache tag itself.
+    context_digest = _build_context_digest(context)
+    cache_tag = f"{_image_name(project_id, name).rsplit(':', 1)[0]}:ctx-{context_digest[:16]}"
+    image = environment.get("image") or cache_tag
+    existing = _run(base, "image", "inspect", cache_tag, check=False)
+    if existing.returncode == 0:
+        if image != cache_tag:
+            _run(base, "tag", cache_tag, image)
+        return image
 
     # environment.buildTimeoutSeconds: integer 30..3600, default 240.
     default_timeout, minimum, maximum = 240, 30, 3600
@@ -467,7 +487,10 @@ def _build_if_needed(base: tuple[str, ...], root: Path, project_id: str, name: s
         )
 
     try:
-        _run(base, "build", "--tag", image, "--file", str(dockerfile), str(context), timeout=timeout)
+        _run(
+            base, "build", "--tag", cache_tag, *(("--tag", image) if image != cache_tag else ()),
+            "--file", str(dockerfile), str(context), timeout=timeout,
+        )
     except subprocess.TimeoutExpired as exc:
         raise timeout_error(exc) from exc
     except RuntimeError_ as exc:

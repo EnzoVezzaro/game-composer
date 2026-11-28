@@ -106,6 +106,9 @@ class _FakeKiri:
 
 @pytest.fixture
 def project(tmp_path: Path):
+    image = tmp_path / "image"
+    image.mkdir(exist_ok=True)
+    (image / "Dockerfile").write_text("FROM scratch\n")
     return tmp_path, _service(tmp_path)
 
 
