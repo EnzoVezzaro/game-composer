@@ -1,0 +1,233 @@
+diff --git a/desktop/package.json b/desktop/package.json
+index 456ed77..cf32b8f 100644
+--- a/desktop/package.json
++++ b/desktop/package.json
+@@ -6,9 +6,12 @@
+   "main": "src/main.cjs",
+   "scripts": {
+     "start": "electron .",
+-    "check": "node --check src/main.cjs && node --check src/preload.cjs && node --check src/contract-adapter.cjs && node --check src/renderer.js"
++    "check": "node --check src/main.cjs && node --check src/preload.cjs && node --check src/contract-adapter.cjs && node --check src/renderer.js && node --test test/*.test.cjs"
+   },
+   "devDependencies": {
+     "electron": "^38.0.0"
++  },
++  "dependencies": {
++    "@game-composer/sdk": "file:../sdk"
+   }
+ }
+diff --git a/desktop/src/contract-adapter.cjs b/desktop/src/contract-adapter.cjs
+index b0cb07e..6f5b8f2 100644
+--- a/desktop/src/contract-adapter.cjs
++++ b/desktop/src/contract-adapter.cjs
+@@ -1,15 +1,23 @@
+-function createContractAdapter(contractObject, lifecycleRunner) {
++const OPERATIONS = new Set(['up', 'down', 'status']);
++
++function createContractAdapter(client, projectDirectory, parseConfig) {
++  if (!client || !['up', 'down', 'status'].every((name) => typeof client[name] === 'function')) {
++    throw new TypeError('A GameComposerClient with up, down, and status methods is required.');
++  }
++
+   return Object.freeze({
+-    describeContract() {
+-      return contractObject;
++    async describeContract() {
++      const fs = require('node:fs/promises');
++      const path = require('node:path');
++      const configPath = path.join(projectDirectory, 'gamecomposer.yml');
++      const source = await fs.readFile(configPath, 'utf8');
++      const config = parseConfig(source, { sourceName: configPath });
++      return { configPath, config, preview: source };
+     },
+ 
+-    async runLifecycle(...args) {
+-      if (typeof lifecycleRunner !== 'function') {
+-        throw new Error('Lifecycle runner is not connected to a verified SDK contract.');
+-      }
+-
+-      return lifecycleRunner(contractObject, ...args);
++    async runLifecycle(operation) {
++      if (!OPERATIONS.has(operation)) throw new TypeError(`Unsupported lifecycle operation: ${operation}`);
++      return client[operation]({ projectDirectory });
+     },
+   });
+ }
+diff --git a/desktop/src/index.html b/desktop/src/index.html
+index 1b97bdb..b80b790 100644
+--- a/desktop/src/index.html
++++ b/desktop/src/index.html
+@@ -20,7 +20,7 @@
+       <main class="workspace">
+         <header class="topbar">
+           <div class="breadcrumb"><span>WORKSPACE</span><span class="slash">/</span><strong>Untitled project</strong></div>
+-          <div class="connection"><span class="status-dot"></span> LOCAL SHELL</div>
++          <div class="connection"><span class="status-dot"></span> <button id="open-project" type="button">OPEN PROJECT</button></div>
+         </header>
+ 
+         <section class="content" aria-labelledby="page-title">
+@@ -30,7 +30,7 @@
+               <h1 id="page-title">Your next world<br /><span>starts here.</span></h1>
+               <p class="intro">A focused workspace for composing and running game projects.</p>
+             </div>
+-            <div class="version-chip"><span class="pulse"></span> CONTRACT <b>UNVERIFIED</b></div>
++            <div class="version-chip"><span class="pulse"></span> CONTRACT <b id="contract-status">LOADING</b></div>
+           </div>
+ 
+           <section class="project-card" aria-labelledby="project-heading">
+@@ -38,9 +38,9 @@
+             <div class="card-body">
+               <div class="empty-state">
+                 <div class="orbit" aria-hidden="true"><div class="orbit-core">✳</div><i></i><i></i></div>
+-                <h3>Waiting for the contract adapter</h3>
+-                <p>The schema and SDK contract are being defined. This shell will display their injected object once it is available.</p>
+-                <div class="adapter-state"><span class="state-dot"></span><span id="adapter-message" role="status">No contract object injected</span></div>
++                <h3 id="project-name">Loading project contract</h3>
++                <p id="project-path">Choose a project folder containing gamecomposer.yml.</p>
++                <div class="adapter-state"><span class="state-dot"></span><span id="adapter-message" role="status">Connecting to the Game Composer SDK</span></div>
+               </div>
+               <div class="code-preview" aria-label="Contract preview unavailable">
+                 <div class="code-top"><span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span><span class="code-title">gamecomposer.yml</span><span class="lock">◇</span></div>
+@@ -51,8 +51,9 @@
+           </section>
+ 
+           <section class="actions" aria-label="Project actions">
+-            <div class="action-copy"><span class="eyebrow">NEXT STEP</span><p>Connect the verified SDK contract to enable project actions.</p></div>
+-            <button class="run-button" id="run-button" type="button" disabled><span aria-hidden="true">▶</span> Run lifecycle <span class="button-lock" aria-hidden="true">⌑</span></button>
++            <div class="action-copy"><span class="eyebrow">PROJECT LIFECYCLE</span><p id="lifecycle-result">Select an operation to run through the Game Composer SDK.</p></div>
++            <select id="lifecycle-operation" aria-label="Lifecycle operation"><option value="up">Start</option><option value="status">Status</option><option value="down">Stop</option></select>
++            <button class="run-button" id="run-button" type="button" disabled><span aria-hidden="true">▶</span> Run</button>
+           </section>
+ 
+           <footer class="footer-note"><span>DESKTOP SHELL <i>•</i> EARLY ACCESS</span><span>CONTRACT SHAPE PENDING VERIFICATION</span></footer>
+diff --git a/desktop/src/main.cjs b/desktop/src/main.cjs
+index 1bb0c79..ad4d00d 100644
+--- a/desktop/src/main.cjs
++++ b/desktop/src/main.cjs
+@@ -1,5 +1,23 @@
+-const { app, BrowserWindow } = require('electron');
++const { app, BrowserWindow, ipcMain, dialog } = require('electron');
+ const path = require('node:path');
++const { execFile } = require('node:child_process');
++const { promisify } = require('node:util');
++const { createContractAdapter } = require('./contract-adapter.cjs');
++
++const execFileAsync = promisify(execFile);
++let adapter;
++
++async function initializeAdapter() {
++  const { createGameComposerClient, parseConfig } = await import('@game-composer/sdk');
++  const client = createGameComposerClient({
++    async invoke({ operation, projectDirectory, configPath, signal }) {
++      const manifest = configPath || path.join(projectDirectory || process.cwd(), 'gamecomposer.yml');
++      const { stdout } = await execFileAsync('gamecompose', ['--file', manifest, operation], { signal });
++      return { operation, configPath: manifest, output: stdout };
++    },
++  });
++  adapter = createContractAdapter(client, process.cwd(), parseConfig);
++}
+ 
+ function createWindow() {
+   const window = new BrowserWindow({
+@@ -19,7 +37,25 @@ function createWindow() {
+   window.loadFile(path.join(__dirname, 'index.html'));
+ }
+ 
+-app.whenReady().then(() => {
++app.whenReady().then(async () => {
++  await initializeAdapter();
++  ipcMain.handle('gamecomposer:describe', async () => adapter.describeContract());
++  ipcMain.handle('gamecomposer:lifecycle', async (_event, operation) => adapter.runLifecycle(operation));
++  ipcMain.handle('gamecomposer:open-project', async () => {
++    const result = await dialog.showOpenDialog({ properties: ['openDirectory'] });
++    if (result.canceled || !result.filePaths[0]) return null;
++    const { createGameComposerClient, parseConfig } = await import('@game-composer/sdk');
++    const projectDirectory = result.filePaths[0];
++    const client = createGameComposerClient({
++      async invoke({ operation, projectDirectory, configPath, signal }) {
++        const manifest = configPath || path.join(projectDirectory || process.cwd(), 'gamecomposer.yml');
++        const { stdout } = await execFileAsync('gamecompose', ['--file', manifest, operation], { signal });
++        return { operation, configPath: manifest, output: stdout };
++      },
++    });
++    adapter = createContractAdapter(client, projectDirectory, parseConfig);
++    return adapter.describeContract();
++  });
+   createWindow();
+ 
+   app.on('activate', () => {
+diff --git a/desktop/src/preload.cjs b/desktop/src/preload.cjs
+index 593784f..d8a50f6 100644
+--- a/desktop/src/preload.cjs
++++ b/desktop/src/preload.cjs
+@@ -1,12 +1,6 @@
+-const { contextBridge } = require('electron');
+-const { createContractAdapter } = require('./contract-adapter.cjs');
+-
+-// The host injects the eventual contract object and lifecycle runner here.
+-// Both are absent in this scaffold until their owning packages are available.
+-const adapter = createContractAdapter(undefined, undefined);
+-
++const { contextBridge, ipcRenderer } = require('electron');
+ contextBridge.exposeInMainWorld('gameComposerDesktop', {
+-  contractStatus: 'UNVERIFIED',
+-  describeContract: () => adapter.describeContract(),
+-  runLifecycle: (...args) => adapter.runLifecycle(...args),
++  describeContract: () => ipcRenderer.invoke('gamecomposer:describe'),
++  openProject: () => ipcRenderer.invoke('gamecomposer:open-project'),
++  runLifecycle: (operation) => ipcRenderer.invoke('gamecomposer:lifecycle', operation),
+ });
+diff --git a/desktop/src/renderer.js b/desktop/src/renderer.js
+index 6ca3db2..04dd1fc 100644
+--- a/desktop/src/renderer.js
++++ b/desktop/src/renderer.js
+@@ -1,16 +1,43 @@
++const desktop = window.gameComposerDesktop;
+ const adapterMessage = document.getElementById('adapter-message');
+ const runButton = document.getElementById('run-button');
++const result = document.getElementById('lifecycle-result');
++const projectName = document.getElementById('project-name');
++const projectPath = document.getElementById('project-path');
++const status = document.getElementById('contract-status');
+ 
+-const desktop = window.gameComposerDesktop;
+-
+-if (desktop && desktop.contractStatus !== 'UNVERIFIED') {
+-  adapterMessage.textContent = 'Adapter status is not recognized';
++function showContract(contract) {
++  if (!contract) return;
++  projectName.textContent = contract.config.name || 'Game Composer project';
++  projectPath.textContent = contract.configPath;
++  document.querySelector('.code-lines').textContent = contract.preview.slice(0, 350);
++  status.textContent = 'CONNECTED';
++  adapterMessage.textContent = `Manifest parsed: ${Object.keys(contract.config).length} top-level fields`;
++  runButton.disabled = false;
+ }
+ 
++document.getElementById('open-project').addEventListener('click', async () => {
++  try {
++    const contract = await desktop.openProject();
++    showContract(contract);
++  } catch (error) {
++    adapterMessage.textContent = error.message || 'Could not open project';
++  }
++});
++
+ runButton.addEventListener('click', async () => {
++  runButton.disabled = true;
+   try {
+-    await desktop.runLifecycle();
++    const response = await desktop.runLifecycle(document.getElementById('lifecycle-operation').value);
++    result.textContent = response.output || `${response.operation} completed`;
+   } catch (error) {
+-    adapterMessage.textContent = error instanceof Error ? error.message : 'Lifecycle could not run';
++    result.textContent = error.message || 'Lifecycle operation failed';
++  } finally {
++    runButton.disabled = false;
+   }
+ });
++
++desktop.describeContract().then(showContract).catch((error) => {
++  status.textContent = 'NOT FOUND';
++  adapterMessage.textContent = error.message || 'Open a project folder to connect';
++});

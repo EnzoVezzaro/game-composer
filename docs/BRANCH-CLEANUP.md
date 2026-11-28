@@ -1,0 +1,119 @@
+# Branch cleanup archive
+
+Consolidated on 144b7ce. No push was performed; `main` stays local-only.
+
+## Branches not merged by content
+
+These branches contained historical or superseded patches that conflicted with the integrated work. Their commits remain reachable through the backup tag `pre-branch-cleanup` until that tag is removed, and their unique commits are listed below for traceability.
+
+- `EnzoVezzaro/desktop-integration` (0 unique patches)
+- `EnzoVezzaro/gc-168-audio` (0 unique patches)
+- `EnzoVezzaro/gc-168a-image` (1 unique patches)
+  - `1a240e1f911d76dd52c9e1899cc1c8c25cb7bd8d`
+- `EnzoVezzaro/gc-168b-runtime` (1 unique patches)
+  - `2f18cd1072c185ca564250c4128ccf630554332b`
+- `EnzoVezzaro/gc-codex-desktop` (3 unique patches)
+  - `e622880bfa91f82a8420de86576cd71b5d614894`
+  - `06c322778cd39c46e4c0d61339e68abb2c4f250e`
+  - `30d853896a295ab465cba2a2f3570f17ba75d98c`
+- `EnzoVezzaro/gc-codex-e2e` (0 unique patches)
+- `EnzoVezzaro/gc-hy4-docs` (0 unique patches)
+- `EnzoVezzaro/gc-hy4-review` (1 unique patches)
+  - `a15dc7dc278dcfb1a432ad441b4003f4d0402b65`
+- `EnzoVezzaro/gc-hy4-schema` (1 unique patches)
+  - `8165060112970822a41868979e0e963e7c34dd77`
+- `EnzoVezzaro/gc-snes-black` (1 unique patches)
+  - `0133f08ecb7e5a0aba53d8300ff810105eff9ddf`
+- `EnzoVezzaro/gc2-codex-cli` (2 unique patches)
+  - `222158c2c3e584e1dcce018620b7d287afbcc4f9`
+  - `00a730bad4016638734e955fed097099e8b3b636`
+- `EnzoVezzaro/gc2-codex-desktop` (1 unique patches)
+  - `de613d81f941410cdef79ab0241e788b3202d57b`
+- `EnzoVezzaro/gc2-codex-review` (2 unique patches)
+  - `616476912eec72cad5390fa566ef326067feb8e8`
+  - `176e4ee51f7bd5f2522b086533e3e887ff0193ba`
+- `EnzoVezzaro/gc2-hy4-evidence` (0 unique patches)
+- `EnzoVezzaro/gc2-hy4-spec` (0 unique patches)
+- `EnzoVezzaro/gc2-hy4-url` (3 unique patches)
+  - `4f5e6de99249288b73d9ada3b8e32b9192e376bc`
+  - `337ed29780af5eb63d0e50add13572728de944db`
+  - `db9bf480bd2ed4bd54bd32919506aa87a493a53d`
+- `EnzoVezzaro/gc3-codex-sdk` (0 unique patches)
+- `EnzoVezzaro/gc3-hy4-cli` (1 unique patches)
+  - `f4704d1b4a33eb76d04d5a65a44dfa53eb4b68cf`
+- `EnzoVezzaro/kitty-mvp-owner-a` (0 unique patches)
+- `EnzoVezzaro/logo-design` (1 unique patches)
+  - `cf6553153c6ae172f8fab7aa4aa6dd6fba1afb35`
+- `EnzoVezzaro/opus-ux-integration` (0 unique patches)
+- `EnzoVezzaro/template-01` (0 unique patches)
+- `EnzoVezzaro/ux-review` (0 unique patches)
+- `impl-2-readiness-gate` (0 unique patches)
+- `integration/gc-impl-runtime` (2 unique patches)
+  - `688cee8d030a0d309ce9047d8d710fa077da7e40`
+  - `9f041255399997161dc277d4cf230f60b31ec5fd`
+- `item-168-acceptance-harness` (2 unique patches)
+  - `f1a025da0ec4f3803440d466a03eddd9ba17aec1`
+  - `380e6c687e2d7cd1f5531158fcf57693e2a9adfe`
+- `local/gc-url-deadline-impl1` (1 unique patches)
+  - `1dea103569c7e5f2bb4f23e49ac405e0af9fd885`
+
+## Worktrees with uncommitted state at cleanup
+
+- `/Users/mac/orca/workspaces/game-composer/gamecomposer-closeout-reconcile` (refs/heads/integration/gamecomposer-closeout): 2 entries
+  - `?? .gamecomposer/`
+  - `?? desktop/node_modules/`
+- `/Users/mac/orca/workspaces/game-composer/gc-hy4-review` (refs/heads/EnzoVezzaro/gc-hy4-review): 9 entries
+  - `?? gamecomposer/__init__.py`
+  - `?? gamecomposer/__pycache__/`
+  - `?? gamecomposer/api.py`
+  - `?? gamecomposer/core.py`
+  - `?? gamecomposer/desktop.py`
+  - `?? gamecomposer/game-compose.schema.json`
+  - `?? gamecomposer/runtime.py`
+  - `?? gamecomposer/sdk.py`
+  - `?? tests/cli-impl/cli/__pycache__/`
+- `/Users/mac/orca/workspaces/game-composer/gc-tray-175` (refs/heads/EnzoVezzaro/gc-tray-175): 8 entries
+  - ` M README.md`
+  - ` M docs/PS3-ADAPTER-FEASIBILITY.md`
+  - ` M docs/architecture.md`
+  - ` M docs/roadmap.md`
+  - ` M examples/snes/README.md`
+  - ` M specs/game-compose-v0.1.md`
+  - ` M templates/README.md`
+  - `?? docs/PLATFORM-SWARM.md`
+  - tracked diff archived in `docs/branch-cleanup/gc-tray-175.patch`
+- `/Users/mac/orca/workspaces/game-composer/gc-ui-164` (refs/heads/EnzoVezzaro/gc-ui-164): 2 entries
+  - `?? examples/snes/.gamecomposer/`
+  - `?? templates/02-nes-local-homebrew/.gamecomposer/`
+- `/Users/mac/orca/workspaces/game-composer/gc2-codex-desktop` (refs/heads/EnzoVezzaro/gc2-codex-desktop): 2 entries
+  - `?? .gamecomposer/`
+  - `?? desktop/node_modules/`
+- `/Users/mac/orca/workspaces/game-composer/gc2-codex-e2e` (refs/heads/EnzoVezzaro/gc-closeout-g3-c99b4de): 1 entries
+  - `?? .gamecomposer/`
+- `/Users/mac/orca/workspaces/game-composer/gc2-codex-python` (refs/heads/EnzoVezzaro/gc2-codex-python): 1 entries
+  - `?? uv.lock`
+- `/Users/mac/orca/workspaces/game-composer/gc2-hy4-cli` (refs/heads/EnzoVezzaro/gc2-nes-product-path): 4 entries
+  - `?? examples/nes/.gamecomposer/`
+  - `?? tests/cli/_explore_cdp.py`
+  - `?? tests/cli/_probe_local.py`
+  - `?? tests/cli/bin/`
+- `/Users/mac/orca/workspaces/game-composer/gc3-codex-desktop` (refs/heads/EnzoVezzaro/gc3-codex-desktop): 6 entries
+  - ` M desktop/package.json`
+  - ` M desktop/src/contract-adapter.cjs`
+  - ` M desktop/src/index.html`
+  - ` M desktop/src/main.cjs`
+  - ` M desktop/src/preload.cjs`
+  - ` M desktop/src/renderer.js`
+  - tracked diff archived in `docs/branch-cleanup/gc3-codex-desktop.patch`
+- `/Users/mac/orca/workspaces/game-composer/gc3-hy4-cli` (refs/heads/EnzoVezzaro/gc3-hy4-cli): 2 entries
+  - `?? examples/nes/.gamecomposer/`
+  - `?? tests/cli/`
+- `/Users/mac/orca/workspaces/game-composer/gc3-hy4-review` (refs/heads/EnzoVezzaro/gc3-hy4-review): 1 entries
+  - `?? docs/PR1-5-IMPLEMENTATION-PLAN.md`
+- `/Users/mac/orca/workspaces/game-composer/gc3-hy4-spec` (refs/heads/EnzoVezzaro/gc3-hy4-spec): 1 entries
+  - `?? docs/CONFIG-SURFACE-AUDIT.md`
+- `/Users/mac/orca/workspaces/game-composer/kitty-mvp-gate-audit` (refs/heads/EnzoVezzaro/kitty-mvp-gate-audit): 1 entries
+  - `?? docs/MVP-SANDBOX-GATE-AUDIT.md`
+- `/Users/mac/orca/workspaces/game-composer/kitty-mvp-integration` (refs/heads/kitty-mvp-integration): 2 entries
+  - `?? templates/02-nes-local-homebrew/.gamecomposer/`
+  - `?? templates/02-nes-local-homebrew/data/`
