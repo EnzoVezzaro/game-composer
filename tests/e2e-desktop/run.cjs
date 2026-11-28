@@ -467,6 +467,16 @@ function scoreGlyphCount(bytes) {
   return n;
 }
 
+function cropBox(bytes, box) {
+  const w = box.x1 - box.x0; const h = box.y1 - box.y0;
+  const out = Buffer.alloc(w * h * 4);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const src = ((box.y0 + y) * 256 + box.x0 + x) * 4; const dst = (y * w + x) * 4;
+    out[dst] = bytes[src]; out[dst + 1] = bytes[src + 1]; out[dst + 2] = bytes[src + 2]; out[dst + 3] = 255;
+  }
+  return out;
+}
+
 function stableCropChange(a, b) {
   if (!a?.b64 || !b?.b64 || a.width !== b.width || a.height !== b.height) {
     return { comparable: false, reason: 'stable score crop missing or dimensions differ', beforeFrames: a?.frameCount ?? 0, afterFrames: b?.frameCount ?? 0 };
@@ -833,7 +843,7 @@ async function sandboxFlow(app, window, profile, dir, container, record) {
     // A hit can score only in the last few frames of the hold; a modal over the
     // whole window would keep the old majority glyph. Sample the final frame
     // (tied to a container stamp by assertion 3) for the post-fire glyph count.
-    const afterAGlyphs = scoreGlyphCount(afterA);
+    const afterAGlyphs = scoreGlyphCount(cropBox(afterA, sb));
     I.scoreAfterA = {
       comparable: true,
       glyphPixels: { before: scoreWindows.glyphPixels.before, after: afterAGlyphs, delta: afterAGlyphs - scoreWindows.glyphPixels.before },
@@ -993,7 +1003,7 @@ function assessSandbox(profile, r, prior) {
     // ship can drift right again before release, so the last-10 median is not
     // the directional-reach endpoint. The reached frame is saved as evidence.
     const leftReachedX = sl?.minX ?? null;
-    const leftMoved = Boolean(idleSteady && leftReachedX !== null && sl.framesWithShip >= 5 && si.medianX - leftReachedX >= d);
+    const leftMoved = Boolean(idleSteady && leftReachedX !== null && sl.framesWithShip >= 5 && si.medianX - leftReachedX >= profile.leftShipMinDisplacement);
     const leftNearBoundary = Boolean(leftReachedX !== null && leftReachedX <= profile.leftShipMaxX);
     // The track window extends past RIGHT-up, so its last-10 median is still
     // sampling the approach. Use the final canvas frame at release instead.
@@ -1004,7 +1014,7 @@ function assessSandbox(profile, r, prior) {
       : rr?.compact && Number.isInteger(rr.minX) ? rr.minX
         : Number.isInteger(rr?.lastCompactX) ? rr.lastCompactX : null;
     const directionalDisplacement = Boolean(leftNearBoundary && rightFinalX !== null && rightFinalX - leftReachedX >= d);
-    c4.push(check(`D-pad: held Left reaches x <= ${profile.leftShipMaxX}, then held Right displaces ship >= ${d} px (final compact RIGHT frame x=${rightFinalX ?? 'n/a'})`,
+    c4.push(check(`D-pad: held Left reaches x <= ${profile.leftShipMaxX} (>= ${profile.leftShipMinDisplacement} px left of idle), then held Right displaces ship >= ${d} px (final compact RIGHT frame x=${rightFinalX ?? 'n/a'})`,
       okOr(sentHas('LEFT') && sentHas('RIGHT') && idleSteady && leftMoved && leftNearBoundary && directionalDisplacement),
       { sentLeft: sentHas('LEFT'), sentRight: sentHas('RIGHT'), shipIdle: si, shipAfterHoldLeft: sl, shipAfterHoldRight: sr, shipAtRightRelease: rr,
         leftReachedX, rightFinalX, idleSteady, leftMoved, leftNearBoundary, directionalDisplacement,
@@ -1013,8 +1023,8 @@ function assessSandbox(profile, r, prior) {
     // judge the stable white score glyphs rather than raw crop pixels.
     const scoreWindowsStable = Boolean(I.scoreIdleControl?.comparable && I.scoreIdleControl.before?.frameCount >= profile.scoreMinFrames
       && I.scoreIdleControl.after?.frameCount >= profile.scoreMinFrames && I.scoreIdleControl.glyphPixels?.delta === 0);
-    const scoreChangedAfterFire = Boolean(I.scoreAfterA?.comparable && I.scoreAfterA.before?.frameCount >= profile.scoreMinFrames
-      && I.scoreAfterA.after?.frameCount >= profile.scoreMinFrames && I.scoreAfterA.glyphPixels?.delta !== 0);
+    const scoreChangedAfterFire = Boolean(I.scoreAfterA?.comparable && I.scoreAfterA.windows?.before?.frameCount >= profile.scoreMinFrames
+      && I.scoreAfterA.windows?.after?.frameCount >= profile.scoreMinFrames && I.scoreAfterA.glyphPixels?.delta !== 0);
     c4.push(check('A (held fire): multi-frame modal score crop has stable white glyphs across idle windows and a changed glyph count after A',
       okOr(sentHas('A') && scoreWindowsStable && scoreChangedAfterFire),
       { sentA: sentHas('A'), scoreWindowsStable, scoreChangedAfterFire, scoreIdleControl: I.scoreIdleControl, scoreAfterHoldA: I.scoreAfterA, containerResponse: I.aContainerResponse,

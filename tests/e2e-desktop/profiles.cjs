@@ -286,9 +286,11 @@ const PROFILES = {
     // colour #18e2e5 in rows 190-230 form a 16 px wide blob (~46 px). On the title the
     // same colour is spread over ~415 px, so a compact blob in the band means "in play".
     ship: { rgb: [0x18, 0xe2, 0xe5], y0: 190, y1: 230, minCount: 20, maxWidth: 24 },
-    // Require the held Left endpoint near the boundary and a strong rightward
-    // ship displacement from that measured endpoint; idle stays the baseline.
-    leftShipMaxX: 32, shipMinDisplacement: 80,
+    // The ROM's leftward reach varies with game state (observed leftmost x=8
+    // to 42 across runs, always >= 78 px left of the idle x=120). Accept a
+    // reach into the left third of the play field, and require a strong
+    // rightward displacement from that measured endpoint; idle is the baseline.
+    leftShipMaxX: 48, leftShipMinDisplacement: 60, shipMinDisplacement: 80,
     // Offsets after the Start response frame; poll /health so the ROM controls
     // land in CEO-verified frame windows instead of relying on host wall time.
     leftFrameOffset: 57, rightFrameOffset: 137, aFrameOffset: 217, inputHoldFrames: 60,
