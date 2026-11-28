@@ -70,10 +70,10 @@
   function errorPanel(error, retry) {
     if (!error) return null;
     return node('div', { className: 'error-panel', role: 'alert' }, [
-      node('h2', { text: error.title || 'The action could not run' }),
-      node('p', { text: error.next || 'Check the detail, fix the cause, then try again.' }),
+      node('h2', { text: error.title || t('error.viewTitle') }),
+      node('p', { text: error.next || t('error.viewNext') }),
       node('p', { className: 'error-detail', text: error.message || String(error) }),
-      retry ? button(t('action.refresh'), retry) : null,
+      retry ? button(t('error.retry'), retry) : null,
     ]);
   }
   function noticeLine() {
@@ -94,7 +94,7 @@
     return result.data;
   }
   function showError(error, retry) {
-    state.error = { title: 'This view could not load', next: 'Check the detail below, then use Retry.', message: error?.message || String(error) };
+    state.error = { title: t('error.viewTitle'), next: t('error.viewNext'), message: error?.message || String(error) };
     render();
   }
   function describe(error) {
@@ -116,14 +116,39 @@
     doc.documentElement.dataset.density = state.prefs.density;
     doc.documentElement.lang = state.prefs.locale;
     root.GCi18n.setLocale(state.prefs.locale);
+    applyStaticCopy();
+    if (studio.rerender) studio.rerender();
+    markRail(state.route);
     // CSS owns the token values (motion.css has both the media query and the
     // data-attribute selector); JS only publishes the resolved policy. Writing
     // inline styles would violate style-src 'self'.
     if (motion) {
+      // CSSOM writes are allowed under style-src 'self' (only inline style
+      // attributes are blocked), so the resolved tokens land on :root.
+      const declarations = motion.cssVariables({ reducedMotion: state.prefs.reducedMotion }).split(';');
+      for (const declaration of declarations) {
+        const [name, value] = declaration.split(':').map((part) => part && part.trim());
+        if (name && value && doc.documentElement.style) doc.documentElement.style.setProperty(name, value);
+      }
       doc.documentElement.dataset.motionState = String(motion.transitionFor('state', { reducedMotion: state.prefs.reducedMotion }).durationMs);
       doc.documentElement.dataset.motionPanel = String(motion.transitionFor('panel', { reducedMotion: state.prefs.reducedMotion }).durationMs);
     }
     syncVoxelPrefs();
+    syncIslandPrefs();
+  }
+
+  // Static copy in index.html carries data-i18n keys; English is the markup
+  // default, so this only matters after a locale change.
+  const TABLE_HEADS = ['worlds.colSandbox', 'worlds.colStatus', 'worlds.colResources', 'worlds.colPort', 'worlds.colHealth', 'worlds.colLast'];
+  function applyStaticCopy() {
+    doc.querySelectorAll('[data-i18n]').forEach((item) => { item.textContent = t(item.dataset.i18n); });
+    const skip = doc.querySelector('.skip-link');
+    if (skip) skip.textContent = t('skip.main');
+    doc.querySelectorAll('.sandbox-table thead th[scope="col"]').forEach((item, index) => {
+      if (TABLE_HEADS[index]) item.textContent = t(TABLE_HEADS[index]);
+    });
+    const rail = el('rail-nav');
+    if (rail) rail.setAttribute('aria-label', t('rail.label'));
   }
 
   // ---------- Routing ----------
@@ -150,7 +175,7 @@
       consoles: 'nav.consoles', games: 'nav.games', controllers: 'nav.controllers', wizard: 'nav.create', settings: 'nav.settings',
       sandbox: 'editor.title',
     }[kind] || 'nav.studio';
-    const crumb = el('project-name');
+    const crumb = el('route-name');
     if (crumb) crumb.textContent = t(label);
   }
   function navigate(route, options = {}) {
@@ -164,6 +189,8 @@
     syncRouteVisibility();
     markRail(target);
     setVoxelVisibility();
+    setIslandVisibility();
+    renderTour();
     render().catch(showError);
   }
   function syncRouteVisibility() {
@@ -171,7 +198,7 @@
     const shellRoute = !['project', 'sandboxes'].includes(kind);
     panel.hidden = !shellRoute;
     if (studio.showView) {
-      if (kind === 'project' || kind === 'sandboxes') studio.showView(kind);
+      studio.showView(kind === 'project' || kind === 'sandboxes' ? kind : 'shell');
     } else {
       const project = el('view-project');
       const sandboxes = el('view-sandboxes');
@@ -218,16 +245,36 @@
 
   // ---------- Discover / Registry ----------
 
+  // registry.catalog answers with the Python registry's own state: `online`
+  // (fetched now) or `offline` (served from cache). The Studio chip shows
+  // exactly that; a failed call shows as unavailable.
   async function loadCatalog() {
     if (state.catalogLoaded) return state.catalog;
-    const data = await request('registry.catalog');
-    state.catalog = Array.isArray(data?.entries) ? data.entries : (Array.isArray(data) ? data : []);
-    state.catalogLoaded = true;
+    try {
+      const data = await request('registry.catalog');
+      state.catalog = Array.isArray(data?.entries) ? data.entries : (Array.isArray(data) ? data : []);
+      state.catalogLoaded = true;
+      studio.setRegistryStatus?.({ status: data?.state === 'offline' ? 'offline' : 'online', count: state.catalog.length });
+    } catch (error) {
+      studio.setRegistryStatus?.({ status: 'error', count: 0 });
+      throw error;
+    }
     return state.catalog;
   }
+  async function refreshRegistryStatus() {
+    studio.setRegistryStatus?.({ status: 'checking', count: 0 });
+    try { await loadCatalog(); } catch { /* chip already shows the failure */ }
+  }
+  const art = root.GCPixelArt || null;
+  const KIND_FOR_ROUTE = { consoles: 'console', games: 'game', controllers: 'controller' };
+  const coverFor = (entry, routeKind) => (art ? art.dataUri(art.coverSvg(String(entry?.id || entry?.title || entry?.name || ''), KIND_FOR_ROUTE[routeKind] || entry?.kind || 'template')) : '');
 
   async function renderDiscover(kind) {
     const epoch = state.epoch;
+    if (!state.catalogLoaded) {
+      base([pageHead(t('discover.title'), t('discover.loading')),
+        node('div', { className: 'skeleton', 'aria-hidden': 'true' }, [node('i'), node('i'), node('i')])]);
+    }
     try {
       await loadCatalog();
     } catch (error) { showError(error, () => { state.catalogLoaded = false; navigate('registry'); }); return; }
@@ -249,7 +296,7 @@
     const grid = node('div', { className: 'catalog-grid' });
     const paint = () => {
       const entries = root.GCRegistryView.filter(state.catalog, { kind: kindSelect.value, consoleId: consoleSelect.value, query: search.value });
-      grid.innerHTML = root.GCRegistryView.cards(entries, t);
+      grid.innerHTML = root.GCRegistryView.cards(entries, t, coverFor);
       grid.querySelectorAll('[data-action="detail"]').forEach((item) => item.addEventListener('click', () => {
         const entry = state.catalog.find((candidate) => candidate.id === item.dataset.id);
         if (entry) navigate(`registry/detail/${encodeURIComponent(entry.id)}`);
@@ -279,7 +326,7 @@
       const result = await request('registry.preview', { kind: entry.kind, id: entry.id });
       previewText = result?.manifestText || JSON.stringify(result?.entry || {}, null, 2);
     } catch (error) { state.error = describe(error); }
-    const detail = html(root.GCRegistryView.detail(entry, t));
+    const detail = html(root.GCRegistryView.detail(entry, t, coverFor));
     detail.querySelector('[data-action="add"]')?.addEventListener('click', async () => {
       try {
         await request('library.add', { kind: entry.kind, id: entry.id });
@@ -314,7 +361,7 @@
       tabs.append(item);
     }
     const list = node('div', { className: 'library-grid' });
-    list.innerHTML = root.GCLibraryView.render(state.library, kind, t);
+    list.innerHTML = root.GCLibraryView.render(state.library, kind, t, coverFor);
     list.querySelectorAll('button').forEach((item) => item.classList.add('button', 'small'));
     list.querySelectorAll('[data-favorite]').forEach((item) => {
       item.classList.add('icon-button');
@@ -333,7 +380,7 @@
 
     const importPanel = node('div', { className: 'panel panel-pad panel-gap' });
     const pathInput = node('input', { type: 'text', 'aria-label': t('library.gameFile'), placeholder: t('library.gameFile'), dataset: { navKey: 'library-path' } });
-    const titleInput = node('input', { type: 'text', 'aria-label': t('library.title'), placeholder: t('library.title'), required: true });
+    const titleInput = node('input', { type: 'text', 'aria-label': t('library.gameTitle'), placeholder: t('library.gameTitle'), required: true });
     const consoleInput = node('select', { 'aria-label': t('library.console'), required: true });
     consoleInput.append(node('option', { value: '', text: t('library.console') }));
     for (const item of (state.catalog || []).filter((entry) => entry.kind === 'console')) {
@@ -342,7 +389,7 @@
     for (const item of (state.library?.consoles || [])) {
       if (![...consoleInput.options].some((option) => option.value === item.id)) consoleInput.append(node('option', { value: item.id, text: item.name || item.id }));
     }
-    const drop = node('div', { className: 'rom-drop', tabindex: '0', role: 'button', 'aria-label': t('library.importFolder'), text: `${t('library.importFile')} · ${t('library.importFolder')} (drag a file or folder here)` });
+    const drop = node('div', { className: 'rom-drop', tabindex: '0', role: 'button', 'aria-label': t('library.importFolder'), text: `${t('library.importFile')} · ${t('library.importFolder')} — ${t('library.dropHint')}` });
     drop.addEventListener('dragover', (event) => { event.preventDefault(); drop.classList.add('is-dragging'); });
     drop.addEventListener('dragleave', () => drop.classList.remove('is-dragging'));
     drop.addEventListener('drop', (event) => {
@@ -363,7 +410,7 @@
     importPanel.append(
       node('div', { className: 'field' }, [node('span', { text: t('library.gameFile') }), pathInput]),
       drop,
-      node('div', { className: 'field' }, [node('span', { text: t('library.title') }), titleInput]),
+      node('div', { className: 'field' }, [node('span', { text: t('library.gameTitle') }), titleInput]),
       node('div', { className: 'field' }, [node('span', { text: t('library.console') }), consoleInput]),
       node('div', { className: 'toolbar' }, [
         button(t('library.importFile'), () => add(false), 'primary'), button(t('library.importFolder'), () => add(true)),
@@ -382,10 +429,10 @@
     const game = (state.library?.games || []).find((item) => item.id === id);
     if (!game) return;
     const form = node('form', { className: 'library-form' });
-    const title = node('input', { type: 'text', name: 'title', value: game.title || '', 'aria-label': t('library.title'), required: true });
-    const notes = node('textarea', { name: 'notes', 'aria-label': 'Notes', value: game.notes || '' });
-    form.append(node('div', { className: 'field' }, [node('span', { text: t('library.title') }), title]),
-      node('div', { className: 'field' }, [node('span', { text: 'Notes' }), notes]),
+    const title = node('input', { type: 'text', name: 'title', value: game.title || '', 'aria-label': t('library.gameTitle'), required: true });
+    const notes = node('textarea', { name: 'notes', 'aria-label': t('library.notes'), value: game.notes || '' });
+    form.append(node('div', { className: 'field' }, [node('span', { text: t('library.gameTitle') }), title]),
+      node('div', { className: 'field' }, [node('span', { text: t('library.notes') }), notes]),
       node('div', { className: 'form-actions' }, [
         node('button', { type: 'submit', className: 'button primary', text: t('library.save') }),
         button(t('library.cancelEdit'), () => navigate(kind)),
@@ -431,15 +478,16 @@
     if (w.stage === 0) {
       body.append(await selectStage());
       aside = node('div', { className: 'create-aside' }, [
-        node('div', { className: 'panel panel-pad' }, [node('h2', { text: t('create.launchNote') })]),
+        node('div', { className: 'panel panel-pad' }, [node('h2', { text: t('editor.readOnly') }), node('p', { className: 'lede', text: t('create.launchNote') })]),
         node('pre', { className: 'terminal', text: w.manifestText || t('create.noSource') }),
       ]);
+      body.append(aside); aside = null;
     } else if (w.stage === 1) {
       const split = await configureStage();
       body.replaceChildren(...split);
     } else {
       body.append(reviewStage());
-      aside = node('div', { className: 'create-aside' }, [node('pre', { className: 'terminal', text: w.manifestText })]);
+      body.append(node('div', { className: 'create-aside' }, [node('pre', { className: 'terminal', text: w.manifestText })]));
     }
     const actions = node('div', { className: 'create-actions' }, [
       button(t('action.cancel'), () => { state.wizard = null; navigate('project'); }),
@@ -503,9 +551,9 @@
         if (file?.path) choose(file.path).catch((error) => showError(error));
       });
       form.append(drop);
-      const title = node('input', { type: 'text', 'aria-label': t('library.title'), value: w.title, placeholder: t('library.title') });
+      const title = node('input', { type: 'text', 'aria-label': t('library.gameTitle'), value: w.title, placeholder: t('library.gameTitle') });
       title.addEventListener('input', () => { w.title = title.value; });
-      form.append(node('label', { className: 'field' }, [node('span', { text: t('library.title') }), title]));
+      form.append(node('label', { className: 'field' }, [node('span', { text: t('library.gameTitle') }), title]));
       form.append(picker('library.console', w.consoleOptions || [], w.consoleId, (value) => { w.consoleId = value; composeDraft().then(() => renderWizard()); }));
       form.append(picker('library.controllersNote', w.controllerOptions || [], w.controllerId, (value) => { w.controllerId = value; composeDraft().then(() => renderWizard()); }));
     } else if (w.source.type === 'library') {
@@ -515,7 +563,7 @@
         const consoles = state.library?.consoles || [];
         if (!games.length) form.append(node('p', { className: 'empty', text: t('library.emptyFiltered') }));
         form.append(node('p', { className: 'field' }, [node('span', { text: t('create.fromLibrary') })]));
-        form.append(picker('library.title', games.map((game) => ({ id: game.id, name: game.title })), w.source.id || '', (value) => {
+        form.append(picker('library.gameTitle', games.map((game) => ({ id: game.id, name: game.title })), w.source.id || '', (value) => {
           w.source = { type: 'library', id: value, gameId: value };
           composeDraft().then(() => renderWizard());
         }));
@@ -528,7 +576,7 @@
     description.addEventListener('input', () => { w.description = description.value; });
     form.append(node('label', { className: 'field' }, [node('span', { text: t('create.name') }), name, node('small', { text: t('create.uniqueName') })]),
       node('label', { className: 'field' }, [node('span', { text: t('create.description') }), description]));
-    if (!w.romPath && (w.source.type === 'local' || !w.manifestText)) form.append(node('p', { className: 'empty', text: t('create.noSource') }));
+    if (!w.romPath && !w.manifestText && !w.source.id) form.append(node('p', { className: 'empty', text: t('create.noSource') }));
     return form;
   }
   function picker(label, options, selected, onChange) {
@@ -607,7 +655,7 @@
     }
     await request(operation, payload);
     state.wizard = null;
-    setNotice('Sandbox created from a validated manifest. Status is read from Kiri.');
+    setNotice(t('create.created'));
     navigate('sandboxes', { keepNotice: true });
     if (studio.refresh) await studio.refresh();
   }
@@ -695,7 +743,7 @@
     const facts = [
       [t('create.name'), w.name], [t('create.description'), w.description || '—'],
       [t('create.source'), w.source.type === 'template' ? w.source.id : w.source.type === 'local' ? w.romPath : w.source.id],
-      [t('create.declared'), w.document ? `${Object.keys(w.document.services || {}).length} service(s)` : '—'],
+      [t('create.declared'), w.document ? t('create.services', { count: Object.keys(w.document.services || {}).length }) : '—'],
       [t('status.valid'), w.validation ? (w.validation.ok ? t('status.valid') : t('status.invalid')) : '—'],
     ];
     return node('div', { className: 'create-form' }, [
@@ -786,7 +834,7 @@
     baseFor(epoch, [
       pageHead(t('editor.title'), `${t('editor.lede')} ${project.configPath}`),
       node('div', { className: 'manifest-split' }, [form, node('div', { className: 'panel panel-pad' }, [
-        node('h2', { text: t('editor.needFile') }), node('p', { className: 'local-note', text: t('discover.localOnly') }),
+        node('p', { className: 'lede', text: t('editor.needFile') }), node('p', { className: 'local-note', text: t('discover.localOnly') }),
       ])]),
       noticeLine(), errorPanel(state.error, () => { state.error = null; renderEditor(); }), actions,
     ]);
@@ -834,14 +882,21 @@
     });
     form?.querySelector('[data-action="clear-cache"]')?.addEventListener('click', () => {
       const status = host.querySelector('[data-save-status]');
-      if (status) status.textContent = 'Cache clearing is not available in this build.';
+      if (status) status.textContent = t('settings.cacheUnavailable');
     });
     form?.querySelector('[data-action="open-folder"]')?.addEventListener('click', () => {
       const status = host.querySelector('[data-save-status]');
-      if (status) status.textContent = settings.library?.dataFolder || 'No folder configured.';
+      if (status) status.textContent = settings.library?.dataFolder || t('settings.noFolder');
     });
+    if ((group || 'appearance') === 'about') {
+      // The owner's full Kitty lockup (crop of assets/brand/kitty_logo.png).
+      host.querySelector('.settings-section h2')?.after(node('img', {
+        className: 'about-lockup', src: '../assets/brand/logo/kitty-lockup.png', alt: 'Kitty — The Game Composer', width: '320', height: '250',
+      }));
+      if (tour) host.querySelector('.settings-section form')?.append(button(t('tour.restart'), () => { navigate('project'); tour.restart(); focusTour(); }, 'tour-restart'));
+    }
     baseFor(epoch, [
-      pageHead(t('nav.settings'), 'Preferences apply to this desktop app and future sandboxes.'),
+      pageHead(t('nav.settings'), t('settings.lede')),
       host, noticeLine(), errorPanel(state.error, () => { state.error = null; renderSettings(group); }),
     ]);
   }
@@ -871,6 +926,7 @@
         state: voxelState(snapshot),
         visible: false,
         reducedMotion: state.prefs.reducedMotion,
+        groundColor: themeGround() || '#ebeade',
         extent: 4.5, // one instance fills the stage; the camera never implies scale as data
         width: 640, height: 240,
       });
@@ -879,16 +935,20 @@
       // status strip and table remain the source of truth.
       voxel = null;
     }
-    if (!voxel.available) {
+    if (!voxel || !voxel.available) {
       canvas.hidden = true;
       const holder = el('stage-canvas');
-      if (holder) { holder.classList.add('voxel-unavailable'); holder.textContent = 'Voxel rendering is unavailable. Live state is listed in the table and status strip.'; }
+      if (holder) { holder.classList.add('voxel-unavailable'); holder.textContent = t('world.voxelUnavailable'); }
     }
     voxelSignature = JSON.stringify(voxelState(snapshot));
     updateVoxelSelection(snapshot);
   }
+  function themeGround() {
+    try { return root.getComputedStyle(doc.documentElement).getPropertyValue('--raised').trim() || null; } catch { return null; }
+  }
   function syncVoxelPrefs() {
     if (!voxel) return;
+    voxel.setGround?.(themeGround());
     voxel.setReducedMotion(state.prefs.reducedMotion);
     setVoxelVisibility();
   }
@@ -932,6 +992,100 @@
     if (root.addEventListener) root.addEventListener('beforeunload', () => observer.disconnect());
   }
 
+  // ---------- Studio hero island ----------
+
+  // Decorative only: the island carries no product state. Under reduced
+  // motion it is one still frame; without WebGL the committed still image
+  // (rendered from the same scene) is shown instead.
+  let island = null;
+  function initIsland() {
+    const canvas = el('island-canvas');
+    const holder = el('hero-art');
+    const still = el('hero-still');
+    if (!canvas || !holder) return;
+    const islandModule = root.GCVoxelIsland;
+    try {
+      island = islandModule ? islandModule.createIslandScene({
+        THREE: root.THREE || null, canvas, document: doc,
+        width: canvas.clientWidth || 720, height: canvas.clientHeight || 460,
+        reducedMotion: state.prefs.reducedMotion || prefersReducedMotion(), visible: true, extent: 11.5,
+      }) : null;
+    } catch { island = null; }
+    if (!island || !island.available) {
+      holder.classList.add('is-still');
+      if (still) still.hidden = false;
+      island = null;
+      return;
+    }
+    if (root.ResizeObserver) {
+      let queued = false;
+      const observer = new root.ResizeObserver((entries) => {
+        const box = entries[0]?.contentRect;
+        if (!box || !island || box.width <= 0 || box.height <= 0 || queued) return;
+        queued = true;
+        root.requestAnimationFrame(() => { queued = false; if (island) island.resize(Math.round(box.width), Math.round(box.height)); });
+      });
+      observer.observe(canvas);
+      if (root.addEventListener) root.addEventListener('beforeunload', () => observer.disconnect());
+    }
+    if (root.addEventListener) root.addEventListener('beforeunload', () => { if (island) island.dispose(); });
+  }
+  function prefersReducedMotion() {
+    try { return Boolean(root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch { return false; }
+  }
+  function syncIslandPrefs() {
+    if (island) island.setReducedMotion(state.prefs.reducedMotion || prefersReducedMotion());
+  }
+  function setIslandVisibility() {
+    if (island) island.setVisible(routeKind(state.route) === 'project');
+  }
+
+  // ---------- Onboarding tour ----------
+
+  const tour = root.GCTour ? root.GCTour.createTour((() => { try { return root.localStorage; } catch { return null; } })()) : null;
+  let tourTarget = null;
+  function renderTour() {
+    const card = el('tour');
+    if (!card || !tour) return;
+    const current = tour.state;
+    if (tourTarget) { tourTarget.classList.remove('tour-target'); tourTarget = null; }
+    // The card belongs to Studio home; its step is kept while you browse.
+    card.hidden = !current.open || routeKind(state.route) !== 'project';
+    if (card.hidden) return;
+    const step = tour.step();
+    const total = root.GCTour.STEPS.length;
+    el('tour-title').textContent = t(`tour.${step.id}.title`);
+    el('tour-body').textContent = t(`tour.${step.id}.body`);
+    el('tour-count').textContent = root.GCTour.counter(current.index, total);
+    el('tour-step-text').textContent = t('tour.step', { n: current.index + 1, total });
+    el('tour-dots').replaceChildren(...root.GCTour.STEPS.map((_, index) => node('i', {
+      dataset: { current: String(index === current.index), done: String(index < current.index) },
+    })));
+    el('tour-next-label').textContent = current.index === total - 1 ? t('tour.done') : t('tour.next');
+    if (step.target) {
+      tourTarget = doc.querySelector(step.target);
+      if (tourTarget) tourTarget.classList.add('tour-target');
+    }
+  }
+  function focusTour() {
+    renderTour();
+    el('tour-next')?.focus();
+  }
+  if (tour) {
+    tour.subscribe(renderTour);
+    el('tour-next')?.addEventListener('click', () => {
+      const wasLast = tour.state.index === root.GCTour.STEPS.length - 1;
+      tour.next();
+      if (wasLast) el('project-title')?.focus();
+    });
+    el('tour-skip')?.addEventListener('click', () => { tour.skip(); el('project-title')?.focus(); });
+    el('tour')?.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') { event.preventDefault(); tour.skip(); el('project-title')?.focus(); }
+      else if (event.key === 'ArrowRight') { event.preventDefault(); tour.next(); }
+      else if (event.key === 'ArrowLeft') { event.preventDefault(); tour.back(); }
+    });
+  }
+
   // ---------- Events ----------
 
   doc.querySelectorAll('[data-route]').forEach((item) => item.addEventListener('click', () => navigate(item.dataset.route)));
@@ -948,8 +1102,11 @@
   async function startup() {
     try { await applyPreferences(await api.getSettings()); } catch { applyPreferences(null); }
     initVoxel();
+    initIsland();
     navigate('project');
+    renderTour();
+    refreshRegistryStatus();
   }
-  Object.assign(studio, { navigate, back, route: () => state.route, applyPreferences });
+  Object.assign(studio, { navigate, back, route: () => state.route, applyPreferences, tour });
   startup();
 }(typeof window !== 'undefined' ? window : null));

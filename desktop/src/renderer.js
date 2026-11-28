@@ -10,6 +10,17 @@
   const model = root.GCSandbox;
   const LOG_POLL_MS = 4000;
   const el = (id) => doc.getElementById(id);
+  const status = root.GCStudioStatus || null;
+  const art = root.GCPixelArt || null;
+  // New Studio copy goes through i18n when it is loaded; English otherwise.
+  const tr = (key, fallback, vars = {}) => {
+    const t = root.GCi18n && root.GCi18n.t;
+    const text = t ? t(key, vars) : key;
+    const out = text && text !== key ? text : fallback;
+    return String(out).replace(/\{([^}]+)\}/g, (_, name) => String(vars[name] ?? ''));
+  };
+  const translator = (key, vars) => tr(key, status ? status.FALLBACK[key] || key : key, vars);
+  const locale = () => (root.GCi18n && root.GCi18n.getLocale ? root.GCi18n.getLocale() : 'en');
 
   const ui = {
     navProject: el('nav-project'),
@@ -83,6 +94,10 @@
     actionError: null,
     notice: '',
     creating: {}, // configPath -> true while "New instance" runs
+    openedAt: {}, // configPath -> ms when this session opened or restored it
+    kiri: { status: 'unknown', count: 0 }, // last Kiri listing result
+    registry: { status: 'unknown', count: 0 }, // set by the shell from registry.catalog
+    menuOpen: null, // configPath whose recent-row menu is open
   };
   let logTimer = null;
   const inFlight = new Map(); // row key -> request it waits on
@@ -199,7 +214,8 @@
       const projects = addProject(project);
       const sandboxes = model.buildSandboxState(projects, currentRecords(), state.sandboxes);
       const first = sandboxes.order.find((key) => sandboxes.rows[key].configPath === project.configPath);
-      setState({ openingId: null, projects, sandboxes, selected: first || state.selected, actionError: null, notice: '', view: 'sandboxes' });
+      const openedAt = { ...state.openedAt, [project.configPath]: Date.now() };
+      setState({ openingId: null, projects, sandboxes, openedAt, selected: first || state.selected, actionError: null, notice: '', view: 'sandboxes' });
       el('sandboxes-title').focus();
       refresh();
     } catch (error) {
@@ -214,6 +230,7 @@
     setState({
       projects,
       sandboxes,
+      menuOpen: null,
       selected: sandboxes.rows[state.selected] ? state.selected : sandboxes.order[0] || null,
       notice: 'Project closed here. Its sandboxes keep running in Kiri until you stop them.',
     });
@@ -223,6 +240,18 @@
     return new Set(state.projects.filter((project) => project.origin?.kind === 'template').map((project) => project.origin.id));
   }
 
+  function coverImage(seed, kind, className) {
+    if (!art) return null;
+    return node('img', { className, src: art.dataUri(art.coverSvg(seed, kind)), alt: '', 'aria-hidden': 'true' });
+  }
+
+  function icon(name, extra = '') {
+    return node('span', { className: `icon icon-${name} ${extra}`.trim(), 'aria-hidden': 'true' });
+  }
+
+  // Featured templates: every template from templates/README.md as a card
+  // with a procedural pixel cover. Title, description and platforms are the
+  // template's own; nothing is invented.
   function renderTemplates() {
     ui.templatesEmpty.hidden = state.templates.length > 0;
     const open = openTemplateIds();
@@ -234,17 +263,23 @@
         className: 'template',
         'aria-current': isOpen ? 'true' : null,
         'aria-busy': loading ? 'true' : null,
+        'aria-label': tr('home.openTemplate', `Open template ${template.title}`, { name: template.title }),
         disabled: Boolean(state.openingId) || !runtimeReady(),
         dataset: { id: template.id, focusKey: `${template.id}|select` },
-        onClick: () => (isOpen ? showView('sandboxes') : openProject(() => desktop.openTemplate(template.id), template.id)),
+        onClick: () => (isOpen ? goView('sandboxes') : openProject(() => desktop.openTemplate(template.id), template.id)),
       }, [
-        node('span', { className: 'template-number', text: template.number, 'aria-hidden': 'true' }),
+        node('span', { className: 'template-cover' }, [
+          coverImage(template.id, 'template', 'template-art'),
+          node('span', { className: 'template-number', text: template.number, 'aria-hidden': 'true' }),
+          node('span', { className: 'template-kind', text: tr('home.kindTemplate', 'Template') }),
+          node('span', { className: 'template-state', text: loading ? tr('home.templateOpening', 'Opening…') : isOpen ? tr('home.templateOpen', 'Open') : '' }),
+        ].filter(Boolean)),
         node('span', { className: 'template-body' }, [
           node('span', { className: 'template-title', text: template.title }),
           node('span', { className: 'template-desc', text: template.description }),
+          icon('arrow', 'template-arrow'),
         ]),
         node('span', { className: 'template-tags' }, template.platforms.map((platform) => node('span', { className: 'tag', text: platform }))),
-        node('span', { className: 'template-state', text: loading ? 'Opening…' : isOpen ? 'Open' : '' }),
       ]);
       return node('li', {}, [button]);
     });
@@ -272,45 +307,88 @@
     renderStudioHome();
   }
 
-  // Studio home reads only state this renderer already owns. No source is invented.
+  // Studio home reads only state this renderer already owns (plus the
+  // registry status the shell reports from registry.catalog). No source is
+  // invented; chip text comes from studio-status.js.
+  function homeChips() {
+    if (status) return status.homeChips({ runtime: state.runtime, registry: state.registry, projects: state.projects.length }, translator);
+    const runtime = state.runtime;
+    const runtimeState = !runtime || runtime.checking ? 'checking' : runtime.ok ? 'ok' : 'error';
+    return [
+      { key: 'runtime', state: runtimeState, icon: runtimeState === 'ok' ? 'check' : 'clock', text: runtimeState === 'ok' ? 'Runtime ready' : runtimeState === 'error' ? 'Runtime needs setup' : 'Checking runtime' },
+      { key: 'registry', state: state.registry.status, icon: 'cube', text: `Registry ${state.registry.status}` },
+      { key: 'projects', state: state.projects.length ? 'ok' : 'unknown', icon: 'globe', text: `${state.projects.length} projects` },
+    ];
+  }
+
+  function closeMenus() {
+    if (state.menuOpen) setState({ menuOpen: null });
+  }
+
+  function recentRow(project) {
+    const name = project.config?.name ?? 'Project';
+    const opened = state.openedAt[project.configPath];
+    const when = status && opened ? status.relativeTime(opened, Date.now(), locale(), translator) : '';
+    const menuOpen = state.menuOpen === project.configPath;
+    const firstRow = state.sandboxes.order.map((key) => state.sandboxes.rows[key]).find((row) => row && row.configPath === project.configPath);
+    const menuItems = [
+      node('button', { type: 'button', role: 'menuitem', text: tr('home.menuWorlds', 'Open worlds'), dataset: { focusKey: `${project.configPath}|menu-worlds` }, onClick: () => { setState({ menuOpen: null }); goView('sandboxes'); } }),
+      firstRow ? node('button', {
+        type: 'button', role: 'menuitem', text: tr('home.menuEdit', 'Edit manifest'),
+        onClick: () => { setState({ menuOpen: null }); root.GCStudio?.navigate?.(`sandbox/${encodeURIComponent(project.configPath)}#${firstRow.instance}`); },
+      }) : null,
+      node('button', { type: 'button', role: 'menuitem', className: 'danger', text: tr('home.menuClose', 'Close project'), onClick: () => closeProject(project.configPath) }),
+    ].filter(Boolean);
+    const menu = node('div', { className: 'menu', role: 'menu', 'aria-label': tr('home.moreFor', `More actions for ${name}`, { name }), hidden: !menuOpen }, menuItems);
+    const toggle = node('button', {
+      type: 'button',
+      className: 'icon-button',
+      'aria-haspopup': 'menu',
+      'aria-expanded': menuOpen ? 'true' : 'false',
+      'aria-label': tr('home.moreFor', `More actions for ${name}`, { name }),
+      dataset: { focusKey: `${project.configPath}|menu` },
+      onClick: () => setState({ menuOpen: menuOpen ? null : project.configPath }),
+    }, [icon('kebab')]);
+    return node('div', { className: 'recent-row', dataset: { project: project.configPath } }, [
+      coverImage(project.configPath, 'template', 'recent-thumb') || node('span', { className: 'recent-thumb', 'aria-hidden': 'true' }),
+      node('span', { className: 'recent-body' }, [
+        node('span', { className: 'project-title', text: name }),
+        node('span', { className: 'recent-meta', text: when ? `${tr('home.opened', `Opened ${when}`, { time: when })} · ${project.configPath}` : project.configPath }),
+      ]),
+      node('button', {
+        type: 'button', className: 'open-pill',
+        'aria-label': `Open worlds for ${name}`,
+        dataset: { focusKey: `${project.configPath}|open` },
+        onClick: () => goView('sandboxes'),
+      }, [icon('play'), node('span', { text: tr('home.open', 'Open') })]),
+      node('span', { className: 'kebab' }, [toggle, menu]),
+    ]);
+  }
+
   function renderStudioHome() {
     if (!ui.studioReadiness) return;
-    const runtime = state.runtime;
-    const chips = [
-      ['Python', !runtime || runtime.checking ? 'checking' : runtime.ok ? 'ok' : 'error',
-        !runtime || runtime.checking ? 'checking' : runtime.ok ? `${runtime.version}` : 'setup needed'],
-      ['Kiri', state.sandboxes.order.length ? 'ok' : 'unknown',
-        state.sandboxes.order.length ? `${state.sandboxes.order.length} in listing` : 'not read yet'],
-      ['Projects', 'unknown', String(state.projects.length)],
-      ['Templates', 'unknown', String(state.templates.length)],
-    ];
-    ui.studioReadiness.replaceChildren(...chips.map(([label, status, text]) => node('span', {
-      className: 'hud-chip', dataset: { state: status, label },
-    }, [node('span', { className: 'dot', 'aria-hidden': 'true' }), node('span', { text: `${label} · ${text}` })])));
+    ui.studioReadiness.replaceChildren(...homeChips().map((chip) => node('span', {
+      className: 'status-chip', dataset: { state: chip.state, label: chip.key },
+    }, [icon(chip.icon), node('span', { text: chip.text })])));
 
     ui.studioRecent.hidden = state.projects.length === 0;
-    ui.studioRecentList.replaceChildren(...state.projects.map((project) => node('div', { className: 'recent-row' }, [
-      node('span', { className: 'project-title', text: project.config?.name ?? 'Project' }),
-      node('span', { className: 'mono cell-sub', text: project.configPath }),
-      node('button', {
-        type: 'button', className: 'button small', text: 'Open worlds',
-        'aria-label': `Open worlds for ${project.config?.name ?? 'this project'}`,
-        onClick: () => showView('sandboxes'),
-      }),
-    ])));
+    preserveFocus(ui.studioRecentList, () => ui.studioRecentList.replaceChildren(...state.projects.map(recentRow)));
 
     const active = state.sandboxes.order
       .map((key) => state.sandboxes.rows[key])
       .filter((row) => row && row.container && row.status !== 'stopped');
     ui.studioActive.hidden = active.length === 0;
     ui.studioActiveList.replaceChildren(...active.slice(0, 8).map((row) => node('div', { className: 'recent-row' }, [
-      node('span', { className: 'project-title', text: `${row.service} #${row.instance}` }),
+      coverImage(`${row.configPath}#${row.service}`, 'console', 'recent-thumb') || node('span', { className: 'recent-thumb', 'aria-hidden': 'true' }),
+      node('span', { className: 'recent-body' }, [
+        node('span', { className: 'project-title', text: `${row.service} #${row.instance}` }),
+        node('span', { className: 'recent-meta', text: row.url || projectLabel(row.configPath) }),
+      ]),
       pill(row.status),
-      node('span', { className: 'mono cell-sub', text: row.url || projectLabel(row.configPath) }),
       node('button', {
         type: 'button', className: 'button small', text: 'Inspect',
         'aria-label': `Inspect ${row.service} #${row.instance}`,
-        onClick: () => { setState({ selected: row.key }); showView('sandboxes'); },
+        onClick: () => { setState({ selected: row.key }); goView('sandboxes'); },
       }),
     ])));
   }
@@ -341,6 +419,7 @@
       const sandboxes = model.reduceSandboxes(state.sandboxes, { type: 'listing', projects: state.projects, records, at: Date.now() });
       setState({
         sandboxes,
+        kiri: { status: 'ok', count: Array.isArray(records) ? records.length : 0 },
         selected: sandboxes.rows[state.selected] ? state.selected : sandboxes.order[0] || null,
         ...(quiet ? {} : { notice: `Status read from Kiri at ${formatTime(Date.now())}.` }),
       });
@@ -349,7 +428,7 @@
     } catch (error) {
       if (seq !== refreshSeq) return null;
       const described = describeError(error);
-      setState({ actionError: { ...described, operation: 'status', target: null }, notice: `Status failed at ${formatTime(Date.now())}.` });
+      setState({ kiri: { status: 'error', count: 0 }, actionError: { ...described, operation: 'status', target: null }, notice: `Status failed at ${formatTime(Date.now())}.` });
       return null;
     }
   }
@@ -362,16 +441,19 @@
     if (!records) return;
     const manifests = [...new Set(records.map((record) => record.manifest).filter(Boolean))];
     let projects = state.projects;
+    const openedAt = { ...state.openedAt };
     for (const manifest of manifests) {
       if (projects.some((project) => project.configPath === manifest)) continue;
       try {
-        projects = [...projects, await desktop.restoreProject(manifest)];
+        const restoredProject = await desktop.restoreProject(manifest);
+        projects = [...projects, restoredProject];
+        openedAt[restoredProject.configPath] = Date.now();
       } catch {
         // A manifest that moved or no longer validates stays under "Other sandboxes".
       }
     }
     if (projects !== state.projects) {
-      setState({ projects, notice: `Reopened ${projects.length} project${projects.length === 1 ? '' : 's'} with sandboxes in Kiri.` });
+      setState({ projects, openedAt, notice: `Reopened ${projects.length} project${projects.length === 1 ? '' : 's'} with sandboxes in Kiri.` });
       await refresh({ quiet: true });
     }
   }
@@ -506,14 +588,20 @@
 
   // Counts shown beside the voxel stage are the same Kiri-derived counts as the
   // summary strip; the stage never invents a metric.
-  function renderStage() {
+  // The Kiri chip reports the last listing call itself: unknown before the
+  // first read, ready (with the record count) after a successful one, and
+  // unavailable when the listing failed.
+  function renderKiriHud() {
     const hud = el('hud-kiri');
-    if (hud) {
-      const total = state.sandboxes.order.length;
-      hud.dataset.state = total ? 'ok' : 'unknown';
-      const text = el('hud-kiri-text');
-      if (text) text.textContent = total ? `Kiri · ${total} in listing` : 'Kiri · not read';
-    }
+    if (!hud) return;
+    const view = status ? status.kiriHud(state.kiri, translator)
+      : { state: state.kiri.status, text: state.kiri.status === 'ok' ? `Kiri: ready · ${state.kiri.count} in listing` : state.kiri.status === 'error' ? 'Kiri: unavailable' : 'Kiri: unknown' };
+    hud.dataset.state = view.state;
+    const text = el('hud-kiri-text');
+    if (text) text.textContent = view.text;
+  }
+
+  function renderStage() {
     if (!ui.stageCounts) return;
     const counts = model.summarize(state.sandboxes);
     const items = [['total', counts.total]];
@@ -831,10 +919,12 @@
     const count = state.projects.length;
     ui.projectName.textContent = count === 0 ? 'No project open'
       : count === 1 ? (state.projects[0].config?.name ?? 'Project') : `${count} projects`;
+    ui.projectName.dataset.hasProject = count === 0 ? 'false' : 'true';
   }
 
   function render() {
     renderNav();
+    renderKiriHud();
     renderRuntime();
     renderProject();
     renderSandboxes();
@@ -868,9 +958,17 @@
     };
   }
 
+  // Route through the single shell when it is loaded so its panel, rail and
+  // breadcrumb stay in step; fall back to the local switch (Node tests).
+  function goView(view) {
+    if (root.GCStudio && typeof root.GCStudio.navigate === 'function') root.GCStudio.navigate(view);
+    else showView(view);
+  }
+
+  // 'shell' hides both live views while the shell shows a routed destination.
   function showView(view) {
     setState({ view });
-    el(view === 'project' ? 'project-title' : 'sandboxes-title').focus();
+    if (view === 'project' || view === 'sandboxes') el(view === 'project' ? 'project-title' : 'sandboxes-title').focus();
   }
 
   // Arrow keys move between rail buttons, and between rows in the sandbox table.
@@ -912,10 +1010,10 @@
       ui.openFile.disabled = true;
       return;
     }
-    ui.navProject.addEventListener('click', () => showView('project'));
-    ui.navSandboxes.addEventListener('click', () => showView('sandboxes'));
-    ui.goProject.addEventListener('click', () => showView('project'));
-    ui.runtimeChip.addEventListener('click', () => { showView('project'); checkRuntime(true).then(restoreFromKiri); });
+    ui.navProject.addEventListener('click', () => goView('project'));
+    ui.navSandboxes.addEventListener('click', () => goView('sandboxes'));
+    ui.goProject.addEventListener('click', () => goView('project'));
+    ui.runtimeChip.addEventListener('click', () => { goView('project'); checkRuntime(true).then(restoreFromKiri); });
     ui.recheckRuntime.addEventListener('click', () => checkRuntime(true).then(restoreFromKiri));
     ui.copyCommand.addEventListener('click', copyCommand);
     ui.openFile.addEventListener('click', () => openProject(() => desktop.openProject(), null));
@@ -948,7 +1046,7 @@
     for (const [id, route] of [['quick-create', 'wizard'], ['quick-discover', 'registry'], ['quick-worlds', 'sandboxes']]) {
       el(id)?.addEventListener('click', () => {
         if (root.GCStudio && typeof root.GCStudio.navigate === 'function') root.GCStudio.navigate(route);
-        else if (route === 'sandboxes') showView('sandboxes');
+        else if (route === 'sandboxes') goView('sandboxes');
       });
     }
     el('edit-manifest')?.addEventListener('click', () => {
@@ -957,17 +1055,30 @@
     });
     desktop.onTrayNavigate?.(async (request) => {
       if (!request || typeof request !== 'object') return;
-      if (request.kind === 'newSandbox') { showView('project'); return; }
+      if (request.kind === 'newSandbox') { goView('project'); return; }
       if (!['sandbox', 'logs'].includes(request.kind) || typeof request.manifest !== 'string' || typeof request.instance !== 'string' || typeof request.service !== 'string') return;
       await refresh({ quiet: true });
       const row = Object.values(state.sandboxes.rows).find((item) => item.configPath === request.manifest && item.instance === request.instance && item.service === request.service);
-      showView('sandboxes');
+      goView('sandboxes');
       if (row) {
         setState({ selected: row.key });
         if (request.kind === 'logs') runAction('logs', rowTarget(row));
       }
     });
     initKeyboard();
+    if (typeof doc.addEventListener === 'function') {
+      // Escape or a click elsewhere closes an open recent-project menu and
+      // returns focus to its toggle.
+      doc.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape' || !state.menuOpen) return;
+        const key = `${state.menuOpen}|menu`;
+        setState({ menuOpen: null });
+        [...ui.studioRecentList.querySelectorAll('[data-focus-key]')].find((item) => item.dataset.focusKey === key)?.focus();
+      });
+      doc.addEventListener('click', (event) => {
+        if (state.menuOpen && !(event.target && event.target.closest && event.target.closest('.kebab'))) closeMenus();
+      });
+    }
     render();
     startup();
     loadTemplates();
@@ -986,6 +1097,9 @@
     openProjectFile: () => openProject(() => desktop?.openProject(), null),
     onRendererChange: null,
     isReady: () => runtimeReady(),
+    // The shell reports the registry.catalog outcome; the chip shows it as is.
+    setRegistryStatus: (registry) => setState({ registry: { status: String(registry?.status || 'unknown'), count: Number(registry?.count) || 0 } }),
+    rerender: () => render(),
   });
 
   init();

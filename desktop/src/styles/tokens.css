@@ -1,19 +1,33 @@
-/* Kitty 2026 studio console — the single token source.
-   DESIGN.md owns the palette and the contrast table. Every grade defines the
-   whole set; no token is inherited from another grade. Locally bundled faces
-   only (see desktop/assets/fonts/LICENSES.md). */
+/* Kitty voxel studio — the single token source.
+   DESIGN.md owns the palette and the contrast table. Light is the primary
+   grade; dark is derived from the same roles. Every grade defines the whole
+   set. Locally bundled faces only (see src/assets/fonts/LICENSES.md). */
 @font-face {
-  font-family: 'Kitty Display';
-  src: url('../assets/fonts/archivo-700.woff2') format('woff2');
+  font-family: 'Kitty Pixel';
+  src: url('../assets/fonts/pixelify-sans-700.woff2') format('woff2');
   font-style: normal;
   font-weight: 700;
   font-display: swap;
 }
 @font-face {
-  font-family: 'Kitty Display';
-  src: url('../assets/fonts/archivo-800.woff2') format('woff2');
+  font-family: 'Kitty Pixel';
+  src: url('../assets/fonts/pixelify-sans-500.woff2') format('woff2');
   font-style: normal;
-  font-weight: 800;
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Kitty Caps';
+  src: url('../assets/fonts/silkscreen-700.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Kitty Caps';
+  src: url('../assets/fonts/silkscreen-400.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
   font-display: swap;
 }
 @font-face {
@@ -53,7 +67,8 @@
 }
 
 :root {
-  --display: 'Kitty Display', 'Arial Narrow', sans-serif;
+  --display: 'Kitty Pixel', 'Kitty Mono', monospace;
+  --caps: 'Kitty Caps', 'Kitty Mono', monospace;
   --ui: 'Kitty UI', system-ui, -apple-system, sans-serif;
   --mono: 'Kitty Mono', ui-monospace, 'SFMono-Regular', monospace;
   --space-1: 4px;
@@ -64,88 +79,100 @@
   --space-6: 32px;
   --space-7: 48px;
   --space-8: 64px;
-  --space-9: 96px;
-  --rail-width: 104px;
-  --hud-height: 56px;
-  --radius: 2px;
-  --content-max: 1200px;
+  --rail-width: 200px;
+  --hud-height: 58px;
+  --radius-s: 8px;
+  --radius: 12px;
+  --radius-l: 16px;
+  --pill: 999px;
+  --content-max: 1180px;
 
-  /* Dark — default grade. */
-  color-scheme: dark;
-  --ground: #080c0e;
-  --surface: #12191d;
-  --raised: #1b252b;
-  --line: #334047;
-  --ink: #eff5ee;
-  --muted: #a7b6b4;
-  --action: #c2f04a;
-  --action-text: #101714;
-  --terminal-bg: #05090b;
-  --terminal-ink: #eff5ee;
-  --terminal-line: #334047;
+  /* Light — primary grade. */
+  color-scheme: light;
+  --ground: #f5f4ec;
+  --rail: #f0efe5;
+  --surface: #fcfbf6;
+  --raised: #ebeade;
+  --line: #d9d8ca;
+  --line-strong: #23251d;
+  --ink: #1a1b16;
+  --muted: #595b51;
+  --lime: #b8ec2c;
+  --lime-hover: #a8dc1e;
+  --lime-soft: #edf8cc;
+  --lime-line: #a4d936;
+  --lime-ink: #3f5600;
+  --on-lime: #1a1b16;
+  --focus: #3f5600;
+  --ok: #2f6b12;
+  --info: #175f75;
+  --warn: #855400;
+  --danger: #b3261e;
+  --danger-soft: #fbe9e7;
+  --terminal-bg: #1d1b29;
+  --terminal-ink: #eef0e6;
+  --terminal-line: #3a3650;
+  --shadow: 0 1px 0 rgba(26, 27, 22, 0.04), 0 8px 24px rgba(26, 27, 22, 0.06);
   --status-color: var(--muted);
 }
 
+/* Dark — derived from the same roles; lime stays the one filled action. */
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --ground: #080c0e;
-  --surface: #12191d;
-  --raised: #1b252b;
-  --line: #334047;
-  --ink: #eff5ee;
-  --muted: #a7b6b4;
-  --action: #c2f04a;
-  --action-text: #101714;
-  --terminal-bg: #05090b;
-  --terminal-ink: #eff5ee;
-  --terminal-line: #334047;
+  --ground: #15161a;
+  --rail: #191a1f;
+  --surface: #1e2025;
+  --raised: #282a31;
+  --line: #363941;
+  --line-strong: #0b0c0e;
+  --ink: #f1f2ea;
+  --muted: #a9ad9f;
+  --lime: #b8ec2c;
+  --lime-hover: #a8dc1e;
+  --lime-soft: #28331a;
+  --lime-line: #86b02a;
+  --lime-ink: #b8ec2c;
+  --on-lime: #1a1b16;
+  --focus: #b8ec2c;
+  --ok: #a8e06a;
+  --info: #7fd1ea;
+  --warn: #f4c867;
+  --danger: #ff8a80;
+  --danger-soft: #3a2020;
+  --terminal-bg: #111017;
+  --terminal-ink: #eef0e6;
+  --terminal-line: #34304a;
+  --shadow: 0 1px 0 rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
   --status-color: var(--muted);
 }
 
-/* Explicit light: complementary, not cream. Its terminal field stays dark. */
-:root[data-theme='light'] {
-  color-scheme: light;
-  --ground: #f4f7f0;
-  --surface: #ffffff;
-  --raised: #e8eee7;
-  --line: #c8d3cc;
-  --ink: #101714;
-  --muted: #4b5a56;
-  --action: #c2f04a;
-  --action-text: #345400;
-  --terminal-bg: #05090b;
-  --terminal-ink: #eff5ee;
-  --terminal-line: #334047;
-  --status-color: var(--muted);
-}
-
-/* System theme: the OS decides which complete grade is used. */
-@media (prefers-color-scheme: light) {
+@media (prefers-color-scheme: dark) {
   :root[data-theme='system'] {
-    color-scheme: light;
-    --ground: #f4f7f0;
-    --surface: #ffffff;
-    --raised: #e8eee7;
-    --line: #c8d3cc;
-    --ink: #101714;
-    --muted: #4b5a56;
-    --action: #c2f04a;
-    --action-text: #345400;
-    --terminal-bg: #05090b;
-    --terminal-ink: #eff5ee;
-    --terminal-line: #334047;
+    color-scheme: dark;
+    --ground: #15161a;
+    --rail: #191a1f;
+    --surface: #1e2025;
+    --raised: #282a31;
+    --line: #363941;
+    --line-strong: #0b0c0e;
+    --ink: #f1f2ea;
+    --muted: #a9ad9f;
+    --lime: #b8ec2c;
+  --lime-hover: #a8dc1e;
+    --lime-soft: #28331a;
+    --lime-line: #86b02a;
+    --lime-ink: #b8ec2c;
+    --on-lime: #1a1b16;
+    --focus: #b8ec2c;
+    --ok: #a8e06a;
+    --info: #7fd1ea;
+    --warn: #f4c867;
+    --danger: #ff8a80;
+    --danger-soft: #3a2020;
+    --terminal-bg: #111017;
+    --terminal-ink: #eef0e6;
+    --terminal-line: #34304a;
+    --shadow: 0 1px 0 rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
     --status-color: var(--muted);
   }
 }
-
-/* State text colours are grade-specific; state is also carried by label/shape. */
-[data-status="unknown"] { --status-color: var(--muted); }
-[data-status="starting"] { --status-color: #6fd8ef; }
-[data-status="running"] { --status-color: #c2f04a; }
-[data-status="stopped"] { --status-color: #a7b6b4; }
-[data-status="error"] { --status-color: #ff6b62; }
-[data-status="failed"] { --status-color: #ff6b62; }
-:root[data-theme="light"] [data-status="starting"] { --status-color: #175f75; }
-:root[data-theme="light"] [data-status="running"] { --status-color: #345400; }
-:root[data-theme="light"] [data-status="error"],
-:root[data-theme="light"] [data-status="failed"] { --status-color: #b3261e; }

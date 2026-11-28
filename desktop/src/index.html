@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="system">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#080c0e" />
+    <meta name="theme-color" content="#f5f4ec" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:" />
     <title>Kitty</title>
     <link rel="icon" href="../assets/brand/png/icon-32.png" />
@@ -16,39 +16,45 @@
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <div class="app-frame">
       <nav class="rail" id="rail-nav" aria-label="Main">
-        <img class="rail-mark" src="../assets/brand/mark-dark.svg" alt="Kitty" width="36" height="36" />
-        <span class="rail-group-label" id="rail-work-label">Studio</span>
+        <div class="rail-brand">
+          <img class="rail-mark" src="../assets/brand/logo/kitty-cat.png" alt="Kitty" width="160" height="94" />
+        </div>
+        <span class="rail-group-label" id="rail-work-label" data-i18n="rail.studio">Studio</span>
         <button class="rail-button" type="button" id="nav-project" data-view="project" aria-label="Studio home" aria-current="page">
-          <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="M3 4.5h5l2 2.5h7v8.5a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5.5a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-          <span>Studio</span>
+          <span class="icon icon-home" aria-hidden="true"></span>
+          <span class="rail-text" data-i18n="nav.studio">Studio</span>
         </button>
         <button class="rail-button" type="button" id="nav-sandboxes" data-view="sandboxes" aria-label="Sandboxes and worlds">
-          <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><rect x="2.5" y="4" width="15" height="5" rx="0" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2.5" y="11" width="15" height="5" rx="0" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-          <span>Worlds</span>
+          <span class="icon icon-cube" aria-hidden="true"></span>
+          <span class="rail-text" data-i18n="nav.worlds">Worlds</span>
           <span class="rail-count" id="nav-sandbox-count" hidden></span>
         </button>
-        <span class="rail-group-label" id="rail-find-label">Find</span>
+        <span class="rail-group-label" id="rail-find-label" data-i18n="rail.find">Find</span>
         <button class="rail-button" type="button" data-route="registry" aria-label="Discover">
-          <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m12.5 12.5 4.5 4.5" stroke="currentColor" stroke-width="1.5"/></svg>
-          <span>Discover</span>
+          <span class="icon icon-search" aria-hidden="true"></span>
+          <span class="rail-text" data-i18n="nav.discover">Discover</span>
         </button>
         <button class="rail-button" type="button" data-route="consoles" aria-label="Library consoles">
-          <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><rect x="2.5" y="6" width="15" height="8" rx="0" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6 10h3m-1.5-1.5v3M13 9h.01M15 11h.01" stroke="currentColor" stroke-width="1.5"/></svg>
-          <span>Library</span>
+          <span class="icon icon-book" aria-hidden="true"></span>
+          <span class="rail-text" data-i18n="nav.library">Library</span>
         </button>
         <span class="rail-spacer" aria-hidden="true"></span>
         <button class="rail-button settings-button" type="button" data-route="settings" aria-label="Settings">
-          <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="M10 2.5v2m0 11v2M2.5 10h2m11 0h2M4.7 4.7l1.4 1.4m8 8 1.4 1.4m0-10.8-1.4 1.4m-8 8-1.4 1.4" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-          <span>Settings</span>
+          <span class="icon icon-gear" aria-hidden="true"></span>
+          <span class="rail-text" data-i18n="nav.settings">Settings</span>
         </button>
       </nav>
 
       <header class="topbar">
-        <p class="breadcrumb"><span class="crumb-app">Kitty</span><span class="slash" aria-hidden="true">/</span><strong id="project-name">No project open</strong></p>
+        <p class="breadcrumb">
+          <img class="crumb-mark" src="../assets/brand/logo/kitty-head.png" alt="" width="32" height="24" />
+          <span class="crumb-app">Kitty</span><span class="slash" aria-hidden="true">/</span><strong id="route-name">Studio</strong>
+          <span class="crumb-project" id="project-name">No project open</span>
+        </p>
         <div class="hud-meta">
-          <span class="hud-chip" id="hud-kiri" data-state="unknown"><span class="dot" aria-hidden="true"></span><span id="hud-kiri-text">Kiri: unknown</span></span>
+          <span class="hud-chip" id="hud-kiri" data-state="unknown"><span class="icon icon-gear" aria-hidden="true"></span><span id="hud-kiri-text">Kiri: unknown</span></span>
           <button class="runtime-chip" type="button" id="runtime-chip" data-state="checking" aria-describedby="runtime-chip-help">
-            <span class="dot" aria-hidden="true"></span><span id="runtime-chip-text">Checking Python…</span>
+            <span class="icon icon-python" aria-hidden="true"></span><span id="runtime-chip-text">Checking Python…</span>
           </button>
           <span class="visually-hidden" id="runtime-chip-help">Shows which Python interpreter runs Kitty. Activate to check again.</span>
         </div>
@@ -63,15 +69,20 @@
               <code id="runtime-command"></code>
               <button class="button" type="button" id="copy-command">Copy command</button>
             </div>
-            <button class="button" type="button" id="recheck-runtime">Check again</button>
+            <button class="button" type="button" id="recheck-runtime" data-i18n="runtime.recheck">Check again</button>
           </div>
 
-          <div class="view-head">
-            <div>
-              <h1 id="project-title" tabindex="-1">Studio home</h1>
-              <p class="lede">Open work, find a template, or declare a new sandbox. Nothing starts until you press Create.</p>
+          <div class="home-hero">
+            <div class="hero-copy">
+              <h1 id="project-title" tabindex="-1" data-i18n="home.title">Studio home</h1>
+              <p class="lede hero-lede" data-i18n="home.lede">Open work, find a template, or declare a new sandbox. Nothing starts until you press Create.</p>
+              <button class="button primary hero-action" type="button" id="open-file"><span class="icon icon-folder" aria-hidden="true"></span><span data-i18n="home.openFile">Open file…</span></button>
+              <div class="readiness" id="studio-readiness" aria-label="Studio readiness"></div>
             </div>
-            <button class="button primary" type="button" id="open-file">Open file…</button>
+            <div class="hero-art" id="hero-art" aria-hidden="true">
+              <canvas id="island-canvas" width="720" height="460"></canvas>
+              <img class="hero-still" id="hero-still" src="../assets/brand/pixel/island.png" alt="" width="720" height="460" hidden />
+            </div>
           </div>
 
           <p class="status-line" id="project-status" role="status" aria-live="polite"></p>
@@ -81,53 +92,71 @@
             <p class="error-detail" id="project-error-detail"></p>
           </div>
 
-          <div class="readiness" id="studio-readiness" aria-label="Studio readiness"></div>
-          <h2 class="section-label" id="quick-start-heading">Quick start</h2>
+          <h2 class="section-label" id="quick-start-heading" data-i18n="home.quickStart">Quick start</h2>
           <ul class="quick-start" id="studio-quick-start" aria-labelledby="quick-start-heading">
-            <li class="is-primary"><button type="button" id="quick-create" aria-label="Create a sandbox"><span class="step-num">01</span><strong>Create a sandbox</strong><span>Select, configure, review. Kiri is contacted only at Create.</span></button></li>
-            <li><button type="button" id="quick-discover" aria-label="Discover templates"><span class="step-num">02</span><strong>Discover a template</strong><span>Preview a real registry entry before you use it.</span></button></li>
-            <li><button type="button" id="quick-worlds" aria-label="Open sandboxes and worlds"><span class="step-num">03</span><strong>Open your worlds</strong><span>Read live Kiri state, logs and health probes.</span></button></li>
+            <li><button type="button" id="quick-create" aria-label="Create a sandbox">
+              <img class="qs-art" src="../assets/brand/pixel/grass-block.svg" alt="" width="64" height="72" />
+              <span class="qs-text"><strong data-i18n="home.createTitle">Create a sandbox</strong><span data-i18n="home.createDesc">Choose a source, configure it, then launch your world.</span></span>
+              <span class="icon icon-arrow qs-arrow" aria-hidden="true"></span>
+            </button></li>
+            <li><button type="button" id="quick-discover" aria-label="Discover templates">
+              <img class="qs-art" src="../assets/brand/pixel/gamepad.svg" alt="" width="66" height="42" />
+              <span class="qs-text"><strong data-i18n="home.discoverTitle">Discover a template</strong><span data-i18n="home.discoverDesc">Browse the registry for templates, games and more.</span></span>
+              <span class="icon icon-arrow qs-arrow" aria-hidden="true"></span>
+            </button></li>
+            <li><button type="button" id="quick-worlds" aria-label="Open sandboxes and worlds">
+              <img class="qs-art" src="../assets/brand/pixel/bookshelf.svg" alt="" width="56" height="64" />
+              <span class="qs-text"><strong data-i18n="home.worldsTitle">Open your worlds</strong><span data-i18n="home.worldsDesc">Manage your environments and read live Kiri state.</span></span>
+              <span class="icon icon-arrow qs-arrow" aria-hidden="true"></span>
+            </button></li>
           </ul>
 
-          <section id="studio-recent" aria-labelledby="recent-heading" hidden>
-            <h2 class="section-label" id="recent-heading">Recent projects</h2>
-            <div class="panel" id="studio-recent-list"></div>
-          </section>
+          <div class="home-lower">
+            <div class="home-main">
+              <section id="studio-recent" aria-labelledby="recent-heading" hidden>
+                <h2 class="section-label" id="recent-heading" data-i18n="home.recent">Recent projects</h2>
+                <div class="recent-list" id="studio-recent-list"></div>
+              </section>
 
-          <h2 class="section-label" id="templates-heading">Featured templates</h2>
-          <p class="empty" id="templates-empty" hidden>No templates were found in templates/README.md.</p>
-          <ul class="template-list" id="template-list" aria-labelledby="templates-heading"></ul>
 
-          <section id="studio-active" aria-labelledby="active-heading" hidden>
-            <h2 class="section-label" id="active-heading">Active sandboxes</h2>
-            <div class="panel" id="studio-active-list"></div>
-          </section>
+              <h2 class="section-label" id="templates-heading" data-i18n="home.featured">Featured templates</h2>
+              <p class="empty" id="templates-empty" hidden data-i18n="home.templatesEmpty">No templates were found in templates/README.md.</p>
+              <ul class="template-list" id="template-list" aria-labelledby="templates-heading"></ul>
+
+              <section id="studio-active" aria-labelledby="active-heading" hidden>
+                <h2 class="section-label" id="active-heading" data-i18n="home.active">Active sandboxes</h2>
+                <div class="recent-list" id="studio-active-list"></div>
+              </section>
+            </div>
+          </div>
         </section>
 
         <section class="view" id="view-sandboxes" aria-labelledby="sandboxes-title" hidden>
           <div class="view-head">
             <div>
-              <h1 id="sandboxes-title" tabindex="-1">Sandboxes &amp; worlds</h1>
+              <h1 id="sandboxes-title" tabindex="-1" data-i18n="worlds.title">Sandboxes &amp; worlds</h1>
               <p class="lede" id="sandboxes-sub">Open a project to see its sandboxes.</p>
             </div>
             <div class="toolbar" role="group" aria-label="All sandboxes">
-              <button class="button" type="button" id="refresh-status" disabled>Refresh status</button>
-              <button class="button primary" type="button" id="up-all" disabled>Up all</button>
-              <button class="button" type="button" id="stop-all" disabled>Stop all</button>
-              <button class="button danger" type="button" id="down-all" disabled>Down all</button>
+              <button class="button" type="button" id="refresh-status" disabled data-i18n="worlds.refresh">Refresh status</button>
+              <button class="button primary" type="button" id="up-all" disabled data-i18n="worlds.upAll">Up all</button>
+              <button class="button" type="button" id="stop-all" disabled data-i18n="worlds.stopAll">Stop all</button>
+              <button class="button danger" type="button" id="down-all" disabled data-i18n="worlds.downAll">Down all</button>
             </div>
           </div>
 
           <section class="stage" id="worlds-stage" aria-labelledby="stage-heading">
             <div class="stage-canvas" id="stage-canvas"><canvas id="voxel-canvas" aria-label="Voxel view of live sandbox state" role="img"></canvas></div>
             <div class="stage-legend">
-              <h2 id="stage-heading">Live voxel stage</h2>
+              <h2 id="stage-heading" data-i18n="world.stage">Live voxel stage</h2>
               <dl id="stage-counts"></dl>
-              <p class="stage-note" id="stage-note">Each cube is one live service from the Kiri listing. Colour is state only — no CPU, memory or uptime is drawn.</p>
-              <div class="stage-key" id="stage-key-running"><i></i>Running</div>
-              <div class="stage-key" id="stage-key-starting"><i></i>Starting</div>
-              <div class="stage-key" id="stage-key-stopped"><i></i>Stopped</div>
-              <div class="stage-key" id="stage-key-error"><i></i>Error</div>
+              <p class="stage-note" id="stage-note" data-i18n="worlds.stageNote">Each cube is one live service from the Kiri listing. Colour is state only — no CPU, memory or uptime is drawn.</p>
+              <div class="stage-keys">
+                <span class="stage-key" id="stage-key-running" data-status="running"><i></i><span data-i18n="status.running">Running</span></span>
+                <span class="stage-key" id="stage-key-starting" data-status="starting"><i></i><span data-i18n="status.starting">Starting</span></span>
+                <span class="stage-key" id="stage-key-stopped" data-status="stopped"><i></i><span data-i18n="status.stopped">Stopped</span></span>
+                <span class="stage-key" id="stage-key-error" data-status="error"><i></i><span data-i18n="status.errorLabel">Error</span></span>
+              </div>
             </div>
           </section>
 
@@ -138,32 +167,35 @@
             <p id="sandbox-error-next"></p>
             <p class="error-detail" id="sandbox-error-detail"></p>
             <div class="toolbar">
-              <button class="button small" type="button" id="retry-action">Retry</button>
+              <button class="button small" type="button" id="retry-action" data-i18n="worlds.retry">Retry</button>
               <button class="button small" type="button" id="copy-error">Copy details</button>
             </div>
           </div>
 
           <div class="empty-block" id="sandbox-empty">
-            <h2>No project open</h2>
-            <p>Sandboxes come from the services in a manifest. Open one or more templates or files; each can run as many instances as you like.</p>
-            <button class="button" type="button" id="go-project">Choose a project</button>
+            <img class="empty-art" src="../assets/brand/logo/kitty-peek.png" alt="" width="96" height="75" />
+            <h2 data-i18n="worlds.emptyTitle">No project open</h2>
+            <p data-i18n="worlds.emptyBody">Sandboxes come from the services in a manifest. Open one or more templates or files; each can run as many instances as you like.</p>
+            <button class="button primary" type="button" id="go-project" data-i18n="worlds.choose">Choose a project</button>
           </div>
 
           <div class="sandbox-layout" id="sandbox-layout" hidden>
-            <table class="sandbox-table" aria-labelledby="sandboxes-title">
-              <thead>
-                <tr>
-                  <th scope="col">Sandbox</th>
-                  <th scope="col">Status</th>
-                  <th scope="col">Resources</th>
-                  <th scope="col">Port / URL</th>
-                  <th scope="col">Health</th>
-                  <th scope="col">Last action</th>
-                  <th scope="col"><span class="visually-hidden">Actions</span></th>
-                </tr>
-              </thead>
-              <tbody id="sandbox-rows"></tbody>
-            </table>
+            <div class="table-frame">
+              <table class="sandbox-table" aria-labelledby="sandboxes-title">
+                <thead>
+                  <tr>
+                    <th scope="col">Sandbox</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Resources</th>
+                    <th scope="col">Port / URL</th>
+                    <th scope="col">Health</th>
+                    <th scope="col">Last action</th>
+                    <th scope="col"><span class="visually-hidden">Actions</span></th>
+                  </tr>
+                </thead>
+                <tbody id="sandbox-rows"></tbody>
+              </table>
+            </div>
 
             <aside class="detail" id="sandbox-detail" aria-labelledby="detail-title">
               <div class="detail-head">
@@ -173,14 +205,14 @@
               <p class="detail-sub" id="detail-sub"></p>
               <dl class="config" id="detail-config"></dl>
               <div class="world-inspector" id="world-inspector" hidden>
-                <h3 id="world-inspector-title">Operational detail</h3>
+                <h3 id="world-inspector-title" data-i18n="worlds.inspector">Operational detail</h3>
                 <dl class="config" id="world-inspector-config"></dl>
-                <button class="button small" type="button" id="edit-manifest">Edit manifest</button>
+                <button class="button small" type="button" id="edit-manifest" data-i18n="world.editManifest">Edit manifest</button>
               </div>
               <div class="detail-logs">
                 <div class="log-head">
-                  <h3 id="log-heading">Log tail</h3>
-                  <button class="button small" type="button" id="refresh-logs" disabled>Refresh logs</button>
+                  <h3 id="log-heading" data-i18n="worlds.logTail">Log tail</h3>
+                  <button class="button small" type="button" id="refresh-logs" disabled data-i18n="worlds.refreshLogs">Refresh logs</button>
                 </div>
                 <p class="log-note" id="log-note">Logs appear here after you load them.</p>
                 <pre class="log" id="detail-log" role="log" aria-live="off" aria-labelledby="log-heading" tabindex="0" hidden></pre>
@@ -189,8 +221,8 @@
           </div>
 
           <section class="others" id="sandbox-others" aria-labelledby="others-heading" hidden>
-            <h2 class="section-label" id="others-heading">Other Kitty sandboxes in Kiri</h2>
-            <p class="lede">Running from projects not open here. Open a project to manage its sandboxes; these are never changed from this list.</p>
+            <h2 class="section-label" id="others-heading" data-i18n="worlds.others">Other Kitty sandboxes in Kiri</h2>
+            <p class="lede" data-i18n="worlds.othersLede">Running from projects not open here. Open a project to manage its sandboxes; these are never changed from this list.</p>
             <ul class="other-list" id="sandbox-others-list"></ul>
           </section>
         </section>
@@ -198,16 +230,35 @@
         <section class="view route-panel" id="view-shell" aria-label="Kitty destinations" hidden></section>
       </main>
     </div>
+
+    <aside class="tour" id="tour" role="dialog" aria-labelledby="tour-title" aria-describedby="tour-body" hidden>
+      <img class="tour-cat" src="../assets/brand/logo/kitty-peek.png" alt="" width="112" height="88" />
+      <h2 id="tour-title">Welcome to Kitty</h2>
+      <p id="tour-body">Your game studio starts here. Explore the workspace, then build your first sandbox.</p>
+      <div class="tour-progress">
+        <span class="tour-count" id="tour-count">01 / 05</span>
+        <span class="tour-dots" id="tour-dots" aria-hidden="true"></span>
+        <span class="visually-hidden" id="tour-step-text" aria-live="polite"></span>
+      </div>
+      <div class="tour-actions">
+        <button class="button ghost" type="button" id="tour-skip" data-i18n="tour.skip">Skip tour</button>
+        <button class="button primary" type="button" id="tour-next"><span id="tour-next-label" data-i18n="tour.next">Next</span><span class="icon icon-arrow" aria-hidden="true"></span></button>
+      </div>
+    </aside>
+
     <script src="./assets/vendor/three.min.js"></script>
-    <script src="./ui-core.js"></script>
-    <script src="./sandbox-model.js"></script>
-    <script src="./motion.js"></script>
-    <script src="./scenes/voxel-scene.js"></script>
-    <script src="./renderer.js"></script>
     <script src="./product.js"></script>
     <script src="./i18n/en.js"></script>
     <script src="./i18n/es.js"></script>
     <script src="./i18n.js"></script>
+    <script src="./pixel-art.js"></script>
+    <script src="./studio-status.js"></script>
+    <script src="./ui-core.js"></script>
+    <script src="./sandbox-model.js"></script>
+    <script src="./motion.js"></script>
+    <script src="./scenes/voxel-scene.js"></script>
+    <script src="./scenes/voxel-island.js"></script>
+    <script src="./renderer.js"></script>
     <script src="./html.js"></script>
     <script src="./nav.js"></script>
     <script src="./schema-form.js"></script>
@@ -218,6 +269,7 @@
     <script src="./views/wizard.js"></script>
     <script src="./views/sandboxes.js"></script>
     <script src="./views/settings.js"></script>
+    <script src="./tour.js"></script>
     <script src="./shell-routes.js"></script>
     <script src="./shell.js"></script>
   </body>

@@ -71,14 +71,16 @@ test('CSP stays strict and every script/style/font/3D asset is local', () => {
   assert.ok(html.includes('./shell-routes.js'));
   const tokens = read(path.join('styles', 'tokens.css'));
   assert.doesNotMatch(tokens, /https?:\/\/|@import/i);
-  assert.match(tokens, /url\('\.\.\/assets\/fonts\/archivo-700\.woff2'\)/);
+  assert.match(tokens, /url\('\.\.\/assets\/fonts\/pixelify-sans-700\.woff2'\)/);
+  assert.match(tokens, /url\('\.\.\/assets\/fonts\/silkscreen-700\.woff2'\)/);
   assert.match(tokens, /font-display: swap/);
   for (const file of [
-    'assets/fonts/archivo-700.woff2', 'assets/fonts/archivo-800.woff2',
+    'assets/fonts/pixelify-sans-700.woff2', 'assets/fonts/pixelify-sans-500.woff2',
+    'assets/fonts/silkscreen-700.woff2', 'assets/fonts/silkscreen-400.woff2',
     'assets/fonts/source-sans-3-400.woff2', 'assets/fonts/source-sans-3-500.woff2',
     'assets/fonts/source-sans-3-600.woff2', 'assets/fonts/jetbrains-mono-400.woff2',
     'assets/fonts/jetbrains-mono-500.woff2', 'assets/fonts/LICENSES.md',
-    'assets/fonts/OFL-archivo.txt', 'assets/fonts/OFL-sourcesans3.txt', 'assets/fonts/OFL-jetbrainsmono.txt',
+    'assets/fonts/OFL-pixelifysans.txt', 'assets/fonts/OFL-silkscreen.txt', 'assets/fonts/OFL-sourcesans3.txt', 'assets/fonts/OFL-jetbrainsmono.txt',
     'assets/vendor/three.min.js', 'assets/vendor/THREE-LICENSE.txt',
   ]) assert.ok(fs.existsSync(path.join(SRC, file)), file);
   assert.deepEqual(fs.readdirSync(path.join(ROOT, 'assets')), ['brand'], 'brand set stays alone in desktop/assets');

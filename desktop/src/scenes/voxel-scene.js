@@ -125,6 +125,7 @@
       setHovered(key) { patch({ hovered: text(key) || null }); },
       setSelection(key) { patch({ selected: text(key) || null }); },
       setVisible(value) { patch({ visible: Boolean(value) }); },
+      setGround() {},
       setReducedMotion(value) { patch({ reducedMotion: Boolean(value) }); },
       resize() {},
       render() {},
@@ -197,7 +198,7 @@
     scene.add(sun);
 
     planeGeometry = new THREE.PlaneGeometry(80, 80);
-    planeMaterial = new THREE.MeshLambertMaterial({ color: '#12191D' });
+    planeMaterial = new THREE.MeshLambertMaterial({ color: options.groundColor || '#12191D' });
     const ground = new THREE.Mesh(planeGeometry, planeMaterial);
     ground.rotation.set(-Math.PI / 2, 0, 0);
     ground.position.set(0, -0.55, 0);
@@ -337,6 +338,12 @@
       setVisible(value) {
         visible = Boolean(value);
         syncLoop();
+      },
+      // The ground follows the app theme (light grade by default).
+      setGround(color) {
+        if (!color || !planeMaterial) return;
+        planeMaterial.color.set(String(color).trim());
+        render();
       },
       setReducedMotion(value) {
         reducedMotion = Boolean(value);
