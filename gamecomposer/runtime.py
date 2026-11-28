@@ -31,6 +31,21 @@ _PLAYER_READY_TIMEOUT = 30.0
 _PLAYER_READY_INTERVAL = 0.25
 
 
+class _HTTPSRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Keep URL sources on HTTPS across redirects."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        parsed = urlparse(newurl)
+        if (
+            parsed.scheme != "https"
+            or not parsed.hostname
+            or parsed.username is not None
+            or parsed.password is not None
+        ):
+            raise RuntimeError_("URL source redirect must remain HTTPS and cannot embed credentials")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
 class _NoRedirectHandler(urllib.request.HTTPRedirectHandler):
     """Treat redirects as an HTTP response without following them."""
 
@@ -150,6 +165,13 @@ def _source_path(root: Path, source: dict, cache_root: Path) -> Path:
     url = source["url"]
     digest = source["sha256"].lower()
     parsed = urlparse(url)
+    if (
+        parsed.scheme != "https"
+        or not parsed.hostname
+        or parsed.username is not None
+        or parsed.password is not None
+    ):
+        raise ValueError("URL sources must use HTTPS without embedded credentials")
     filename = Path(unquote(parsed.path)).name or "asset"
     if filename in {".", ".."} or any(char in filename for char in ("/", "\\", "\0")):
         raise ValueError(f"invalid source filename in URL: {url}")
@@ -174,6 +196,11 @@ def _source_path(root: Path, source: dict, cache_root: Path) -> Path:
         with urllib.request.urlopen(request, timeout=_SOURCE_DOWNLOAD_DEADLINE) as response, tempfile.NamedTemporaryFile(
             dir=destination.parent, prefix=".download-", delete=False
         ) as output:
+            # urllib follows redirects; reject a downgrade to plaintext or
+            # embedded credentials on the final URL before trusting the bytes.
+            final = urlparse(getattr(response, "geturl", lambda: url)())
+            if (final.scheme != "https" or final.username is not None or final.password is not None):
+                raise RuntimeError_("URL source redirect must remain HTTPS and cannot embed credentials")
             temporary = output.name
             while True:
                 check_deadline()

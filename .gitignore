@@ -4,3 +4,5 @@ __pycache__/
 build/
 dist/
 examples/nes/data/
+node_modules/
+.venv/
