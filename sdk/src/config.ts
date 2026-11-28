@@ -67,6 +67,69 @@ export class ConfigParseError extends Error {
   }
 }
 
+/** Machine-readable reason a URL source was rejected. */
+export type ConfigSourceValidationCode =
+  | "invalid_url"
+  | "insecure_url"
+  | "invalid_sha256"
+  | "invalid_max_bytes";
+
+export class ConfigSourceValidationError extends Error {
+  readonly code: ConfigSourceValidationCode;
+  readonly sourceName: string;
+  readonly sourcePath: string;
+
+  constructor(
+    code: ConfigSourceValidationCode,
+    message: string,
+    sourceName: string,
+    sourcePath: string,
+    options?: ErrorOptions,
+  ) {
+    super(`${sourceName}: ${sourcePath}: ${message}`, options);
+    this.name = "ConfigSourceValidationError";
+    this.code = code;
+    this.sourceName = sourceName;
+    this.sourcePath = sourcePath;
+  }
+}
+
+function validateUrlSource(source: unknown, sourceName: string, sourcePath: string): void {
+  if (source === null || typeof source !== "object" || Array.isArray(source) || !("url" in source)) return;
+  const candidate = source as Record<string, unknown>;
+  const fail = (code: ConfigSourceValidationCode, message: string, options?: ErrorOptions): never => {
+    throw new ConfigSourceValidationError(code, message, sourceName, sourcePath, options);
+  };
+  if (typeof candidate.url !== "string") return fail("invalid_url", "url must be a string");
+  let parsedUrl: URL | undefined;
+  try {
+    parsedUrl = new URL(candidate.url);
+  } catch (cause) {
+    fail("invalid_url", "url is not a valid absolute URL", { cause });
+  }
+  if (parsedUrl?.protocol !== "https:") fail("insecure_url", "url must use https");
+  if (typeof candidate.sha256 !== "string" || !/^[a-fA-F0-9]{64}$/.test(candidate.sha256)) {
+    fail("invalid_sha256", "sha256 must contain exactly 64 hexadecimal characters");
+  }
+  const { maxBytes } = candidate;
+  if (maxBytes !== undefined && !(typeof maxBytes === "number" && Number.isSafeInteger(maxBytes) && maxBytes > 0)) {
+    fail("invalid_max_bytes", "maxBytes must be a positive integer");
+  }
+}
+
+function validateUrlSources(config: Record<string, unknown>, sourceName: string): void {
+  const services = config.services;
+  if (services === null || typeof services !== "object" || Array.isArray(services)) return;
+  for (const [serviceName, service] of Object.entries(services)) {
+    if (service === null || typeof service !== "object" || Array.isArray(service)) continue;
+    for (const kind of ["emulator", "game"] as const) {
+      const component = (service as Record<string, unknown>)[kind];
+      if (component === null || typeof component !== "object" || Array.isArray(component)) continue;
+      validateUrlSource((component as Record<string, unknown>).source, sourceName, `services.${serviceName}.${kind}.source`);
+    }
+  }
+}
+
 /** Parse YAML text and require a mapping at the document root. */
 export function parseConfig(
   source: string,
@@ -88,5 +151,6 @@ export function parseConfig(
   if (value === null || typeof value !== "object" || Array.isArray(value)) {
     throw new ConfigParseError("expected a YAML mapping at the document root", sourceName);
   }
+  validateUrlSources(value as Record<string, unknown>, sourceName);
   return Object.freeze(value as Record<string, unknown>);
 }

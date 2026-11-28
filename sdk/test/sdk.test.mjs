@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { createGameComposerClient, ConfigParseError, parseConfig } from "../dist/index.js";
+import { ConfigSourceValidationError } from "../dist/config.js";
 
 test("parseConfig returns a read-only mapping and preserves nested values", () => {
   const config = parseConfig("name: demo\ncustom:\n  enabled: true\n");
@@ -65,6 +66,54 @@ test("parseConfig rejects malformed YAML, non-mapping roots, null, and duplicate
   assert.throws(() => parseConfig("name: first\nname: second\n"), (error) => {
     assert.ok(error instanceof ConfigParseError);
     assert.match(error.message, /^gamecomposer\.yml:/);
+    return true;
+  });
+});
+
+test("parseConfig accepts valid URL sources and ignores non-URL sources", () => {
+  for (const valid of [
+    `url: https://example.com/game.zip\nsha256: ${HASH}\nmaxBytes: 1`,
+    `url: https://example.com/game.zip\nsha256: ${"A".repeat(64)}`,
+    "path: ./local/game",
+  ]) {
+    assert.doesNotThrow(() => parseConfig(urlSourceConfig(valid)), valid);
+  }
+});
+
+test("parseConfig rejects invalid URL sources with typed, coded errors", () => {
+  const cases = [
+    ["url: 42", "invalid_url"],
+    ["url: not a url", "invalid_url"],
+    [`url: http://example.com/game.zip\nsha256: ${HASH}`, "insecure_url"],
+    [`url: file:///etc/passwd\nsha256: ${HASH}`, "insecure_url"],
+    ["url: https://example.com/game.zip", "invalid_sha256"],
+    ["url: https://example.com/game.zip\nsha256: short", "invalid_sha256"],
+    [`url: https://example.com/game.zip\nsha256: ${"a".repeat(65)}`, "invalid_sha256"],
+    [`url: https://example.com/game.zip\nsha256: ${"g".repeat(64)}`, "invalid_sha256"],
+    [`url: https://example.com/game.zip\nsha256: ${HASH}\nmaxBytes: 0`, "invalid_max_bytes"],
+    [`url: https://example.com/game.zip\nsha256: ${HASH}\nmaxBytes: -5`, "invalid_max_bytes"],
+    [`url: https://example.com/game.zip\nsha256: ${HASH}\nmaxBytes: 1.5`, "invalid_max_bytes"],
+    [`url: https://example.com/game.zip\nsha256: ${HASH}\nmaxBytes: "10"`, "invalid_max_bytes"],
+    [`url: https://example.com/game.zip\nsha256: ${HASH}\nmaxBytes: .inf`, "invalid_max_bytes"],
+  ];
+  for (const [source, code] of cases) {
+    assert.throws(() => parseConfig(urlSourceConfig(source), { sourceName: "sample.yml" }), (error) => {
+      assert.ok(error instanceof ConfigSourceValidationError, source);
+      assert.equal(error.name, "ConfigSourceValidationError");
+      assert.equal(error.code, code, source);
+      assert.equal(error.sourceName, "sample.yml");
+      assert.equal(error.sourcePath, "services.demo.game.source");
+      assert.match(error.message, /^sample\.yml: services\.demo\.game\.source: /);
+      return true;
+    });
+  }
+});
+
+test("parseConfig validates emulator URL sources too", () => {
+  const yaml = "services:\n  demo:\n    emulator:\n      source:\n        url: http://example.com/emu\n";
+  assert.throws(() => parseConfig(yaml), (error) => {
+    assert.ok(error instanceof ConfigSourceValidationError);
+    assert.equal(error.sourcePath, "services.demo.emulator.source");
     return true;
   });
 });

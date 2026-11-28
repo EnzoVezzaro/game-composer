@@ -1,4 +1,5 @@
-export { ConfigParseError, parseConfig } from "./config.js";
+export { ConfigParseError, ConfigSourceValidationError, parseConfig } from "./config.js";
+export type { ConfigSourceValidationCode } from "./config.js";
 export type {
   GameComposerConfig,
   GameComposerManifest,
