@@ -1,0 +1,14 @@
+{
+  "servedPort": 5601,
+  "servePySource": "examples/snes/image/serve.py",
+  "servePyCopyOnlyPortLiteralChanged": true,
+  "playerHtmlSource": "examples/snes/image/player.html",
+  "digests": {
+    "serve.py.source": "6b73221dd2e9b8a85c4f53d07d9f86580597f47c72696eaf525e52f2906b500b",
+    "serve.py.copy": "4f77a7e9b007fb4e253f73c27655b14a71d9fd94269bc31b5f5376512ea94a27",
+    "player.html.source": "2d8c587295b5776804232606e5e1b802eba23af5f575a05bdd77ffbbdc22a556",
+    "player.html.copy": "2d8c587295b5776804232606e5e1b802eba23af5f575a05bdd77ffbbdc22a556",
+    "emulator.js.served": "69e0903bf1e2f62ced78895e7e511fa26e11316f7eb734925c35e919ba1287b2",
+    "rom.sfc.served": "f1e3c67382b2de3a4dc25fffe0f026085977b0ab4169d9b5181b93674a69efad"
+  }
+}

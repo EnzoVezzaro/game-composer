@@ -1,0 +1,62 @@
+{
+  "variant": "start-then-a-after-300ms",
+  "log": [
+    {
+      "tag": "before",
+      "file": "start-then-a-after-300ms-before.png",
+      "bytes": 37610,
+      "sha256": "03f2007b91a48c0b7ae9a4b74efd253d7017e5455586d07adb9c9b99a9910d68",
+      "iso": "2026-11-28T07:39:40.703Z"
+    },
+    {
+      "tag": "mid-Enter",
+      "file": "start-then-a-after-300ms-mid-Enter.png",
+      "bytes": 14164,
+      "sha256": "00de8237ee5be308614ddce89b099eeadbcb401e530b3b70add6286080395748",
+      "iso": "2026-11-28T07:39:40.936Z"
+    },
+    {
+      "tag": "after-Enter",
+      "file": "start-then-a-after-300ms-after-Enter.png",
+      "bytes": 14164,
+      "sha256": "00de8237ee5be308614ddce89b099eeadbcb401e530b3b70add6286080395748",
+      "iso": "2026-11-28T07:39:41.668Z"
+    },
+    {
+      "tag": "mid-z",
+      "file": "start-then-a-after-300ms-mid-z.png",
+      "bytes": 14164,
+      "sha256": "00de8237ee5be308614ddce89b099eeadbcb401e530b3b70add6286080395748",
+      "iso": "2026-11-28T07:39:42.273Z"
+    },
+    {
+      "tag": "after-z",
+      "file": "start-then-a-after-300ms-after-z.png",
+      "bytes": 14164,
+      "sha256": "00de8237ee5be308614ddce89b099eeadbcb401e530b3b70add6286080395748",
+      "iso": "2026-11-28T07:39:43.002Z"
+    },
+    {
+      "tag": "mid-z",
+      "file": "start-then-a-after-300ms-mid-z.png",
+      "bytes": 14164,
+      "sha256": "00de8237ee5be308614ddce89b099eeadbcb401e530b3b70add6286080395748",
+      "iso": "2026-11-28T07:39:43.627Z"
+    },
+    {
+      "tag": "after-z",
+      "file": "start-then-a-after-300ms-after-z.png",
+      "bytes": 14164,
+      "sha256": "00de8237ee5be308614ddce89b099eeadbcb401e530b3b70add6286080395748",
+      "iso": "2026-11-28T07:39:44.339Z"
+    },
+    {
+      "tag": "final",
+      "file": "start-then-a-after-300ms-final.png",
+      "bytes": 14164,
+      "sha256": "00de8237ee5be308614ddce89b099eeadbcb401e530b3b70add6286080395748",
+      "iso": "2026-11-28T07:39:45.956Z"
+    }
+  ],
+  "errs": []
+}

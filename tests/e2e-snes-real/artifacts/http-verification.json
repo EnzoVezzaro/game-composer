@@ -1,0 +1,25 @@
+{
+  "fetchedAt": "2026-11-28T07:49:12.745053+00:00",
+  "manifest": "examples/snes/gamecomposer.yml",
+  "assets": {
+    "emulatorjs-loader-4.2.3": {
+      "url": "https://cdn.emulatorjs.org/4.2.3/data/loader.js",
+      "bytes": 7594,
+      "maxBytes": 1048576,
+      "withinMaxBytes": true,
+      "expectedSha256": "69e0903bf1e2f62ced78895e7e511fa26e11316f7eb734925c35e919ba1287b2",
+      "observedSha256": "69e0903bf1e2f62ced78895e7e511fa26e11316f7eb734925c35e919ba1287b2",
+      "sha256Match": true
+    },
+    "pocket-bugs-rom": {
+      "url": "https://raw.githubusercontent.com/eoinjordan/snes-studio/6582d92d990ab91bed24064a431c757c576b16f4/web/public/roms/pocket-bugs.sfc",
+      "bytes": 262144,
+      "maxBytes": 1048576,
+      "withinMaxBytes": true,
+      "expectedSha256": "f1e3c67382b2de3a4dc25fffe0f026085977b0ab4169d9b5181b93674a69efad",
+      "observedSha256": "f1e3c67382b2de3a4dc25fffe0f026085977b0ab4169d9b5181b93674a69efad",
+      "sha256Match": true
+    }
+  },
+  "allMatch": true
+}

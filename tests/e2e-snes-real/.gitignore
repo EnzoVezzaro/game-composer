@@ -1,0 +1,5 @@
+# Downloaded pinned assets and duplicate/intermediate captures are local only.
+artifacts/assets/
+artifacts/diagnostic/*.png
+artifacts/diagnostic-variants/*.png
+artifacts/session-*/*.png

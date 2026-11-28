@@ -1,0 +1,364 @@
+[
+  {
+    "iso": "2026-11-28T07:37:32.705Z",
+    "event": "launched",
+    "version": "158.0.8127.38",
+    "url": "http://127.0.0.1:5601/"
+  },
+  {
+    "iso": "2026-11-28T07:37:33.640Z",
+    "event": "start-button-visible",
+    "text": "START GAME"
+  },
+  {
+    "iso": "2026-11-28T07:37:33.677Z",
+    "event": "start-clicked"
+  },
+  {
+    "iso": "2026-11-28T07:37:39.741Z",
+    "event": "state",
+    "state": {
+      "started": true,
+      "paused": false,
+      "failedToStart": false,
+      "gameUrl": "/rom",
+      "active": "game"
+    }
+  },
+  {
+    "iso": "2026-11-28T07:37:39.944Z",
+    "event": "frame",
+    "name": "00-after-start-click",
+    "file": "artifacts/diagnostic/00-after-start-click.png",
+    "bytes": 37610,
+    "sha256": "03f2007b91a48c0b7ae9a4b74efd253d7017e5455586d07adb9c9b99a9910d68",
+    "frameCount": null,
+    "canvases": [
+      {
+        "w": 2176,
+        "h": 1632,
+        "cw": 1088,
+        "ch": 816
+      }
+    ],
+    "rafSha256": "ed5f3e9dd4f0a130b3907261636fc0e739c2fb1fb77aaf871c8694128f772ae8",
+    "rafBytes": 133089
+  },
+  {
+    "iso": "2026-11-28T07:37:40.102Z",
+    "event": "press",
+    "label": "START key",
+    "key": "Enter",
+    "holdMs": 150,
+    "atMs": 7231.600000023842,
+    "frameCountBefore": null
+  },
+  {
+    "iso": "2026-11-28T07:37:41.475Z",
+    "event": "frame",
+    "name": "01-after-start-key",
+    "file": "artifacts/diagnostic/01-after-start-key.png",
+    "bytes": 14164,
+    "sha256": "00de8237ee5be308614ddce89b099eeadbcb401e530b3b70add6286080395748",
+    "frameCount": null,
+    "canvases": [
+      {
+        "w": 2176,
+        "h": 1632,
+        "cw": 1088,
+        "ch": 816
+      }
+    ],
+    "rafSha256": "d5dbd2db0a17f1c52e4ae090862cf437bac77a86cdc605fa143512bd5feee405",
+    "rafBytes": 74631
+  },
+  {
+    "iso": "2026-11-28T07:37:41.629Z",
+    "event": "press",
+    "label": "A key (BUTTON_1)",
+    "key": "z",
+    "holdMs": 150,
+    "atMs": 8761.600000023842,
+    "frameCountBefore": null
+  },
+  {
+    "iso": "2026-11-28T07:37:42.988Z",
+    "event": "frame",
+    "name": "02-after-a-key",
+    "file": "artifacts/diagnostic/02-after-a-key.png",
+    "bytes": 14164,
+    "sha256": "00de8237ee5be308614ddce89b099eeadbcb401e530b3b70add6286080395748",
+    "frameCount": null,
+    "canvases": [
+      {
+        "w": 2176,
+        "h": 1632,
+        "cw": 1088,
+        "ch": 816
+      }
+    ],
+    "rafSha256": "d5dbd2db0a17f1c52e4ae090862cf437bac77a86cdc605fa143512bd5feee405",
+    "rafBytes": 74631
+  },
+  {
+    "iso": "2026-11-28T07:37:43.904Z",
+    "event": "press",
+    "label": "DPAD_RIGHT held",
+    "key": "ArrowRight",
+    "holdMs": 900,
+    "atMs": 10278.600000023842,
+    "frameCountBefore": null
+  },
+  {
+    "iso": "2026-11-28T07:37:44.554Z",
+    "event": "frame",
+    "name": "03-after-right",
+    "file": "artifacts/diagnostic/03-after-right.png",
+    "bytes": 14164,
+    "sha256": "00de8237ee5be308614ddce89b099eeadbcb401e530b3b70add6286080395748",
+    "frameCount": null,
+    "canvases": [
+      {
+        "w": 2176,
+        "h": 1632,
+        "cw": 1088,
+        "ch": 816
+      }
+    ],
+    "rafSha256": "d5dbd2db0a17f1c52e4ae090862cf437bac77a86cdc605fa143512bd5feee405",
+    "rafBytes": 74631
+  },
+  {
+    "iso": "2026-11-28T07:37:45.459Z",
+    "event": "press",
+    "label": "DPAD_DOWN held",
+    "key": "ArrowDown",
+    "holdMs": 900,
+    "atMs": 11840.600000023842,
+    "frameCountBefore": null
+  },
+  {
+    "iso": "2026-11-28T07:37:46.101Z",
+    "event": "frame",
+    "name": "04-after-down",
+    "file": "artifacts/diagnostic/04-after-down.png",
+    "bytes": 14164,
+    "sha256": "00de8237ee5be308614ddce89b099eeadbcb401e530b3b70add6286080395748",
+    "frameCount": null,
+    "canvases": [
+      {
+        "w": 2176,
+        "h": 1632,
+        "cw": 1088,
+        "ch": 816
+      }
+    ],
+    "rafSha256": "d5dbd2db0a17f1c52e4ae090862cf437bac77a86cdc605fa143512bd5feee405",
+    "rafBytes": 74631
+  },
+  {
+    "iso": "2026-11-28T07:37:46.254Z",
+    "event": "press",
+    "label": "A key second (interact)",
+    "key": "z",
+    "holdMs": 150,
+    "atMs": 13387.600000023842,
+    "frameCountBefore": null
+  },
+  {
+    "iso": "2026-11-28T07:37:47.619Z",
+    "event": "frame",
+    "name": "05-after-a-second",
+    "file": "artifacts/diagnostic/05-after-a-second.png",
+    "bytes": 14164,
+    "sha256": "00de8237ee5be308614ddce89b099eeadbcb401e530b3b70add6286080395748",
+    "frameCount": null,
+    "canvases": [
+      {
+        "w": 2176,
+        "h": 1632,
+        "cw": 1088,
+        "ch": 816
+      }
+    ],
+    "rafSha256": "d5dbd2db0a17f1c52e4ae090862cf437bac77a86cdc605fa143512bd5feee405",
+    "rafBytes": 74631
+  },
+  {
+    "iso": "2026-11-28T07:37:50.786Z",
+    "event": "frame",
+    "name": "06-settled",
+    "file": "artifacts/diagnostic/06-settled.png",
+    "bytes": 14164,
+    "sha256": "00de8237ee5be308614ddce89b099eeadbcb401e530b3b70add6286080395748",
+    "frameCount": null,
+    "canvases": [
+      {
+        "w": 2176,
+        "h": 1632,
+        "cw": 1088,
+        "ch": 816
+      }
+    ],
+    "rafSha256": "d5dbd2db0a17f1c52e4ae090862cf437bac77a86cdc605fa143512bd5feee405",
+    "rafBytes": 74631
+  },
+  {
+    "iso": "2026-11-28T07:37:50.792Z",
+    "event": "inputLog",
+    "log": [
+      {
+        "layer": "gameManager.simulateInput",
+        "player": 0,
+        "index": 3,
+        "value": 1,
+        "t": 7234
+      },
+      {
+        "layer": "cwrap(simulate_input)",
+        "player": 0,
+        "index": 3,
+        "value": 1,
+        "t": 7234.100000023842
+      },
+      {
+        "layer": "gameManager.simulateInput",
+        "player": 0,
+        "index": 3,
+        "value": 0,
+        "t": 7387.899999976158
+      },
+      {
+        "layer": "cwrap(simulate_input)",
+        "player": 0,
+        "index": 3,
+        "value": 0,
+        "t": 7387.899999976158
+      },
+      {
+        "layer": "gameManager.simulateInput",
+        "player": 0,
+        "index": 8,
+        "value": 1,
+        "t": 8762.700000047684
+      },
+      {
+        "layer": "cwrap(simulate_input)",
+        "player": 0,
+        "index": 8,
+        "value": 1,
+        "t": 8762.700000047684
+      },
+      {
+        "layer": "gameManager.simulateInput",
+        "player": 0,
+        "index": 8,
+        "value": 0,
+        "t": 8915
+      },
+      {
+        "layer": "cwrap(simulate_input)",
+        "player": 0,
+        "index": 8,
+        "value": 0,
+        "t": 8915
+      },
+      {
+        "layer": "gameManager.simulateInput",
+        "player": 0,
+        "index": 7,
+        "value": 1,
+        "t": 10280
+      },
+      {
+        "layer": "cwrap(simulate_input)",
+        "player": 0,
+        "index": 7,
+        "value": 1,
+        "t": 10280
+      },
+      {
+        "layer": "gameManager.simulateInput",
+        "player": 0,
+        "index": 7,
+        "value": 0,
+        "t": 11190
+      },
+      {
+        "layer": "cwrap(simulate_input)",
+        "player": 0,
+        "index": 7,
+        "value": 0,
+        "t": 11190
+      },
+      {
+        "layer": "gameManager.simulateInput",
+        "player": 0,
+        "index": 5,
+        "value": 1,
+        "t": 11841.200000047684
+      },
+      {
+        "layer": "cwrap(simulate_input)",
+        "player": 0,
+        "index": 5,
+        "value": 1,
+        "t": 11841.200000047684
+      },
+      {
+        "layer": "gameManager.simulateInput",
+        "player": 0,
+        "index": 5,
+        "value": 0,
+        "t": 12745.200000047684
+      },
+      {
+        "layer": "cwrap(simulate_input)",
+        "player": 0,
+        "index": 5,
+        "value": 0,
+        "t": 12745.200000047684
+      },
+      {
+        "layer": "gameManager.simulateInput",
+        "player": 0,
+        "index": 8,
+        "value": 1,
+        "t": 13388.200000047684
+      },
+      {
+        "layer": "cwrap(simulate_input)",
+        "player": 0,
+        "index": 8,
+        "value": 1,
+        "t": 13388.200000047684
+      },
+      {
+        "layer": "gameManager.simulateInput",
+        "player": 0,
+        "index": 8,
+        "value": 0,
+        "t": 13540.100000023842
+      },
+      {
+        "layer": "cwrap(simulate_input)",
+        "player": 0,
+        "index": 8,
+        "value": 0,
+        "t": 13540.100000023842
+      }
+    ]
+  },
+  {
+    "iso": "2026-11-28T07:37:50.792Z",
+    "event": "final-state",
+    "state": {
+      "started": true,
+      "paused": false,
+      "fc": null
+    },
+    "consoleErrors": [],
+    "httpErrors": [],
+    "failed": []
+  }
+]

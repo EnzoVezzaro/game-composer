@@ -1,0 +1,48 @@
+{
+  "variant": "a-plus-start-together",
+  "log": [
+    {
+      "tag": "before",
+      "file": "a-plus-start-together-before.png",
+      "bytes": 37610,
+      "sha256": "03f2007b91a48c0b7ae9a4b74efd253d7017e5455586d07adb9c9b99a9910d68",
+      "iso": "2026-11-28T07:40:26.288Z"
+    },
+    {
+      "tag": "mid-z",
+      "file": "a-plus-start-together-mid-z.png",
+      "bytes": 14164,
+      "sha256": "00de8237ee5be308614ddce89b099eeadbcb401e530b3b70add6286080395748",
+      "iso": "2026-11-28T07:40:26.816Z"
+    },
+    {
+      "tag": "after-z",
+      "file": "a-plus-start-together-after-z.png",
+      "bytes": 14164,
+      "sha256": "00de8237ee5be308614ddce89b099eeadbcb401e530b3b70add6286080395748",
+      "iso": "2026-11-28T07:40:28.353Z"
+    },
+    {
+      "tag": "mid-Enter",
+      "file": "a-plus-start-together-mid-Enter.png",
+      "bytes": 14164,
+      "sha256": "00de8237ee5be308614ddce89b099eeadbcb401e530b3b70add6286080395748",
+      "iso": "2026-11-28T07:40:28.869Z"
+    },
+    {
+      "tag": "after-Enter",
+      "file": "a-plus-start-together-after-Enter.png",
+      "bytes": 14164,
+      "sha256": "00de8237ee5be308614ddce89b099eeadbcb401e530b3b70add6286080395748",
+      "iso": "2026-11-28T07:40:30.393Z"
+    },
+    {
+      "tag": "final",
+      "file": "a-plus-start-together-final.png",
+      "bytes": 14164,
+      "sha256": "00de8237ee5be308614ddce89b099eeadbcb401e530b3b70add6286080395748",
+      "iso": "2026-11-28T07:40:32.020Z"
+    }
+  ],
+  "errs": []
+}

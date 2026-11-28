@@ -1,0 +1,34 @@
+{
+  "variant": "button-x-B",
+  "log": [
+    {
+      "tag": "before",
+      "file": "button-x-B-before.png",
+      "bytes": 37610,
+      "sha256": "03f2007b91a48c0b7ae9a4b74efd253d7017e5455586d07adb9c9b99a9910d68",
+      "iso": "2026-11-28T07:41:01.406Z"
+    },
+    {
+      "tag": "mid-x",
+      "file": "button-x-B-mid-x.png",
+      "bytes": 37610,
+      "sha256": "03f2007b91a48c0b7ae9a4b74efd253d7017e5455586d07adb9c9b99a9910d68",
+      "iso": "2026-11-28T07:41:01.846Z"
+    },
+    {
+      "tag": "after-x",
+      "file": "button-x-B-after-x.png",
+      "bytes": 37610,
+      "sha256": "03f2007b91a48c0b7ae9a4b74efd253d7017e5455586d07adb9c9b99a9910d68",
+      "iso": "2026-11-28T07:41:02.571Z"
+    },
+    {
+      "tag": "final",
+      "file": "button-x-B-final.png",
+      "bytes": 37610,
+      "sha256": "03f2007b91a48c0b7ae9a4b74efd253d7017e5455586d07adb9c9b99a9910d68",
+      "iso": "2026-11-28T07:41:04.205Z"
+    }
+  ],
+  "errs": []
+}

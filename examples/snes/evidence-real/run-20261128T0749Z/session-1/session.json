@@ -1,0 +1,564 @@
+{
+  "session": 1,
+  "browserLaunch": {
+    "event": "browser-launched",
+    "iso": "2026-11-28T07:49:15.698Z",
+    "version": "158.0.8127.38",
+    "headless": false,
+    "context": "fresh-1"
+  },
+  "startButtonText": "START GAME",
+  "state": {
+    "started": true,
+    "paused": false,
+    "failedToStart": false,
+    "gameUrl": "/rom"
+  },
+  "finalState": {
+    "started": true,
+    "paused": false,
+    "frameCount": 1003,
+    "activeElement": "game"
+  },
+  "presses": [
+    {
+      "label": "START (index 3)",
+      "key": "Enter",
+      "holdMs": 150,
+      "iso": "2026-11-28T07:49:22.478Z",
+      "before": {
+        "t": 6611.299999952316,
+        "frameCount": 282
+      },
+      "after": {
+        "t": 6767.100000023842,
+        "frameCount": 292
+      }
+    },
+    {
+      "label": "A / BUTTON_1 (index 8)",
+      "key": "z",
+      "holdMs": 150,
+      "iso": "2026-11-28T07:49:23.990Z",
+      "before": {
+        "t": 8126.399999976158,
+        "frameCount": 373
+      },
+      "after": {
+        "t": 8279.299999952316,
+        "frameCount": 382
+      }
+    },
+    {
+      "label": "A interact attempt (index 8)",
+      "key": "z",
+      "holdMs": 150,
+      "iso": "2026-11-28T07:49:29.856Z",
+      "before": {
+        "t": 13989.799999952316,
+        "frameCount": 725
+      },
+      "after": {
+        "t": 14145.100000023842,
+        "frameCount": 734
+      }
+    }
+  ],
+  "frames": [
+    {
+      "name": "00-after-start-click",
+      "file": "examples/snes/evidence-real/run-20261128T0749Z/session-1/00-after-start-click.png",
+      "iso": "2026-11-28T07:49:22.320Z",
+      "sha256": "03f2007b91a48c0b7ae9a4b74efd253d7017e5455586d07adb9c9b99a9910d68",
+      "hashMatchesRun": true,
+      "bytes": 37610,
+      "width": 2176,
+      "height": 1634,
+      "distinctColors": 14,
+      "distinctColorsBilinear256x192": 3074,
+      "recognisable": true,
+      "frameCount": 280,
+      "canvas": {
+        "width": 2176,
+        "height": 1632,
+        "clientWidth": 1088,
+        "clientHeight": 816
+      },
+      "raf": {
+        "bytes": 133089,
+        "sha256": "ed5f3e9dd4f0a130b3907261636fc0e739c2fb1fb77aaf871c8694128f772ae8"
+      },
+      "started": true,
+      "paused": false
+    },
+    {
+      "name": "01-after-start",
+      "file": "examples/snes/evidence-real/run-20261128T0749Z/session-1/01-after-start.png",
+      "iso": "2026-11-28T07:49:23.836Z",
+      "sha256": "00de8237ee5be308614ddce89b099eeadbcb401e530b3b70add6286080395748",
+      "hashMatchesRun": true,
+      "bytes": 14164,
+      "width": 2176,
+      "height": 1634,
+      "distinctColors": 2,
+      "distinctColorsBilinear256x192": 2,
+      "recognisable": false,
+      "frameCount": 371,
+      "canvas": {
+        "width": 2176,
+        "height": 1632,
+        "clientWidth": 1088,
+        "clientHeight": 816
+      },
+      "raf": {
+        "bytes": 74631,
+        "sha256": "d5dbd2db0a17f1c52e4ae090862cf437bac77a86cdc605fa143512bd5feee405"
+      },
+      "started": true,
+      "paused": false
+    },
+    {
+      "name": "02-after-a",
+      "file": "examples/snes/evidence-real/run-20261128T0749Z/session-1/02-after-a.png",
+      "iso": "2026-11-28T07:49:25.369Z",
+      "sha256": "00de8237ee5be308614ddce89b099eeadbcb401e530b3b70add6286080395748",
+      "hashMatchesRun": true,
+      "bytes": 14164,
+      "width": 2176,
+      "height": 1634,
+      "distinctColors": 2,
+      "distinctColorsBilinear256x192": 2,
+      "recognisable": false,
+      "frameCount": 463,
+      "canvas": {
+        "width": 2176,
+        "height": 1632,
+        "clientWidth": 1088,
+        "clientHeight": 816
+      },
+      "raf": {
+        "bytes": 74631,
+        "sha256": "d5dbd2db0a17f1c52e4ae090862cf437bac77a86cdc605fa143512bd5feee405"
+      },
+      "started": true,
+      "paused": false
+    },
+    {
+      "name": "03a-up-held",
+      "file": "examples/snes/evidence-real/run-20261128T0749Z/session-1/03a-up-held.png",
+      "iso": "2026-11-28T07:49:27.050Z",
+      "sha256": "00de8237ee5be308614ddce89b099eeadbcb401e530b3b70add6286080395748",
+      "hashMatchesRun": true,
+      "bytes": 14164,
+      "width": 2176,
+      "height": 1634,
+      "distinctColors": 2,
+      "distinctColorsBilinear256x192": 2,
+      "recognisable": false,
+      "frameCount": 564,
+      "canvas": {
+        "width": 2176,
+        "height": 1632,
+        "clientWidth": 1088,
+        "clientHeight": 816
+      },
+      "raf": {
+        "bytes": 74631,
+        "sha256": "d5dbd2db0a17f1c52e4ae090862cf437bac77a86cdc605fa143512bd5feee405"
+      },
+      "started": true,
+      "paused": false
+    },
+    {
+      "name": "03-after-up",
+      "file": "examples/snes/evidence-real/run-20261128T0749Z/session-1/03-after-up.png",
+      "iso": "2026-11-28T07:49:29.700Z",
+      "sha256": "00de8237ee5be308614ddce89b099eeadbcb401e530b3b70add6286080395748",
+      "hashMatchesRun": true,
+      "bytes": 14164,
+      "width": 2176,
+      "height": 1634,
+      "distinctColors": 2,
+      "distinctColorsBilinear256x192": 2,
+      "recognisable": false,
+      "frameCount": 723,
+      "canvas": {
+        "width": 2176,
+        "height": 1632,
+        "clientWidth": 1088,
+        "clientHeight": 816
+      },
+      "raf": {
+        "bytes": 74631,
+        "sha256": "d5dbd2db0a17f1c52e4ae090862cf437bac77a86cdc605fa143512bd5feee405"
+      },
+      "started": true,
+      "paused": false
+    },
+    {
+      "name": "04-after-a-interact",
+      "file": "examples/snes/evidence-real/run-20261128T0749Z/session-1/04-after-a-interact.png",
+      "iso": "2026-11-28T07:49:31.197Z",
+      "sha256": "00de8237ee5be308614ddce89b099eeadbcb401e530b3b70add6286080395748",
+      "hashMatchesRun": true,
+      "bytes": 14164,
+      "width": 2176,
+      "height": 1634,
+      "distinctColors": 2,
+      "distinctColorsBilinear256x192": 2,
+      "recognisable": false,
+      "frameCount": 813,
+      "canvas": {
+        "width": 2176,
+        "height": 1632,
+        "clientWidth": 1088,
+        "clientHeight": 816
+      },
+      "raf": {
+        "bytes": 74631,
+        "sha256": "d5dbd2db0a17f1c52e4ae090862cf437bac77a86cdc605fa143512bd5feee405"
+      },
+      "started": true,
+      "paused": false
+    },
+    {
+      "name": "05-final",
+      "file": "examples/snes/evidence-real/run-20261128T0749Z/session-1/05-final.png",
+      "iso": "2026-11-28T07:49:34.330Z",
+      "sha256": "00de8237ee5be308614ddce89b099eeadbcb401e530b3b70add6286080395748",
+      "hashMatchesRun": true,
+      "bytes": 14164,
+      "width": 2176,
+      "height": 1634,
+      "distinctColors": 2,
+      "distinctColorsBilinear256x192": 2,
+      "recognisable": false,
+      "frameCount": 1001,
+      "canvas": {
+        "width": 2176,
+        "height": 1632,
+        "clientWidth": 1088,
+        "clientHeight": 816
+      },
+      "raf": {
+        "bytes": 74631,
+        "sha256": "d5dbd2db0a17f1c52e4ae090862cf437bac77a86cdc605fa143512bd5feee405"
+      },
+      "started": true,
+      "paused": false
+    }
+  ],
+  "inputLog": [
+    {
+      "layer": "gameManager.simulateInput",
+      "player": 0,
+      "index": 3,
+      "value": 1,
+      "t": 6612.5,
+      "iso": "2026-11-28T07:49:22.323Z"
+    },
+    {
+      "layer": "cwrap(simulate_input)",
+      "player": 0,
+      "index": 3,
+      "value": 1,
+      "t": 6612.600000023842,
+      "iso": "2026-11-28T07:49:22.323Z"
+    },
+    {
+      "layer": "gameManager.simulateInput",
+      "player": 0,
+      "index": 3,
+      "value": 0,
+      "t": 6766,
+      "iso": "2026-11-28T07:49:22.476Z"
+    },
+    {
+      "layer": "cwrap(simulate_input)",
+      "player": 0,
+      "index": 3,
+      "value": 0,
+      "t": 6766,
+      "iso": "2026-11-28T07:49:22.476Z"
+    },
+    {
+      "layer": "gameManager.simulateInput",
+      "player": 0,
+      "index": 8,
+      "value": 1,
+      "t": 8127.100000023842,
+      "iso": "2026-11-28T07:49:23.837Z"
+    },
+    {
+      "layer": "cwrap(simulate_input)",
+      "player": 0,
+      "index": 8,
+      "value": 1,
+      "t": 8127.100000023842,
+      "iso": "2026-11-28T07:49:23.837Z"
+    },
+    {
+      "layer": "gameManager.simulateInput",
+      "player": 0,
+      "index": 8,
+      "value": 0,
+      "t": 8278.699999928474,
+      "iso": "2026-11-28T07:49:23.989Z"
+    },
+    {
+      "layer": "cwrap(simulate_input)",
+      "player": 0,
+      "index": 8,
+      "value": 0,
+      "t": 8278.699999928474,
+      "iso": "2026-11-28T07:49:23.989Z"
+    },
+    {
+      "layer": "gameManager.simulateInput",
+      "player": 0,
+      "index": 4,
+      "value": 1,
+      "t": 9659.5,
+      "iso": "2026-11-28T07:49:25.370Z"
+    },
+    {
+      "layer": "cwrap(simulate_input)",
+      "player": 0,
+      "index": 4,
+      "value": 1,
+      "t": 9659.600000023842,
+      "iso": "2026-11-28T07:49:25.370Z"
+    },
+    {
+      "layer": "gameManager.simulateInput",
+      "player": 0,
+      "index": 4,
+      "value": 0,
+      "t": 12843.399999976158,
+      "iso": "2026-11-28T07:49:28.554Z"
+    },
+    {
+      "layer": "cwrap(simulate_input)",
+      "player": 0,
+      "index": 4,
+      "value": 0,
+      "t": 12843.5,
+      "iso": "2026-11-28T07:49:28.554Z"
+    },
+    {
+      "layer": "gameManager.simulateInput",
+      "player": 0,
+      "index": 8,
+      "value": 1,
+      "t": 13990.600000023842,
+      "iso": "2026-11-28T07:49:29.701Z"
+    },
+    {
+      "layer": "cwrap(simulate_input)",
+      "player": 0,
+      "index": 8,
+      "value": 1,
+      "t": 13990.600000023842,
+      "iso": "2026-11-28T07:49:29.701Z"
+    },
+    {
+      "layer": "gameManager.simulateInput",
+      "player": 0,
+      "index": 8,
+      "value": 0,
+      "t": 14144,
+      "iso": "2026-11-28T07:49:29.854Z"
+    },
+    {
+      "layer": "cwrap(simulate_input)",
+      "player": 0,
+      "index": 8,
+      "value": 0,
+      "t": 14144,
+      "iso": "2026-11-28T07:49:29.854Z"
+    }
+  ],
+  "events": [
+    {
+      "event": "browser-launched",
+      "iso": "2026-11-28T07:49:15.698Z",
+      "version": "158.0.8127.38",
+      "headless": false,
+      "context": "fresh-1"
+    },
+    {
+      "event": "start-button-visible",
+      "iso": "2026-11-28T07:49:16.164Z",
+      "text": "START GAME"
+    },
+    {
+      "event": "start-clicked",
+      "iso": "2026-11-28T07:49:16.200Z"
+    },
+    {
+      "event": "frame",
+      "name": "00-after-start-click",
+      "iso": "2026-11-28T07:49:22.320Z",
+      "frameCount": 280,
+      "sha256": "03f2007b91a48c0b7ae9a4b74efd253d7017e5455586d07adb9c9b99a9910d68",
+      "bytes": 37610,
+      "raf": {
+        "bytes": 133089,
+        "sha256": "ed5f3e9dd4f0a130b3907261636fc0e739c2fb1fb77aaf871c8694128f772ae8"
+      }
+    },
+    {
+      "event": "press",
+      "label": "START (index 3)",
+      "key": "Enter",
+      "holdMs": 150,
+      "iso": "2026-11-28T07:49:22.478Z",
+      "before": {
+        "t": 6611.299999952316,
+        "frameCount": 282
+      },
+      "after": {
+        "t": 6767.100000023842,
+        "frameCount": 292
+      }
+    },
+    {
+      "event": "frame",
+      "name": "01-after-start",
+      "iso": "2026-11-28T07:49:23.836Z",
+      "frameCount": 371,
+      "sha256": "00de8237ee5be308614ddce89b099eeadbcb401e530b3b70add6286080395748",
+      "bytes": 14164,
+      "raf": {
+        "bytes": 74631,
+        "sha256": "d5dbd2db0a17f1c52e4ae090862cf437bac77a86cdc605fa143512bd5feee405"
+      }
+    },
+    {
+      "event": "press",
+      "label": "A / BUTTON_1 (index 8)",
+      "key": "z",
+      "holdMs": 150,
+      "iso": "2026-11-28T07:49:23.990Z",
+      "before": {
+        "t": 8126.399999976158,
+        "frameCount": 373
+      },
+      "after": {
+        "t": 8279.299999952316,
+        "frameCount": 382
+      }
+    },
+    {
+      "event": "frame",
+      "name": "02-after-a",
+      "iso": "2026-11-28T07:49:25.369Z",
+      "frameCount": 463,
+      "sha256": "00de8237ee5be308614ddce89b099eeadbcb401e530b3b70add6286080395748",
+      "bytes": 14164,
+      "raf": {
+        "bytes": 74631,
+        "sha256": "d5dbd2db0a17f1c52e4ae090862cf437bac77a86cdc605fa143512bd5feee405"
+      }
+    },
+    {
+      "event": "frame",
+      "name": "03a-up-held",
+      "iso": "2026-11-28T07:49:27.050Z",
+      "frameCount": 564,
+      "sha256": "00de8237ee5be308614ddce89b099eeadbcb401e530b3b70add6286080395748",
+      "bytes": 14164,
+      "raf": {
+        "bytes": 74631,
+        "sha256": "d5dbd2db0a17f1c52e4ae090862cf437bac77a86cdc605fa143512bd5feee405"
+      }
+    },
+    {
+      "event": "press",
+      "label": "DPAD_UP hold (index 4)",
+      "key": "ArrowUp",
+      "holdMs": 3000,
+      "iso": "2026-11-28T07:49:28.554Z"
+    },
+    {
+      "event": "frame",
+      "name": "03-after-up",
+      "iso": "2026-11-28T07:49:29.700Z",
+      "frameCount": 723,
+      "sha256": "00de8237ee5be308614ddce89b099eeadbcb401e530b3b70add6286080395748",
+      "bytes": 14164,
+      "raf": {
+        "bytes": 74631,
+        "sha256": "d5dbd2db0a17f1c52e4ae090862cf437bac77a86cdc605fa143512bd5feee405"
+      }
+    },
+    {
+      "event": "press",
+      "label": "A interact attempt (index 8)",
+      "key": "z",
+      "holdMs": 150,
+      "iso": "2026-11-28T07:49:29.856Z",
+      "before": {
+        "t": 13989.799999952316,
+        "frameCount": 725
+      },
+      "after": {
+        "t": 14145.100000023842,
+        "frameCount": 734
+      }
+    },
+    {
+      "event": "frame",
+      "name": "04-after-a-interact",
+      "iso": "2026-11-28T07:49:31.197Z",
+      "frameCount": 813,
+      "sha256": "00de8237ee5be308614ddce89b099eeadbcb401e530b3b70add6286080395748",
+      "bytes": 14164,
+      "raf": {
+        "bytes": 74631,
+        "sha256": "d5dbd2db0a17f1c52e4ae090862cf437bac77a86cdc605fa143512bd5feee405"
+      }
+    },
+    {
+      "event": "frame",
+      "name": "05-final",
+      "iso": "2026-11-28T07:49:34.330Z",
+      "frameCount": 1001,
+      "sha256": "00de8237ee5be308614ddce89b099eeadbcb401e530b3b70add6286080395748",
+      "bytes": 14164,
+      "raf": {
+        "bytes": 74631,
+        "sha256": "d5dbd2db0a17f1c52e4ae090862cf437bac77a86cdc605fa143512bd5feee405"
+      }
+    },
+    {
+      "event": "session-end",
+      "iso": "2026-11-28T07:49:34.336Z",
+      "finalState": {
+        "started": true,
+        "paused": false,
+        "frameCount": 1003,
+        "activeElement": "game"
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "httpErrors": [],
+  "failedRequests": [],
+  "gate": {
+    "pass": false,
+    "beforeFrame": "00-after-start-click",
+    "beforeSha256": "03f2007b91a48c0b7ae9a4b74efd253d7017e5455586d07adb9c9b99a9910d68",
+    "beforeDistinctColors": 14,
+    "changedAfterFrames": [
+      "01-after-start",
+      "02-after-a",
+      "03a-up-held",
+      "03-after-up",
+      "04-after-a-interact",
+      "05-final"
+    ],
+    "recognisableChangedAfterFrames": [],
+    "reason": "no recognisable (>=8 exact distinct colours) after-frame that differs from the pre-input frame"
+  }
+}

@@ -1,0 +1,272 @@
+[
+  {
+    "session": 1,
+    "state": {
+      "started": true,
+      "paused": false,
+      "failedToStart": false,
+      "gameUrl": "/rom"
+    },
+    "frames": [
+      {
+        "name": "00-after-start-click",
+        "sha256": "03f2007b91a48c0b7ae9a4b74efd253d7017e5455586d07adb9c9b99a9910d68",
+        "bytes": 37610,
+        "frameCount": 280,
+        "raf": {
+          "bytes": 133089,
+          "sha256": "ed5f3e9dd4f0a130b3907261636fc0e739c2fb1fb77aaf871c8694128f772ae8"
+        }
+      },
+      {
+        "name": "01-after-start",
+        "sha256": "00de8237ee5be308614ddce89b099eeadbcb401e530b3b70add6286080395748",
+        "bytes": 14164,
+        "frameCount": 371,
+        "raf": {
+          "bytes": 74631,
+          "sha256": "d5dbd2db0a17f1c52e4ae090862cf437bac77a86cdc605fa143512bd5feee405"
+        }
+      },
+      {
+        "name": "02-after-a",
+        "sha256": "00de8237ee5be308614ddce89b099eeadbcb401e530b3b70add6286080395748",
+        "bytes": 14164,
+        "frameCount": 463,
+        "raf": {
+          "bytes": 74631,
+          "sha256": "d5dbd2db0a17f1c52e4ae090862cf437bac77a86cdc605fa143512bd5feee405"
+        }
+      },
+      {
+        "name": "03a-up-held",
+        "sha256": "00de8237ee5be308614ddce89b099eeadbcb401e530b3b70add6286080395748",
+        "bytes": 14164,
+        "frameCount": 564,
+        "raf": {
+          "bytes": 74631,
+          "sha256": "d5dbd2db0a17f1c52e4ae090862cf437bac77a86cdc605fa143512bd5feee405"
+        }
+      },
+      {
+        "name": "03-after-up",
+        "sha256": "00de8237ee5be308614ddce89b099eeadbcb401e530b3b70add6286080395748",
+        "bytes": 14164,
+        "frameCount": 723,
+        "raf": {
+          "bytes": 74631,
+          "sha256": "d5dbd2db0a17f1c52e4ae090862cf437bac77a86cdc605fa143512bd5feee405"
+        }
+      },
+      {
+        "name": "04-after-a-interact",
+        "sha256": "00de8237ee5be308614ddce89b099eeadbcb401e530b3b70add6286080395748",
+        "bytes": 14164,
+        "frameCount": 813,
+        "raf": {
+          "bytes": 74631,
+          "sha256": "d5dbd2db0a17f1c52e4ae090862cf437bac77a86cdc605fa143512bd5feee405"
+        }
+      },
+      {
+        "name": "05-final",
+        "sha256": "00de8237ee5be308614ddce89b099eeadbcb401e530b3b70add6286080395748",
+        "bytes": 14164,
+        "frameCount": 1001,
+        "raf": {
+          "bytes": 74631,
+          "sha256": "d5dbd2db0a17f1c52e4ae090862cf437bac77a86cdc605fa143512bd5feee405"
+        }
+      }
+    ],
+    "presses": [
+      {
+        "label": "START (index 3)",
+        "key": "Enter",
+        "holdMs": 150,
+        "iso": "2026-11-28T07:49:22.478Z",
+        "before": {
+          "t": 6611.299999952316,
+          "frameCount": 282
+        },
+        "after": {
+          "t": 6767.100000023842,
+          "frameCount": 292
+        }
+      },
+      {
+        "label": "A / BUTTON_1 (index 8)",
+        "key": "z",
+        "holdMs": 150,
+        "iso": "2026-11-28T07:49:23.990Z",
+        "before": {
+          "t": 8126.399999976158,
+          "frameCount": 373
+        },
+        "after": {
+          "t": 8279.299999952316,
+          "frameCount": 382
+        }
+      },
+      {
+        "label": "A interact attempt (index 8)",
+        "key": "z",
+        "holdMs": 150,
+        "iso": "2026-11-28T07:49:29.856Z",
+        "before": {
+          "t": 13989.799999952316,
+          "frameCount": 725
+        },
+        "after": {
+          "t": 14145.100000023842,
+          "frameCount": 734
+        }
+      }
+    ],
+    "inputLogCount": 16,
+    "consoleErrors": [],
+    "httpErrors": [],
+    "failedRequests": [],
+    "finalState": {
+      "started": true,
+      "paused": false,
+      "frameCount": 1003,
+      "activeElement": "game"
+    }
+  },
+  {
+    "session": 2,
+    "state": {
+      "started": true,
+      "paused": false,
+      "failedToStart": false,
+      "gameUrl": "/rom"
+    },
+    "frames": [
+      {
+        "name": "00-after-start-click",
+        "sha256": "03f2007b91a48c0b7ae9a4b74efd253d7017e5455586d07adb9c9b99a9910d68",
+        "bytes": 37610,
+        "frameCount": 301,
+        "raf": {
+          "bytes": 133089,
+          "sha256": "ed5f3e9dd4f0a130b3907261636fc0e739c2fb1fb77aaf871c8694128f772ae8"
+        }
+      },
+      {
+        "name": "01-after-start",
+        "sha256": "00de8237ee5be308614ddce89b099eeadbcb401e530b3b70add6286080395748",
+        "bytes": 14164,
+        "frameCount": 393,
+        "raf": {
+          "bytes": 74631,
+          "sha256": "d5dbd2db0a17f1c52e4ae090862cf437bac77a86cdc605fa143512bd5feee405"
+        }
+      },
+      {
+        "name": "02-after-a",
+        "sha256": "00de8237ee5be308614ddce89b099eeadbcb401e530b3b70add6286080395748",
+        "bytes": 14164,
+        "frameCount": 483,
+        "raf": {
+          "bytes": 74631,
+          "sha256": "d5dbd2db0a17f1c52e4ae090862cf437bac77a86cdc605fa143512bd5feee405"
+        }
+      },
+      {
+        "name": "03a-up-held",
+        "sha256": "00de8237ee5be308614ddce89b099eeadbcb401e530b3b70add6286080395748",
+        "bytes": 14164,
+        "frameCount": 582,
+        "raf": {
+          "bytes": 74631,
+          "sha256": "d5dbd2db0a17f1c52e4ae090862cf437bac77a86cdc605fa143512bd5feee405"
+        }
+      },
+      {
+        "name": "03-after-up",
+        "sha256": "00de8237ee5be308614ddce89b099eeadbcb401e530b3b70add6286080395748",
+        "bytes": 14164,
+        "frameCount": 742,
+        "raf": {
+          "bytes": 74631,
+          "sha256": "d5dbd2db0a17f1c52e4ae090862cf437bac77a86cdc605fa143512bd5feee405"
+        }
+      },
+      {
+        "name": "04-after-a-interact",
+        "sha256": "00de8237ee5be308614ddce89b099eeadbcb401e530b3b70add6286080395748",
+        "bytes": 14164,
+        "frameCount": 832,
+        "raf": {
+          "bytes": 74631,
+          "sha256": "d5dbd2db0a17f1c52e4ae090862cf437bac77a86cdc605fa143512bd5feee405"
+        }
+      },
+      {
+        "name": "05-final",
+        "sha256": "00de8237ee5be308614ddce89b099eeadbcb401e530b3b70add6286080395748",
+        "bytes": 14164,
+        "frameCount": 1022,
+        "raf": {
+          "bytes": 74631,
+          "sha256": "d5dbd2db0a17f1c52e4ae090862cf437bac77a86cdc605fa143512bd5feee405"
+        }
+      }
+    ],
+    "presses": [
+      {
+        "label": "START (index 3)",
+        "key": "Enter",
+        "holdMs": 150,
+        "iso": "2026-11-28T07:49:42.762Z",
+        "before": {
+          "t": 6591.899999976158,
+          "frameCount": 303
+        },
+        "after": {
+          "t": 6748.5,
+          "frameCount": 313
+        }
+      },
+      {
+        "label": "A / BUTTON_1 (index 8)",
+        "key": "z",
+        "holdMs": 150,
+        "iso": "2026-11-28T07:49:44.293Z",
+        "before": {
+          "t": 8123.600000023842,
+          "frameCount": 395
+        },
+        "after": {
+          "t": 8279.399999976158,
+          "frameCount": 405
+        }
+      },
+      {
+        "label": "A interact attempt (index 8)",
+        "key": "z",
+        "holdMs": 150,
+        "iso": "2026-11-28T07:49:50.108Z",
+        "before": {
+          "t": 13940.399999976158,
+          "frameCount": 744
+        },
+        "after": {
+          "t": 14094.600000023842,
+          "frameCount": 753
+        }
+      }
+    ],
+    "inputLogCount": 16,
+    "consoleErrors": [],
+    "httpErrors": [],
+    "failedRequests": [],
+    "finalState": {
+      "started": true,
+      "paused": false,
+      "frameCount": 1025,
+      "activeElement": "game"
+    }
+  }
+]
