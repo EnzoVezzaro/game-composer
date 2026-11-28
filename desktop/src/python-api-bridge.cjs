@@ -8,11 +8,16 @@ const MAX_OUTPUT_BYTES = 1024 * 1024;
 
 // The import sits inside the try block so a missing package is reported as one
 // "Type: message" line instead of a traceback.
+// argv: config path ('' for ls), operation, JSON options {instance, newInstance}, services...
 const PYTHON_API_CALL = [
-  'import sys',
+  'import json, sys',
   'try:',
   '    from gamecomposer.api import execute',
-  '    print(execute(sys.argv[1], sys.argv[2], tuple(sys.argv[3:])))',
+  '    options = json.loads(sys.argv[3])',
+  '    extra = {}',
+  '    if options.get("instance"): extra["instance"] = options["instance"]',
+  '    if options.get("newInstance"): extra["new_instance"] = True',
+  '    print(execute(sys.argv[1] or None, sys.argv[2], tuple(sys.argv[4:]), **extra))',
   'except Exception as error:',
   '    print(f"{type(error).__name__}: {error}", file=sys.stderr)',
   '    raise SystemExit(1)',
@@ -34,8 +39,10 @@ const ERROR_CODES = Object.freeze({
 });
 
 const SERVICE_NAME = /^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$/;
+const INSTANCE_ID = /^[a-z0-9]{1,16}$/;
 
-const PYTHON_ERROR_LINE = /^([A-Za-z_][\w.]*(?:Error|Exception|Exit|Interrupt|Warning)):\s?(.*)$/;
+// RuntimeError_ is Game Composer's historical custom exception name.
+const PYTHON_ERROR_LINE = /^([A-Za-z_][\w.]*(?:Error|Exception|Exit|Interrupt|Warning)_?):\s?(.*)$/;
 
 function parsePythonError(stderr) {
   const lines = stderr.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
@@ -121,6 +128,13 @@ function createPythonApiTransport({
       if (!Array.isArray(services) || !services.every((name) => typeof name === 'string' && SERVICE_NAME.test(name))) {
         return Promise.reject(new TypeError('Service names must be manifest service ids.'));
       }
+      if (request.instance !== undefined && (typeof request.instance !== 'string' || !INSTANCE_ID.test(request.instance))) {
+        return Promise.reject(new TypeError('Instance ids are 1-16 lowercase letters or digits.'));
+      }
+      const options = JSON.stringify({
+        ...(request.instance ? { instance: request.instance } : {}),
+        ...(request.newInstance === true ? { newInstance: true } : {}),
+      });
       let timeoutMs = requestTimeoutMs;
       if (request.timeoutMs !== undefined) {
         try {
@@ -131,8 +145,9 @@ function createPythonApiTransport({
         }
       }
 
-      const configPath = request.configPath ?? path.join(request.projectDirectory ?? process.cwd(), 'gamecomposer.yml');
-      const projectDirectory = request.projectDirectory ?? path.dirname(configPath);
+      const listing = operation === 'ls';
+      const configPath = listing ? '' : request.configPath ?? path.join(request.projectDirectory ?? process.cwd(), 'gamecomposer.yml');
+      const projectDirectory = request.projectDirectory ?? (listing ? repositoryRoot : path.dirname(configPath));
       const env = {
         ...process.env,
         PYTHONPATH: [repositoryRoot, process.env.PYTHONPATH].filter(Boolean).join(path.delimiter),
@@ -164,7 +179,7 @@ function createPythonApiTransport({
         };
 
         try {
-          child = spawnProcess(pythonExecutable, ['-c', PYTHON_API_CALL, configPath, operation, ...services], {
+          child = spawnProcess(pythonExecutable, ['-c', PYTHON_API_CALL, configPath, operation, options, ...services], {
             cwd: projectDirectory,
             env,
             signal: request.signal,

@@ -103,6 +103,7 @@ for (const [stderr, code] of [
   ['PermissionError: [Errno 13] Permission denied\n', ERROR_CODES.PERMISSION_DENIED],
   ['ValueError: invalid engine "x"\n', ERROR_CODES.INVALID_REQUEST],
   ['RuntimeError: build step failed\n', ERROR_CODES.OPERATION_FAILED],
+  ['RuntimeError_: build step failed\n', ERROR_CODES.OPERATION_FAILED],
 ]) {
   test(`bridge maps Python ${stderr.trim().split('\n').pop().split(':')[0]} to ${code}`, async () => {
     await assert.rejects(failWith(stderr), (error) => {
@@ -200,4 +201,28 @@ test('bridge rejects missing operation and invalid transport options', async () 
   assert.throws(() => createPythonApiTransport({}), /repositoryRoot is required/);
   assert.throws(() => createPythonApiTransport({ repositoryRoot: '/r', killGraceMs: 0 }), /killGraceMs/);
   assert.throws(() => createPythonApiTransport({ repositoryRoot: '/r', maxOutputBytes: 0 }), /maxOutputBytes/);
+});
+
+test('bridge passes instance options as one JSON argument before the service names', async () => {
+  const spawned = [];
+  const transport = createPythonApiTransport({
+    repositoryRoot: '/repo',
+    spawnProcess: (_exe, args, options) => { const child = fakeChild(); spawned.push({ args, options, child }); return child; },
+  });
+  const finish = (index) => { spawned[index].child.stdout.end('ok'); spawned[index].child.emit('close', 0, null); };
+  const one = transport.invoke({ operation: 'down', configPath: '/p/gamecomposer.yml', instance: '2', services: ['nes'] });
+  finish(0);
+  await one;
+  assert.deepEqual(spawned[0].args.slice(2), ['/p/gamecomposer.yml', 'down', '{"instance":"2"}', 'nes']);
+  const two = transport.invoke({ operation: 'up', configPath: '/p/gamecomposer.yml', newInstance: true });
+  finish(1);
+  await two;
+  assert.deepEqual(spawned[1].args.slice(2), ['/p/gamecomposer.yml', 'up', '{"newInstance":true}']);
+  const three = transport.invoke({ operation: 'ls' });
+  finish(2);
+  await three;
+  assert.deepEqual(spawned[2].args.slice(2), ['', 'ls', '{}']);
+  assert.equal(spawned[2].options.cwd, '/repo');
+  await assert.rejects(transport.invoke({ operation: 'up', configPath: '/p/x.yml', instance: 'Bad-Id' }), /Instance ids/);
+  assert.equal(spawned.length, 3);
 });

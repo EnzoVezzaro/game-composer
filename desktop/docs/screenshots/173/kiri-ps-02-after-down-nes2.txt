@@ -1,0 +1,4 @@
+# after Down nes #2 (row Down in app) 2026-11-28T18:17:55Z
+NAMES                  STATUS          PORTS                       instance   template
+gc-0ee78a83cead-snes   Up 13 minutes   127.0.0.1:51382->8084/tcp   1          06-snes-url-homebrew
+gc-60bfb2764493-nes    Up 29 seconds   127.0.0.1:53297->8080/tcp   1          01-nes-url-homebrew

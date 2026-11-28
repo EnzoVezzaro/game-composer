@@ -19,7 +19,7 @@ test('all supported lifecycle operations reach the Python API bridge and return 
   assert.deepEqual([...LIFECYCLE_OPERATIONS], ['up', 'status', 'logs', 'stop', 'down']);
   for (const operation of LIFECYCLE_OPERATIONS) {
     const result = await handlers.get('lifecycle:run')(event, operation);
-    assert.deepEqual(result, { operation, ok: true, output: `${operation}: done\nsecond`, lines: [`${operation}: done`, 'second'] });
+    assert.deepEqual(result, { operation, ok: true, output: `${operation}: done\nsecond`, lines: [`${operation}: done`, 'second'], configPath: '/tmp/project/gamecomposer.yml', instance: '1' });
   }
   assert.deepEqual(calls.map(({ operation }) => operation), ['config', 'up', 'status', 'logs', 'stop', 'down']);
   assert.equal(calls[1].configPath, '/tmp/project/gamecomposer.yml');
@@ -109,4 +109,109 @@ test('lifecycle:cancel aborts the matching in-flight request with a cancelled me
   release('late');
   await assert.rejects(pending, /up cancelled by the user/);
   assert.equal(await handlers.get('lifecycle:cancel')(event, { operation: 'reboot' }), false);
+});
+
+// ---------- Multiple projects and instances ----------
+
+function multiHarness(invoke) {
+  const handlers = new Map();
+  const ipcMain = { handle: (name, callback) => handlers.set(name, callback) };
+  let next = [];
+  const dialog = { showOpenDialog: async () => ({ canceled: false, filePaths: [next.shift()] }) };
+  const pythonLocator = async () => ({ ok: true, executable: '/fake/python', source: 'test', version: '3.12.0' });
+  const desktop = createDesktopHandlers({ ipcMain, dialog, repositoryRoot: path.resolve(__dirname, '../..'), transportFactory: () => ({ invoke }), pythonLocator });
+  const open = async (configPath) => { next.push(configPath); return handlers.get('project:open')(); };
+  return { handlers, desktop, open, event: { sender: { id: 7, once() {} } } };
+}
+
+const SVC = (request) => (request.operation === 'config' ? JSON.stringify({ name: path.basename(path.dirname(request.configPath)), services: { nes: {}, snes: {} } }) : null);
+
+test('several projects stay open; every request names its project and instance', async () => {
+  const calls = [];
+  const { handlers, open, event } = multiHarness(async (request) => { calls.push(request); return SVC(request) ?? 'ok'; });
+  const a = await open('/tmp/a/gamecomposer.yml');
+  await open('/tmp/b/gamecomposer.yml');
+  assert.match(a.projectId, /^[0-9a-f]{12}$/);
+  await assert.rejects(handlers.get('lifecycle:run')(event, { operation: 'up' }), /Several projects are open/);
+  await handlers.get('lifecycle:run')(event, { operation: 'down', configPath: '/tmp/b/gamecomposer.yml', instance: '3', services: ['nes'] });
+  const last = calls.at(-1);
+  assert.equal(last.configPath, '/tmp/b/gamecomposer.yml');
+  assert.equal(last.instance, '3');
+  assert.deepEqual(last.services, ['nes']);
+  await assert.rejects(handlers.get('lifecycle:run')(event, { operation: 'up', configPath: '/tmp/zzz/gamecomposer.yml' }), /not open in this window/);
+  await assert.rejects(handlers.get('lifecycle:run')(event, { operation: 'up', configPath: '/tmp/a/gamecomposer.yml', instance: '../x' }), /Instance ids/);
+  await assert.rejects(handlers.get('lifecycle:run')(event, { operation: 'down', configPath: '/tmp/a/gamecomposer.yml', newInstance: true }), /only be started with up/);
+});
+
+test('up with newInstance forwards it and reports the allocated id', async () => {
+  const calls = [];
+  const { handlers, open, event } = multiHarness(async (request) => { calls.push(request); return SVC(request) ?? 'instance: 4\nnes: started http://127.0.0.1:5000/'; });
+  await open('/tmp/a/gamecomposer.yml');
+  const result = await handlers.get('lifecycle:run')(event, { operation: 'up', configPath: '/tmp/a/gamecomposer.yml', newInstance: true });
+  assert.equal(calls.at(-1).newInstance, true);
+  assert.equal(calls.at(-1).instance, undefined);
+  assert.equal(result.instance, '4');
+});
+
+test('the same operation on the same service in two instances or projects never cancels the other', async () => {
+  const pending = [];
+  const { handlers, open, event } = multiHarness((request) => SVC(request) ?? new Promise((resolve) => pending.push({ request, resolve })));
+  await open('/tmp/a/gamecomposer.yml');
+  await open('/tmp/b/gamecomposer.yml');
+  const runs = [
+    handlers.get('lifecycle:run')(event, { operation: 'up', configPath: '/tmp/a/gamecomposer.yml', instance: '1', services: ['nes'] }),
+    handlers.get('lifecycle:run')(event, { operation: 'up', configPath: '/tmp/a/gamecomposer.yml', instance: '2', services: ['nes'] }),
+    handlers.get('lifecycle:run')(event, { operation: 'up', configPath: '/tmp/b/gamecomposer.yml', services: ['nes'] }),
+  ];
+  for (let i = 0; i < 5; i += 1) await new Promise((resolve) => setImmediate(resolve));
+  assert.equal(pending.length, 3);
+  assert.ok(pending.every(({ request }) => !request.signal.aborted), 'starting one did not abort the others');
+  assert.equal(await handlers.get('lifecycle:cancel')(event, { operation: 'up', configPath: '/tmp/a/gamecomposer.yml', instance: '2', services: ['nes'] }), true);
+  assert.deepEqual(pending.map(({ request }) => request.signal.aborted), [false, true, false]);
+  pending.forEach(({ resolve }) => resolve('done'));
+  const results = await Promise.allSettled(runs);
+  assert.deepEqual(results.map((r) => r.status), ['fulfilled', 'rejected', 'fulfilled']);
+});
+
+test('sandboxes:list reads Kiri, and only listed manifests can be restored', async () => {
+  const manifest = path.resolve(__dirname, '../../templates/01-nes-url-homebrew/gamecomposer.yml');
+  const records = [{ container: 'gc-x-nes', project: 'x', instance: '1', service: 'nes', manifest, state: 'running' }];
+  const calls = [];
+  const { handlers, event } = multiHarness(async (request) => {
+    calls.push(request.operation);
+    if (request.operation === 'ls') return JSON.stringify(records);
+    return JSON.stringify({ name: 'nes-url-homebrew', services: { nes: {} } });
+  });
+  await assert.rejects(handlers.get('project:restore')(event, manifest), /Only projects that own a listed sandbox/);
+  assert.deepEqual(await handlers.get('sandboxes:list')(), records);
+  const project = await handlers.get('project:restore')(event, manifest);
+  assert.equal(project.origin.id, '01-nes-url-homebrew');
+  await assert.rejects(handlers.get('project:restore')(event, '/etc/passwd'), /Only projects that own a listed sandbox/);
+  assert.equal(await handlers.get('project:close')(event, manifest), true);
+  await assert.rejects(handlers.get('lifecycle:run')(event, 'status'), /Open a valid gamecomposer.yml/);
+});
+
+test('projectIdFor matches the Python runtime id for the same manifest', async () => {
+  const { projectIdFor } = require('../src/main.cjs');
+  const { execFileSync } = require('node:child_process');
+  const { locatePython } = require('../src/python-locator.cjs');
+  const python = await locatePython({ repositoryRoot: path.resolve(__dirname, '../..') });
+  const manifest = path.resolve(__dirname, '../../templates/01-nes-url-homebrew/gamecomposer.yml');
+  if (!python.ok) return;
+  const expected = execFileSync(python.executable, ['-c', 'import sys; from pathlib import Path; from gamecomposer.runtime import _project_id; print(_project_id(Path(sys.argv[1])))', manifest], {
+    env: { ...process.env, PYTHONPATH: path.resolve(__dirname, '../..') }, encoding: 'utf8',
+  }).trim();
+  assert.equal(projectIdFor(manifest), expected);
+});
+
+test('each lifecycle request removes its window-destroyed listener when it settles', async () => {
+  const { EventEmitter } = require('node:events');
+  const sender = new EventEmitter();
+  sender.id = 3;
+  const { handlers, open } = multiHarness(async (request) => SVC(request) ?? 'ok');
+  await open('/tmp/a/gamecomposer.yml');
+  for (let i = 0; i < 15; i += 1) {
+    await handlers.get('lifecycle:run')({ sender }, { operation: 'logs', configPath: '/tmp/a/gamecomposer.yml', services: ['nes'] });
+  }
+  assert.equal(sender.listenerCount('destroyed'), 0);
 });

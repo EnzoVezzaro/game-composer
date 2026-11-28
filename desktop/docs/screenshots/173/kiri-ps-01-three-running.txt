@@ -1,0 +1,5 @@
+# kiri ps — 3 sandboxes running (2026-11-28T18:08:11Z)
+NAMES                   STATUS         PORTS                       instance   template
+gc-0ee78a83cead-snes    Up 3 minutes   127.0.0.1:51382->8084/tcp   1          06-snes-url-homebrew
+gc-60bfb2764493_2-nes   Up 3 minutes   127.0.0.1:51360->8080/tcp   2          01-nes-url-homebrew
+gc-60bfb2764493-nes     Up 4 minutes   127.0.0.1:51310->8080/tcp   1          01-nes-url-homebrew

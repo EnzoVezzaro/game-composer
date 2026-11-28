@@ -14,7 +14,7 @@ gamecompose --file templates/<template>/gamecomposer.yml up
 | 02 | `02-nes-local-homebrew` | Same real game from local asset (offline config B) |
 | 03 | `03-nes-keyboard-first` | Zero gamepads, minimal controls, small footprint |
 | 04 | `04-nes-resource-boost` | Boosted cpus/memory, restart-on-failure, longer grace |
-| 05 | `05-nes-no-network` | Fully isolated network mode, local asset |
+| 05 | `05-nes-no-network` | Local ROM/player; Kiri bridge network required for the browser port (outbound isolation is not guaranteed) |
 | 06 | `06-snes-url-homebrew` | SNES Pocket Bugs via EmulatorJS 4.2.3, pinned URL |
 | 07 | `07-snes-local-homebrew` | Same SNES game from local asset, digest verified |
 | 08 | `08-snes-six-button` | Two gamepads and full six-button SNES mapping |

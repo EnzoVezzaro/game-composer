@@ -1,0 +1,3 @@
+# after Down snes-url-homebrew #1 (instance Down in app) 2026-11-28T18:18:14Z
+NAMES                 STATUS          PORTS                       instance   template
+gc-60bfb2764493-nes   Up 48 seconds   127.0.0.1:53297->8080/tcp   1          01-nes-url-homebrew

@@ -8,6 +8,39 @@ export interface LifecycleOptions {
     signal?: AbortSignal;
     /** Maximum time to wait for the adapter, in milliseconds. */
     timeoutMs?: number;
+    /** Manifest service names to act on; empty or omitted means every service. */
+    services?: readonly string[];
+    /**
+     * Instance id (1-16 lowercase letters or digits) of the project copy to act
+     * on. Omitted means the default instance "1".
+     */
+    instance?: string;
+    /** With `up`: start another independent instance; the adapter allocates its id. */
+    newInstance?: boolean;
+}
+/**
+ * One container of one instance, as listed from Kiri labels (`gamecompose ls --json`).
+ * Containers created before instances existed report `instance: "1"` and `manifest: null`.
+ */
+export interface InstanceRecord {
+    container: string;
+    id: string;
+    /** 12-hex id derived from the resolved manifest path. */
+    project: string;
+    instance: string;
+    service: string;
+    manifest: string | null;
+    /** Manifest `name`. */
+    name: string | null;
+    /** Template directory id when the manifest lives in templates/<id>/. */
+    template: string | null;
+    state: string;
+    running: boolean;
+    url: string | null;
+    hostPort: number | null;
+    containerPort: number | null;
+    image: string;
+    created: string | null;
 }
 export interface UpRequest extends LifecycleOptions {
     readonly operation: "up";

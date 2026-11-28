@@ -20,6 +20,7 @@ from typing import Iterable
 from urllib.parse import unquote, urlparse
 
 from .core import load, order
+from . import instances as _instances
 
 
 class RuntimeError_(RuntimeError):
@@ -139,10 +140,10 @@ def _dependents_outside(project: dict, selected: set[str], active: set[str]) -> 
     return sorted(stranded)
 
 
-def _container(project_id: str, name: str) -> str:
+def _container(project_id: str, name: str, instance: str | None = None) -> str:
     if not _SERVICE_ID.fullmatch(name):
         raise ValueError(f"invalid service name: {name}")
-    return f"gc-{project_id}-{name}"[:120]
+    return _instances.container_name(project_id, _instances.normalize_instance(instance), name)
 
 
 def _safe_project_path(root: Path, value: str) -> Path:
@@ -259,10 +260,11 @@ def _mount(source: Path, target: str, readonly: bool = False) -> list[str]:
     return ["--mount", spec]
 
 
-def _ensure_dirs(root: Path, service: dict) -> tuple[Path, Path]:
+def _ensure_dirs(root: Path, service: dict, instance: str | None = None) -> tuple[Path, Path]:
     storage = service["storage"]
-    saves = _safe_project_path(root, storage["saves"])
-    writable = _safe_project_path(root, storage["writable"])
+    instance = _instances.normalize_instance(instance)
+    saves = _instances.storage_path(root, _safe_project_path(root, storage["saves"]), instance)
+    writable = _instances.storage_path(root, _safe_project_path(root, storage["writable"]), instance)
     if saves == writable or saves in writable.parents or writable in saves.parents:
         raise ValueError("save and writable storage paths must not overlap")
     saves.mkdir(parents=True, exist_ok=True)
@@ -369,15 +371,18 @@ def _wait_for_player(url: str, name: str, best_effort: bool = False) -> None:
             f"service '{name}' did not become ready at {url}: stage: player readiness; " + "; ".join(details)
         )
 
+    attempted = False
     while True:
         remaining = deadline - time.monotonic()
-        if remaining <= 0:
+        # Always probe at least once, so a timeout reports what was observed.
+        if remaining <= 0 and attempted:
             if best_effort and not promoted:
                 return
             raise timeout_error()
         pause = _PLAYER_READY_INTERVAL
+        attempted = True
         try:
-            with opener.open(url, timeout=min(1.0, remaining)) as response:
+            with opener.open(url, timeout=min(1.0, max(remaining, 0.05))) as response:
                 status, body = describe(response)
                 last_http = (status, body)
                 last_error = None
@@ -422,7 +427,10 @@ def _capability_check(name: str, service: dict) -> None:
     outputs = service["outputs"]
     is_web = outputs.get("video") == "browser-local" or outputs.get("audio") == "browser-local"
     if is_web and service["network"]["mode"] != "bridge":
-        raise RuntimeError_(f"service '{name}' needs network.mode: bridge to publish its local browser player")
+        raise RuntimeError_(
+            f"service '{name}' needs network.mode: bridge to publish its local browser player; "
+            "Kiri cannot publish a port from network.mode: none"
+        )
     if service["controls"]["gamepads"] and not is_web:
         raise RuntimeError_(f"service '{name}' requests gamepads without a browser player; Kiri gamepad passthrough is unverified")
     if service["network"]["mode"] not in {"bridge", "none"}:
@@ -512,9 +520,13 @@ def _source_mount(root: Path, source: dict, cache: Path, target_dir: str, *, rea
     return _mount(resolved, target, readonly), target
 
 
-def _run_service(base: tuple[str, ...], root: Path, cache: Path, project_id: str, name: str, service: dict) -> str:
+def _run_service(
+    base: tuple[str, ...], root: Path, cache: Path, project_id: str, name: str, service: dict,
+    instance: str | None = None, identity: dict | None = None,
+) -> str:
     _capability_check(name, service)
-    container = _container(project_id, name)
+    instance = _instances.normalize_instance(instance)
+    container = _container(project_id, name, instance)
     fingerprint = hashlib.sha256(json.dumps(service, sort_keys=True).encode("utf-8")).hexdigest()
     current = _inspect(base, container)
     if current:
@@ -545,7 +557,7 @@ def _run_service(base: tuple[str, ...], root: Path, cache: Path, project_id: str
     emulator, game = service["emulator"], service["game"]
     emulator_mounts, emulator_target = _source_mount(root, emulator["source"], cache, "/gamecomposer/emulator")
     game_mounts, game_target = _source_mount(root, game["source"], cache, "/gamecomposer/game")
-    saves, writable = _ensure_dirs(root, service)
+    saves, writable = _ensure_dirs(root, service, instance)
 
     def replace(value: str) -> str:
         return value.replace("{game}", game_target).replace("{emulator}", emulator_target)
@@ -564,9 +576,11 @@ def _run_service(base: tuple[str, ...], root: Path, cache: Path, project_id: str
     needs_browser = outputs.get("video") == "browser-local" or outputs.get("audio") == "browser-local"
     args = [
         "run", "--detach", "--init", "--name", container,
-        "--label", "gamecomposer.managed=true",
-        "--label", f"gamecomposer.project={project_id}",
-        "--label", f"gamecomposer.service={name}",
+        *_instances.identity_labels(
+            project_id, instance, name,
+            Path((identity or {}).get("manifest") or root / "gamecomposer.yml"),
+            str((identity or {}).get("name") or ""),
+        ),
         "--label", f"gamecomposer.config={fingerprint}",
         "--cpus", str(service["resources"]["cpus"]),
         "--memory", service["resources"]["memory"],
@@ -607,29 +621,73 @@ def _run_service(base: tuple[str, ...], root: Path, cache: Path, project_id: str
 
 
 def _selected(project: dict, requested: Iterable[str]) -> list[str]:
+    """Start order for `up`: requested services plus their dependencies."""
     requested = tuple(requested)
     return _names(project, requested) if requested else list(order(project))
 
 
-def invoke(path, action, names=()) -> str:
-    """Run a Kiri lifecycle operation for selected Game Composer services."""
+def _exact(project: dict, requested: Iterable[str]) -> list[str]:
+    """Services for status/logs/stop/down: exactly the requested ones.
+
+    `stop snes` must not stop its dependency `nes`; only `up` pulls in
+    dependencies. With no request, every service in start order.
+    """
+    requested = tuple(requested)
+    if not requested:
+        return list(order(project))
+    if len(requested) != len(set(requested)):
+        raise ValueError("service selection contains duplicates")
+    services = project["services"]
+    for name in requested:
+        if name not in services:
+            raise ValueError(f"unknown service: {name}")
+    rank = {name: index for index, name in enumerate(order(project))}
+    return sorted(requested, key=rank.__getitem__)
+
+
+def list_all() -> list[dict]:
+    """Every Game Composer instance container Kiri knows about, any project."""
+    return _instances.list_instances(_run, _kiri())
+
+
+def invoke(path, action, names=(), instance=None, new_instance=False) -> str:
+    """Run a Kiri lifecycle operation for selected services of one instance.
+
+    ``instance`` picks which copy of the project to act on (default ``"1"``).
+    ``new_instance`` (``up`` only) allocates a fresh instance id so the same
+    manifest runs again alongside the existing copies.
+    """
     manifest_path = Path(path).resolve(strict=True)
     project = load(manifest_path)
     services = project["services"]
-    selected = _selected(project, names)
     base = _kiri()
     project_id = _project_id(manifest_path)
     cache = manifest_path.parent / ".gamecomposer" / "cache"
 
+    if action == "instances":
+        return json.dumps(_instances.list_instances(_run, base, project_id), indent=2)
+    if new_instance and action != "up":
+        raise ValueError("a new instance can only be created by up")
+    if new_instance and instance:
+        raise ValueError("choose either an instance id or a new instance, not both")
+    if new_instance:
+        instance = _instances.allocate(_instances.list_instances(_run, base, project_id))
+    instance = _instances.normalize_instance(instance)
+    identity = {"manifest": str(manifest_path), "name": str(project.get("name") or "")}
+
     if action == "up":
-        return "\n".join(
-            _run_service(base, manifest_path.parent, cache, project_id, name, services[name])
+        selected = _selected(project, names)
+        lines = [f"instance: {instance}"] if new_instance else []
+        lines += [
+            _run_service(base, manifest_path.parent, cache, project_id, name, services[name], instance, identity)
             for name in selected
-        )
+        ]
+        return "\n".join(lines)
+    selected = _exact(project, names)
     if action in {"ps", "status"}:
         rows = []
         for name in selected:
-            info = _inspect(base, _container(project_id, name))
+            info = _inspect(base, _container(project_id, name, instance))
             if info is None:
                 rows.append(f"{name}: absent")
                 continue
@@ -640,7 +698,7 @@ def invoke(path, action, names=()) -> str:
     if action == "logs":
         rows = []
         for name in selected:
-            result = _run(base, "logs", _container(project_id, name), check=False)
+            result = _run(base, "logs", _container(project_id, name, instance), check=False)
             if result.returncode:
                 raise RuntimeError_(result.stderr.strip() or result.stdout.strip() or f"could not read logs for {name}")
             rows.append(f"--- {name} ---\n" + result.stdout + result.stderr)
@@ -648,7 +706,7 @@ def invoke(path, action, names=()) -> str:
     if action in {"stop", "down"}:
         active = set()
         for name in services:
-            info = _inspect(base, _container(project_id, name))
+            info = _inspect(base, _container(project_id, name, instance))
             if info and info.get("State", {}).get("Running"):
                 active.add(name)
         stranded = _dependents_outside(project, set(selected), active)
@@ -656,7 +714,7 @@ def invoke(path, action, names=()) -> str:
             raise RuntimeError_("cannot stop selected services while active dependents remain: " + ", ".join(stranded))
         results = []
         for name in reversed(selected):
-            container = _container(project_id, name)
+            container = _container(project_id, name, instance)
             info = _inspect(base, container)
             if info is None:
                 results.append(f"{name}: absent")

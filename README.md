@@ -69,15 +69,16 @@ The real manifest includes the complete runtime and player settings. URL sources
 
 ## CLI
 
-The CLI is implemented in `gamecomposer/cli.py` and installed as `gamecompose` (alias `game-compose`) by `pyproject.toml`. `--file`/`-f` selects the manifest (default `gamecomposer.yml`), and `--no-open` prevents `up` from opening the player URL in a browser. `gamecompose --help` prints this same surface.
+The CLI is implemented in `gamecomposer/cli.py` and installed as `gamecompose` (alias `game-compose`) by `pyproject.toml`. `--file`/`-f` selects the manifest (default `gamecomposer.yml`), `--no-open` prevents `up` from opening the player URL in a browser, and `--instance`/`-i` selects an instance (default `1`). `--new` allocates a fresh instance for `up`; `ls [--json]` lists all managed containers from Kiri. `gamecompose --help` prints this same surface.
 
 ```text
-gamecompose [--file MANIFEST] [--no-open] config [SERVICE ...]
-gamecompose [--file MANIFEST] [--no-open] up [SERVICE ...]
-gamecompose [--file MANIFEST] ps|status|logs|stop|down [SERVICE ...]
+gamecompose [--file MANIFEST] [--no-open] [--instance ID] config [SERVICE ...]
+gamecompose [--file MANIFEST] [--no-open] [--instance ID] [--new] up [SERVICE ...]
+gamecompose [--file MANIFEST] [--instance ID] ps|status|logs|stop|down [SERVICE ...]
+gamecompose [--json] ls
 ```
 
-`config` parses, validates against `specs/game-compose.schema.json`, resolves project-relative paths, and prints normalized JSON without starting a process. `up` starts requested services on Kiri; selected services include transitive `depends_on` entries. `ps`/`status`, `logs`, `stop`, and `down` report and manage services owned by that manifest. `stop` refuses a request that would strand an active dependent; `down` removes the managed containers but keeps declared save and user-data directories. Exit codes are 0 on success, 1 for runtime/OS failures, and 2 for invalid input or manifest errors.
+`config` parses, validates against `specs/game-compose.schema.json`, resolves project-relative paths, and prints normalized JSON without starting a process. `up` starts requested services on Kiri; selected services include transitive `depends_on` entries. Use `--new up` to start a separate copy, then `-i ID` to address that copy. `ps`/`status`, `logs`, `stop`, and `down` act on exactly the named services of the selected instance; they do not pull in `depends_on`. `stop` refuses a request that would strand an active dependent; `down` removes the selected managed containers but keeps declared save and user-data directories. `ls` reads every managed instance from Kiri, and `ls --json` emits the stable record schema documented in [docs/instances.md](docs/instances.md). Exit codes are 0 on success, 1 for runtime/OS failures, and 2 for invalid input or manifest errors.
 
 ## Components and docs
 
