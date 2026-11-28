@@ -43,6 +43,7 @@ REGISTRY_OPERATIONS = (
     "sandbox.create", "sandbox.list", "sandbox.get", "sandbox.readManifest", "sandbox.saveManifest",
     "manifest.parse", "manifest.dump", "manifest.import", "sandbox.export", "sandbox.duplicate",
     "library.detectLocalGame", "sandbox.createLocal",
+    "library.addConsole", "library.addController", "library.updateItem",
 )
 
 # ROM extension -> registry platform. Used only to pre-select a console in the
@@ -67,13 +68,13 @@ def _dedupe(items):
     return result
 
 
-def _local_game(path, title, console_id, registry):
+def _local_game(path, title, console_id, registry, library):
     """Describe a ROM on disk the way ``compose`` expects, without copying it."""
     from .library import file_sha256, safe_file_name
     rom_path = Path(path).expanduser().resolve()
     if not rom_path.is_file():
         raise ValueError("Choose a ROM file from disk.")
-    console = registry.entry("console", console_id)
+    console = library.console_entry(console_id, registry)
     return {"id": "local-preview", "source": "local", "title": title or rom_path.stem,
             "platform": console["platform"], "fileName": safe_file_name(rom_path.name),
             "sha256": file_sha256(rom_path), "path": str(rom_path)}
@@ -140,9 +141,11 @@ def _dispatch(operation, p):
                           if entry.get("platform") == platform] if platform else []
         # An unknown extension (or a platform with no registry console) still
         # gets the full list: the library accepts any game.
+        known_controllers = [entry for entry in library.load().get("controllers", [])
+                             if entry.get("source") == "config" and platform in entry.get("platforms", [])] if platform else []
         return {"path": str(candidate), "title": candidate.stem, "extension": candidate.suffix.lower(),
                 "platform": platform, "consoles": _dedupe(known_consoles + matching) or consoles,
-                "controllers": controllers or registry.entries("controller")}
+                "controllers": _dedupe(known_controllers + controllers) or registry.entries("controller")}
     if operation == "library.addLocalFolder":
         return library.add_local_folder(p["path"], console_id=p["consoleId"], registry=registry)
     if operation == "library.updateGame":
@@ -150,6 +153,15 @@ def _dispatch(operation, p):
     if operation == "library.remove":
         library.remove(p["kind"], p["id"])
         return library.load()
+    if operation == "library.addConsole":
+        return library.add_console_config(registry, base_id=p["baseId"], name=p.get("name"), settings=p.get("settings"))
+    if operation == "library.addController":
+        return library.add_controller_config(registry, base_id=p["baseId"], name=p.get("name"),
+                                             gamepads=p.get("gamepads"), mapping=p.get("mapping"))
+    if operation == "library.updateItem":
+        if p["kind"] == "game":
+            return library.update_game(p["id"], registry, **p.get("fields", {}))
+        return library.update_config(p["kind"], p["id"], registry, **p.get("fields", {}))
     if operation == "library.favorite":
         return library.set_favorite(p["kind"], p["id"], bool(p.get("favorite", True)))
     if operation == "manifest.validate":
@@ -186,11 +198,11 @@ def _dispatch(operation, p):
         return sandboxes.plan_template(p["templateId"], overrides=p.get("overrides"), manifest_text=p.get("manifestText"))
     if operation == "sandbox.compose":
         if p.get("localPath"):
-            game = _local_game(p["localPath"], p.get("title"), p["consoleId"], registry)
+            game = _local_game(p["localPath"], p.get("title"), p["consoleId"], registry, library)
         else:
             game = sandboxes._game(p["gameId"], library)
-        composed = compose(registry, name=p.get("name") or "new-sandbox", console_id=p["consoleId"], game=game,
-                           controller_id=p["controllerId"], mapping=p.get("mapping"))
+        parts = library.resolve_parts(p.get("consoleId"), p.get("controllerId"), p.get("mapping"))
+        composed = compose(registry, name=p.get("name") or "new-sandbox", game=game, **parts)
         if p.get("localPath"):
             composed["document"]["services"][composed["service"]]["game"]["source"]["sha256"] = game["sha256"]
         from .sandboxes import _dump_yaml

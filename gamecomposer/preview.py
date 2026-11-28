@@ -104,10 +104,14 @@ def controller_mapping(controller: dict, platform: str, supported: list[str], ov
 
 
 def compose(registry: Registry, *, name: str, console_id: str, game: dict, controller_id: str,
-            mapping: dict | None = None) -> dict:
+            mapping: dict | None = None, console_settings: dict | None = None, gamepads: int | None = None,
+            lenient_mapping: bool = False) -> dict:
     """Build a manifest from console + game + controller (registry ids or a library game).
 
     ``game`` is {"title", "platform", "fileName", ...}; the ROM ends up at ./assets/<fileName>.
+    ``console_settings`` ({cpus, memory, port, network}) and ``gamepads`` come
+    from a saved library configuration. ``lenient_mapping`` drops saved buttons
+    this console does not have instead of failing (a SNES pad used on a NES).
     Returns {"document", "files", "service"} without writing anything.
     """
     console = registry.entry("console", console_id)
@@ -116,19 +120,31 @@ def compose(registry: Registry, *, name: str, console_id: str, game: dict, contr
     if game.get("platform") and game["platform"] != platform:
         raise RegistryError(f"{game.get('title', 'game')} is a {game['platform']} game; {console['name']} runs {platform}")
     fragment = copy.deepcopy(console["manifest"])
+    supported = console.get("supportedControls", [])
+    if lenient_mapping and mapping and supported:
+        mapping = {button: target for button, target in mapping.items() if button in supported}
     service = {
         "console": {"platform": platform, "model": console.get("model", "")},
         "environment": fragment["environment"],
         "emulator": fragment["emulator"],
         "game": {"title": game["title"], "platform": platform, "source": {"path": f"./assets/{game['fileName']}"}},
-        "controls": {"gamepads": controller.get("gamepads", 1),
-                     "mapping": controller_mapping(controller, platform, console.get("supportedControls", []), mapping)},
+        "controls": {"gamepads": controller.get("gamepads", 1) if gamepads is None else gamepads,
+                     "mapping": controller_mapping(controller, platform, supported, mapping)},
         "resources": fragment.get("resources", {"cpus": 1, "memory": "256MiB"}),
         "storage": dict(DEFAULT_STORAGE),
         "network": {"mode": "bridge"},
         "outputs": fragment.get("outputs", {"video": "browser-local", "audio": "browser-local"}),
         "lifecycle": dict(DEFAULT_LIFECYCLE),
     }
+    settings = console_settings or {}
+    if "cpus" in settings:
+        service["resources"] = {**service["resources"], "cpus": settings["cpus"]}
+    if "memory" in settings:
+        service["resources"] = {**service["resources"], "memory": settings["memory"]}
+    if "port" in settings:
+        service["outputs"] = {**service["outputs"], "port": settings["port"]}
+    if "network" in settings:
+        service["network"] = {"mode": settings["network"]}
     document = {"apiVersion": "gamecomposer.dev/v0.2", "name": name, "runtime": {"engine": "kiri"},
                 "services": {platform: service}}
     prefix = console["buildContext"].rstrip("/") + "/"
