@@ -418,6 +418,43 @@ function playfieldChange(a, b, y0 = 30, y1 = 220) {
   return { changedPixels: changed, box };
 }
 
+// Ship blob from one frame (exact colour inside the band).
+function shipBlob(bytes, ship) {
+  let count = 0; let minX = 256; let maxX = -1;
+  for (let y = ship.y0; y < ship.y1; y++) {
+    for (let x = 0; x < 256; x++) {
+      const o = (y * 256 + x) * 4;
+      if (bytes[o] === ship.rgb[0] && bytes[o + 1] === ship.rgb[1] && bytes[o + 2] === ship.rgb[2]) { count++; minX = Math.min(minX, x); maxX = Math.max(maxX, x); }
+    }
+  }
+  const compact = count >= ship.minCount && maxX - minX + 1 <= ship.maxWidth;
+  return { count, minX: count ? minX : null, maxX: count ? maxX : null, compact };
+}
+
+// Ship left edge over many container frames: median of frames with a compact blob.
+function summariseShip(rows, ship) {
+  const seen = rows.filter((r) => r.count >= ship.minCount && r.maxX - r.minX + 1 <= ship.maxWidth);
+  const xs = seen.map((r) => r.minX).sort((a, b) => a - b);
+  const tailXs = seen.slice(-10).map((r) => r.minX).sort((a, b) => a - b);
+  return {
+    frames: rows.length, framesWithShip: seen.length, medianX: xs.length ? xs[Math.floor(xs.length / 2)] : null,
+    tailMedianX: tailXs.length ? tailXs[Math.floor(tailXs.length / 2)] : null,
+    minX: xs.length ? xs[0] : null, maxX: xs.length ? xs[xs.length - 1] : null,
+    firstFrame: rows[0]?.frame ?? null, lastFrame: rows[rows.length - 1]?.frame ?? null,
+  };
+}
+
+function boxChange(a, b, box) {
+  let changed = 0;
+  for (let y = box.y0; y < box.y1; y++) {
+    for (let x = box.x0; x < box.x1; x++) {
+      const o = (y * 256 + x) * 4;
+      if (Math.abs(a[o] - b[o]) > 24 || Math.abs(a[o + 1] - b[o + 1]) > 24 || Math.abs(a[o + 2] - b[o + 2]) > 24) changed++;
+    }
+  }
+  return { box, changedPixels: changed };
+}
+
 function playerPort(url, info) {
   const m = /:(\d+)/.exec(url || '');
   if (m) return Number(m[1]);
@@ -501,6 +538,41 @@ async function hold(page, key, ms, sub, control) {
   await page.keyboard.up(key);
   sub.inputs.push({ control, key, holdMs: ms, downAt: new Date(at).toISOString() });
   return at;
+}
+
+async function waitForHealthFrame(port, target) {
+  const deadline = Date.now() + 5000;
+  let health;
+  while (Date.now() < deadline) {
+    health = await getHealth(port);
+    if (health.body?.frame >= target) return health;
+    await wait(50);
+  }
+  throw new Error(`container frame did not reach ${target}: ${JSON.stringify(health)}`);
+}
+
+async function holdForFrames(page, key, frames, port, sub, control) {
+  await page.bringToFront().catch(() => {});
+  const before = await getHealth(port);
+  if (!Number.isFinite(before.body?.frame)) throw new Error(`cannot read container frame before ${control}: ${JSON.stringify(before)}`);
+  const downAt = Date.now();
+  await page.keyboard.down(key);
+  let after;
+  try {
+    after = await waitForHealthFrame(port, before.body.frame + frames);
+  } finally {
+    await page.keyboard.up(key);
+  }
+  const button = control === 'dpad.left' ? 'LEFT' : control === 'dpad.right' ? 'RIGHT' : 'A';
+  const releaseDeadline = Date.now() + 2000;
+  let released = false;
+  while (Date.now() < releaseDeadline) {
+    const health = await getHealth(port);
+    if (health.body?.lastInput?.kind === 'up' && health.body.lastInput.button === button && !health.body.held?.includes(button)) { released = true; break; }
+    await wait(50);
+  }
+  sub.inputs.push({ control, key, holdFrames: frames, startFrame: before.body.frame, endFrame: after.body.frame, downAt: new Date(downAt).toISOString() });
+  return { at: downAt, startFrame: before.body.frame, endFrame: after.body.frame, releaseObserved: released };
 }
 
 function wav(pcm, sampleRate = 48000, channels = 2) {
@@ -630,37 +702,37 @@ async function sandboxFlow(app, window, profile, dir, container, record) {
     const startAt = await hold(page, profile.keys.start, 200, A, 'start');
     await page.waitForTimeout(500);
     I.startContainerResponse = await page.evaluate(([at, s]) => window.__gcProbe.firstChangeAfter(at, s), [startAt, T.sceneMin]);
-    await page.waitForTimeout(1000);
     const afterStart = await canvasRaw(page); saveRaw(sdir, '20-after-start', afterStart, record, 'canvas');
     I.idleControl = rgbaDiff(idleA, idleB);
     I.startChange = rgbaDiff(idleB, afterStart);
-    I.courtShareAfterStart = colourShare(afterStart, profile.courtColour);
-    I.courtShareIdle = colourShare(idleB, profile.courtColour);
+    I.shipBlobTitle = shipBlob(idleB, profile.ship);
+    I.shipBlobAfterStart = shipBlob(afterStart, profile.ship);
     const gameMark = await page.evaluate(() => window.__gcProbe.mark('in-game'));
 
-    await page.waitForTimeout(1000);
+    // Held-input checks run within ~5 s of Start (VOID LANCER ends an idle game ~8 s after Start).
+    const track = (from, to) => page.evaluate(([s, f, t]) => window.__gcProbe.colourTrack(s.rgb, s.y0, s.y1, f, t), [profile.ship, from, to]);
+    const sb = profile.scoreBox;
     const gameIdleA = await canvasRaw(page); saveRaw(sdir, '21-ingame-idle-a', gameIdleA, record, 'canvas');
-    await page.waitForTimeout(800);
+    const idleFrom = Date.now();
+    await page.waitForTimeout(300);
+    I.shipIdle = summariseShip(await track(idleFrom, Date.now()), profile.ship);
     const gameIdleB = await canvasRaw(page); saveRaw(sdir, '22-ingame-idle-b', gameIdleB, record, 'canvas');
-    await hold(page, profile.keys.up, 700, A, 'dpad.up');
-    await page.waitForTimeout(100);
-    const afterUp = await canvasRaw(page); saveRaw(sdir, '23-after-dpad-up', afterUp, record, 'canvas');
-    await hold(page, profile.keys.down, 700, A, 'dpad.down');
-    await page.waitForTimeout(100);
-    const afterDown = await canvasRaw(page); saveRaw(sdir, '24-after-dpad-down', afterDown, record, 'canvas');
-    I.inGameIdleControl = playfieldChange(gameIdleA, gameIdleB);
-    I.dpadUp = playfieldChange(gameIdleB, afterUp);
-    I.dpadDown = playfieldChange(afterUp, afterDown);
-    const aAt = await hold(page, profile.keys.a, 200, A, 'a');
-    await page.waitForTimeout(700);
-    I.aContainerResponse = await page.evaluate(([at]) => window.__gcProbe.firstChangeAfter(at, 0.0002), [aAt]);
-    const afterA = await canvasRaw(page); saveRaw(sdir, '25-after-a', afterA, record, 'canvas');
-    I.aChange = playfieldChange(afterDown, afterA);
-    // Rally D-pad: hold Up while the served ball is in play (supplementary).
-    const rallyA = await canvasRaw(page);
-    await hold(page, profile.keys.up, 500, A, 'dpad.up (rally)');
-    const rallyB = await canvasRaw(page); saveRaw(sdir, '26-rally-after-up', rallyB, record, 'canvas');
-    I.rallyUp = playfieldChange(rallyA, rallyB);
+    I.scoreIdleControl = boxChange(gameIdleA, gameIdleB, sb);
+    const startFrame = I.startContainerResponse.frame;
+    await waitForHealthFrame(A.port, startFrame + profile.leftFrameOffset);
+    const left = await holdForFrames(page, profile.keys.left, profile.inputHoldFrames, A.port, A, 'dpad.left');
+    I.shipAfterLeft = summariseShip(await track(left.at, Date.now()), profile.ship);
+    saveRaw(sdir, '23-after-hold-left', await canvasRaw(page), record, 'canvas');
+    await waitForHealthFrame(A.port, startFrame + profile.rightFrameOffset);
+    const right = await holdForFrames(page, profile.keys.right, profile.inputHoldFrames, A.port, A, 'dpad.right');
+    I.shipAfterRight = summariseShip(await track(right.at, Date.now()), profile.ship);
+    saveRaw(sdir, '24-after-hold-right', await canvasRaw(page), record, 'canvas');
+    await waitForHealthFrame(A.port, startFrame + profile.aFrameOffset);
+    const beforeA = await canvasRaw(page);
+    const a = await holdForFrames(page, profile.keys.a, profile.inputHoldFrames, A.port, A, 'a (hold, fire)');
+    I.aContainerResponse = await page.evaluate(([at]) => window.__gcProbe.firstChangeAfter(at, 0.0002), [a.at]);
+    const afterA = await canvasRaw(page); saveRaw(sdir, '25-after-hold-a', afterA, record, 'canvas');
+    I.scoreAfterA = boxChange(beforeA, afterA, sb);
     I.sent = await page.evaluate(() => window.__gcProbe.sent.slice());
     I.healthFieldNames = Object.keys(L.healthPageClosed[1]?.body || {});
     I.healthBeforeInputs = L.healthPageClosed[1] || null;
@@ -802,29 +874,36 @@ function assessSandbox(profile, r, prior) {
   const sentHas = (b) => sent.includes(`{"t":"down","b":"${b}"}`) && sent.includes(`{"t":"up","b":"${b}"}`);
   if (I.startChange) {
     c4.push(check(`title idle control <= ${T.idleMax}`, okOr(I.idleControl.changedShare <= T.idleMax), I.idleControl));
-    c4.push(check(`Start: page sent START, container frames changed, canvas change >= ${T.sceneMin}, court colour present`,
-      okOr(sentHas('START') && I.startContainerResponse?.frame && I.startChange.changedShare >= T.sceneMin && I.courtShareAfterStart >= profile.courtShareMin && I.courtShareIdle < profile.courtShareMin),
-      { sentStart: sentHas('START'), containerResponse: I.startContainerResponse, canvasChange: I.startChange, courtShareAfterStart: I.courtShareAfterStart, courtShareIdle: I.courtShareIdle }));
-    c4.push(check('A: page sent A and container frames changed (serve)', okOr(sentHas('A') && I.aContainerResponse?.frame),
-      { sentA: sentHas('A'), containerResponse: I.aContainerResponse, playfieldChange: I.aChange }));
-    const ctl = I.inGameIdleControl.changedPixels;
-    const moved = sentHas('UP') && sentHas('DOWN') && I.dpadUp.changedPixels > ctl && I.dpadDown.changedPixels > ctl && ctl === 0;
-    c4.push(check('D-pad displaces the paddle between two in-game frames (pre-serve still court as control)', okOr(moved),
-      { sentUp: sentHas('UP'), sentDown: sentHas('DOWN'), inGameIdleControl: I.inGameIdleControl, afterUp: I.dpadUp, afterDown: I.dpadDown, rallyUpSupplementary: I.rallyUp,
-        note: moved ? 'play-field pixels moved only with D-pad held' : 'no play-field pixel moved with D-pad held beyond the idle control: no paddle displacement observed' }));
+    c4.push(check(`Start: page sent START, container frames changed, canvas change >= ${T.sceneMin}, compact ship blob in play (none on title)`,
+      okOr(sentHas('START') && I.startContainerResponse?.frame && I.startChange.changedShare >= T.sceneMin && I.shipBlobAfterStart?.compact && !I.shipBlobTitle?.compact),
+      { sentStart: sentHas('START'), containerResponse: I.startContainerResponse, canvasChange: I.startChange, shipBlobTitle: I.shipBlobTitle, shipBlobAfterStart: I.shipBlobAfterStart }));
+    const d = profile.shipMinDisplacement;
+    const si = I.shipIdle; const sl = I.shipAfterLeft; const sr = I.shipAfterRight;
+    const idleSteady = Boolean(si && si.framesWithShip >= 10 && si.maxX - si.minX <= 1);
+    const leftMoved = Boolean(idleSteady && sl?.tailMedianX !== null && sl?.framesWithShip >= 5 && si.medianX - sl.tailMedianX >= d);
+    const rightMoved = Boolean(leftMoved && sr?.tailMedianX !== null && sr?.framesWithShip >= 5 && sr.tailMedianX - sl.tailMedianX >= d);
+    const leftTarget = Boolean(sl?.tailMedianX >= profile.leftShipX[0] && sl?.tailMedianX <= profile.leftShipX[1]);
+    const rightTarget = Boolean(sr?.tailMedianX >= profile.rightShipX[0] && sr?.tailMedianX <= profile.rightShipX[1]);
+    c4.push(check(`D-pad: held Left/Right displace the ship from idle into reference ranges ${profile.leftShipX}/${profile.rightShipX} (last 10 container frames)`,
+      okOr(sentHas('LEFT') && sentHas('RIGHT') && idleSteady && leftMoved && rightMoved && leftTarget && rightTarget),
+      { sentLeft: sentHas('LEFT'), sentRight: sentHas('RIGHT'), shipIdle: si, shipAfterHoldLeft: sl, shipAfterHoldRight: sr, idleSteady, leftMoved, rightMoved, leftTarget, rightTarget,
+        method: 'exact-colour ship blob (#18e2e5, rows 190-230, <= 24 px wide) tracked per container-stamped stream frame; no state injected' }));
+    c4.push(check('A (held fire): page sent A, score digits change, idle window leaves them unchanged',
+      okOr(sentHas('A') && I.scoreAfterA?.changedPixels > 0 && I.scoreIdleControl?.changedPixels === 0),
+      { sentA: sentHas('A'), scoreIdleControl: I.scoreIdleControl, scoreAfterHoldA: I.scoreAfterA, containerResponse: I.aContainerResponse }));
     // Container-side input: `kiri logs` lines "emulator-host: input down|up <BUTTON> frame=<n>"
     // plus /health inputEvents/lastInput before vs after the inputs.
     const logs = `${r.kiriLogsA?.stdout || ''}\n${r.kiriLogsA?.stderr || ''}`;
     const inputLines = [...logs.matchAll(/emulator-host: input (down|up) ([A-Z]+) frame=(\d+)/g)].map((m) => ({ kind: m[1], button: m[2], frame: Number(m[3]) }));
     const logged = (b) => inputLines.some((l) => l.kind === 'down' && l.button === b) && inputLines.some((l) => l.kind === 'up' && l.button === b);
-    const loggedButtons = Object.fromEntries(['START', 'A', 'UP', 'DOWN'].map((b) => [b, logged(b)]));
+    const loggedButtons = Object.fromEntries(['START', 'A', 'LEFT', 'RIGHT'].map((b) => [b, logged(b)]));
     const hb = I.healthBeforeInputs?.body;
     const ha = I.healthAfterInputs?.body;
     const healthOk = Boolean(hb && ha && Number.isFinite(ha.inputEvents) && ha.inputEvents > (hb.inputEvents ?? 0) && ha.lastInput && Number.isFinite(ha.lastInput.frame));
     const allLogged = Object.values(loggedButtons).every(Boolean);
     const startLine = inputLines.find((l) => l.kind === 'down' && l.button === 'START');
     const startOrdered = Boolean(startLine && I.startContainerResponse?.frame && startLine.frame <= I.startContainerResponse.frame);
-    c4.push(check('container-side button events: kiri logs "emulator-host: input down|up <BUTTON> frame=<n>" for START/A/UP/DOWN, /health inputEvents rises, START logged at or before the first changed container frame',
+    c4.push(check('container-side button events: kiri logs "emulator-host: input down|up <BUTTON> frame=<n>" for START/A/LEFT/RIGHT, /health inputEvents rises, START logged at or before the first changed container frame',
       okOr(allLogged && healthOk && startOrdered),
       { loggedButtons, inputLines: inputLines.slice(0, 40), inputLineCount: inputLines.length, healthBeforeInputs: hb ? { frame: hb.frame, inputEvents: hb.inputEvents, lastInput: hb.lastInput, held: hb.held } : null,
         healthAfterInputs: ha ? { frame: ha.frame, inputEvents: ha.inputEvents, lastInput: ha.lastInput, held: ha.held } : I.healthAfterInputs,

@@ -69,6 +69,19 @@ function streamProbe() {
     audioContextStates: probe.audioContexts.map((c) => ({ state: c.state, sampleRate: c.sampleRate, currentTime: c.currentTime })),
   });
   probe.videoBetween = (from, to) => probe.video.filter((v) => v[1] >= from && v[1] <= to);
+  // Container-stamped frames received in [from, to], as base64 RGBA.
+  probe.framesBetween = (from, to) => probe.ring.filter((r) => r.at >= from && r.at <= to).map((r) => ({ frame: r.frame, at: r.at, b64: probe.toB64(r.bytes) }));
+  // Per received frame in [from, to]: pixels of an exact RGB colour inside rows [y0, y1) and their x extent.
+  probe.colourTrack = (rgb, y0, y1, from, to) => probe.ring.filter((r) => r.at >= from && r.at <= to).map((r) => {
+    let count = 0; let minX = 256; let maxX = -1;
+    for (let y = y0; y < y1; y++) {
+      for (let x = 0; x < 256; x++) {
+        const o = (y * 256 + x) * 4;
+        if (r.bytes[o] === rgb[0] && r.bytes[o + 1] === rgb[1] && r.bytes[o + 2] === rgb[2]) { count++; if (x < minX) minX = x; if (x > maxX) maxX = x; }
+      }
+    }
+    return { frame: r.frame, at: r.at, count, minX: count ? minX : null, maxX: count ? maxX : null };
+  });
   class ProbeSocket extends NativeSocket {
     constructor(url, protocols) {
       super(url, protocols);
@@ -225,7 +238,9 @@ const PROFILES = {
   'nes-sandbox': {
     id: 'nes-sandbox',
     flow: 'sandbox',
-    title: 'Kitty MVP gate: 8-Bit Table Tennis, jsnes 2.1.0 inside the Kiri container (sandbox-stream)',
+    title: 'Kitty MVP gate: VOID LANCER v1.0.0 (MIT), jsnes 2.1.0 inside the Kiri container (sandbox-stream)',
+    game: { title: 'VOID LANCER', rom: 'templates/02-nes-local-homebrew/assets/void-lancer-v1.0.0.nes',
+      romSha256: '5eb801aca68131a3d17fa82d8901d46f6098b878d1e00cd1c47d00c001c2405a' },
     configPath: 'templates/02-nes-local-homebrew/gamecomposer.yml',
     open: { kind: 'template', id: '02-nes-local-homebrew' },
     service: 'nes',
@@ -233,12 +248,22 @@ const PROFILES = {
     savePath: 'templates/02-nes-local-homebrew/data/saves/checkpoint.json',
     mapping: { a: 'south', b: 'east', start: 'start', dpad: 'dpad' },
     // player.html KEYS: Enter=START, KeyX=A, arrows=D-pad.
-    keys: { start: 'Enter', a: 'x', up: 'ArrowUp', down: 'ArrowDown' },
+    keys: { start: 'Enter', a: 'x', left: 'ArrowLeft', right: 'ArrowRight' },
     initScript: streamProbe,
     thresholds: { idleMax: 0.01, sceneMin: 0.05, fpsMin: 50, restoreMax: 0.01, rmsMin: 1 },
-    // In-game court signature: the magenta net/border colour the ROM draws only in play.
-    courtColour: [0xd7, 0x0a, 0x68],
-    courtShareMin: 0.02,
+    // VOID LANCER player ship, derived from rendered frames: the only in-play pixels of
+    // colour #18e2e5 in rows 190-230 form a 16 px wide blob (~46 px). On the title the
+    // same colour is spread over ~415 px, so a compact blob in the band means "in play".
+    ship: { rgb: [0x18, 0xe2, 0xe5], y0: 190, y1: 230, minCount: 20, maxWidth: 24 },
+    // Held input must move the ship's left edge by at least this many pixels.
+    shipMinDisplacement: 16,
+    // Pinned jsnes reference positions at the end of each held D-pad window.
+    leftShipX: [8, 23], rightShipX: [126, 141],
+    // Offsets after the Start response frame; poll /health so the ROM controls
+    // land in CEO-verified frame windows instead of relying on host wall time.
+    leftFrameOffset: 57, rightFrameOffset: 137, aFrameOffset: 217, inputHoldFrames: 60,
+    // Score digits (top-left HUD); A (fire) must change them, an idle window must not.
+    scoreBox: { x0: 0, x1: 56, y0: 7, y1: 16 },
     authenticity(record) {
       const urls = record.playerResources || [];
       const jsnesRequested = has(urls, /jsnes/i);
