@@ -313,6 +313,7 @@ def _wait_for_player(url: str, name: str) -> None:
                     consecutive_successes += 1
                     if consecutive_successes >= 2:
                         return
+                    time.sleep(min(_PLAYER_READY_INTERVAL, max(0.0, deadline - time.monotonic())))
                 else:
                     consecutive_successes = 0
         except urllib.error.HTTPError as exc:
@@ -420,10 +421,20 @@ def _run_service(base: tuple[str, ...], root: Path, cache: Path, project_id: str
         state = current.get("State", {}).get("Status")
         if state == "running":
             url = _url(current, service["outputs"].get("port", 8080))
+            needs_browser = service["outputs"].get("video") == "browser-local" or service["outputs"].get("audio") == "browser-local"
+            if needs_browser and not url:
+                raise RuntimeError_(f"service '{name}' is running without a published player URL")
+            if url:
+                _wait_for_player(url, name)
             return f"{name}: running" + (f" {url}" if url else "")
         _run(base, "start", container)
         current = _inspect(base, container) or {}
         url = _url(current, service["outputs"].get("port", 8080))
+        needs_browser = service["outputs"].get("video") == "browser-local" or service["outputs"].get("audio") == "browser-local"
+        if needs_browser and not url:
+            raise RuntimeError_(f"service '{name}' started without a published player URL")
+        if url:
+            _wait_for_player(url, name)
         return f"{name}: started" + (f" {url}" if url else "")
 
     environment = service["environment"]
