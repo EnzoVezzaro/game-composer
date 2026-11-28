@@ -72,6 +72,7 @@ function createDesktopHandlers({
   // stored here: the instance list is read from Kiri on every refresh.
   const projects = new Map();
   let knownManifests = new Set();
+  let knownSandboxes = new Set();
   let sdkPromise;
   let pythonPromise;
   const active = new Map();
@@ -169,14 +170,20 @@ function createDesktopHandlers({
 
   // Every Game Composer instance Kiri knows about (`gamecompose ls`), so the
   // list survives an app restart. Manifest paths seen here may be restored.
+  async function listSandboxes() {
+    const transport = await transportFor(timeoutMs);
+    const raw = await transport.invoke({ operation: 'ls', configPath: '', projectDirectory: repositoryRoot, timeoutMs });
+    const records = JSON.parse(String(raw || '[]'));
+    if (!Array.isArray(records)) throw new Error('the instance list was not a JSON array');
+    knownManifests = new Set(records.map((record) => record && record.manifest).filter((value) => typeof value === 'string'));
+    knownSandboxes = new Set(records.filter((record) => record && typeof record.manifest === 'string' && typeof record.service === 'string')
+      .map((record) => [record.manifest, record.instance ?? '1', record.service].join('\u0000')));
+    return records;
+  }
+
   ipcMain.handle('sandboxes:list', async () => {
     try {
-      const transport = await transportFor(timeoutMs);
-      const raw = await transport.invoke({ operation: 'ls', configPath: '', projectDirectory: repositoryRoot, timeoutMs });
-      const records = JSON.parse(String(raw || '[]'));
-      if (!Array.isArray(records)) throw new Error('the instance list was not a JSON array');
-      knownManifests = new Set(records.map((record) => record && record.manifest).filter((value) => typeof value === 'string'));
-      return records;
+      return await listSandboxes();
     } catch (error) {
       throw actionableError(error?.cause ?? error, 'Listing sandboxes');
     }
@@ -223,9 +230,13 @@ function createDesktopHandlers({
     const configPath = request?.configPath;
     const instance = request?.instance;
     const service = request?.service;
-    if (typeof configPath !== 'string' || !knownManifests.has(configPath)) throw new Error('The sandbox is no longer in Kiri. Refresh the tray and try again.');
+    if (typeof configPath !== 'string') throw new Error('Invalid sandbox manifest.');
     if (typeof instance !== 'string' || !INSTANCE_ID.test(instance)) throw new Error('Invalid sandbox instance.');
     if (typeof service !== 'string' || !/^[a-z][a-z0-9_-]{0,31}$/i.test(service)) throw new Error('Invalid sandbox service.');
+    await listSandboxes();
+    if (!knownManifests.has(configPath) || !knownSandboxes.has([configPath, instance, service].join('\u0000'))) {
+      throw new Error('The sandbox is no longer in Kiri. Refresh the tray and try again.');
+    }
     await loadProject(configPath, originFor(configPath));
     const { createGameComposerClient } = await loadSdk();
     const client = createGameComposerClient(await transportFor(timeoutMs));

@@ -201,12 +201,14 @@ test('tray lifecycle targets only the listed manifest instance and service', asy
   });
   await handlers.get('sandboxes:list')();
   await desktop.trayLifecycle({ operation: 'stop', configPath: manifest, instance: '2', service: 'nes' });
-  const stop = calls.at(-1);
+  const stop = calls.findLast((call) => call.operation === 'stop');
   assert.equal(stop.operation, 'stop');
   assert.equal(stop.configPath, manifest);
   assert.equal(stop.instance, '2');
   assert.deepEqual(stop.services, ['nes']);
   await assert.rejects(desktop.trayLifecycle({ operation: 'stop', configPath: '/tmp/other.yml', instance: '2', service: 'nes' }), /no longer in Kiri/);
+  await assert.rejects(desktop.trayLifecycle({ operation: 'down', configPath: manifest, instance: '1', service: 'nes' }), /no longer in Kiri/);
+  await assert.rejects(desktop.trayLifecycle({ operation: 'down', configPath: manifest, instance: '2', service: 'snes' }), /no longer in Kiri/);
 });
 
 test('projectIdFor matches the Python runtime id for the same manifest', async () => {

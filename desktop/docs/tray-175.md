@@ -4,7 +4,7 @@ A macOS menu bar item (Electron `Tray`) that shows what Kiri is running for Game
 
 | File | Role |
 |---|---|
-| `src/insight.cjs` | Read-only Kiri collector: `kiri version`, `info`, `ps -a --filter label=gamecomposer.managed=true`, `container inspect`, `stats --no-stream`. Missing values are `null`, shown as "n/a". Also single-container `stop`/`down`/`logs` by full container id. |
+| `src/insight.cjs` | Read-only Kiri collector: `kiri version`, `info`, `ps -a --filter label=gamecomposer.managed=true`, `container inspect`, `stats --no-stream`. Missing values are `null`, shown as "n/a". |
 | `src/tray-menu.cjs` | Pure presentation: badge, tooltip, warning state and the Electron menu template. |
 | `src/tray.cjs` | Tray controller: template icon, refresh loop (5 s idle, 2 s while the menu is open), refresh before the menu pops up, action error reporting, cleanup. |
 | `src/settings.cjs` | `userData/settings.json` with `showInMenuBar` (default `true`). |
@@ -17,6 +17,6 @@ Set `GAMECOMPOSER_KIRI` to choose the Kiri binary. Pointing it at a missing path
 
 Known limit: macOS does not re-render a native menu while it is open. The data refreshes right before the menu opens and on every poll, so the next open (and the badge) is current; the menu shows "Updated HH:MM:SS".
 
-Not wired yet (waits for item 173): creating the tray in the app, the "Show in menu bar" toggle in the app menu, IPC for "Show in app", "Logs" and "New sandbox…", and Stop/Down through 173's instance API.
+The tray is wired into the desktop app. Stop, Down, and Logs use the SDK lifecycle for the exact manifest, instance, and service; before acting, the main process refreshes `gamecompose ls` and checks that exact identity is still listed. The UI navigation bridge carries only the manifest, instance, service, and destination kind.
 
 Screenshots in `docs/screenshots/175/` come from the preview entry against the real Kiri on the dev machine; files marked `SIMULATED` used `GAMECOMPOSER_KIRI=/nonexistent/kiri`.
