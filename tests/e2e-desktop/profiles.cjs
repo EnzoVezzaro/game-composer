@@ -77,24 +77,29 @@ const PROFILES = {
     configPath: 'templates/02-nes-local-homebrew/gamecomposer.yml',
     open: { kind: 'template', id: '02-nes-local-homebrew' },
     service: 'nes',
-    canvas: '#screen',
+    canvas: '#screen canvas',
     mapping: { a: 'south', b: 'east', start: 'start', dpad: 'dpad' },
     frameCounter: null,
-    settleMs: 2000,
-    intervalMs: 5000,
-    // The player's keyboard layout: Enter=Start, arrows=D-pad, x=A (serve).
+    settleMs: 3000,
+    intervalMs: 6000,
+    // jsnes.Browser keyboard layout used by the player: arrows=D-pad, x=A, z=B, Enter=Start.
     inputs: [
-      { control: 'start', key: 'Enter', hold: 150 },
-      { wait: 500 },
-      { control: 'dpad.up', key: 'ArrowUp', hold: 1200 },
-      { control: 'a', key: 'x', hold: 150 },
+      { control: 'start', key: 'Enter', hold: 200 },
+      { wait: 1500 },
+      { control: 'a', key: 'x', hold: 200 },
       { wait: 800 },
+      { control: 'dpad.up', key: 'ArrowUp', hold: 1200 },
       { control: 'dpad.down', key: 'ArrowDown', hold: 800 },
     ],
-    async prepare() {},
+    async prepare(page, record) {
+      await page.locator('#start').waitFor({ state: 'visible', timeout: 30_000 });
+      record.steps.push({ step: 'click player "Play"', at: new Date().toISOString() });
+      await page.locator('#start').click();
+      await page.locator('#screen canvas').waitFor({ state: 'visible', timeout: 30_000 });
+    },
     stateProbe: `(() => ({
       jsnesGlobal: typeof window.jsnes, title: document.title,
-      hook: window.__gameComposerInput ? window.__gameComposerInput.snapshot() : null,
+      status: document.querySelector('#status') && document.querySelector('#status').textContent,
       scripts: [...document.scripts].map((s) => s.src || '(inline)'),
     }))()`,
     authenticity(record) {
