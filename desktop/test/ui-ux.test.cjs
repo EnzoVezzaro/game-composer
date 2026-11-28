@@ -270,6 +270,8 @@ test('toolbar Up all sends one request per instance of every open project', asyn
   await settle();
   const ups = desktop.calls.filter(([op]) => op === 'up').map(([, , path, instance]) => `${path === NES_PATH ? 'nes' : 'duo'}#${instance}`);
   assert.deepEqual(ups.sort(), ['duo#1', 'nes#1', 'nes#2']);
+  assert.match(el('sandbox-notice').textContent, /^Up finished for 3 instances at \d\d:\d\d:\d\d\.$/);
+  assert.equal(el('sandboxes-sub').textContent, '2 projects · 2 instances');
 });
 
 test('after a restart the app reopens every project that still has sandboxes in Kiri', async () => {

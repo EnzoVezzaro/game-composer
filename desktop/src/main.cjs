@@ -272,7 +272,9 @@ function createDesktopHandlers({
     const aborted = new Promise((_resolve, reject) => {
       controller.signal.addEventListener('abort', () => reject(controller.signal.reason ?? new Error(`${operation} cancelled.`)), { once: true });
     });
-    event?.sender?.once?.('destroyed', () => controller.abort(new Error('The desktop window closed.')));
+    // Removed again in finally: one listener per request would otherwise pile up on the window.
+    const onDestroyed = () => controller.abort(new Error('The desktop window closed.'));
+    event?.sender?.once?.('destroyed', onDestroyed);
 
     try {
       report(operation, 'starting');
@@ -295,6 +297,7 @@ function createDesktopHandlers({
       throw actionableError(error?.cause ?? error, operation);
     } finally {
       clearTimeout(timer);
+      event?.sender?.removeListener?.('destroyed', onDestroyed);
       if (active.get(key) === controller) active.delete(key);
     }
   });
