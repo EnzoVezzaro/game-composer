@@ -1,7 +1,7 @@
 # Verdict — controlled `DOCKER_BUILDKIT=0` Kiri builder diagnostic
 
 - run_id (UTC): `20261128T052614Z`
-- verdict: **ROOT-CAUSE** (the BuildKit hypothesis is falsified: the hang is not BuildKit-induced)
+- verdict: **INCONCLUSIVE**
 - evidence log: `kiri-build-dockerbuildkit0.20261128T052614Z.txt`
 - scope: one build command, `DOCKER_BUILDKIT=0` scoped to that child process only, hard timeout, no Kiri restart, no container action, no global config, no production change, no push/merge.
 
@@ -29,30 +29,37 @@ build context are the unmodified `examples/nes/image` fixtures.
 | Image produced for diagnostic tag | none |
 | Lingering build processes after kill | none |
 
-## What the run establishes
+The complete, unedited combined stdout/stderr capture is in
+`kiri-build-dockerbuildkit0.20261128T052614Z.txt`, including the UTC header,
+the exact command, the hard-timeout settings, the full log body, and the
+exit/duration footer.
 
-1. The variable was actually applied. Kiri/Docker emitted
-   `DEPRECATED: The legacy builder is deprecated ... BuildKit is currently
-   disabled; enable it by removing the DOCKER_BUILDKIT=0 environment-variable`.
-   This is direct evidence that `DOCKER_BUILDKIT=0` took effect for this one
-   command, so the result is not a no-op from an ignored environment variable.
-2. After that notice the build produced **no further output and made no visible
-   progress for the entire 180 s window**; it never reached a fetch, layer, or
-   tag step and produced no image. The hard timeout terminated it.
-3. Therefore disabling BuildKit does not avoid the hang. The failure is not in
-   the BuildKit/buildx builder selection; it is in the build/daemon path that
-   both the legacy builder and the BuildKit builder share. Ruling out BuildKit
-   is the root-cause result this controlled experiment was designed to deliver.
+## Why the verdict is INCONCLUSIVE
 
-## What this run does not establish
+1. The variable was applied: Kiri/Docker emitted `DEPRECATED: The legacy
+   builder is deprecated ... BuildKit is currently disabled; enable it by
+   removing the DOCKER_BUILDKIT=0 environment-variable`. That confirms the
+   env var reached this one build and the legacy builder was selected, not
+   BuildKit.
+2. After that one notice, the build emitted no further output, no error, and
+   no layer/fetch progress for the whole 180 s window; it produced no image
+   and had to be killed by the watchdog.
+3. A silent hang with no diagnostic output does not identify the failing
+   layer. It is equally consistent with a stalled legacy builder, a stalled
+   Kiri/Docker daemon path shared by both builders, or a pre-first-log network
+   or daemon stall. This single run cannot distinguish those possibilities,
+   so **no root cause is assigned**.
+4. Specifically, this run does **not** establish that BuildKit is the blocker:
+   BuildKit was disabled for this command, and the hang still occurred. It
+   also does not establish the converse. Any claim about which component is
+   at fault would need additional committed evidence.
 
-- The precise internal daemon fault is not identified here. No error line was
-  emitted before the kill, and this task forbids a Kiri restart and any
-  container action, so no deeper probe (builder-container exec, daemon logs)
-  was performed. The verdict is scoped to *which layer is not at fault*, not
-  to a named failing syscall or component.
-- This is a single controlled run, not a repetition study. It shows the hang is
-  reproducible under the stated conditions but does not quantify variance.
+## What would be required to close this
+
+Additional, separately committed evidence with bounded timeouts — for example
+daemon/builder logs or builder inspection — would be needed to localize the
+fault. Those probes were out of scope here (no Kiri restart, no container
+action), so none were performed.
 
 ## Boundary
 
