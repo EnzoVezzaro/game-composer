@@ -161,12 +161,12 @@
         },
         "outputs": {
           "type": "object",
-          "$comment": "browser-local is browser-executed emulation on a loopback-served page, not relayed video. The v0.1 'web-stream'/remote-streaming output is not represented here; native remote streaming is not implemented. No playability claim.",
+          "$comment": "browser-local is browser-executed emulation on a loopback-served page. sandbox-stream is emulator-executes-inside-Kiri streaming frames/PCM over loopback. The v0.1 'web-stream'/remote-streaming output is not represented here; native remote streaming is not implemented. No playability claim.",
           "additionalProperties": false,
           "required": ["video", "audio"],
           "properties": {
-            "video": { "enum": ["browser-local", "none"] },
-            "audio": { "enum": ["browser-local", "none"] },
+            "video": { "enum": ["browser-local", "sandbox-stream", "none"] },
+            "audio": { "enum": ["browser-local", "sandbox-stream", "none"] },
             "port": { "type": "integer", "minimum": 1, "maximum": 65535 }
           }
         },
