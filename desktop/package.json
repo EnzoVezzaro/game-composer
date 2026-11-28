@@ -2,6 +2,7 @@
   "name": "game-composer-desktop-shell",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "description": "Standalone desktop shell for Game Composer contract workflows.",
   "main": "src/app.cjs",
   "scripts": {

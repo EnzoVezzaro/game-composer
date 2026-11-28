@@ -88,3 +88,5 @@ Compatibility should be recorded as a matrix by host OS/architecture, runtime an
 Real artifacts at `321e188` are the CLI (`gamecomposer/cli.py`), validator (`gamecomposer/core.py`), Kiri adapter (`gamecomposer/runtime.py`), the v0.2 schema, and the NES/SNES examples; `config` was executed against both examples. There is still no recorded E2E launch, so nothing here constitutes playability evidence. Review findings R2 and R5 are closed against these artifacts in [REVIEW-NOTES.md](REVIEW-NOTES.md).
 
 The first architecture decision gate is a reproducible vertical slice on a declared host. If Kiri cannot provide a required capability, Game Composer should report that incompatibility and evaluate another adapter instead of weakening the manifest's promise.
+
+For current host and guest support, see the [platform matrix](PLATFORM-MATRIX.md) and [PS3 guest adjudication](PS3-GUEST-ADJUDICATION.md). These documents replace the earlier platform and guest-OS swarm notes.
