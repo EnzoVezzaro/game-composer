@@ -131,4 +131,4 @@ The harness opens the player at 960×1000 and retries the trusted click up to 3 
 - **`shell.openExternal`:** redirected to an Electron window. The URL is the one the app produced.
 - **Image digest:** a local image ID, not a registry digest.
 - **Diagnostics:** `tests/e2e-desktop/diagnostics/*` and the CLI-started diagnostic containers are not acceptance evidence. They were removed with `gamecompose down`.
-- **Desktop unit tests:** `npm --prefix desktop test` (all passed, 0 failed) and `npm --prefix desktop run check` (clean) are contract-level checks and do not show playability.
+- **Desktop unit tests:** `npm --prefix desktop test` (81 passed, 0 failed) and `npm --prefix desktop run check` (clean) are contract-level checks and do not show playability.
