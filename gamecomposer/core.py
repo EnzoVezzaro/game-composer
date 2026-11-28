@@ -196,8 +196,14 @@ def _normalize_source(source: dict, root: Path, label: str, *, directory: bool =
             directory=directory if label.endswith("environment.build") else None,
         )
         if source.get("sha256"):
-            digest = hashlib.sha256((root / source["path"][2:]).read_bytes()).hexdigest()
-            if digest.lower() != source["sha256"].lower():
+            target = root / source["path"][2:]
+            if not target.is_file():
+                raise ManifestError(f"{label}.path is missing or is not a file: {source['path']!r}")
+            try:
+                actual = hashlib.sha256(target.read_bytes()).hexdigest()
+            except OSError as exc:
+                raise ManifestError(f"{label}.path cannot be read for sha256 verification: {exc}") from exc
+            if actual.lower() != source["sha256"].lower():
                 raise ManifestError(f"{label}.sha256 does not match the local file")
         return
     parsed = urlparse(source["url"])
