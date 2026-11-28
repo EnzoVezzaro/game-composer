@@ -1,0 +1,557 @@
+{
+  "startedAt": "2026-11-28T06:05:32.668Z",
+  "finishedAt": "2026-11-28T06:05:39.729Z",
+  "port": 54514,
+  "base": "http://127.0.0.1:54514",
+  "browserVersion": "156.0.8078.4",
+  "playwrightModule": "/Users/mac/.local/lib/node_modules/playwright",
+  "httpVerification": {
+    "responses": {
+      "/": {
+        "status": 200,
+        "bytes": 3544,
+        "sha256": "757dd3e2d16ea03fff7e31a71dacd11dbcbcddbfce5108997e9b72abe543ee97",
+        "digestMatch": true
+      },
+      "/rom": {
+        "status": 200,
+        "bytes": 24592,
+        "sha256": "ee19775092b9b94f4fd9db7d62a755f1d5522bbb2ce2c28e163c0009a4834b33",
+        "digestMatch": true
+      },
+      "/jsnes.js": {
+        "status": 200,
+        "bytes": 125207,
+        "sha256": "574f7181c68a3e26fd60744a09e9a7b671d1bc5a6a19f191d7362f10cd76578e",
+        "digestMatch": true
+      },
+      "/license": {
+        "status": 200,
+        "bytes": 10758,
+        "sha256": "530136cec696ac1fcdeb792a77472cb273f9f814ad0ed795dccdc95db7423e0a",
+        "digestMatch": true
+      }
+    },
+    "serveCopySha256": "08e9d06b3981033262691a3432322c91055d7585a6cce32d3511880b3d6c0dd1"
+  },
+  "sessions": [
+    {
+      "session": 1,
+      "openedAt": "2026-11-28T06:05:33.266Z",
+      "playingAt": "2026-11-28T06:05:33.594Z",
+      "closedAt": "2026-11-28T06:05:36.594Z",
+      "statusText": "Playing · connect a controller or use the keyboard",
+      "canvasInfo": {
+        "intrinsicWidth": 256,
+        "intrinsicHeight": 240,
+        "cssWidth": 480,
+        "cssHeight": 450
+      },
+      "contextStorageState": "fresh browser.newContext(), no storageState supplied",
+      "waitBetweenFramesMs": 180,
+      "events": {
+        "pageErrors": [],
+        "consoleErrors": [],
+        "httpGe400": [],
+        "failedRequests": [],
+        "crashes": []
+      },
+      "frames": [
+        {
+          "index": 0,
+          "label": "idle-000",
+          "file": "examples/nes/evidence/session-1/00-idle-000.png",
+          "capturedStartIso": "2026-11-28T06:05:33.597Z",
+          "capturedEndIso": "2026-11-28T06:05:33.671Z",
+          "msSincePlaying": 3,
+          "screenshot": {
+            "bytes": 1700,
+            "sha256": "7faac18ee43ba0ed3e6e6db235c9df194372b9feaa65d7754bfec0caa3510c31"
+          },
+          "canvasRaw": {
+            "distinctColors": 2,
+            "colors": [
+              "0,0,0",
+              "188,25,0"
+            ]
+          }
+        },
+        {
+          "index": 1,
+          "label": "idle-180",
+          "file": "examples/nes/evidence/session-1/01-idle-180.png",
+          "capturedStartIso": "2026-11-28T06:05:33.859Z",
+          "capturedEndIso": "2026-11-28T06:05:33.939Z",
+          "msSincePlaying": 265,
+          "screenshot": {
+            "bytes": 1705,
+            "sha256": "e10607c2cc71970e5a1df0f73e64508f8010e3372201037d64d5dd6292fb5703"
+          },
+          "canvasRaw": {
+            "distinctColors": 2,
+            "colors": [
+              "0,0,0",
+              "43,244,3"
+            ]
+          }
+        },
+        {
+          "index": 2,
+          "label": "idle-360",
+          "file": "examples/nes/evidence/session-1/02-idle-360.png",
+          "capturedStartIso": "2026-11-28T06:05:34.126Z",
+          "capturedEndIso": "2026-11-28T06:05:34.203Z",
+          "msSincePlaying": 532,
+          "screenshot": {
+            "bytes": 1705,
+            "sha256": "e10607c2cc71970e5a1df0f73e64508f8010e3372201037d64d5dd6292fb5703"
+          },
+          "canvasRaw": {
+            "distinctColors": 2,
+            "colors": [
+              "0,0,0",
+              "43,244,3"
+            ]
+          }
+        },
+        {
+          "index": 3,
+          "label": "after-enter-540",
+          "file": "examples/nes/evidence/session-1/03-after-enter-540.png",
+          "capturedStartIso": "2026-11-28T06:05:34.392Z",
+          "capturedEndIso": "2026-11-28T06:05:34.474Z",
+          "msSincePlaying": 798,
+          "screenshot": {
+            "bytes": 1705,
+            "sha256": "9b617c31a88a8efb0c485af5aa592522e7e1d838c32dc82f31cb5dafb6a2c87b"
+          },
+          "canvasRaw": {
+            "distinctColors": 2,
+            "colors": [
+              "0,0,0",
+              "34,14,220"
+            ]
+          }
+        },
+        {
+          "index": 4,
+          "label": "after-enter-720",
+          "file": "examples/nes/evidence/session-1/04-after-enter-720.png",
+          "capturedStartIso": "2026-11-28T06:05:34.665Z",
+          "capturedEndIso": "2026-11-28T06:05:34.740Z",
+          "msSincePlaying": 1071,
+          "screenshot": {
+            "bytes": 1698,
+            "sha256": "18f43d84aa3340149dde6d4e15e1303edd8cc416e1b28626ba60199cbfa7cf18"
+          },
+          "canvasRaw": {
+            "distinctColors": 2,
+            "colors": [
+              "0,0,0",
+              "255,224,0"
+            ]
+          }
+        },
+        {
+          "index": 5,
+          "label": "arrowdown-held-900",
+          "file": "examples/nes/evidence/session-1/05-arrowdown-held-900.png",
+          "capturedStartIso": "2026-11-28T06:05:34.931Z",
+          "capturedEndIso": "2026-11-28T06:05:35.007Z",
+          "msSincePlaying": 1337,
+          "screenshot": {
+            "bytes": 1700,
+            "sha256": "7faac18ee43ba0ed3e6e6db235c9df194372b9feaa65d7754bfec0caa3510c31"
+          },
+          "canvasRaw": {
+            "distinctColors": 2,
+            "colors": [
+              "0,0,0",
+              "188,25,0"
+            ]
+          }
+        },
+        {
+          "index": 6,
+          "label": "arrowdown-held-1080",
+          "file": "examples/nes/evidence/session-1/06-arrowdown-held-1080.png",
+          "capturedStartIso": "2026-11-28T06:05:35.197Z",
+          "capturedEndIso": "2026-11-28T06:05:35.271Z",
+          "msSincePlaying": 1603,
+          "screenshot": {
+            "bytes": 1705,
+            "sha256": "e10607c2cc71970e5a1df0f73e64508f8010e3372201037d64d5dd6292fb5703"
+          },
+          "canvasRaw": {
+            "distinctColors": 2,
+            "colors": [
+              "0,0,0",
+              "43,244,3"
+            ]
+          }
+        },
+        {
+          "index": 7,
+          "label": "arrowdown-released-1260",
+          "file": "examples/nes/evidence/session-1/07-arrowdown-released-1260.png",
+          "capturedStartIso": "2026-11-28T06:05:35.461Z",
+          "capturedEndIso": "2026-11-28T06:05:35.539Z",
+          "msSincePlaying": 1867,
+          "screenshot": {
+            "bytes": 1705,
+            "sha256": "9b617c31a88a8efb0c485af5aa592522e7e1d838c32dc82f31cb5dafb6a2c87b"
+          },
+          "canvasRaw": {
+            "distinctColors": 2,
+            "colors": [
+              "0,0,0",
+              "34,14,220"
+            ]
+          }
+        },
+        {
+          "index": 8,
+          "label": "x-held-1440",
+          "file": "examples/nes/evidence/session-1/08-x-held-1440.png",
+          "capturedStartIso": "2026-11-28T06:05:35.730Z",
+          "capturedEndIso": "2026-11-28T06:05:35.806Z",
+          "msSincePlaying": 2136,
+          "screenshot": {
+            "bytes": 1705,
+            "sha256": "9b617c31a88a8efb0c485af5aa592522e7e1d838c32dc82f31cb5dafb6a2c87b"
+          },
+          "canvasRaw": {
+            "distinctColors": 2,
+            "colors": [
+              "0,0,0",
+              "34,14,220"
+            ]
+          }
+        },
+        {
+          "index": 9,
+          "label": "x-held-1620",
+          "file": "examples/nes/evidence/session-1/09-x-held-1620.png",
+          "capturedStartIso": "2026-11-28T06:05:35.993Z",
+          "capturedEndIso": "2026-11-28T06:05:36.057Z",
+          "msSincePlaying": 2399,
+          "screenshot": {
+            "bytes": 1705,
+            "sha256": "9b617c31a88a8efb0c485af5aa592522e7e1d838c32dc82f31cb5dafb6a2c87b"
+          },
+          "canvasRaw": {
+            "distinctColors": 2,
+            "colors": [
+              "0,0,0",
+              "34,14,220"
+            ]
+          }
+        },
+        {
+          "index": 10,
+          "label": "x-released-1800",
+          "file": "examples/nes/evidence/session-1/10-x-released-1800.png",
+          "capturedStartIso": "2026-11-28T06:05:36.248Z",
+          "capturedEndIso": "2026-11-28T06:05:36.323Z",
+          "msSincePlaying": 2654,
+          "screenshot": {
+            "bytes": 1698,
+            "sha256": "18f43d84aa3340149dde6d4e15e1303edd8cc416e1b28626ba60199cbfa7cf18"
+          },
+          "canvasRaw": {
+            "distinctColors": 2,
+            "colors": [
+              "0,0,0",
+              "255,224,0"
+            ]
+          }
+        },
+        {
+          "index": 11,
+          "label": "after-x-1980",
+          "file": "examples/nes/evidence/session-1/11-after-x-1980.png",
+          "capturedStartIso": "2026-11-28T06:05:36.512Z",
+          "capturedEndIso": "2026-11-28T06:05:36.586Z",
+          "msSincePlaying": 2918,
+          "screenshot": {
+            "bytes": 1698,
+            "sha256": "18f43d84aa3340149dde6d4e15e1303edd8cc416e1b28626ba60199cbfa7cf18"
+          },
+          "canvasRaw": {
+            "distinctColors": 2,
+            "colors": [
+              "0,0,0",
+              "255,224,0"
+            ]
+          }
+        }
+      ],
+      "counts": {
+        "pageErrors": 0,
+        "consoleErrors": 0,
+        "httpGe400": 0,
+        "failedRequests": 0,
+        "crashes": 0
+      }
+    },
+    {
+      "session": 2,
+      "openedAt": "2026-11-28T06:05:36.642Z",
+      "playingAt": "2026-11-28T06:05:36.734Z",
+      "closedAt": "2026-11-28T06:05:39.698Z",
+      "statusText": "Playing · connect a controller or use the keyboard",
+      "canvasInfo": {
+        "intrinsicWidth": 256,
+        "intrinsicHeight": 240,
+        "cssWidth": 480,
+        "cssHeight": 450
+      },
+      "contextStorageState": "fresh browser.newContext(), no storageState supplied",
+      "waitBetweenFramesMs": 180,
+      "events": {
+        "pageErrors": [],
+        "consoleErrors": [],
+        "httpGe400": [],
+        "failedRequests": [],
+        "crashes": []
+      },
+      "frames": [
+        {
+          "index": 0,
+          "label": "idle-000",
+          "file": "examples/nes/evidence/session-2/00-idle-000.png",
+          "capturedStartIso": "2026-11-28T06:05:36.740Z",
+          "capturedEndIso": "2026-11-28T06:05:36.813Z",
+          "msSincePlaying": 6,
+          "screenshot": {
+            "bytes": 1700,
+            "sha256": "7faac18ee43ba0ed3e6e6db235c9df194372b9feaa65d7754bfec0caa3510c31"
+          },
+          "canvasRaw": {
+            "distinctColors": 2,
+            "colors": [
+              "0,0,0",
+              "188,25,0"
+            ]
+          }
+        },
+        {
+          "index": 1,
+          "label": "idle-180",
+          "file": "examples/nes/evidence/session-2/01-idle-180.png",
+          "capturedStartIso": "2026-11-28T06:05:37.001Z",
+          "capturedEndIso": "2026-11-28T06:05:37.078Z",
+          "msSincePlaying": 267,
+          "screenshot": {
+            "bytes": 1705,
+            "sha256": "e10607c2cc71970e5a1df0f73e64508f8010e3372201037d64d5dd6292fb5703"
+          },
+          "canvasRaw": {
+            "distinctColors": 2,
+            "colors": [
+              "0,0,0",
+              "43,244,3"
+            ]
+          }
+        },
+        {
+          "index": 2,
+          "label": "idle-360",
+          "file": "examples/nes/evidence/session-2/02-idle-360.png",
+          "capturedStartIso": "2026-11-28T06:05:37.268Z",
+          "capturedEndIso": "2026-11-28T06:05:37.345Z",
+          "msSincePlaying": 534,
+          "screenshot": {
+            "bytes": 1705,
+            "sha256": "e10607c2cc71970e5a1df0f73e64508f8010e3372201037d64d5dd6292fb5703"
+          },
+          "canvasRaw": {
+            "distinctColors": 2,
+            "colors": [
+              "0,0,0",
+              "43,244,3"
+            ]
+          }
+        },
+        {
+          "index": 3,
+          "label": "after-enter-540",
+          "file": "examples/nes/evidence/session-2/03-after-enter-540.png",
+          "capturedStartIso": "2026-11-28T06:05:37.538Z",
+          "capturedEndIso": "2026-11-28T06:05:37.612Z",
+          "msSincePlaying": 804,
+          "screenshot": {
+            "bytes": 1705,
+            "sha256": "9b617c31a88a8efb0c485af5aa592522e7e1d838c32dc82f31cb5dafb6a2c87b"
+          },
+          "canvasRaw": {
+            "distinctColors": 2,
+            "colors": [
+              "0,0,0",
+              "34,14,220"
+            ]
+          }
+        },
+        {
+          "index": 4,
+          "label": "after-enter-720",
+          "file": "examples/nes/evidence/session-2/04-after-enter-720.png",
+          "capturedStartIso": "2026-11-28T06:05:37.802Z",
+          "capturedEndIso": "2026-11-28T06:05:37.884Z",
+          "msSincePlaying": 1068,
+          "screenshot": {
+            "bytes": 1698,
+            "sha256": "18f43d84aa3340149dde6d4e15e1303edd8cc416e1b28626ba60199cbfa7cf18"
+          },
+          "canvasRaw": {
+            "distinctColors": 2,
+            "colors": [
+              "0,0,0",
+              "255,224,0"
+            ]
+          }
+        },
+        {
+          "index": 5,
+          "label": "arrowdown-held-900",
+          "file": "examples/nes/evidence/session-2/05-arrowdown-held-900.png",
+          "capturedStartIso": "2026-11-28T06:05:38.075Z",
+          "capturedEndIso": "2026-11-28T06:05:38.147Z",
+          "msSincePlaying": 1341,
+          "screenshot": {
+            "bytes": 1700,
+            "sha256": "7faac18ee43ba0ed3e6e6db235c9df194372b9feaa65d7754bfec0caa3510c31"
+          },
+          "canvasRaw": {
+            "distinctColors": 2,
+            "colors": [
+              "0,0,0",
+              "188,25,0"
+            ]
+          }
+        },
+        {
+          "index": 6,
+          "label": "arrowdown-held-1080",
+          "file": "examples/nes/evidence/session-2/06-arrowdown-held-1080.png",
+          "capturedStartIso": "2026-11-28T06:05:38.336Z",
+          "capturedEndIso": "2026-11-28T06:05:38.403Z",
+          "msSincePlaying": 1602,
+          "screenshot": {
+            "bytes": 1705,
+            "sha256": "e10607c2cc71970e5a1df0f73e64508f8010e3372201037d64d5dd6292fb5703"
+          },
+          "canvasRaw": {
+            "distinctColors": 2,
+            "colors": [
+              "0,0,0",
+              "43,244,3"
+            ]
+          }
+        },
+        {
+          "index": 7,
+          "label": "arrowdown-released-1260",
+          "file": "examples/nes/evidence/session-2/07-arrowdown-released-1260.png",
+          "capturedStartIso": "2026-11-28T06:05:38.590Z",
+          "capturedEndIso": "2026-11-28T06:05:38.661Z",
+          "msSincePlaying": 1856,
+          "screenshot": {
+            "bytes": 1705,
+            "sha256": "9b617c31a88a8efb0c485af5aa592522e7e1d838c32dc82f31cb5dafb6a2c87b"
+          },
+          "canvasRaw": {
+            "distinctColors": 2,
+            "colors": [
+              "0,0,0",
+              "34,14,220"
+            ]
+          }
+        },
+        {
+          "index": 8,
+          "label": "x-held-1440",
+          "file": "examples/nes/evidence/session-2/08-x-held-1440.png",
+          "capturedStartIso": "2026-11-28T06:05:38.848Z",
+          "capturedEndIso": "2026-11-28T06:05:38.923Z",
+          "msSincePlaying": 2114,
+          "screenshot": {
+            "bytes": 1705,
+            "sha256": "9b617c31a88a8efb0c485af5aa592522e7e1d838c32dc82f31cb5dafb6a2c87b"
+          },
+          "canvasRaw": {
+            "distinctColors": 2,
+            "colors": [
+              "0,0,0",
+              "34,14,220"
+            ]
+          }
+        },
+        {
+          "index": 9,
+          "label": "x-held-1620",
+          "file": "examples/nes/evidence/session-2/09-x-held-1620.png",
+          "capturedStartIso": "2026-11-28T06:05:39.110Z",
+          "capturedEndIso": "2026-11-28T06:05:39.178Z",
+          "msSincePlaying": 2376,
+          "screenshot": {
+            "bytes": 1705,
+            "sha256": "9b617c31a88a8efb0c485af5aa592522e7e1d838c32dc82f31cb5dafb6a2c87b"
+          },
+          "canvasRaw": {
+            "distinctColors": 2,
+            "colors": [
+              "0,0,0",
+              "34,14,220"
+            ]
+          }
+        },
+        {
+          "index": 10,
+          "label": "x-released-1800",
+          "file": "examples/nes/evidence/session-2/10-x-released-1800.png",
+          "capturedStartIso": "2026-11-28T06:05:39.366Z",
+          "capturedEndIso": "2026-11-28T06:05:39.439Z",
+          "msSincePlaying": 2632,
+          "screenshot": {
+            "bytes": 1705,
+            "sha256": "9b617c31a88a8efb0c485af5aa592522e7e1d838c32dc82f31cb5dafb6a2c87b"
+          },
+          "canvasRaw": {
+            "distinctColors": 2,
+            "colors": [
+              "0,0,0",
+              "34,14,220"
+            ]
+          }
+        },
+        {
+          "index": 11,
+          "label": "after-x-1980",
+          "file": "examples/nes/evidence/session-2/11-after-x-1980.png",
+          "capturedStartIso": "2026-11-28T06:05:39.630Z",
+          "capturedEndIso": "2026-11-28T06:05:39.693Z",
+          "msSincePlaying": 2896,
+          "screenshot": {
+            "bytes": 1698,
+            "sha256": "18f43d84aa3340149dde6d4e15e1303edd8cc416e1b28626ba60199cbfa7cf18"
+          },
+          "canvasRaw": {
+            "distinctColors": 2,
+            "colors": [
+              "0,0,0",
+              "255,224,0"
+            ]
+          }
+        }
+      ],
+      "counts": {
+        "pageErrors": 0,
+        "consoleErrors": 0,
+        "httpGe400": 0,
+        "failedRequests": 0,
+        "crashes": 0
+      }
+    }
+  ]
+}
