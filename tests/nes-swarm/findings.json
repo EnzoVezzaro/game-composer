@@ -1,0 +1,64 @@
+{
+  "audit": "SWARM H3 — NES config B host-local narrow PASS and real mike42 game (SHA 0512245...) against main",
+  "baseline": {
+    "ref": "main",
+    "sha": "536879a08b8150d77bed6e16ddfe53f9960bbc41",
+    "subject": "docs: record current Game Composer closeout"
+  },
+  "method": "documentary review + git-object/hash verification only; no live browser run, no Kiri command, no Kiri restart, no push, no merge",
+  "claims_audited": [
+    {
+      "id": "CONFIG-B",
+      "path": "examples/nes/CONFIG-B-PLAYABILITY.md",
+      "commit": "6fc397a574d40ed51e9a45402c5b217341ad243c",
+      "merge": "bc084daa2a3ee9fc4696167eeab78bd07151b3a8",
+      "on_main": true,
+      "self_declared_verdict": "PASS (narrow host-local scope only)"
+    },
+    {
+      "id": "REAL-GAME",
+      "path": "examples/nes/REAL-GAME-PLAYABILITY.md",
+      "commit": "250897e881066f106d3d5abfc5e3c3f43617c5f5",
+      "redaction_commit": "f98cded55177dda88f3aa5719493344c28e17ae2",
+      "merge": "1afd5dad11827fdb60ba981ee92c57b081f5c6b5",
+      "on_main": true,
+      "self_declared_verdict": "PASS (narrow host-local scope only)"
+    }
+  ],
+  "real_game": {
+    "path": "examples/nes/evidence-real/table_tennis_v1.0.nes",
+    "bytes": 40976,
+    "sha256": "05122457672f95fcf2ee518c3f37e506617725c2d031100b1b1c8b7785068ea3",
+    "verified_from_main_blob": true,
+    "identity_record": "examples/nes/evidence-real/rom-identity.json",
+    "identity_verdict": "VERIFIED_REAL_GAME",
+    "tokens_in_committed_text": false
+  },
+  "proven": [
+    {"id": "P1", "claim": "real game bytes on main match declared SHA 0512245... and size 40976", "status": "PROVEN"},
+    {"id": "P2", "claim": "fetch identity recorded, signed URL tokens redacted, no token patterns in committed text artifacts", "status": "PROVEN"},
+    {"id": "P3", "claim": "config-B manifest uses source.path for both emulator and game; pins match committed blobs; no url key", "status": "PROVEN"},
+    {"id": "P4", "claim": "config-B gate-assessment verdict PASS / failedGates [] and analysisSha256 equals committed analysis.json", "status": "PROVEN"},
+    {"id": "P5", "claim": "frame PNG digests cited in both reports equal digests of committed PNG blobs on main", "status": "PROVEN"},
+    {"id": "P6", "claim": "HTTP GET bodies, manifest validation and session telemetry are hash-linked and record zero errors in both sessions", "status": "PROVEN"},
+    {"id": "P7", "claim": "both reports and the main closeout explicitly disclaim Kiri product-path and broader playability", "status": "PROVEN"},
+    {"id": "P8", "claim": "Kiri builder diagnostic on main is INCONCLUSIVE; bounded up attempt timed out with no new container", "status": "PROVEN"},
+    {"id": "P9", "claim": "earlier 'broken artifact chain' finding (F19) is stale for the real-game path; green.nes remains a separate synthetic fixture", "status": "PROVEN"}
+  ],
+  "unproven": [
+    {"id": "U1", "claim": "Kiri gamecompose up product-path playability (NES or any platform)", "status": "UNPROVEN — explicitly not claimed"},
+    {"id": "U2", "claim": "Config A URL+SHA product-path playability", "status": "UNPROVEN"},
+    {"id": "U3", "claim": "full E2E strategy PASS and all PLAYER-UX 10.1 scenarios as a product-path/overall claim", "status": "UNPROVEN"},
+    {"id": "U4", "claim": "Linux / Windows / SteamOS hosts or PS3 from these runs", "status": "UNPROVEN"},
+    {"id": "U5", "claim": "gamepad, audio, save/checkpoint, reconnect, blur/visibility behaviour", "status": "UNPROVEN"},
+    {"id": "U6", "claim": "live replay of the historical runs by this audit", "status": "UNPROVEN — not attempted (documentary audit)"},
+    {"id": "U7", "claim": "any SNES playability PASS", "status": "UNPROVEN"}
+  ],
+  "kiri_product_path_playability_claimed": false,
+  "actions_taken": {
+    "kiri_restart": false,
+    "kiri_command": false,
+    "push": false,
+    "merge": false
+  }
+}
