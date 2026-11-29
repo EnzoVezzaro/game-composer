@@ -1,0 +1,73 @@
+{
+  "at": "2026-11-29T03:22:07+00:00",
+  "kind": "console",
+  "id": "console-ea33945a",
+  "name": "N64 — fast",
+  "platform": "n64",
+  "provenance": "config",
+  "sha256": null,
+  "size": null,
+  "addedAt": 1795922460,
+  "library_item": {
+    "addedAt": 1795922460,
+    "baseId": "gopher64-n64",
+    "favorite": false,
+    "id": "console-ea33945a",
+    "model": "Nintendo 64",
+    "name": "N64 — fast",
+    "platform": "n64",
+    "provenance": "config",
+    "settings": {
+      "cpus": 4,
+      "memory": "2GiB",
+      "port": 8088
+    },
+    "source": "config",
+    "updatedAt": 1795922460
+  },
+  "catalog_row": {
+    "kind": "console",
+    "source": "config",
+    "provenance": "config",
+    "name": "N64 — fast",
+    "platform": "n64",
+    "console_id": null,
+    "url": null,
+    "sha256": null,
+    "size": null,
+    "license": null,
+    "added_at": 1795922460,
+    "favorite": 0
+  },
+  "checks": {
+    "listed_in_library_api": true,
+    "row_in_sqlite_catalog": true,
+    "has_id_name": true,
+    "has_kind_or_platform": true,
+    "provenance_recorded": true,
+    "added_at_set": true,
+    "file_digest_pinned": true,
+    "compose_manifest_valid": true,
+    "created_with_verified_rom": true
+  },
+  "api_calls": {
+    "library.list": {
+      "ok": true
+    },
+    "sandbox.compose": {
+      "ok": true,
+      "manifestValid": true,
+      "errors": [],
+      "payload": {
+        "dataDir": "/Users/mac/orca/workspaces/game-composer/gc-registry-10/tests/catalog_seed/.data",
+        "cacheDir": "/Users/mac/Library/Caches/Game Composer",
+        "registryUrl": "https://raw.githubusercontent.com/EnzoVezzaro/game-composer-registry/fddd40bd15b9646b41bc1b55983f3a19ee3ee0c7/index.json",
+        "name": "compose-console-console-ea33945a",
+        "consoleId": "console-ea33945a",
+        "controllerId": "n64-pad",
+        "gameId": "sm64-url"
+      }
+    },
+    "sandbox.create": null
+  }
+}

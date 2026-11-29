@@ -1,0 +1,85 @@
+{
+  "at": "2026-11-29T03:29:39+00:00",
+  "kind": "controller",
+  "id": "nes-pad",
+  "name": "NES-style pad",
+  "platform": "nes",
+  "provenance": "registry",
+  "sha256": null,
+  "size": null,
+  "addedAt": 1795922972,
+  "library_item": {
+    "id": "nes-pad",
+    "source": "registry",
+    "provenance": "registry",
+    "name": "NES-style pad",
+    "addedAt": 1795922972,
+    "favorite": true,
+    "registryVersion": "1.0.0",
+    "license": "MIT",
+    "kind": "controller",
+    "platform": "nes",
+    "defaultMapping": {
+      "nes": {
+        "a": "south",
+        "b": "east",
+        "start": "start",
+        "select": "back",
+        "dpad": "dpad"
+      }
+    },
+    "buttons": [
+      "a",
+      "b",
+      "start",
+      "select",
+      "dpad"
+    ],
+    "gamepads": 1
+  },
+  "catalog_row": {
+    "kind": "controller",
+    "source": "registry",
+    "provenance": "registry",
+    "name": "NES-style pad",
+    "platform": "nes",
+    "console_id": null,
+    "url": null,
+    "sha256": null,
+    "size": null,
+    "license": "MIT",
+    "added_at": 1795922972,
+    "favorite": 1
+  },
+  "checks": {
+    "listed_in_library_api": true,
+    "row_in_sqlite_catalog": true,
+    "has_id_name": true,
+    "has_kind_or_platform": true,
+    "provenance_recorded": true,
+    "added_at_set": true,
+    "file_digest_pinned": true,
+    "compose_manifest_valid": true,
+    "created_with_verified_rom": true
+  },
+  "api_calls": {
+    "library.list": {
+      "ok": true
+    },
+    "sandbox.compose": {
+      "ok": true,
+      "manifestValid": true,
+      "errors": [],
+      "payload": {
+        "dataDir": "/Users/mac/orca/workspaces/game-composer/gc-registry-10/tests/catalog_seed/.data",
+        "cacheDir": "/Users/mac/Library/Caches/Game Composer",
+        "registryUrl": "https://raw.githubusercontent.com/EnzoVezzaro/game-composer-registry/fddd40bd15b9646b41bc1b55983f3a19ee3ee0c7/index.json",
+        "name": "compose-controller-nes-pad",
+        "consoleId": "jsnes-nes",
+        "controllerId": "nes-pad",
+        "gameId": "upload-2fea965a4346"
+      }
+    },
+    "sandbox.create": null
+  }
+}

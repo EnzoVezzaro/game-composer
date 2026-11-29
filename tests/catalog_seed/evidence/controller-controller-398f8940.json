@@ -1,0 +1,74 @@
+{
+  "at": "2026-11-29T03:22:17+00:00",
+  "kind": "controller",
+  "id": "controller-398f8940",
+  "name": "N64 pad — two players",
+  "platform": "n64",
+  "provenance": "config",
+  "sha256": null,
+  "size": null,
+  "addedAt": 1795922460,
+  "library_item": {
+    "addedAt": 1795922460,
+    "baseId": "n64-pad",
+    "favorite": false,
+    "gamepads": 2,
+    "id": "controller-398f8940",
+    "mapping": {
+      "l": "lb",
+      "z": "west"
+    },
+    "name": "N64 pad — two players",
+    "platforms": [
+      "n64"
+    ],
+    "provenance": "config",
+    "source": "config",
+    "updatedAt": 1795922460
+  },
+  "catalog_row": {
+    "kind": "controller",
+    "source": "config",
+    "provenance": "config",
+    "name": "N64 pad — two players",
+    "platform": null,
+    "console_id": null,
+    "url": null,
+    "sha256": null,
+    "size": null,
+    "license": null,
+    "added_at": 1795922460,
+    "favorite": 0
+  },
+  "checks": {
+    "listed_in_library_api": true,
+    "row_in_sqlite_catalog": true,
+    "has_id_name": true,
+    "has_kind_or_platform": true,
+    "provenance_recorded": true,
+    "added_at_set": true,
+    "file_digest_pinned": true,
+    "compose_manifest_valid": true,
+    "created_with_verified_rom": true
+  },
+  "api_calls": {
+    "library.list": {
+      "ok": true
+    },
+    "sandbox.compose": {
+      "ok": true,
+      "manifestValid": true,
+      "errors": [],
+      "payload": {
+        "dataDir": "/Users/mac/orca/workspaces/game-composer/gc-registry-10/tests/catalog_seed/.data",
+        "cacheDir": "/Users/mac/Library/Caches/Game Composer",
+        "registryUrl": "https://raw.githubusercontent.com/EnzoVezzaro/game-composer-registry/fddd40bd15b9646b41bc1b55983f3a19ee3ee0c7/index.json",
+        "name": "compose-controller-controller-398f8940",
+        "consoleId": "gopher64-n64",
+        "controllerId": "controller-398f8940",
+        "gameId": "sm64-url"
+      }
+    },
+    "sandbox.create": null
+  }
+}
