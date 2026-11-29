@@ -408,26 +408,50 @@ class Library:
                 return item
         return None
 
+    def _source_item(self, kind: str, item_id) -> dict | None:
+        from .library_sources import is_source_item
+        for item in self.load()[_section(kind)]:
+            if item["id"] == item_id and is_source_item(item):
+                return item
+        return None
+
     def console_entry(self, console_id: str, registry: Registry) -> dict:
-        """The registry console behind a registry id or a saved console configuration."""
-        config = self._config("console", console_id)
+        """The registry console behind a registry id, a saved configuration or a URL/path console."""
+        config = self._config("console", console_id) or self._source_item("console", console_id)
         return registry.entry("console", config["baseId"] if config else console_id)
 
     def resolve_parts(self, console_id: str, controller_id: str, mapping: dict | None = None) -> dict:
-        """Registry ids plus overrides for ``preview.compose``; registry ids pass through unchanged."""
+        """Registry ids plus overrides for ``preview.compose``; registry ids pass through unchanged.
+
+        A console added from a URL or path resolves to its base registry
+        console plus ``emulator_item`` (a core file) or ``build_item`` (a build
+        context folder). A controller profile resolves to ``controller_entry``
+        (registry-shaped) plus ``profile_item`` so the profile file travels
+        with the project.
+        """
+        from .library_sources import controller_entry
         if not console_id:
             raise LibraryError("choose a console")
         if not controller_id:
             raise LibraryError("choose a controller")
         console = self._config("console", console_id)
+        source_console = None if console else self._source_item("console", console_id)
         controller = self._config("controller", controller_id)
+        profile = None if controller else self._source_item("controller", controller_id)
         merged = {**(controller.get("mapping") or {}), **(mapping or {})} if controller else mapping
-        return {"console_id": console["baseId"] if console else console_id,
-                "controller_id": controller["baseId"] if controller else controller_id,
-                "console_settings": dict(console.get("settings") or {}) if console else None,
-                "gamepads": controller.get("gamepads") if controller else None,
-                "mapping": merged or None,
-                "lenient_mapping": bool(controller)}
+        parts = {"console_id": (console or source_console or {}).get("baseId") or console_id,
+                 "controller_id": controller["baseId"] if controller else controller_id,
+                 "console_settings": dict(console.get("settings") or {}) if console else None,
+                 "gamepads": controller.get("gamepads") if controller else None,
+                 "mapping": merged or None,
+                 "lenient_mapping": bool(controller or profile)}
+        if source_console and source_console.get("role") == "build":
+            parts["build_item"] = source_console
+        elif source_console:
+            parts["emulator_item"] = source_console
+        if profile:
+            parts.update(controller_entry=controller_entry(profile), profile_item=profile)
+        return parts
 
     def mark_played(self, item_id: str) -> dict:
         return self._replace("games", {**self.game(item_id), "lastPlayedAt": int(time.time())})

@@ -50,7 +50,7 @@ REGISTRY_OPERATIONS = (
     "library.addConsole", "library.addController", "library.updateItem",
     "library.addFromUrl", "library.addUpload", "library.findByUrl", "library.findBySha256",
     "library.inspectUrl", "sandbox.composeFromUrls", "sandbox.createFromUrls",
-    "library.cover",
+    "library.cover", "library.addSource", "sandbox.planTemplateSource", "sandbox.createFromTemplateSource",
 )
 
 # ROM extension -> registry platform. Used only to pre-select a console in the
@@ -185,6 +185,18 @@ def _dispatch(operation, p):
             registry=registry if p.get("consoleId") else None, sha256=p.get("sha256"),
             size=p.get("size"), license=p.get("license"), max_bytes=p.get("maxBytes"),
         )
+    if operation == "library.addSource":
+        from .library_sources import add_source
+        return add_source(library, registry, p["kind"], url=p.get("url") or None, sha256=p.get("sha256") or None,
+                          path=p.get("path") or None, name=p.get("name") or None, base_id=p.get("baseId"),
+                          console_id=p.get("consoleId"), max_bytes=p.get("maxBytes"), notes=p.get("notes", ""))
+    if operation == "sandbox.planTemplateSource":
+        from . import template_sources
+        return template_sources.plan(sandboxes, p.get("source") or {})
+    if operation == "sandbox.createFromTemplateSource":
+        from . import template_sources
+        return template_sources.create(sandboxes, p.get("source") or {}, p["name"], p.get("description", ""),
+                                       manifest_text=p.get("manifestText"), start=bool(p.get("start")))
     if operation == "library.addUpload":
         return library.add_uploaded_file(p["path"], kind=p.get("kind", "game"), name=p.get("name"),
                                          console_id=p.get("consoleId"),

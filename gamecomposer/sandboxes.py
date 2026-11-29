@@ -173,8 +173,10 @@ class Sandboxes:
             raise SandboxError("manifest is not valid: " + "; ".join(f"{e['path']}: {e['message']}" for e in checked["errors"]))
         files = [(item, item["target"]) for item in composed["files"]]
         rom = [(game_source(game, self.registry), f"assets/{game['fileName']}")]
+        rom += [(Path(host), target) for host, target in composed.get("local", [])]
         source = {"kind": "parts", "consoleId": console_id, "gameId": game_id, "controllerId": controller_id}
-        return self._materialise(name, description, text, files, [], rom, source, start)
+        return self._materialise(name, description, text, files, [], rom, source, start,
+                                 seed=composed.get("seed", []))
 
     def create_from_url_assets(self, name: str, description: str, *, emulator: dict, game: dict,
                                console_id: str, controller_id: str, library: Library,
@@ -226,7 +228,7 @@ class Sandboxes:
             return {"id": game_id, "source": "registry", "name": entry["name"], "title": entry["name"],
                     "platform": entry["platform"], "fileName": entry["rom"]["fileName"], "sha256": entry["rom"]["sha256"]}
 
-    def _materialise(self, name, description, manifest_text, files, assets, raw, source, start) -> dict:
+    def _materialise(self, name, description, manifest_text, files, assets, raw, source, start, seed=()) -> dict:
         check = self.check_name(name)
         if not check["ok"]:
             raise SandboxError(check["error"])
@@ -247,9 +249,20 @@ class Sandboxes:
                 if isinstance(data, Path):
                     destination = staging / safe_relative(target, "project file")
                     destination.parent.mkdir(parents=True, exist_ok=True)
-                    shutil.copyfile(data, destination)
+                    if data.is_dir():
+                        shutil.copytree(data, destination, symlinks=False, dirs_exist_ok=True,
+                                        ignore=shutil.ignore_patterns(".gamecomposer", ".git"))
+                    else:
+                        shutil.copyfile(data, destination)
                 else:
                     _write(staging, target, data)
+            # URL sources already verified into the Library: pre-seed the
+            # project's content-addressed cache so the first up needs no
+            # download (the runtime re-hashes before it trusts the file).
+            for stored, digest, filename in seed:
+                cached = staging / ".gamecomposer" / "cache" / digest.lower() / safe_relative(filename, "cache file")
+                cached.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(stored, cached)
             _write(staging, MANIFEST, manifest_text.encode("utf-8"))
             load(staging / MANIFEST)  # full validation incl. local paths, before it becomes visible
             meta = {"name": name.strip(), "description": description, "slug": check["slug"],

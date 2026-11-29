@@ -105,17 +105,23 @@ def controller_mapping(controller: dict, platform: str, supported: list[str], ov
 
 def compose(registry: Registry, *, name: str, console_id: str, game: dict, controller_id: str,
             mapping: dict | None = None, console_settings: dict | None = None, gamepads: int | None = None,
-            lenient_mapping: bool = False) -> dict:
+            lenient_mapping: bool = False, controller_entry: dict | None = None, emulator_item: dict | None = None,
+            build_item: dict | None = None, profile_item: dict | None = None) -> dict:
     """Build a manifest from console + game + controller (registry ids or a library game).
 
     ``game`` is {"title", "platform", "fileName", ...}; the ROM ends up at ./assets/<fileName>.
     ``console_settings`` ({cpus, memory, port, network}) and ``gamepads`` come
     from a saved library configuration. ``lenient_mapping`` drops saved buttons
     this console does not have instead of failing (a SNES pad used on a NES).
-    Returns {"document", "files", "service"} without writing anything.
+    ``emulator_item``/``build_item``/``profile_item`` are Library items added
+    from a URL or a path (see ``library_sources``): a URL item keeps its
+    pinned URL in the manifest, a local item becomes a './' copy in the
+    project. Returns {"document", "files", "service", "local", "seed"}
+    without writing anything: ``local`` lists (host path, project target)
+    copies and ``seed`` lists (stored file, sha256, file name) cache seeds.
     """
     console = registry.entry("console", console_id)
-    controller = registry.entry("controller", controller_id)
+    controller = controller_entry or registry.entry("controller", controller_id)
     platform = console["platform"]
     if game.get("platform") and game["platform"] != platform:
         raise RegistryError(f"{game.get('title', 'game')} is a {game['platform']} game; {console['name']} runs {platform}")
@@ -150,7 +156,33 @@ def compose(registry: Registry, *, name: str, console_id: str, game: dict, contr
     prefix = console["buildContext"].rstrip("/") + "/"
     files = [{**item, "target": "image/" + item["path"][len(prefix):]}
              for item in console.get("files", []) if item["path"].startswith(prefix)]
-    return {"document": document, "files": files, "service": platform}
+    local: list = []
+    seed: list = []
+    if build_item:
+        service["environment"] = {**service["environment"], "build": "./image"}
+        service["environment"].pop("image", None)
+        files = []
+        local.append((build_item["buildPath"], "image"))
+    for item, field, folder in ((emulator_item, "emulator", "assets"), (profile_item, "profile", "controller")):
+        if not item:
+            continue
+        if item.get("source") == "url":
+            source = {"url": item["url"], "sha256": item["sha256"], "maxBytes": max(int(item.get("size") or 1), 1)}
+            seed.append((item["storedPath"], item["sha256"], _url_name(item["url"])))
+        else:
+            source = {"path": f"./{folder}/{item['fileName']}", "sha256": item["sha256"]}
+            local.append((item["storedPath"], f"{folder}/{item['fileName']}"))
+        if field == "emulator":
+            service["emulator"] = {**service["emulator"], "source": source}
+        else:
+            service["controls"] = {**service["controls"], "profile": source}
+    return {"document": document, "files": files, "service": platform, "local": local, "seed": seed}
+
+
+def _url_name(url: str) -> str:
+    from pathlib import PurePosixPath
+    from urllib.parse import unquote, urlparse
+    return PurePosixPath(unquote(urlparse(url).path)).name or "asset"
 
 
 def manifest_sha256(text: str) -> str:
