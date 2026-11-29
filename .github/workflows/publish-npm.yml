@@ -1,0 +1,36 @@
+name: publish-npm
+
+# Publish the npm launcher with OIDC provenance from GitHub Actions. No token or
+# 2FA code is stored here. npm trusted publishing must be configured for
+# @kitty-game-composer/cli with owner EnzoVezzaro, repo game-composer,
+# workflow publish-npm.yml.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: publish-npm-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Build and publish npm launcher (OIDC provenance)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          registry-url: "https://registry.npmjs.org"
+      - run: npm ci || true
+        working-directory: cli-npm
+      - run: npm test
+        working-directory: cli-npm
+      - run: npm publish --access public --provenance
+        working-directory: cli-npm
