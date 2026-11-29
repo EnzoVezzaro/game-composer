@@ -2,23 +2,25 @@
 <style>
 :root{color-scheme:dark}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:#000;overflow:hidden}
-body{color:#fafafa;font:16px system-ui,-apple-system,sans-serif}
-#stage{position:fixed;inset:0;display:grid;place-items:center;background:#000}
+html,body{margin:0;height:100%;background:#0f1218;overflow:hidden}
+body{color:#f4f5ef;font:600 16px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif}
+#stage{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 42%,#1d2430 0%,#0f1218 72%)}
 /* Native player: 256x240 game pixels at 4x fill a 1024x960 content window. */
-#screen{display:block;width:min(100vw,calc(100vh * 256 / 240));height:auto;aspect-ratio:256/240;image-rendering:pixelated;background:#000;outline:none}
-#toggle-controls,#hidden-hint{position:absolute;right:1rem;z-index:3}
-#toggle-controls{top:1rem;padding:.55rem .9rem;border:1px solid #b8f03a;border-radius:999px;background:#101411ee;color:#b8f03a;cursor:pointer;font-size:.9rem}
-#toggle-controls:hover,#toggle-controls:focus-visible{background:#b8f03a;color:#101411}
-#hidden-hint{top:3.7rem;display:none;padding:.45rem .75rem;border-radius:.5rem;background:#101411dd;color:#fafafa;font-size:.85rem}
+#screen{display:block;width:min(100vw,calc(100vh * 256 / 240));height:auto;aspect-ratio:256/240;image-rendering:pixelated;background:#000;outline:2px solid #343a46;outline-offset:3px;border-radius:6px}
+#toggle-controls,#hidden-hint{position:absolute;right:1.25rem;z-index:3}
+#toggle-controls{top:1.25rem;padding:.6rem 1rem;border:1.5px solid #c7f144;border-radius:999px;background:#1e222bee;color:#c7f144;box-shadow:0 6px 18px #0008;cursor:pointer;font:inherit;font-size:.9rem}
+#toggle-controls:hover,#toggle-controls:focus-visible{background:#c7f144;color:#1f2430}
+#hidden-hint{top:4.2rem;display:none;padding:.5rem .8rem;border-radius:12px;background:#1e222bdd;color:#f4f5ef;font-size:.85rem}
 body[data-controls="hidden"] #hidden-hint{display:block}
-#controls{position:absolute;inset:auto 0 0 0;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:center;padding:1rem;background:linear-gradient(0deg,#000000f2,#000000bb 60%,transparent);border-top:1px solid #ffffff22}
+#controls{position:absolute;inset:auto 0 0 0;display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;justify-content:center;padding:1.1rem;background:linear-gradient(0deg,#0f1218f5,#171c26d9 60%,transparent);border-top:1px solid #c7f14466}
 #controls[hidden]{display:none}
-#controls button{font:inherit;padding:.6rem 1.3rem;border-radius:.4rem;border:1px solid #fafafa;background:#171b23;color:#fafafa;cursor:pointer}
-#controls button:hover:not(:disabled){border-color:#b8f03a;color:#b8f03a}
+#controls button{font:inherit;padding:.65rem 1.35rem;border-radius:12px;border:1.5px solid #4b5361;background:#282d37;color:#f4f5ef;cursor:pointer}
+#controls button#start{border-color:#1f2430;background:#c7f144;color:#1f2430;font-weight:700}
+#controls button:hover:not(:disabled){border-color:#c7f144;color:#c7f144}
+#controls button#start:hover:not(:disabled){background:#b9e637;color:#1f2430}
 #controls button:disabled{opacity:.45;cursor:not-allowed}
-#controls output{font-size:.9rem;min-width:16rem;text-align:center;color:#b8f03a}
-#controls .hint{flex-basis:100%;text-align:center;font-size:.8rem;color:#cdcdd3}
+#controls output{font-size:.9rem;min-width:16rem;text-align:center;color:#c7f144}
+#controls .hint{flex-basis:100%;text-align:center;font-size:.8rem;font-weight:400;color:#aab0bd}
 </style>
 <div id="stage">
   <canvas id="screen" width="256" height="240" tabindex="0" aria-label="VOID LANCER game picture"></canvas>

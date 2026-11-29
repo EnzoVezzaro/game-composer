@@ -37,25 +37,26 @@ Side-by-side evidence: `desktop/docs/screenshots/redesign/v6-compare/studio-home
 
 Light is the primary grade (`:root`); dark is derived from the same roles
 (`[data-theme=dark]`, and `[data-theme=system]` under `prefers-color-scheme: dark`). Every grade
-defines the whole set in `desktop/src/styles/tokens.css`. Lime is the logo's lime (sampled
-`#b7e92a` → `#b8ec2c`) and is the only filled action colour.
+defines the whole set in `desktop/src/styles/tokens.css`. The three owner reference screens set
+the direction: cream ground, white rounded cards, one bright lime action colour (sampled from the
+logo's `#b7e92a`, tuned to `#c7f144`), and navy ink. Lime is the only filled action colour.
 
 | Role | Light | Dark | Use |
 | --- | --- | --- | --- |
-| `--ground` | `#f5f4ec` | `#15161a` | window and workspace |
-| `--rail` | `#f0efe5` | `#191a1f` | rail, table heads |
-| `--surface` | `#fcfbf6` | `#1e2025` | cards, panels |
-| `--raised` | `#ebeade` | `#282a31` | chips, tabs, hover |
-| `--line` | `#d9d8ca` | `#363941` | 1px borders, hairlines |
-| `--line-strong` | `#23251d` | `#0b0c0e` | primary-button border, rail accent |
-| `--ink` | `#1a1b16` | `#f1f2ea` | text |
-| `--muted` | `#595b51` | `#a9ad9f` | secondary text |
-| `--lime` | `#b8ec2c` | `#b8ec2c` | primary button, active rail pill, current stage, total count |
-| `--lime-line` | `#a4d936` | `#86b02a` | quick-start / tour / selected card borders |
-| `--lime-soft` | `#edf8cc` | `#28331a` | selected row, running pill, drop zone |
-| `--focus` | `#3f5600` | `#b8ec2c` | 2px focus ring |
+| `--ground` | `#f7f5ea` | `#12151b` | window and workspace |
+| `--rail` | `#fbfaf3` | `#171a21` | rail, table heads |
+| `--surface` | `#ffffff` | `#1e222b` | cards, panels |
+| `--raised` | `#eeede1` | `#282d37` | chips, tabs, hover |
+| `--line` | `#e1dfd1` | `#343a46` | 1px borders, hairlines |
+| `--line-strong` | `#1f2430` | `#0b0d11` | primary-button border |
+| `--ink` | `#1f2430` | `#f4f5ef` | text |
+| `--muted` | `#616874` | `#aab0bd` | secondary text |
+| `--lime` | `#c7f144` | `#c7f144` | primary button, active rail pill, current stage, total count |
+| `--lime-line` | `#a9d636` | `#9ac536` | quick-start / tour / selected card borders |
+| `--lime-soft` | `#f1f9d8` | `#293318` | selected row, running pill, drop zone |
+| `--focus` | `#3f5600` | `#c7f144` | 2px focus ring |
 | `--ok` / `--info` / `--warn` / `--danger` | `#2f6b12` / `#175f75` / `#855400` / `#b3261e` | `#a8e06a` / `#7fd1ea` / `#f4c867` / `#ff8a80` | running / starting / warning / error |
-| `--terminal-bg` / `--terminal-ink` | `#1d1b29` / `#eef0e6` | `#111017` / `#eef0e6` | manifests, logs, commands (dark in both grades) |
+| `--terminal-bg` / `--terminal-ink` | `#1f2430` / `#f1f4ec` | `#0f1218` / `#f1f4ec` | manifests, logs, commands (dark in both grades) |
 
 Measured WCAG ratios (v6): light ink/ground 15.70, muted/ground 6.26, muted/raised 5.71,
 on-lime/lime 12.43, focus/ground 7.49, ok/surface 6.27, info/surface 6.92, danger/danger-soft 5.58,
@@ -76,15 +77,16 @@ All faces are local `.woff2` under `desktop/src/assets/fonts/` with OFL texts an
 | `--ui` | Source Sans 3 400/500/600 | card text, buttons, form labels, body |
 
 Page title 44–66px (Studio) / 40–58px (other views); section label 17px caps with a 1px hairline
-filling the row; card title 16–18px; body 15px; mono meta 12–13px.
+filling the row; card title 16–18px; body 15px; mono meta 12–13px. Owner feedback 2026-11-28: the
+pixel faces stay — the reference screens guide layout, cards and colour, not the typeface.
 
 ## Layout and components
 
-- **Shell**: 200px rail (184px ≤1180px; bottom bar ≤700px) + 58px top bar + scrolling workspace,
+- **Shell**: 196px rail (184px ≤1180px; bottom bar ≤700px) + 56px top bar + scrolling workspace,
   content max 1180px.
-- **Rail**: logo cat on top; caps groups STUDIO (Studio, Worlds + live count badge) and FIND
-  (Discover, Library); Settings pinned at the bottom behind a hairline. Active item = lime pill,
-  dark text, 5px dark accent bar at the rail edge. Arrow/Home/End move focus.
+- **Rail**: logo cat on top; small caps groups STUDIO (Studio, Worlds + live count badge), FIND
+  (Discover, Library) and SETTINGS (pinned at the bottom). Active item = lime pill with navy text;
+  no edge bar. Arrow/Home/End move focus.
 - **Top bar**: `Kitty / <route>` breadcrumb (no cat mark; the rail mascot is the only cat in the chrome), the open project name as a muted crumb
   (hidden when none), and two outlined pills: Kiri (last listing result: unknown / ready · N /
   unavailable) and Python (version + interpreter source; activates a re-check).

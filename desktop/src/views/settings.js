@@ -11,6 +11,11 @@
   const PRODUCT_NAME = (PRODUCT && PRODUCT.PRODUCT_NAME) || '';
   const DEFAULTS = (SCHEMA && SCHEMA.defaults) || {};
   const groups = ['appearance', 'language', 'runtime', 'registry', 'library', 'sandboxes', 'controllers', 'menuBar', 'about'];
+  // Small monochrome rail-style glyphs for the settings sub-navigation.
+  const GROUP_ICONS = {
+    appearance: 'icon-heart', language: 'icon-globe', runtime: 'icon-gear', registry: 'icon-search',
+    library: 'icon-book', sandboxes: 'icon-cube', controllers: 'icon-play', menuBar: 'icon-gear', about: 'icon-heart',
+  };
   const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const idFor = name => `setting-${String(name).replace(/[^a-zA-Z0-9]+/g, '-')}`;
 
@@ -245,8 +250,10 @@
     const showReset = !['about', 'controllers'].includes(active);
     const sectionActions = active === 'about' ? actionButton(t, 'redetect-all', 'settings.recheckVersions', 'settings.recheckVersions') : '';
     return `<div class="settings-layout">
-  <nav class="settings-groups" aria-label="${escape(t('settings.groups'))}">${groups.map(g => `<button type="button" data-group="${g}" aria-current="${g===active?'page':'false'}">${escape(t(`settings.${g}`))}</button>`).join('')}</nav>
-  <section class="settings-section" aria-busy="${detecting ? 'true' : 'false'}"><h2>${escape(t(`settings.${active}`))}</h2><form data-settings>
+  <nav class="settings-groups" aria-label="${escape(t('settings.groups'))}">${groups.map(g => `<button type="button" data-group="${g}" aria-current="${g===active?'page':'false'}"><span class="icon ${GROUP_ICONS[g] || 'icon-gear'}" aria-hidden="true"></span>${escape(t(`settings.${g}`))}</button>`).join('')}</nav>
+  <section class="settings-section" data-group="${escape(active)}" aria-busy="${detecting ? 'true' : 'false'}"><h2>${escape(t(`settings.${active}`))}</h2>
+    <div class="settings-art" aria-hidden="true"><img src="../assets/brand/logo/kitty-peek.png" alt="" width="112" height="88" /><img class="settings-art-block" src="../assets/brand/pixel/grass-block.svg" alt="" width="96" height="72" /></div>
+    <form data-settings>
     ${sections[active] ? sections[active]() : ''}
     <div class="settings-actions">${showReset ? `<button type="reset" class="button small ghost" data-reset-group="${active}">${escape(t('settings.resetGroup'))}</button>` : ''}${sectionActions}<span role="status" data-save-status></span></div>
   </form></section>
