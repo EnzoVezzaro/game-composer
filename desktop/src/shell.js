@@ -122,8 +122,10 @@
       locale: settings?.language === 'es' ? 'es' : 'en',
       reducedMotion: Boolean(appearance.reducedMotion),
       density: appearance.density === 'compact' ? 'compact' : 'comfortable',
+      accent: ['lime', 'mint', 'blue', 'amber'].includes(appearance.accent) ? appearance.accent : 'lime',
     };
     doc.documentElement.dataset.theme = state.prefs.theme;
+    doc.documentElement.dataset.accent = state.prefs.accent;
     doc.documentElement.dataset.reducedMotion = String(state.prefs.reducedMotion);
     doc.documentElement.dataset.density = state.prefs.density;
     doc.documentElement.lang = state.prefs.locale;

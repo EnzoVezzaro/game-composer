@@ -5,7 +5,7 @@
   const RESTART_POLICIES = ['never', 'onLaunch', 'always']; // sandbox restart policy
   const defaults = Object.freeze({
     version: SETTINGS_VERSION,
-    appearance: Object.freeze({ theme: 'system', accent: 'blue', density: 'comfortable', reducedMotion: false }),
+    appearance: Object.freeze({ theme: 'system', accent: 'lime', density: 'comfortable', reducedMotion: false }),
     language: 'en',
     runtime: Object.freeze({ kiriPath: '', kiriVersion: '', socket: '', pythonPath: '', defaultCpus: 2, defaultMemory: '512MiB', portStart: 8080, portEnd: 8180 }),
     registry: Object.freeze({ url: '', pinnedVersion: '', cacheSizeMb: 512, offline: false }),
@@ -37,7 +37,9 @@
       if (!['light', 'dark', 'system'].includes(value.appearance.theme)) { errors.push('appearance.theme is invalid'); value.appearance.theme = 'system'; }
       if (!['comfortable', 'compact'].includes(value.appearance.density)) value.appearance.density = 'comfortable';
       value.appearance.reducedMotion = Boolean(value.appearance.reducedMotion);
-      if (typeof value.appearance.accent !== 'string') value.appearance.accent = 'blue';
+      // Accent palettes live in tokens.css; unknown values (including the old
+      // free-text default 'blue' from before the picker) fall back to lime.
+      if (!['lime', 'mint', 'blue', 'amber'].includes(value.appearance.accent)) value.appearance.accent = 'lime';
     }
     if (input.language !== undefined && !['en', 'es'].includes(input.language)) { errors.push('language is invalid'); value.language = 'en'; }
     if (input.sandboxes !== undefined && !RESTART_POLICIES.includes(value.sandboxes.restart)) value.sandboxes.restart = 'never';
