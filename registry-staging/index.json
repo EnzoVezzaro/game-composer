@@ -1007,6 +1007,453 @@
       "verified": true
     },
     {
+      "kind": "console",
+      "id": "ejs-sms-smsplus",
+      "version": "1.0.0",
+      "publisher": "Game Composer",
+      "name": "Sega Master System (EmulatorJS smsplus)",
+      "description": "smsplus for SMS in a Linux guest, served to the browser.",
+      "license": "GPL-2.0",
+      "licenseNote": "EmulatorJS is GPL-3.0; each libretro core is fetched from the pinned CDN at run time and is not re-hosted here.",
+      "platform": "sms",
+      "model": "Sega Master System",
+      "emulator": {
+        "name": "smsplus",
+        "version": "4.2.3",
+        "source": {
+          "url": "https://cdn.emulatorjs.org/4.2.3/data/loader.js",
+          "sha256": "69e0903bf1e2f62ced78895e7e511fa26e11316f7eb734925c35e919ba1287b2",
+          "maxBytes": 1048576
+        },
+        "license": "GPL-3.0",
+        "sourceUrl": "https://github.com/EmulatorJS/EmulatorJS"
+      },
+      "core": "segaMS",
+      "supportedControls": [
+        "1",
+        "2",
+        "a",
+        "b",
+        "back",
+        "circle",
+        "cross",
+        "dpad",
+        "l1",
+        "lb",
+        "r1",
+        "rb",
+        "select",
+        "square",
+        "start",
+        "triangle",
+        "x",
+        "y"
+      ],
+      "tags": [
+        "sms",
+        "emulatorjs",
+        "browser",
+        "segaMS"
+      ],
+      "icon": {
+        "path": "consoles/ejs-sms-smsplus/icon.svg",
+        "size": 363,
+        "sha256": "ff25f23722f9060e2f1eb66fbc583b15ce5252621e4caa002480f840d8df82fd"
+      },
+      "buildContext": "consoles/ejs-sms-smsplus/image",
+      "manifest": {
+        "environment": {
+          "os": "linux",
+          "distribution": "alpine",
+          "build": "./image",
+          "command": [
+            "/usr/bin/env"
+          ],
+          "args": [],
+          "workingDir": "/gamecomposer",
+          "env": {}
+        },
+        "emulator": {
+          "source": {
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/loader.js",
+            "sha256": "69e0903bf1e2f62ced78895e7e511fa26e11316f7eb734925c35e919ba1287b2",
+            "maxBytes": 1048576
+          },
+          "executable": "/usr/local/bin/python",
+          "args": [
+            "/opt/player/serve.py",
+            "{game}"
+          ]
+        },
+        "resources": {
+          "cpus": 1,
+          "memory": "512MiB"
+        },
+        "outputs": {
+          "video": "browser-local",
+          "audio": "browser-local",
+          "port": 8102
+        }
+      },
+      "files": [
+        {
+          "path": "consoles/ejs-sms-smsplus/icon.svg",
+          "size": 363,
+          "sha256": "ff25f23722f9060e2f1eb66fbc583b15ce5252621e4caa002480f840d8df82fd"
+        },
+        {
+          "path": "consoles/ejs-sms-smsplus/image/Dockerfile",
+          "size": 147,
+          "sha256": "ab952362f197a531f6bfd0d384796854347dbde9239e8b0e1f8ad353f94d7511"
+        },
+        {
+          "path": "consoles/ejs-sms-smsplus/image/serve.py",
+          "size": 1941,
+          "sha256": "15f9ade628d26d6f2e357911637accfcaf9001a04b2c020849fdecd9cb1103b0"
+        },
+        {
+          "path": "consoles/ejs-sms-smsplus/image/player.html",
+          "size": 2370,
+          "sha256": "e4fdef44514432cbeedbcc7ff365ed4b85892a343e409bb354f472dec06d9123"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "kind": "console",
+      "id": "ejs-ngp-mednafen",
+      "version": "1.0.0",
+      "publisher": "Game Composer",
+      "name": "Neo Geo Pocket (EmulatorJS Mednafen)",
+      "description": "Mednafen NGP for NGP in a Linux guest, served to the browser.",
+      "license": "GPL-2.0",
+      "licenseNote": "EmulatorJS is GPL-3.0; each libretro core is fetched from the pinned CDN at run time and is not re-hosted here.",
+      "platform": "ngp",
+      "model": "Neo Geo Pocket",
+      "emulator": {
+        "name": "Mednafen NGP",
+        "version": "4.2.3",
+        "source": {
+          "url": "https://cdn.emulatorjs.org/4.2.3/data/loader.js",
+          "sha256": "69e0903bf1e2f62ced78895e7e511fa26e11316f7eb734925c35e919ba1287b2",
+          "maxBytes": 1048576
+        },
+        "license": "GPL-3.0",
+        "sourceUrl": "https://github.com/EmulatorJS/EmulatorJS"
+      },
+      "core": "ngp",
+      "supportedControls": [
+        "a",
+        "b",
+        "back",
+        "circle",
+        "cross",
+        "dpad",
+        "l1",
+        "lb",
+        "option",
+        "r1",
+        "rb",
+        "select",
+        "square",
+        "start",
+        "triangle",
+        "x",
+        "y"
+      ],
+      "tags": [
+        "ngp",
+        "emulatorjs",
+        "browser",
+        "ngp"
+      ],
+      "icon": {
+        "path": "consoles/ejs-ngp-mednafen/icon.svg",
+        "size": 360,
+        "sha256": "ff23ac422f424d6b3583d36dccb8afefc40602153f50c759776401da68ccc3af"
+      },
+      "buildContext": "consoles/ejs-ngp-mednafen/image",
+      "manifest": {
+        "environment": {
+          "os": "linux",
+          "distribution": "alpine",
+          "build": "./image",
+          "command": [
+            "/usr/bin/env"
+          ],
+          "args": [],
+          "workingDir": "/gamecomposer",
+          "env": {}
+        },
+        "emulator": {
+          "source": {
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/loader.js",
+            "sha256": "69e0903bf1e2f62ced78895e7e511fa26e11316f7eb734925c35e919ba1287b2",
+            "maxBytes": 1048576
+          },
+          "executable": "/usr/local/bin/python",
+          "args": [
+            "/opt/player/serve.py",
+            "{game}"
+          ]
+        },
+        "resources": {
+          "cpus": 1,
+          "memory": "512MiB"
+        },
+        "outputs": {
+          "video": "browser-local",
+          "audio": "browser-local",
+          "port": 8106
+        }
+      },
+      "files": [
+        {
+          "path": "consoles/ejs-ngp-mednafen/icon.svg",
+          "size": 360,
+          "sha256": "ff23ac422f424d6b3583d36dccb8afefc40602153f50c759776401da68ccc3af"
+        },
+        {
+          "path": "consoles/ejs-ngp-mednafen/image/Dockerfile",
+          "size": 147,
+          "sha256": "ab952362f197a531f6bfd0d384796854347dbde9239e8b0e1f8ad353f94d7511"
+        },
+        {
+          "path": "consoles/ejs-ngp-mednafen/image/serve.py",
+          "size": 1941,
+          "sha256": "15f9ade628d26d6f2e357911637accfcaf9001a04b2c020849fdecd9cb1103b0"
+        },
+        {
+          "path": "consoles/ejs-ngp-mednafen/image/player.html",
+          "size": 2352,
+          "sha256": "a8cdde2a02523f30a770f2e63054f39a15be682116211fc43bec994a6238bab4"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "kind": "console",
+      "id": "ejs-ws-mednafen",
+      "version": "1.0.0",
+      "publisher": "Game Composer",
+      "name": "WonderSwan (EmulatorJS Mednafen)",
+      "description": "Mednafen WonderSwan for WS in a Linux guest, served to the browser.",
+      "license": "GPL-2.0",
+      "licenseNote": "EmulatorJS is GPL-3.0; each libretro core is fetched from the pinned CDN at run time and is not re-hosted here.",
+      "platform": "ws",
+      "model": "WonderSwan",
+      "emulator": {
+        "name": "Mednafen WonderSwan",
+        "version": "4.2.3",
+        "source": {
+          "url": "https://cdn.emulatorjs.org/4.2.3/data/loader.js",
+          "sha256": "69e0903bf1e2f62ced78895e7e511fa26e11316f7eb734925c35e919ba1287b2",
+          "maxBytes": 1048576
+        },
+        "license": "GPL-3.0",
+        "sourceUrl": "https://github.com/EmulatorJS/EmulatorJS"
+      },
+      "core": "ws",
+      "supportedControls": [
+        "a",
+        "b",
+        "back",
+        "circle",
+        "cross",
+        "dpad",
+        "l1",
+        "lb",
+        "r1",
+        "rb",
+        "select",
+        "square",
+        "start",
+        "triangle",
+        "x",
+        "y"
+      ],
+      "tags": [
+        "ws",
+        "emulatorjs",
+        "browser",
+        "ws"
+      ],
+      "icon": {
+        "path": "consoles/ejs-ws-mednafen/icon.svg",
+        "size": 355,
+        "sha256": "9eafb8764c86a6f71c8f5e2bf067f1b7064bb930cc44aa45232e5fc3bd64e1c6"
+      },
+      "buildContext": "consoles/ejs-ws-mednafen/image",
+      "manifest": {
+        "environment": {
+          "os": "linux",
+          "distribution": "alpine",
+          "build": "./image",
+          "command": [
+            "/usr/bin/env"
+          ],
+          "args": [],
+          "workingDir": "/gamecomposer",
+          "env": {}
+        },
+        "emulator": {
+          "source": {
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/loader.js",
+            "sha256": "69e0903bf1e2f62ced78895e7e511fa26e11316f7eb734925c35e919ba1287b2",
+            "maxBytes": 1048576
+          },
+          "executable": "/usr/local/bin/python",
+          "args": [
+            "/opt/player/serve.py",
+            "{game}"
+          ]
+        },
+        "resources": {
+          "cpus": 1,
+          "memory": "512MiB"
+        },
+        "outputs": {
+          "video": "browser-local",
+          "audio": "browser-local",
+          "port": 8107
+        }
+      },
+      "files": [
+        {
+          "path": "consoles/ejs-ws-mednafen/icon.svg",
+          "size": 355,
+          "sha256": "9eafb8764c86a6f71c8f5e2bf067f1b7064bb930cc44aa45232e5fc3bd64e1c6"
+        },
+        {
+          "path": "consoles/ejs-ws-mednafen/image/Dockerfile",
+          "size": 147,
+          "sha256": "ab952362f197a531f6bfd0d384796854347dbde9239e8b0e1f8ad353f94d7511"
+        },
+        {
+          "path": "consoles/ejs-ws-mednafen/image/serve.py",
+          "size": 1941,
+          "sha256": "15f9ade628d26d6f2e357911637accfcaf9001a04b2c020849fdecd9cb1103b0"
+        },
+        {
+          "path": "consoles/ejs-ws-mednafen/image/player.html",
+          "size": 2334,
+          "sha256": "4f4b17b89068b3a1c5930f2af3a203f3fc25efe2d23b9c13bfe118d953bbbc64"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "kind": "console",
+      "id": "ejs-vb-beetle",
+      "version": "1.0.0",
+      "publisher": "Game Composer",
+      "name": "Virtual Boy (EmulatorJS Beetle VB)",
+      "description": "Beetle VB for VB in a Linux guest, served to the browser.",
+      "license": "GPL-2.0",
+      "licenseNote": "EmulatorJS is GPL-3.0; each libretro core is fetched from the pinned CDN at run time and is not re-hosted here.",
+      "platform": "vb",
+      "model": "Virtual Boy",
+      "emulator": {
+        "name": "Beetle VB",
+        "version": "4.2.3",
+        "source": {
+          "url": "https://cdn.emulatorjs.org/4.2.3/data/loader.js",
+          "sha256": "69e0903bf1e2f62ced78895e7e511fa26e11316f7eb734925c35e919ba1287b2",
+          "maxBytes": 1048576
+        },
+        "license": "GPL-3.0",
+        "sourceUrl": "https://github.com/EmulatorJS/EmulatorJS"
+      },
+      "core": "vb",
+      "supportedControls": [
+        "a",
+        "b",
+        "back",
+        "circle",
+        "cross",
+        "dpad",
+        "l1",
+        "lb",
+        "r1",
+        "rb",
+        "select",
+        "square",
+        "start",
+        "triangle",
+        "x",
+        "y"
+      ],
+      "tags": [
+        "vb",
+        "emulatorjs",
+        "browser",
+        "vb"
+      ],
+      "icon": {
+        "path": "consoles/ejs-vb-beetle/icon.svg",
+        "size": 357,
+        "sha256": "73f6d216270623fe65890f092ebdddcf9866f7340a2c3be641eabc5ff31e286f"
+      },
+      "buildContext": "consoles/ejs-vb-beetle/image",
+      "manifest": {
+        "environment": {
+          "os": "linux",
+          "distribution": "alpine",
+          "build": "./image",
+          "command": [
+            "/usr/bin/env"
+          ],
+          "args": [],
+          "workingDir": "/gamecomposer",
+          "env": {}
+        },
+        "emulator": {
+          "source": {
+            "url": "https://cdn.emulatorjs.org/4.2.3/data/loader.js",
+            "sha256": "69e0903bf1e2f62ced78895e7e511fa26e11316f7eb734925c35e919ba1287b2",
+            "maxBytes": 1048576
+          },
+          "executable": "/usr/local/bin/python",
+          "args": [
+            "/opt/player/serve.py",
+            "{game}"
+          ]
+        },
+        "resources": {
+          "cpus": 1,
+          "memory": "512MiB"
+        },
+        "outputs": {
+          "video": "browser-local",
+          "audio": "browser-local",
+          "port": 8108
+        }
+      },
+      "files": [
+        {
+          "path": "consoles/ejs-vb-beetle/icon.svg",
+          "size": 357,
+          "sha256": "73f6d216270623fe65890f092ebdddcf9866f7340a2c3be641eabc5ff31e286f"
+        },
+        {
+          "path": "consoles/ejs-vb-beetle/image/Dockerfile",
+          "size": 147,
+          "sha256": "ab952362f197a531f6bfd0d384796854347dbde9239e8b0e1f8ad353f94d7511"
+        },
+        {
+          "path": "consoles/ejs-vb-beetle/image/serve.py",
+          "size": 1941,
+          "sha256": "15f9ade628d26d6f2e357911637accfcaf9001a04b2c020849fdecd9cb1103b0"
+        },
+        {
+          "path": "consoles/ejs-vb-beetle/image/player.html",
+          "size": 2342,
+          "sha256": "d26cc1f7c884b8ea5d29ca6e10311185f9e098d167df9a2815233c5f849c4991"
+        }
+      ],
+      "verified": true
+    },
+    {
       "id": "gb-pad",
       "kind": "controller",
       "name": "Game Boy pad",
@@ -1258,145 +1705,6 @@
       "verified": true
     },
     {
-      "id": "gg-pad",
-      "kind": "controller",
-      "name": "Game Gear pad",
-      "version": "1.0.0",
-      "license": "MIT",
-      "description": "Game Gear pad input profile for Game Composer browser players.",
-      "tags": [
-        "gg",
-        "gamepad"
-      ],
-      "gamepads": 1,
-      "buttons": [
-        "1",
-        "2",
-        "start",
-        "dpad"
-      ],
-      "defaultMapping": {
-        "gg": {
-          "1": "south",
-          "2": "east",
-          "start": "start",
-          "dpad": "dpad"
-        }
-      },
-      "keyboardFallback": {
-        "1": "X",
-        "2": "Z",
-        "start": "Enter",
-        "dpad": "Arrow keys"
-      },
-      "targets": [
-        "south",
-        "east",
-        "west",
-        "north",
-        "start",
-        "back",
-        "dpad",
-        "lb",
-        "rb"
-      ],
-      "files": [
-        {
-          "path": "controllers/gg-pad/layout.svg",
-          "size": 854,
-          "sha256": "842be2ed05982cf112af83f0785dbf36a11cd389d14d084eda1f2696e707fb9e"
-        }
-      ],
-      "layout": {
-        "path": "controllers/gg-pad/layout.svg",
-        "size": 854,
-        "sha256": "842be2ed05982cf112af83f0785dbf36a11cd389d14d084eda1f2696e707fb9e"
-      },
-      "verified": true
-    },
-    {
-      "id": "md-pad",
-      "kind": "controller",
-      "name": "Mega Drive six-button pad",
-      "version": "1.0.0",
-      "license": "MIT",
-      "description": "Mega Drive six-button pad input profile for Game Composer browser players.",
-      "tags": [
-        "genesis",
-        "megadrive",
-        "gamepad",
-        "six-button"
-      ],
-      "gamepads": 1,
-      "buttons": [
-        "a",
-        "b",
-        "c",
-        "x",
-        "y",
-        "z",
-        "start",
-        "mode",
-        "dpad"
-      ],
-      "defaultMapping": {
-        "md": {
-          "a": "south",
-          "b": "east",
-          "c": "west",
-          "x": "north",
-          "y": "lb",
-          "z": "rb",
-          "start": "start",
-          "dpad": "dpad"
-        },
-        "sega32x": {
-          "a": "south",
-          "b": "east",
-          "c": "west",
-          "x": "north",
-          "y": "lb",
-          "z": "rb",
-          "start": "start",
-          "dpad": "dpad"
-        }
-      },
-      "keyboardFallback": {
-        "a": "X",
-        "b": "Z",
-        "c": "A",
-        "x": "S",
-        "y": "Q",
-        "z": "W",
-        "start": "Enter",
-        "dpad": "Arrow keys"
-      },
-      "targets": [
-        "south",
-        "east",
-        "west",
-        "north",
-        "start",
-        "back",
-        "dpad",
-        "lb",
-        "rb"
-      ],
-      "files": [
-        {
-          "path": "controllers/md-pad/layout.svg",
-          "size": 1627,
-          "sha256": "73fcf2aab22dcfa591c59ecde28e5cb8434a91a92dff9543c0f79ae47ddc3e81"
-        }
-      ],
-      "layout": {
-        "path": "controllers/md-pad/layout.svg",
-        "size": 1627,
-        "sha256": "73fcf2aab22dcfa591c59ecde28e5cb8434a91a92dff9543c0f79ae47ddc3e81"
-      },
-      "verified": true
-    },
-    {
       "id": "a2600-pad",
       "kind": "controller",
       "name": "Atari 2600 joystick",
@@ -1451,184 +1759,6 @@
         "path": "controllers/a2600-pad/layout.svg",
         "size": 1019,
         "sha256": "892271993e67ace90754524c3b66073dfd83487dd5dd7b80dd052797f894c992"
-      },
-      "verified": true
-    },
-    {
-      "id": "a5200-pad",
-      "kind": "controller",
-      "name": "Atari 5200 controller",
-      "version": "1.0.0",
-      "license": "MIT",
-      "description": "Atari 5200 controller input profile for Game Composer browser players.",
-      "tags": [
-        "atari5200",
-        "gamepad"
-      ],
-      "gamepads": 1,
-      "buttons": [
-        "fire",
-        "start",
-        "reset",
-        "dpad"
-      ],
-      "defaultMapping": {
-        "a5200": {
-          "fire": "south",
-          "start": "start",
-          "reset": "back",
-          "dpad": "dpad"
-        }
-      },
-      "keyboardFallback": {
-        "fire": "X",
-        "start": "Enter",
-        "reset": "Shift",
-        "dpad": "Arrow keys"
-      },
-      "targets": [
-        "south",
-        "east",
-        "west",
-        "north",
-        "start",
-        "back",
-        "dpad",
-        "lb",
-        "rb"
-      ],
-      "files": [
-        {
-          "path": "controllers/a5200-pad/layout.svg",
-          "size": 866,
-          "sha256": "a5aa4767a39f86b3d1a904975ed4cc1dcbaf6eaed8208d8665b7996cc8be91a4"
-        }
-      ],
-      "layout": {
-        "path": "controllers/a5200-pad/layout.svg",
-        "size": 866,
-        "sha256": "a5aa4767a39f86b3d1a904975ed4cc1dcbaf6eaed8208d8665b7996cc8be91a4"
-      },
-      "verified": true
-    },
-    {
-      "id": "a7800-pad",
-      "kind": "controller",
-      "name": "Atari 7800 joystick",
-      "version": "1.0.0",
-      "license": "MIT",
-      "description": "Atari 7800 joystick input profile for Game Composer browser players.",
-      "tags": [
-        "atari7800",
-        "joystick"
-      ],
-      "gamepads": 1,
-      "buttons": [
-        "fire1",
-        "fire2",
-        "start",
-        "pause",
-        "dpad"
-      ],
-      "defaultMapping": {
-        "a7800": {
-          "fire1": "south",
-          "fire2": "east",
-          "start": "start",
-          "pause": "back",
-          "dpad": "dpad"
-        }
-      },
-      "keyboardFallback": {
-        "fire1": "X",
-        "fire2": "Z",
-        "start": "Enter",
-        "pause": "Shift",
-        "dpad": "Arrow keys"
-      },
-      "targets": [
-        "south",
-        "east",
-        "west",
-        "north",
-        "start",
-        "back",
-        "dpad",
-        "lb",
-        "rb"
-      ],
-      "files": [
-        {
-          "path": "controllers/a7800-pad/layout.svg",
-          "size": 1019,
-          "sha256": "73e17771b287df8922941381593a1a90cf9c206c1a574a7243b17668c04b1a60"
-        }
-      ],
-      "layout": {
-        "path": "controllers/a7800-pad/layout.svg",
-        "size": 1019,
-        "sha256": "73e17771b287df8922941381593a1a90cf9c206c1a574a7243b17668c04b1a60"
-      },
-      "verified": true
-    },
-    {
-      "id": "pce-pad",
-      "kind": "controller",
-      "name": "PC Engine pad",
-      "version": "1.0.0",
-      "license": "MIT",
-      "description": "PC Engine pad input profile for Game Composer browser players.",
-      "tags": [
-        "pce",
-        "turbografx",
-        "gamepad"
-      ],
-      "gamepads": 1,
-      "buttons": [
-        "i",
-        "ii",
-        "run",
-        "select",
-        "dpad"
-      ],
-      "defaultMapping": {
-        "pce": {
-          "i": "south",
-          "ii": "east",
-          "run": "start",
-          "select": "back",
-          "dpad": "dpad"
-        }
-      },
-      "keyboardFallback": {
-        "i": "X",
-        "ii": "Z",
-        "run": "Enter",
-        "select": "Shift",
-        "dpad": "Arrow keys"
-      },
-      "targets": [
-        "south",
-        "east",
-        "west",
-        "north",
-        "start",
-        "back",
-        "dpad",
-        "lb",
-        "rb"
-      ],
-      "files": [
-        {
-          "path": "controllers/pce-pad/layout.svg",
-          "size": 1010,
-          "sha256": "c70560578d0f700c0c0baa618b0b2b62900ae7be48094461393c5c9d24e22d23"
-        }
-      ],
-      "layout": {
-        "path": "controllers/pce-pad/layout.svg",
-        "size": 1010,
-        "sha256": "c70560578d0f700c0c0baa618b0b2b62900ae7be48094461393c5c9d24e22d23"
       },
       "verified": true
     },
@@ -3738,6 +3868,150 @@
         }
       ],
       "size": 4096,
+      "verified": true
+    },
+    {
+      "kind": "game",
+      "id": "robozzle-sms",
+      "version": "1.0.0",
+      "publisher": "Haroldo de Oliveira Pinheiro",
+      "name": "RoboZZle SMS",
+      "description": "RoboZZle SMS for SMS — MIT. Canonical pinned upstream release.",
+      "platform": "sms",
+      "consoles": [
+        "ejs-sms-smsplus"
+      ],
+      "license": "MIT",
+      "licenseFile": "licenses/robozzle-sms-MIT.txt",
+      "sourceUrl": "https://github.com/haroldo-ok/robozzle-sms",
+      "tags": [
+        "sms",
+        "homebrew",
+        "open-license"
+      ],
+      "rom": {
+        "fileName": "robozzle.sms",
+        "bundled": false,
+        "url": "https://raw.githubusercontent.com/haroldo-ok/robozzle-sms/0233ad7c22fa10003deb86108d763b97262a8f33/robozzle.sms",
+        "sha256": "c6ce30e7f0aaec6e2fdc951734c50778dd8b265522fd3ffdc6b8178177a2ce5d",
+        "size": 1048576
+      },
+      "files": [
+        {
+          "path": "licenses/robozzle-sms-MIT.txt",
+          "size": 1115,
+          "sha256": "467defcb8608c235a46aee857b661ee9eee4d08306fa66de5762d616f902a899"
+        }
+      ],
+      "size": 1048576,
+      "verified": true
+    },
+    {
+      "kind": "game",
+      "id": "fast-and-fourier-ngp",
+      "version": "1.0.0",
+      "publisher": "ps5-payload-dev/websrv homebrew bundle",
+      "name": "Fast And Fourier",
+      "description": "Fast And Fourier for NGP — GPL-3.0-or-later (ps5-payload-dev/websrv repository license). Homebrew ROM shipped in the GPLv3+ ps5-payload-dev/websrv repository.",
+      "platform": "ngp",
+      "consoles": [
+        "ejs-ngp-mednafen"
+      ],
+      "license": "GPL-3.0-or-later (ps5-payload-dev/websrv repository license)",
+      "licenseFile": "licenses/fast-and-fourier-ngp-GPL-3.0.txt",
+      "sourceUrl": "https://github.com/ps5-payload-dev/websrv",
+      "tags": [
+        "ngp",
+        "homebrew",
+        "gpl-3.0"
+      ],
+      "rom": {
+        "fileName": "fast-and-fourier.ngp",
+        "bundled": false,
+        "url": "https://raw.githubusercontent.com/ps5-payload-dev/websrv/7748df9d2a43822a5ebfda149f43d4f2696d640b/homebrew/Mednafen/roms/Fast%20And%20Fourier.ngp",
+        "sha256": "12f983e9f688357e71060d781cf59da02733f7d1e08f3503906bf3a4a46ee46a",
+        "size": 106496
+      },
+      "files": [
+        {
+          "path": "licenses/fast-and-fourier-ngp-GPL-3.0.txt",
+          "size": 35179,
+          "sha256": "f1cfe45077e80aeac0e269976af550b31f4c79d3bf7e5d1fe772f8ddbb555303"
+        }
+      ],
+      "size": 106496,
+      "verified": true
+    },
+    {
+      "kind": "game",
+      "id": "ihmesorsa-ws",
+      "version": "1.0.0",
+      "publisher": "ps5-payload-dev/websrv homebrew bundle",
+      "name": "Ihmesorsa",
+      "description": "Ihmesorsa for WS — GPL-3.0-or-later (ps5-payload-dev/websrv repository license). Homebrew ROM shipped in the GPLv3+ ps5-payload-dev/websrv repository.",
+      "platform": "ws",
+      "consoles": [
+        "ejs-ws-mednafen"
+      ],
+      "license": "GPL-3.0-or-later (ps5-payload-dev/websrv repository license)",
+      "licenseFile": "licenses/ihmesorsa-ws-GPL-3.0.txt",
+      "sourceUrl": "https://github.com/ps5-payload-dev/websrv",
+      "tags": [
+        "ws",
+        "homebrew",
+        "gpl-3.0"
+      ],
+      "rom": {
+        "fileName": "Ihmesorsa.ws",
+        "bundled": false,
+        "url": "https://raw.githubusercontent.com/ps5-payload-dev/websrv/7748df9d2a43822a5ebfda149f43d4f2696d640b/homebrew/Mednafen/roms/Ihmesorsa.ws",
+        "sha256": "a068b9506ccb646acd0bbf99d97d63a112b385acee72ebaeccd9915e1888a7f6",
+        "size": 524288
+      },
+      "files": [
+        {
+          "path": "licenses/ihmesorsa-ws-GPL-3.0.txt",
+          "size": 35179,
+          "sha256": "f1cfe45077e80aeac0e269976af550b31f4c79d3bf7e5d1fe772f8ddbb555303"
+        }
+      ],
+      "size": 524288,
+      "verified": true
+    },
+    {
+      "kind": "game",
+      "id": "hover-vb",
+      "version": "1.0.0",
+      "publisher": "ps5-payload-dev/websrv homebrew bundle",
+      "name": "Hover Demo",
+      "description": "Hover Demo for VB — GPL-3.0-or-later (ps5-payload-dev/websrv repository license). Homebrew ROM shipped in the GPLv3+ ps5-payload-dev/websrv repository.",
+      "platform": "vb",
+      "consoles": [
+        "ejs-vb-beetle"
+      ],
+      "license": "GPL-3.0-or-later (ps5-payload-dev/websrv repository license)",
+      "licenseFile": "licenses/hover-vb-GPL-3.0.txt",
+      "sourceUrl": "https://github.com/ps5-payload-dev/websrv",
+      "tags": [
+        "vb",
+        "homebrew",
+        "gpl-3.0"
+      ],
+      "rom": {
+        "fileName": "Hover.vb",
+        "bundled": false,
+        "url": "https://raw.githubusercontent.com/ps5-payload-dev/websrv/7748df9d2a43822a5ebfda149f43d4f2696d640b/homebrew/Mednafen/roms/Hover.vb",
+        "sha256": "60c02282f65caa7e0dec750c839fdf3da3ade545227138572795660f90319bcf",
+        "size": 2097152
+      },
+      "files": [
+        {
+          "path": "licenses/hover-vb-GPL-3.0.txt",
+          "size": 35179,
+          "sha256": "f1cfe45077e80aeac0e269976af550b31f4c79d3bf7e5d1fe772f8ddbb555303"
+        }
+      ],
+      "size": 2097152,
       "verified": true
     }
   ]

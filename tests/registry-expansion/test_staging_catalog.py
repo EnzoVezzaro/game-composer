@@ -43,9 +43,9 @@ BY_KIND = {kind: [e for e in INDEX["entries"] if e["kind"] == kind]
 def test_index_is_valid_registry_format():
     assert validate_index(INDEX) is INDEX
     assert INDEX["schemaVersion"] == 1
-    assert len(BY_KIND["console"]) == 9
+    assert len(BY_KIND["console"]) == 13
     assert len(BY_KIND["game"]) >= 30
-    assert len(BY_KIND["controller"]) >= 15
+    assert len(BY_KIND["controller"]) >= 11
     ids = [(e["kind"], e["id"]) for e in INDEX["entries"]]
     assert len(ids) == len(set(ids))
 
@@ -176,6 +176,22 @@ def test_installer_is_additive_through_library_api(tmp_path, monkeypatch):
     again = catalog_seed.install_expansion(library, registry, fetcher=lambda url: rom)
     assert len(again["games"]) == 1
     assert library.load()["games"][0]["id"] == installed["games"][0]["id"]
+
+
+def test_system_pad_evidence_must_use_its_own_platform(tmp_path):
+    from gamecomposer.catalog_seed import expansion_specs
+    from e2e import write_report
+
+    evidence = tmp_path / "evidence"
+    evidence.mkdir()
+    good = {"status": "PASS", "platform": "sms", "consoleId": "ejs-sms-smsplus",
+            "controllerId": "sms-pad", "game": {"id": "robozzle-sms", "name": "RoboZZle SMS"}}
+    wrong = {"status": "PASS", "platform": "gb", "consoleId": "ejs-gb-gambatte",
+             "controllerId": "sms-pad", "game": {"id": "flooder", "name": "Flooder"}}
+    write_report([wrong, good], evidence, expansion_specs())
+    result = json.loads((evidence / "controller-sms-pad.json").read_text())
+    assert result["consoleId"] == "ejs-sms-smsplus"
+    assert result["game"]["id"] == "robozzle-sms"
 
 
 def test_preview_lists_new_entries(tmp_path):

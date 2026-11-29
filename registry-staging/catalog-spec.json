@@ -127,6 +127,62 @@
       "port": 8101,
       "license": "GPL-2.0",
       "licenseNote": "EmulatorJS is GPL-3.0; each libretro core is fetched from the pinned CDN at run time and is not re-hosted here."
+    },
+    {
+      "id": "ejs-sms-smsplus",
+      "kind": "console",
+      "name": "Sega Master System (EmulatorJS smsplus)",
+      "platform": "sms",
+      "model": "Sega Master System",
+      "core": "segaMS",
+      "emulatorName": "smsplus",
+      "emulatorLicense": "GPL-2.0",
+      "version": "1.0.0",
+      "port": 8102,
+      "license": "GPL-2.0",
+      "licenseNote": "EmulatorJS is GPL-3.0; each libretro core is fetched from the pinned CDN at run time and is not re-hosted here."
+    },
+    {
+      "id": "ejs-ngp-mednafen",
+      "kind": "console",
+      "name": "Neo Geo Pocket (EmulatorJS Mednafen)",
+      "platform": "ngp",
+      "model": "Neo Geo Pocket",
+      "core": "ngp",
+      "emulatorName": "Mednafen NGP",
+      "emulatorLicense": "GPL-2.0",
+      "version": "1.0.0",
+      "port": 8106,
+      "license": "GPL-2.0",
+      "licenseNote": "EmulatorJS is GPL-3.0; each libretro core is fetched from the pinned CDN at run time and is not re-hosted here."
+    },
+    {
+      "id": "ejs-ws-mednafen",
+      "kind": "console",
+      "name": "WonderSwan (EmulatorJS Mednafen)",
+      "platform": "ws",
+      "model": "WonderSwan",
+      "core": "ws",
+      "emulatorName": "Mednafen WonderSwan",
+      "emulatorLicense": "GPL-2.0",
+      "version": "1.0.0",
+      "port": 8107,
+      "license": "GPL-2.0",
+      "licenseNote": "EmulatorJS is GPL-3.0; each libretro core is fetched from the pinned CDN at run time and is not re-hosted here."
+    },
+    {
+      "id": "ejs-vb-beetle",
+      "kind": "console",
+      "name": "Virtual Boy (EmulatorJS Beetle VB)",
+      "platform": "vb",
+      "model": "Virtual Boy",
+      "core": "vb",
+      "emulatorName": "Beetle VB",
+      "emulatorLicense": "GPL-2.0",
+      "version": "1.0.0",
+      "port": 8108,
+      "license": "GPL-2.0",
+      "licenseNote": "EmulatorJS is GPL-3.0; each libretro core is fetched from the pinned CDN at run time and is not re-hosted here."
     }
   ],
   "controllers": [
@@ -334,121 +390,6 @@
       "files": []
     },
     {
-      "id": "gg-pad",
-      "kind": "controller",
-      "name": "Game Gear pad",
-      "version": "1.0.0",
-      "license": "MIT",
-      "description": "Game Gear pad input profile for Game Composer browser players.",
-      "tags": [
-        "gg",
-        "gamepad"
-      ],
-      "gamepads": 1,
-      "buttons": [
-        "1",
-        "2",
-        "start",
-        "dpad"
-      ],
-      "defaultMapping": {
-        "gg": {
-          "1": "south",
-          "2": "east",
-          "start": "start",
-          "dpad": "dpad"
-        }
-      },
-      "keyboardFallback": {
-        "1": "X",
-        "2": "Z",
-        "start": "Enter",
-        "dpad": "Arrow keys"
-      },
-      "targets": [
-        "south",
-        "east",
-        "west",
-        "north",
-        "start",
-        "back",
-        "dpad",
-        "lb",
-        "rb"
-      ],
-      "files": []
-    },
-    {
-      "id": "md-pad",
-      "kind": "controller",
-      "name": "Mega Drive six-button pad",
-      "version": "1.0.0",
-      "license": "MIT",
-      "description": "Mega Drive six-button pad input profile for Game Composer browser players.",
-      "tags": [
-        "genesis",
-        "megadrive",
-        "gamepad",
-        "six-button"
-      ],
-      "gamepads": 1,
-      "buttons": [
-        "a",
-        "b",
-        "c",
-        "x",
-        "y",
-        "z",
-        "start",
-        "mode",
-        "dpad"
-      ],
-      "defaultMapping": {
-        "md": {
-          "a": "south",
-          "b": "east",
-          "c": "west",
-          "x": "north",
-          "y": "lb",
-          "z": "rb",
-          "start": "start",
-          "dpad": "dpad"
-        },
-        "sega32x": {
-          "a": "south",
-          "b": "east",
-          "c": "west",
-          "x": "north",
-          "y": "lb",
-          "z": "rb",
-          "start": "start",
-          "dpad": "dpad"
-        }
-      },
-      "keyboardFallback": {
-        "a": "X",
-        "b": "Z",
-        "c": "A",
-        "x": "S",
-        "y": "Q",
-        "z": "W",
-        "start": "Enter",
-        "dpad": "Arrow keys"
-      },
-      "targets": [
-        "south",
-        "east",
-        "west",
-        "north",
-        "start",
-        "back",
-        "dpad",
-        "lb",
-        "rb"
-      ],
-      "files": []
-    },
-    {
       "id": "a2600-pad",
       "kind": "controller",
       "name": "Atari 2600 joystick",
@@ -478,148 +419,6 @@
       "keyboardFallback": {
         "fire": "X",
         "reset": "Enter",
-        "select": "Shift",
-        "dpad": "Arrow keys"
-      },
-      "targets": [
-        "south",
-        "east",
-        "west",
-        "north",
-        "start",
-        "back",
-        "dpad",
-        "lb",
-        "rb"
-      ],
-      "files": []
-    },
-    {
-      "id": "a5200-pad",
-      "kind": "controller",
-      "name": "Atari 5200 controller",
-      "version": "1.0.0",
-      "license": "MIT",
-      "description": "Atari 5200 controller input profile for Game Composer browser players.",
-      "tags": [
-        "atari5200",
-        "gamepad"
-      ],
-      "gamepads": 1,
-      "buttons": [
-        "fire",
-        "start",
-        "reset",
-        "dpad"
-      ],
-      "defaultMapping": {
-        "a5200": {
-          "fire": "south",
-          "start": "start",
-          "reset": "back",
-          "dpad": "dpad"
-        }
-      },
-      "keyboardFallback": {
-        "fire": "X",
-        "start": "Enter",
-        "reset": "Shift",
-        "dpad": "Arrow keys"
-      },
-      "targets": [
-        "south",
-        "east",
-        "west",
-        "north",
-        "start",
-        "back",
-        "dpad",
-        "lb",
-        "rb"
-      ],
-      "files": []
-    },
-    {
-      "id": "a7800-pad",
-      "kind": "controller",
-      "name": "Atari 7800 joystick",
-      "version": "1.0.0",
-      "license": "MIT",
-      "description": "Atari 7800 joystick input profile for Game Composer browser players.",
-      "tags": [
-        "atari7800",
-        "joystick"
-      ],
-      "gamepads": 1,
-      "buttons": [
-        "fire1",
-        "fire2",
-        "start",
-        "pause",
-        "dpad"
-      ],
-      "defaultMapping": {
-        "a7800": {
-          "fire1": "south",
-          "fire2": "east",
-          "start": "start",
-          "pause": "back",
-          "dpad": "dpad"
-        }
-      },
-      "keyboardFallback": {
-        "fire1": "X",
-        "fire2": "Z",
-        "start": "Enter",
-        "pause": "Shift",
-        "dpad": "Arrow keys"
-      },
-      "targets": [
-        "south",
-        "east",
-        "west",
-        "north",
-        "start",
-        "back",
-        "dpad",
-        "lb",
-        "rb"
-      ],
-      "files": []
-    },
-    {
-      "id": "pce-pad",
-      "kind": "controller",
-      "name": "PC Engine pad",
-      "version": "1.0.0",
-      "license": "MIT",
-      "description": "PC Engine pad input profile for Game Composer browser players.",
-      "tags": [
-        "pce",
-        "turbografx",
-        "gamepad"
-      ],
-      "gamepads": 1,
-      "buttons": [
-        "i",
-        "ii",
-        "run",
-        "select",
-        "dpad"
-      ],
-      "defaultMapping": {
-        "pce": {
-          "i": "south",
-          "ii": "east",
-          "run": "start",
-          "select": "back",
-          "dpad": "dpad"
-        }
-      },
-      "keyboardFallback": {
-        "i": "X",
-        "ii": "Z",
-        "run": "Enter",
         "select": "Shift",
         "dpad": "Arrow keys"
       },
@@ -2276,6 +2075,106 @@
         "a2600",
         "homebrew",
         "open-license"
+      ]
+    },
+    {
+      "id": "robozzle-sms",
+      "kind": "game",
+      "name": "RoboZZle SMS",
+      "version": "1.0.0",
+      "publisher": "Haroldo de Oliveira Pinheiro",
+      "description": "RoboZZle SMS for SMS \u2014 MIT. Canonical pinned upstream release.",
+      "platform": "sms",
+      "consoles": [
+        "ejs-sms-smsplus"
+      ],
+      "license": "MIT",
+      "licenseFile": "licenses/robozzle-sms-MIT.txt",
+      "licenseMetaSource": "https://github.com/haroldo-ok/robozzle-sms",
+      "sourceUrl": "https://github.com/haroldo-ok/robozzle-sms",
+      "url": "https://raw.githubusercontent.com/haroldo-ok/robozzle-sms/0233ad7c22fa10003deb86108d763b97262a8f33/robozzle.sms",
+      "fileName": "robozzle.sms",
+      "sha256": "c6ce30e7f0aaec6e2fdc951734c50778dd8b265522fd3ffdc6b8178177a2ce5d",
+      "size": 1048576,
+      "tags": [
+        "sms",
+        "homebrew",
+        "open-license"
+      ]
+    },
+    {
+      "id": "fast-and-fourier-ngp",
+      "kind": "game",
+      "name": "Fast And Fourier",
+      "version": "1.0.0",
+      "publisher": "ps5-payload-dev/websrv homebrew bundle",
+      "description": "Fast And Fourier for NGP \u2014 GPL-3.0-or-later (ps5-payload-dev/websrv repository license). Homebrew ROM shipped in the GPLv3+ ps5-payload-dev/websrv repository.",
+      "platform": "ngp",
+      "consoles": [
+        "ejs-ngp-mednafen"
+      ],
+      "license": "GPL-3.0-or-later (ps5-payload-dev/websrv repository license)",
+      "licenseFile": "licenses/fast-and-fourier-ngp-GPL-3.0.txt",
+      "licenseMetaSource": "https://github.com/ps5-payload-dev/websrv",
+      "sourceUrl": "https://github.com/ps5-payload-dev/websrv",
+      "url": "https://raw.githubusercontent.com/ps5-payload-dev/websrv/7748df9d2a43822a5ebfda149f43d4f2696d640b/homebrew/Mednafen/roms/Fast%20And%20Fourier.ngp",
+      "fileName": "fast-and-fourier.ngp",
+      "sha256": "12f983e9f688357e71060d781cf59da02733f7d1e08f3503906bf3a4a46ee46a",
+      "size": 106496,
+      "tags": [
+        "ngp",
+        "homebrew",
+        "gpl-3.0"
+      ]
+    },
+    {
+      "id": "ihmesorsa-ws",
+      "kind": "game",
+      "name": "Ihmesorsa",
+      "version": "1.0.0",
+      "publisher": "ps5-payload-dev/websrv homebrew bundle",
+      "description": "Ihmesorsa for WS \u2014 GPL-3.0-or-later (ps5-payload-dev/websrv repository license). Homebrew ROM shipped in the GPLv3+ ps5-payload-dev/websrv repository.",
+      "platform": "ws",
+      "consoles": [
+        "ejs-ws-mednafen"
+      ],
+      "license": "GPL-3.0-or-later (ps5-payload-dev/websrv repository license)",
+      "licenseFile": "licenses/ihmesorsa-ws-GPL-3.0.txt",
+      "licenseMetaSource": "https://github.com/ps5-payload-dev/websrv",
+      "sourceUrl": "https://github.com/ps5-payload-dev/websrv",
+      "url": "https://raw.githubusercontent.com/ps5-payload-dev/websrv/7748df9d2a43822a5ebfda149f43d4f2696d640b/homebrew/Mednafen/roms/Ihmesorsa.ws",
+      "fileName": "Ihmesorsa.ws",
+      "sha256": "a068b9506ccb646acd0bbf99d97d63a112b385acee72ebaeccd9915e1888a7f6",
+      "size": 524288,
+      "tags": [
+        "ws",
+        "homebrew",
+        "gpl-3.0"
+      ]
+    },
+    {
+      "id": "hover-vb",
+      "kind": "game",
+      "name": "Hover Demo",
+      "version": "1.0.0",
+      "publisher": "ps5-payload-dev/websrv homebrew bundle",
+      "description": "Hover Demo for VB \u2014 GPL-3.0-or-later (ps5-payload-dev/websrv repository license). Homebrew ROM shipped in the GPLv3+ ps5-payload-dev/websrv repository.",
+      "platform": "vb",
+      "consoles": [
+        "ejs-vb-beetle"
+      ],
+      "license": "GPL-3.0-or-later (ps5-payload-dev/websrv repository license)",
+      "licenseFile": "licenses/hover-vb-GPL-3.0.txt",
+      "licenseMetaSource": "https://github.com/ps5-payload-dev/websrv",
+      "sourceUrl": "https://github.com/ps5-payload-dev/websrv",
+      "url": "https://raw.githubusercontent.com/ps5-payload-dev/websrv/7748df9d2a43822a5ebfda149f43d4f2696d640b/homebrew/Mednafen/roms/Hover.vb",
+      "fileName": "Hover.vb",
+      "sha256": "60c02282f65caa7e0dec750c839fdf3da3ade545227138572795660f90319bcf",
+      "size": 2097152,
+      "tags": [
+        "vb",
+        "homebrew",
+        "gpl-3.0"
       ]
     }
   ]

@@ -1,0 +1,218 @@
+{
+  "at": "2026-11-29T04:44:49+00:00",
+  "entryId": "ejs-gg-genesis__gg-pad",
+  "platform": "gg",
+  "core": "segaGG",
+  "game": {
+    "kind": "game",
+    "id": "sega-tween-gg",
+    "version": "1.0.0",
+    "publisher": "ps5-payload-dev/websrv homebrew bundle",
+    "name": "Sega Tween",
+    "description": "Sega Tween for GG \u2014 GPL-3.0-or-later (ps5-payload-dev/websrv repository license). Homebrew ROM shipped in the GPLv3+ ps5-payload-dev/websrv repository.",
+    "platform": "gg",
+    "consoles": [
+      "ejs-gg-genesis"
+    ],
+    "license": "GPL-3.0-or-later (ps5-payload-dev/websrv repository license)",
+    "licenseFile": "licenses/sega-tween-gg-GPL-3.0.txt",
+    "sourceUrl": "https://github.com/ps5-payload-dev/websrv",
+    "tags": [
+      "gg",
+      "homebrew",
+      "gpl-3.0"
+    ],
+    "rom": {
+      "fileName": "sega-tween.gg",
+      "bundled": false,
+      "url": "https://raw.githubusercontent.com/ps5-payload-dev/websrv/7748df9d2a43822a5ebfda149f43d4f2696d640b/homebrew/Mednafen/roms/Sega%20Tween.gg",
+      "sha256": "585b4e1e0fbfad3b603dc06f2ff1a90fc514f997fa038cd9b54e1fd71c775c32",
+      "size": 32768
+    },
+    "files": [
+      {
+        "path": "licenses/sega-tween-gg-GPL-3.0.txt",
+        "size": 35179,
+        "sha256": "f1cfe45077e80aeac0e269976af550b31f4c79d3bf7e5d1fe772f8ddbb555303"
+      }
+    ],
+    "size": 32768,
+    "verified": true
+  },
+  "playerUrl": "http://127.0.0.1:53103/",
+  "state": {
+    "started": true,
+    "paused": false,
+    "failedToStart": false,
+    "system": "segaGG",
+    "gameUrl": "/rom",
+    "frameCount": 208
+  },
+  "finalState": {
+    "started": true,
+    "paused": false,
+    "frameCount": 450,
+    "inputLog": [
+      {
+        "button": "START",
+        "index": 3,
+        "pressed": true,
+        "ok": true,
+        "t": 1795927484608,
+        "iso": "2026-11-29T04:44:44.608Z"
+      },
+      {
+        "button": "START",
+        "index": 3,
+        "pressed": false,
+        "ok": true,
+        "t": 1795927484793,
+        "iso": "2026-11-29T04:44:44.793Z"
+      },
+      {
+        "button": "BUTTON_2",
+        "index": 0,
+        "pressed": true,
+        "ok": true,
+        "t": 1795927485018,
+        "iso": "2026-11-29T04:44:45.018Z"
+      },
+      {
+        "button": "BUTTON_2",
+        "index": 0,
+        "pressed": false,
+        "ok": true,
+        "t": 1795927485202,
+        "iso": "2026-11-29T04:44:45.202Z"
+      },
+      {
+        "button": "DPAD_UP",
+        "index": 4,
+        "pressed": true,
+        "ok": true,
+        "t": 1795927485424,
+        "iso": "2026-11-29T04:44:45.424Z"
+      },
+      {
+        "button": "DPAD_UP",
+        "index": 4,
+        "pressed": false,
+        "ok": true,
+        "t": 1795927485614,
+        "iso": "2026-11-29T04:44:45.614Z"
+      },
+      {
+        "button": "DPAD_RIGHT",
+        "index": 7,
+        "pressed": true,
+        "ok": true,
+        "t": 1795927485839,
+        "iso": "2026-11-29T04:44:45.839Z"
+      },
+      {
+        "button": "DPAD_RIGHT",
+        "index": 7,
+        "pressed": false,
+        "ok": true,
+        "t": 1795927486026,
+        "iso": "2026-11-29T04:44:46.026Z"
+      },
+      {
+        "button": "BUTTON_1",
+        "index": 8,
+        "pressed": true,
+        "ok": true,
+        "t": 1795927486250,
+        "iso": "2026-11-29T04:44:46.250Z"
+      },
+      {
+        "button": "BUTTON_1",
+        "index": 8,
+        "pressed": false,
+        "ok": true,
+        "t": 1795927486436,
+        "iso": "2026-11-29T04:44:46.436Z"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "button": "START",
+      "accepted": true
+    },
+    {
+      "button": "BUTTON_2",
+      "accepted": true
+    },
+    {
+      "button": "DPAD_UP",
+      "accepted": true
+    },
+    {
+      "button": "DPAD_RIGHT",
+      "accepted": true
+    },
+    {
+      "button": "BUTTON_1",
+      "accepted": true
+    }
+  ],
+  "events": [
+    {
+      "at": "2026-11-29T04:44:39.072Z",
+      "event": "goto",
+      "status": 200
+    },
+    {
+      "at": "2026-11-29T04:44:39.298Z",
+      "event": "start-click"
+    },
+    {
+      "at": "2026-11-29T04:44:44.607Z",
+      "event": "before-frame",
+      "sha256": "39e493e273cbd97fa8bb4af37605a28c3753ba8ed9e39ff5b7cf07384eb3633d",
+      "frameCount": 208
+    },
+    {
+      "at": "2026-11-29T04:44:48.556Z",
+      "event": "after-frame",
+      "sha256": "39e493e273cbd97fa8bb4af37605a28c3753ba8ed9e39ff5b7cf07384eb3633d",
+      "frameCount": 450,
+      "inputCount": 10
+    }
+  ],
+  "consoleErrors": [],
+  "frames": {
+    "before": {
+      "file": "/Users/mac/orca/workspaces/game-composer/gc-registry-expand/tests/registry-expansion/evidence/ejs-gg-genesis__gg-pad-before.png",
+      "bytes": 2967,
+      "sha256": "39e493e273cbd97fa8bb4af37605a28c3753ba8ed9e39ff5b7cf07384eb3633d"
+    },
+    "after": {
+      "file": "/Users/mac/orca/workspaces/game-composer/gc-registry-expand/tests/registry-expansion/evidence/ejs-gg-genesis__gg-pad-after.png",
+      "bytes": 2967,
+      "sha256": "39e493e273cbd97fa8bb4af37605a28c3753ba8ed9e39ff5b7cf07384eb3633d"
+    }
+  },
+  "checks": {
+    "player_http_ok": true,
+    "emulator_started": true,
+    "core_matches": true,
+    "frame_captured": true,
+    "input_reached_core": true,
+    "frame_changed": false,
+    "frames_advanced": true
+  },
+  "status": "FAIL",
+  "captureExit": 1,
+  "captureOutput": "ejs-gg-genesis__gg-pad FAIL core=segaGG frames=208->450 inputs=10 sha=39e493e273->39e493e273\n\n",
+  "upOutput": "gg: started http://127.0.0.1:53103/\n\n",
+  "down": {
+    "exit": 0,
+    "output": "gg: removed; saves and user data preserved\n\n"
+  },
+  "consoleId": "ejs-gg-genesis",
+  "controllerId": "gg-pad",
+  "sandbox": "gc-exp-01-ejs-gg-genesis-sega-tween-g-fix2",
+  "manifest": "/Users/mac/orca/workspaces/game-composer/gc-registry-expand/tests/registry-expansion/.data/sandboxes/gc-exp-01-ejs-gg-genesis-sega-tween-g-fix2/gamecomposer.yml"
+}

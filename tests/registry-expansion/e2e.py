@@ -90,6 +90,7 @@ def build_plan(specs: dict) -> list[dict]:
 
 def write_report(results: list[dict], evidence: Path, specs: dict) -> None:
     """Write one evidence file per catalog entry plus a markdown table."""
+    controllers = {c["id"]: c for c in specs["controller"]}
     per_entry: dict[str, dict] = {}
     for path in evidence.glob("*.json"):
         key = path.stem
@@ -99,8 +100,14 @@ def write_report(results: list[dict], evidence: Path, specs: dict) -> None:
             prior = json.loads(path.read_text())
         except json.JSONDecodeError:
             continue
-        if prior.get("status") == "PASS" and prior.get("entryId") == key:
-            per_entry[key] = prior
+        if prior.get("status") != "PASS" or prior.get("entryId") != key:
+            continue
+        if key.startswith("controller-"):
+            profile = controllers.get(key[len("controller-"):], {})
+            mappings = profile.get("defaultMapping", {})
+            if len(mappings) <= 3 and prior.get("platform") not in mappings:
+                continue
+        per_entry[key] = prior
     for record in results:
         game = record.get("game") or {}
         if not isinstance(game, dict):
@@ -110,6 +117,13 @@ def write_report(results: list[dict], evidence: Path, specs: dict) -> None:
             if not identifier:
                 continue
             key = f"{kind}-{identifier}"
+            if kind == "controller":
+                profile = controllers.get(identifier, {})
+                mappings = profile.get("defaultMapping", {})
+                # System-specific pads must be evidenced on their own system;
+                # generic pads (many platforms) may use any real game.
+                if len(mappings) <= 3 and record.get("platform") not in mappings:
+                    continue
             # A real PASS wins; a failure is kept only when no pass exists.
             if record.get("status") == "PASS" or per_entry.get(key, {}).get("status") != "PASS":
                 per_entry[key] = record
@@ -148,6 +162,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--only", default="", help="comma-separated 1-based session numbers to rerun")
     parser.add_argument("--run-id", default="", help="suffix for sandbox names (avoids stale-name collisions)")
     parser.add_argument("--report-only", action="store_true", help="rebuild evidence/report from session files")
+    parser.add_argument("--list-plan", action="store_true", help="print the session plan and exit")
     args = parser.parse_args(argv)
 
     root = Path(args.data_dir).resolve()
@@ -158,6 +173,10 @@ def main(argv: list[str] | None = None) -> int:
     registry = Registry(cache=cache)
     library = Library(root)
     specs = catalog_seed.expansion_specs()
+    if args.list_plan:
+        for n, session in enumerate(build_plan(specs), 1):
+            print(f"{n}: {session['console']} | {session['controller']['id']} | {session['game']['id']}")
+        return 0
     if args.report_only:
         sessions = [json.loads(p.read_text()) for p in sorted(evidence.glob("session-*.json"))]
         write_report(sessions, evidence, specs)

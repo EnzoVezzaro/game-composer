@@ -1,0 +1,172 @@
+{
+  "at": "2026-11-29T04:43:50.801Z",
+  "entryId": "ejs-vb-beetle__vb-pad",
+  "platform": "vb",
+  "core": "vb",
+  "game": "Hover Demo",
+  "playerUrl": "http://127.0.0.1:52970/",
+  "state": {
+    "started": true,
+    "paused": false,
+    "failedToStart": false,
+    "system": "vb",
+    "gameUrl": "/rom",
+    "frameCount": 177
+  },
+  "finalState": {
+    "started": true,
+    "paused": false,
+    "frameCount": 380,
+    "inputLog": [
+      {
+        "button": "START",
+        "index": 3,
+        "pressed": true,
+        "ok": true,
+        "t": 1795927426873,
+        "iso": "2026-11-29T04:43:46.873Z"
+      },
+      {
+        "button": "START",
+        "index": 3,
+        "pressed": false,
+        "ok": true,
+        "t": 1795927427055,
+        "iso": "2026-11-29T04:43:47.055Z"
+      },
+      {
+        "button": "BUTTON_2",
+        "index": 0,
+        "pressed": true,
+        "ok": true,
+        "t": 1795927427277,
+        "iso": "2026-11-29T04:43:47.277Z"
+      },
+      {
+        "button": "BUTTON_2",
+        "index": 0,
+        "pressed": false,
+        "ok": true,
+        "t": 1795927427465,
+        "iso": "2026-11-29T04:43:47.465Z"
+      },
+      {
+        "button": "DPAD_UP",
+        "index": 4,
+        "pressed": true,
+        "ok": true,
+        "t": 1795927427688,
+        "iso": "2026-11-29T04:43:47.688Z"
+      },
+      {
+        "button": "DPAD_UP",
+        "index": 4,
+        "pressed": false,
+        "ok": true,
+        "t": 1795927427870,
+        "iso": "2026-11-29T04:43:47.870Z"
+      },
+      {
+        "button": "DPAD_RIGHT",
+        "index": 7,
+        "pressed": true,
+        "ok": true,
+        "t": 1795927428097,
+        "iso": "2026-11-29T04:43:48.097Z"
+      },
+      {
+        "button": "DPAD_RIGHT",
+        "index": 7,
+        "pressed": false,
+        "ok": true,
+        "t": 1795927428280,
+        "iso": "2026-11-29T04:43:48.280Z"
+      },
+      {
+        "button": "BUTTON_1",
+        "index": 8,
+        "pressed": true,
+        "ok": true,
+        "t": 1795927428504,
+        "iso": "2026-11-29T04:43:48.504Z"
+      },
+      {
+        "button": "BUTTON_1",
+        "index": 8,
+        "pressed": false,
+        "ok": true,
+        "t": 1795927428686,
+        "iso": "2026-11-29T04:43:48.686Z"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "button": "START",
+      "accepted": true
+    },
+    {
+      "button": "BUTTON_2",
+      "accepted": true
+    },
+    {
+      "button": "DPAD_UP",
+      "accepted": true
+    },
+    {
+      "button": "DPAD_RIGHT",
+      "accepted": true
+    },
+    {
+      "button": "BUTTON_1",
+      "accepted": true
+    }
+  ],
+  "events": [
+    {
+      "at": "2026-11-29T04:43:41.253Z",
+      "event": "goto",
+      "status": 200
+    },
+    {
+      "at": "2026-11-29T04:43:41.482Z",
+      "event": "start-click"
+    },
+    {
+      "at": "2026-11-29T04:43:46.872Z",
+      "event": "before-frame",
+      "sha256": "7528f1558eeee123cf580e2ff44e0e09d95428178ea034c39533efe7258aa4b5",
+      "frameCount": 177
+    },
+    {
+      "at": "2026-11-29T04:43:50.801Z",
+      "event": "after-frame",
+      "sha256": "75863132b28bd412a27beb9493e8b79f4b9c9465b4320a7a0bc82eceb837cb5f",
+      "frameCount": 380,
+      "inputCount": 10
+    }
+  ],
+  "consoleErrors": [],
+  "frames": {
+    "before": {
+      "file": "/Users/mac/orca/workspaces/game-composer/gc-registry-expand/tests/registry-expansion/evidence/ejs-vb-beetle__vb-pad-before.png",
+      "bytes": 10959,
+      "sha256": "7528f1558eeee123cf580e2ff44e0e09d95428178ea034c39533efe7258aa4b5"
+    },
+    "after": {
+      "file": "/Users/mac/orca/workspaces/game-composer/gc-registry-expand/tests/registry-expansion/evidence/ejs-vb-beetle__vb-pad-after.png",
+      "bytes": 11646,
+      "sha256": "75863132b28bd412a27beb9493e8b79f4b9c9465b4320a7a0bc82eceb837cb5f"
+    }
+  },
+  "checks": {
+    "player_http_ok": true,
+    "emulator_started": true,
+    "core_matches": true,
+    "frame_captured": true,
+    "input_reached_core": true,
+    "frame_changed": true,
+    "frames_advanced": true
+  },
+  "status": "PASS"
+}

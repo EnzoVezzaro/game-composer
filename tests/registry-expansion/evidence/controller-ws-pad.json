@@ -1,138 +1,137 @@
 {
-  "at": "2026-11-29T04:13:49+00:00",
+  "at": "2026-11-29T04:43:37+00:00",
   "entryId": "controller-ws-pad",
-  "platform": "gb",
-  "core": "gb",
+  "platform": "ws",
+  "core": "ws",
   "game": {
     "kind": "game",
-    "id": "db-wyrmhole",
+    "id": "ihmesorsa-ws",
     "version": "1.0.0",
-    "publisher": "quinnp",
-    "name": "WYRMHOLE",
-    "description": "WYRMHOLE for GB \u2014 MIT. Source: Homebrew Hub database entry wyrmhole.",
-    "platform": "gb",
+    "publisher": "ps5-payload-dev/websrv homebrew bundle",
+    "name": "Ihmesorsa",
+    "description": "Ihmesorsa for WS \u2014 GPL-3.0-or-later (ps5-payload-dev/websrv repository license). Homebrew ROM shipped in the GPLv3+ ps5-payload-dev/websrv repository.",
+    "platform": "ws",
     "consoles": [
-      "ejs-gb-gambatte",
-      "ejs-gb-mgba"
+      "ejs-ws-mednafen"
     ],
-    "license": "MIT",
-    "licenseFile": "licenses/db-wyrmhole.license.json",
-    "sourceUrl": "https://github.com/QuinnPainter/Wyrmhole",
+    "license": "GPL-3.0-or-later (ps5-payload-dev/websrv repository license)",
+    "licenseFile": "licenses/ihmesorsa-ws-GPL-3.0.txt",
+    "sourceUrl": "https://github.com/ps5-payload-dev/websrv",
     "tags": [
-      "gb",
+      "ws",
       "homebrew",
-      "open-license"
+      "gpl-3.0"
     ],
     "rom": {
-      "fileName": "Wyrmhole.gb",
+      "fileName": "Ihmesorsa.ws",
       "bundled": false,
-      "url": "https://raw.githubusercontent.com/gbdev/database/da546b35b9f732177a417701d527d3d9ce1df39d/entries/wyrmhole/Wyrmhole.gb",
-      "sha256": "a5e07f89119ee9c93aa50ec1ff828b2441781fa9b1a137f03af7b6c53ce03252",
-      "size": 32768
+      "url": "https://raw.githubusercontent.com/ps5-payload-dev/websrv/7748df9d2a43822a5ebfda149f43d4f2696d640b/homebrew/Mednafen/roms/Ihmesorsa.ws",
+      "sha256": "a068b9506ccb646acd0bbf99d97d63a112b385acee72ebaeccd9915e1888a7f6",
+      "size": 524288
     },
     "files": [
       {
-        "path": "licenses/db-wyrmhole.license.json",
-        "size": 1009,
-        "sha256": "31e32e3fbc785ef327233e2166172b4925abe7ed91a3a5bae52aaa134419c82c"
+        "path": "licenses/ihmesorsa-ws-GPL-3.0.txt",
+        "size": 35179,
+        "sha256": "f1cfe45077e80aeac0e269976af550b31f4c79d3bf7e5d1fe772f8ddbb555303"
       }
     ],
-    "size": 32768,
+    "size": 524288,
     "verified": true
   },
-  "playerUrl": "http://127.0.0.1:49500/",
+  "playerUrl": "http://127.0.0.1:52929/",
   "state": {
     "started": true,
     "paused": false,
     "failedToStart": false,
-    "system": "gb",
+    "system": "ws",
     "gameUrl": "/rom",
-    "frameCount": 201
+    "frameCount": 208
   },
   "finalState": {
     "started": true,
     "paused": false,
-    "frameCount": 454,
+    "frameCount": 450,
     "inputLog": [
       {
         "button": "START",
         "index": 3,
         "pressed": true,
         "ok": true,
-        "t": 1795925618432,
-        "iso": "2026-11-29T04:13:38.432Z"
+        "t": 1795927412049,
+        "iso": "2026-11-29T04:43:32.049Z"
       },
       {
         "button": "START",
         "index": 3,
         "pressed": false,
         "ok": true,
-        "t": 1795925618625,
-        "iso": "2026-11-29T04:13:38.625Z"
+        "t": 1795927412233,
+        "iso": "2026-11-29T04:43:32.233Z"
       },
       {
         "button": "BUTTON_2",
         "index": 0,
         "pressed": true,
         "ok": true,
-        "t": 1795925618849,
-        "iso": "2026-11-29T04:13:38.849Z"
+        "t": 1795927412456,
+        "iso": "2026-11-29T04:43:32.456Z"
       },
       {
         "button": "BUTTON_2",
         "index": 0,
         "pressed": false,
         "ok": true,
-        "t": 1795925619034,
-        "iso": "2026-11-29T04:13:39.034Z"
+        "t": 1795927412641,
+        "iso": "2026-11-29T04:43:32.641Z"
       },
       {
         "button": "DPAD_UP",
         "index": 4,
         "pressed": true,
         "ok": true,
-        "t": 1795925619259,
-        "iso": "2026-11-29T04:13:39.259Z"
+        "t": 1795927412864,
+        "iso": "2026-11-29T04:43:32.864Z"
       },
       {
         "button": "DPAD_UP",
         "index": 4,
         "pressed": false,
         "ok": true,
-        "t": 1795925619442,
-        "iso": "2026-11-29T04:13:39.442Z"
+        "t": 1795927413047,
+        "iso": "2026-11-29T04:43:33.047Z"
       },
       {
         "button": "DPAD_RIGHT",
         "index": 7,
         "pressed": true,
         "ok": true,
-        "t": 1795925619665,
-        "iso": "2026-11-29T04:13:39.665Z"
+        "t": 1795927413271,
+        "iso": "2026-11-29T04:43:33.271Z"
       },
       {
         "button": "DPAD_RIGHT",
         "index": 7,
         "pressed": false,
         "ok": true,
-        "t": 1795925619847,
-        "iso": "2026-11-29T04:13:39.847Z"
+        "t": 1795927413455,
+        "iso": "2026-11-29T04:43:33.455Z"
       },
       {
         "button": "BUTTON_1",
         "index": 8,
         "pressed": true,
         "ok": true,
-        "t": 1795925620070,
-        "iso": "2026-11-29T04:13:40.070Z"
+        "t": 1795927413678,
+        "iso": "2026-11-29T04:43:33.678Z"
       },
       {
         "button": "BUTTON_1",
         "index": 8,
         "pressed": false,
         "ok": true,
-        "t": 1795925620263,
-        "iso": "2026-11-29T04:13:40.263Z"
+        "t": 1795927413864,
+        "iso": "2026-11-29T04:43:33.864Z"
       }
     ]
   },
@@ -160,39 +159,39 @@
   ],
   "events": [
     {
-      "at": "2026-11-29T04:13:32.547Z",
+      "at": "2026-11-29T04:43:26.317Z",
       "event": "goto",
       "status": 200
     },
     {
-      "at": "2026-11-29T04:13:33.059Z",
+      "at": "2026-11-29T04:43:26.578Z",
       "event": "start-click"
     },
     {
-      "at": "2026-11-29T04:13:38.429Z",
+      "at": "2026-11-29T04:43:32.048Z",
       "event": "before-frame",
-      "sha256": "119f33e1aca1dedd4f6c2e8900a69f9439eefd2d24b9e6b86e186850d9138cb3",
-      "frameCount": 201
+      "sha256": "a2d6ced754505b026dcd2d4ee0f739f37d346c7ab83efee9f8e1e3194e7134dc",
+      "frameCount": 208
     },
     {
-      "at": "2026-11-29T04:13:42.383Z",
+      "at": "2026-11-29T04:43:35.990Z",
       "event": "after-frame",
-      "sha256": "4cc61f14525cd005e2c98419a96954d2b2fc3f691a863e10ea73cb45a93db1f9",
-      "frameCount": 454,
+      "sha256": "796934115fbf219d2a882fd711a082dd48a1e54170324e45ad36c5ac2fc37f49",
+      "frameCount": 450,
       "inputCount": 10
     }
   ],
   "consoleErrors": [],
   "frames": {
     "before": {
-      "file": "/Users/mac/orca/workspaces/game-composer/gc-registry-expand/tests/registry-expansion/evidence/ejs-gb-gambatte__ws-pad-before.png",
-      "bytes": 6761,
-      "sha256": "119f33e1aca1dedd4f6c2e8900a69f9439eefd2d24b9e6b86e186850d9138cb3"
+      "file": "/Users/mac/orca/workspaces/game-composer/gc-registry-expand/tests/registry-expansion/evidence/ejs-ws-mednafen__ws-pad-before.png",
+      "bytes": 12248,
+      "sha256": "a2d6ced754505b026dcd2d4ee0f739f37d346c7ab83efee9f8e1e3194e7134dc"
     },
     "after": {
-      "file": "/Users/mac/orca/workspaces/game-composer/gc-registry-expand/tests/registry-expansion/evidence/ejs-gb-gambatte__ws-pad-after.png",
-      "bytes": 7026,
-      "sha256": "4cc61f14525cd005e2c98419a96954d2b2fc3f691a863e10ea73cb45a93db1f9"
+      "file": "/Users/mac/orca/workspaces/game-composer/gc-registry-expand/tests/registry-expansion/evidence/ejs-ws-mednafen__ws-pad-after.png",
+      "bytes": 14158,
+      "sha256": "796934115fbf219d2a882fd711a082dd48a1e54170324e45ad36c5ac2fc37f49"
     }
   },
   "checks": {
@@ -206,15 +205,15 @@
   },
   "status": "PASS",
   "captureExit": 0,
-  "captureOutput": "ejs-gb-gambatte__ws-pad PASS core=gb frames=201->454 inputs=10 sha=119f33e1ac->4cc61f1452\n\n",
-  "upOutput": "gb: started http://127.0.0.1:49500/\n\n",
+  "captureOutput": "ejs-ws-mednafen__ws-pad PASS core=ws frames=208->450 inputs=10 sha=a2d6ced754->796934115f\n\n",
+  "upOutput": "ws: started http://127.0.0.1:52929/\n\n",
   "down": {
     "exit": 0,
-    "output": "gb: removed; saves and user data preserved\n\n"
+    "output": "ws: removed; saves and user data preserved\n\n"
   },
-  "consoleId": "ejs-gb-gambatte",
+  "consoleId": "ejs-ws-mednafen",
   "controllerId": "ws-pad",
-  "sandbox": "gc-exp-12-ejs-gb-gambatte-db-wyrmhole",
-  "manifest": "/Users/mac/orca/workspaces/game-composer/gc-registry-expand/tests/registry-expansion/.data/sandboxes/gc-exp-12-ejs-gb-gambatte-db-wyrmhole/gamecomposer.yml",
+  "sandbox": "gc-exp-06-ejs-ws-mednafen-ihmesorsa-ws-fix1",
+  "manifest": "/Users/mac/orca/workspaces/game-composer/gc-registry-expand/tests/registry-expansion/.data/sandboxes/gc-exp-06-ejs-ws-mednafen-ihmesorsa-ws-fix1/gamecomposer.yml",
   "evidencePath": "tests/registry-expansion/evidence/controller-ws-pad.json"
 }

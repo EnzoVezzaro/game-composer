@@ -10,29 +10,32 @@ Every row is backed by a captured browser frame pair and a real Kiri sandbox. St
 | console | ejs-gba-mgba | PASS | ejs-gba-mgba | gba-pad | xniq | `console-ejs-gba-mgba.json` |
 | console | ejs-gbc-gambatte | PASS | ejs-gbc-gambatte | gb-pad | GBHack | `console-ejs-gbc-gambatte.json` |
 | console | ejs-gbc-mgba | PASS | ejs-gbc-mgba | gb-pad | A Slime Travel | `console-ejs-gbc-mgba.json` |
+| console | ejs-gg-genesis | BLOCKED | ejs-gg-genesis | gg-pad | Sega Tween | `console-ejs-gg-genesis.json` |
+| console | ejs-md-genesis | FAIL | ejs-md-genesis | md-pad | MegaDrive Browser Homebrew Test | `console-ejs-md-genesis.json` |
 | console | ejs-n64-mupen | FAIL | ejs-n64-mupen | xbox-pad | Tortimer | `console-ejs-n64-mupen.json` |
 | console | ejs-n64-parallel | BLOCKED | ejs-n64-parallel | xbox-pad | Tortimer | `console-ejs-n64-parallel.json` |
 | console | ejs-nes-fceumm | PASS | ejs-nes-fceumm | xbox-pad | Stallar | `console-ejs-nes-fceumm.json` |
 | console | ejs-nes-nestopia | PASS | ejs-nes-nestopia | xbox-pad | RoboRun NES 1.1 | `console-ejs-nes-nestopia.json` |
+| console | ejs-ngp-mednafen | PASS | ejs-ngp-mednafen | ngp-pad | Fast And Fourier | `console-ejs-ngp-mednafen.json` |
+| console | ejs-pce-mednafen | BLOCKED | ejs-pce-mednafen | pce-pad | Bar Frog Tux | `console-ejs-pce-mednafen.json` |
+| console | ejs-sms-smsplus | PASS | ejs-sms-smsplus | sms-pad | RoboZZle SMS | `console-ejs-sms-smsplus.json` |
 | console | ejs-snes-bsnes | BLOCKED | ejs-snes-bsnes | xbox-pad | PoacherMon SNES | `console-ejs-snes-bsnes.json` |
 | console | ejs-snes-snes9x | PASS | ejs-snes-snes9x | xbox-pad | PoacherMon SNES | `console-ejs-snes-snes9x.json` |
+| console | ejs-vb-beetle | PASS | ejs-vb-beetle | vb-pad | Hover Demo | `console-ejs-vb-beetle.json` |
+| console | ejs-ws-mednafen | PASS | ejs-ws-mednafen | ws-pad | Ihmesorsa | `console-ejs-ws-mednafen.json` |
 | controller | a2600-pad | PASS | ejs-a2600-stella | a2600-pad | Cyloid | `controller-a2600-pad.json` |
-| controller | a5200-pad | PASS | ejs-gb-gambatte | a5200-pad | Flooder | `controller-a5200-pad.json` |
-| controller | a7800-pad | PASS | ejs-gb-gambatte | a7800-pad | Tobu Tobu Girl | `controller-a7800-pad.json` |
 | controller | gb-pad | PASS | ejs-gbc-mgba | gb-pad | A Slime Travel | `controller-gb-pad.json` |
 | controller | gba-pad | PASS | ejs-gba-mgba | gba-pad | xniq | `controller-gba-pad.json` |
 | controller | gbc-pad | PASS | ejs-gbc-gambatte | gbc-pad | Tobu Tobu Girl Deluxe | `controller-gbc-pad.json` |
-| controller | gg-pad | PASS | ejs-nes-fceumm | gg-pad | RHDE: Furniture Fight | `controller-gg-pad.json` |
-| controller | md-pad | PASS | ejs-nes-fceumm | md-pad | Thwaite | `controller-md-pad.json` |
-| controller | ngp-pad | PASS | ejs-gb-gambatte | ngp-pad | Droneboy | `controller-ngp-pad.json` |
-| controller | pce-pad | PASS | ejs-gb-gambatte | pce-pad | Porklike GB | `controller-pce-pad.json` |
+| controller | ngp-pad | PASS | ejs-ngp-mednafen | ngp-pad | Fast And Fourier | `controller-ngp-pad.json` |
 | controller | phone-virtual | PASS | ejs-nes-fceumm | phone-virtual | Annalog | `controller-phone-virtual.json` |
 | controller | playstation-pad | PASS | ejs-nes-fceumm | playstation-pad | Annalog | `controller-playstation-pad.json` |
-| controller | sms-pad | PASS | ejs-nes-fceumm | sms-pad | Nova the Squirrel | `controller-sms-pad.json` |
-| controller | vb-pad | PASS | ejs-gb-gambatte | vb-pad | PlantBoy | `controller-vb-pad.json` |
-| controller | ws-pad | PASS | ejs-gb-gambatte | ws-pad | WYRMHOLE | `controller-ws-pad.json` |
+| controller | sms-pad | PASS | ejs-sms-smsplus | sms-pad | RoboZZle SMS | `controller-sms-pad.json` |
+| controller | vb-pad | PASS | ejs-vb-beetle | vb-pad | Hover Demo | `controller-vb-pad.json` |
+| controller | ws-pad | PASS | ejs-ws-mednafen | ws-pad | Ihmesorsa | `controller-ws-pad.json` |
 | controller | xbox-pad | PASS | ejs-nes-nestopia | xbox-pad | RoboRun NES 1.1 | `controller-xbox-pad.json` |
 | game | atari-pong | PASS | ejs-a2600-stella | a2600-pad | Atari Pong | `game-atari-pong.json` |
+| game | bar-frog-tux-pce | BLOCKED | ejs-pce-mednafen | pce-pad | Bar Frog Tux | `game-bar-frog-tux-pce.json` |
 | game | cyloid | PASS | ejs-a2600-stella | a2600-pad | Cyloid | `game-cyloid.json` |
 | game | db-a-slime-travel | PASS | ejs-gbc-mgba | gb-pad | A Slime Travel | `game-db-a-slime-travel.json` |
 | game | db-annalog | PASS | ejs-nes-fceumm | phone-virtual | Annalog | `game-db-annalog.json` |
@@ -62,9 +65,16 @@ Every row is backed by a captured browser frame pair and a real Kiri sandbox. St
 | game | db-zap-ruder | PASS | ejs-nes-fceumm | xbox-pad | Zap Ruder | `game-db-zap-ruder.json` |
 | game | falling-nes | PASS | ejs-nes-nestopia | xbox-pad | Falling NES | `game-falling-nes.json` |
 | game | famidash | PASS | ejs-nes-nestopia | xbox-pad | Famidash Demo 5 | `game-famidash.json` |
+| game | fast-and-fourier-ngp | PASS | ejs-ngp-mednafen | ngp-pad | Fast And Fourier | `game-fast-and-fourier-ngp.json` |
 | game | galaxy-patrol | PASS | ejs-nes-fceumm | xbox-pad | NES Galaxy Patrol | `game-galaxy-patrol.json` |
+| game | hover-vb | PASS | ejs-vb-beetle | vb-pad | Hover Demo | `game-hover-vb.json` |
+| game | ihmesorsa-ws | PASS | ejs-ws-mednafen | ws-pad | Ihmesorsa | `game-ihmesorsa-ws.json` |
+| game | kessler-incident-gen | FAIL | ejs-md-genesis | md-pad | The Kessler Incident | `game-kessler-incident-gen.json` |
+| game | md-browser-test | FAIL | ejs-md-genesis | md-pad | MegaDrive Browser Homebrew Test | `game-md-browser-test.json` |
 | game | pipes-2600 | PASS | ejs-a2600-stella | a2600-pad | Pipes 2600 | `game-pipes-2600.json` |
 | game | poachermon | PASS | ejs-snes-snes9x | xbox-pad | PoacherMon SNES | `game-poachermon.json` |
 | game | roborun-nes | PASS | ejs-nes-nestopia | xbox-pad | RoboRun NES 1.1 | `game-roborun-nes.json` |
+| game | robozzle-sms | PASS | ejs-sms-smsplus | sms-pad | RoboZZle SMS | `game-robozzle-sms.json` |
+| game | sega-tween-gg | BLOCKED | ejs-gg-genesis | gg-pad | Sega Tween | `game-sega-tween-gg.json` |
 | game | stallar | PASS | ejs-nes-fceumm | xbox-pad | Stallar | `game-stallar.json` |
 | game | tortimer | PASS | gopher64-n64 | n64-pad | Tortimer | `game-tortimer.json` |

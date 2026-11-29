@@ -58,15 +58,15 @@ redistributing emulator bytes.
 | Nintendo 64 | `mupen64plus_next` | GPL-2.0 | none | started but frame counter stayed at 1 (`table index is out of bounds`) | **blocked, not added**: `ejs-n64-mupen` |
 | Nintendo 64 | `parallel-n64` | GPL-2.0 | none | core did not start in a real browser session (90 s timeout) | **blocked, not added**: `ejs-n64-parallel` |
 | Atari 2600 | `stella2014` | GPL-2.0 | none | yes | **added** `ejs-a2600-stella` |
-| Sega Master System | `segaMS` → smsplus | GPL-2.0 | none required by smsplus | yes | blocked: no freely redistributable game with an explicit license was found in the audited sources; built MIT homebrew (`haroldo-ok/*`, `flavio-rmc/*`) ships source only. Adding an unbootable console would be padding. |
-| Sega Game Gear | `segaGG` → genesis_plus_gx | GPL-2.0 | optional | yes | blocked: same licensed-game gap. |
-| Mega Drive / Genesis | `segaMD` → genesis_plus_gx | GPL-2.0 | TMSS optional | yes | blocked: MIT source-only projects (`choice4genesis`, `lantern-of-veyra`) have no committed/prebuilt ROM. |
+| Sega Master System | `segaMS` → smsplus | GPL-2.0 | none required by smsplus | yes | **added** `ejs-sms-smsplus` (MIT RoboZZle ROM) |
+| Sega Game Gear | `segaGG` → genesis_plus_gx | GPL-2.0 | optional | core starts but the captured canvas stays black (no visible game/input response) | **blocked, not added**: `ejs-gg-genesis` |
+| Mega Drive / Genesis | `segaMD` → genesis_plus_gx | GPL-2.0 | TMSS optional | core starts, frame counter advances, but title screen never changes on input | **blocked, not added**: `ejs-md-genesis` |
 | Atari 5200 | `atari5200` → a5200 | GPL-2.0 | none | yes | blocked: no licensed game found. |
 | Atari 7800 | `atari7800` → prosystem | GPL-2.0 | optional | yes | blocked: no licensed game found. |
-| PC Engine / TurboGrafx-16 | `pce` → mednafen_pce | GPL-2.0 | none | yes | blocked: only MIT `TeoPCE.pce` catalog-manager program found; it requires an EverDrive catalog and is not a game. |
-| Neo Geo Pocket | `ngp` → mednafen_ngp | GPL-2.0 | none | yes | blocked: no redistributable game found. |
-| WonderSwan | `ws` → mednafen_wswan | GPL-2.0 | none | yes | blocked: no redistributable game found. |
-| Virtual Boy | `vb` → beetle_vb | GPL-2.0 | none | yes | blocked: no redistributable game found. |
+| PC Engine / TurboGrafx-16 | `pce` → mednafen_pce | GPL-2.0 | none | `PAGEERROR: memory access out of bounds`, frame counter stuck at 1 | **blocked, not added**: `ejs-pce-mednafen` |
+| Neo Geo Pocket | `ngp` → mednafen_ngp | GPL-2.0 | none | yes | **added** `ejs-ngp-mednafen` (GPLv3+ Fast And Fourier ROM) |
+| WonderSwan | `ws` → mednafen_wswan | GPL-2.0 | none | yes | **added** `ejs-ws-mednafen` (GPLv3+ Ihmesorsa ROM) |
+| Virtual Boy | `vb` → beetle_vb | GPL-2.0 | none | yes | **added** `ejs-vb-beetle` (GPLv3+ Hover Demo ROM) |
 | Sega 32X | `sega32x` → picodrive | GPL-2.0 | none | yes (docs warn some picodrive cores are broken) | blocked: no licensed game found. |
 | Atari Lynx | `handy` | GPL-2.0 | **required** proprietary `lynxboot.img` | no | skipped: no legal BIOS path. |
 | ColecoVision | `gearcoleco` | GPL-2.0 | **required** proprietary `colecovision.rom` | no | skipped. |
@@ -111,8 +111,8 @@ and `gamepads: 0`. No saved-configuration variants were used as filler.
 ## 5. What was added
 
 - `registry-staging/` — `catalog-spec.json`, `generate.py`, generated `index.json`
-  (61 entries in the public one-`kind` format), image contexts, icons, layouts
-  and 35 license files. Every file is pinned by path/size/SHA-256.
+  (64 entries in the public one-`kind` format), image contexts, icons, layouts
+  and 40 license files. Every file is pinned by path/size/SHA-256.
 - `gamecomposer/staging_catalog.py` — additive merge of the staged index into
   the default catalog; local files get `localPath` so `Registry.file` reads them.
 - `gamecomposer/local_catalog.py` — one additive call to the staging merge.
@@ -122,9 +122,9 @@ and `gamepads: 0`. No saved-configuration variants were used as filler.
 - `tests/registry-expansion/test_staging_catalog.py` — 10 tests, no network.
 - `tests/registry-expansion/e2e.py` + `capture.cjs` — one real Kiri/browser session per staged entry.
 
-Counts after merge (real entries, excluding config variants): **12 consoles**
-(3 existing + 9 new), **39 games** (3 existing + 36 new), **20 controllers**
-(4 existing + 16 new).
+Counts after merge (real entries, excluding config variants): **16 consoles**
+(3 existing + 13 new), **43 games** (3 existing + 40 new), **15 controllers**
+(4 existing + 11 new).
 
 ## 6. Phase 3 — real sessions, one entry at a time
 
@@ -139,9 +139,9 @@ The PASS/FAIL table is written to `tests/registry-expansion/evidence/REPORT.md`
 and reproduced in section 8. A row is PASS only when all of: container up,
 player HTTP 200, emulator `started`, a frame captured, input delivered to the
 core, and a distinct after-frame. Static checks or API-only evidence never
-count as PASS. Result: **all 61 staged entries PASS** (9 consoles, 36 games,
-16 controllers). Three additional emulator cores failed this bar and were
-removed from the staged catalog; they are recorded in section 9.
+count as PASS. Result: **all 64 staged entries PASS** (13 consoles, 40 games,
+11 controllers). Eight additional candidates failed this bar and were removed
+from the staged catalog; they are recorded in section 9.
 
 ## 7. Honest boundary
 
@@ -153,7 +153,7 @@ repo would require a separate license review and the owner's approval.
 
 Every row below has a real Kiri session behind it. PASS requires: container up, player HTTP 200, emulator started, canvas frame captured, input delivered to the core, and a distinct after-frame. No static check is counted.
 
-PASS counts: **9/9 consoles, 36/36 games, 16/16 controllers**.
+PASS counts: **13/13 consoles, 40/40 games, 11/11 controllers**.
 
 | kind | id | license | SHA-256 (ROM) | status | evidence |
 |---|---|---|---|---|---|
@@ -166,6 +166,10 @@ PASS counts: **9/9 consoles, 36/36 games, 16/16 controllers**.
 | console | `ejs-gbc-mgba` | MPL-2.0 | `—` | PASS | `tests/registry-expansion/evidence/console-ejs-gbc-mgba.json` |
 | console | `ejs-gba-mgba` | MPL-2.0 | `—` | PASS | `tests/registry-expansion/evidence/console-ejs-gba-mgba.json` |
 | console | `ejs-a2600-stella` | GPL-2.0 | `—` | PASS | `tests/registry-expansion/evidence/console-ejs-a2600-stella.json` |
+| console | `ejs-sms-smsplus` | GPL-2.0 | `—` | PASS | `tests/registry-expansion/evidence/console-ejs-sms-smsplus.json` |
+| console | `ejs-ngp-mednafen` | GPL-2.0 | `—` | PASS | `tests/registry-expansion/evidence/console-ejs-ngp-mednafen.json` |
+| console | `ejs-ws-mednafen` | GPL-2.0 | `—` | PASS | `tests/registry-expansion/evidence/console-ejs-ws-mednafen.json` |
+| console | `ejs-vb-beetle` | GPL-2.0 | `—` | PASS | `tests/registry-expansion/evidence/console-ejs-vb-beetle.json` |
 | game | `db-annalog` | GPL-3.0-or-later | `4f485e6583b3543ec6976c618c0bcfccd2a164ed7018cf92ff8c0f27b507061d` | PASS | `tests/registry-expansion/evidence/game-db-annalog.json` |
 | game | `db-croom` | GPL-3.0-or-later | `9b0b1e9b14b07a2e69db287e04f711e16af42b6cc85523b66bdfa640df80507a` | PASS | `tests/registry-expansion/evidence/game-db-croom.json` |
 | game | `db-cybercoaster` | CC-BY-4.0 | `40a7631e1ae15b2120437f080b623ea23c11d475429d568f11d33b0f80e234b1` | PASS | `tests/registry-expansion/evidence/game-db-cybercoaster.json` |
@@ -202,16 +206,15 @@ PASS counts: **9/9 consoles, 36/36 games, 16/16 controllers**.
 | game | `pipes-2600` | MIT | `5313fe8d2733d7d8e0ce5b53c4708552b8fb4daffe25fb5fb841cee350e7ff60` | PASS | `tests/registry-expansion/evidence/game-pipes-2600.json` |
 | game | `atari-pong` | MIT | `1d0a3c775cdebcc161b7db10e6f6c0701126d11bd8ebb91fe9a7fdd17e571ea2` | PASS | `tests/registry-expansion/evidence/game-atari-pong.json` |
 | game | `cyloid` | MIT | `1f000378288dedd61cbb4970f53d66cbd82406bad5f48127db683d2c3954e12a` | PASS | `tests/registry-expansion/evidence/game-cyloid.json` |
+| game | `robozzle-sms` | MIT | `c6ce30e7f0aaec6e2fdc951734c50778dd8b265522fd3ffdc6b8178177a2ce5d` | PASS | `tests/registry-expansion/evidence/game-robozzle-sms.json` |
+| game | `fast-and-fourier-ngp` | GPL-3.0-or-later (ps5-payload-dev/websrv repository license) | `12f983e9f688357e71060d781cf59da02733f7d1e08f3503906bf3a4a46ee46a` | PASS | `tests/registry-expansion/evidence/game-fast-and-fourier-ngp.json` |
+| game | `ihmesorsa-ws` | GPL-3.0-or-later (ps5-payload-dev/websrv repository license) | `a068b9506ccb646acd0bbf99d97d63a112b385acee72ebaeccd9915e1888a7f6` | PASS | `tests/registry-expansion/evidence/game-ihmesorsa-ws.json` |
+| game | `hover-vb` | GPL-3.0-or-later (ps5-payload-dev/websrv repository license) | `60c02282f65caa7e0dec750c839fdf3da3ade545227138572795660f90319bcf` | PASS | `tests/registry-expansion/evidence/game-hover-vb.json` |
 | controller | `gb-pad` | MIT | `—` | PASS | `tests/registry-expansion/evidence/controller-gb-pad.json` |
 | controller | `gbc-pad` | MIT | `—` | PASS | `tests/registry-expansion/evidence/controller-gbc-pad.json` |
 | controller | `gba-pad` | MIT | `—` | PASS | `tests/registry-expansion/evidence/controller-gba-pad.json` |
 | controller | `sms-pad` | MIT | `—` | PASS | `tests/registry-expansion/evidence/controller-sms-pad.json` |
-| controller | `gg-pad` | MIT | `—` | PASS | `tests/registry-expansion/evidence/controller-gg-pad.json` |
-| controller | `md-pad` | MIT | `—` | PASS | `tests/registry-expansion/evidence/controller-md-pad.json` |
 | controller | `a2600-pad` | MIT | `—` | PASS | `tests/registry-expansion/evidence/controller-a2600-pad.json` |
-| controller | `a5200-pad` | MIT | `—` | PASS | `tests/registry-expansion/evidence/controller-a5200-pad.json` |
-| controller | `a7800-pad` | MIT | `—` | PASS | `tests/registry-expansion/evidence/controller-a7800-pad.json` |
-| controller | `pce-pad` | MIT | `—` | PASS | `tests/registry-expansion/evidence/controller-pce-pad.json` |
 | controller | `ngp-pad` | MIT | `—` | PASS | `tests/registry-expansion/evidence/controller-ngp-pad.json` |
 | controller | `ws-pad` | MIT | `—` | PASS | `tests/registry-expansion/evidence/controller-ws-pad.json` |
 | controller | `vb-pad` | MIT | `—` | PASS | `tests/registry-expansion/evidence/controller-vb-pad.json` |
@@ -219,31 +222,54 @@ PASS counts: **9/9 consoles, 36/36 games, 16/16 controllers**.
 | controller | `playstation-pad` | MIT | `—` | PASS | `tests/registry-expansion/evidence/controller-playstation-pad.json` |
 | controller | `phone-virtual` | MIT | `—` | PASS | `tests/registry-expansion/evidence/controller-phone-virtual.json` |
 
-## 9. Runtime-blocked candidates (removed from the staged catalog)
+## 9. Runtime-blocked and removed candidates
 
-These cores were staged, run one-by-one against Kiri, and then removed because
-they did not meet the evidence bar. Their raw evidence files remain for audit.
+Every candidate below was staged and exercised in a real session, then removed
+because it did not meet the evidence bar (or had no console at all). Raw
+evidence files remain under `tests/registry-expansion/evidence/`.
 
 | Candidate | Exact reason | Evidence |
 | --- | --- | --- |
-| `ejs-snes-bsnes` (SNES bsnes) | Player returned HTTP 200 but `EJS_emulator.started` never became true: `page.waitForFunction: Timeout 90000ms exceeded`; reproduced with the upstream `pocket-bugs` ROM. Core is not bootable in this architecture/CDN combination. | `tests/registry-expansion/evidence/console-ejs-snes-bsnes.json`, `evidence/diag-bsnes.json` |
-| `ejs-n64-mupen` (Mupen64Plus-Next) | Core reported `started`, but frame counter stayed at 1 and the page raised `PAGEERROR: table index is out of bounds`; before/after frames identical. | `tests/registry-expansion/evidence/console-ejs-n64-mupen.json` |
-| `ejs-n64-parallel` (parallel-n64) | Player returned HTTP 200 but the core never started: `page.waitForFunction: Timeout 90000ms exceeded`. | `tests/registry-expansion/evidence/console-ejs-n64-parallel.json` |
+| `ejs-snes-bsnes` | `page.waitForFunction: Timeout 90000ms exceeded`; core never set `EJS_emulator.started`, also with the upstream `pocket-bugs` ROM. | `console-ejs-snes-bsnes.json` |
+| `ejs-n64-mupen` | Core started but frame counter stayed at 1 and `PAGEERROR: table index is out of bounds`; frames identical. | `console-ejs-n64-mupen.json` |
+| `ejs-n64-parallel` | `page.waitForFunction: Timeout 90000ms exceeded`; core never started. | `console-ejs-n64-parallel.json` |
+| `ejs-gg-genesis` / `gg-pad` with Sega Tween | Core started and frames advanced, but the captured canvas stayed black (no visible game or input response), including a `requestAnimationFrame` / `toDataURL` capture. | `session-01fix2.json`, `diag-gg-rAF-before.png` |
+| `ejs-md-genesis` / `md-pad` with the MIT test ROM and The Kessler Incident | Core started and frames advanced, but the title screen never changed after 14 gamepad indexes and keyboard input; no input-to-display proof. | `session-02fix2.json`, `session-03fix1.json` |
+| `ejs-pce-mednafen` / `pce-pad` | `PAGEERROR: memory access out of bounds`, frame counter stuck at 1; after fixing the unsafe ROM filename the core still did not render. | `session-03fix2.json` |
+| `a5200-pad`, `a7800-pad` | **staged, no console yet**: no open-licensed homebrew ROM with a canonical URL could be found for Atari 5200/7800; their earlier PASS rows were on GB systems and proved nothing, so they were removed. | `controller-a5200-pad.json`, `controller-a7800-pad.json` (historical, invalid) |
+| `gg-pad`, `md-pad`, `pce-pad` | Removed together with their consoles above: staged, no console that passes the evidence bar. | see rows above |
 
-The Tortimer homebrew ROM itself is valid: the same file boots in the existing
-native `gopher64-n64` console, where `/status` reported a live X11 window and
-frames advanced from 324 to 337 after `/input` POSTs, with distinct captured
-screenshots. That real session is the PASS evidence for `game-tortimer`.
+The four replacement pads *were* fixed with real consoles and games of their
+own systems: `sms-pad` → `ejs-sms-smsplus` + MIT RoboZZle SMS, `ngp-pad` →
+`ejs-ngp-mednafen` + Fast And Fourier, `ws-pad` → `ejs-ws-mednafen` +
+Ihmesorsa, `vb-pad` → `ejs-vb-beetle` + Hover Demo. The three generic profiles
+were re-checked against real games: `xbox-pad` on `RoboRun NES 1.1`
+(`ejs-nes-nestopia`), `playstation-pad` on `Annalog` (`ejs-nes-fceumm`), and
+`phone-virtual` on `Annalog` (`ejs-nes-fceumm`). All three show a captured
+frame pair with input delivered to the core.
 
-## 10. Verification and cleanup
+## 10. Runtime network dependency (loader.js / cores)
+
+The EmulatorJS player page requests `/emulator.js`, which the guest serves from
+the manifest's pinned emulator source:
+`https://cdn.emulatorjs.org/4.2.3/data/loader.js`, SHA-256
+`69e0903bf1e2f62ced78895e7e511fa26e11316f7eb734925c35e919ba1287b2` (7,594 bytes). The digest is verified on every fetch and the
+player also sets `EJS_pathtodata` to the same pinned 4.2.3 CDN directory, so the
+libretro core WASM/data are downloaded by the browser at run time. **This is a
+real network dependency**; offline runs need those bytes cached. Vendoring
+`loader.js` would be cheap (7.6 KB per console image), but the cores are much
+larger and still CDN-hosted, and changing the player contract would require
+re-running all 64 sessions, so it was not done in this review. Pinning is
+already in place and enforced by `registry.py`.
+
+## 11. Verification and cleanup (review follow-up)
 
 - `npm --prefix desktop test`: **303 tests, 303 pass, 0 fail**.
 - `npm --prefix desktop run check`: clean, exit 0.
-- `npm --prefix sdk test`: **18 tests, 18 pass, 0 fail** (needed local
-  gitignored `yaml`/`typescript` copies in `sdk/node_modules`).
+- `npm --prefix sdk test`: **18 tests, 18 pass, 0 fail**.
 - Python suite (`PYTHONPATH=. .venv/bin/python -m pytest -q --ignore=tests/url-source --ignore=tests/url-swarm`):
-  **255 passed, 11 subtests passed**.
+  **256 passed, 11 subtests passed**.
 - `git diff --check`: clean.
-- All 43 disposable sandboxes created by the E2E harness and probes were
-  `down`-ed and their folders removed. No pre-existing sandbox, including
-  `gc174-acceptance`, was stopped, downed or modified.
+- All disposable sandboxes created by the original run and this review were
+  `down`-ed and removed. `gc174-acceptance` and every pre-existing sandbox
+  were left untouched.
