@@ -21,9 +21,14 @@ import secrets
 import shutil
 import tempfile
 import time
+import urllib.error
+import urllib.request
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Callable
+from urllib.parse import unquote, urlparse
 
+from .catalog_db import CatalogDB
 from .registry import Registry, RegistryError, data_dir
 
 SECTIONS = {"console": "consoles", "game": "games", "controller": "controllers"}
@@ -39,12 +44,32 @@ CONSOLE_SETTINGS = ("cpus", "memory", "port", "network")
 EDITABLE_CONFIG_FIELDS = {"console": {"name", "baseId", "settings", "favorite"},
                           "controller": {"name", "baseId", "gamepads", "mapping", "favorite"}}
 MAX_GAME_BYTES = 16 * 1024 ** 3
+MAX_EMULATOR_BYTES = 128 * 1024 ** 2
 MAX_COVER_BYTES = 20 * 1024 ** 2
 CHUNK = 1024 * 1024
+Fetcher = Callable[[str], bytes]
 
 
 class LibraryError(ValueError):
     pass
+
+
+def fetch_url(url: str, *, max_bytes: int = MAX_EMULATOR_BYTES) -> bytes:
+    """Fetch one HTTPS URL into memory, bounded and without credentials."""
+    parsed = urlparse(url)
+    if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
+        raise LibraryError("source URL must use HTTPS without embedded credentials")
+    request = urllib.request.Request(url, headers={"User-Agent": "GameComposer/0.2"})
+    try:
+        with urllib.request.urlopen(request, timeout=60) as response:
+            if urlparse(getattr(response, "geturl", lambda: url)()).scheme != "https":
+                raise LibraryError("source URL redirect must stay on HTTPS")
+            data = response.read(max_bytes + 1)
+    except (urllib.error.URLError, OSError, TimeoutError) as exc:
+        raise LibraryError(f"cannot fetch {url}: {exc}") from exc
+    if len(data) > max_bytes:
+        raise LibraryError(f"{url} is larger than {max_bytes} bytes")
+    return data
 
 
 def _empty() -> dict:
@@ -67,6 +92,8 @@ def safe_file_name(name: str) -> str:
 @dataclass
 class Library:
     root: Path = field(default_factory=data_dir)
+    fetcher: Fetcher | None = None
+    _catalog: CatalogDB | None = field(default=None, init=False, repr=False)
 
     @property
     def path(self) -> Path:
@@ -76,19 +103,37 @@ class Library:
     def store(self) -> Path:
         return Path(self.root) / "library" / "files"
 
+    @property
+    def catalog(self) -> CatalogDB:
+        """The SQLite source of truth; the JSON file is kept as a mirror."""
+        if self._catalog is None:
+            self._catalog = CatalogDB(self.root)
+            self._catalog.connect().close()
+        return self._catalog
+
     # ---------------------------------------------------------- storage
     def load(self) -> dict:
-        if not self.path.is_file():
-            return _empty()
-        try:
-            data = json.loads(self.path.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError) as exc:
-            raise LibraryError(f"library file is unreadable: {self.path}: {exc}") from exc
-        if not isinstance(data, dict) or data.get("schemaVersion") != 1:
-            raise LibraryError(f"library file has an unknown format: {self.path}")
-        return {**_empty(), **data}
+        data = self.catalog.snapshot()
+        # Read-through: a JSON entry that was never migrated is still the
+        # user's data. Add it to the database view without dropping DB rows.
+        if self.path.is_file():
+            try:
+                mirror = json.loads(self.path.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError) as exc:
+                raise LibraryError(f"library file is unreadable: {self.path}: {exc}") from exc
+            if not isinstance(mirror, dict) or mirror.get("schemaVersion") != 1:
+                raise LibraryError(f"library file has an unknown format: {self.path}")
+            for kind, section in SECTIONS.items():
+                known = {item["id"] for item in data[section]}
+                for item in mirror.get(section, []) or []:
+                    if isinstance(item, dict) and item.get("id") and item["id"] not in known:
+                        data[section].append(item)
+                        known.add(item["id"])
+                        self.catalog.sync_snapshot(data)
+        return data
 
     def _save(self, data: dict) -> dict:
+        self.catalog.sync_snapshot(data)  # authoritative write happens first
         self.path.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.NamedTemporaryFile("w", dir=self.path.parent, delete=False, encoding="utf-8") as temp:
             json.dump(data, temp, indent=2)
@@ -119,8 +164,9 @@ class Library:
         if kind not in SECTIONS:
             raise LibraryError(f"only consoles, games and controllers go in the library, not {kind!r}")
         entry = registry.entry(kind, entry_id)
-        item = {"id": entry_id, "source": "registry", "name": entry["name"], "addedAt": int(time.time()),
-                "favorite": favorite, "registryVersion": entry.get("version")}
+        item = {"id": entry_id, "source": "registry", "provenance": "registry", "name": entry["name"],
+                "addedAt": int(time.time()), "favorite": favorite, "registryVersion": entry.get("version"),
+                "license": entry.get("license")}
         if kind == "game":
             item.update({"platform": entry["platform"], "consoleId": (entry.get("consoles") or [None])[0],
                          "fileName": entry["rom"]["fileName"], "sha256": entry["rom"]["sha256"],
@@ -138,11 +184,15 @@ class Library:
             raise LibraryError(f"game file not found: {source}")
         console = self.console_entry(console_id, registry)
         stored, digest, size = self._store_copy(source, MAX_GAME_BYTES)
+        existing = self.catalog.find_by_sha256("game", digest)
+        if existing:
+            return existing
         name = _title(title, source)
-        item = {"id": f"local-{digest[:12]}", "source": "local", "name": name, "platform": console["platform"],
-                "consoleId": console_id, "storedPath": str(stored), "originalPath": str(source),
-                "fileName": stored.name, "sha256": digest, "size": size, "favorite": favorite,
-                "notes": notes or "", "lastPlayedAt": None, "addedAt": int(time.time()), "coverPath": None}
+        item = {"id": f"local-{digest[:12]}", "source": "local", "provenance": "file", "name": name,
+                "platform": console["platform"], "consoleId": console_id, "storedPath": str(stored),
+                "originalPath": str(source), "fileName": stored.name, "sha256": digest, "size": size,
+                "favorite": favorite, "notes": notes or "", "lastPlayedAt": None,
+                "addedAt": int(time.time()), "coverPath": None}
         if cover_path:
             item.update(self._cover(cover_path))
         return self._replace("games", item)
@@ -156,6 +206,93 @@ class Library:
         if not files:
             raise LibraryError(f"no game files found in {root}")
         return [self.add_local_game(p, console_id=console_id, registry=registry) for p in files]
+
+    def add_uploaded_file(self, file_path: str | os.PathLike, *, kind: str = "game", name: str | None = None,
+                          console_id: str | None = None, registry: Registry | None = None,
+                          title: str | None = None, notes: str = "") -> dict:
+        """Persist a file the user uploaded, recording that it came from an upload."""
+        source = Path(file_path).expanduser().resolve(strict=False)
+        if not source.is_file():
+            raise LibraryError(f"uploaded file not found: {source}")
+        stored, digest, size = self._store_copy(source, MAX_GAME_BYTES)
+        existing = self.catalog.find_by_sha256(kind, digest)
+        if existing:
+            return existing
+        platform = None
+        if console_id and registry is not None:
+            platform = self.console_entry(console_id, registry)["platform"]
+        item = {"id": f"upload-{digest[:12]}", "source": "upload", "provenance": "upload",
+                "name": _title(name or title or source.name, None), "platform": platform,
+                "consoleId": console_id, "storedPath": str(stored), "originalPath": str(source),
+                "fileName": stored.name, "sha256": digest, "size": size, "favorite": True,
+                "notes": notes, "lastPlayedAt": None, "addedAt": int(time.time()), "coverPath": None}
+        return self._replace(SECTIONS[kind], item)
+
+    def inspect_url(self, url: str, *, max_bytes: int = MAX_EMULATOR_BYTES,
+                    fetcher: Fetcher | None = None) -> dict:
+        """Fetch and hash an HTTPS asset without adding it to the catalog."""
+        parsed = urlparse(url)
+        if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
+            raise LibraryError("source URL must use HTTPS without embedded credentials")
+        data = (fetcher or self.fetcher or fetch_url)(url)
+        if not data or len(data) > max_bytes:
+            raise LibraryError(f"{url}: asset must be between 1 byte and {max_bytes} bytes")
+        return {"url": url, "sha256": hashlib.sha256(data).hexdigest(), "size": len(data),
+                "fileName": Path(unquote(parsed.path)).name or "asset"}
+
+    def add_from_url(self, url: str, *, kind: str = "game", name: str | None = None, title: str | None = None,
+                     console_id: str | None = None, platform: str | None = None, registry: Registry | None = None,
+                     sha256: str | None = None, size: int | None = None, license: str | None = None,
+                     max_bytes: int | None = None, fetcher: Fetcher | None = None,
+                     notes: str = "", favorite: bool = True) -> dict:
+        """Fetch, verify, store and catalogue an HTTPS asset, pinned by SHA-256.
+
+        A second URL with the same digest for the same kind returns the
+        existing entry instead of writing a duplicate. Nothing is uploaded:
+        the bytes are copied into the local content-addressed store.
+        """
+        _section(kind)  # validate; keep the singular kind for catalog lookups
+        parsed = urlparse(url)
+        if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
+            raise LibraryError("source URL must use HTTPS without embedded credentials")
+        limit = max_bytes or (MAX_GAME_BYTES if kind == "game" else MAX_EMULATOR_BYTES)
+        fetch = fetcher or self.fetcher or fetch_url
+        data = fetch(url)
+        if not isinstance(data, (bytes, bytearray)):
+            raise LibraryError("URL fetcher must return bytes")
+        data = bytes(data)
+        if not data or len(data) > limit:
+            raise LibraryError(f"{url}: asset must be between 1 byte and {limit} bytes")
+        digest = hashlib.sha256(data).hexdigest()
+        if sha256 and digest != sha256.lower():
+            raise LibraryError(f"SHA-256 mismatch for {url}: expected {sha256.lower()}, got {digest}")
+        if size is not None and len(data) != size:
+            raise LibraryError(f"size mismatch for {url}: expected {size}, got {len(data)}")
+        existing = self.catalog.find_by_sha256(kind, digest)
+        if existing:
+            return existing
+        filename = Path(unquote(parsed.path)).name or ("game.bin" if kind == "game" else "emulator.bin")
+        filename = safe_file_name(filename)
+        with tempfile.NamedTemporaryFile(dir=self.store if self.store.is_dir() else None,
+                                         prefix=".url-", delete=False) as temp:
+            temp.write(data)
+            temporary = Path(temp.name)
+        try:
+            stored, digest, stored_size = self._store_copy(temporary, limit)
+        finally:
+            temporary.unlink(missing_ok=True)
+        if console_id and registry is not None:
+            platform = self.console_entry(console_id, registry)["platform"]
+        item_id = f"url-{digest[:12]}"
+        item = {"id": item_id, "source": "url", "provenance": "url", "url": url,
+                "name": _title(name or title or filename, None), "platform": platform,
+                "consoleId": console_id, "storedPath": str(stored), "fileName": stored.name,
+                "sha256": digest, "size": stored_size, "license": license,
+                "favorite": favorite, "notes": notes, "lastPlayedAt": None,
+                "addedAt": int(time.time()), "coverPath": None}
+        if kind == "console":
+            item["role"] = "emulator"
+        return self._replace(SECTIONS[kind], item)
 
     def _cover(self, cover_path) -> dict:
         cover = Path(cover_path).expanduser().resolve(strict=False)
@@ -189,7 +326,8 @@ class Library:
         """Save a console configuration: a registry console plus schema-backed settings."""
         base = registry.entry("console", base_id)
         now = int(time.time())
-        item = {"id": f"console-{secrets.token_hex(4)}", "source": "config", "name": _title(name or base["name"], None, "name"),
+        item = {"id": f"console-{secrets.token_hex(4)}", "source": "config", "provenance": "config",
+                "name": _title(name or base["name"], None, "name"),
                 "baseId": base_id, "platform": base["platform"], "model": base.get("model", ""),
                 "settings": console_settings(settings), "favorite": False, "addedAt": now, "updatedAt": now}
         return self._replace("consoles", item)
@@ -199,7 +337,8 @@ class Library:
         """Save a controller configuration: a registry controller plus gamepads and a button mapping."""
         base = registry.entry("controller", base_id)
         now = int(time.time())
-        item = {"id": f"controller-{secrets.token_hex(4)}", "source": "config", "name": _title(name or base["name"], None, "name"),
+        item = {"id": f"controller-{secrets.token_hex(4)}", "source": "config", "provenance": "config",
+                "name": _title(name or base["name"], None, "name"),
                 "baseId": base_id, "platforms": sorted(base.get("defaultMapping", {})),
                 "gamepads": _gamepads(base.get("gamepads", 1) if gamepads is None else gamepads),
                 "mapping": controller_mapping_config(base, mapping), "favorite": False, "addedAt": now, "updatedAt": now}
@@ -371,7 +510,7 @@ def _title(title, source: Path | None, label: str = "game title") -> str:
 
 def game_source(item: dict, registry: Registry) -> Path | bytes:
     """A verified local Path (own files) or bytes (registry games) for a game's ROM."""
-    if item.get("source") == "local":
+    if item.get("source") in ("local", "url", "upload"):
         path = Path(item["storedPath"])
         if not path.is_file():
             raise LibraryError(f"{item['name']}: the stored copy {path} is missing")

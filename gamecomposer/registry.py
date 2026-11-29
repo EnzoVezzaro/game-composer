@@ -21,6 +21,8 @@ from pathlib import Path, PurePosixPath
 from typing import Callable
 from urllib.parse import urlparse
 
+from . import local_catalog
+
 REGISTRY_REPO = "EnzoVezzaro/game-composer-registry"
 REGISTRY_COMMIT = "fddd40bd15b9646b41bc1b55983f3a19ee3ee0c7"  # tag v1.0.0
 REGISTRY_INDEX_SHA256 = "2cbb974fba9cb28b0349e6801158100408ff46dceb3efe0a51957a368a40e09b"
@@ -187,6 +189,8 @@ class Registry:
             index = validate_index(_json(cached.read_bytes(), "cached registry index"))
             fetched = _json((self._index_cache / "meta.json").read_bytes(), "cache metadata").get("fetchedAt")
             state, message = "offline", OFFLINE_MESSAGE
+        if self.index_url == DEFAULT_INDEX_URL:
+            index = local_catalog.merge(index)
         self._catalog = {"state": state, "message": message, "url": self.index_url,
                          "fetchedAt": fetched, "version": index.get("version"), "index": index}
         return self._catalog
@@ -234,8 +238,17 @@ class Registry:
         return data
 
     def file(self, item: dict) -> bytes:
-        """Download one registry file ({path, sha256, size}) and verify it."""
+        """Download one registry file ({path, sha256, size}) and verify it.
+
+        Built-in local entries carry ``localPath``; their bytes come from this
+        installation and are checked against the same pinned digest.
+        """
         path = safe_relative(item["path"], "registry file")
+        if item.get("localPath"):
+            data = Path(item["localPath"]).read_bytes()
+            if _sha(data) != item["sha256"] or (item.get("size") is not None and len(data) != item["size"]):
+                raise IntegrityError(f"local catalog file does not match its pinned SHA-256 ({path})")
+            return data
         return self._verified(self.base_url + path, item["sha256"], item.get("size"), path)
 
     def download(self, url: str, sha256: str, size: int | None = None) -> bytes:

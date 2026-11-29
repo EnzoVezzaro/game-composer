@@ -44,6 +44,8 @@ REGISTRY_OPERATIONS = (
     "manifest.parse", "manifest.dump", "manifest.import", "sandbox.export", "sandbox.duplicate",
     "library.detectLocalGame", "sandbox.createLocal",
     "library.addConsole", "library.addController", "library.updateItem",
+    "library.addFromUrl", "library.addUpload", "library.findByUrl", "library.findBySha256",
+    "library.inspectUrl", "sandbox.composeFromUrls", "sandbox.createFromUrls",
 )
 
 # ROM extension -> registry platform. Used only to pre-select a console in the
@@ -97,6 +99,49 @@ def _import_missing_files(document, base):
     return missing
 
 
+def _url_assets(payload, registry, library):
+    """Fetch, verify and persist both URL assets before any sandbox is written."""
+    from .local_catalog import N64_PLATFORM
+    from .library import MAX_EMULATOR_BYTES
+    platform = payload.get("platform") or N64_PLATFORM
+    emulator = library.add_from_url(
+        payload["emulatorUrl"], kind="console", name=payload.get("emulatorName") or "gopher64",
+        platform=platform, console_id=payload.get("consoleId"), registry=None,
+        sha256=payload.get("emulatorSha256"), size=payload.get("emulatorSize"),
+        license=payload.get("emulatorLicense") or "GPL-3.0",
+        max_bytes=payload.get("emulatorMaxBytes") or MAX_EMULATOR_BYTES,
+    )
+    game = library.add_from_url(
+        payload["gameUrl"], kind="game", name=payload.get("title"),
+        platform=platform, console_id=payload.get("consoleId"), registry=None,
+        sha256=payload.get("gameSha256"), size=payload.get("gameSize"),
+        license=payload.get("gameLicense"),
+    )
+    return emulator, game
+
+
+def _compose_url_assets(payload, registry, library, emulator, game):
+    """Manifest preview with pinned URL sources; no project, no download."""
+    from .local_catalog import N64_CONSOLE_ID, N64_CONTROLLER_ID
+    from .preview import compose, validate_text
+    from .sandboxes import _dump_yaml, slugify
+    console_id = payload.get("consoleId") or N64_CONSOLE_ID
+    controller_id = payload.get("controllerId") or N64_CONTROLLER_ID
+    parts = library.resolve_parts(console_id, controller_id, payload.get("mapping"))
+    descriptor = {"id": "url-game", "title": payload.get("title") or "URL game",
+                  "platform": payload.get("platform") or "n64", "fileName": game["fileName"]}
+    composed = compose(registry, name=slugify(payload.get("name") or "new-sandbox"), game=descriptor, **parts)
+    service = composed["document"]["services"][composed["service"]]
+    service["emulator"]["source"] = {"url": emulator["url"], "sha256": emulator["sha256"],
+                                     "maxBytes": payload.get("emulatorMaxBytes") or 128 * 1024 ** 2}
+    service["game"]["source"] = {"url": game["url"], "sha256": game["sha256"],
+                                 "maxBytes": min(payload.get("gameMaxBytes") or 2 * 1024 ** 3,
+                                                 8 * 1024 ** 3 - 1)}
+    text = _dump_yaml(composed["document"])
+    checked = validate_text(text)
+    return {"manifestText": text, "ok": checked["ok"], "errors": checked["errors"]}
+
+
 def _context(payload):
     from .library import Library
     from .registry import Registry, cache_dir, data_dir
@@ -125,6 +170,23 @@ def _dispatch(operation, p):
         return library.load()
     if operation == "library.add":
         return library.add_from_registry(registry, p["kind"], p["id"], favorite=p.get("favorite", True))
+    if operation == "library.addFromUrl":
+        return library.add_from_url(
+            p["url"], kind=p.get("kind", "game"), name=p.get("name"),
+            title=p.get("title"), console_id=p.get("consoleId"), platform=p.get("platform"),
+            registry=registry if p.get("consoleId") else None, sha256=p.get("sha256"),
+            size=p.get("size"), license=p.get("license"), max_bytes=p.get("maxBytes"),
+        )
+    if operation == "library.addUpload":
+        return library.add_uploaded_file(p["path"], kind=p.get("kind", "game"), name=p.get("name"),
+                                         console_id=p.get("consoleId"),
+                                         registry=registry if p.get("consoleId") else None)
+    if operation == "library.inspectUrl":
+        return library.inspect_url(p["url"], max_bytes=p.get("maxBytes") or 128 * 1024 ** 2)
+    if operation == "library.findByUrl":
+        return library.catalog.find_by_url(p.get("kind"), p["url"])
+    if operation == "library.findBySha256":
+        return library.catalog.find_by_sha256(p["kind"], p["sha256"])
     if operation == "library.addLocalGame":
         return library.add_local_game(p["path"], title=p.get("title"), console_id=p["consoleId"], registry=registry,
                                       cover_path=p.get("coverPath"), notes=p.get("notes", ""))
@@ -219,6 +281,19 @@ def _dispatch(operation, p):
                                            game_id=p["gameId"], controller_id=p["controllerId"],
                                            mapping=p.get("mapping"), overrides=p.get("overrides"),
                                            library=library, manifest_text=p.get("manifestText"), **common)
+    if operation == "sandbox.composeFromUrls":
+        emulator = {"url": p["emulatorUrl"], "sha256": p["emulatorSha256"], "fileName": "emulator"}
+        game = {"url": p["gameUrl"], "sha256": p["gameSha256"], "fileName": "game"}
+        return _compose_url_assets(p, registry, library, emulator, game)
+    if operation == "sandbox.createFromUrls":
+        emulator, game = _url_assets(p, registry, library)
+        from .local_catalog import N64_CONSOLE_ID, N64_CONTROLLER_ID
+        return sandboxes.create_from_url_assets(
+            p["name"], p.get("description", ""), emulator=emulator, game=game,
+            console_id=p.get("consoleId") or N64_CONSOLE_ID,
+            controller_id=p.get("controllerId") or N64_CONTROLLER_ID,
+            mapping=p.get("mapping"), library=library, manifest_text=p.get("manifestText"),
+            start=bool(p.get("start")))
     if operation == "sandbox.createLocal":
         game = library.add_local_game(p["romPath"], title=p.get("title"), console_id=p["consoleId"],
                                       registry=registry, cover_path=p.get("coverPath"), notes=p.get("notes", ""))

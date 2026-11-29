@@ -18,6 +18,18 @@
   if (!panel || typeof t !== 'function') return;
 
   const DESTINATIONS = ['project', 'sandboxes', 'registry', 'consoles', 'games', 'controllers', 'settings', 'wizard'];
+  // The owner's N64 case: gopher64 v1.2.4 (GPL-3.0) and the exact SM64 URL.
+  // Digests were computed from the downloaded bytes, not copied from a page.
+  const URL_PRESETS = Object.freeze({
+    n64: {
+      emulatorUrl: 'https://github.com/gopher64/gopher64/releases/download/v1.2.4/gopher64-linux-aarch64',
+      emulatorSha256: '738390197d834093246d1055b578399c7935a873b855edf5a4a442c57012144b',
+      gameUrl: 'https://github.com/jb1361/Super-Mario-64-AI/raw/development/Super%20Mario%2064%20(USA).z64',
+      gameSha256: '17ce077343c6133f8c9f2d6d6d9a4ab62c8cd2aa57c40aea1f490b4c8bb21d91',
+      title: 'Super Mario 64 (USA)', consoleId: 'gopher64-n64', controllerId: 'n64-pad', platform: 'n64',
+    },
+  });
+  studio.URL_PRESETS = URL_PRESETS;
   const state = {
     route: 'project',
     catalog: [],
@@ -407,6 +419,7 @@
     state.wizard = {
       stage: 0, source, name: '', description: '', document: null, manifestText: '',
       errors: [], validation: null, romPath: '', title: '', consoleId: '', controllerId: '', coverPath: '',
+      emulatorUrl: '', gameUrl: '', emulatorSha256: '', gameSha256: '', emulatorMeta: null, gameMeta: null,
       fieldPath: '', fieldValue: '', checked: false,
     };
     navigate('wizard');
@@ -466,6 +479,7 @@
       ['template', t('create.sourceTemplate'), t('create.fromTemplate')],
       ['library', t('create.sourceLibrary'), t('create.fromLibrary')],
       ['local', t('create.sourceLocal'), t('create.fromLocal')],
+      ['url', t('create.sourceUrl'), t('create.fromUrl')],
     ];
     for (const [type, title, detail] of options) {
       sources.append(node('button', {
@@ -474,6 +488,7 @@
           if (type === 'template') navigate(`registry/detail/${encodeURIComponent(state.catalog[0]?.id || '')}`);
           else {
             w.source = { type };
+            if (type === 'url' && !w.emulatorUrl && !w.gameUrl) Object.assign(w, URL_PRESETS.n64);
             renderWizard();
           }
         },
@@ -509,6 +524,31 @@
       form.append(node('label', { className: 'field' }, [node('span', { text: t('library.gameTitle') }), title]));
       form.append(picker('library.console', w.consoleOptions || [], w.consoleId, (value) => { w.consoleId = value; composeDraft().then(() => renderWizard()); }));
       form.append(picker('library.controllersNote', w.controllerOptions || [], w.controllerId, (value) => { w.controllerId = value; composeDraft().then(() => renderWizard()); }));
+    } else if (w.source.type === 'url') {
+      form.append(button(t('create.useN64Example'), () => { Object.assign(w, URL_PRESETS.n64); renderWizard(); }));
+      const urlField = (labelKey, key, metaKey, digestKey) => {
+        const input = node('input', { type: 'text', 'aria-label': t(labelKey), value: w[key] || '', placeholder: t(labelKey) });
+        input.addEventListener('input', () => {
+          w[key] = input.value;
+          if (metaKey) { w[metaKey] = null; w[digestKey] = ''; }
+        });
+        input.addEventListener('change', () => { composeDraft().then(() => renderWizard()); });
+        form.append(node('label', { className: 'field' }, [node('span', { text: t(labelKey) }), input]));
+      };
+      urlField('create.emulatorUrl', 'emulatorUrl', 'emulatorMeta', 'emulatorSha256');
+      urlField('create.gameUrl', 'gameUrl', 'gameMeta', 'gameSha256');
+      const digestField = (labelKey, key) => {
+        const input = node('input', { type: 'text', 'aria-label': t(labelKey), value: w[key] || '', placeholder: t(labelKey) });
+        input.addEventListener('input', () => { w[key] = input.value; });
+        input.addEventListener('change', () => { composeDraft().then(() => renderWizard()); });
+        form.append(node('label', { className: 'field' }, [node('span', { text: t(labelKey) }), input]));
+      };
+      digestField('create.emulatorSha256', 'emulatorSha256');
+      digestField('create.gameSha256', 'gameSha256');
+      form.append(picker('create.pickConsole', (state.catalog || []).filter((entry) => entry.kind === 'console'), w.consoleId,
+        (value) => { w.consoleId = value; composeDraft().then(() => renderWizard()); }));
+      form.append(picker('create.pickController', (state.catalog || []).filter((entry) => entry.kind === 'controller'), w.controllerId,
+        (value) => { w.controllerId = value; composeDraft().then(() => renderWizard()); }));
     } else if (w.source.type === 'library') {
       try {
         state.library = await request('library.list');
@@ -561,10 +601,32 @@
     select.addEventListener('change', () => onChange(select.value));
     return node('label', { className: 'field' }, [node('span', { text: t(label) }), select]);
   }
+  async function composeUrlDraft(w) {
+    if (!w.emulatorUrl || !w.gameUrl) return;
+    for (const [urlKey, metaKey, digestKey, maxBytes] of [
+      ['emulatorUrl', 'emulatorMeta', 'emulatorSha256', 128 * 1024 ** 2],
+      ['gameUrl', 'gameMeta', 'gameSha256', 2 * 1024 ** 3],
+    ]) {
+      const meta = w[metaKey];
+      if (meta && meta.url === w[urlKey] && w[digestKey] === meta.sha256) continue;
+      const found = await request('library.inspectUrl', { url: w[urlKey], maxBytes });
+      w[metaKey] = found;
+      w[digestKey] = found.sha256;
+    }
+    const composed = await request('sandbox.composeFromUrls', {
+      name: w.name || 'new-sandbox', title: w.title || undefined,
+      emulatorUrl: w.emulatorUrl, gameUrl: w.gameUrl,
+      emulatorSha256: w.emulatorSha256, gameSha256: w.gameSha256,
+      consoleId: w.consoleId || undefined, controllerId: w.controllerId || undefined,
+    });
+    w.manifestText = composed.manifestText;
+  }
   async function composeDraft() {
     const w = state.wizard;
     try {
-      if (w.source.type === 'local') {
+      if (w.source.type === 'url') {
+        await composeUrlDraft(w);
+      } else if (w.source.type === 'local') {
         if (!w.romPath) return;
         const composed = await request('sandbox.compose', {
           name: w.name || 'new-sandbox', localPath: w.romPath, title: w.title,
@@ -649,6 +711,15 @@
     else if (w.source.type === 'local') {
       operation = 'sandbox.createLocal';
       Object.assign(payload, { romPath: w.romPath, title: w.title, consoleId: w.consoleId, controllerId: w.controllerId || undefined, coverPath: w.coverPath || undefined });
+    } else if (w.source.type === 'url') {
+      operation = 'sandbox.createFromUrls';
+      Object.assign(payload, {
+        emulatorUrl: w.emulatorUrl, gameUrl: w.gameUrl,
+        emulatorSha256: w.emulatorSha256 || undefined, gameSha256: w.gameSha256 || undefined,
+        emulatorSize: w.emulatorMeta?.size, gameSize: w.gameMeta?.size,
+        title: w.title || undefined, platform: 'n64',
+        consoleId: w.consoleId || undefined, controllerId: w.controllerId || undefined,
+      });
     } else {
       Object.assign(payload, { gameId: w.source.id, consoleId: w.consoleId, controllerId: w.controllerId || undefined });
     }
@@ -742,7 +813,8 @@
     const w = state.wizard;
     const facts = [
       [t('create.name'), w.name], [t('create.description'), w.description || '—'],
-      [t('create.source'), w.source.type === 'template' ? w.source.id : w.source.type === 'local' ? w.romPath : w.source.id],
+      [t('create.source'), w.source.type === 'template' ? w.source.id : w.source.type === 'local' ? w.romPath
+        : w.source.type === 'url' ? `${w.emulatorUrl} + ${w.gameUrl}` : w.source.id],
       ...(w.source.type === 'template' ? [] : [[t('create.pickConsole'), w.consoleId || '—'], [t('create.pickController'), w.controllerId || '—']]),
       [t('create.declared'), w.document ? t('create.services', { count: Object.keys(w.document.services || {}).length }) : '—'],
       [t('status.valid'), w.validation ? (w.validation.ok ? t('status.valid') : t('status.invalid')) : '—'],
