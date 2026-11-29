@@ -11,7 +11,12 @@ const steps = require(path.resolve(stepsFile));
 if (process.env.GC_QA_USER_DATA) app.setPath('userData', path.resolve(process.env.GC_QA_USER_DATA));
 require('./qa-launch.cjs');
 
+// Only the first window is the app; later ones (player, hidden preview
+// capture) must not re-run the steps or exit the app.
+let stepsStarted = false;
 app.on('browser-window-created', (_event, win) => {
+  if (stepsStarted) return;
+  stepsStarted = true;
   win.webContents.once('did-finish-load', async () => {
     fs.mkdirSync(outDir, { recursive: true });
     const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));

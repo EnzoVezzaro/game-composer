@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { createPreviewStore, previewKey } = require('../src/sandbox-preview.cjs');
+const { createPreviewStore, previewKey, isBlank, PRESS_PLAY, SCREEN_RECT, MAX_ATTEMPTS } = require('../src/sandbox-preview.cjs');
 const { isLoopbackUrl } = require('../src/main.cjs');
 
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
@@ -17,7 +17,8 @@ function fakeWindowClass(log) {
         setAudioMuted: (v) => log.push({ muted: v }),
         setWindowOpenHandler: () => log.push({ denyOpen: true }),
         on: () => {},
-        capturePage: async () => ({ isEmpty: () => false, resize: () => ({ toPNG: () => PNG }), toPNG: () => PNG }),
+        executeJavaScript: async (code) => { log.push({ js: code }); if (code === SCREEN_RECT) return { x: 0, y: 200, width: 512, height: 480 }; const first = !this.pressed; this.pressed = true; return first; },
+        capturePage: async (rect) => (log.push({ rect: rect || null }), { isEmpty: () => false, resize: () => ({ toPNG: () => PNG }), toPNG: () => PNG }),
       };
     }
     async loadURL(url) { log.push({ loaded: url }); }
@@ -42,6 +43,13 @@ test('first boot captures once in a hidden muted sandboxed window and saves a PN
   assert.ok(log.some((e) => e.muted === true));
   assert.ok(log.some((e) => e.denyOpen));
   assert.ok(log.some((e) => e.destroyed));
+  // Only the Play button is pressed.
+  // Round 1 presses Play and waits; round 2 captures the booted game.
+  assert.deepEqual(log.filter((e) => e.js).map((e) => e.js), [PRESS_PLAY, PRESS_PLAY, SCREEN_RECT]);
+  assert.match(PRESS_PLAY, /done\[sel\] = true/);
+  // The capture is cropped to the game canvas.
+  assert.deepEqual(log.find((e) => 'rect' in e).rect, { x: 0, y: 200, width: 512, height: 480 });
+  assert.match(PRESS_PLAY, /'#start', '\.ejs_start_button'/);
   assert.ok(fs.existsSync(path.join(dir, `${previewKey('/p/gamecomposer.yml', 'nes')}.png`)));
   // Later boots reuse the first image: no second window.
   const before = log.filter((e) => e.created).length;
@@ -81,4 +89,26 @@ test('IPC, preload and renderer are wired; pixel cover stays the fallback', () =
   assert.match(renderer, /ensurePreview\(row, health === 'responding'\);/);
   assert.match(renderer, /previewImage\(previewFor\(row\.configPath, row\.service\), 'recent-thumb'\) \|\| coverImage\(/);
   assert.match(renderer, /previewImage\(projectPreview\(project\.configPath\), 'recent-thumb'\) \|\| coverImage\(/);
+});
+
+test('blank frames are retried, then nothing is saved; attempts are capped per session', async () => {
+  const flat = Buffer.alloc(64 * 64 * 4, 0x55);
+  const varied = Buffer.alloc(64 * 64 * 4); for (let i = 0; i < varied.length; i += 1) varied[i] = (i * 37) & 0xff;
+  const bordered = Buffer.from(flat); for (let i = 0; i < 64 * 4 * 6; i += 1) bordered[i] = 0; // grey canvas, thick black border
+  const game = Buffer.alloc(64 * 64 * 4); for (let p = 0; p < 64 * 64; p += 1) { if (p % 9 === 0) { game[p * 4 + 1] = 0xc0; game[p * 4] = 0x30; } } // black + green text
+  assert.equal(isBlank({ toBitmap: () => flat }), true);
+  assert.equal(isBlank({ toBitmap: () => varied }), false);
+  assert.equal(isBlank({ toBitmap: () => bordered }), true);
+  assert.equal(isBlank({ toBitmap: () => game }), false);
+  let windows = 0;
+  class Blank {
+    constructor() { windows += 1; this.webContents = { on() {}, executeJavaScript: async () => null, capturePage: async () => ({ isEmpty: () => false, toBitmap: () => flat, toPNG: () => PNG }) }; }
+    async loadURL() {} isDestroyed() { return false; } destroy() {}
+  }
+  const dir = tmp();
+  const store = createPreviewStore({ directory: dir, BrowserWindow: Blank, isLoopbackUrl, settleMs: 0, wait: async () => {} });
+  const args = { configPath: '/b', service: 'nes', url: 'http://127.0.0.1:1/' };
+  for (let i = 0; i < MAX_ATTEMPTS + 2; i += 1) assert.equal(await store.capture(args), null);
+  assert.equal(windows, MAX_ATTEMPTS);
+  assert.deepEqual(fs.readdirSync(dir), []);
 });
