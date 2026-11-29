@@ -1,0 +1,172 @@
+{
+  "at": "2026-11-29T04:45:02.660Z",
+  "entryId": "ejs-md-genesis__md-pad",
+  "platform": "md",
+  "core": "segaMD",
+  "game": "The Kessler Incident",
+  "playerUrl": "http://127.0.0.1:53133/",
+  "state": {
+    "started": true,
+    "paused": false,
+    "failedToStart": false,
+    "system": "segaMD",
+    "gameUrl": "/rom",
+    "frameCount": 210
+  },
+  "finalState": {
+    "started": true,
+    "paused": false,
+    "frameCount": 453,
+    "inputLog": [
+      {
+        "button": "START",
+        "index": 3,
+        "pressed": true,
+        "ok": true,
+        "t": 1795927498708,
+        "iso": "2026-11-29T04:44:58.708Z"
+      },
+      {
+        "button": "START",
+        "index": 3,
+        "pressed": false,
+        "ok": true,
+        "t": 1795927498892,
+        "iso": "2026-11-29T04:44:58.892Z"
+      },
+      {
+        "button": "BUTTON_2",
+        "index": 0,
+        "pressed": true,
+        "ok": true,
+        "t": 1795927499116,
+        "iso": "2026-11-29T04:44:59.116Z"
+      },
+      {
+        "button": "BUTTON_2",
+        "index": 0,
+        "pressed": false,
+        "ok": true,
+        "t": 1795927499302,
+        "iso": "2026-11-29T04:44:59.302Z"
+      },
+      {
+        "button": "DPAD_UP",
+        "index": 4,
+        "pressed": true,
+        "ok": true,
+        "t": 1795927499525,
+        "iso": "2026-11-29T04:44:59.525Z"
+      },
+      {
+        "button": "DPAD_UP",
+        "index": 4,
+        "pressed": false,
+        "ok": true,
+        "t": 1795927499708,
+        "iso": "2026-11-29T04:44:59.708Z"
+      },
+      {
+        "button": "DPAD_RIGHT",
+        "index": 7,
+        "pressed": true,
+        "ok": true,
+        "t": 1795927499932,
+        "iso": "2026-11-29T04:44:59.932Z"
+      },
+      {
+        "button": "DPAD_RIGHT",
+        "index": 7,
+        "pressed": false,
+        "ok": true,
+        "t": 1795927500123,
+        "iso": "2026-11-29T04:45:00.123Z"
+      },
+      {
+        "button": "BUTTON_1",
+        "index": 8,
+        "pressed": true,
+        "ok": true,
+        "t": 1795927500355,
+        "iso": "2026-11-29T04:45:00.355Z"
+      },
+      {
+        "button": "BUTTON_1",
+        "index": 8,
+        "pressed": false,
+        "ok": true,
+        "t": 1795927500538,
+        "iso": "2026-11-29T04:45:00.538Z"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "button": "START",
+      "accepted": true
+    },
+    {
+      "button": "BUTTON_2",
+      "accepted": true
+    },
+    {
+      "button": "DPAD_UP",
+      "accepted": true
+    },
+    {
+      "button": "DPAD_RIGHT",
+      "accepted": true
+    },
+    {
+      "button": "BUTTON_1",
+      "accepted": true
+    }
+  ],
+  "events": [
+    {
+      "at": "2026-11-29T04:44:53.622Z",
+      "event": "goto",
+      "status": 200
+    },
+    {
+      "at": "2026-11-29T04:44:53.849Z",
+      "event": "start-click"
+    },
+    {
+      "at": "2026-11-29T04:44:58.708Z",
+      "event": "before-frame",
+      "sha256": "964672eb0937bdb6cc5679c2339a54de40495401a0248e501402587ee3fd9bac",
+      "frameCount": 210
+    },
+    {
+      "at": "2026-11-29T04:45:02.660Z",
+      "event": "after-frame",
+      "sha256": "964672eb0937bdb6cc5679c2339a54de40495401a0248e501402587ee3fd9bac",
+      "frameCount": 453,
+      "inputCount": 10
+    }
+  ],
+  "consoleErrors": [],
+  "frames": {
+    "before": {
+      "file": "/Users/mac/orca/workspaces/game-composer/gc-registry-expand/tests/registry-expansion/evidence/ejs-md-genesis__md-pad-before.png",
+      "bytes": 26280,
+      "sha256": "964672eb0937bdb6cc5679c2339a54de40495401a0248e501402587ee3fd9bac"
+    },
+    "after": {
+      "file": "/Users/mac/orca/workspaces/game-composer/gc-registry-expand/tests/registry-expansion/evidence/ejs-md-genesis__md-pad-after.png",
+      "bytes": 26280,
+      "sha256": "964672eb0937bdb6cc5679c2339a54de40495401a0248e501402587ee3fd9bac"
+    }
+  },
+  "checks": {
+    "player_http_ok": true,
+    "emulator_started": true,
+    "core_matches": true,
+    "frame_captured": true,
+    "input_reached_core": true,
+    "frame_changed": false,
+    "frames_advanced": true
+  },
+  "status": "FAIL"
+}

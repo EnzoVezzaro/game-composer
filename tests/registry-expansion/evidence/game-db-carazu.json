@@ -1,0 +1,220 @@
+{
+  "at": "2026-11-29T04:16:27+00:00",
+  "entryId": "game-db-carazu",
+  "platform": "gb",
+  "core": "gb",
+  "game": {
+    "kind": "game",
+    "id": "db-carazu",
+    "version": "1.0.0",
+    "publisher": "Martin Holtkamp",
+    "name": "Carazu",
+    "description": "Carazu for GB \u2014 GPL-3.0-or-later. Source: Homebrew Hub database entry carazu.",
+    "platform": "gb",
+    "consoles": [
+      "ejs-gb-gambatte",
+      "ejs-gb-mgba"
+    ],
+    "license": "GPL-3.0-or-later",
+    "licenseFile": "licenses/db-carazu.license.json",
+    "sourceUrl": "https://github.com/mholtkamp/carazu",
+    "tags": [
+      "gb",
+      "homebrew",
+      "open-license"
+    ],
+    "rom": {
+      "fileName": "carazu.gb",
+      "bundled": false,
+      "url": "https://raw.githubusercontent.com/gbdev/database/da546b35b9f732177a417701d527d3d9ce1df39d/entries/carazu/carazu.gb",
+      "sha256": "eef9dea9ecba15be7b21f3495e8c8bad937a0b2245cac09eec8baf61dfc91fb5",
+      "size": 262144
+    },
+    "files": [
+      {
+        "path": "licenses/db-carazu.license.json",
+        "size": 1012,
+        "sha256": "76c12e37c9cf0f043a0954cfaebb7f553678123f563274efc78959ec7f0fcf4f"
+      }
+    ],
+    "size": 262144,
+    "verified": true
+  },
+  "playerUrl": "http://127.0.0.1:49960/",
+  "state": {
+    "started": true,
+    "paused": false,
+    "failedToStart": false,
+    "system": "gb",
+    "gameUrl": "/rom",
+    "frameCount": 211
+  },
+  "finalState": {
+    "started": true,
+    "paused": false,
+    "frameCount": 451,
+    "inputLog": [
+      {
+        "button": "START",
+        "index": 3,
+        "pressed": true,
+        "ok": true,
+        "t": 1795925782718,
+        "iso": "2026-11-29T04:16:22.718Z"
+      },
+      {
+        "button": "START",
+        "index": 3,
+        "pressed": false,
+        "ok": true,
+        "t": 1795925782900,
+        "iso": "2026-11-29T04:16:22.900Z"
+      },
+      {
+        "button": "BUTTON_2",
+        "index": 0,
+        "pressed": true,
+        "ok": true,
+        "t": 1795925783122,
+        "iso": "2026-11-29T04:16:23.122Z"
+      },
+      {
+        "button": "BUTTON_2",
+        "index": 0,
+        "pressed": false,
+        "ok": true,
+        "t": 1795925783304,
+        "iso": "2026-11-29T04:16:23.304Z"
+      },
+      {
+        "button": "DPAD_UP",
+        "index": 4,
+        "pressed": true,
+        "ok": true,
+        "t": 1795925783526,
+        "iso": "2026-11-29T04:16:23.526Z"
+      },
+      {
+        "button": "DPAD_UP",
+        "index": 4,
+        "pressed": false,
+        "ok": true,
+        "t": 1795925783710,
+        "iso": "2026-11-29T04:16:23.710Z"
+      },
+      {
+        "button": "DPAD_RIGHT",
+        "index": 7,
+        "pressed": true,
+        "ok": true,
+        "t": 1795925783932,
+        "iso": "2026-11-29T04:16:23.932Z"
+      },
+      {
+        "button": "DPAD_RIGHT",
+        "index": 7,
+        "pressed": false,
+        "ok": true,
+        "t": 1795925784114,
+        "iso": "2026-11-29T04:16:24.114Z"
+      },
+      {
+        "button": "BUTTON_1",
+        "index": 8,
+        "pressed": true,
+        "ok": true,
+        "t": 1795925784336,
+        "iso": "2026-11-29T04:16:24.336Z"
+      },
+      {
+        "button": "BUTTON_1",
+        "index": 8,
+        "pressed": false,
+        "ok": true,
+        "t": 1795925784520,
+        "iso": "2026-11-29T04:16:24.520Z"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "button": "START",
+      "accepted": true
+    },
+    {
+      "button": "BUTTON_2",
+      "accepted": true
+    },
+    {
+      "button": "DPAD_UP",
+      "accepted": true
+    },
+    {
+      "button": "DPAD_RIGHT",
+      "accepted": true
+    },
+    {
+      "button": "BUTTON_1",
+      "accepted": true
+    }
+  ],
+  "events": [
+    {
+      "at": "2026-11-29T04:16:16.811Z",
+      "event": "goto",
+      "status": 200
+    },
+    {
+      "at": "2026-11-29T04:16:17.147Z",
+      "event": "start-click"
+    },
+    {
+      "at": "2026-11-29T04:16:22.718Z",
+      "event": "before-frame",
+      "sha256": "c2f470a4baa7bcbe945217492859a85625a58fa89c44a276831404029ce62ec8",
+      "frameCount": 211
+    },
+    {
+      "at": "2026-11-29T04:16:26.634Z",
+      "event": "after-frame",
+      "sha256": "4d2fa7bbbd714313a2434966f2361ec9a0636f73d0c7c8d8a2e2341b03d3c611",
+      "frameCount": 451,
+      "inputCount": 10
+    }
+  ],
+  "consoleErrors": [],
+  "frames": {
+    "before": {
+      "file": "/Users/mac/orca/workspaces/game-composer/gc-registry-expand/tests/registry-expansion/evidence/ejs-gb-gambatte__gb-pad-before.png",
+      "bytes": 4132,
+      "sha256": "c2f470a4baa7bcbe945217492859a85625a58fa89c44a276831404029ce62ec8"
+    },
+    "after": {
+      "file": "/Users/mac/orca/workspaces/game-composer/gc-registry-expand/tests/registry-expansion/evidence/ejs-gb-gambatte__gb-pad-after.png",
+      "bytes": 4765,
+      "sha256": "4d2fa7bbbd714313a2434966f2361ec9a0636f73d0c7c8d8a2e2341b03d3c611"
+    }
+  },
+  "checks": {
+    "player_http_ok": true,
+    "emulator_started": true,
+    "core_matches": true,
+    "frame_captured": true,
+    "input_reached_core": true,
+    "frame_changed": true,
+    "frames_advanced": true
+  },
+  "status": "PASS",
+  "captureExit": 0,
+  "captureOutput": "ejs-gb-gambatte__gb-pad PASS core=gb frames=211->451 inputs=10 sha=c2f470a4ba->4d2fa7bbbd\n\n",
+  "upOutput": "gb: started http://127.0.0.1:49960/\n\n",
+  "down": {
+    "exit": 0,
+    "output": "gb: removed; saves and user data preserved\n\n"
+  },
+  "consoleId": "ejs-gb-gambatte",
+  "controllerId": "gb-pad",
+  "sandbox": "gc-exp-21-ejs-gb-gambatte-db-carazu",
+  "manifest": "/Users/mac/orca/workspaces/game-composer/gc-registry-expand/tests/registry-expansion/.data/sandboxes/gc-exp-21-ejs-gb-gambatte-db-carazu/gamecomposer.yml",
+  "evidencePath": "tests/registry-expansion/evidence/game-db-carazu.json"
+}

@@ -1,0 +1,220 @@
+{
+  "at": "2026-11-29T04:16:57+00:00",
+  "entryId": "game-db-bit-bang",
+  "platform": "gb",
+  "core": "gb",
+  "game": {
+    "kind": "game",
+    "id": "db-bit-bang",
+    "version": "1.0.0",
+    "publisher": "StudioGuma",
+    "name": "Bit Bang",
+    "description": "Bit Bang for GB \u2014 GPL-3.0-or-later. Source: Homebrew Hub database entry bit_bang.",
+    "platform": "gb",
+    "consoles": [
+      "ejs-gb-gambatte",
+      "ejs-gb-mgba"
+    ],
+    "license": "GPL-3.0-or-later",
+    "licenseFile": "licenses/db-bit-bang.license.json",
+    "sourceUrl": "https://github.com/StudioGuma/bit_bang",
+    "tags": [
+      "gb",
+      "homebrew",
+      "open-license"
+    ],
+    "rom": {
+      "fileName": "bit_bang.gb",
+      "bundled": false,
+      "url": "https://raw.githubusercontent.com/gbdev/database/da546b35b9f732177a417701d527d3d9ce1df39d/entries/bit_bang/bit_bang.gb",
+      "sha256": "2a4e25370cab3fa7b76a7ca630321b585be70aa4030ac776228c0641154c7735",
+      "size": 32768
+    },
+    "files": [
+      {
+        "path": "licenses/db-bit-bang.license.json",
+        "size": 1112,
+        "sha256": "0271f041d90cac2d0a6737ba5a85ffbf835439d0615c8294804ad78424f3842d"
+      }
+    ],
+    "size": 32768,
+    "verified": true
+  },
+  "playerUrl": "http://127.0.0.1:50026/",
+  "state": {
+    "started": true,
+    "paused": false,
+    "failedToStart": false,
+    "system": "gb",
+    "gameUrl": "/rom",
+    "frameCount": 205
+  },
+  "finalState": {
+    "started": true,
+    "paused": false,
+    "frameCount": 445,
+    "inputLog": [
+      {
+        "button": "START",
+        "index": 3,
+        "pressed": true,
+        "ok": true,
+        "t": 1795925812289,
+        "iso": "2026-11-29T04:16:52.289Z"
+      },
+      {
+        "button": "START",
+        "index": 3,
+        "pressed": false,
+        "ok": true,
+        "t": 1795925812471,
+        "iso": "2026-11-29T04:16:52.471Z"
+      },
+      {
+        "button": "BUTTON_2",
+        "index": 0,
+        "pressed": true,
+        "ok": true,
+        "t": 1795925812694,
+        "iso": "2026-11-29T04:16:52.694Z"
+      },
+      {
+        "button": "BUTTON_2",
+        "index": 0,
+        "pressed": false,
+        "ok": true,
+        "t": 1795925812877,
+        "iso": "2026-11-29T04:16:52.877Z"
+      },
+      {
+        "button": "DPAD_UP",
+        "index": 4,
+        "pressed": true,
+        "ok": true,
+        "t": 1795925813102,
+        "iso": "2026-11-29T04:16:53.102Z"
+      },
+      {
+        "button": "DPAD_UP",
+        "index": 4,
+        "pressed": false,
+        "ok": true,
+        "t": 1795925813291,
+        "iso": "2026-11-29T04:16:53.291Z"
+      },
+      {
+        "button": "DPAD_RIGHT",
+        "index": 7,
+        "pressed": true,
+        "ok": true,
+        "t": 1795925813520,
+        "iso": "2026-11-29T04:16:53.520Z"
+      },
+      {
+        "button": "DPAD_RIGHT",
+        "index": 7,
+        "pressed": false,
+        "ok": true,
+        "t": 1795925813702,
+        "iso": "2026-11-29T04:16:53.702Z"
+      },
+      {
+        "button": "BUTTON_1",
+        "index": 8,
+        "pressed": true,
+        "ok": true,
+        "t": 1795925813924,
+        "iso": "2026-11-29T04:16:53.924Z"
+      },
+      {
+        "button": "BUTTON_1",
+        "index": 8,
+        "pressed": false,
+        "ok": true,
+        "t": 1795925814107,
+        "iso": "2026-11-29T04:16:54.107Z"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "button": "START",
+      "accepted": true
+    },
+    {
+      "button": "BUTTON_2",
+      "accepted": true
+    },
+    {
+      "button": "DPAD_UP",
+      "accepted": true
+    },
+    {
+      "button": "DPAD_RIGHT",
+      "accepted": true
+    },
+    {
+      "button": "BUTTON_1",
+      "accepted": true
+    }
+  ],
+  "events": [
+    {
+      "at": "2026-11-29T04:16:45.346Z",
+      "event": "goto",
+      "status": 200
+    },
+    {
+      "at": "2026-11-29T04:16:45.580Z",
+      "event": "start-click"
+    },
+    {
+      "at": "2026-11-29T04:16:52.288Z",
+      "event": "before-frame",
+      "sha256": "348922b6fee97f338bfcd4fa93af05302e19870bf816e1aac6adec324616d819",
+      "frameCount": 205
+    },
+    {
+      "at": "2026-11-29T04:16:56.216Z",
+      "event": "after-frame",
+      "sha256": "7a7e39ab45b06da4e4a119fad5dd9b77d3c24e55d0f25e1568e2d5050903e446",
+      "frameCount": 445,
+      "inputCount": 10
+    }
+  ],
+  "consoleErrors": [],
+  "frames": {
+    "before": {
+      "file": "/Users/mac/orca/workspaces/game-composer/gc-registry-expand/tests/registry-expansion/evidence/ejs-gb-gambatte__gb-pad-before.png",
+      "bytes": 4974,
+      "sha256": "348922b6fee97f338bfcd4fa93af05302e19870bf816e1aac6adec324616d819"
+    },
+    "after": {
+      "file": "/Users/mac/orca/workspaces/game-composer/gc-registry-expand/tests/registry-expansion/evidence/ejs-gb-gambatte__gb-pad-after.png",
+      "bytes": 4060,
+      "sha256": "7a7e39ab45b06da4e4a119fad5dd9b77d3c24e55d0f25e1568e2d5050903e446"
+    }
+  },
+  "checks": {
+    "player_http_ok": true,
+    "emulator_started": true,
+    "core_matches": true,
+    "frame_captured": true,
+    "input_reached_core": true,
+    "frame_changed": true,
+    "frames_advanced": true
+  },
+  "status": "PASS",
+  "captureExit": 0,
+  "captureOutput": "ejs-gb-gambatte__gb-pad PASS core=gb frames=205->445 inputs=10 sha=348922b6fe->7a7e39ab45\n\n",
+  "upOutput": "gb: started http://127.0.0.1:50026/\n\n",
+  "down": {
+    "exit": 0,
+    "output": "gb: removed; saves and user data preserved\n\n"
+  },
+  "consoleId": "ejs-gb-gambatte",
+  "controllerId": "gb-pad",
+  "sandbox": "gc-exp-23-ejs-gb-gambatte-db-bit-bang",
+  "manifest": "/Users/mac/orca/workspaces/game-composer/gc-registry-expand/tests/registry-expansion/.data/sandboxes/gc-exp-23-ejs-gb-gambatte-db-bit-bang/gamecomposer.yml",
+  "evidencePath": "tests/registry-expansion/evidence/game-db-bit-bang.json"
+}

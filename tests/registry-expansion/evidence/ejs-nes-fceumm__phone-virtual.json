@@ -1,0 +1,172 @@
+{
+  "at": "2026-11-29T04:15:08.864Z",
+  "entryId": "ejs-nes-fceumm__phone-virtual",
+  "platform": "nes",
+  "core": "nes",
+  "game": "Annalog",
+  "playerUrl": "http://127.0.0.1:49676/",
+  "state": {
+    "started": true,
+    "paused": false,
+    "failedToStart": false,
+    "system": "nes",
+    "gameUrl": "/rom",
+    "frameCount": 211
+  },
+  "finalState": {
+    "started": true,
+    "paused": false,
+    "frameCount": 449,
+    "inputLog": [
+      {
+        "button": "START",
+        "index": 3,
+        "pressed": true,
+        "ok": true,
+        "t": 1795925704962,
+        "iso": "2026-11-29T04:15:04.962Z"
+      },
+      {
+        "button": "START",
+        "index": 3,
+        "pressed": false,
+        "ok": true,
+        "t": 1795925705145,
+        "iso": "2026-11-29T04:15:05.145Z"
+      },
+      {
+        "button": "BUTTON_2",
+        "index": 0,
+        "pressed": true,
+        "ok": true,
+        "t": 1795925705368,
+        "iso": "2026-11-29T04:15:05.368Z"
+      },
+      {
+        "button": "BUTTON_2",
+        "index": 0,
+        "pressed": false,
+        "ok": true,
+        "t": 1795925705550,
+        "iso": "2026-11-29T04:15:05.550Z"
+      },
+      {
+        "button": "DPAD_UP",
+        "index": 4,
+        "pressed": true,
+        "ok": true,
+        "t": 1795925705772,
+        "iso": "2026-11-29T04:15:05.772Z"
+      },
+      {
+        "button": "DPAD_UP",
+        "index": 4,
+        "pressed": false,
+        "ok": true,
+        "t": 1795925705954,
+        "iso": "2026-11-29T04:15:05.954Z"
+      },
+      {
+        "button": "DPAD_RIGHT",
+        "index": 7,
+        "pressed": true,
+        "ok": true,
+        "t": 1795925706176,
+        "iso": "2026-11-29T04:15:06.176Z"
+      },
+      {
+        "button": "DPAD_RIGHT",
+        "index": 7,
+        "pressed": false,
+        "ok": true,
+        "t": 1795925706359,
+        "iso": "2026-11-29T04:15:06.359Z"
+      },
+      {
+        "button": "BUTTON_1",
+        "index": 8,
+        "pressed": true,
+        "ok": true,
+        "t": 1795925706581,
+        "iso": "2026-11-29T04:15:06.581Z"
+      },
+      {
+        "button": "BUTTON_1",
+        "index": 8,
+        "pressed": false,
+        "ok": true,
+        "t": 1795925706762,
+        "iso": "2026-11-29T04:15:06.762Z"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "button": "START",
+      "accepted": true
+    },
+    {
+      "button": "BUTTON_2",
+      "accepted": true
+    },
+    {
+      "button": "DPAD_UP",
+      "accepted": true
+    },
+    {
+      "button": "DPAD_RIGHT",
+      "accepted": true
+    },
+    {
+      "button": "BUTTON_1",
+      "accepted": true
+    }
+  ],
+  "events": [
+    {
+      "at": "2026-11-29T04:14:59.945Z",
+      "event": "goto",
+      "status": 200
+    },
+    {
+      "at": "2026-11-29T04:15:00.193Z",
+      "event": "start-click"
+    },
+    {
+      "at": "2026-11-29T04:15:04.962Z",
+      "event": "before-frame",
+      "sha256": "5302da0987d817b60c0b7d8747fb7efd4bd01960680d2161576376103ab2bd65",
+      "frameCount": 211
+    },
+    {
+      "at": "2026-11-29T04:15:08.864Z",
+      "event": "after-frame",
+      "sha256": "ceb70695775ec1db0942bfdc45ce219762880e8d568b23b3748d2c64be1f22ee",
+      "frameCount": 449,
+      "inputCount": 10
+    }
+  ],
+  "consoleErrors": [],
+  "frames": {
+    "before": {
+      "file": "/Users/mac/orca/workspaces/game-composer/gc-registry-expand/tests/registry-expansion/evidence/ejs-nes-fceumm__phone-virtual-before.png",
+      "bytes": 3679,
+      "sha256": "5302da0987d817b60c0b7d8747fb7efd4bd01960680d2161576376103ab2bd65"
+    },
+    "after": {
+      "file": "/Users/mac/orca/workspaces/game-composer/gc-registry-expand/tests/registry-expansion/evidence/ejs-nes-fceumm__phone-virtual-after.png",
+      "bytes": 3692,
+      "sha256": "ceb70695775ec1db0942bfdc45ce219762880e8d568b23b3748d2c64be1f22ee"
+    }
+  },
+  "checks": {
+    "player_http_ok": true,
+    "emulator_started": true,
+    "core_matches": true,
+    "frame_captured": true,
+    "input_reached_core": true,
+    "frame_changed": true,
+    "frames_advanced": true
+  },
+  "status": "PASS"
+}

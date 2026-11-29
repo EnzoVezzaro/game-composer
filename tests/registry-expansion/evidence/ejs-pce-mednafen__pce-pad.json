@@ -1,0 +1,174 @@
+{
+  "at": "2026-11-29T04:45:17.026Z",
+  "entryId": "ejs-pce-mednafen__pce-pad",
+  "platform": "pce",
+  "core": "pce",
+  "game": "Bar Frog Tux",
+  "playerUrl": "http://127.0.0.1:53179/",
+  "state": {
+    "started": true,
+    "paused": false,
+    "failedToStart": false,
+    "system": "pce",
+    "gameUrl": "/rom",
+    "frameCount": 1
+  },
+  "finalState": {
+    "started": true,
+    "paused": false,
+    "frameCount": 1,
+    "inputLog": [
+      {
+        "button": "START",
+        "index": 3,
+        "pressed": true,
+        "ok": true,
+        "t": 1795927513075,
+        "iso": "2026-11-29T04:45:13.075Z"
+      },
+      {
+        "button": "START",
+        "index": 3,
+        "pressed": false,
+        "ok": true,
+        "t": 1795927513260,
+        "iso": "2026-11-29T04:45:13.260Z"
+      },
+      {
+        "button": "BUTTON_2",
+        "index": 0,
+        "pressed": true,
+        "ok": true,
+        "t": 1795927513483,
+        "iso": "2026-11-29T04:45:13.483Z"
+      },
+      {
+        "button": "BUTTON_2",
+        "index": 0,
+        "pressed": false,
+        "ok": true,
+        "t": 1795927513667,
+        "iso": "2026-11-29T04:45:13.667Z"
+      },
+      {
+        "button": "DPAD_UP",
+        "index": 4,
+        "pressed": true,
+        "ok": true,
+        "t": 1795927513891,
+        "iso": "2026-11-29T04:45:13.891Z"
+      },
+      {
+        "button": "DPAD_UP",
+        "index": 4,
+        "pressed": false,
+        "ok": true,
+        "t": 1795927514075,
+        "iso": "2026-11-29T04:45:14.075Z"
+      },
+      {
+        "button": "DPAD_RIGHT",
+        "index": 7,
+        "pressed": true,
+        "ok": true,
+        "t": 1795927514305,
+        "iso": "2026-11-29T04:45:14.305Z"
+      },
+      {
+        "button": "DPAD_RIGHT",
+        "index": 7,
+        "pressed": false,
+        "ok": true,
+        "t": 1795927514487,
+        "iso": "2026-11-29T04:45:14.487Z"
+      },
+      {
+        "button": "BUTTON_1",
+        "index": 8,
+        "pressed": true,
+        "ok": true,
+        "t": 1795927514709,
+        "iso": "2026-11-29T04:45:14.709Z"
+      },
+      {
+        "button": "BUTTON_1",
+        "index": 8,
+        "pressed": false,
+        "ok": true,
+        "t": 1795927514894,
+        "iso": "2026-11-29T04:45:14.894Z"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "button": "START",
+      "accepted": true
+    },
+    {
+      "button": "BUTTON_2",
+      "accepted": true
+    },
+    {
+      "button": "DPAD_UP",
+      "accepted": true
+    },
+    {
+      "button": "DPAD_RIGHT",
+      "accepted": true
+    },
+    {
+      "button": "BUTTON_1",
+      "accepted": true
+    }
+  ],
+  "events": [
+    {
+      "at": "2026-11-29T04:45:07.238Z",
+      "event": "goto",
+      "status": 200
+    },
+    {
+      "at": "2026-11-29T04:45:07.493Z",
+      "event": "start-click"
+    },
+    {
+      "at": "2026-11-29T04:45:13.074Z",
+      "event": "before-frame",
+      "sha256": "39e493e273cbd97fa8bb4af37605a28c3753ba8ed9e39ff5b7cf07384eb3633d",
+      "frameCount": 1
+    },
+    {
+      "at": "2026-11-29T04:45:17.025Z",
+      "event": "after-frame",
+      "sha256": "39e493e273cbd97fa8bb4af37605a28c3753ba8ed9e39ff5b7cf07384eb3633d",
+      "frameCount": 1,
+      "inputCount": 10
+    }
+  ],
+  "consoleErrors": [
+    "PAGEERROR: memory access out of bounds"
+  ],
+  "frames": {
+    "before": {
+      "file": "/Users/mac/orca/workspaces/game-composer/gc-registry-expand/tests/registry-expansion/evidence/ejs-pce-mednafen__pce-pad-before.png",
+      "bytes": 2967,
+      "sha256": "39e493e273cbd97fa8bb4af37605a28c3753ba8ed9e39ff5b7cf07384eb3633d"
+    },
+    "after": {
+      "file": "/Users/mac/orca/workspaces/game-composer/gc-registry-expand/tests/registry-expansion/evidence/ejs-pce-mednafen__pce-pad-after.png",
+      "bytes": 2967,
+      "sha256": "39e493e273cbd97fa8bb4af37605a28c3753ba8ed9e39ff5b7cf07384eb3633d"
+    }
+  },
+  "checks": {
+    "player_http_ok": true,
+    "emulator_started": true,
+    "core_matches": true,
+    "frame_captured": true,
+    "input_reached_core": true,
+    "frame_changed": false,
+    "frames_advanced": false
+  },
+  "status": "FAIL"
+}

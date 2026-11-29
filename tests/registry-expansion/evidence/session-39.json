@@ -1,0 +1,218 @@
+{
+  "at": "2026-11-29T04:21:24+00:00",
+  "entryId": "ejs-a2600-stella__a2600-pad",
+  "platform": "a2600",
+  "core": "stella2014",
+  "game": {
+    "kind": "game",
+    "id": "cyloid",
+    "version": "1.0.0",
+    "publisher": "keithadler",
+    "name": "Cyloid",
+    "description": "Cyloid for A2600 \u2014 MIT. Canonical upstream release/source URL.",
+    "platform": "a2600",
+    "consoles": [
+      "ejs-a2600-stella"
+    ],
+    "license": "MIT",
+    "licenseFile": "licenses/cyloid-MIT.txt",
+    "sourceUrl": "https://github.com/keithadler/cyloid",
+    "tags": [
+      "a2600",
+      "homebrew",
+      "open-license"
+    ],
+    "rom": {
+      "fileName": "cyloid.rom",
+      "bundled": false,
+      "url": "https://raw.githubusercontent.com/keithadler/cyloid/main/cyloid.rom",
+      "sha256": "1f000378288dedd61cbb4970f53d66cbd82406bad5f48127db683d2c3954e12a",
+      "size": 4096
+    },
+    "files": [
+      {
+        "path": "licenses/cyloid-MIT.txt",
+        "size": 356,
+        "sha256": "0525c64e6cc74a6480decaa810ac423ab43d848120a3532598f352fedbb35ca9"
+      }
+    ],
+    "size": 4096,
+    "verified": true
+  },
+  "playerUrl": "http://127.0.0.1:50613/",
+  "state": {
+    "started": true,
+    "paused": false,
+    "failedToStart": false,
+    "system": "stella2014",
+    "gameUrl": "/rom",
+    "frameCount": 198
+  },
+  "finalState": {
+    "started": true,
+    "paused": false,
+    "frameCount": 459,
+    "inputLog": [
+      {
+        "button": "START",
+        "index": 3,
+        "pressed": true,
+        "ok": true,
+        "t": 1795926076445,
+        "iso": "2026-11-29T04:21:16.445Z"
+      },
+      {
+        "button": "START",
+        "index": 3,
+        "pressed": false,
+        "ok": true,
+        "t": 1795926076632,
+        "iso": "2026-11-29T04:21:16.632Z"
+      },
+      {
+        "button": "BUTTON_2",
+        "index": 0,
+        "pressed": true,
+        "ok": true,
+        "t": 1795926076854,
+        "iso": "2026-11-29T04:21:16.854Z"
+      },
+      {
+        "button": "BUTTON_2",
+        "index": 0,
+        "pressed": false,
+        "ok": true,
+        "t": 1795926077041,
+        "iso": "2026-11-29T04:21:17.041Z"
+      },
+      {
+        "button": "DPAD_UP",
+        "index": 4,
+        "pressed": true,
+        "ok": true,
+        "t": 1795926077265,
+        "iso": "2026-11-29T04:21:17.265Z"
+      },
+      {
+        "button": "DPAD_UP",
+        "index": 4,
+        "pressed": false,
+        "ok": true,
+        "t": 1795926077450,
+        "iso": "2026-11-29T04:21:17.450Z"
+      },
+      {
+        "button": "DPAD_RIGHT",
+        "index": 7,
+        "pressed": true,
+        "ok": true,
+        "t": 1795926077676,
+        "iso": "2026-11-29T04:21:17.676Z"
+      },
+      {
+        "button": "DPAD_RIGHT",
+        "index": 7,
+        "pressed": false,
+        "ok": true,
+        "t": 1795926077858,
+        "iso": "2026-11-29T04:21:17.858Z"
+      },
+      {
+        "button": "BUTTON_1",
+        "index": 8,
+        "pressed": true,
+        "ok": true,
+        "t": 1795926078080,
+        "iso": "2026-11-29T04:21:18.080Z"
+      },
+      {
+        "button": "BUTTON_1",
+        "index": 8,
+        "pressed": false,
+        "ok": true,
+        "t": 1795926078264,
+        "iso": "2026-11-29T04:21:18.264Z"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "button": "START",
+      "accepted": true
+    },
+    {
+      "button": "BUTTON_2",
+      "accepted": true
+    },
+    {
+      "button": "DPAD_UP",
+      "accepted": true
+    },
+    {
+      "button": "DPAD_RIGHT",
+      "accepted": true
+    },
+    {
+      "button": "BUTTON_1",
+      "accepted": true
+    }
+  ],
+  "events": [
+    {
+      "at": "2026-11-29T04:21:10.714Z",
+      "event": "goto",
+      "status": 200
+    },
+    {
+      "at": "2026-11-29T04:21:11.239Z",
+      "event": "start-click"
+    },
+    {
+      "at": "2026-11-29T04:21:16.444Z",
+      "event": "before-frame",
+      "sha256": "2971b8483d9d2e13ea28b30ed516b4452e8ce3578a0b5c540a08dc83b37adda2",
+      "frameCount": 198
+    },
+    {
+      "at": "2026-11-29T04:21:20.674Z",
+      "event": "after-frame",
+      "sha256": "f25b9a5cf5b4081feefad3d498da8052a3d462e9b97248a2f80a6f4085817e4a",
+      "frameCount": 459,
+      "inputCount": 10
+    }
+  ],
+  "consoleErrors": [],
+  "frames": {
+    "before": {
+      "file": "/Users/mac/orca/workspaces/game-composer/gc-registry-expand/tests/registry-expansion/evidence/ejs-a2600-stella__a2600-pad-before.png",
+      "bytes": 3384,
+      "sha256": "2971b8483d9d2e13ea28b30ed516b4452e8ce3578a0b5c540a08dc83b37adda2"
+    },
+    "after": {
+      "file": "/Users/mac/orca/workspaces/game-composer/gc-registry-expand/tests/registry-expansion/evidence/ejs-a2600-stella__a2600-pad-after.png",
+      "bytes": 3290,
+      "sha256": "f25b9a5cf5b4081feefad3d498da8052a3d462e9b97248a2f80a6f4085817e4a"
+    }
+  },
+  "checks": {
+    "player_http_ok": true,
+    "emulator_started": true,
+    "core_matches": true,
+    "frame_captured": true,
+    "input_reached_core": true,
+    "frame_changed": true,
+    "frames_advanced": true
+  },
+  "status": "PASS",
+  "captureExit": 0,
+  "captureOutput": "ejs-a2600-stella__a2600-pad PASS core=stella2014 frames=198->459 inputs=10 sha=2971b8483d->f25b9a5cf5\n\n",
+  "upOutput": "a2600: started http://127.0.0.1:50613/\n\n",
+  "down": {
+    "exit": 0,
+    "output": "a2600: removed; saves and user data preserved\n\n"
+  },
+  "consoleId": "ejs-a2600-stella",
+  "controllerId": "a2600-pad",
+  "sandbox": "gc-exp-39-ejs-a2600-stella-cyloid",
+  "manifest": "/Users/mac/orca/workspaces/game-composer/gc-registry-expand/tests/registry-expansion/.data/sandboxes/gc-exp-39-ejs-a2600-stella-cyloid/gamecomposer.yml"
+}

@@ -1,0 +1,223 @@
+{
+  "at": "2026-11-29T04:20:39+00:00",
+  "entryId": "console-ejs-n64-mupen",
+  "platform": "n64",
+  "core": "mupen64plus_next",
+  "game": {
+    "kind": "game",
+    "id": "tortimer",
+    "version": "1.0.0",
+    "publisher": "celerizer",
+    "name": "Tortimer",
+    "description": "Tortimer for N64 \u2014 MIT. Canonical upstream release/source URL.",
+    "platform": "n64",
+    "consoles": [
+      "gopher64-n64",
+      "ejs-n64-mupen",
+      "ejs-n64-parallel"
+    ],
+    "license": "MIT",
+    "licenseFile": "licenses/tortimer-MIT.txt",
+    "sourceUrl": "https://github.com/celerizer/Tortimer",
+    "tags": [
+      "n64",
+      "homebrew",
+      "open-license"
+    ],
+    "rom": {
+      "fileName": "Tortimer.z64",
+      "bundled": false,
+      "url": "https://github.com/celerizer/Tortimer/releases/download/r1/Tortimer.z64",
+      "sha256": "fee3ad2e7e3bed2e60f2722c5cb828e8831a800a8a09013dff548f17651ae241",
+      "size": 229376
+    },
+    "files": [
+      {
+        "path": "licenses/tortimer-MIT.txt",
+        "size": 1101,
+        "sha256": "d7c02e86995c944e8086fd9907a404dfaafd83a2771e8b40622af2a8c9794379"
+      }
+    ],
+    "size": 229376,
+    "verified": true
+  },
+  "playerUrl": "http://127.0.0.1:50518/",
+  "state": {
+    "started": true,
+    "paused": false,
+    "failedToStart": false,
+    "system": "mupen64plus_next",
+    "gameUrl": "/rom",
+    "frameCount": 1
+  },
+  "finalState": {
+    "started": true,
+    "paused": false,
+    "frameCount": 1,
+    "inputLog": [
+      {
+        "button": "START",
+        "index": 3,
+        "pressed": true,
+        "ok": true,
+        "t": 1795926031803,
+        "iso": "2026-11-29T04:20:31.803Z"
+      },
+      {
+        "button": "START",
+        "index": 3,
+        "pressed": false,
+        "ok": true,
+        "t": 1795926031995,
+        "iso": "2026-11-29T04:20:31.995Z"
+      },
+      {
+        "button": "BUTTON_2",
+        "index": 0,
+        "pressed": true,
+        "ok": true,
+        "t": 1795926032217,
+        "iso": "2026-11-29T04:20:32.217Z"
+      },
+      {
+        "button": "BUTTON_2",
+        "index": 0,
+        "pressed": false,
+        "ok": true,
+        "t": 1795926032403,
+        "iso": "2026-11-29T04:20:32.403Z"
+      },
+      {
+        "button": "DPAD_UP",
+        "index": 4,
+        "pressed": true,
+        "ok": true,
+        "t": 1795926032628,
+        "iso": "2026-11-29T04:20:32.628Z"
+      },
+      {
+        "button": "DPAD_UP",
+        "index": 4,
+        "pressed": false,
+        "ok": true,
+        "t": 1795926032812,
+        "iso": "2026-11-29T04:20:32.812Z"
+      },
+      {
+        "button": "DPAD_RIGHT",
+        "index": 7,
+        "pressed": true,
+        "ok": true,
+        "t": 1795926033034,
+        "iso": "2026-11-29T04:20:33.034Z"
+      },
+      {
+        "button": "DPAD_RIGHT",
+        "index": 7,
+        "pressed": false,
+        "ok": true,
+        "t": 1795926033218,
+        "iso": "2026-11-29T04:20:33.218Z"
+      },
+      {
+        "button": "BUTTON_1",
+        "index": 8,
+        "pressed": true,
+        "ok": true,
+        "t": 1795926033445,
+        "iso": "2026-11-29T04:20:33.445Z"
+      },
+      {
+        "button": "BUTTON_1",
+        "index": 8,
+        "pressed": false,
+        "ok": true,
+        "t": 1795926033629,
+        "iso": "2026-11-29T04:20:33.629Z"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "button": "START",
+      "accepted": true
+    },
+    {
+      "button": "BUTTON_2",
+      "accepted": true
+    },
+    {
+      "button": "DPAD_UP",
+      "accepted": true
+    },
+    {
+      "button": "DPAD_RIGHT",
+      "accepted": true
+    },
+    {
+      "button": "BUTTON_1",
+      "accepted": true
+    }
+  ],
+  "events": [
+    {
+      "at": "2026-11-29T04:20:24.584Z",
+      "event": "goto",
+      "status": 200
+    },
+    {
+      "at": "2026-11-29T04:20:24.994Z",
+      "event": "start-click"
+    },
+    {
+      "at": "2026-11-29T04:20:31.802Z",
+      "event": "before-frame",
+      "sha256": "39e493e273cbd97fa8bb4af37605a28c3753ba8ed9e39ff5b7cf07384eb3633d",
+      "frameCount": 1
+    },
+    {
+      "at": "2026-11-29T04:20:35.737Z",
+      "event": "after-frame",
+      "sha256": "39e493e273cbd97fa8bb4af37605a28c3753ba8ed9e39ff5b7cf07384eb3633d",
+      "frameCount": 1,
+      "inputCount": 10
+    }
+  ],
+  "consoleErrors": [
+    "PAGEERROR: table index is out of bounds"
+  ],
+  "frames": {
+    "before": {
+      "file": "/Users/mac/orca/workspaces/game-composer/gc-registry-expand/tests/registry-expansion/evidence/ejs-n64-mupen__xbox-pad-before.png",
+      "bytes": 2967,
+      "sha256": "39e493e273cbd97fa8bb4af37605a28c3753ba8ed9e39ff5b7cf07384eb3633d"
+    },
+    "after": {
+      "file": "/Users/mac/orca/workspaces/game-composer/gc-registry-expand/tests/registry-expansion/evidence/ejs-n64-mupen__xbox-pad-after.png",
+      "bytes": 2967,
+      "sha256": "39e493e273cbd97fa8bb4af37605a28c3753ba8ed9e39ff5b7cf07384eb3633d"
+    }
+  },
+  "checks": {
+    "player_http_ok": true,
+    "emulator_started": true,
+    "core_matches": true,
+    "frame_captured": true,
+    "input_reached_core": true,
+    "frame_changed": false,
+    "frames_advanced": false
+  },
+  "status": "FAIL",
+  "captureExit": 1,
+  "captureOutput": "ejs-n64-mupen__xbox-pad FAIL core=mupen64plus_next frames=1->1 inputs=10 sha=39e493e273->39e493e273\n\n",
+  "upOutput": "n64: started http://127.0.0.1:50518/\n\n",
+  "down": {
+    "exit": 0,
+    "output": "n64: removed; saves and user data preserved\n\n"
+  },
+  "consoleId": "ejs-n64-mupen",
+  "controllerId": "xbox-pad",
+  "sandbox": "gc-exp-37-ejs-n64-mupen-tortimer",
+  "manifest": "/Users/mac/orca/workspaces/game-composer/gc-registry-expand/tests/registry-expansion/.data/sandboxes/gc-exp-37-ejs-n64-mupen-tortimer/gamecomposer.yml",
+  "evidencePath": "tests/registry-expansion/evidence/console-ejs-n64-mupen.json"
+}

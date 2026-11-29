@@ -1,0 +1,219 @@
+{
+  "at": "2026-11-29T04:17:44+00:00",
+  "entryId": "game-db-grimlight",
+  "platform": "gba",
+  "core": "gba",
+  "game": {
+    "kind": "game",
+    "id": "db-grimlight",
+    "version": "1.0.0",
+    "publisher": "retroromrunner",
+    "name": "GRIMLIGHT: The Hollow Bell",
+    "description": "GRIMLIGHT: The Hollow Bell for GBA \u2014 MIT. Source: Homebrew Hub database entry grimlight.",
+    "platform": "gba",
+    "consoles": [
+      "ejs-gba-mgba"
+    ],
+    "license": "MIT",
+    "licenseFile": "licenses/db-grimlight.license.json",
+    "sourceUrl": "https://github.com/retroromrunner/grimlight",
+    "tags": [
+      "gba",
+      "homebrew",
+      "open-license"
+    ],
+    "rom": {
+      "fileName": "grimlight-v14.gba",
+      "bundled": false,
+      "url": "https://raw.githubusercontent.com/gbadev-org/games/fa2a53895c130c37d4a49533f8f28b559b0618a8/entries/grimlight/grimlight-v14.gba",
+      "sha256": "440759f57cde56652713421c1d537c9742363981fe5a3190960962a46f6f8132",
+      "size": 51716
+    },
+    "files": [
+      {
+        "path": "licenses/db-grimlight.license.json",
+        "size": 2202,
+        "sha256": "248d9be878e5799821c62c769006cb6e7187c49db8fd858d71437b73c487691c"
+      }
+    ],
+    "size": 51716,
+    "verified": true
+  },
+  "playerUrl": "http://127.0.0.1:50119/",
+  "state": {
+    "started": true,
+    "paused": false,
+    "failedToStart": false,
+    "system": "gba",
+    "gameUrl": "/rom",
+    "frameCount": 204
+  },
+  "finalState": {
+    "started": true,
+    "paused": false,
+    "frameCount": 444,
+    "inputLog": [
+      {
+        "button": "START",
+        "index": 3,
+        "pressed": true,
+        "ok": true,
+        "t": 1795925859378,
+        "iso": "2026-11-29T04:17:39.378Z"
+      },
+      {
+        "button": "START",
+        "index": 3,
+        "pressed": false,
+        "ok": true,
+        "t": 1795925859561,
+        "iso": "2026-11-29T04:17:39.561Z"
+      },
+      {
+        "button": "BUTTON_2",
+        "index": 0,
+        "pressed": true,
+        "ok": true,
+        "t": 1795925859784,
+        "iso": "2026-11-29T04:17:39.784Z"
+      },
+      {
+        "button": "BUTTON_2",
+        "index": 0,
+        "pressed": false,
+        "ok": true,
+        "t": 1795925859967,
+        "iso": "2026-11-29T04:17:39.967Z"
+      },
+      {
+        "button": "DPAD_UP",
+        "index": 4,
+        "pressed": true,
+        "ok": true,
+        "t": 1795925860190,
+        "iso": "2026-11-29T04:17:40.190Z"
+      },
+      {
+        "button": "DPAD_UP",
+        "index": 4,
+        "pressed": false,
+        "ok": true,
+        "t": 1795925860373,
+        "iso": "2026-11-29T04:17:40.373Z"
+      },
+      {
+        "button": "DPAD_RIGHT",
+        "index": 7,
+        "pressed": true,
+        "ok": true,
+        "t": 1795925860595,
+        "iso": "2026-11-29T04:17:40.595Z"
+      },
+      {
+        "button": "DPAD_RIGHT",
+        "index": 7,
+        "pressed": false,
+        "ok": true,
+        "t": 1795925860777,
+        "iso": "2026-11-29T04:17:40.777Z"
+      },
+      {
+        "button": "BUTTON_1",
+        "index": 8,
+        "pressed": true,
+        "ok": true,
+        "t": 1795925861001,
+        "iso": "2026-11-29T04:17:41.001Z"
+      },
+      {
+        "button": "BUTTON_1",
+        "index": 8,
+        "pressed": false,
+        "ok": true,
+        "t": 1795925861185,
+        "iso": "2026-11-29T04:17:41.185Z"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "button": "START",
+      "accepted": true
+    },
+    {
+      "button": "BUTTON_2",
+      "accepted": true
+    },
+    {
+      "button": "DPAD_UP",
+      "accepted": true
+    },
+    {
+      "button": "DPAD_RIGHT",
+      "accepted": true
+    },
+    {
+      "button": "BUTTON_1",
+      "accepted": true
+    }
+  ],
+  "events": [
+    {
+      "at": "2026-11-29T04:17:34.229Z",
+      "event": "goto",
+      "status": 200
+    },
+    {
+      "at": "2026-11-29T04:17:34.462Z",
+      "event": "start-click"
+    },
+    {
+      "at": "2026-11-29T04:17:39.377Z",
+      "event": "before-frame",
+      "sha256": "6afeafc806eb0f2597aa39b5955df36db19fa46f1b72ce1526e2e2135bf41d5d",
+      "frameCount": 204
+    },
+    {
+      "at": "2026-11-29T04:17:43.288Z",
+      "event": "after-frame",
+      "sha256": "2f52fe19473586370639590b7f22fd999f12d3ad60110f55522381d2cdff97a1",
+      "frameCount": 444,
+      "inputCount": 10
+    }
+  ],
+  "consoleErrors": [],
+  "frames": {
+    "before": {
+      "file": "/Users/mac/orca/workspaces/game-composer/gc-registry-expand/tests/registry-expansion/evidence/ejs-gba-mgba__gba-pad-before.png",
+      "bytes": 22616,
+      "sha256": "6afeafc806eb0f2597aa39b5955df36db19fa46f1b72ce1526e2e2135bf41d5d"
+    },
+    "after": {
+      "file": "/Users/mac/orca/workspaces/game-composer/gc-registry-expand/tests/registry-expansion/evidence/ejs-gba-mgba__gba-pad-after.png",
+      "bytes": 19591,
+      "sha256": "2f52fe19473586370639590b7f22fd999f12d3ad60110f55522381d2cdff97a1"
+    }
+  },
+  "checks": {
+    "player_http_ok": true,
+    "emulator_started": true,
+    "core_matches": true,
+    "frame_captured": true,
+    "input_reached_core": true,
+    "frame_changed": true,
+    "frames_advanced": true
+  },
+  "status": "PASS",
+  "captureExit": 0,
+  "captureOutput": "ejs-gba-mgba__gba-pad PASS core=gba frames=204->444 inputs=10 sha=6afeafc806->2f52fe1947\n\n",
+  "upOutput": "gba: started http://127.0.0.1:50119/\n\n",
+  "down": {
+    "exit": 0,
+    "output": "gba: removed; saves and user data preserved\n\n"
+  },
+  "consoleId": "ejs-gba-mgba",
+  "controllerId": "gba-pad",
+  "sandbox": "gc-exp-26-ejs-gba-mgba-db-grimlight",
+  "manifest": "/Users/mac/orca/workspaces/game-composer/gc-registry-expand/tests/registry-expansion/.data/sandboxes/gc-exp-26-ejs-gba-mgba-db-grimlight/gamecomposer.yml",
+  "evidencePath": "tests/registry-expansion/evidence/game-db-grimlight.json"
+}
