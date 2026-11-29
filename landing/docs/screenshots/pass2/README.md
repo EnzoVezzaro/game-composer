@@ -54,18 +54,11 @@ visible text node at 1440 and 390 (with the source-run details opened) found no 
 
 ### Install section (added request)
 
-"Run it from source" became "Install the SDK from npm". Exact copy:
-
-> **Install the SDK from npm**
-> The Kitty SDK gives your own scripts and tools typed calls for manifests and sandbox
-> lifecycle. It's being published as `@kitty-game-composer/sdk` and isn't on npm yet. Once it
-> is, this is the whole install.
-> The desktop app is separate. It needs Python 3.10 or newer, Node.js with npm, and the Kiri
-> CLI on your PATH.
-> `$ npm i @kitty-game-composer/sdk`
-> *Prefer running the desktop app from source?* (collapsed) Run these from the repository
-> root. The app finds a working Python on its own and tells you the exact install command if
-> one is missing. The desktop README has the details. Then the same five commands as before.
+"Run it from source" became "Install the SDK from npm". Pass 2 still described the SDK as
+awaiting publication; the package is now on npm, so the live page states that plainly and
+links the npm listing (captures in `../npm-live/`). The install command, the note that the
+desktop app is separate and needs Python 3.10+, Node.js with npm and the Kiri CLI, and the
+collapsed source-run commands are unchanged.
 
 The footer's Help link "Run from source" now reads "Install" and still points at `#start`.
 

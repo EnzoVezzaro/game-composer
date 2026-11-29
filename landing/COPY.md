@@ -86,6 +86,18 @@ Open homebrew
 
 Kit's Rooftop Run ships under MIT with CC0 game assets. No commercial ROMs, BIOS, firmware or credentials are bundled.
 
+## Start
+
+Install the SDK from npm
+
+The Kitty SDK gives your own scripts and tools typed calls for manifests and sandbox lifecycle. It's on npm as @kitty-game-composer/sdk under the MIT licence. This is the whole install. The package name links to https://www.npmjs.com/package/@kitty-game-composer/sdk.
+
+$ npm i @kitty-game-composer/sdk
+
+The desktop app is separate. It needs Python 3.10 or newer, Node.js with npm, and the Kiri CLI on your PATH.
+
+Prefer running the desktop app from source? The collapsed note points at the desktop README and keeps the five commands from the repository root.
+
 ## Questions
 
 Does Kitty need Docker?
@@ -131,6 +143,8 @@ Questions
 Read the docs
 
 Repository
+
+Source: GitHub, Releases and npm (https://www.npmjs.com/package/@kitty-game-composer/sdk)
 
 Kitty
 

@@ -112,7 +112,7 @@ main > :is(section, .section) > :is(.wrap, .container) { height: auto; }
 .source-run[open] summary::before { transform: rotate(45deg); }
 .source-run summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
 .source-run > p { margin: var(--s-3) 0 var(--s-4); font-size: var(--t-small); max-width: 60ch; }
-.source-run a { text-decoration: underline; text-underline-offset: 3px; }
+.source-run a, .split__text .t-lead a { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 639px) { .code { font-size: 12.5px; padding: var(--s-4); } .code--npm { font-size: 13.5px; } }
 
 /* ---------------------------------------------------------------- FAQ: two balanced columns, no stretched rows.
