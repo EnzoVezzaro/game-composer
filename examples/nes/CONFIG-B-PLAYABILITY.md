@@ -8,7 +8,7 @@ Playwright browser contexts with real **held** keyboard input. Both sessions pro
 input-correlated, canvas-only in-game frame changes. Seven explicit gates (§8) all passed.
 
 - Base: `1afd5dad11827fdb60ba981ee92c57b081f5c6b5` (existing `main` tip). Only new owned files were added; no existing file was modified.
-- Run window: `2026-11-28T07:05:08.907Z` → `2026-11-28T07:05:27.393Z` (UTC). Host: **macOS, localhost only**. Real installed Playwright at `/Users/mac/.local/lib/node_modules/playwright`, Chromium `156.0.8078.4`, headless. Local ephemeral port `57811`.
+- Run window: `2026-11-28T07:05:08.907Z` → `2026-11-28T07:05:27.393Z` (UTC). Host: **macOS, localhost only**. Real installed Playwright at `<global node_modules>/playwright`, Chromium `156.0.8078.4`, headless. Local ephemeral port `57811`.
 - Harness: `tests/e2e-nes-configb/validate-manifest.py`, `run.js`, `analyze.py` and their artifacts.
 - **No network download, no URL source, no Kiri/container/daemon action, no push and no merge.** The real ROM was re-hashed from the bytes already committed in this repository.
 - No secrets, signed URLs, query-string tokens or absolute temp paths appear in any committed file; temp paths are written as `<temp>` and repo paths as `<repo>`.

@@ -1,5 +1,5 @@
 const fs = require('node:fs');
-const { firefox } = require('/Users/mac/.local/lib/node_modules/playwright');
+const { firefox } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 (async () => {
   const browser = await firefox.launch();
   const context = await browser.newContext({ ignoreHTTPSErrors: true });

@@ -1,6 +1,6 @@
 # Local catalog seed — per-item verification
 
-Generated 2026-11-29T03:29:40+00:00 · catalog `/Users/mac/orca/workspaces/game-composer/gc-registry-10/tests/catalog_seed/.data/catalog.sqlite3`
+Generated 2026-11-29T03:29:40+00:00 · catalog `tests/catalog_seed/.data/catalog.sqlite3`
 
 PASS counts: consoles 10/10 · games 10/10 · controllers 10/10
 

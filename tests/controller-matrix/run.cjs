@@ -11,7 +11,7 @@ const path = require('node:path');
 const { spawn } = require('node:child_process');
 const { drive, INIT_SCRIPT, sleep } = require('./drive.cjs');
 
-const PLAYWRIGHT = process.env.PLAYWRIGHT_MODULE || '/Users/mac/.local/lib/node_modules/playwright';
+const PLAYWRIGHT = process.env.PLAYWRIGHT_MODULE || 'playwright';
 const { chromium, firefox, webkit } = require(PLAYWRIGHT);
 const REPO = path.resolve(__dirname, '..', '..');
 

@@ -5,7 +5,7 @@
 // - committed player.html + committed jsnes.min.js served byte-identically
 // - two fresh Playwright browser contexts, real keyboard events, no file edits
 //
-// Run: node /Users/mac/orca/workspaces/game-composer/gc2-hy4-player/tests/e2e-nes-real/run.js
+// Run from the repo root: node tests/e2e-nes-real/run.js
 const fs = require('fs');
 const path = require('path');
 const os = require('os');
@@ -13,7 +13,7 @@ const http = require('http');
 const net = require('net');
 const crypto = require('crypto');
 const { spawn, spawnSync } = require('child_process');
-const { chromium } = require('/Users/mac/.local/lib/node_modules/playwright');
+const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 
 const REPO = path.resolve(__dirname, '..', '..');
 const IMAGE = path.join(REPO, 'examples', 'nes', 'image');
@@ -335,7 +335,7 @@ async function main() {
   await browser.close();
   fs.writeFileSync(path.join(OUT, 'sessions.json'), JSON.stringify({
     startedAt, finishedAt: nowIso(), port, base, browserVersion,
-    playwrightModule: '/Users/mac/.local/lib/node_modules/playwright',
+    playwrightModule: process.env.PLAYWRIGHT_MODULE || 'playwright',
     rom: { path: ROM, bytes: romStat.size, sha256: fileSha(ROM) },
     jsnesKeyMap: JSNES_KEY_MAP,
     jsnesKeyMapSourceSnippet: keyMapSnippetMatch[0],

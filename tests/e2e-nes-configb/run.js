@@ -20,7 +20,7 @@ const http = require('http');
 const net = require('net');
 const crypto = require('crypto');
 const { spawn, spawnSync } = require('child_process');
-const { chromium } = require('/Users/mac/.local/lib/node_modules/playwright');
+const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 
 const REPO = path.resolve(__dirname, '..', '..');
 const IMAGE = path.join(REPO, 'examples', 'nes', 'image');
@@ -398,7 +398,7 @@ async function main() {
 
   fs.writeFileSync(path.join(OUT, 'sessions.json'), JSON.stringify({
     startedAt, finishedAt: nowIso(), port, base, browserVersion,
-    playwrightModule: '/Users/mac/.local/lib/node_modules/playwright',
+    playwrightModule: process.env.PLAYWRIGHT_MODULE || 'playwright',
     configBManifest: validation.manifest,
     manifestValidation: {
       sha256: fileSha(MANIFEST_VALIDATION), passed: validation.passed,

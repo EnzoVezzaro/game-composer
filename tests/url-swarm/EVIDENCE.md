@@ -5,7 +5,7 @@ a playability claim and **not** a live-fetch claim. No network request was made,
 no Kiri command was run, and no file outside `tests/url-swarm/` was written.
 
 - Date/time: `2026-11-28` (workspace session)
-- Worktree: `/Users/mac/orca/workspaces/game-composer/gc2-hy4-url`
+- Worktree: `<repo>`
 - Branch: `EnzoVezzaro/gc2-hy4-url`
 - Pinned artifact revision: `931906ad705de35801c004e9d7ec0f31d98f0e8d`
 - Ownership: only `tests/url-swarm/` was authored. `examples/`, `specs/`,
@@ -24,7 +24,7 @@ Observed response:
 ```text
 Config A (URL + SHA-256) offline verification from committed artifacts
 base=931906ad705de35801c004e9d7ec0f31d98f0e8d (pinned git revision)
-tmp=/Users/mac/orca/workspaces/game-composer/gc2-hy4-url/tests/url-swarm/.verify-piak4i1h (inside tests/url-swarm, removed on exit)
+tmp=tests/url-swarm/.verify-piak4i1h (inside tests/url-swarm, removed on exit)
 python=3.14.7
 guards: real subprocess blocked (no Kiri); real urlopen blocked (no network)
 --- checks ---

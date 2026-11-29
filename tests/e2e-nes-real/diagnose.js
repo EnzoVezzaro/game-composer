@@ -9,7 +9,7 @@ const http = require('http');
 const net = require('net');
 const crypto = require('crypto');
 const { spawn } = require('child_process');
-const { chromium } = require('/Users/mac/.local/lib/node_modules/playwright');
+const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 
 const REPO = path.resolve(__dirname, '..', '..');
 const IMAGE = path.join(REPO, 'examples', 'nes', 'image');

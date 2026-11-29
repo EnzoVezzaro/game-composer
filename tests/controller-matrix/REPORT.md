@@ -12,7 +12,7 @@ with the reason; none are reported as PASS without evidence.
   No push, no merge, no deploy, no other worker's worktree or sandbox was modified.
 - Host: macOS (darwin, arm64), Node `v22.23.4`, Python `3.14.7`, Kiri CLI `~/.kiri/bin/kiri`.
   System Python lacks `jsonschema`; sandbox creation used the already-present local
-  `.venv` interpreter at `/Users/mac/orca/workspaces/game-composer/gc-controller-matrix/.venv/bin/python`
+  `.venv` interpreter at `.venv/bin/python`
   (read-only use). Playwright and its browsers were already installed locally.
 - Run window: 2026-11-29T14:21Z–14:41Z (UTC), exact per-report timestamps in the JSON files below.
 - Sandboxes created by this run and removed at the end (no other container touched):

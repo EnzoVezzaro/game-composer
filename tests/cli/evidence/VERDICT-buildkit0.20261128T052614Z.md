@@ -8,7 +8,7 @@
 ## Exact command under test
 
 ```sh
-DOCKER_BUILDKIT=0 /Users/mac/.kiri/bin/kiri build --tag gamecomposer-g2-buildkit0-diagnostic:local --file /Users/mac/orca/workspaces/game-composer/gc2-hy4-cli/examples/nes/image/Dockerfile /Users/mac/orca/workspaces/game-composer/gc2-hy4-cli/examples/nes/image
+DOCKER_BUILDKIT=0 ~/.kiri/bin/kiri build --tag gamecomposer-g2-buildkit0-diagnostic:local --file examples/nes/image/Dockerfile examples/nes/image
 ```
 
 A unique diagnostic tag was used so the pre-existing `examples/nes` image

@@ -1,7 +1,7 @@
 # Controller verification — what is actually verified (item 214)
 
 Full matrix, commands, timestamps and evidence inventory: [`tests/controller-matrix/REPORT.md`](../tests/controller-matrix/REPORT.md).
-Run on 2026-11-29 from worktree `gc-controller-hy4` at base `a710b81`. Nothing was pushed.
+Run on 2026-11-29 at base `a710b81`.
 
 **PASS** below means a real press and release reached the player's input boundary with the correct
 logical button and no other button firing, in a real browser against a real Kiri sandbox; engine

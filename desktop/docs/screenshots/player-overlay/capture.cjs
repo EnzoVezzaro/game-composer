@@ -10,8 +10,8 @@ const crypto = require('node:crypto');
 const assert = require('node:assert/strict');
 
 const WORKTREE = path.resolve(__dirname, '..', '..', '..', '..');
-const PLAYWRIGHT = process.env.PLAYWRIGHT_CORE || '/private/tmp/gc2-e2e-playwright/node_modules/playwright-core';
-const ELECTRON = process.env.GAMECOMPOSER_ELECTRON || '/Users/mac/Desktop/Github/game-composer/desktop/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron';
+const PLAYWRIGHT = process.env.PLAYWRIGHT_CORE || 'playwright-core';
+const ELECTRON = process.env.GAMECOMPOSER_ELECTRON || require(path.join(WORKTREE, 'desktop', 'node_modules', 'electron'));
 const { _electron } = require(PLAYWRIGHT);
 
 function args() {

@@ -15,7 +15,7 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const http = require('node:http');
 const { spawnSync } = require('node:child_process');
-const { chromium, _electron: electron } = require('/Users/mac/.local/lib/node_modules/playwright');
+const { chromium, _electron: electron } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 
 const REPO = path.resolve(__dirname, '..', '..');
 const ART = path.join(__dirname, 'artifacts');

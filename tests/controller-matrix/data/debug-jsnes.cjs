@@ -1,4 +1,4 @@
-const { chromium } = require('/Users/mac/.local/lib/node_modules/playwright');
+const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const { INIT_SCRIPT } = require('../drive.cjs');
 (async () => {
   const browser = await chromium.launch({ channel: 'chrome' });

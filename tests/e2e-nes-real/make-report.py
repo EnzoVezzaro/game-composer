@@ -36,7 +36,7 @@ def main():
         'file was modified.')
     add(f"- Run window: `{sessions['startedAt']}` → `{sessions['finishedAt']}` (UTC). "
         'Host: macOS, localhost only. Real installed Playwright at '
-        '`/Users/mac/.local/lib/node_modules/playwright`, Chromium '
+        '`playwright` (PLAYWRIGHT_MODULE), Chromium '
         f"`{sessions['browserVersion']}`, headless.")
     add('- Harness: `tests/e2e-nes-real/fetch-rom.py`, `run.js`, `analyze.py`, '
         '`diagnose.js`, `make-report.py` and their artifacts.')

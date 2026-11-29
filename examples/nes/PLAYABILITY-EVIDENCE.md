@@ -9,7 +9,7 @@ recognisable in-game action, and the committed cartridge is not a game — see
 - Base commit (unchanged): `9597f0e4d13767ae6ae17311a151912a17947cdf`, branch `EnzoVezzaro/gc2-hy4-player`.
 - Run window: 2026-11-28T06:05:32.668Z → 2026-11-28T06:05:39.729Z (UTC). Host: macOS, localhost only.
 - Harness: `tests/e2e-nes-game/run.js` (Playwright) + `tests/e2e-nes-game/analyze.py` (Pillow PNG decode).
-- Real installed Playwright: `/Users/mac/.local/lib/node_modules/playwright`, Chromium `156.0.8078.4`, headless.
+- Real installed Playwright: `<global node_modules>/playwright`, Chromium `156.0.8078.4`, headless.
 
 ## Server setup — unmodified serve.py, only the port literal changed
 

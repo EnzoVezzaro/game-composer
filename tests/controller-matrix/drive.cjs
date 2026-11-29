@@ -8,7 +8,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 let PNG = null;
-for (const candidate of [process.env.PLAYWRIGHT_CORE, '/Users/mac/.local/lib/node_modules/playwright/node_modules/playwright-core']) {
+for (const candidate of [process.env.PLAYWRIGHT_CORE, 'playwright-core']) {
   if (!candidate) continue;
   try { ({ PNG } = require(path.join(candidate, 'lib', 'utilsBundle'))); break; } catch { /* try next */ }
 }

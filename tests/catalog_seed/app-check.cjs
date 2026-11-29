@@ -12,7 +12,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
-const { chromium, _electron: electron } = require('/Users/mac/.local/lib/node_modules/playwright');
+const { chromium, _electron: electron } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 
 const REPO = path.resolve(__dirname, '..', '..');
 const DATA = process.env.GC_SEED_DATA_DIR || path.join(__dirname, '.data');
@@ -24,10 +24,9 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 function electronPath() {
   const candidates = [
     path.join(REPO, 'desktop', 'node_modules', 'electron'),
-    '/Users/mac/orca/workspaces/game-composer/gc-library-add/desktop/node_modules/electron',
-    '/Users/mac/orca/workspaces/game-composer/gc-n64-url/desktop/node_modules/electron',
+    process.env.GAMECOMPOSER_ELECTRON_MODULE,
   ];
-  for (const candidate of candidates) if (fs.existsSync(candidate)) return require(candidate);
+  for (const candidate of candidates) if (candidate && fs.existsSync(candidate)) return require(candidate);
   throw new Error('no Electron installation available');
 }
 

@@ -8,7 +8,7 @@ started, and nothing was pushed, merged, or deployed.
 
 ## Environment
 
-- Repository worktree: `/Users/mac/orca/workspaces/game-composer/gc3-hy4-url`, branch `EnzoVezzaro/gc3-hy4-url`.
+- Repository worktree: `<repo>`, branch `EnzoVezzaro/gc3-hy4-url`.
 - Python 3.14.7 from an isolated venv outside the repo; PyYAML 6.0.3, jsonschema 4.26.0.
 - Manifest under test: `examples/snes/gamecomposer.yml`, SHA-256
   `c1d7c9244417b35ca9085ee0c073dda50de3134bb04a4f058bd652aceebfb0f2`, 1424 bytes.
@@ -35,7 +35,7 @@ $ shasum -a 256 examples/snes/gamecomposer.yml
 c1d7c9244417b35ca9085ee0c073dda50de3134bb04a4f058bd652aceebfb0f2  examples/snes/gamecomposer.yml
 EXIT=0
 
-$ env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/Users/mac/orca/workspaces/game-composer/gc3-hy4-url /private/var/folders/lt/lfbc4_451gg2pb0vvbz8lc4m0000gn/T/opencode/urlsource-venv/bin/python -m gamecomposer.cli --file examples/snes/gamecomposer.yml config
+$ env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=<repo> /private/var/folders/lt/lfbc4_451gg2pb0vvbz8lc4m0000gn/T/opencode/urlsource-venv/bin/python -m gamecomposer.cli --file examples/snes/gamecomposer.yml config
 EXIT=0
 ```
 
@@ -46,7 +46,7 @@ and game
 `url=https://raw.githubusercontent.com/eoinjordan/snes-studio/6582d92d990ab91bed24064a431c757c576b16f4/web/public/roms/pocket-bugs.sfc sha256=f1e3c67382b2de3a4dc25fffe0f026085977b0ab4169d9b5181b93674a69efad maxBytes=1048576`.
 
 ```text
-$ env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/Users/mac/orca/workspaces/game-composer/gc3-hy4-url /private/var/folders/lt/lfbc4_451gg2pb0vvbz8lc4m0000gn/T/opencode/urlsource-venv/bin/python tests/url-source/verify_url_source.py --manifest examples/snes/gamecomposer.yml --cache-dir /var/folders/lt/lfbc4_451gg2pb0vvbz8lc4m0000gn/T//gc-urlsource.VonrO9/cache --json-out /var/folders/lt/lfbc4_451gg2pb0vvbz8lc4m0000gn/T//gc-urlsource.VonrO9/results.json
+$ env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=<repo> /private/var/folders/lt/lfbc4_451gg2pb0vvbz8lc4m0000gn/T/opencode/urlsource-venv/bin/python tests/url-source/verify_url_source.py --manifest examples/snes/gamecomposer.yml --cache-dir /var/folders/lt/lfbc4_451gg2pb0vvbz8lc4m0000gn/T//gc-urlsource.VonrO9/cache --json-out /var/folders/lt/lfbc4_451gg2pb0vvbz8lc4m0000gn/T//gc-urlsource.VonrO9/results.json
 [manifest] path=examples/snes/gamecomposer.yml sha256=c1d7c9244417b35ca9085ee0c073dda50de3134bb04a4f058bd652aceebfb0f2 bytes=1424
 [load] emulator.source.url=https://cdn.emulatorjs.org/4.2.3/data/loader.js sha256=69e0903bf1e2f62ced78895e7e511fa26e11316f7eb734925c35e919ba1287b2 maxBytes=1048576
 [load] game.source.url=https://raw.githubusercontent.com/eoinjordan/snes-studio/6582d92d990ab91bed24064a431c757c576b16f4/web/public/roms/pocket-bugs.sfc sha256=f1e3c67382b2de3a4dc25fffe0f026085977b0ab4169d9b5181b93674a69efad maxBytes=1048576

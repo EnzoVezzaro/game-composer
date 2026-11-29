@@ -4,7 +4,7 @@
 Kiri command was run, no session was started, and no emulator was launched.
 
 - Date/time: `2026-11-27T22:48:32-0500`
-- Worktree: `/Users/mac/orca/workspaces/game-composer/gc2-hy4-url`
+- Worktree: `<repo>`
 - Branch: `EnzoVezzaro/gc2-hy4-url`
 - Repository revision at run: `321e188727d82dca419181c143d700a8f66febc3`
 - Authority/artifact: `examples/snes/gamecomposer.yml`, SHA-256

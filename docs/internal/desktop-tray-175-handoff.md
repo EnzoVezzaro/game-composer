@@ -17,7 +17,7 @@ Build an Electron `Tray` for the Game Composer desktop app:
 
 ## Branch / base
 
-- Worktree: `/Users/mac/orca/workspaces/game-composer/gc-tray-175`
+- Worktree: `<repo>`
 - Branch: `EnzoVezzaro/gc-tray-175` (local only; never push or merge, the CEO merges)
 - Base: `origin/main` @ `161322c`
 - Feature commit: `151a70d` feat(desktop): menu bar insight tray with real Kiri data (175, unwired)

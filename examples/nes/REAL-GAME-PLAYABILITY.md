@@ -3,7 +3,7 @@
 **Verdict: PASS, within the narrow scope below.** The SHIPPED `examples/nes/image/player.html`, the committed `examples/nes/image/jsnes.min.js`, and the REAL pinned mike42 *8bit-table-tennis* cartridge were driven on a host-local HTTP server with real Playwright keyboard input. Two fresh browser contexts each produced a recognisable in-game change correlated with the input. This is **not** a Kiri product-path PASS and **not** a broader platform PASS; see "Verdict scope" at the end.
 
 - Base (unchanged): `93f46a6ec78004d70a73213e141b7c926ed5edaf`, branch `EnzoVezzaro/gc2-hy4-player`. Only the new owned files were added; no existing file was modified.
-- Run window: `2026-11-28T06:40:41.988Z` → `2026-11-28T06:41:00.469Z` (UTC). Host: macOS, localhost only. Real installed Playwright at `/Users/mac/.local/lib/node_modules/playwright`, Chromium `156.0.8078.4`, headless.
+- Run window: `2026-11-28T06:40:41.988Z` → `2026-11-28T06:41:00.469Z` (UTC). Host: macOS, localhost only. Real installed Playwright at `<global node_modules>/playwright`, Chromium `156.0.8078.4`, headless.
 - Harness: `tests/e2e-nes-real/fetch-rom.py`, `run.js`, `analyze.py`, `diagnose.js`, `make-report.py` and their artifacts.
 - Prior committed `examples/nes/green.nes` is the synthetic palette-probe ROM (`ee1977…4b33`, 24,592 bytes) and its evidence remains INCONCLUSIVE. It was not used, served or cited as playability proof here.
 
@@ -21,7 +21,7 @@
 `serve.py` was copied to a temporary directory outside the repo; the **only** text change was `("0.0.0.0",8080)` → `("0.0.0.0",56368)`. Because the server resolves `player.html` and `JSNES-LICENSE` relative to `__file__`, those two committed files were exposed as symlinks to the repository files. `GAMECOMPOSER_EMULATOR_SOURCE` pointed at the committed `examples/nes/image/jsnes.min.js`; `argv[1]` was the real ROM in the owned evidence dir. No repository file was edited or copied over.
 
 ```diff
---- /Users/mac/orca/workspaces/game-composer/gc2-hy4-player/examples/nes/image/serve.py	2026-11-27 22:36:41
+--- examples/nes/image/serve.py	2026-11-27 22:36:41
 +++ /var/folders/lt/lfbc4_451gg2pb0vvbz8lc4m0000gn/T/nes-real-game-SfIGdy/serve.py	2026-11-28 01:40:41
 @@ -49,4 +49,4 @@
          self.end_headers()
