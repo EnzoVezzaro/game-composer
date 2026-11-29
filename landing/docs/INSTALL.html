@@ -87,7 +87,7 @@
       <p class="doc-page__source">Source: <code>docs/INSTALL.md</code></p>
       <div class="doc-prose"><p>Kitty is open source under MIT. You can run it as a desktop app, drive it from the <code>kitty</code> command line, or use the TypeScript SDK. From-source setup is at the end of this page.</p>
 <h2 id="desktop-app">Desktop app</h2>
-<p>The v0.2.0 builds are distributed as GitHub release assets:</p>
+<p>The v0.2.1 build is distributed as a GitHub release asset:</p>
 <table>
 <thead>
 <tr>
@@ -99,44 +99,29 @@
 <tbody>
 <tr>
 <td>macOS, Apple Silicon</td>
-<td><a href="https://github.com/EnzoVezzaro/game-composer/releases/download/v0.2.0/Kitty-0.2.0-arm64.dmg">Kitty-0.2.0-arm64.dmg</a></td>
-<td>available on v0.2.0</td>
+<td><a href="https://github.com/EnzoVezzaro/game-composer/releases/download/v0.2.1/Kitty-0.2.1-arm64.dmg">Kitty-0.2.1-arm64.dmg</a></td>
+<td>available on v0.2.1</td>
 </tr>
 <tr>
-<td>Linux, x86_64</td>
-<td><a href="https://github.com/EnzoVezzaro/game-composer/releases/download/v0.2.0/Kitty-0.2.0-x86_64.AppImage">Kitty-0.2.0-x86_64.AppImage</a></td>
-<td>coming with v0.2.0 assets</td>
-</tr>
-<tr>
-<td>Linux, amd64</td>
-<td><a href="https://github.com/EnzoVezzaro/game-composer/releases/download/v0.2.0/kitty_0.2.0_amd64.deb">kitty_0.2.0_amd64.deb</a></td>
-<td>coming with v0.2.0 assets</td>
-</tr>
-<tr>
-<td>Linux, arm64</td>
-<td><a href="https://github.com/EnzoVezzaro/game-composer/releases/download/v0.2.0/Kitty-0.2.0-arm64.AppImage">Kitty-0.2.0-arm64.AppImage</a></td>
-<td>coming with v0.2.0 assets</td>
-</tr>
-<tr>
-<td>Linux, arm64 (.deb)</td>
-<td><a href="https://github.com/EnzoVezzaro/game-composer/releases/download/v0.2.0/kitty_0.2.0_arm64.deb">kitty_0.2.0_arm64.deb</a></td>
-<td>coming with v0.2.0 assets</td>
+<td>Linux, x86_64 and arm64</td>
+<td><a href="https://github.com/EnzoVezzaro/game-composer/releases">releases</a></td>
+<td>AppImage and .deb builds verified in a Kiri Linux VM, not attached to a release yet</td>
 </tr>
 </tbody>
 </table>
 <!-- CEO note (2026-11-29): the macOS arm64 .dmg IS attached to v0.2.0 and verified. The four Linux assets are built and verified but not uploaded yet. `gh release view v0.2.0 -R EnzoVezzaro/game-composer --json assets` lists only the .dmg. When the Linux assets land, flip their statuses from "coming with v0.2.0 assets" to live downloads and remove this note. -->
 
-<p>The macOS arm64 build is attached to v0.2.0 and was verified to install and launch. The Linux builds are built and verified in a Kiri Linux VM but not attached yet; until they land, run the desktop app from source below.<br />
+<p>The macOS arm64 build is attached to v0.2.1 and was verified to install and launch. The Linux builds are built and verified in a Kiri Linux VM but not attached yet; until they land, run the desktop app from source below.<br />
 For the Linux packages, Python 3.10+ with <code>PyYAML</code> and <code>jsonschema</code>, and the <a href="#">Kiri</a> CLI on <code>PATH</code>, are still required on the host. Run an AppImage directly; install a <code>.deb</code> with the package manager:</p>
 <pre class="sh"><code>chmod +x Kitty-0.2.0-x86_64.AppImage &amp;&amp; ./Kitty-0.2.0-x86_64.AppImage
 sudo apt install ./kitty_0.2.0_amd64.deb</code></pre>
 <p>The reproducible build and launch-verification path is in <a href="#">LINUX-PACKAGING.md</a>.</p>
 <h2 id="cli--kitty">CLI — <code>kitty</code></h2>
-<p>The Python distribution is <a href="https://pypi.org/project/kitty-game-composer/"><code>kitty-game-composer</code></a> (not published on PyPI today — the project returns 404). Install it with pipx:</p>
-<pre class="sh"><code>pipx install kitty-game-composer      # PyPI; not published yet</code></pre>
-<p>There is also a thin npm launcher (not published on npm today — the package returns 404):</p>
-<pre class="sh"><code>npx @kitty-game-composer/cli --help   # npm; not published yet</code></pre>
-<p>The npm launcher finds the Python CLI; it does not install Python. See <a href="#">cli-npm/README.md</a>. Until either channel is published, use the from-source steps below. Once installed:</p>
+<p>The Python distribution is <a href="https://pypi.org/project/kitty-game-composer/"><code>kitty-game-composer</code></a> (published 0.2.0 on PyPI). Install it with pipx:</p>
+<pre class="sh"><code>pipx install kitty-game-composer      # PyPI; published 0.2.0</code></pre>
+<p>There is also a thin npm launcher, published 0.2.0:</p>
+<pre class="sh"><code>npx @kitty-game-composer/cli --help   # npm; published 0.2.0</code></pre>
+<p>The npm launcher finds the Python CLI; it does not install Python. See <a href="#">cli-npm/README.md</a>. Once installed:</p>
 <pre class="sh"><code>kitty config                   # validate gamecomposer.yml, print normalized JSON
 kitty up                       # check digests, build the guest on Kiri, open the player
 kitty ps &amp;&amp; kitty logs nes

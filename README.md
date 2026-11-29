@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/EnzoVezzaro/game-composer/releases/tag/v0.2.0"><img src="https://img.shields.io/badge/release-v0.2.0-b6f03c?style=flat-square&labelColor=100b18" alt="Release v0.2.0" /></a>
+  <a href="https://github.com/EnzoVezzaro/game-composer/releases/tag/v0.2.1"><img src="https://img.shields.io/badge/release-v0.2.1-b6f03c?style=flat-square&labelColor=100b18" alt="Release v0.2.1" /></a>
   <a href="https://www.npmjs.com/package/@kitty-game-composer/sdk"><img src="https://img.shields.io/npm/v/@kitty-game-composer/sdk?style=flat-square&label=npm%20sdk&color=57b8ff&labelColor=100b18" alt="npm version of @kitty-game-composer/sdk" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-a77bff?style=flat-square&labelColor=100b18" alt="MIT license" /></a>
   <img src="https://img.shields.io/badge/host-Linux-43e0c2?style=flat-square&labelColor=100b18" alt="Target host: Linux" />
@@ -90,14 +90,11 @@ Also in v0.2.0: light and dark themes with four accents (0 axe colour-contrast v
 
 | Channel | Install / download | Status |
 | --- | --- | --- |
-| Desktop — macOS arm64 | [Kitty-0.2.0-arm64.dmg](https://github.com/EnzoVezzaro/game-composer/releases/download/v0.2.0/Kitty-0.2.0-arm64.dmg) | available on v0.2.0 |
-| Desktop — Linux x86_64 | [Kitty-0.2.0-x86_64.AppImage](https://github.com/EnzoVezzaro/game-composer/releases/download/v0.2.0/Kitty-0.2.0-x86_64.AppImage) | coming with v0.2.0 assets |
-| Desktop — Linux amd64 | [kitty_0.2.0_amd64.deb](https://github.com/EnzoVezzaro/game-composer/releases/download/v0.2.0/kitty_0.2.0_amd64.deb) | coming with v0.2.0 assets |
-| Desktop — Linux arm64 | [Kitty-0.2.0-arm64.AppImage](https://github.com/EnzoVezzaro/game-composer/releases/download/v0.2.0/Kitty-0.2.0-arm64.AppImage) | coming with v0.2.0 assets |
-| Desktop — Linux arm64 (.deb) | [kitty_0.2.0_arm64.deb](https://github.com/EnzoVezzaro/game-composer/releases/download/v0.2.0/kitty_0.2.0_arm64.deb) | coming with v0.2.0 assets |
-| CLI — Python | `pipx install kitty-game-composer` ([PyPI](https://pypi.org/project/kitty-game-composer/)) | not published yet (404 today) |
-| CLI — npm launcher | `npx @kitty-game-composer/cli --help` | not published yet (404 today) |
-| SDK — TypeScript | [`@kitty-game-composer/sdk`](https://www.npmjs.com/package/@kitty-game-composer/sdk) on npm | published |
+| Desktop — macOS arm64 | [Kitty-0.2.1-arm64.dmg](https://github.com/EnzoVezzaro/game-composer/releases/download/v0.2.1/Kitty-0.2.1-arm64.dmg) | available on v0.2.1 |
+| Desktop — Linux | [releases](https://github.com/EnzoVezzaro/game-composer/releases) | builds verified in a Linux VM, not attached to a release yet |
+| CLI — Python | `pipx install kitty-game-composer` ([PyPI](https://pypi.org/project/kitty-game-composer/)) | published 0.2.0 |
+| CLI — npm launcher | `npx @kitty-game-composer/cli --help` ([npm](https://www.npmjs.com/package/@kitty-game-composer/cli)) | published 0.2.0 |
+| SDK — TypeScript | [`@kitty-game-composer/sdk`](https://www.npmjs.com/package/@kitty-game-composer/sdk) on npm | published 0.2.0 |
 
 The [registry](https://github.com/EnzoVezzaro/game-composer-registry) is its own repo for templates, consoles, games and controllers; open an issue or pull request there to contribute, as described in [docs/REGISTRY.md](docs/REGISTRY.md). Full detail, including the from-source steps, is in [docs/INSTALL.md](docs/INSTALL.md).
 

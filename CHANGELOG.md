@@ -4,6 +4,20 @@ All notable changes to Kitty are recorded here. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-11-29
+
+### Changed
+
+- The desktop app reads the public registry from the pinned `2026.11.29` commit (`ecdb90a4`) with its SHA-256, instead of the original `v1.0.0` pin. Discover loads the catalog at runtime with 83 entries after local N64 entries are added.
+- The macOS arm64 build is versioned 0.2.1 and carries the current registry pin.
+
+### Added
+
+- Public docs pages on the landing, generated from the repo Markdown.
+- Python CLI published on PyPI as `kitty-game-composer` 0.2.0 and npm launcher published as `@kitty-game-composer/cli` 0.2.0.
+
+## [Unreleased]
+
 ### Added
 
 - `kitty` command. The Python distribution is renamed from `game-composer` to `kitty-game-composer` (0.2.0), with full PyPI metadata and a wheel that holds only the `gamecomposer` package. `kitty --version` prints the installed version. The previous command names and the `*-desktop` scripts stay as aliases.
