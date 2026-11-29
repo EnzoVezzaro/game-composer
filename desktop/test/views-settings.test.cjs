@@ -25,6 +25,34 @@ test('appearance: theme light/dark/system, accent, density, reduced motion', () 
   assert.ok(html.includes('name="appearance.reducedMotion"'));
 });
 
+test('accent picker: four named choices, checked state follows the saved value, and CSS applies it', () => {
+  const accents = ['lime', 'mint', 'blue', 'amber'];
+  const html = settingsView.render(base(), i18n.t, 'appearance');
+  const readChoices = (markup) => Object.fromEntries([...markup.matchAll(/<label class="settings-choice accent-choices" data-selected="(true|false)">[\s\S]*?<input[^>]*value="([^"]+)"/g)].map((match) => [match[2], match[1] === 'true']));
+  const choices = readChoices(html);
+  for (const value of accents) {
+    assert.match(html, new RegExp(`<input id="setting-appearance-accent-${value}" type="radio" name="appearance\\.accent" value="${value}"`));
+    assert.ok(html.includes(`data-accent-swatch="${value}"`), `swatch ${value}`);
+    assert.ok(html.includes(i18n.t(`settings.accent${value[0].toUpperCase()}${value.slice(1)}`)), `label ${value}`);
+  }
+  assert.deepEqual(choices, { lime: true, mint: false, blue: false, amber: false });
+
+  const saved = base(); saved.appearance.accent = 'amber';
+  const amber = settingsView.render(saved, i18n.t, 'appearance');
+  assert.match(amber, /<input id="setting-appearance-accent-amber"[^>]*checked>/);
+  assert.deepEqual(readChoices(amber), { lime: false, mint: false, blue: false, amber: true });
+  assert.equal(settingsSchema.validate(saved).value.appearance.accent, 'amber');
+  assert.equal(settingsSchema.validate({ appearance: { accent: 'unknown' } }).value.appearance.accent, 'lime');
+
+  const tokens = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'src', 'styles', 'tokens.css'), 'utf8');
+  const values = accents.map((value) => {
+    const block = new RegExp(`:root\\[data-accent='${value}'\\] \\{([^}]*)\\}`).exec(tokens);
+    assert.ok(block, `token block ${value}`);
+    return /--lime:\s*(#[0-9a-f]{6})/i.exec(block[1])?.[1];
+  });
+  assert.ok(values.every(Boolean) && new Set(values).size === accents.length, `distinct accent colours: ${values}`);
+});
+
 test('language English + Spanish', () => {
   const html = settingsView.render(base(), i18n.t, 'language');
   assert.ok(html.includes('name="language"') && html.includes('value="en"') && html.includes('value="es"'));
