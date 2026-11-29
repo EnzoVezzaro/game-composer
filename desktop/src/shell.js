@@ -426,22 +426,30 @@
     const epoch = state.epoch;
     if (!state.wizard) { startWizard(); return; }
     const w = state.wizard;
-    const body = node('div', { className: 'create-grid' });
-    let aside = null;
+    const body = node('div', { className: `create-grid create-grid-stage-${w.stage}` });
     if (w.stage === 0) {
       body.append(await selectStage());
-      aside = node('div', { className: 'create-aside' }, [
-        node('div', { className: 'panel panel-pad' }, [node('h2', { text: t('editor.readOnly') }), node('p', { className: 'lede', text: t('create.launchNote') })]),
+      body.append(node('aside', { className: 'create-aside' }, [
+        node('div', { className: 'panel panel-pad' }, [
+          node('h2', { text: t('editor.readOnly') }),
+          node('p', { className: 'lede', text: t('create.launchNote') }),
+        ]),
         node('pre', { className: 'terminal', text: w.manifestText || t('create.noSource') }),
-      ]);
-      body.append(aside); aside = null;
+      ]));
     } else if (w.stage === 1) {
       const split = await configureStage();
       body.replaceChildren(...split);
     } else {
       body.append(reviewStage());
-      body.append(node('div', { className: 'create-aside' }, [node('pre', { className: 'terminal', text: w.manifestText })]));
+      body.append(node('aside', { className: 'create-aside review-manifest' }, [
+        node('div', { className: 'panel panel-pad' }, [
+          node('h2', { text: t('editor.readOnly') }),
+          node('p', { className: 'lede', text: t('create.launchNote') }),
+        ]),
+        node('pre', { className: 'terminal', text: w.manifestText }),
+      ]));
     }
+
     const actions = node('div', { className: 'create-actions' }, [
       button(t('action.cancel'), () => { state.wizard = null; navigate('project'); }),
       button(t('action.back'), () => {
@@ -450,11 +458,28 @@
       }),
       button(w.stage === 2 ? t('action.create') : t('action.next'), () => advanceWizard(), 'primary'),
     ]);
-    if (w.stage === 0) actions.children[1].disabled = true;
+    const primary = actions.querySelector('.button.primary');
+    const nameInput = body.querySelector('[data-wizard-name]');
+    const canContinue = () => {
+      const hasName = Boolean(String(w.name || '').trim());
+      const hasSource = w.source.type === 'template' ? Boolean(w.source.id)
+        : w.source.type === 'library' ? Boolean(w.source.id && w.consoleId)
+          : w.source.type === 'local' ? Boolean(w.romPath && w.consoleId) : false;
+      primary.disabled = w.stage === 0 ? !(hasName && hasSource) : (w.stage === 2 ? !w.validation?.ok : false);
+    };
+    if (w.stage === 0 && nameInput) nameInput.addEventListener('input', canContinue);
+    canContinue();
+
     baseFor(epoch, [
-      pageHead(t('create.title'), t('create.lede')), wizardStages(),
-      node('div', {}, [body, aside ? aside : null]),
-      noticeLine(), errorPanel(state.error, () => { state.error = null; renderWizard(); }), actions,
+      pageHead(t('create.title'), t('create.lede')),
+      node('div', { className: 'create-progress' }, [
+        wizardStages(),
+        node('p', { className: 'create-progress-note', text: w.stage === 0 ? t('create.selectTitle') : w.stage === 1 ? t('create.configureTitle') : t('create.reviewTitle') }),
+      ]),
+      body,
+      noticeLine(),
+      errorPanel(state.error, () => { state.error = null; renderWizard(); }),
+      actions,
     ]);
   }
 
@@ -471,73 +496,143 @@
       sources.append(node('button', {
         type: 'button', className: 'source-option', 'aria-pressed': String(w.source.type === type),
         onClick: () => {
-          if (type === 'template') navigate(`registry/detail/${encodeURIComponent(state.catalog[0]?.id || '')}`);
-          else {
+          if (w.source.type !== type) {
             w.source = { type };
-            renderWizard();
+            w.manifestText = ''; w.document = null; w.validation = null; w.errors = [];
+            w.romPath = ''; w.title = ''; w.consoleId = ''; w.controllerId = '';
+            w.consoleOptions = []; w.controllerOptions = [];
           }
+          renderWizard();
         },
       }, [node('strong', { text: title }), node('span', { text: detail })]));
     }
-    const form = node('div', { className: 'create-form' }, [node('h2', { text: t('create.selectTitle') }), sources]);
-    if (w.source.type === 'local') {
-      const choose = async (path) => {
-        if (!path) return;
-        w.romPath = path;
-        const found = await request('library.detectLocalGame', { path });
-        w.title = found.title || '';
-        w.consoleOptions = found.consoles || [];
-        w.controllerOptions = found.controllers || [];
-        w.consoleId = w.consoleOptions[0]?.id || '';
-        w.controllerId = w.controllerOptions[0]?.id || '';
-        await composeDraft();
-        renderWizard();
+    const form = node('div', { className: 'create-form create-select-form' }, [
+      node('div', { className: 'create-form-heading' }, [
+        node('h2', { text: t('create.selectTitle') }),
+      ]),
+      sources,
+    ]);
+
+    if (w.source.type === 'template') {
+      const templates = state.catalog.filter((entry) => entry.kind === 'template');
+      const chooser = node('div', { className: 'template-choice-grid', role: 'group', 'aria-label': t('create.sourceTemplate') });
+      if (templates.length) {
+        for (const item of templates) {
+          const cover = coverFor(item, 'template');
+          const coverChildren = cover ? [node('img', { src: cover, alt: '' })] : [];
+          chooser.append(node('button', {
+            type: 'button', className: 'wizard-template-option',
+            'aria-pressed': String(w.source.id === item.id),
+            onClick: () => {
+              w.source = { type: 'template', id: item.id };
+              w.templateName = item.name || item.id;
+              renderWizard();
+            },
+          }, [
+            node('span', { className: 'wizard-template-cover' }, coverChildren),
+            node('span', { className: 'wizard-template-copy' }, [
+              node('strong', { text: item.name || item.id }),
+              node('small', { text: item.description || item.publisher || item.id }),
+            ]),
+          ]));
+        }
+      } else {
+        chooser.append(node('p', { className: 'empty', text: t('create.noSource') }));
+      }
+      form.append(chooser);
+    } else if (w.source.type === 'local') {
+      const choose = async (filePath) => {
+        if (!filePath) return;
+        try {
+          w.romPath = filePath;
+          const found = await request('library.detectLocalGame', { path: filePath });
+          w.title = found.title || '';
+          w.consoleOptions = found.consoles || [];
+          w.controllerOptions = found.controllers || [];
+          w.consoleId = w.consoleOptions[0]?.id || '';
+          w.controllerId = w.controllerOptions[0]?.id || '';
+          await composeDraft();
+          renderWizard();
+        } catch (error) { showError(error); }
       };
-      const drop = node('div', { className: 'rom-drop', role: 'button', tabindex: '0', 'aria-label': t('create.dropRom'), text: w.romPath || t('create.dropRom') });
-      drop.addEventListener('click', () => api.pickRom().then(choose).catch((error) => showError(error)));
-      drop.addEventListener('keydown', (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); drop.click(); } });
+      const fileName = w.romPath ? w.romPath.split(/[\\/]/).pop() : '';
+      const drop = node('div', {
+        className: 'rom-drop', role: 'button', tabindex: '0',
+        'aria-label': t('create.dropRom'),
+        title: w.romPath || '',
+        text: fileName || t('create.dropRom'),
+      });
+      drop.addEventListener('click', () => api.pickRom().then(choose).catch(showError));
+      drop.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); drop.click(); }
+      });
       drop.addEventListener('dragover', (event) => { event.preventDefault(); drop.classList.add('is-dragging'); });
       drop.addEventListener('dragleave', () => drop.classList.remove('is-dragging'));
       drop.addEventListener('drop', (event) => {
         event.preventDefault(); drop.classList.remove('is-dragging');
         const file = event.dataTransfer?.files?.[0];
-        if (file?.path) choose(file.path).catch((error) => showError(error));
+        if (file?.path) choose(file.path);
+        else setNotice(t('create.dropRom'));
       });
       form.append(drop);
       const title = node('input', { type: 'text', 'aria-label': t('library.gameTitle'), value: w.title, placeholder: t('library.gameTitle') });
       title.addEventListener('input', () => { w.title = title.value; });
       form.append(node('label', { className: 'field' }, [node('span', { text: t('library.gameTitle') }), title]));
-      form.append(picker('library.console', w.consoleOptions || [], w.consoleId, (value) => { w.consoleId = value; composeDraft().then(() => renderWizard()); }));
-      form.append(picker('library.controllersNote', w.controllerOptions || [], w.controllerId, (value) => { w.controllerId = value; composeDraft().then(() => renderWizard()); }));
+      form.append(picker('library.console', w.consoleOptions || [], w.consoleId, (value) => {
+        w.consoleId = value; composeDraft().then(() => renderWizard());
+      }));
+      form.append(picker('library.controllersNote', w.controllerOptions || [], w.controllerId, (value) => {
+        w.controllerId = value; composeDraft().then(() => renderWizard());
+      }));
+      form.append(node('p', { className: 'local-note', text: t('discover.localOnly') }));
     } else if (w.source.type === 'library') {
       try {
         state.library = await request('library.list');
         form.append(librarySetPickers(w));
       } catch (error) { state.error = describe(error); }
     }
-    const name = node('input', { type: 'text', 'aria-label': t('create.name'), value: w.name, required: true, placeholder: t('create.name') });
+
+    const name = node('input', {
+      type: 'text', 'aria-label': t('create.name'), value: w.name,
+      required: true, placeholder: t('create.name'), dataset: { wizardName: 'true' },
+    });
     name.addEventListener('input', () => { w.name = name.value; w.checked = false; });
-    const description = node('textarea', { 'aria-label': t('create.description'), value: w.description, rows: '3', placeholder: t('create.description') });
+    const description = node('textarea', {
+      'aria-label': t('create.description'), value: w.description, rows: '3',
+      placeholder: t('create.description'),
+    });
     description.addEventListener('input', () => { w.description = description.value; });
-    form.append(node('label', { className: 'field' }, [node('span', { text: t('create.name') }), name, node('small', { text: t('create.uniqueName') })]),
-      node('label', { className: 'field' }, [node('span', { text: t('create.description') }), description]));
-    if (!w.romPath && !w.manifestText && !w.source.id) form.append(node('p', { className: 'empty', text: t('create.noSource') }));
+    form.append(
+      node('div', { className: 'create-details-divider' }, [node('h3', { text: t('create.name') })]),
+      node('label', { className: 'field' }, [node('span', { text: t('create.name') }), name, node('small', { text: t('create.uniqueName') })]),
+      node('label', { className: 'field' }, [node('span', { text: t('create.description') }), description]),
+    );
+    if (w.source.type === 'template' && !w.source.id) {
+      form.append(node('p', { className: 'empty' , text: t('create.noSource') }));
+    }
     return form;
   }
+
   // Library set: one saved game + console + controller. Saved items come first; registry
   // consoles/controllers stay available. Picking a game preselects its console and a
   // compatible controller; every change recomposes the read-only manifest preview in Python.
   function librarySetPickers(w) {
     const view = root.GCLibraryView;
     const choices = view.createChoices(state.library, state.catalog);
-    const registryGame = state.catalog.find((entry) => entry.kind === 'game' && entry.id === w.source.id);
-    if (registryGame && !choices.games.some((game) => game.id === registryGame.id)) {
-      choices.games.push({ id: registryGame.id, name: registryGame.name, platform: registryGame.platform || '', consoleId: (registryGame.consoles || [])[0] || '' });
-    }
+    const registryGames = state.catalog.filter((entry) => entry.kind === 'game').map((entry) => ({
+      id: entry.id,
+      name: entry.name || entry.id,
+      platform: entry.platform || '',
+      consoleId: (entry.consoles || [])[0] || '',
+    }));
+    const knownGames = new Set(choices.games.map((entry) => entry.id));
+    choices.games.push(...registryGames.filter((entry) => !knownGames.has(entry.id)));
     if (w.source.id && !w.consoleId && !w.controllerId) Object.assign(w, view.defaultsForGame(w.source.id, choices, w));
     const recompose = () => composeDraft().then(() => renderWizard());
     const holder = node('div', { className: 'library-set', dataset: { source: 'library' } });
-    holder.append(node('p', { className: 'field' }, [node('span', { text: t('create.fromLibrary') })]));
+    holder.append(node('p', { className: 'field library-set-intro' }, [
+      node('span', { text: t('create.fromLibrary') }),
+    ]));
     holder.append(picker('create.pickGame', choices.games, w.source.id || '', (value) => {
       w.source = { type: 'library', id: value, gameId: value };
       Object.assign(w, view.defaultsForGame(value, choices, {}));
@@ -719,17 +814,45 @@
 
   function reviewStage() {
     const w = state.wizard;
+    const template = w.source.type === 'template'
+      ? state.catalog.find((entry) => entry.id === w.source.id && entry.kind === 'template')
+      : null;
+    const game = w.source.type === 'library'
+      ? (state.library?.games || []).find((entry) => entry.id === w.source.id)
+        || state.catalog.find((entry) => entry.id === w.source.id && entry.kind === 'game')
+      : null;
+    const consoleEntry = (state.library?.consoles || []).find((entry) => entry.id === w.consoleId)
+      || state.catalog.find((entry) => entry.id === w.consoleId);
+    const controllerEntry = (state.library?.controllers || []).find((entry) => entry.id === w.controllerId)
+      || state.catalog.find((entry) => entry.id === w.controllerId);
+    const sourceLabel = template?.name || game?.title || game?.name
+      || (w.source.type === 'local' ? w.romPath.split(/[\\/]/).pop() : '')
+      || w.source.id || w.source.type;
     const facts = [
-      [t('create.name'), w.name], [t('create.description'), w.description || '—'],
-      [t('create.source'), w.source.type === 'template' ? w.source.id : w.source.type === 'local' ? w.romPath : w.source.id],
-      ...(w.source.type === 'template' ? [] : [[t('create.pickConsole'), w.consoleId || '—'], [t('create.pickController'), w.controllerId || '—']]),
+      [t('create.name'), w.name],
+      [t('create.description'), w.description || '—'],
+      [t('create.source'), sourceLabel],
+      ...(w.source.type === 'template' ? [] : [
+        [t('create.pickConsole'), consoleEntry?.name || w.consoleId || '—'],
+        [t('create.pickController'), controllerEntry?.name || w.controllerId || '—'],
+      ]),
       [t('create.declared'), w.document ? t('create.services', { count: Object.keys(w.document.services || {}).length }) : '—'],
-      [t('status.valid'), w.validation ? (w.validation.ok ? t('status.valid') : t('status.invalid')) : '—'],
+      [t('status.valid'), w.validation?.ok ? t('status.valid') : t('status.invalid')],
     ];
-    return node('div', { className: 'create-form' }, [
-      node('h2', { text: t('create.reviewTitle') }),
-      node('dl', { className: 'review-list' }, facts.flatMap(([key, value]) => [node('dt', { text: key }), node('dd', { text: String(value ?? '—') })])),
-      node('p', { text: t('create.launchNote') }),
+    return node('section', { className: 'create-form review-card' }, [
+      node('div', { className: 'create-form-heading' }, [
+        node('h2', { text: t('create.reviewTitle') }),
+      ]),
+      node('dl', { className: 'review-list' }, facts.flatMap(([key, value]) => [
+        node('dt', { text: key }), node('dd', { text: String(value ?? '—') }),
+      ])),
+      node('div', { className: 'review-confirmation' }, [
+        node('span', { className: 'icon icon-check', 'aria-hidden': 'true' }),
+        node('div', {}, [
+          node('strong', { text: t('create.launchNote') }),
+          node('p', { text: t('create.reviewTitle') }),
+        ]),
+      ]),
     ]);
   }
 
