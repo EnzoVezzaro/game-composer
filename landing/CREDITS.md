@@ -47,6 +47,14 @@ committed in this landing build.
   checks and were taken down afterwards; `gc174-acceptance` and every other running sandbox
   were left alone. Source PNGs and check records are in `landing/docs/screenshots/pass3/player/`.
 
+## Games shown in the screenshots
+
+- *VOID LANCER* v1.0.0 (player overlay capture), NES homebrew by Riyoway, MIT:
+  [github.com/Riyoway/void-lancer-nes](https://github.com/Riyoway/void-lancer-nes), release v1.0.0,
+  SHA-256 `5eb801aca68131a3d17fa82d8901d46f6098b878d1e00cd1c47d00c001c2405a`
+  (`templates/02-nes-local-homebrew/assets/VOID-LANCER-SOURCE.md`).
+- *Flooder* (Game Boy capture) is the registry entry `db-flooder`, MIT; its licence notice is in the registry repo.
+
 ## Social card
 
 - `landing/share.jpg` (1200x630, SHA-256 `10acf945fc8a2abbbeb4c7a9ba912d6c5416bc436e26f220128923ba4064fda9`) is the Studio home WebP above,
