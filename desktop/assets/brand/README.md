@@ -12,7 +12,7 @@ that file by `node scripts/build-brand-assets.cjs` (needs ImageMagick `magick`);
 | `logo/kitty-head.png` | Top-bar icon, 16/32px app icon source |
 | `logo/kitty-peek.png` | Onboarding tour card, Worlds empty state |
 | `logo/kitty-lockup.png` | Full lockup for Settings › About / splash |
-| `png/icon-{16,32,48,64,128,256,512,1024}.png`, `app-icon.icns` | App, window and Dock icons: logo cat-on-console on a rounded `#100b18` tile (64px+), pixel-grid head at 16/32/48px. Built by `python3 scripts/build-app-icon.py --skill <logo-design>`; see `docs/DESKTOP-ICON.md` |
+| `png/icon-{16,32,48,64,128,256,512,1024}.png`, `app-icon.icns` | App, window and Dock icons: logo cat-on-console on a rounded `#100b18` tile (64px+), pixel-grid head at 16/32/48px. Built by `python3 scripts/build-app-icon.py --skill <logo-design>`; see `docs/internal/DESKTOP-ICON.md` |
 | `icon/kitty-icon*.svg`, `icon/web/*` | Icon sources and logo-design skill variants (app-icon, square, favicon, small cut) plus the web/PWA icon set |
 | `pixel/*.svg`, `pixel/island.png` | Local pixel-art props (grass block, gamepad, bookshelf, crate) from `src/pixel-art.js` (`node scripts/build-pixel-art.cjs`) and the hero island still (`npx electron scripts/render-island-still.cjs`) |
 | `mark-*.svg`, `lockup-*.svg`, `app-icon.svg` | Vector pixel redraws of the same cat for SVG-only contexts; no view uses them |

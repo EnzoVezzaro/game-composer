@@ -21,7 +21,7 @@ filled in with real, one-by-one sessions after the additions.
 > `ecdb90a49a0a7e5115421c53731a61543dde1f9a` (tag `2026.11.29`), which now
 > ships the full 15 consoles / 38 games / 14 controllers / 10 templates. The
 > `fddd40bd…` row above is the historical snapshot that this audit was taken
-> against; see [REGISTRY.md](REGISTRY.md) for the current pin.
+> against; see [REGISTRY.md](../REGISTRY.md) for the current pin.
 
 ### What a console entry needs to actually run
 

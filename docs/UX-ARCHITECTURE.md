@@ -2,7 +2,7 @@
 
 Phase 2 of the owner's redesign brief. Product truth, route identifiers, IPC contract, Kiri state
 rules and the Kitty cat brand asset are governed by `PRODUCT.md`, `README.md`,
-`docs/REA-UI-AUDIT.md` and `docs/instances.md`. This document describes structure and flow; visual
+`docs/internal/REA-UI-AUDIT.md` and `docs/instances.md`. This document describes structure and flow; visual
 tokens live in `DESIGN.md`. Phase 5 implements it without deleting an existing destination,
 capability, route id or test.
 

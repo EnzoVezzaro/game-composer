@@ -13,7 +13,7 @@ Each cell is an evidence state. Keep **UNKNOWN** and **BLOCKED** visible until a
 | macOS (development host) | NES | **REPORTED** — container starts; emulator executes in host browser | **REPORTED** — browser-side input changes display; not sandboxed emulation | **UNKNOWN** | **UNKNOWN** | **REPORTED** — container lifecycle exercised, not a full acceptance record | **BLOCKED** — fails in-sandbox emulator gate |
 | macOS (development host) | SNES | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** | **UNKNOWN** |
 
-Host compatibility is tracked separately in the [platform matrix](PLATFORM-MATRIX.md). Linux is the target host and the only guest target for the first milestone. macOS rows preserve development-host observations; Windows and SteamOS hosts are out of scope for now.
+Host compatibility is tracked separately in the [platform matrix](../PLATFORM-MATRIX.md). Linux is the target host and the only guest target for the first milestone. macOS rows preserve development-host observations; Windows and SteamOS hosts are out of scope for now.
 
 ## Evidence labels and provenance
 

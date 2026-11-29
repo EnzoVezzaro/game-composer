@@ -1,6 +1,6 @@
 # Game Composer roadmap
 
-**Status:** sequence with implementation status recorded at commit `321e188`. The schema/validator (Phase 1) and CLI + Kiri runtime adapter (Phase 2) are implemented; Phase 0 evidence and the SDK/desktop/web/streaming milestones remain open. Dates and effort estimates are intentionally omitted until the first capability spike is measured. Review findings R2 and R5 are resolved with real artifacts in [REVIEW-NOTES.md](REVIEW-NOTES.md).
+**Status:** sequence with implementation status recorded at commit `321e188`. The schema/validator (Phase 1) and CLI + Kiri runtime adapter (Phase 2) are implemented; Phase 0 evidence and the SDK/desktop/web/streaming milestones remain open. Dates and effort estimates are intentionally omitted until the first capability spike is measured. Review findings R2 and R5 are resolved with real artifacts in [REVIEW-NOTES.md](internal/REVIEW-NOTES.md).
 
 ## Principles
 
@@ -23,7 +23,7 @@
 | 5 — interactive streaming | Not started | — |
 | 6 — compatibility and distribution | Not started | — |
 
-"Implemented" means the code exists and `config` was executed against the NES and SNES examples; it does not mean an end-to-end session passed. See [acceptance.md](acceptance.md).
+"Implemented" means the code exists and `config` was executed against the NES and SNES examples; it does not mean an end-to-end session passed. See [acceptance.md](internal/acceptance.md).
 
 ## Phase 0 — feasibility spike (open; first engineering gate)
 
@@ -55,7 +55,7 @@
 
 **Work:** implement `config`, capability inspection, explicit `up`, `ps`, `logs`, `stop`, and `down`. Use argument vectors rather than shell strings; create only declared mounts; isolate networking by default; preserve declared save data; clean up ephemeral resources on stop. Keep Kiri-specific calls behind the adapter interface.
 
-**Definition of done:** an E2E session follows the Phase 0 walkthrough through the CLI, reports capability failures before start, retains saves after `down`, and cleans up other resources. Verify a two-service manifest with dependency ordering, idempotent start, and isolated save directories. Run the same contract against a second fake or real adapter to show the manifest is portable. See [acceptance and evidence](acceptance.md).
+**Definition of done:** an E2E session follows the Phase 0 walkthrough through the CLI, reports capability failures before start, retains saves after `down`, and cleans up other resources. Verify a two-service manifest with dependency ordering, idempotent start, and isolated save directories. Run the same contract against a second fake or real adapter to show the manifest is portable. See [acceptance and evidence](internal/acceptance.md).
 
 ## Phase 3 — SDK and adapter contract
 

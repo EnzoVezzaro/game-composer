@@ -28,7 +28,7 @@
 | `examples/snes/evidence-real/run-20261128T0749Z/summary.json` | `b5981322d4e33d7ed3d8307a2a606e5fae0886c36c70d2424ef7e2960621d526` | Machine-readable criterion, per-frame metrics, `verdict: INCONCLUSIVE` |
 | `examples/snes/EVIDENCE.md` | `8b0fbbf84305559ac4564a00ec2a533d7099b69287755fe6c1d62ea6193f7523` | Earlier R1 host-local fallback run; self-verdict **INCONCLUSIVE** |
 | `tests/e2e-snes-real/` (`run.sh`, `run.js`, `analyze.py`, `diagnose.js`, `diagnose-variants.js`, `fetch-assets.py`, `artifacts/`) | tree under `a761db2` | Reproducible fetch/serve/drive/analyze harness and raw diagnostic sweep logs |
-| `docs/E2E-EVIDENCE-INDEX.md` | `29ecc515a2e740e43ea89c6abf727816f07b58553b3b85dcf1e25d0be9c35e60` | Finding ledger; every playability proposition `UNPROVEN` (F01–F22) |
+| `docs/internal/E2E-EVIDENCE-INDEX.md` | `29ecc515a2e740e43ea89c6abf727816f07b58553b3b85dcf1e25d0be9c35e60` | Finding ledger; every playability proposition `UNPROVEN` (F01–F22) |
 | `tests/e2e-strategy/STRATEGY.md` | (pass-bar source, E04 in the index) | Required bar: launch → real input → before/after display → fresh-session repeat |
 
 Both SNES evidence documents on main label themselves **INCONCLUSIVE for playability** and explicitly decline a PASS. This audit agrees with that disposition and does not upgrade it.
@@ -84,7 +84,7 @@ git rev-parse a761db2 7adbc6e
 for f in examples/snes/REAL-GAME-PLAYABILITY.md \
          examples/snes/evidence-real/run-20261128T0749Z/summary.json \
          examples/snes/EVIDENCE.md \
-         docs/E2E-EVIDENCE-INDEX.md; do
+         docs/internal/E2E-EVIDENCE-INDEX.md; do
   printf '%s  ' "$f"; git show main:"$f" | shasum -a 256
 done
 

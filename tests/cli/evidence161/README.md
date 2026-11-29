@@ -4,7 +4,7 @@ Scope: `gamecomposer/runtime.py` + this directory only. Mock-only unit tests;
 no Kiri CLI invocation, daemon restart, container action, network call, push,
 or merge. Read-only inputs: committed `tests/cli/evidence/*.20261128T035131Z.txt`
 (local-source success at 03:51Z), `tests/cli/evidence/VERDICT-buildkit0.*.md`,
-`docs/REPORT-INTEGRATION.md`, and `tests/url-source/E2E-161.md`.
+`docs/internal/REPORT-INTEGRATION.md`, and `tests/url-source/E2E-161.md`.
 
 ## Trace of `gamecompose up`
 
@@ -49,7 +49,7 @@ Three minimal changes, all on the `up` path, API unchanged:
    now fails closed with `URL asset download exceeded 30s total deadline`.
 2. `_inspect` now uses the Docker-compatible `kiri container inspect` form
    instead of top-level `kiri inspect`, which hangs for missing names
-   (observed as a 240 s `inspect --format` timeout in `docs/REPORT-INTEGRATION.md`;
+   (observed as a 240 s `inspect --format` timeout in `docs/internal/REPORT-INTEGRATION.md`;
    main carries the same fix). A missing container now returns `None`
    promptly, so the pre-flight check cannot silently wedge.
 3. The `kiri run --detach` call now has an explicit `_CREATE_TIMEOUT = 120` s

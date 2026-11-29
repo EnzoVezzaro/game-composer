@@ -39,5 +39,5 @@ magick(LOGO, '-crop', '820x640+130+200', '+repage', '-resize', '640x', '-strip',
 console.log('wrote desktop/assets/brand/logo/kitty-lockup.png');
 
 // 3. App icons (png/icon-*.png, app-icon.icns) are built by scripts/build-app-icon.py
-//    (logo-design skill, Assets mode); see docs/DESKTOP-ICON.md.
+//    (logo-design skill, Assets mode); see docs/internal/DESKTOP-ICON.md.
 fs.rmSync(tmp, { recursive: true, force: true });

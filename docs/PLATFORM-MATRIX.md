@@ -22,7 +22,7 @@ Windows and SteamOS hosts are out of scope for now.
 
 A playability claim must be tied to a named host, guest image, emulator and game digests, Kiri version, and real observations of launch, input-correlated display, audio, saves, and teardown. Starting a container, serving a player page, fetching assets, or receiving HTTP 200 is not a game-session pass.
 
-The current NES desktop evidence is browser-side emulation: JSNES runs in the host browser while the sandbox serves assets. The independent `docs/MVP-SANDBOX-GATE-AUDIT.md` audit in the `kitty-mvp-gate-audit` worktree found that this does **not** meet the in-sandbox emulator gate. No sandboxed emulator playability pass is claimed here.
+The current NES desktop evidence is browser-side emulation: JSNES runs in the host browser while the sandbox serves assets. The independent `docs/internal/MVP-SANDBOX-GATE-AUDIT.md` audit in the `kitty-mvp-gate-audit` worktree found that this does **not** meet the in-sandbox emulator gate. No sandboxed emulator playability pass is claimed here.
 
 ## Registry attestations
 
@@ -36,4 +36,4 @@ Registry attestations bind the manifest/template digest, image digest, emulator 
 - **NOT_CHECKED** — an in-scope environment has no qualifying run recorded.
 - **BLOCKED** — the check cannot proceed until a stated dependency is resolved.
 
-See [acceptance tracking](acceptance.md) for the per-host NES and SNES evidence grid.
+See [acceptance tracking](internal/acceptance.md) for the per-host NES and SNES evidence grid.

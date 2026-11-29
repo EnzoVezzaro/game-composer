@@ -29,7 +29,7 @@ Side-by-side evidence: `desktop/docs/screenshots/redesign/v6-compare/studio-home
   - `assets/brand/logo/kitty-lockup.png` — full lockup (cat, KITTY, THE GAME COMPOSER): Settings › About.
   - `assets/brand/png/icon-*.png`, `app-icon.icns` — logo cat-on-console art on a rounded
     `#100b18` tile (macOS grid) for 64px and up; 16/32/48px use a pixel-grid head of the same cat.
-    Built by `desktop/scripts/build-app-icon.py` (logo-design skill); see `docs/DESKTOP-ICON.md`.
+    Built by `desktop/scripts/build-app-icon.py` (logo-design skill); see `docs/internal/DESKTOP-ICON.md`.
 - The vector marks (`mark-*.svg`, `lockup-*.svg`, `app-icon.svg`) are pixel redraws kept only for
   SVG-only contexts; no view references them. Tray icons stay monochrome template silhouettes
   because macOS requires template images.

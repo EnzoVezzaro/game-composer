@@ -214,11 +214,11 @@ Both examples are included and `config` was verified for each; neither is eviden
 | `has changed configuration; run down before up` | The container's config fingerprint differs from the manifest; run `down`, then `up`. |
 | `cannot stop selected services while active dependents remain` | Stop or down the dependents first, or select them too. |
 | `started without a published player URL` | Read the printed logs; check `outputs.port` and browser-output settings. |
-| No display, audio, or controller input | That is an end-to-end issue, not a manifest issue. See [PLAYER-UX.md](PLAYER-UX.md) and [acceptance.md](acceptance.md). |
+| No display, audio, or controller input | That is an end-to-end issue, not a manifest issue. See [PLAYER-UX.md](PLAYER-UX.md) and [acceptance.md](internal/acceptance.md). |
 
 ## 6. Verification status and limits
 
 - Implemented and exercised for this guide: the CLI flag surface (`kitty --help`) and `config` on `examples/nes/gamecomposer.yml` and `examples/snes/gamecomposer.yml`, both returning normalized JSON without starting a process.
 - Not exercised here: `up`, Kiri launches, asset downloads, browser rendering, audio, controller input, and saves. No playability claim is made.
-- The implemented lifecycle is in `gamecomposer/cli.py`, `gamecomposer/api.py`, `gamecomposer/core.py`, and `gamecomposer/runtime.py`. Review findings R2 and R5 are resolved with these artifacts in [REVIEW-NOTES.md](REVIEW-NOTES.md).
+- The implemented lifecycle is in `gamecomposer/cli.py`, `gamecomposer/api.py`, `gamecomposer/core.py`, and `gamecomposer/runtime.py`. Review findings R2 and R5 are resolved with these artifacts in [REVIEW-NOTES.md](internal/REVIEW-NOTES.md).
 - Normative details live in `specs/game-compose.schema.json`, `docs/GAMECOMPOSER-SPEC.md` (contract), `docs/PLATFORM-MATRIX.md` (OS/Kiri), and `docs/PLAYER-UX.md` (player target).

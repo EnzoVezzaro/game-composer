@@ -88,7 +88,7 @@ To add or change a **game, console or controller**, open an issue or pull reques
 Include the licence and a pinned HTTPS URL with SHA-256 for every asset, and only re-host a binary when its
 licence allows redistribution. New entries need a real Kiri session as evidence before they move out of the
 local [registry-staging/](../registry-staging) area; the format and the evidence bar are in
-[REGISTRY-EXPANSION.md](REGISTRY-EXPANSION.md). App and CLI install channels are in [INSTALL.md](INSTALL.md).
+[REGISTRY-EXPANSION.md](internal/REGISTRY-EXPANSION.md). App and CLI install channels are in [INSTALL.md](INSTALL.md).
 
 
 ## Entry shapes the client understands
@@ -128,4 +128,4 @@ Tests: `tests/registry/test_registry.py` uses a fake in-memory registry and need
 `tests/registry/test_registry_expanded.py` checks the expanded entry shapes and the CLI against
 `tests/registry/fixtures/expanded-index.json`, a trimmed copy of the public index.
 The `.log` files in `tests/registry/` are dated evidence from the earlier `v1.0.0` pin; a fresh
-live check of the current `2026.11.29` pin is recorded in [REPORT.md](../REPORT.md).
+live check of the current `2026.11.29` pin is recorded in [REPORT.md](internal/REPORT.md).

@@ -41,11 +41,11 @@ I also ran `npm test` (build, then typecheck, then tests) by hand in a clean exp
 
 | Claim (file on main) | Observed | Verdict |
 |---|---|---|
-| `docs/REPORT-INTEGRATION.md:66`: "Build, typecheck, and `7/7` tests passed" | build 0, typecheck 0, 7/7 pass on `536879a` | **CONFIRMED** |
-| `docs/E2E-CONSOLIDATED.md:47` (C11): the tests check parse errors, a frozen config, and a fake transport that records up/down/status, citing `c52804d` | True on `main` too. The mutants show the tests catch a broken duplicate-key check, a missing freeze, null-root handling, the source-name prefix on errors, the operation name, and option forwarding | **CONFIRMED** (contract-level only) |
-| `docs/OVERALL-REVIEW.md:17`: the parser accepts generic mappings and does not validate the v0.2 schema | `parseConfig` only parses YAML, requires a mapping root, rejects duplicate keys, and shallow-freezes the result. `GameComposerManifest` is a TypeScript type with no runtime validator | **CONFIRMED** |
-| `docs/REVIEW-NOTES.md:75`: "its three tests cover parsing and operation forwarding only" | True of the scaffold at `ac2e78d` (3 tests). `main` now has 7 | **STALE**: the count is out of date, but the description of the behavior still holds |
-| `docs/FINAL-EVIDENCE-MATRIX.md:44`: SDK source cited as `sdk/src/*` at `ac2e78d` | `sdk/src` changed after that commit (`config.ts` +51 lines, `index.ts` +10, adding the v0.2 types in `a2eaac6`) | **STALE**: the cited source is older than `main` |
+| `docs/internal/REPORT-INTEGRATION.md:66`: "Build, typecheck, and `7/7` tests passed" | build 0, typecheck 0, 7/7 pass on `536879a` | **CONFIRMED** |
+| `docs/internal/E2E-CONSOLIDATED.md:47` (C11): the tests check parse errors, a frozen config, and a fake transport that records up/down/status, citing `c52804d` | True on `main` too. The mutants show the tests catch a broken duplicate-key check, a missing freeze, null-root handling, the source-name prefix on errors, the operation name, and option forwarding | **CONFIRMED** (contract-level only) |
+| `docs/internal/OVERALL-REVIEW.md:17`: the parser accepts generic mappings and does not validate the v0.2 schema | `parseConfig` only parses YAML, requires a mapping root, rejects duplicate keys, and shallow-freezes the result. `GameComposerManifest` is a TypeScript type with no runtime validator | **CONFIRMED** |
+| `docs/internal/REVIEW-NOTES.md:75`: "its three tests cover parsing and operation forwarding only" | True of the scaffold at `ac2e78d` (3 tests). `main` now has 7 | **STALE**: the count is out of date, but the description of the behavior still holds |
+| `docs/internal/FINAL-EVIDENCE-MATRIX.md:44`: SDK source cited as `sdk/src/*` at `ac2e78d` | `sdk/src` changed after that commit (`config.ts` +51 lines, `index.ts` +10, adding the v0.2 types in `a2eaac6`) | **STALE**: the cited source is older than `main` |
 
 ## Test history (each ref run with the same script)
 

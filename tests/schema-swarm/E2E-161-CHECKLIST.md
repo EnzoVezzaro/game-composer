@@ -24,7 +24,7 @@ combined into a Kiri E2E `PASS`.
 
 - **Stale 03:51Z CLI evidence:** `tests/cli/evidence/*20261128T035131Z*` is historical lifecycle and HTTP-delivery evidence for a test-owned local-source manifest and synthetic ROM. Its container's `Created` / `StartedAt` timestamps prove freshness only for that past run. Do not present it as a current launch, real-game load, input/display result, or E2E pass.
 - **Host-local narrow PASSes:** `examples/nes/REAL-GAME-PLAYABILITY.md` and `examples/nes/CONFIG-B-PLAYABILITY.md`, with their raw evidence under `examples/nes/evidence-real/`, `examples/nes/evidence-configb/`, `tests/e2e-nes-real/artifacts/`, and `tests/e2e-nes-configb/artifacts/`, establish only the reports' narrow host-local browser scope. They used a localhost server rather than a Kiri-created container. Preserve the PASS label only with that scope; do not combine these artifacts with the historical CLI run to imply E2E.
-- **No current full E2E pass:** `docs/E2E-SWARM-REVIEW.md` explicitly finds that Kiri lifecycle runs have no input/frame evidence, and input-correlated NES runs are host-local. `docs/REPORT-INTEGRATION.md` records the Kiri create gate. Until the four conditions are evidenced together as specified above, the product-path playability result remains `INCONCLUSIVE`.
+- **No current full E2E pass:** `docs/internal/E2E-SWARM-REVIEW.md` explicitly finds that Kiri lifecycle runs have no input/frame evidence, and input-correlated NES runs are host-local. `docs/internal/REPORT-INTEGRATION.md` records the Kiri create gate. Until the four conditions are evidenced together as specified above, the product-path playability result remains `INCONCLUSIVE`.
 
 ## Evidence index contract
 

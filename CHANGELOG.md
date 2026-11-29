@@ -61,7 +61,7 @@ First tagged release of Kitty, the game composer: a desktop app that sets up a r
 **Catalog**
 
 - Local SQLite catalog, URL sources and an N64 example (Tortimer, MIT homebrew).
-- Registry expansion staged in `registry-staging/`: 13 consoles (EmulatorJS cores for NES, SNES, Game Boy, Game Boy Color, GBA, Atari 2600, Master System, Neo Geo Pocket, WonderSwan and Virtual Boy), 40 open-licensed homebrew games and 11 controllers. Each one passed a real Kiri session, and every game is pinned by URL and SHA-256. They are not on the public registry yet. See `docs/REGISTRY-EXPANSION.md`.
+- Registry expansion staged in `registry-staging/`: 13 consoles (EmulatorJS cores for NES, SNES, Game Boy, Game Boy Color, GBA, Atari 2600, Master System, Neo Geo Pocket, WonderSwan and Virtual Boy), 40 open-licensed homebrew games and 11 controllers. Each one passed a real Kiri session, and every game is pinned by URL and SHA-256. They are not on the public registry yet. See `docs/internal/REGISTRY-EXPANSION.md`.
 
 **Landing page**
 
