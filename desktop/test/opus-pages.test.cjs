@@ -64,3 +64,10 @@ test('settings decoration is removed (owner feedback)', () => {
   assert.doesNotMatch(css, /settings-art/);
   assert.doesNotMatch(read(SRC, 'styles', 'views.css'), /settings-art/);
 });
+
+test('light themes use a logo variant with a readable tagline; dark keeps the original', () => {
+  assert.match(html, /<img class="rail-mark" src="\.\.\/assets\/brand\/kitty-logo-transparent\.png" alt="Kitty" width="184" height="184" \/>\n\s*<img class="rail-mark rail-mark-light" src="\.\.\/assets\/brand\/kitty-logo-light\.png" alt="Kitty" width="184" height="184" \/>/);
+  assert.ok(fs.existsSync(path.join(SRC, '..', 'assets', 'brand', 'kitty-logo-light.png')));
+  assert.match(css, /:root:not\(\[data-theme='dark'\]\) \.rail-mark-light \{ display: block; \}/);
+  assert.match(css, /:root\[data-theme='system'\] \.rail-mark-light \{ display: none; \}/);
+});

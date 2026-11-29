@@ -101,6 +101,7 @@ function createDesktopHandlers({
   revisionProbe = runtimeFacts.gitRevision,
   appInfo = null,
   onSettingsChange = () => {},
+  previewStore = null,
 }) {
   if (!repositoryRoot) throw new TypeError('repositoryRoot is required.');
   // Every project open in this window, by manifest path. Sandboxes are not
@@ -355,6 +356,14 @@ function createDesktopHandlers({
     } catch {
       return { health: 'no response' };
     }
+  });
+
+  // Sandbox preview: the first-boot screenshot of a running player (loopback
+  // only, captured once in a hidden muted window; see sandbox-preview.cjs).
+  ipcMain.handle('sandbox:preview', async (_event, request) => (previewStore ? previewStore.get(request || {}) : null));
+  ipcMain.handle('sandbox:capturePreview', async (_event, request) => {
+    if (!previewStore || !request || !isLoopbackUrl(request.url)) return null;
+    return previewStore.capture({ configPath: String(request.configPath || ''), service: String(request.service || ''), url: String(request.url) });
   });
 
   // "Open player" is a native Kitty window, never a system browser: same

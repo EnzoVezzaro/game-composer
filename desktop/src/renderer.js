@@ -254,6 +254,38 @@
     return new Set(state.projects.filter((project) => project.origin?.kind === 'template').map((project) => project.origin.id));
   }
 
+  // First-boot screenshots of running sandboxes, keyed "<configPath>#<service>".
+  // Main captures each one once (sandbox-preview.cjs); the pixel cover stays
+  // the fallback until a screenshot exists.
+  const previews = new Map();
+  const previewAsked = new Set();
+  const previewCapturing = new Set();
+  const previewKey = (configPath, service) => `${configPath}#${service}`;
+  function previewFor(configPath, service) { return previews.get(previewKey(configPath, service)) || null; }
+  function projectPreview(configPath) {
+    for (const [key, uri] of previews) if (key.startsWith(`${configPath}#`)) return uri;
+    return null;
+  }
+  async function ensurePreview(row, healthy) {
+    if (!row?.configPath || !row?.service) return;
+    const key = previewKey(row.configPath, row.service);
+    if (previews.has(key)) return;
+    if (!previewAsked.has(key) && typeof desktop.getSandboxPreview === 'function') {
+      previewAsked.add(key);
+      const saved = await desktop.getSandboxPreview(row.configPath, row.service).catch(() => null);
+      if (saved) { previews.set(key, saved); setState({ previewCount: previews.size }); return; }
+    }
+    if (!healthy || !row.url || previewCapturing.has(key) || typeof desktop.captureSandboxPreview !== 'function') return;
+    previewCapturing.add(key);
+    try {
+      const shot = await desktop.captureSandboxPreview(row.configPath, row.service, row.url).catch(() => null);
+      if (shot) { previews.set(key, shot); setState({ previewCount: previews.size }); }
+    } finally { previewCapturing.delete(key); }
+  }
+  function previewImage(uri, className) {
+    return uri ? node('img', { className: `${className} is-preview`, src: uri, alt: '', 'aria-hidden': 'true' }) : null;
+  }
+
   function coverImage(seed, kind, className) {
     if (!art) return null;
     return node('img', { className, src: art.dataUri(art.coverSvg(seed, kind)), alt: '', 'aria-hidden': 'true' });
@@ -364,7 +396,7 @@
       onClick: () => setState({ menuOpen: menuOpen ? null : project.configPath }),
     }, [icon('kebab')]);
     return node('div', { className: 'recent-row', dataset: { project: project.configPath } }, [
-      coverImage(project.configPath, 'template', 'recent-thumb') || node('span', { className: 'recent-thumb', 'aria-hidden': 'true' }),
+      previewImage(projectPreview(project.configPath), 'recent-thumb') || coverImage(project.configPath, 'template', 'recent-thumb') || node('span', { className: 'recent-thumb', 'aria-hidden': 'true' }),
       node('span', { className: 'recent-body' }, [
         node('span', { className: 'project-title', text: name }),
         node('span', { className: 'recent-meta', text: when ? `${tr('home.opened', `Opened ${when}`, { time: when })} · ${project.configPath}` : project.configPath }),
@@ -393,7 +425,7 @@
       .filter((row) => row && row.container && row.status !== 'stopped');
     ui.studioActive.hidden = active.length === 0;
     ui.studioActiveList.replaceChildren(...active.slice(0, 8).map((row) => node('div', { className: 'recent-row' }, [
-      coverImage(`${row.configPath}#${row.service}`, 'console', 'recent-thumb') || node('span', { className: 'recent-thumb', 'aria-hidden': 'true' }),
+      previewImage(previewFor(row.configPath, row.service), 'recent-thumb') || coverImage(`${row.configPath}#${row.service}`, 'console', 'recent-thumb') || node('span', { className: 'recent-thumb', 'aria-hidden': 'true' }),
       node('span', { className: 'recent-body' }, [
         node('span', { className: 'project-title', text: `${row.service} #${row.instance}` }),
         node('span', { className: 'recent-meta', text: row.url || projectLabel(row.configPath) }),
@@ -584,6 +616,7 @@
       if (!row || row.status !== 'running' || !row.url) continue;
       const { health } = await desktop.probeSandbox(row.url);
       setState({ sandboxes: model.reduceSandboxes(state.sandboxes, { type: 'health', key, health }) });
+      ensurePreview(row, health === 'responding');
     }
   }
 
@@ -804,7 +837,8 @@
         node('span', { className: 'mono', text: row.url, title: row.url }),
         worlds.copyButton(row.url, `detail:${row.key}|copy`, tr('worlds.copyUrl', `Copy address ${row.url}`, { url: row.url })),
       ]) : null;
-      preserveFocus(ui.detailActions, () => ui.detailActions.replaceChildren(...[node('div', { className: 'detail-buttons' }, controls), addressLine].filter(Boolean)));
+      const shot = previewImage(previewFor(row.configPath, row.service), 'detail-preview');
+      preserveFocus(ui.detailActions, () => ui.detailActions.replaceChildren(...[shot, node('div', { className: 'detail-buttons' }, controls), addressLine].filter(Boolean)));
     }
     const fields = [
       ['Container', row.container || 'not created'],
