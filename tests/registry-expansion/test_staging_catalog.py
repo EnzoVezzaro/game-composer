@@ -83,6 +83,30 @@ def test_player_pages_use_the_declared_core_and_input_boundary():
         assert console["manifest"]["outputs"]["port"] == spec["port"]
 
 
+def test_player_pages_are_generated_from_the_shared_shell():
+    shell = REPO / "templates" / "_shared" / "player-shell"
+    css = (shell / "shell.css").read_text(encoding="utf-8")
+    js = (shell / "shell.js").read_text(encoding="utf-8")
+    template = (shell / "ejs-player.template.html").read_text(encoding="utf-8")
+    hook = (shell / "ejs-hook.js").read_text(encoding="utf-8")
+    configs = json.loads((shell / "registry-configs.json").read_text(encoding="utf-8"))
+    assert css in template and js in template
+    for console in BY_KIND["console"]:
+        cid = console["id"]
+        cfg = configs[cid]
+        rendered = (template
+                    .replace("__TITLE__", cfg["title"])
+                    .replace("__GAME__", cfg["game"])
+                    .replace("__CORE__", cfg["core"])
+                    .replace("__ID__", cfg["id"])
+                    .replace("__ARIA_LABEL__", cfg["ariaLabel"])
+                    .replace("__KEYMAP__", cfg["keymap"])
+                    .replace("__CONFIG_JSON__", cfg["configJson"])
+                    .replace("__HOOK_SCRIPT__", hook))
+        page = staging_catalog.STAGING / console["buildContext"] / "player.html"
+        assert rendered == page.read_text(encoding="utf-8"), cid
+
+
 def test_no_proprietary_bios_is_required():
     bios_free = {"nes", "snes", "gb", "gbc", "gba", "n64", "a2600", "a5200", "a7800",
                  "pce", "ngp", "ws", "vb", "sega32x", "gg", "md", "sms"}

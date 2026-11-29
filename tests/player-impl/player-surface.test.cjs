@@ -15,6 +15,7 @@ const players = [
       .filter(dir => dir.startsWith('image'))
       .map(dir => `templates/${name}/${dir}/player.html`))
     .filter(file => fs.existsSync(path.join(root, file)))
+    .filter(file => fs.existsSync(path.join(root, path.dirname(file), 'serve.py')))
     .filter(file => fs.readFileSync(path.join(root, path.dirname(file), 'serve.py'), 'utf8').includes('"/jsnes.js"'))
 ];
 

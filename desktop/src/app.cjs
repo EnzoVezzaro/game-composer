@@ -1,7 +1,7 @@
 // Electron entry point. Kept separate from main.cjs because Electron does not
 // set require.main, so a `require.main === module` guard never opens a window.
 const path = require('node:path');
-const { app, BrowserWindow, dialog, ipcMain, shell, nativeImage, Tray, Menu } = require('electron');
+const { app, BrowserWindow, dialog, ipcMain, shell, nativeImage, Tray, Menu, screen } = require('electron');
 const { createDesktopHandlers, isLoopbackUrl } = require('./main.cjs');
 const { createInsight } = require('./insight.cjs');
 const { createTrayController } = require('./tray.cjs');
@@ -74,7 +74,7 @@ function boot(overrides = {}) {
       const icon = nativeImage.createFromPath(ICON_PATH);
       if (!icon.isEmpty()) app.dock.setIcon(icon);
     }
-    const openPlayerWindow = createPlayerWindowOpener(BrowserWindow);
+    const openPlayerWindow = createPlayerWindowOpener(BrowserWindow, { screen });
     handlers = createDesktopHandlers({
       ipcMain, dialog, shell, openPlayerWindow, repositoryRoot, userDataPath: app.getPath('userData'),
       // Unpackaged runs (electron . / scripts) report Electron's own version from
@@ -122,7 +122,9 @@ function boot(overrides = {}) {
         actions: {
           openApp: () => showWindow(),
           newSandbox: () => showWindow({ kind: 'newSandbox' }),
-          openPlayer: async (url) => { if (isLoopbackUrl(url)) await openPlayerWindow(url); },
+          openPlayer: async (url, target) => {
+            if (isLoopbackUrl(url)) await openPlayerWindow(url, { platform: typeof target === 'string' ? target : target?.platform });
+          },
           showInApp: (sandbox) => showWindow({ kind: 'sandbox', manifest: sandbox.manifest, instance: sandbox.instance, service: sandbox.service }),
           showLogs: (sandbox) => showWindow({ kind: 'logs', manifest: sandbox.manifest, instance: sandbox.instance, service: sandbox.service }),
           stop: (sandbox) => handlers.trayLifecycle({ operation: 'stop', configPath: sandbox.manifest, instance: sandbox.instance || '1', service: sandbox.service }),

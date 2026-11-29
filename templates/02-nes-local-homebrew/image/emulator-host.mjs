@@ -10,7 +10,8 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const PINNED_SHA256 = "84946f0dae4bcf3b2dfebe84ad3bfeb1dbcb413bd9b1a69e1f45910a95fd7b41";
-const SAVE_PATH = "/gamecomposer/saves/checkpoint.json";
+const SAVE_DIR = "/gamecomposer/saves";
+const savePath = (slot) => join(SAVE_DIR, slot === 1 ? "checkpoint.json" : `checkpoint-${slot}.json`);
 const MAX_SAVE_BYTES = 4_000_000;
 const MAX_CLIENT_MESSAGE = 256;
 const MAX_CLIENT_BUFFER = 64 * 1024;
@@ -71,6 +72,8 @@ let audioLen = 0;
 let frame = 0;
 let pausedReason = "loading";
 let frameReady = false;
+let paused = false;
+let speed = 1;
 
 const nes = new jsnes.NES({
   sampleRate: SAMPLE_RATE,
@@ -128,7 +131,7 @@ const intervalMs = 1000 / FRAME_HZ;
 let nextTick = performance.now();
 
 function tick() {
-  if (pausedReason === null) {
+  if (pausedReason === null && !paused) {
     try {
       audioLen = 0;
       frameReady = false;
@@ -137,8 +140,8 @@ function tick() {
       // those edge columns, so the crop hides them. Re-applied each frame because reset()/
       // loadROM() construct a new PPU. Game-requested left-column clipping still applies.
       nes.ppu.clipToTvSize = false;
-      nes.frame();
-      frame++;
+      for (let step = 0; step < speed; step++) nes.frame();
+      frame += speed;
       broadcastFrame();
     } catch (error) {
       pausedReason = `crashed: ${error.message}`;
@@ -188,16 +191,17 @@ function broadcastText(obj) {
 // ---- saves (server-side only; state never crosses the wire) ---------------
 let saveBusy = false;
 
-async function saveCheckpoint() {
+async function saveCheckpoint(slot) {
   const data = Buffer.from(JSON.stringify(nes.toJSON()));
   if (data.length > MAX_SAVE_BYTES) throw new Error("checkpoint too large");
-  const temp = join(dirname(SAVE_PATH), `.checkpoint.${process.pid}.${Date.now()}.tmp`);
+  const target = savePath(slot);
+  const temp = join(dirname(target), `.checkpoint.${process.pid}.${Date.now()}.tmp`);
   await fs.writeFile(temp, data, { flag: "wx", mode: 0o600 });
-  await fs.rename(temp, SAVE_PATH);
+  await fs.rename(temp, target);
 }
 
-async function loadCheckpoint() {
-  const handle = await fs.open(SAVE_PATH, "r");
+async function loadCheckpoint(slot) {
+  const handle = await fs.open(savePath(slot), "r");
   try {
     const { size } = await handle.stat();
     if (size < 1 || size > MAX_SAVE_BYTES) throw new Error("checkpoint size out of range");
@@ -209,14 +213,14 @@ async function loadCheckpoint() {
   }
 }
 
-async function handleStorage(client, action) {
+async function handleStorage(client, action, slot) {
   if (saveBusy) return sendJson(client, { t: "error", message: "checkpoint busy" });
   if (pausedReason !== null) return sendJson(client, { t: "error", message: `emulator paused: ${pausedReason}` });
   saveBusy = true;
   try {
-    if (action === "save") await saveCheckpoint();
-    else await loadCheckpoint();
-    broadcastText({ t: action === "save" ? "saved" : "loaded", frame });
+    if (action === "save") await saveCheckpoint(slot);
+    else await loadCheckpoint(slot);
+    broadcastText({ t: action === "save" ? "saved" : "loaded", frame, slot });
   } catch (error) {
     const message = action === "load" && error.code === "ENOENT" ? "no checkpoint yet" : "checkpoint unavailable";
     process.stderr.write(`emulator-host: ${action} failed: ${error.message}\n`);
@@ -244,7 +248,24 @@ function onClientText(client, text) {
     else client.pressed.delete(msg.b);
     return applyInput();
   }
-  if (msg.t === "save" || msg.t === "load") return void handleStorage(client, msg.t);
+  if (msg.t === "save" || msg.t === "load") {
+    const slot = Number.isInteger(msg.slot) && msg.slot >= 1 && msg.slot <= 3 ? msg.slot : 1;
+    return void handleStorage(client, msg.t, slot);
+  }
+  if (msg.t === "pause" || msg.t === "resume") {
+    paused = msg.t === "pause";
+    return broadcastText({ t: "status", paused, pausedReason });
+  }
+  if (msg.t === "reset") {
+    nes.reset();
+    paused = false;
+    return broadcastText({ t: "reset", frame });
+  }
+  if (msg.t === "speed") {
+    const value = Number(msg.value);
+    speed = Number.isFinite(value) ? Math.min(4, Math.max(1, Math.trunc(value))) : 1;
+    return broadcastText({ t: "speed", speed });
+  }
   return closeClient(client, 1008);
 }
 
@@ -338,7 +359,7 @@ function onUpgrade(req, socket) {
   clients.add(client);
   socket.on("data", (chunk) => onSocketData(client, chunk));
   socket.on("close", () => { if (clients.delete(client)) applyInput(); });
-  sendJson(client, { t: "hello", width: WIDTH, height: HEIGHT, sampleRate: SAMPLE_RATE, frameHz: FRAME_HZ, frame, pausedReason });
+  sendJson(client, { t: "hello", width: WIDTH, height: HEIGHT, sampleRate: SAMPLE_RATE, frameHz: FRAME_HZ, frame, pausedReason, paused, speed });
 }
 
 // ---- HTTP -----------------------------------------------------------------
@@ -365,13 +386,16 @@ function onRequest(req, res) {
   if (req.method !== "GET" && req.method !== "HEAD") return send(res, 405, "text/plain", Buffer.from("method not allowed"), { Allow: "GET, HEAD" });
   if (path === "/health") {
     const body = { frame, pid: process.pid, pausedReason, clients: clients.size, inputEvents, lastInput, held: [...held], emulator: "jsnes@2.1.0",
-      emulatorSha256: PINNED_SHA256, sampleRate: SAMPLE_RATE, frameHz: FRAME_HZ, uptimeSeconds: Math.round(process.uptime()) };
+      emulatorSha256: PINNED_SHA256, sampleRate: SAMPLE_RATE, frameHz: FRAME_HZ, uptimeSeconds: Math.round(process.uptime()), paused, speed };
     return send(res, 200, "application/json", Buffer.from(JSON.stringify(body)));
   }
   if (path === "/") {
     const host = LOOPBACK_HOSTS.has((req.headers.host ?? "").replace(/:\d+$/, "")) ? req.headers.host : "127.0.0.1";
-    const csp = `default-src 'none'; script-src 'sha256-${scriptHash}' 'sha256-${controllerScriptHash}'; style-src 'unsafe-inline'; `
-      + `connect-src 'self' ws://${host}; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`;
+    // 'self' is required for the separate same-origin phone-controller hook:
+    // Chromium does not accept a CSP hash as authorization for an external
+    // script. Inline page code stays locked to its exact sha256.
+    const csp = `default-src 'none'; script-src 'self' 'sha256-${scriptHash}' 'sha256-${controllerScriptHash}'; style-src 'unsafe-inline'; `
+      + `connect-src 'self' ws://${host}; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`;
     return send(res, 200, "text/html; charset=utf-8", playerHtml, { "Content-Security-Policy": csp });
   }
   if (path === "/vc-player.js") return send(res, 200, "text/javascript; charset=utf-8", controllerScript);

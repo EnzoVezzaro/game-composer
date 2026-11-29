@@ -7,7 +7,7 @@ const vm = require('node:vm');
 const playerPath = path.join(__dirname, '../../examples/snes/image/player.html');
 const html = fs.readFileSync(playerPath, 'utf8');
 const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)];
-const inlineScript = scripts.map((match) => match[1]).find((script) => script.includes('__GC_SNES_INPUT__'));
+const inlineScript = scripts.map((match) => match[1]).find((script) => script.includes('window.__GC_SNES_INPUT__ = function'));
 
 test('player offers a visible emulator surface and gesture-gated startup', () => {
   assert.match(html, /<div id="game"[^>]*aria-label="Kit’s Rooftop Run SNES emulator"/);
