@@ -85,7 +85,7 @@ test('player URLs open and are probed only on loopback', async () => {
   const handlers = new Map();
   const ipcMain = { handle: (name, callback) => handlers.set(name, callback) };
   createDesktopHandlers({
-    ipcMain, dialog: {}, repositoryRoot: '/r', shell: { openExternal: async (url) => opened.push(url) },
+    ipcMain, dialog: {}, repositoryRoot: '/r', openPlayerWindow: async (url) => opened.push(url),
     fetchImpl: async () => ({ ok: true, status: 200 }), pythonLocator: async () => ({ ok: true }),
   });
   assert.equal(await handlers.get('sandbox:openUrl')({}, 'http://127.0.0.1:49153/'), true);

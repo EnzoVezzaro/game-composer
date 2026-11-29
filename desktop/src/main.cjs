@@ -86,6 +86,7 @@ function createDesktopHandlers({
   ipcMain,
   dialog,
   shell = null,
+  openPlayerWindow = null,
   repositoryRoot,
   transportFactory = createPythonApiTransport,
   pythonLocator = locatePython,
@@ -354,9 +355,11 @@ function createDesktopHandlers({
     }
   });
 
+  // "Open player" is a native Kitty window, never a system browser: same
+  // loopback-only guard as the health probe, then a fresh single-purpose window.
   ipcMain.handle('sandbox:openUrl', async (_event, url) => {
-    if (!isLoopbackUrl(url) || !shell) return false;
-    await shell.openExternal(url);
+    if (!isLoopbackUrl(url) || typeof openPlayerWindow !== 'function') return false;
+    await openPlayerWindow(String(url));
     return true;
   });
 

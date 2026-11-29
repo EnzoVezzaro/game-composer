@@ -43,6 +43,12 @@ gamecompose down
 
 For the SNES project, pass `--file examples/snes/gamecomposer.yml` to each command.
 
+### Desktop player window
+
+"Open player" in the desktop app (sandboxes view or menu bar) opens a dedicated native Electron window titled **Kitty player**; it never hands the loopback URL to the system browser. The window is sized to the game view: the NES canvas is 256×240 pixels and is drawn at 4× in the native window, so its content area is **1024×960** (`useContentSize: true`, preserving the 256:240 aspect ratio). The choice is declared in `desktop/src/player-window.cjs` and shared by the IPC and tray paths.
+
+The player's Play / Save / Load commands sit in a translucent overlay over the game. Toggle it with the on-screen **Hide controls (H) / Show controls (H)** button or the **H** key; when hidden, a persistent hint explains how to bring it back. Hiding the overlay only hides its DOM — the canvas, frame loop, WebSocket stream and audio keep running.
+
 ## Manifest
 
 `gamecomposer.yml` is the default project. `apiVersion: gamecomposer.dev/v0.2` supports a local project-relative `path` or HTTPS `url` plus a required SHA-256 for each emulator/game source. This example is intentionally explicit:
