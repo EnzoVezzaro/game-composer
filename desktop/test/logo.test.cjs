@@ -49,7 +49,7 @@ test('the PNG icon set covers 16 to 1024 px with the right pixel sizes', () => {
 test('the app header, favicon and window icon point at the brand set; no second logo remains', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'src', 'index.html'), 'utf8');
   const app = fs.readFileSync(path.join(__dirname, '..', 'src', 'app.cjs'), 'utf8');
-  assert.match(html, /<img class="rail-mark" src="\.\.\/assets\/brand\/kitty_logo\.png" alt="Kitty"/);
+  assert.match(html, /<img class="rail-mark" src="\.\.\/assets\/brand\/kitty-logo-transparent\.png" alt="Kitty"/);
   assert.match(html, /<link rel="icon" href="\.\.\/assets\/brand\/png\/icon-32\.png"/);
   assert.match(app, /'assets', 'brand', 'png', 'icon-512\.png'/);
   const assets = fs.readdirSync(path.join(__dirname, '..', 'assets'));
