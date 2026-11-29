@@ -14,6 +14,7 @@
   const nav = root.GCNav.createNavigation('project');
   const motion = root.GCMotion;
   const voxelModule = root.GCVoxelScene;
+  const flow = root.GCCreateFlow;
   const panel = doc.getElementById('view-shell');
   if (!panel || typeof t !== 'function') return;
 
@@ -187,7 +188,7 @@
       else item.removeAttribute('aria-current');
     });
     const label = {
-      project: 'nav.studio', sandboxes: 'nav.worlds', registry: 'nav.discover', 'registry/detail': 'discover.registry',
+      project: 'nav.studio', sandboxes: 'nav.worlds', registry: 'nav.discover', 'registry/detail': 'nav.discover',
       consoles: 'nav.consoles', games: 'nav.games', controllers: 'nav.controllers', wizard: 'nav.create', settings: 'nav.settings',
       sandbox: 'editor.title',
     }[kind] || 'nav.studio';
@@ -200,8 +201,7 @@
     state.route = target;
     state.epoch = (state.epoch || 0) + 1;
     state.error = null;
-    state.notice = '';
-    if (!options.keepNotice) setNotice('');
+    if (!options.keepNotice) { state.notice = ''; setNotice(''); }
     syncRouteVisibility();
     markRail(target);
     setVoxelVisibility();
@@ -373,7 +373,7 @@
     detail.querySelector('[data-action="add"]')?.addEventListener('click', async () => {
       try {
         await request('library.add', { kind: entry.kind, id: entry.id });
-        setNotice(`${entry.name}: ${t('registry.add')}`);
+        setNotice(t('registry.added', { name: entry.name }));
       } catch (error) { state.error = describe(error); render(); }
     });
     detail.querySelector('[data-action="use"]')?.addEventListener('click', () => {
@@ -492,7 +492,7 @@
       }),
       button(w.stage === 2 ? t('action.create') : t('action.next'), () => advanceWizard(), 'primary'),
     ]);
-    if (w.stage === 0) actions.children[1].disabled = true;
+    if (w.stage === 0) { actions.children[1].disabled = true; actions.children[1].dataset.alwaysDisabled = 'true'; }
     baseFor(epoch, [
       pageHead(t('create.title'), t('create.lede')), wizardStages(),
       node('div', {}, [body, aside ? aside : null]),
@@ -512,7 +512,7 @@
     ];
     for (const [type, title, detail] of options) {
       sources.append(node('button', {
-        type: 'button', className: 'source-option', dataset: { source: type }, 'aria-pressed': String(w.source.type === type),
+        type: 'button', className: 'source-option', dataset: { source: type }, 'aria-pressed': String(flow.sourcePressed(w.source, type)),
         onClick: () => {
           if (type === 'template') navigate(`registry/detail/${encodeURIComponent(state.catalog[0]?.id || '')}`);
           else {
@@ -524,6 +524,9 @@
       }, [node('strong', { text: title }), node('span', { text: detail })]));
     }
     const form = node('div', { className: 'create-form' }, [node('h2', { text: t('create.selectTitle') }), sources]);
+    if (w.source.type === 'template' && w.source.id) {
+      form.append(node('p', { className: 'chosen-source', role: 'status', text: t('create.chosenTemplate', { name: flow.entryName(w.source.id, state.catalog) }) }));
+    }
     if (w.source.type === 'local') {
       const choose = async (path) => {
         if (!path) return;
@@ -552,7 +555,7 @@
       title.addEventListener('input', () => { w.title = title.value; });
       form.append(node('label', { className: 'field' }, [node('span', { text: t('library.gameTitle') }), title]));
       form.append(picker('library.console', w.consoleOptions || [], w.consoleId, (value) => { w.consoleId = value; composeDraft().then(() => renderWizard()); }));
-      form.append(picker('library.controllersNote', w.controllerOptions || [], w.controllerId, (value) => { w.controllerId = value; composeDraft().then(() => renderWizard()); }));
+      form.append(picker('create.pickController', w.controllerOptions || [], w.controllerId, (value) => { w.controllerId = value; composeDraft().then(() => renderWizard()); }));
     } else if (w.source.type === 'url') {
       form.append(button(t('create.useN64Example'), () => { Object.assign(w, URL_PRESETS.n64); renderWizard(); }));
       const urlField = (labelKey, key, metaKey, digestKey) => {
@@ -594,8 +597,8 @@
         form.append(librarySetPickers(w));
       } catch (error) { state.error = describe(error); }
     }
-    const name = node('input', { type: 'text', 'aria-label': t('create.name'), value: w.name, required: true, placeholder: t('create.name') });
-    name.addEventListener('input', () => { w.name = name.value; w.checked = false; });
+    const name = node('input', { type: 'text', 'aria-label': t('create.name'), value: w.name, required: true, placeholder: t('create.name'), dataset: { field: 'sandbox-name' } });
+    name.addEventListener('input', () => { w.name = name.value; w.checked = false; name.removeAttribute('aria-invalid'); });
     const description = node('textarea', { 'aria-label': t('create.description'), value: w.description, rows: '3', placeholder: t('create.description') });
     description.addEventListener('input', () => { w.description = description.value; });
     form.append(node('label', { className: 'field' }, [node('span', { text: t('create.name') }), name, node('small', { text: t('create.uniqueName') })]),
@@ -693,34 +696,55 @@
   }
   async function advanceWizard() {
     const w = state.wizard;
-    if (!w) return;
+    if (!w || w.busy) return;
+    w.busy = true;
+    setWizardBusy(true);
+    let repaint = true; // validation notices keep the page (and the focused field) as is
     try {
       if (w.stage === 0) {
-        if (!w.name?.trim()) { setNotice(t('field.required')); return; }
+        if (!w.name?.trim()) { repaint = false; setNotice(t('create.nameRequired')); focusWizardName(); return; }
         const check = await request('sandbox.checkName', { name: w.name.trim() });
-        if (check && check.ok === false) { setNotice(check.error || check.message || t('create.uniqueName')); return; }
+        if (check && check.ok === false) { repaint = false; setNotice(check.error || check.message || t('create.uniqueName')); focusWizardName(); return; }
         w.checked = true;
         if (w.source.type === 'template') {
-          if (!w.source.id) { setNotice(t('create.noSource')); return; }
+          if (!w.source.id) { repaint = false; setNotice(t('create.noSource')); return; }
           const preview = await request('registry.preview', { kind: 'template', id: w.source.id });
-          w.manifestText = preview.manifestText;
-          const parsed = await request('manifest.parse', { text: w.manifestText });
-          w.document = parsed.document;
+          const parsed = await request('manifest.parse', { text: preview.manifestText });
+          // Create writes the sandbox's slug as the manifest name; show that here too.
+          w.document = flow.withSandboxName(parsed.document, check?.slug || '');
+          w.manifestText = w.document === parsed.document ? preview.manifestText
+            : (await request('manifest.dump', { document: w.document })).manifestText;
         } else await composeDraft(); // recompose so the preview carries the name typed after picking
         if (!w.manifestText) { setNotice(t('create.noSource')); return; }
         w.stage = 1;
+        setNotice('');
       } else if (w.stage === 1) {
         const checked = await request('manifest.validate', { text: w.manifestText });
         w.validation = checked;
         w.errors = checked.errors || [];
-        if (!checked.ok) { await renderWizard(); return; }
+        if (!checked.ok) return;
         w.stage = 2;
+        setNotice('');
       } else {
         await createSandbox();
         return;
       }
-      await renderWizard();
-    } catch (error) { state.error = describe(error); renderWizard(); }
+    } catch (error) { state.error = describe(error); repaint = true; } finally {
+      w.busy = false;
+      if (state.wizard !== w) { /* Create finished and left the wizard */ } else if (repaint) await renderWizard();
+      else setWizardBusy(false);
+    }
+  }
+  function setWizardBusy(busy) {
+    panel.querySelectorAll('.create-actions button').forEach((item) => { item.disabled = busy || item.dataset.alwaysDisabled === 'true'; });
+    const actions = panel.querySelector('.create-actions');
+    if (actions) actions.setAttribute('aria-busy', busy ? 'true' : 'false');
+  }
+  function focusWizardName() {
+    const input = panel.querySelector('input[data-field="sandbox-name"]');
+    if (!input) return;
+    input.setAttribute('aria-invalid', 'true');
+    input.focus();
   }
   // A successful create writes and starts the sandbox, but the renderer keeps
   // its own opened-project list: refreshing Kiri alone leaves the new sandbox
@@ -854,11 +878,12 @@
     const w = state.wizard;
     const facts = [
       [t('create.name'), w.name], [t('create.description'), w.description || '—'],
-      [t('create.source'), w.source.type === 'template' ? w.source.id : w.source.type === 'local' ? w.romPath
-        : w.source.type === 'url' ? `${w.emulatorUrl} + ${w.gameUrl}` : w.source.id],
-      ...(w.source.type === 'template' ? [] : [[t('create.pickConsole'), w.consoleId || '—'], [t('create.pickController'), w.controllerId || '—']]),
+      [t('create.source'), w.source.type === 'local' ? w.romPath
+        : w.source.type === 'url' ? `${w.emulatorUrl} + ${w.gameUrl}` : flow.entryName(w.source.id, state.catalog, state.library)],
+      ...(w.source.type === 'template' ? [] : [[t('create.pickConsole'), flow.entryName(w.consoleId, state.catalog, state.library) || '—'],
+        [t('create.pickController'), flow.entryName(w.controllerId, state.catalog, state.library) || '—']]),
       [t('create.declared'), w.document ? t('create.services', { count: Object.keys(w.document.services || {}).length }) : '—'],
-      [t('status.valid'), w.validation ? (w.validation.ok ? t('status.valid') : t('status.invalid')) : '—'],
+      [t('create.validation'), w.validation ? (w.validation.ok ? t('status.valid') : t('status.invalid')) : '—'],
     ];
     return node('div', { className: 'create-form' }, [
       node('h2', { text: t('create.reviewTitle') }),

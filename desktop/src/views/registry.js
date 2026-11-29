@@ -48,8 +48,8 @@
   <p>${esc(e.description || '')}</p>
   <p>${esc(e.publisher || '')} · ${esc(t('registry.version'))} ${esc(e.version || '')} · ${esc(e.license || '')}</p>
   ${e.verified ? `<p data-verified>${esc(t('registry.verified'))}</p>` : ''}
-  <p><a href="${esc(e.sourceUrl || '#')}" rel="noreferrer noopener">${esc(t('registry.source'))}</a></p>
-  <button type="button" data-action="add" data-id="${esc(e.id)}">${esc(t('registry.add'))}</button>
+  ${e.sourceUrl ? `<p><a href="${esc(e.sourceUrl)}" rel="noreferrer noopener">${esc(t('registry.source'))}</a></p>` : ''}
+  ${e.kind === 'template' ? '' : `<button type="button" data-action="add" data-id="${esc(e.id)}">${esc(t('registry.add'))}</button>`}
   <button type="button" class="primary" data-action="use" data-id="${esc(e.id)}">${esc(t('registry.use'))}</button>
 </article>`;
   }

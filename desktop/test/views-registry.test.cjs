@@ -58,3 +58,18 @@ test('detail escapes malicious fields and a bad source URL', () => {
 test('kinds cover the four marketplace kinds', () => {
   assert.deepEqual(registry.KINDS, ['template', 'console', 'game', 'controller']);
 });
+
+// QA sweep 2026-11-29: templates cannot go in the library (library.add rejects
+// them), so the detail page must not offer an Add button that always fails.
+test('template detail offers Use but no Add to library', () => {
+  const html = registry.detail({ kind: 'template', id: '01-nes-url-homebrew', name: 'NES URL homebrew' }, t);
+  assert.ok(html.includes('Use in new sandbox'));
+  assert.ok(!html.includes('data-action="add"'));
+  assert.ok(registry.detail({ ...entry }, t).includes('data-action="add"'));
+});
+
+test('detail without a source URL renders no dead "#" link', () => {
+  const html = registry.detail({ kind: 'console', id: 'jsnes-nes', name: 'JSNES' }, t);
+  assert.ok(!html.includes('href="#"'));
+  assert.ok(!html.includes(t('registry.source')));
+});
