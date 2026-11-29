@@ -1,0 +1,218 @@
+{
+  "at": "2026-11-29T04:11:15+00:00",
+  "entryId": "ejs-gba-mgba__gba-pad",
+  "platform": "gba",
+  "core": "gba",
+  "game": {
+    "kind": "game",
+    "id": "db-minicraft-gba",
+    "version": "1.0.0",
+    "publisher": "Vulcalien",
+    "name": "Minicraft for GBA",
+    "description": "Minicraft for GBA for GBA \u2014 GPL-3.0-or-later. Source: Homebrew Hub database entry minicraft-gba.",
+    "platform": "gba",
+    "consoles": [
+      "ejs-gba-mgba"
+    ],
+    "license": "GPL-3.0-or-later",
+    "licenseFile": "licenses/db-minicraft-gba.license.json",
+    "sourceUrl": "https://github.com/Vulcalien/minicraft-gba",
+    "tags": [
+      "gba",
+      "homebrew",
+      "open-license"
+    ],
+    "rom": {
+      "fileName": "minicraft.gba",
+      "bundled": false,
+      "url": "https://raw.githubusercontent.com/gbadev-org/games/fa2a53895c130c37d4a49533f8f28b559b0618a8/entries/minicraft-gba/minicraft.gba",
+      "sha256": "d0a62b6457b0d6fab383c417dca7ce9bcb9e239ced4c047e5fcbd1e010844caf",
+      "size": 131072
+    },
+    "files": [
+      {
+        "path": "licenses/db-minicraft-gba.license.json",
+        "size": 932,
+        "sha256": "e755283d0b87e34ed53865048a630a7539a6c38860d4792d360a57491d950698"
+      }
+    ],
+    "size": 131072,
+    "verified": true
+  },
+  "playerUrl": "http://127.0.0.1:65428/",
+  "state": {
+    "started": true,
+    "paused": false,
+    "failedToStart": false,
+    "system": "gba",
+    "gameUrl": "/rom",
+    "frameCount": 209
+  },
+  "finalState": {
+    "started": true,
+    "paused": false,
+    "frameCount": 450,
+    "inputLog": [
+      {
+        "button": "START",
+        "index": 3,
+        "pressed": true,
+        "ok": true,
+        "t": 1795925469653,
+        "iso": "2026-11-29T04:11:09.653Z"
+      },
+      {
+        "button": "START",
+        "index": 3,
+        "pressed": false,
+        "ok": true,
+        "t": 1795925469835,
+        "iso": "2026-11-29T04:11:09.835Z"
+      },
+      {
+        "button": "BUTTON_2",
+        "index": 0,
+        "pressed": true,
+        "ok": true,
+        "t": 1795925470057,
+        "iso": "2026-11-29T04:11:10.057Z"
+      },
+      {
+        "button": "BUTTON_2",
+        "index": 0,
+        "pressed": false,
+        "ok": true,
+        "t": 1795925470239,
+        "iso": "2026-11-29T04:11:10.239Z"
+      },
+      {
+        "button": "DPAD_UP",
+        "index": 4,
+        "pressed": true,
+        "ok": true,
+        "t": 1795925470462,
+        "iso": "2026-11-29T04:11:10.462Z"
+      },
+      {
+        "button": "DPAD_UP",
+        "index": 4,
+        "pressed": false,
+        "ok": true,
+        "t": 1795925470644,
+        "iso": "2026-11-29T04:11:10.644Z"
+      },
+      {
+        "button": "DPAD_RIGHT",
+        "index": 7,
+        "pressed": true,
+        "ok": true,
+        "t": 1795925470867,
+        "iso": "2026-11-29T04:11:10.867Z"
+      },
+      {
+        "button": "DPAD_RIGHT",
+        "index": 7,
+        "pressed": false,
+        "ok": true,
+        "t": 1795925471049,
+        "iso": "2026-11-29T04:11:11.049Z"
+      },
+      {
+        "button": "BUTTON_1",
+        "index": 8,
+        "pressed": true,
+        "ok": true,
+        "t": 1795925471273,
+        "iso": "2026-11-29T04:11:11.273Z"
+      },
+      {
+        "button": "BUTTON_1",
+        "index": 8,
+        "pressed": false,
+        "ok": true,
+        "t": 1795925471456,
+        "iso": "2026-11-29T04:11:11.456Z"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "button": "START",
+      "accepted": true
+    },
+    {
+      "button": "BUTTON_2",
+      "accepted": true
+    },
+    {
+      "button": "DPAD_UP",
+      "accepted": true
+    },
+    {
+      "button": "DPAD_RIGHT",
+      "accepted": true
+    },
+    {
+      "button": "BUTTON_1",
+      "accepted": true
+    }
+  ],
+  "events": [
+    {
+      "at": "2026-11-29T04:11:03.992Z",
+      "event": "goto",
+      "status": 200
+    },
+    {
+      "at": "2026-11-29T04:11:04.327Z",
+      "event": "start-click"
+    },
+    {
+      "at": "2026-11-29T04:11:09.651Z",
+      "event": "before-frame",
+      "sha256": "f89c46909fce420fe92cd3513dd20d493d67559ac1fd447bc28e62f4da9d159f",
+      "frameCount": 209
+    },
+    {
+      "at": "2026-11-29T04:11:13.570Z",
+      "event": "after-frame",
+      "sha256": "855f50f07b35734325c40c28bb3534cdca323fcd564aa71c0d0b6106947927ad",
+      "frameCount": 450,
+      "inputCount": 10
+    }
+  ],
+  "consoleErrors": [],
+  "frames": {
+    "before": {
+      "file": "/Users/mac/orca/workspaces/game-composer/gc-registry-expand/tests/registry-expansion/evidence/ejs-gba-mgba__gba-pad-before.png",
+      "bytes": 4704,
+      "sha256": "f89c46909fce420fe92cd3513dd20d493d67559ac1fd447bc28e62f4da9d159f"
+    },
+    "after": {
+      "file": "/Users/mac/orca/workspaces/game-composer/gc-registry-expand/tests/registry-expansion/evidence/ejs-gba-mgba__gba-pad-after.png",
+      "bytes": 11711,
+      "sha256": "855f50f07b35734325c40c28bb3534cdca323fcd564aa71c0d0b6106947927ad"
+    }
+  },
+  "checks": {
+    "player_http_ok": true,
+    "emulator_started": true,
+    "core_matches": true,
+    "frame_captured": true,
+    "input_reached_core": true,
+    "frame_changed": true,
+    "frames_advanced": true
+  },
+  "status": "PASS",
+  "captureExit": 0,
+  "captureOutput": "ejs-gba-mgba__gba-pad PASS core=gba frames=209->450 inputs=10 sha=f89c46909f->855f50f07b\n\n",
+  "upOutput": "gba: started http://127.0.0.1:65428/\n\n",
+  "down": {
+    "exit": 0,
+    "output": "gba: removed; saves and user data preserved\n\n"
+  },
+  "consoleId": "ejs-gba-mgba",
+  "controllerId": "gba-pad",
+  "sandbox": "gc-exp-03-ejs-gba-mgba-db-minicraft",
+  "manifest": "/Users/mac/orca/workspaces/game-composer/gc-registry-expand/tests/registry-expansion/.data/sandboxes/gc-exp-03-ejs-gba-mgba-db-minicraft/gamecomposer.yml"
+}

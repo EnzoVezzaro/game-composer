@@ -88,6 +88,50 @@ def build_plan(specs: dict) -> list[dict]:
     return plan
 
 
+def write_report(results: list[dict], evidence: Path, specs: dict) -> None:
+    """Write one evidence file per catalog entry plus a markdown table."""
+    per_entry: dict[str, dict] = {}
+    for path in evidence.glob("*.json"):
+        key = path.stem
+        if key.startswith("session-") or "__" in key or "-" not in key:
+            continue
+        try:
+            prior = json.loads(path.read_text())
+        except json.JSONDecodeError:
+            continue
+        if prior.get("status") == "PASS" and prior.get("entryId") == key:
+            per_entry[key] = prior
+    for record in results:
+        game = record.get("game") or {}
+        if not isinstance(game, dict):
+            game = {"id": "unknown", "name": str(game)}
+        for kind, identifier in (("game", game.get("id")), ("console", record.get("consoleId")),
+                                 ("controller", record.get("controllerId"))):
+            if not identifier:
+                continue
+            key = f"{kind}-{identifier}"
+            # A real PASS wins; a failure is kept only when no pass exists.
+            if record.get("status") == "PASS" or per_entry.get(key, {}).get("status") != "PASS":
+                per_entry[key] = record
+    for key, record in per_entry.items():
+        payload = dict(record)
+        payload["entryId"] = key
+        payload["evidencePath"] = f"tests/registry-expansion/evidence/{key}.json"
+        (evidence / f"{key}.json").write_text(json.dumps(payload, indent=2) + "\n")
+
+    lines = ["# Per-entry real-session evidence", "",
+             "Every row is backed by a captured browser frame pair and a real Kiri sandbox. "
+             "Static checks are never counted as PASS.", "",
+             "| kind | id | status | console | controller | game | evidence |", "|---|---|---|---|---|---|---|"]
+    for key in sorted(per_entry):
+        record = per_entry[key]
+        game = record.get("game") or {}
+        name = game.get("name") if isinstance(game, dict) else str(game)
+        lines.append(f"| {key.split('-', 1)[0]} | {key.split('-', 1)[1]} | {record.get('status')} | "
+                     f"{record.get('consoleId')} | {record.get('controllerId')} | {name} | `{key}.json` |")
+    (evidence / "REPORT.md").write_text("\n".join(lines) + "\n")
+
+
 def run(cmd: list[str], *, cwd: Path, env: dict, timeout: int = 420) -> tuple[int, str]:
     try:
         done = subprocess.run(cmd, cwd=cwd, env=env, capture_output=True, text=True, timeout=timeout)
@@ -103,6 +147,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--limit", type=int, default=0, help="run only the first N sessions (smoke)")
     parser.add_argument("--only", default="", help="comma-separated 1-based session numbers to rerun")
     parser.add_argument("--run-id", default="", help="suffix for sandbox names (avoids stale-name collisions)")
+    parser.add_argument("--report-only", action="store_true", help="rebuild evidence/report from session files")
     args = parser.parse_args(argv)
 
     root = Path(args.data_dir).resolve()
@@ -113,6 +158,11 @@ def main(argv: list[str] | None = None) -> int:
     registry = Registry(cache=cache)
     library = Library(root)
     specs = catalog_seed.expansion_specs()
+    if args.report_only:
+        sessions = [json.loads(p.read_text()) for p in sorted(evidence.glob("session-*.json"))]
+        write_report(sessions, evidence, specs)
+        print(f"rebuilt report from {len(sessions)} sessions: {evidence / 'REPORT.md'}")
+        return 0
     if not [i for i in library.load()["games"] if i.get("source") == "url"]:
         print("installing staged entries through Library/SQLite API …", flush=True)
         catalog_seed.install_expansion(library, registry)
@@ -170,46 +220,7 @@ def main(argv: list[str] | None = None) -> int:
         (evidence / f"session-{label}.json").write_text(json.dumps(record, indent=2) + "\n")
         print(f"    {record.get('status')} {record.get('stage', '')}", flush=True)
 
-    # One evidence file per catalog entry: game gets its own session, console
-    # and controller get the first session that exercised them.
-    per_entry: dict[str, dict] = {}
-    for path in evidence.glob("*.json"):
-        key = path.stem
-        if key.startswith("session-") or "-" not in key:
-            continue
-        try:
-            existing = json.loads(path.read_text())
-        except json.JSONDecodeError:
-            continue
-        if existing.get("status") == "PASS" and existing.get("game"):
-            per_entry[key] = existing
-    for record in results:
-        if record.get("status") != "PASS":
-            continue
-        for kind, identifier in (("game", record["game"]["id"]), ("console", record["consoleId"]),
-                                 ("controller", record["controllerId"])):
-            per_entry.setdefault(f"{kind}-{identifier}", record)
-    for record in results:
-        for kind, identifier in (("game", record["game"]["id"]), ("console", record["consoleId"]),
-                                 ("controller", record["controllerId"])):
-            key = f"{kind}-{identifier}"
-            if key not in per_entry:
-                per_entry[key] = record
-    for key, record in per_entry.items():
-        payload = dict(record)
-        payload["entryId"] = key
-        (evidence / f"{key}.json").write_text(json.dumps(payload, indent=2) + "\n")
-
-    lines = ["# Per-entry real-session evidence", "",
-             "Every row is backed by a captured browser frame pair and a real Kiri sandbox. "
-             "Static checks are never counted as PASS.", "",
-             "| kind | id | status | console | controller | game | evidence |", "|---|---|---|---|---|---|---|"]
-    for key in sorted(per_entry):
-        record = per_entry[key]
-        lines.append(f"| {key.split('-', 1)[0]} | {key.split('-', 1)[1]} | {record.get('status')} | "
-                     f"{record.get('consoleId')} | {record.get('controllerId')} | "
-                     f"{record['game']['name']} | `{key}.json` |")
-    (evidence / "REPORT.md").write_text("\n".join(lines) + "\n")
+    write_report(results, evidence, specs)
     passed = sum(1 for r in results if r.get("status") == "PASS")
     print(f"DONE {passed}/{len(results)} sessions PASS; report={evidence / 'REPORT.md'}", flush=True)
     return 0 if passed == len(results) else 1

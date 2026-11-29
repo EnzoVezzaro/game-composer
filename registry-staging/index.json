@@ -338,117 +338,6 @@
     },
     {
       "kind": "console",
-      "id": "ejs-snes-bsnes",
-      "version": "1.0.0",
-      "publisher": "Game Composer",
-      "name": "SNES (EmulatorJS bsnes)",
-      "description": "bsnes for SNES in a Linux guest, served to the browser.",
-      "license": "GPL-3.0",
-      "licenseNote": "EmulatorJS is GPL-3.0; each libretro core is fetched from the pinned CDN at run time and is not re-hosted here.",
-      "platform": "snes",
-      "model": "SNES",
-      "emulator": {
-        "name": "bsnes",
-        "version": "4.2.3",
-        "source": {
-          "url": "https://cdn.emulatorjs.org/4.2.3/data/loader.js",
-          "sha256": "69e0903bf1e2f62ced78895e7e511fa26e11316f7eb734925c35e919ba1287b2",
-          "maxBytes": 1048576
-        },
-        "license": "GPL-3.0",
-        "sourceUrl": "https://github.com/EmulatorJS/EmulatorJS"
-      },
-      "core": "bsnes",
-      "supportedControls": [
-        "a",
-        "b",
-        "back",
-        "circle",
-        "cross",
-        "dpad",
-        "l1",
-        "lb",
-        "r1",
-        "rb",
-        "select",
-        "square",
-        "start",
-        "triangle",
-        "x",
-        "y"
-      ],
-      "tags": [
-        "snes",
-        "emulatorjs",
-        "browser",
-        "bsnes"
-      ],
-      "icon": {
-        "path": "consoles/ejs-snes-bsnes/icon.svg",
-        "size": 348,
-        "sha256": "608e6fa4a67a1bcae0be11322c2e9817c4c9391a80990c0f8321829f5bf97f07"
-      },
-      "buildContext": "consoles/ejs-snes-bsnes/image",
-      "manifest": {
-        "environment": {
-          "os": "linux",
-          "distribution": "alpine",
-          "build": "./image",
-          "command": [
-            "/usr/bin/env"
-          ],
-          "args": [],
-          "workingDir": "/gamecomposer",
-          "env": {}
-        },
-        "emulator": {
-          "source": {
-            "url": "https://cdn.emulatorjs.org/4.2.3/data/loader.js",
-            "sha256": "69e0903bf1e2f62ced78895e7e511fa26e11316f7eb734925c35e919ba1287b2",
-            "maxBytes": 1048576
-          },
-          "executable": "/usr/local/bin/python",
-          "args": [
-            "/opt/player/serve.py",
-            "{game}"
-          ]
-        },
-        "resources": {
-          "cpus": 1,
-          "memory": "512MiB"
-        },
-        "outputs": {
-          "video": "browser-local",
-          "audio": "browser-local",
-          "port": 8093
-        }
-      },
-      "files": [
-        {
-          "path": "consoles/ejs-snes-bsnes/icon.svg",
-          "size": 348,
-          "sha256": "608e6fa4a67a1bcae0be11322c2e9817c4c9391a80990c0f8321829f5bf97f07"
-        },
-        {
-          "path": "consoles/ejs-snes-bsnes/image/Dockerfile",
-          "size": 147,
-          "sha256": "ab952362f197a531f6bfd0d384796854347dbde9239e8b0e1f8ad353f94d7511"
-        },
-        {
-          "path": "consoles/ejs-snes-bsnes/image/serve.py",
-          "size": 1941,
-          "sha256": "15f9ade628d26d6f2e357911637accfcaf9001a04b2c020849fdecd9cb1103b0"
-        },
-        {
-          "path": "consoles/ejs-snes-bsnes/image/player.html",
-          "size": 2304,
-          "sha256": "9b510fefdf6a9071ea04e642f4ef414c0eeba72bbfc2ef72b1fc16e00e5eb4e3"
-        }
-      ],
-      "verified": true
-    },
-    {
-      "kind": "console",
       "id": "ejs-gb-gambatte",
       "version": "1.0.0",
       "publisher": "Game Composer",
@@ -1000,228 +889,6 @@
           "path": "consoles/ejs-gba-mgba/image/player.html",
           "size": 2344,
           "sha256": "75661c929d472eebbf321674cd734777620c2277a77c0477686603e24eeec271"
-        }
-      ],
-      "verified": true
-    },
-    {
-      "kind": "console",
-      "id": "ejs-n64-mupen",
-      "version": "1.0.0",
-      "publisher": "Game Composer",
-      "name": "Nintendo 64 (EmulatorJS Mupen64Plus)",
-      "description": "Mupen64Plus-Next for N64 in a Linux guest, served to the browser.",
-      "license": "GPL-2.0",
-      "licenseNote": "EmulatorJS is GPL-3.0; each libretro core is fetched from the pinned CDN at run time and is not re-hosted here.",
-      "platform": "n64",
-      "model": "Nintendo 64",
-      "emulator": {
-        "name": "Mupen64Plus-Next",
-        "version": "4.2.3",
-        "source": {
-          "url": "https://cdn.emulatorjs.org/4.2.3/data/loader.js",
-          "sha256": "69e0903bf1e2f62ced78895e7e511fa26e11316f7eb734925c35e919ba1287b2",
-          "maxBytes": 1048576
-        },
-        "license": "GPL-3.0",
-        "sourceUrl": "https://github.com/EmulatorJS/EmulatorJS"
-      },
-      "core": "mupen64plus_next",
-      "supportedControls": [
-        "a",
-        "b",
-        "back",
-        "circle",
-        "cross",
-        "dpad",
-        "l1",
-        "lb",
-        "r1",
-        "rb",
-        "select",
-        "square",
-        "start",
-        "triangle",
-        "x",
-        "y"
-      ],
-      "tags": [
-        "n64",
-        "emulatorjs",
-        "browser",
-        "mupen64plus_next"
-      ],
-      "icon": {
-        "path": "consoles/ejs-n64-mupen/icon.svg",
-        "size": 360,
-        "sha256": "2ba95b39132e3b0790fa37bf59d9b1824ccc3b687a78f8dc13b0474437c05f49"
-      },
-      "buildContext": "consoles/ejs-n64-mupen/image",
-      "manifest": {
-        "environment": {
-          "os": "linux",
-          "distribution": "alpine",
-          "build": "./image",
-          "command": [
-            "/usr/bin/env"
-          ],
-          "args": [],
-          "workingDir": "/gamecomposer",
-          "env": {}
-        },
-        "emulator": {
-          "source": {
-            "url": "https://cdn.emulatorjs.org/4.2.3/data/loader.js",
-            "sha256": "69e0903bf1e2f62ced78895e7e511fa26e11316f7eb734925c35e919ba1287b2",
-            "maxBytes": 1048576
-          },
-          "executable": "/usr/local/bin/python",
-          "args": [
-            "/opt/player/serve.py",
-            "{game}"
-          ]
-        },
-        "resources": {
-          "cpus": 1,
-          "memory": "512MiB"
-        },
-        "outputs": {
-          "video": "browser-local",
-          "audio": "browser-local",
-          "port": 8099
-        }
-      },
-      "files": [
-        {
-          "path": "consoles/ejs-n64-mupen/icon.svg",
-          "size": 360,
-          "sha256": "2ba95b39132e3b0790fa37bf59d9b1824ccc3b687a78f8dc13b0474437c05f49"
-        },
-        {
-          "path": "consoles/ejs-n64-mupen/image/Dockerfile",
-          "size": 147,
-          "sha256": "ab952362f197a531f6bfd0d384796854347dbde9239e8b0e1f8ad353f94d7511"
-        },
-        {
-          "path": "consoles/ejs-n64-mupen/image/serve.py",
-          "size": 1941,
-          "sha256": "15f9ade628d26d6f2e357911637accfcaf9001a04b2c020849fdecd9cb1103b0"
-        },
-        {
-          "path": "consoles/ejs-n64-mupen/image/player.html",
-          "size": 2378,
-          "sha256": "351c0f8d06f2826f14766ba92c3f6d43cc8afe4832a8100144c5d2ac98385f9f"
-        }
-      ],
-      "verified": true
-    },
-    {
-      "kind": "console",
-      "id": "ejs-n64-parallel",
-      "version": "1.0.0",
-      "publisher": "Game Composer",
-      "name": "Nintendo 64 (EmulatorJS parallel-n64)",
-      "description": "parallel-n64 for N64 in a Linux guest, served to the browser.",
-      "license": "GPL-2.0",
-      "licenseNote": "EmulatorJS is GPL-3.0; each libretro core is fetched from the pinned CDN at run time and is not re-hosted here.",
-      "platform": "n64",
-      "model": "Nintendo 64",
-      "emulator": {
-        "name": "parallel-n64",
-        "version": "4.2.3",
-        "source": {
-          "url": "https://cdn.emulatorjs.org/4.2.3/data/loader.js",
-          "sha256": "69e0903bf1e2f62ced78895e7e511fa26e11316f7eb734925c35e919ba1287b2",
-          "maxBytes": 1048576
-        },
-        "license": "GPL-3.0",
-        "sourceUrl": "https://github.com/EmulatorJS/EmulatorJS"
-      },
-      "core": "parallel-n64",
-      "supportedControls": [
-        "a",
-        "b",
-        "back",
-        "circle",
-        "cross",
-        "dpad",
-        "l1",
-        "lb",
-        "r1",
-        "rb",
-        "select",
-        "square",
-        "start",
-        "triangle",
-        "x",
-        "y"
-      ],
-      "tags": [
-        "n64",
-        "emulatorjs",
-        "browser",
-        "parallel-n64"
-      ],
-      "icon": {
-        "path": "consoles/ejs-n64-parallel/icon.svg",
-        "size": 361,
-        "sha256": "ec8ae1081be601130a5a76c07511b1a1869aaf06f0df2f44e59734ba4248383c"
-      },
-      "buildContext": "consoles/ejs-n64-parallel/image",
-      "manifest": {
-        "environment": {
-          "os": "linux",
-          "distribution": "alpine",
-          "build": "./image",
-          "command": [
-            "/usr/bin/env"
-          ],
-          "args": [],
-          "workingDir": "/gamecomposer",
-          "env": {}
-        },
-        "emulator": {
-          "source": {
-            "url": "https://cdn.emulatorjs.org/4.2.3/data/loader.js",
-            "sha256": "69e0903bf1e2f62ced78895e7e511fa26e11316f7eb734925c35e919ba1287b2",
-            "maxBytes": 1048576
-          },
-          "executable": "/usr/local/bin/python",
-          "args": [
-            "/opt/player/serve.py",
-            "{game}"
-          ]
-        },
-        "resources": {
-          "cpus": 1,
-          "memory": "512MiB"
-        },
-        "outputs": {
-          "video": "browser-local",
-          "audio": "browser-local",
-          "port": 8100
-        }
-      },
-      "files": [
-        {
-          "path": "consoles/ejs-n64-parallel/icon.svg",
-          "size": 361,
-          "sha256": "ec8ae1081be601130a5a76c07511b1a1869aaf06f0df2f44e59734ba4248383c"
-        },
-        {
-          "path": "consoles/ejs-n64-parallel/image/Dockerfile",
-          "size": 147,
-          "sha256": "ab952362f197a531f6bfd0d384796854347dbde9239e8b0e1f8ad353f94d7511"
-        },
-        {
-          "path": "consoles/ejs-n64-parallel/image/serve.py",
-          "size": 1941,
-          "sha256": "15f9ade628d26d6f2e357911637accfcaf9001a04b2c020849fdecd9cb1103b0"
-        },
-        {
-          "path": "consoles/ejs-n64-parallel/image/player.html",
-          "size": 2374,
-          "sha256": "023ca94fb9f4eede6f89a8d557717a342fddf94c4b18e5fdc5505ec3bc302c3b"
         }
       ],
       "verified": true
@@ -3738,8 +3405,8 @@
       "files": [
         {
           "path": "licenses/galaxy-patrol-MIT.txt",
-          "size": 387,
-          "sha256": "89b1a92427645dabb93de0d75408028d803607477f55e4989e38d1f5424c6583"
+          "size": 386,
+          "sha256": "db184a509a92eccdd00b398ad0df89ee22141f828328b22cd21565fbdbefa36d"
         }
       ],
       "size": 49168,
@@ -3775,8 +3442,8 @@
       "files": [
         {
           "path": "licenses/falling-nes-MIT.txt",
-          "size": 1100,
-          "sha256": "17fc533b8cb1870965b2527490c9483983b18ff3721e84de93166cc8031161f6"
+          "size": 1099,
+          "sha256": "eadaa19736377a39122ea9ef1119006af7954302c2e04282873a9ffd61014c77"
         }
       ],
       "size": 40976,
@@ -3812,8 +3479,8 @@
       "files": [
         {
           "path": "licenses/stallar-MIT.txt",
-          "size": 374,
-          "sha256": "12752bd3768f089e395aab74a4e8fb7a8890eccf2caa8b2a2dc197fac929d12e"
+          "size": 1101,
+          "sha256": "7e724eadf75f990261e4df6d39b8bca0eeef8a6581cfb234ed0463f550624700"
         }
       ],
       "size": 73744,
@@ -3849,8 +3516,8 @@
       "files": [
         {
           "path": "licenses/famidash-MIT.txt",
-          "size": 368,
-          "sha256": "5d8a5d1f7e129ecfa30bd1c68f495769b74ba3802fad790bd0038d20665dbf2f"
+          "size": 1090,
+          "sha256": "edd8da588d8e2ba15f267f90f1387d24cf44b7adfe894ed4acbcdc047459eab7"
         }
       ],
       "size": 786448,
@@ -3865,8 +3532,7 @@
       "description": "PoacherMon SNES for SNES — MIT. Canonical upstream release/source URL.",
       "platform": "snes",
       "consoles": [
-        "ejs-snes-snes9x",
-        "ejs-snes-bsnes"
+        "ejs-snes-snes9x"
       ],
       "license": "MIT",
       "licenseFile": "licenses/poachermon-MIT.txt",
@@ -3886,8 +3552,8 @@
       "files": [
         {
           "path": "licenses/poachermon-MIT.txt",
-          "size": 448,
-          "sha256": "5a53e2c8493e2524982130f5ed4503dfd4a26fd44d4bd93c77f94a5ad6992033"
+          "size": 1098,
+          "sha256": "1e0e623d16e606920a594921ae764cb466d6284f1395e9092a0776b9a67fec8c"
         }
       ],
       "size": 262144,
@@ -3923,8 +3589,8 @@
       "files": [
         {
           "path": "licenses/roborun-nes-GPL-3.0.txt",
-          "size": 416,
-          "sha256": "cdf57726697984e9697ce8d1f6892b64c7d393836afa1c8296580cd8d8d7274b"
+          "size": 35179,
+          "sha256": "f1cfe45077e80aeac0e269976af550b31f4c79d3bf7e5d1fe772f8ddbb555303"
         }
       ],
       "size": 40976,
@@ -3939,9 +3605,7 @@
       "description": "Tortimer for N64 — MIT. Canonical upstream release/source URL.",
       "platform": "n64",
       "consoles": [
-        "gopher64-n64",
-        "ejs-n64-mupen",
-        "ejs-n64-parallel"
+        "gopher64-n64"
       ],
       "license": "MIT",
       "licenseFile": "licenses/tortimer-MIT.txt",
@@ -3961,8 +3625,8 @@
       "files": [
         {
           "path": "licenses/tortimer-MIT.txt",
-          "size": 1101,
-          "sha256": "d7c02e86995c944e8086fd9907a404dfaafd83a2771e8b40622af2a8c9794379"
+          "size": 1100,
+          "sha256": "bbbf600d60ed2efb0ebec7f1d9a3e85b025220c7956722ba4474b35fd9366681"
         }
       ],
       "size": 229376,
@@ -3997,8 +3661,8 @@
       "files": [
         {
           "path": "licenses/pipes-2600-MIT.txt",
-          "size": 1137,
-          "sha256": "b8363966a0a9e8b4c3564bf4dca71fd6a2fbe4ded846a96bb67a5b03ee79350e"
+          "size": 1136,
+          "sha256": "7dd5aaf08550c5480f6c513f75723c0dd1b7ad0d8667bed096b01fa4d8c920bf"
         }
       ],
       "size": 8192,
@@ -4033,8 +3697,8 @@
       "files": [
         {
           "path": "licenses/atari-pong-MIT.txt",
-          "size": 1110,
-          "sha256": "3c10870dfa4c678eb6d381961812f27b011fc8cdc7922d912347ad89afc9383a"
+          "size": 1109,
+          "sha256": "cb349b1a37f80569d5734357b6f0399a96e54d4b783a3547721b0e1600c5d3fb"
         }
       ],
       "size": 4096,
@@ -4069,8 +3733,8 @@
       "files": [
         {
           "path": "licenses/cyloid-MIT.txt",
-          "size": 356,
-          "sha256": "0525c64e6cc74a6480decaa810ac423ab43d848120a3532598f352fedbb35ca9"
+          "size": 1098,
+          "sha256": "036ee685fc18678cb57437530a1570b8ec42b0481dca33267a2cded7a73dab62"
         }
       ],
       "size": 4096,

@@ -234,6 +234,7 @@ def license_file(game: dict) -> dict:
                     f"Author: {game['publisher']}\nSource: {src}\n"
                     f"The upstream repository states {game['license']}; see the canonical source for the full text.\n\n"
                     f"ROM: {game['url']}\nSHA-256: {game['sha256']}\nSize: {game['size']} bytes\n")
+        text = "\n".join(line.rstrip() for line in text.splitlines())
         target.write_text(f"Game Composer license notice\n\n{text}\n", encoding="utf-8")
     return pin(target)
 

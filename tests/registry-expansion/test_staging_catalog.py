@@ -26,7 +26,9 @@ from gamecomposer.registry import Registry, validate_index  # noqa: E402
 
 def fake_registry(tmp_path: Path) -> Registry:
     """A Registry with staged entries only; no network and no remote cache."""
-    index = staging_catalog.merge({"schemaVersion": 1, "version": "test", "entries": []})
+    from gamecomposer import local_catalog
+    base = {"schemaVersion": 1, "version": "test", "entries": local_catalog.entries("x86_64")}
+    index = staging_catalog.merge(base)
     path = tmp_path / "index.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(index), encoding="utf-8")
@@ -41,7 +43,7 @@ BY_KIND = {kind: [e for e in INDEX["entries"] if e["kind"] == kind]
 def test_index_is_valid_registry_format():
     assert validate_index(INDEX) is INDEX
     assert INDEX["schemaVersion"] == 1
-    assert len(BY_KIND["console"]) == 12
+    assert len(BY_KIND["console"]) == 9
     assert len(BY_KIND["game"]) >= 30
     assert len(BY_KIND["controller"]) >= 15
     ids = [(e["kind"], e["id"]) for e in INDEX["entries"]]
@@ -114,9 +116,10 @@ def test_every_entry_composes_through_the_real_api(tmp_path):
     library = Library(tmp_path / "data")
     base = {"dataDir": str(library.root), "cacheDir": str(registry.cache),
             "registryUrl": registry.index_url}
+    from gamecomposer import local_catalog
     games = BY_KIND["game"]
-    consoles = BY_KIND["console"]
-    controllers = BY_KIND["controller"]
+    consoles = [*BY_KIND["console"], local_catalog.console_entry("x86_64")]
+    controllers = [*BY_KIND["controller"], local_catalog.controller_entry()]
 
     def platform_of(entry, kind):
         if kind == "console":

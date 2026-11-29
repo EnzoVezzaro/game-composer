@@ -1,0 +1,219 @@
+{
+  "at": "2026-11-29T04:19:29+00:00",
+  "entryId": "ejs-nes-fceumm__xbox-pad",
+  "platform": "nes",
+  "core": "nes",
+  "game": {
+    "kind": "game",
+    "id": "stallar",
+    "version": "1.0.0",
+    "publisher": "wendelscardua",
+    "name": "Stallar",
+    "description": "Stallar for NES \u2014 MIT. Canonical upstream release/source URL.",
+    "platform": "nes",
+    "consoles": [
+      "ejs-nes-fceumm",
+      "ejs-nes-nestopia"
+    ],
+    "license": "MIT",
+    "licenseFile": "licenses/stallar-MIT.txt",
+    "sourceUrl": "https://github.com/wendelscardua/stallar",
+    "tags": [
+      "nes",
+      "homebrew",
+      "open-license"
+    ],
+    "rom": {
+      "fileName": "stallar.nes",
+      "bundled": false,
+      "url": "https://github.com/wendelscardua/stallar/releases/download/0.1.0/stallar.nes",
+      "sha256": "b5584e142db178fc356b70d635cb290f250a85569461b5915969617740c551f0",
+      "size": 73744
+    },
+    "files": [
+      {
+        "path": "licenses/stallar-MIT.txt",
+        "size": 374,
+        "sha256": "12752bd3768f089e395aab74a4e8fb7a8890eccf2caa8b2a2dc197fac929d12e"
+      }
+    ],
+    "size": 73744,
+    "verified": true
+  },
+  "playerUrl": "http://127.0.0.1:50343/",
+  "state": {
+    "started": true,
+    "paused": false,
+    "failedToStart": false,
+    "system": "nes",
+    "gameUrl": "/rom",
+    "frameCount": 204
+  },
+  "finalState": {
+    "started": true,
+    "paused": false,
+    "frameCount": 443,
+    "inputLog": [
+      {
+        "button": "START",
+        "index": 3,
+        "pressed": true,
+        "ok": true,
+        "t": 1795925964571,
+        "iso": "2026-11-29T04:19:24.571Z"
+      },
+      {
+        "button": "START",
+        "index": 3,
+        "pressed": false,
+        "ok": true,
+        "t": 1795925964754,
+        "iso": "2026-11-29T04:19:24.754Z"
+      },
+      {
+        "button": "BUTTON_2",
+        "index": 0,
+        "pressed": true,
+        "ok": true,
+        "t": 1795925964977,
+        "iso": "2026-11-29T04:19:24.977Z"
+      },
+      {
+        "button": "BUTTON_2",
+        "index": 0,
+        "pressed": false,
+        "ok": true,
+        "t": 1795925965159,
+        "iso": "2026-11-29T04:19:25.159Z"
+      },
+      {
+        "button": "DPAD_UP",
+        "index": 4,
+        "pressed": true,
+        "ok": true,
+        "t": 1795925965381,
+        "iso": "2026-11-29T04:19:25.381Z"
+      },
+      {
+        "button": "DPAD_UP",
+        "index": 4,
+        "pressed": false,
+        "ok": true,
+        "t": 1795925965562,
+        "iso": "2026-11-29T04:19:25.562Z"
+      },
+      {
+        "button": "DPAD_RIGHT",
+        "index": 7,
+        "pressed": true,
+        "ok": true,
+        "t": 1795925965785,
+        "iso": "2026-11-29T04:19:25.785Z"
+      },
+      {
+        "button": "DPAD_RIGHT",
+        "index": 7,
+        "pressed": false,
+        "ok": true,
+        "t": 1795925965967,
+        "iso": "2026-11-29T04:19:25.967Z"
+      },
+      {
+        "button": "BUTTON_1",
+        "index": 8,
+        "pressed": true,
+        "ok": true,
+        "t": 1795925966189,
+        "iso": "2026-11-29T04:19:26.189Z"
+      },
+      {
+        "button": "BUTTON_1",
+        "index": 8,
+        "pressed": false,
+        "ok": true,
+        "t": 1795925966374,
+        "iso": "2026-11-29T04:19:26.374Z"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "button": "START",
+      "accepted": true
+    },
+    {
+      "button": "BUTTON_2",
+      "accepted": true
+    },
+    {
+      "button": "DPAD_UP",
+      "accepted": true
+    },
+    {
+      "button": "DPAD_RIGHT",
+      "accepted": true
+    },
+    {
+      "button": "BUTTON_1",
+      "accepted": true
+    }
+  ],
+  "events": [
+    {
+      "at": "2026-11-29T04:19:19.292Z",
+      "event": "goto",
+      "status": 200
+    },
+    {
+      "at": "2026-11-29T04:19:19.639Z",
+      "event": "start-click"
+    },
+    {
+      "at": "2026-11-29T04:19:24.570Z",
+      "event": "before-frame",
+      "sha256": "8ca179073ffac8e22a14131f3e6310258376e6eee07fd74dcb1783a5f5d7589a",
+      "frameCount": 204
+    },
+    {
+      "at": "2026-11-29T04:19:28.485Z",
+      "event": "after-frame",
+      "sha256": "55bb30cc7cb873eac83dc32b23fe31937852d4a8b6170d6d694bb4e4b56f5934",
+      "frameCount": 443,
+      "inputCount": 10
+    }
+  ],
+  "consoleErrors": [],
+  "frames": {
+    "before": {
+      "file": "/Users/mac/orca/workspaces/game-composer/gc-registry-expand/tests/registry-expansion/evidence/ejs-nes-fceumm__xbox-pad-before.png",
+      "bytes": 5661,
+      "sha256": "8ca179073ffac8e22a14131f3e6310258376e6eee07fd74dcb1783a5f5d7589a"
+    },
+    "after": {
+      "file": "/Users/mac/orca/workspaces/game-composer/gc-registry-expand/tests/registry-expansion/evidence/ejs-nes-fceumm__xbox-pad-after.png",
+      "bytes": 6946,
+      "sha256": "55bb30cc7cb873eac83dc32b23fe31937852d4a8b6170d6d694bb4e4b56f5934"
+    }
+  },
+  "checks": {
+    "player_http_ok": true,
+    "emulator_started": true,
+    "core_matches": true,
+    "frame_captured": true,
+    "input_reached_core": true,
+    "frame_changed": true,
+    "frames_advanced": true
+  },
+  "status": "PASS",
+  "captureExit": 0,
+  "captureOutput": "ejs-nes-fceumm__xbox-pad PASS core=nes frames=204->443 inputs=10 sha=8ca179073f->55bb30cc7c\n\n",
+  "upOutput": "nes: started http://127.0.0.1:50343/\n\n",
+  "down": {
+    "exit": 0,
+    "output": "nes: removed; saves and user data preserved\n\n"
+  },
+  "consoleId": "ejs-nes-fceumm",
+  "controllerId": "xbox-pad",
+  "sandbox": "gc-exp-33-ejs-nes-fceumm-stallar",
+  "manifest": "/Users/mac/orca/workspaces/game-composer/gc-registry-expand/tests/registry-expansion/.data/sandboxes/gc-exp-33-ejs-nes-fceumm-stallar/gamecomposer.yml"
+}

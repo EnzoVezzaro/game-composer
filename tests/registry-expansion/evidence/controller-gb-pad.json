@@ -1,0 +1,220 @@
+{
+  "at": "2026-11-29T04:17:31+00:00",
+  "entryId": "controller-gb-pad",
+  "platform": "gbc",
+  "core": "mgba",
+  "game": {
+    "kind": "game",
+    "id": "db-a-slime-travel",
+    "version": "1.0.0",
+    "publisher": "Dribble Studios",
+    "name": "A Slime Travel",
+    "description": "A Slime Travel for GBC \u2014 Zlib. Source: Homebrew Hub database entry a-slime-travel.",
+    "platform": "gbc",
+    "consoles": [
+      "ejs-gbc-gambatte",
+      "ejs-gbc-mgba"
+    ],
+    "license": "Zlib",
+    "licenseFile": "licenses/db-a-slime-travel.license.json",
+    "sourceUrl": "https://raw.githubusercontent.com/gbdev/database/da546b35b9f732177a417701d527d3d9ce1df39d/entries/a-slime-travel/aslimetravel.gbc",
+    "tags": [
+      "gbc",
+      "homebrew",
+      "open-license"
+    ],
+    "rom": {
+      "fileName": "aslimetravel.gbc",
+      "bundled": false,
+      "url": "https://raw.githubusercontent.com/gbdev/database/da546b35b9f732177a417701d527d3d9ce1df39d/entries/a-slime-travel/aslimetravel.gbc",
+      "sha256": "a92919a1e0d78683f0a245de55d3fc1a0fc07df74a758084ab2e552cb3bc115c",
+      "size": 262144
+    },
+    "files": [
+      {
+        "path": "licenses/db-a-slime-travel.license.json",
+        "size": 871,
+        "sha256": "73c57aee10861fa394c0fcf99c827cbd4fa2087fdfadb82ffcc9e1748dbe45c3"
+      }
+    ],
+    "size": 262144,
+    "verified": true
+  },
+  "playerUrl": "http://127.0.0.1:50086/",
+  "state": {
+    "started": true,
+    "paused": false,
+    "failedToStart": false,
+    "system": "mgba",
+    "gameUrl": "/rom",
+    "frameCount": 203
+  },
+  "finalState": {
+    "started": true,
+    "paused": false,
+    "frameCount": 444,
+    "inputLog": [
+      {
+        "button": "START",
+        "index": 3,
+        "pressed": true,
+        "ok": true,
+        "t": 1795925845931,
+        "iso": "2026-11-29T04:17:25.931Z"
+      },
+      {
+        "button": "START",
+        "index": 3,
+        "pressed": false,
+        "ok": true,
+        "t": 1795925846116,
+        "iso": "2026-11-29T04:17:26.116Z"
+      },
+      {
+        "button": "BUTTON_2",
+        "index": 0,
+        "pressed": true,
+        "ok": true,
+        "t": 1795925846339,
+        "iso": "2026-11-29T04:17:26.339Z"
+      },
+      {
+        "button": "BUTTON_2",
+        "index": 0,
+        "pressed": false,
+        "ok": true,
+        "t": 1795925846521,
+        "iso": "2026-11-29T04:17:26.521Z"
+      },
+      {
+        "button": "DPAD_UP",
+        "index": 4,
+        "pressed": true,
+        "ok": true,
+        "t": 1795925846745,
+        "iso": "2026-11-29T04:17:26.745Z"
+      },
+      {
+        "button": "DPAD_UP",
+        "index": 4,
+        "pressed": false,
+        "ok": true,
+        "t": 1795925846929,
+        "iso": "2026-11-29T04:17:26.929Z"
+      },
+      {
+        "button": "DPAD_RIGHT",
+        "index": 7,
+        "pressed": true,
+        "ok": true,
+        "t": 1795925847152,
+        "iso": "2026-11-29T04:17:27.152Z"
+      },
+      {
+        "button": "DPAD_RIGHT",
+        "index": 7,
+        "pressed": false,
+        "ok": true,
+        "t": 1795925847335,
+        "iso": "2026-11-29T04:17:27.335Z"
+      },
+      {
+        "button": "BUTTON_1",
+        "index": 8,
+        "pressed": true,
+        "ok": true,
+        "t": 1795925847559,
+        "iso": "2026-11-29T04:17:27.559Z"
+      },
+      {
+        "button": "BUTTON_1",
+        "index": 8,
+        "pressed": false,
+        "ok": true,
+        "t": 1795925847744,
+        "iso": "2026-11-29T04:17:27.744Z"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "button": "START",
+      "accepted": true
+    },
+    {
+      "button": "BUTTON_2",
+      "accepted": true
+    },
+    {
+      "button": "DPAD_UP",
+      "accepted": true
+    },
+    {
+      "button": "DPAD_RIGHT",
+      "accepted": true
+    },
+    {
+      "button": "BUTTON_1",
+      "accepted": true
+    }
+  ],
+  "events": [
+    {
+      "at": "2026-11-29T04:17:20.400Z",
+      "event": "goto",
+      "status": 200
+    },
+    {
+      "at": "2026-11-29T04:17:21.357Z",
+      "event": "start-click"
+    },
+    {
+      "at": "2026-11-29T04:17:25.930Z",
+      "event": "before-frame",
+      "sha256": "b2fea92badbb0e74c6608bfb5cb5de7ac25fbf9957aaa6f1bfbae449f6afe0be",
+      "frameCount": 203
+    },
+    {
+      "at": "2026-11-29T04:17:29.854Z",
+      "event": "after-frame",
+      "sha256": "53221aaf1e878b580a8bc030f7e87788edcf3ad08c874afeae528eeab2e43ecd",
+      "frameCount": 444,
+      "inputCount": 10
+    }
+  ],
+  "consoleErrors": [],
+  "frames": {
+    "before": {
+      "file": "/Users/mac/orca/workspaces/game-composer/gc-registry-expand/tests/registry-expansion/evidence/ejs-gbc-mgba__gb-pad-before.png",
+      "bytes": 4230,
+      "sha256": "b2fea92badbb0e74c6608bfb5cb5de7ac25fbf9957aaa6f1bfbae449f6afe0be"
+    },
+    "after": {
+      "file": "/Users/mac/orca/workspaces/game-composer/gc-registry-expand/tests/registry-expansion/evidence/ejs-gbc-mgba__gb-pad-after.png",
+      "bytes": 4018,
+      "sha256": "53221aaf1e878b580a8bc030f7e87788edcf3ad08c874afeae528eeab2e43ecd"
+    }
+  },
+  "checks": {
+    "player_http_ok": true,
+    "emulator_started": true,
+    "core_matches": true,
+    "frame_captured": true,
+    "input_reached_core": true,
+    "frame_changed": true,
+    "frames_advanced": true
+  },
+  "status": "PASS",
+  "captureExit": 0,
+  "captureOutput": "ejs-gbc-mgba__gb-pad PASS core=mgba frames=203->444 inputs=10 sha=b2fea92bad->53221aaf1e\n\n",
+  "upOutput": "gbc: started http://127.0.0.1:50086/\n\n",
+  "down": {
+    "exit": 0,
+    "output": "gbc: removed; saves and user data preserved\n\n"
+  },
+  "consoleId": "ejs-gbc-mgba",
+  "controllerId": "gb-pad",
+  "sandbox": "gc-exp-25-ejs-gbc-mgba-db-a-slime-t",
+  "manifest": "/Users/mac/orca/workspaces/game-composer/gc-registry-expand/tests/registry-expansion/.data/sandboxes/gc-exp-25-ejs-gbc-mgba-db-a-slime-t/gamecomposer.yml",
+  "evidencePath": "tests/registry-expansion/evidence/controller-gb-pad.json"
+}

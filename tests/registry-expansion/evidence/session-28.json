@@ -1,0 +1,218 @@
+{
+  "at": "2026-11-29T04:18:12+00:00",
+  "entryId": "ejs-gba-mgba__gba-pad",
+  "platform": "gba",
+  "core": "gba",
+  "game": {
+    "kind": "game",
+    "id": "db-ucity-advance",
+    "version": "1.0.0",
+    "publisher": "AntonioND",
+    "name": "uCity Advance",
+    "description": "uCity Advance for GBA \u2014 GPL-3.0-or-later. Source: Homebrew Hub database entry ucity-advance.",
+    "platform": "gba",
+    "consoles": [
+      "ejs-gba-mgba"
+    ],
+    "license": "GPL-3.0-or-later",
+    "licenseFile": "licenses/db-ucity-advance.license.json",
+    "sourceUrl": "https://github.com/AntonioND/ucity-advance",
+    "tags": [
+      "gba",
+      "homebrew",
+      "open-license"
+    ],
+    "rom": {
+      "fileName": "ucity-advance-v1.0.1.gba",
+      "bundled": false,
+      "url": "https://raw.githubusercontent.com/gbadev-org/games/fa2a53895c130c37d4a49533f8f28b559b0618a8/entries/ucity-advance/ucity-advance-v1.0.1.gba",
+      "sha256": "c94413b46c45af5d4ba050f69a53db0df7a4bd5f58b13e347f64f8eed03cff7a",
+      "size": 1925124
+    },
+    "files": [
+      {
+        "path": "licenses/db-ucity-advance.license.json",
+        "size": 1281,
+        "sha256": "9b6fc1c6537d7715699da215269c6acf9a5e60c2a3fa1562ca9afaf3f920e763"
+      }
+    ],
+    "size": 1925124,
+    "verified": true
+  },
+  "playerUrl": "http://127.0.0.1:50188/",
+  "state": {
+    "started": true,
+    "paused": false,
+    "failedToStart": false,
+    "system": "gba",
+    "gameUrl": "/rom",
+    "frameCount": 204
+  },
+  "finalState": {
+    "started": true,
+    "paused": false,
+    "frameCount": 444,
+    "inputLog": [
+      {
+        "button": "START",
+        "index": 3,
+        "pressed": true,
+        "ok": true,
+        "t": 1795925887546,
+        "iso": "2026-11-29T04:18:07.546Z"
+      },
+      {
+        "button": "START",
+        "index": 3,
+        "pressed": false,
+        "ok": true,
+        "t": 1795925887728,
+        "iso": "2026-11-29T04:18:07.728Z"
+      },
+      {
+        "button": "BUTTON_2",
+        "index": 0,
+        "pressed": true,
+        "ok": true,
+        "t": 1795925887951,
+        "iso": "2026-11-29T04:18:07.951Z"
+      },
+      {
+        "button": "BUTTON_2",
+        "index": 0,
+        "pressed": false,
+        "ok": true,
+        "t": 1795925888133,
+        "iso": "2026-11-29T04:18:08.133Z"
+      },
+      {
+        "button": "DPAD_UP",
+        "index": 4,
+        "pressed": true,
+        "ok": true,
+        "t": 1795925888355,
+        "iso": "2026-11-29T04:18:08.355Z"
+      },
+      {
+        "button": "DPAD_UP",
+        "index": 4,
+        "pressed": false,
+        "ok": true,
+        "t": 1795925888538,
+        "iso": "2026-11-29T04:18:08.538Z"
+      },
+      {
+        "button": "DPAD_RIGHT",
+        "index": 7,
+        "pressed": true,
+        "ok": true,
+        "t": 1795925888761,
+        "iso": "2026-11-29T04:18:08.761Z"
+      },
+      {
+        "button": "DPAD_RIGHT",
+        "index": 7,
+        "pressed": false,
+        "ok": true,
+        "t": 1795925888943,
+        "iso": "2026-11-29T04:18:08.943Z"
+      },
+      {
+        "button": "BUTTON_1",
+        "index": 8,
+        "pressed": true,
+        "ok": true,
+        "t": 1795925889165,
+        "iso": "2026-11-29T04:18:09.165Z"
+      },
+      {
+        "button": "BUTTON_1",
+        "index": 8,
+        "pressed": false,
+        "ok": true,
+        "t": 1795925889347,
+        "iso": "2026-11-29T04:18:09.347Z"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "button": "START",
+      "accepted": true
+    },
+    {
+      "button": "BUTTON_2",
+      "accepted": true
+    },
+    {
+      "button": "DPAD_UP",
+      "accepted": true
+    },
+    {
+      "button": "DPAD_RIGHT",
+      "accepted": true
+    },
+    {
+      "button": "BUTTON_1",
+      "accepted": true
+    }
+  ],
+  "events": [
+    {
+      "at": "2026-11-29T04:18:02.477Z",
+      "event": "goto",
+      "status": 200
+    },
+    {
+      "at": "2026-11-29T04:18:02.818Z",
+      "event": "start-click"
+    },
+    {
+      "at": "2026-11-29T04:18:07.545Z",
+      "event": "before-frame",
+      "sha256": "b89d1726cf62e999dcfde618d73e07f98948097ff888dd88ab31ea310c945522",
+      "frameCount": 204
+    },
+    {
+      "at": "2026-11-29T04:18:11.458Z",
+      "event": "after-frame",
+      "sha256": "e7f7ede9b4daebc40a61158acc37220d40e5328b2b338983dd9361567d8fbb05",
+      "frameCount": 444,
+      "inputCount": 10
+    }
+  ],
+  "consoleErrors": [],
+  "frames": {
+    "before": {
+      "file": "/Users/mac/orca/workspaces/game-composer/gc-registry-expand/tests/registry-expansion/evidence/ejs-gba-mgba__gba-pad-before.png",
+      "bytes": 29864,
+      "sha256": "b89d1726cf62e999dcfde618d73e07f98948097ff888dd88ab31ea310c945522"
+    },
+    "after": {
+      "file": "/Users/mac/orca/workspaces/game-composer/gc-registry-expand/tests/registry-expansion/evidence/ejs-gba-mgba__gba-pad-after.png",
+      "bytes": 5423,
+      "sha256": "e7f7ede9b4daebc40a61158acc37220d40e5328b2b338983dd9361567d8fbb05"
+    }
+  },
+  "checks": {
+    "player_http_ok": true,
+    "emulator_started": true,
+    "core_matches": true,
+    "frame_captured": true,
+    "input_reached_core": true,
+    "frame_changed": true,
+    "frames_advanced": true
+  },
+  "status": "PASS",
+  "captureExit": 0,
+  "captureOutput": "ejs-gba-mgba__gba-pad PASS core=gba frames=204->444 inputs=10 sha=b89d1726cf->e7f7ede9b4\n\n",
+  "upOutput": "gba: started http://127.0.0.1:50188/\n\n",
+  "down": {
+    "exit": 0,
+    "output": "gba: removed; saves and user data preserved\n\n"
+  },
+  "consoleId": "ejs-gba-mgba",
+  "controllerId": "gba-pad",
+  "sandbox": "gc-exp-28-ejs-gba-mgba-db-ucity-adv",
+  "manifest": "/Users/mac/orca/workspaces/game-composer/gc-registry-expand/tests/registry-expansion/.data/sandboxes/gc-exp-28-ejs-gba-mgba-db-ucity-adv/gamecomposer.yml"
+}

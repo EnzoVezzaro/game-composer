@@ -1,0 +1,84 @@
+[1/41] gc-exp-01-ejs-gb-gambatte-db-flooder  Flooder
+    BLOCKED sandbox.create
+[2/41] gc-exp-02-ejs-gbc-gambatte-db-tobutobug  Tobu Tobu Girl Deluxe
+    BLOCKED sandbox.create
+[3/41] gc-exp-03-ejs-gba-mgba-db-minicraft  Minicraft for GBA
+    PASS 
+[4/41] gc-exp-04-ejs-nes-fceumm-db-novathesq  Nova the Squirrel
+    PASS 
+[5/41] gc-exp-05-ejs-nes-fceumm-db-rhde  RHDE: Furniture Fight
+    PASS 
+[6/41] gc-exp-06-ejs-nes-fceumm-db-thwaite  Thwaite
+    PASS 
+[7/41] gc-exp-07-ejs-a2600-stella-pipes-2600  Pipes 2600
+    PASS 
+[8/41] gc-exp-08-ejs-gb-gambatte-db-flooder  Flooder
+    PASS 
+[9/41] gc-exp-09-ejs-gb-gambatte-db-tobutobug  Tobu Tobu Girl
+    PASS 
+[10/41] gc-exp-10-ejs-gb-gambatte-db-porklike-  Porklike GB
+    PASS 
+[11/41] gc-exp-11-ejs-gb-gambatte-db-droneboy  Droneboy
+    PASS 
+[12/41] gc-exp-12-ejs-gb-gambatte-db-wyrmhole  WYRMHOLE
+    PASS 
+[13/41] gc-exp-13-ejs-gb-gambatte-db-plantboy  PlantBoy
+    PASS 
+[14/41] gc-exp-14-ejs-nes-fceumm-db-annalog  Annalog
+    PASS 
+[15/41] gc-exp-15-ejs-nes-fceumm-db-annalog  Annalog
+    PASS 
+[16/41] gc-exp-16-ejs-nes-fceumm-db-annalog  Annalog
+    PASS 
+[17/41] gc-exp-17-ejs-nes-nestopia-db-croom  Concentration Room
+    PASS 
+[18/41] gc-exp-18-ejs-nes-fceumm-db-cybercoas  Cybercoaster
+    PASS 
+[19/41] gc-exp-19-ejs-nes-fceumm-db-zap-ruder  Zap Ruder
+    PASS 
+[20/41] gc-exp-20-ejs-gb-mgba-db-shock-lob  Shock Lobster
+    PASS 
+[21/41] gc-exp-21-ejs-gb-gambatte-db-carazu  Carazu
+    PASS 
+[22/41] gc-exp-22-ejs-gb-mgba-db-maxpirate  Max Pirate
+    PASS 
+[23/41] gc-exp-23-ejs-gb-gambatte-db-bit-bang  Bit Bang
+    PASS 
+[24/41] gc-exp-24-ejs-gbc-gambatte-db-gbhack  GBHack
+    PASS 
+[25/41] gc-exp-25-ejs-gbc-mgba-db-a-slime-t  A Slime Travel
+    PASS 
+[26/41] gc-exp-26-ejs-gba-mgba-db-grimlight  GRIMLIGHT: The Hollow Bell
+    PASS 
+[27/41] gc-exp-27-ejs-gba-mgba-db-meteorain  MeteoRain (GBA Jam 2021)
+    PASS 
+[28/41] gc-exp-28-ejs-gba-mgba-db-ucity-adv  uCity Advance
+    PASS 
+[29/41] gc-exp-29-ejs-gba-mgba-db-gbatris  GBAtris
+    PASS 
+[30/41] gc-exp-30-ejs-gba-mgba-db-xniq  xniq
+    PASS 
+[31/41] gc-exp-31-ejs-nes-fceumm-galaxy-patro  NES Galaxy Patrol
+    PASS 
+[32/41] gc-exp-32-ejs-nes-nestopia-falling-nes  Falling NES
+    PASS 
+[33/41] gc-exp-33-ejs-nes-fceumm-stallar  Stallar
+    PASS 
+[34/41] gc-exp-34-ejs-nes-nestopia-famidash  Famidash Demo 5
+    PASS 
+[35/41] gc-exp-35-ejs-snes-snes9x-poachermon  PoacherMon SNES
+    PASS 
+[36/41] gc-exp-36-ejs-nes-nestopia-roborun-nes  RoboRun NES 1.1
+    PASS 
+[37/41] gc-exp-37-ejs-n64-mupen-tortimer  Tortimer
+    FAIL 
+[38/41] gc-exp-38-ejs-a2600-stella-atari-pong  Atari Pong
+    PASS 
+[39/41] gc-exp-39-ejs-a2600-stella-cyloid  Cyloid
+    PASS 
+[40/41] gc-exp-40-ejs-snes-bsnes-poachermon  PoacherMon SNES
+    BLOCKED 
+[41/41] gc-exp-41-ejs-n64-parallel-tortimer  Tortimer
+    BLOCKED 
+DONE 36/41 sessions PASS; report=/Users/mac/orca/workspaces/game-composer/gc-registry-expand/tests/registry-expansion/evidence/REPORT.md
+E2E_EXIT=1

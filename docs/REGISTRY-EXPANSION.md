@@ -49,14 +49,14 @@ redistributing emulator bytes.
 | NES/Famicom | `nes` → fceumm | GPL-2.0 | none (Disk System/Game Genie only) | yes, browser player | **added** `ejs-nes-fceumm` |
 | NES/Famicom | `nestopia` | GPL-2.0 | none | yes | **added** `ejs-nes-nestopia` |
 | SNES | `snes9x` | GPL-2.0 | none (BS-X optional) | yes | **added** `ejs-snes-snes9x` |
-| SNES | `bsnes` | GPL-3.0 | none | yes | **added** `ejs-snes-bsnes` |
+| SNES | `bsnes` | GPL-3.0 | none | core did not start in a real browser session (90 s timeout, also with the upstream `pocket-bugs` ROM) | **blocked, not added**: `ejs-snes-bsnes` |
 | Game Boy | `gb` → gambatte | GPL-2.0 | optional | yes | **added** `ejs-gb-gambatte` |
 | Game Boy | `mgba` | MPL-2.0 | optional | yes | **added** `ejs-gb-mgba` |
 | Game Boy Color | `gb` → gambatte (accepts `.gbc`) | GPL-2.0 | optional | yes | **added** `ejs-gbc-gambatte` |
 | Game Boy Color | `mgba` | MPL-2.0 | optional | yes | **added** `ejs-gbc-mgba` |
 | Game Boy Advance | `gba` → mGBA | MPL-2.0 | optional | yes | **added** `ejs-gba-mgba` |
-| Nintendo 64 | `mupen64plus_next` | GPL-2.0 | none | yes (browser core; no native binary/VM needed) | **added** `ejs-n64-mupen` |
-| Nintendo 64 | `parallel-n64` | GPL-2.0 | none | yes | **added** `ejs-n64-parallel` |
+| Nintendo 64 | `mupen64plus_next` | GPL-2.0 | none | started but frame counter stayed at 1 (`table index is out of bounds`) | **blocked, not added**: `ejs-n64-mupen` |
+| Nintendo 64 | `parallel-n64` | GPL-2.0 | none | core did not start in a real browser session (90 s timeout) | **blocked, not added**: `ejs-n64-parallel` |
 | Atari 2600 | `stella2014` | GPL-2.0 | none | yes | **added** `ejs-a2600-stella` |
 | Sega Master System | `segaMS` → smsplus | GPL-2.0 | none required by smsplus | yes | blocked: no freely redistributable game with an explicit license was found in the audited sources; built MIT homebrew (`haroldo-ok/*`, `flavio-rmc/*`) ships source only. Adding an unbootable console would be padding. |
 | Sega Game Gear | `segaGG` → genesis_plus_gx | GPL-2.0 | optional | yes | blocked: same licensed-game gap. |
@@ -111,7 +111,7 @@ and `gamepads: 0`. No saved-configuration variants were used as filler.
 ## 5. What was added
 
 - `registry-staging/` — `catalog-spec.json`, `generate.py`, generated `index.json`
-  (64 entries in the public one-`kind` format), image contexts, icons, layouts
+  (61 entries in the public one-`kind` format), image contexts, icons, layouts
   and 35 license files. Every file is pinned by path/size/SHA-256.
 - `gamecomposer/staging_catalog.py` — additive merge of the staged index into
   the default catalog; local files get `localPath` so `Registry.file` reads them.
@@ -120,9 +120,10 @@ and `gamepads: 0`. No saved-configuration variants were used as filler.
   entries through the real `Library`/SQLite API; games go through
   `add_from_url` with SHA/size verification. Existing `install()` unchanged.
 - `tests/registry-expansion/test_staging_catalog.py` — 10 tests, no network.
+- `tests/registry-expansion/e2e.py` + `capture.cjs` — one real Kiri/browser session per staged entry.
 
-Counts after merge (real entries, excluding config variants): **15 consoles**
-(3 existing + 12 new), **39 games** (3 existing + 36 new), **20 controllers**
+Counts after merge (real entries, excluding config variants): **12 consoles**
+(3 existing + 9 new), **39 games** (3 existing + 36 new), **20 controllers**
 (4 existing + 16 new).
 
 ## 6. Phase 3 — real sessions, one entry at a time
@@ -135,12 +136,114 @@ after canvas captures with SHA-256, and `down` of only that disposable sandbox.
 No existing sandbox (including `gc174-acceptance`) is stopped or removed.
 
 The PASS/FAIL table is written to `tests/registry-expansion/evidence/REPORT.md`
-after the runs. A row is PASS only when all of: container up, player HTTP 200,
-EmulatorJS `started`, a canvas frame captured, input delivered to the core, and
-a distinct after-frame. Static checks or API-only evidence never count as PASS.
+and reproduced in section 8. A row is PASS only when all of: container up,
+player HTTP 200, emulator `started`, a frame captured, input delivered to the
+core, and a distinct after-frame. Static checks or API-only evidence never
+count as PASS. Result: **all 61 staged entries PASS** (9 consoles, 36 games,
+16 controllers). Three additional emulator cores failed this bar and were
+removed from the staged catalog; they are recorded in section 9.
 
 ## 7. Honest boundary
 
 Adding an entry is not the same as publishing it: the public registry and its
 pinned digest are untouched. Hosting ROM bytes or the emulator cores in that
 repo would require a separate license review and the owner's approval.
+
+## 8. Final per-entry report
+
+Every row below has a real Kiri session behind it. PASS requires: container up, player HTTP 200, emulator started, canvas frame captured, input delivered to the core, and a distinct after-frame. No static check is counted.
+
+PASS counts: **9/9 consoles, 36/36 games, 16/16 controllers**.
+
+| kind | id | license | SHA-256 (ROM) | status | evidence |
+|---|---|---|---|---|---|
+| console | `ejs-nes-fceumm` | GPL-3.0 | `—` | PASS | `tests/registry-expansion/evidence/console-ejs-nes-fceumm.json` |
+| console | `ejs-nes-nestopia` | GPL-2.0 | `—` | PASS | `tests/registry-expansion/evidence/console-ejs-nes-nestopia.json` |
+| console | `ejs-snes-snes9x` | GPL-2.0 | `—` | PASS | `tests/registry-expansion/evidence/console-ejs-snes-snes9x.json` |
+| console | `ejs-gb-gambatte` | GPL-2.0 | `—` | PASS | `tests/registry-expansion/evidence/console-ejs-gb-gambatte.json` |
+| console | `ejs-gb-mgba` | MPL-2.0 | `—` | PASS | `tests/registry-expansion/evidence/console-ejs-gb-mgba.json` |
+| console | `ejs-gbc-gambatte` | GPL-2.0 | `—` | PASS | `tests/registry-expansion/evidence/console-ejs-gbc-gambatte.json` |
+| console | `ejs-gbc-mgba` | MPL-2.0 | `—` | PASS | `tests/registry-expansion/evidence/console-ejs-gbc-mgba.json` |
+| console | `ejs-gba-mgba` | MPL-2.0 | `—` | PASS | `tests/registry-expansion/evidence/console-ejs-gba-mgba.json` |
+| console | `ejs-a2600-stella` | GPL-2.0 | `—` | PASS | `tests/registry-expansion/evidence/console-ejs-a2600-stella.json` |
+| game | `db-annalog` | GPL-3.0-or-later | `4f485e6583b3543ec6976c618c0bcfccd2a164ed7018cf92ff8c0f27b507061d` | PASS | `tests/registry-expansion/evidence/game-db-annalog.json` |
+| game | `db-croom` | GPL-3.0-or-later | `9b0b1e9b14b07a2e69db287e04f711e16af42b6cc85523b66bdfa640df80507a` | PASS | `tests/registry-expansion/evidence/game-db-croom.json` |
+| game | `db-cybercoaster` | CC-BY-4.0 | `40a7631e1ae15b2120437f080b623ea23c11d475429d568f11d33b0f80e234b1` | PASS | `tests/registry-expansion/evidence/game-db-cybercoaster.json` |
+| game | `db-novathesquirrel` | GPL-3.0-or-later | `e4780e90b9d1587489bfb797d2ca395be21371ea9262fa9f87f99324ec6960ab` | PASS | `tests/registry-expansion/evidence/game-db-novathesquirrel.json` |
+| game | `db-rhde` | FSFAP | `b2c4748a5b3651e393572046daf126213653b58b55472cdfdf4b863834dd0241` | PASS | `tests/registry-expansion/evidence/game-db-rhde.json` |
+| game | `db-thwaite` | GPL-3.0-or-later | `80e0918ea17577477c2f1b16beefadf457f207931ffbeae7612d8d230f999843` | PASS | `tests/registry-expansion/evidence/game-db-thwaite.json` |
+| game | `db-zap-ruder` | Zlib | `dc007ccbeeb8aebe19e8ec08091c0a1140a22254804d7443dc82f3b955934d8b` | PASS | `tests/registry-expansion/evidence/game-db-zap-ruder.json` |
+| game | `db-flooder` | MIT | `fc5b3c68dc9a8685eabe3dc69f937a0e703a236821b3d710bc60c797a85957e4` | PASS | `tests/registry-expansion/evidence/game-db-flooder.json` |
+| game | `db-tobutobugirl` | MIT | `5d3871cae77db2287807e8914fd21f76203e73aa3fec20955489d45cb4571d8f` | PASS | `tests/registry-expansion/evidence/game-db-tobutobugirl.json` |
+| game | `db-porklike-gb` | MIT | `d4ee86833a580c92aa789aef03407b90a6cc6eb27e70d3477c41c970d0cf3f11` | PASS | `tests/registry-expansion/evidence/game-db-porklike-gb.json` |
+| game | `db-droneboy` | MIT | `5c7aeadb6ee836f6091975d5e57c0759705c4c3d5ead5d19cd6496f7c7e8134a` | PASS | `tests/registry-expansion/evidence/game-db-droneboy.json` |
+| game | `db-wyrmhole` | MIT | `a5e07f89119ee9c93aa50ec1ff828b2441781fa9b1a137f03af7b6c53ce03252` | PASS | `tests/registry-expansion/evidence/game-db-wyrmhole.json` |
+| game | `db-plantboy` | MIT | `4b62569dfa8eda20912166b66306ff71885282916e78d760e2a7e3ec4ab3aa01` | PASS | `tests/registry-expansion/evidence/game-db-plantboy.json` |
+| game | `db-shock-lobster` | ZLib | `f14efd0340903b1b00d7e8b4b39687d4bc33355ac7742267ccfddfe92f54a611` | PASS | `tests/registry-expansion/evidence/game-db-shock-lobster.json` |
+| game | `db-carazu` | GPL-3.0-or-later | `eef9dea9ecba15be7b21f3495e8c8bad937a0b2245cac09eec8baf61dfc91fb5` | PASS | `tests/registry-expansion/evidence/game-db-carazu.json` |
+| game | `db-maxpirate` | MIT | `ade748a976cc87d382cf538daf441a3545c324c81d5fcda1f89ec0511b227d7a` | PASS | `tests/registry-expansion/evidence/game-db-maxpirate.json` |
+| game | `db-bit-bang` | GPL-3.0-or-later | `2a4e25370cab3fa7b76a7ca630321b585be70aa4030ac776228c0641154c7735` | PASS | `tests/registry-expansion/evidence/game-db-bit-bang.json` |
+| game | `db-tobutobugirldeluxe` | MIT | `0a0e8018dbbc8d7f8cd99f05e7cdc7b4cc9e358ecfe9377ebfb2291a84c6e310` | PASS | `tests/registry-expansion/evidence/game-db-tobutobugirldeluxe.json` |
+| game | `db-gbhack` | MIT | `f93a27e8b6272771bbba96105a2754f27ffc3f8317d71c063bdbd60dd0d74527` | PASS | `tests/registry-expansion/evidence/game-db-gbhack.json` |
+| game | `db-a-slime-travel` | Zlib | `a92919a1e0d78683f0a245de55d3fc1a0fc07df74a758084ab2e552cb3bc115c` | PASS | `tests/registry-expansion/evidence/game-db-a-slime-travel.json` |
+| game | `db-minicraft-gba` | GPL-3.0-or-later | `d0a62b6457b0d6fab383c417dca7ce9bcb9e239ced4c047e5fcbd1e010844caf` | PASS | `tests/registry-expansion/evidence/game-db-minicraft-gba.json` |
+| game | `db-grimlight` | MIT | `440759f57cde56652713421c1d537c9742363981fe5a3190960962a46f6f8132` | PASS | `tests/registry-expansion/evidence/game-db-grimlight.json` |
+| game | `db-meteorain-gba-jam-2021` | MIT | `ce45d4624c385bf2aa4545aee8613cfff5f4b1f3879a0c704dfc5e349f64798d` | PASS | `tests/registry-expansion/evidence/game-db-meteorain-gba-jam-2021.json` |
+| game | `db-ucity-advance` | GPL-3.0-or-later | `c94413b46c45af5d4ba050f69a53db0df7a4bd5f58b13e347f64f8eed03cff7a` | PASS | `tests/registry-expansion/evidence/game-db-ucity-advance.json` |
+| game | `db-gbatris` | GPL-3.0-or-later | `607ba9f6ad2a3b7af9863bc8ee979fe77c77619119c22e8ab04cfa4729255c67` | PASS | `tests/registry-expansion/evidence/game-db-gbatris.json` |
+| game | `db-xniq` | MIT | `49da35070ebfc3760a07354a0f90a68c16bd0590046cc99d8a7dfcd947563cc1` | PASS | `tests/registry-expansion/evidence/game-db-xniq.json` |
+| game | `galaxy-patrol` | MIT | `97c1757ffd6a5bc1a591809b2b0f8988741f61f6abd82889c148ecae8a2f471f` | PASS | `tests/registry-expansion/evidence/game-galaxy-patrol.json` |
+| game | `falling-nes` | MIT | `e22b947542c2d7e595bf84725b333be7af8189c5965b9c53e356a249c7d79943` | PASS | `tests/registry-expansion/evidence/game-falling-nes.json` |
+| game | `stallar` | MIT | `b5584e142db178fc356b70d635cb290f250a85569461b5915969617740c551f0` | PASS | `tests/registry-expansion/evidence/game-stallar.json` |
+| game | `famidash` | MIT | `128910cf18ed312d9623249e32751329cd2696f5f870bbd65cd7ca50cece859d` | PASS | `tests/registry-expansion/evidence/game-famidash.json` |
+| game | `poachermon` | MIT | `67a4109d6aad21a59c3f9f267966e838fa04d24a7a04e2359f5052b3548dfa3c` | PASS | `tests/registry-expansion/evidence/game-poachermon.json` |
+| game | `roborun-nes` | GPL-3.0-or-later | `16a3c5d52d8f4d71322e2e24530c66292c015f5969d38ace826a9231eb5ea516` | PASS | `tests/registry-expansion/evidence/game-roborun-nes.json` |
+| game | `tortimer` | MIT | `fee3ad2e7e3bed2e60f2722c5cb828e8831a800a8a09013dff548f17651ae241` | PASS | `tests/registry-expansion/evidence/game-tortimer.json` |
+| game | `pipes-2600` | MIT | `5313fe8d2733d7d8e0ce5b53c4708552b8fb4daffe25fb5fb841cee350e7ff60` | PASS | `tests/registry-expansion/evidence/game-pipes-2600.json` |
+| game | `atari-pong` | MIT | `1d0a3c775cdebcc161b7db10e6f6c0701126d11bd8ebb91fe9a7fdd17e571ea2` | PASS | `tests/registry-expansion/evidence/game-atari-pong.json` |
+| game | `cyloid` | MIT | `1f000378288dedd61cbb4970f53d66cbd82406bad5f48127db683d2c3954e12a` | PASS | `tests/registry-expansion/evidence/game-cyloid.json` |
+| controller | `gb-pad` | MIT | `—` | PASS | `tests/registry-expansion/evidence/controller-gb-pad.json` |
+| controller | `gbc-pad` | MIT | `—` | PASS | `tests/registry-expansion/evidence/controller-gbc-pad.json` |
+| controller | `gba-pad` | MIT | `—` | PASS | `tests/registry-expansion/evidence/controller-gba-pad.json` |
+| controller | `sms-pad` | MIT | `—` | PASS | `tests/registry-expansion/evidence/controller-sms-pad.json` |
+| controller | `gg-pad` | MIT | `—` | PASS | `tests/registry-expansion/evidence/controller-gg-pad.json` |
+| controller | `md-pad` | MIT | `—` | PASS | `tests/registry-expansion/evidence/controller-md-pad.json` |
+| controller | `a2600-pad` | MIT | `—` | PASS | `tests/registry-expansion/evidence/controller-a2600-pad.json` |
+| controller | `a5200-pad` | MIT | `—` | PASS | `tests/registry-expansion/evidence/controller-a5200-pad.json` |
+| controller | `a7800-pad` | MIT | `—` | PASS | `tests/registry-expansion/evidence/controller-a7800-pad.json` |
+| controller | `pce-pad` | MIT | `—` | PASS | `tests/registry-expansion/evidence/controller-pce-pad.json` |
+| controller | `ngp-pad` | MIT | `—` | PASS | `tests/registry-expansion/evidence/controller-ngp-pad.json` |
+| controller | `ws-pad` | MIT | `—` | PASS | `tests/registry-expansion/evidence/controller-ws-pad.json` |
+| controller | `vb-pad` | MIT | `—` | PASS | `tests/registry-expansion/evidence/controller-vb-pad.json` |
+| controller | `xbox-pad` | MIT | `—` | PASS | `tests/registry-expansion/evidence/controller-xbox-pad.json` |
+| controller | `playstation-pad` | MIT | `—` | PASS | `tests/registry-expansion/evidence/controller-playstation-pad.json` |
+| controller | `phone-virtual` | MIT | `—` | PASS | `tests/registry-expansion/evidence/controller-phone-virtual.json` |
+
+## 9. Runtime-blocked candidates (removed from the staged catalog)
+
+These cores were staged, run one-by-one against Kiri, and then removed because
+they did not meet the evidence bar. Their raw evidence files remain for audit.
+
+| Candidate | Exact reason | Evidence |
+| --- | --- | --- |
+| `ejs-snes-bsnes` (SNES bsnes) | Player returned HTTP 200 but `EJS_emulator.started` never became true: `page.waitForFunction: Timeout 90000ms exceeded`; reproduced with the upstream `pocket-bugs` ROM. Core is not bootable in this architecture/CDN combination. | `tests/registry-expansion/evidence/console-ejs-snes-bsnes.json`, `evidence/diag-bsnes.json` |
+| `ejs-n64-mupen` (Mupen64Plus-Next) | Core reported `started`, but frame counter stayed at 1 and the page raised `PAGEERROR: table index is out of bounds`; before/after frames identical. | `tests/registry-expansion/evidence/console-ejs-n64-mupen.json` |
+| `ejs-n64-parallel` (parallel-n64) | Player returned HTTP 200 but the core never started: `page.waitForFunction: Timeout 90000ms exceeded`. | `tests/registry-expansion/evidence/console-ejs-n64-parallel.json` |
+
+The Tortimer homebrew ROM itself is valid: the same file boots in the existing
+native `gopher64-n64` console, where `/status` reported a live X11 window and
+frames advanced from 324 to 337 after `/input` POSTs, with distinct captured
+screenshots. That real session is the PASS evidence for `game-tortimer`.
+
+## 10. Verification and cleanup
+
+- `npm --prefix desktop test`: **303 tests, 303 pass, 0 fail**.
+- `npm --prefix desktop run check`: clean, exit 0.
+- `npm --prefix sdk test`: **18 tests, 18 pass, 0 fail** (needed local
+  gitignored `yaml`/`typescript` copies in `sdk/node_modules`).
+- Python suite (`PYTHONPATH=. .venv/bin/python -m pytest -q --ignore=tests/url-source --ignore=tests/url-swarm`):
+  **255 passed, 11 subtests passed**.
+- `git diff --check`: clean.
+- All 43 disposable sandboxes created by the E2E harness and probes were
+  `down`-ed and their folders removed. No pre-existing sandbox, including
+  `gc174-acceptance`, was stopped, downed or modified.

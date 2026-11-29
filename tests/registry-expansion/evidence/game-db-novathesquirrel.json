@@ -1,0 +1,220 @@
+{
+  "at": "2026-11-29T04:11:31+00:00",
+  "entryId": "game-db-novathesquirrel",
+  "platform": "nes",
+  "core": "nes",
+  "game": {
+    "kind": "game",
+    "id": "db-novathesquirrel",
+    "version": "1.0.0",
+    "publisher": "Nova Squirrel",
+    "name": "Nova the Squirrel",
+    "description": "Nova the Squirrel for NES \u2014 GPL-3.0-or-later. Source: Homebrew Hub database entry novathesquirrel.",
+    "platform": "nes",
+    "consoles": [
+      "ejs-nes-fceumm",
+      "ejs-nes-nestopia"
+    ],
+    "license": "GPL-3.0-or-later",
+    "licenseFile": "licenses/db-novathesquirrel.license.json",
+    "sourceUrl": "https://github.com/NovaSquirrel/NovaTheSquirrel",
+    "tags": [
+      "nes",
+      "homebrew",
+      "open-license"
+    ],
+    "rom": {
+      "fileName": "nova.nes",
+      "bundled": false,
+      "url": "https://raw.githubusercontent.com/nesdev-org/homebrew-db/7410c2d3e7cebbea4b4c68fd151c76c4aa46791c/entries/novathesquirrel/nova.nes",
+      "sha256": "e4780e90b9d1587489bfb797d2ca395be21371ea9262fa9f87f99324ec6960ab",
+      "size": 262160
+    },
+    "files": [
+      {
+        "path": "licenses/db-novathesquirrel.license.json",
+        "size": 1048,
+        "sha256": "e2c462346d68004d6699949d74ed55b9b8857370816b9a56a0d439dd0b551540"
+      }
+    ],
+    "size": 262160,
+    "verified": true
+  },
+  "playerUrl": "http://127.0.0.1:65491/",
+  "state": {
+    "started": true,
+    "paused": false,
+    "failedToStart": false,
+    "system": "nes",
+    "gameUrl": "/rom",
+    "frameCount": 211
+  },
+  "finalState": {
+    "started": true,
+    "paused": false,
+    "frameCount": 453,
+    "inputLog": [
+      {
+        "button": "START",
+        "index": 3,
+        "pressed": true,
+        "ok": true,
+        "t": 1795925485677,
+        "iso": "2026-11-29T04:11:25.677Z"
+      },
+      {
+        "button": "START",
+        "index": 3,
+        "pressed": false,
+        "ok": true,
+        "t": 1795925485860,
+        "iso": "2026-11-29T04:11:25.860Z"
+      },
+      {
+        "button": "BUTTON_2",
+        "index": 0,
+        "pressed": true,
+        "ok": true,
+        "t": 1795925486083,
+        "iso": "2026-11-29T04:11:26.083Z"
+      },
+      {
+        "button": "BUTTON_2",
+        "index": 0,
+        "pressed": false,
+        "ok": true,
+        "t": 1795925486266,
+        "iso": "2026-11-29T04:11:26.266Z"
+      },
+      {
+        "button": "DPAD_UP",
+        "index": 4,
+        "pressed": true,
+        "ok": true,
+        "t": 1795925486488,
+        "iso": "2026-11-29T04:11:26.488Z"
+      },
+      {
+        "button": "DPAD_UP",
+        "index": 4,
+        "pressed": false,
+        "ok": true,
+        "t": 1795925486727,
+        "iso": "2026-11-29T04:11:26.727Z"
+      },
+      {
+        "button": "DPAD_RIGHT",
+        "index": 7,
+        "pressed": true,
+        "ok": true,
+        "t": 1795925486951,
+        "iso": "2026-11-29T04:11:26.951Z"
+      },
+      {
+        "button": "DPAD_RIGHT",
+        "index": 7,
+        "pressed": false,
+        "ok": true,
+        "t": 1795925487133,
+        "iso": "2026-11-29T04:11:27.133Z"
+      },
+      {
+        "button": "BUTTON_1",
+        "index": 8,
+        "pressed": true,
+        "ok": true,
+        "t": 1795925487355,
+        "iso": "2026-11-29T04:11:27.355Z"
+      },
+      {
+        "button": "BUTTON_1",
+        "index": 8,
+        "pressed": false,
+        "ok": true,
+        "t": 1795925487537,
+        "iso": "2026-11-29T04:11:27.537Z"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "button": "START",
+      "accepted": true
+    },
+    {
+      "button": "BUTTON_2",
+      "accepted": true
+    },
+    {
+      "button": "DPAD_UP",
+      "accepted": true
+    },
+    {
+      "button": "DPAD_RIGHT",
+      "accepted": true
+    },
+    {
+      "button": "BUTTON_1",
+      "accepted": true
+    }
+  ],
+  "events": [
+    {
+      "at": "2026-11-29T04:11:19.922Z",
+      "event": "goto",
+      "status": 200
+    },
+    {
+      "at": "2026-11-29T04:11:20.253Z",
+      "event": "start-click"
+    },
+    {
+      "at": "2026-11-29T04:11:25.677Z",
+      "event": "before-frame",
+      "sha256": "a45a68de218f590d8ec097ad7357caff69803ccc2fd1862291026f0e7e5dc833",
+      "frameCount": 211
+    },
+    {
+      "at": "2026-11-29T04:11:29.643Z",
+      "event": "after-frame",
+      "sha256": "c0b01978998451dc099fe94070f3b14ff094234a928fd41733e7f80f48b1cd2f",
+      "frameCount": 453,
+      "inputCount": 10
+    }
+  ],
+  "consoleErrors": [],
+  "frames": {
+    "before": {
+      "file": "/Users/mac/orca/workspaces/game-composer/gc-registry-expand/tests/registry-expansion/evidence/ejs-nes-fceumm__sms-pad-before.png",
+      "bytes": 7068,
+      "sha256": "a45a68de218f590d8ec097ad7357caff69803ccc2fd1862291026f0e7e5dc833"
+    },
+    "after": {
+      "file": "/Users/mac/orca/workspaces/game-composer/gc-registry-expand/tests/registry-expansion/evidence/ejs-nes-fceumm__sms-pad-after.png",
+      "bytes": 5734,
+      "sha256": "c0b01978998451dc099fe94070f3b14ff094234a928fd41733e7f80f48b1cd2f"
+    }
+  },
+  "checks": {
+    "player_http_ok": true,
+    "emulator_started": true,
+    "core_matches": true,
+    "frame_captured": true,
+    "input_reached_core": true,
+    "frame_changed": true,
+    "frames_advanced": true
+  },
+  "status": "PASS",
+  "captureExit": 0,
+  "captureOutput": "ejs-nes-fceumm__sms-pad PASS core=nes frames=211->453 inputs=10 sha=a45a68de21->c0b0197899\n\n",
+  "upOutput": "nes: started http://127.0.0.1:65491/\n\n",
+  "down": {
+    "exit": 0,
+    "output": "nes: removed; saves and user data preserved\n\n"
+  },
+  "consoleId": "ejs-nes-fceumm",
+  "controllerId": "sms-pad",
+  "sandbox": "gc-exp-04-ejs-nes-fceumm-db-novathesq",
+  "manifest": "/Users/mac/orca/workspaces/game-composer/gc-registry-expand/tests/registry-expansion/.data/sandboxes/gc-exp-04-ejs-nes-fceumm-db-novathesq/gamecomposer.yml",
+  "evidencePath": "tests/registry-expansion/evidence/game-db-novathesquirrel.json"
+}

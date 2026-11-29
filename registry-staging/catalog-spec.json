@@ -45,20 +45,6 @@
       "licenseNote": "EmulatorJS is GPL-3.0; each libretro core is fetched from the pinned CDN at run time and is not re-hosted here."
     },
     {
-      "id": "ejs-snes-bsnes",
-      "kind": "console",
-      "name": "SNES (EmulatorJS bsnes)",
-      "platform": "snes",
-      "model": "SNES",
-      "core": "bsnes",
-      "emulatorName": "bsnes",
-      "emulatorLicense": "GPL-3.0",
-      "version": "1.0.0",
-      "port": 8093,
-      "license": "GPL-3.0",
-      "licenseNote": "EmulatorJS is GPL-3.0; each libretro core is fetched from the pinned CDN at run time and is not re-hosted here."
-    },
-    {
       "id": "ejs-gb-gambatte",
       "kind": "console",
       "name": "Game Boy (EmulatorJS gambatte)",
@@ -126,34 +112,6 @@
       "version": "1.0.0",
       "port": 8098,
       "license": "MPL-2.0",
-      "licenseNote": "EmulatorJS is GPL-3.0; each libretro core is fetched from the pinned CDN at run time and is not re-hosted here."
-    },
-    {
-      "id": "ejs-n64-mupen",
-      "kind": "console",
-      "name": "Nintendo 64 (EmulatorJS Mupen64Plus)",
-      "platform": "n64",
-      "model": "Nintendo 64",
-      "core": "mupen64plus_next",
-      "emulatorName": "Mupen64Plus-Next",
-      "emulatorLicense": "GPL-2.0",
-      "version": "1.0.0",
-      "port": 8099,
-      "license": "GPL-2.0",
-      "licenseNote": "EmulatorJS is GPL-3.0; each libretro core is fetched from the pinned CDN at run time and is not re-hosted here."
-    },
-    {
-      "id": "ejs-n64-parallel",
-      "kind": "console",
-      "name": "Nintendo 64 (EmulatorJS parallel-n64)",
-      "platform": "n64",
-      "model": "Nintendo 64",
-      "core": "parallel-n64",
-      "emulatorName": "parallel-n64",
-      "emulatorLicense": "GPL-2.0",
-      "version": "1.0.0",
-      "port": 8100,
-      "license": "GPL-2.0",
       "licenseNote": "EmulatorJS is GPL-3.0; each libretro core is fetched from the pinned CDN at run time and is not re-hosted here."
     },
     {
@@ -2178,8 +2136,7 @@
       "description": "PoacherMon SNES for SNES \u2014 MIT. Canonical upstream release/source URL.",
       "platform": "snes",
       "consoles": [
-        "ejs-snes-snes9x",
-        "ejs-snes-bsnes"
+        "ejs-snes-snes9x"
       ],
       "license": "MIT",
       "licenseFile": "licenses/poachermon-MIT.txt",
@@ -2230,9 +2187,7 @@
       "description": "Tortimer for N64 \u2014 MIT. Canonical upstream release/source URL.",
       "platform": "n64",
       "consoles": [
-        "gopher64-n64",
-        "ejs-n64-mupen",
-        "ejs-n64-parallel"
+        "gopher64-n64"
       ],
       "license": "MIT",
       "licenseFile": "licenses/tortimer-MIT.txt",
