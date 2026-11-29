@@ -4,8 +4,6 @@ A small npm launcher for the [Kitty](https://github.com/EnzoVezzaro/game-compose
 
 ## Install
 
-> **Neither package is published yet** as of this writing: `kitty-game-composer` returns 404 on PyPI and `@kitty-game-composer/cli` returns 404 on npm. Until they land, install from source using [Get Kitty](../docs/INSTALL.md).
-
 Install the Python CLI first:
 
 ```sh

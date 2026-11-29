@@ -1,6 +1,6 @@
 # Game Composer roadmap
 
-**Status:** sequence with implementation status recorded at commit `321e188`. The schema/validator (Phase 1) and CLI + Kiri runtime adapter (Phase 2) are implemented; Phase 0 evidence and the SDK/desktop/web/streaming milestones remain open. Dates and effort estimates are intentionally omitted until the first capability spike is measured. Review findings R2 and R5 are resolved with real artifacts in [REVIEW-NOTES.md](internal/REVIEW-NOTES.md).
+**Status:** updated for v0.2.1 (2026-11-29). The phase plan below is the original sequence; the table records where each phase stands now.
 
 ## Principles
 
@@ -11,19 +11,19 @@
 - Use public source and docs for architecture research; use REA only where behavior depends on a shipped binary or runtime evidence.
 - Track docs/spec decisions separately from implementation evidence.
 
-## Implementation status at `321e188`
+## Implementation status at v0.2.1
 
 | Phase | Status | Real artifact |
 | --- | --- | --- |
-| 0 — feasibility spike | Open — no E2E report | Kiri container evidence in [PLATFORM-MATRIX.md](PLATFORM-MATRIX.md); no launch/input/display record |
-| 1 — manifest and validation core | Implemented | `specs/game-compose.schema.json`, `gamecomposer/core.py` (jsonschema, path/cycle checks) |
-| 2 — CLI and local runtime adapter | Implemented; E2E verification open | `gamecomposer/cli.py`, `api.py`, `runtime.py`; `config` executed on both examples |
-| 3 — SDK and adapter contract | Scaffold | `sdk/` TypeScript types and tests; Python `RuntimeAdapter` facade |
-| 4 — desktop and browser control | Scaffold / proposed | `desktop/` Electron shell; no host service or web app at this commit |
-| 5 — interactive streaming | Not started | — |
-| 6 — compatibility and distribution | Not started | — |
+| 0 — feasibility spike | Met on the macOS development host; Linux host not run | Launch and input-correlated display recorded for NES ([evidence](../examples/nes/REAL-GAME-PLAYABILITY.md)) and SNES ([evidence](../examples/snes/REAL-GAME-PLAYABILITY.md)), and launch with advancing frames for N64 ([N64-URL-SOURCES.md](N64-URL-SOURCES.md)), on Kiri 0.2.2; see [PLATFORM-MATRIX.md](PLATFORM-MATRIX.md) for the host boundary |
+| 1 — manifest and validation core | Implemented | `specs/game-compose.schema.json`, `gamecomposer/core.py` (jsonschema, path/cycle checks, SHA-256 per asset) |
+| 2 — CLI and local runtime adapter | Implemented and published | `kitty` CLI on PyPI (`kitty-game-composer`) and the npm launcher; `gamecomposer/runtime.py` drives Kiri |
+| 3 — SDK and adapter contract | Implemented and published | `@kitty-game-composer/sdk` on npm; 0.3.0 registry helpers are in `sdk/`, not yet published |
+| 4 — desktop and browser control | Desktop implemented; web control not started | Electron app (macOS arm64 build on v0.2.1, Linux AppImage/.deb reproducible from `main`); no host service or web app yet |
+| 5 — interactive streaming | Not started | The player is loopback only; a phone controller pairs over the local network |
+| 6 — compatibility and distribution | In progress | Public [registry](https://github.com/EnzoVezzaro/game-composer-registry) with 15 consoles, 38 games, 14 controllers and 10 templates; [controller matrix](CONTROLLER-MATRIX.md) |
 
-"Implemented" means the code exists and `config` was executed against the NES and SNES examples; it does not mean an end-to-end session passed. See [acceptance.md](internal/acceptance.md).
+Evidence for each claim lives in the linked files; a capability with no record stays unsupported.
 
 ## Phase 0 — feasibility spike (open; first engineering gate)
 

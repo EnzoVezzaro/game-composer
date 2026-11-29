@@ -1,14 +1,14 @@
 # SNES: Kit’s Rooftop Run
 
-This example demonstrates a browser-local SNES session using the Kiri runtime, EmulatorJS 4.2.3, and the *Kit’s Rooftop Run* homebrew game. It requires no local ROM or emulator download: `gamecomposer.yml` declares HTTPS URLs and SHA-256 digests for both assets. `gamecompose up` fetches and verifies them before starting the session.
+This example demonstrates a browser-local SNES session using the Kiri runtime, EmulatorJS 4.2.3, and the *Kit’s Rooftop Run* homebrew game. It requires no local ROM or emulator download: `gamecomposer.yml` declares HTTPS URLs and SHA-256 digests for both assets. `kitty up` fetches and verifies them before starting the session.
 
 ## Run
 
 From the repository root:
 
 ```sh
-gamecompose --file examples/snes/gamecomposer.yml config
-gamecompose --file examples/snes/gamecomposer.yml up
+kitty --file examples/snes/gamecomposer.yml config
+kitty --file examples/snes/gamecomposer.yml up
 ```
 
 Open the returned player URL and press **Start Game** before playing. That click is required: a programmatic auto-start is not a trusted user gesture, so Chromium keeps the AudioContext suspended and the WebGL canvas stays black until the player clicks. The local server also implements `HEAD` for the mounted ROM because EmulatorJS probes the game URL with `HEAD` before downloading it.

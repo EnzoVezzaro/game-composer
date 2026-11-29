@@ -91,7 +91,7 @@
 <h2 id="summary-for-the-decision">Summary for the decision</h2>
 <ol type="1">
 <li><strong>I could not run a live Kiri Share test.</strong> <code>kiri share status</code> answers <code>Not signed in to Kiri Share (edge.runkiri.com). Run kiri share login.</code> A share needs a GitHub sign-in, so I stopped at that point, as the brief said. <code>share-smoke.sh</code> is ready, and it refuses to run until the owner has signed in and set <code>KIRI_PROBE_ALLOW_SHARE=1</code>.</li>
-<li><strong>This network blocks Kiri's control plane.</strong> The home router's Charter/CUJO filter answers <code>runkiri.com</code>, <code>docs.runkiri.com</code> and <code>edge.runkiri.com</code> with a redirect to <code>block.charter-prod.hosted.cujo.io</code>. It filters by hostname: <code>*.runkiri.cloud</code>, the share links themselves, sits on the same IP and works over HTTPS (HTTP/2, valid certificate). Until the domain is allowed in the router, <code>kiri share login</code>, <code>kiri update --check</code> and the tunnel's sign-in will fail from this house. The update check already fails: <code>io: received corrupt message of type InvalidContentType</code>.</li>
+<li><strong>This network blocks Kiri's control plane.</strong> The test network's router-level security filter answers <code>runkiri.com</code>, <code>docs.runkiri.com</code> and <code>edge.runkiri.com</code> with a redirect to the filter's block page. It filters by hostname: <code>*.runkiri.cloud</code>, the share links themselves, sits on the same IP and works over HTTPS (HTTP/2, valid certificate). Until the domain is allowed in the router, <code>kiri share login</code>, <code>kiri update --check</code> and the tunnel's sign-in will fail from that network. The update check already fails: <code>io: received corrupt message of type InvalidContentType</code>.</li>
 <li><strong>LAN exposure works today, with no Kiri account.</strong> A container published on <code>0.0.0.0</code> answered on the Mac's LAN address in 5 ms. Kitty publishes every player on <code>127.0.0.1</code> only (<code>gamecomposer/runtime.py:602</code>). That choice is correct and should stay.</li>
 <li><strong><code>kiri usb</code> can't help with gamepads on this Mac.</strong> <code>kiri usb list</code> returns <code>No USB devices.</code> The two gamepads paired here, an Xbox Wireless Controller and a Stadia Controller, are Bluetooth. Kitty's input path also doesn't need passthrough: the browser Gamepad API in the host player already reads them.</li>
 <li><strong>The current video stream can't go over a tunnel.</strong> The NES player sends raw 256×240 RGBA frames at 60.1 fps over its WebSocket (<code>templates/02-nes-local-homebrew/image/emulator-host.mjs:64</code>). That is about <strong>14.8 MB/s (≈118 Mbit/s)</strong> before audio. Kiri Share has a monthly data cap and a per-plan speed limit (strings in the app: "{size} left this month", "{rate} limit", "Your plan allows {limit} tunnels at once"). Remote play needs encoded media (WebRTC), which Kitty would have to build. Kiri only carries the bytes.</li>
@@ -304,9 +304,9 @@ This probe does not sign in. Run it after the owner runs &#39;kiri share login&#
 </table>
 <h3 id="22-network-reachability-edge-reachabilitysh">2.2 Network reachability (<code>edge-reachability.sh</code>)</h3>
 <pre><code>=== runkiri.com          https: failed (curl exit 35)
-FILTERED by the local network: Location: https://block.charter-prod.hosted.cujo.io/warn.html?url=http://runkiri.com/
+FILTERED by the local network: Location: https://&lt;router-block-page&gt;/warn.html?url=http://runkiri.com/
 === edge.runkiri.com     https: failed (curl exit 35)
-FILTERED by the local network: Location: https://block.charter-prod.hosted.cujo.io/warn.html?url=http://edge.runkiri.com/
+FILTERED by the local network: Location: https://&lt;router-block-page&gt;/warn.html?url=http://edge.runkiri.com/
 === docs.runkiri.com     https: failed (curl exit 35)
 FILTERED by the local network: ...
 === runkiri.cloud        https: code=200 http=2 verify=0 connect=0.128s tls=0.234s total=0.339s
@@ -454,7 +454,7 @@ bluetooth gamepad: Xbox Wireless Controller:</code></pre>
 <p><strong>Build first: (a) the remote phone controller over Kiri Share.</strong> It's the smallest change on top of code that already works and is tested (the LAN controller), with no media work and no TURN. It's the base for (c) phase 1, and it tests the unknown that everything later depends on: WebSocket through Share.</p>
 <p>Next steps, in order:</p>
 <ol type="1">
-<li><strong>Owner:</strong> allow <code>runkiri.com</code> (and its subdomains) in the router's Charter/CUJO security settings. Then run <code>kiri share login</code> once. This needs the owner's GitHub account, so it's the owner's decision.</li>
+<li><strong>Owner:</strong> allow <code>runkiri.com</code> (and its subdomains) in any router or DNS security filter on the network. Then run <code>kiri share login</code> once. This needs the owner's GitHub account, so it's the owner's decision.</li>
 <li><strong>Owner or a worker with approval:</strong> run <code>KIRI_PROBE_ALLOW_SHARE=1 scripts/kiri-probe/share-smoke.sh</code>. It records the real URL format, the headers the app sees (Host, <code>X-Forwarded-Proto</code>), <strong>WebSocket support</strong> and WS RTT, then tears everything down. <strong>Gate: if WebSocket fails, stop. Feature (a) needs a different transport, and the plan changes.</strong></li>
 <li>Write the acceptance test first: a phone on cellular (not the LAN) scans the QR, presses START, and the frame changes; then the link returns 404 within 5 s of Stop; <code>/rom</code> is never reachable.</li>
 <li>Implement the five changes in 3a behind a "Play from anywhere" toggle that is off by default, plus guardrails 1–8.</li>

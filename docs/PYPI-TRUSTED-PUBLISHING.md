@@ -1,13 +1,15 @@
 # Publishing the CLI to PyPI with Trusted Publishing
 
-The Python CLI is `kitty-game-composer` 0.2.0 (the `kitty` command). Publishing uses
+The Python CLI is `kitty-game-composer` (the `kitty` command; 0.2.1 is on PyPI). Publishing uses
 PyPI Trusted Publishing (OpenID Connect) from GitHub Actions, so no API token,
 password or 2FA code is stored in the repository or typed into a terminal.
 
 ## One-time setup on PyPI
 
-On https://pypi.org/manage/account/publishing/ add a **pending publisher**
-(the project does not exist on PyPI yet, so a pending publisher will create it):
+This is already done for `kitty-game-composer`; it is kept here for forks and for
+re-creating the publisher. On https://pypi.org/manage/account/publishing/ add a
+**pending publisher** (or, for an existing project, a trusted publisher on its
+Publishing page):
 
 | Field | Value |
 | --- | --- |
@@ -17,8 +19,8 @@ On https://pypi.org/manage/account/publishing/ add a **pending publisher**
 | Workflow name | `publish-pypi.yml` |
 | Environment name | `pypi` |
 
-The repository is private; Trusted Publishing works with private repositories
-because the OIDC token is issued by GitHub Actions for the matching workflow.
+Trusted Publishing works for public and private repositories alike, because the
+OIDC token is issued by GitHub Actions for the matching workflow.
 
 ## One-time setup on GitHub
 
@@ -30,7 +32,7 @@ Optionally add a required reviewer there. No secrets are needed.
 
 Push `.github/workflows/publish-pypi.yml` to the default branch first: PyPI
 validates that the workflow file exists on the default branch at publish time.
-Then publish GitHub release `v0.2.0` (or use the manual `workflow_dispatch`
+Then publish a GitHub release such as `v0.2.1` (or use the manual `workflow_dispatch`
 trigger). The workflow builds the sdist and wheel, runs `twine check --strict`,
 and publishes with `pypa/gh-action-pypi-publish` using the OIDC identity.
 

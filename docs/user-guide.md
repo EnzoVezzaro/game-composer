@@ -124,6 +124,10 @@ All service fields below are required unless marked optional. Unknown fields are
 kitty [--file MANIFEST] [--no-open] config [SERVICE ...]
 kitty [--file MANIFEST] [--no-open] up [SERVICE ...]
 kitty [--file MANIFEST] ps|status|logs|stop|down [SERVICE ...]
+kitty [--new | -i ID] up|ps|logs|stop|down ...
+kitty ls [--json]
+kitty registry ls|search|show|refresh|platforms [--json]
+kitty --version
 ```
 
 Run from the directory containing `gamecomposer.yml`, or pass `--file PATH` (short form `-f`). Service names are manifest keys; when you select one, its `depends_on` ancestors are included automatically.
@@ -171,6 +175,30 @@ kitty down
 ```
 
 `stop` halts selected services in reverse dependency order but keeps the containers. It refuses to stop a service while an active dependent remains, so prerequisite ordering cannot be broken. `down` additionally removes the managed containers. Both preserve the declared saves and user-data directories for a later `up`. Containers are labelled `gamecomposer.managed=true` with the project id, service, and config fingerprint so commands only touch their own manifest's services.
+
+### Instances — `--new`, `-i`, `ls`
+
+```sh
+kitty --new up           # start another independent copy of the same manifest; prints its id
+kitty -i 2 logs nes      # act on instance 2 (default: 1)
+kitty -i 2 down
+kitty ls                 # every Kiri-managed instance on this host
+kitty ls --json          # the same, as JSON records
+```
+
+Each instance has its own containers, save and user-data folders, and host port. The record format is in [instances.md](instances.md).
+
+### `registry` — browse the public catalog
+
+```sh
+kitty registry ls --platform gba          # --kind template|console|game|controller, --json
+kitty registry search tennis
+kitty registry show 8bit-table-tennis
+kitty registry platforms
+kitty registry refresh                    # fetch the pinned index again
+```
+
+The CLI reads the [game-composer-registry](https://github.com/EnzoVezzaro/game-composer-registry) index from a pinned commit and checks its SHA-256. Offline, it shows the cached copy. See [REGISTRY.md](REGISTRY.md).
 
 ### Exit codes
 

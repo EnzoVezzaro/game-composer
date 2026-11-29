@@ -13,8 +13,9 @@
 - [ ] `pytest -q tests --ignore=tests/url-source/test_url_source.py --ignore=tests/url-swarm`
 - [ ] `npm --prefix sdk test`
 - [ ] `npm --prefix desktop run check && npm --prefix desktop test`
+- [ ] `npm --prefix cli-npm test`
 - [ ] `git diff --check`
-- [ ] Real `gamecompose up` on Kiri (host: ___), or "not run"
+- [ ] Real `kitty up` on Kiri (host: ___), or "not run"
 
 ## Screenshots
 

@@ -5,7 +5,7 @@ Ten complete, runnable `gamecomposer.yml` templates. A single manifest is the wh
 Run any one with:
 
 ```sh
-gamecompose --file templates/<template>/gamecomposer.yml up
+kitty --file templates/<template>/gamecomposer.yml up
 ```
 
 | # | Template | Showcases |

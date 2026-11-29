@@ -10,15 +10,13 @@ Every asset is pinned by URL and SHA-256, and the player listens on `127.0.0.1` 
 
 ## Install
 
-> **Not published on PyPI yet** — `kitty-game-composer` returns 404 today. Until it is published, install from source using the steps in [Get Kitty](https://github.com/EnzoVezzaro/game-composer/blob/main/docs/INSTALL.md).
-
 ```sh
 pipx install kitty-game-composer
 ```
 
 Plain `pip install kitty-game-composer` inside a virtual environment works too. You need Python 3.10 or newer. To launch games you also need the Kiri CLI running and on `PATH` as `kiri`; validating a manifest does not.
 
-There is also a thin npm launcher, `@kitty-game-composer/cli`, that finds this package and runs it. It is not published on npm yet either, and it does not install Python for you.
+There is also a thin npm launcher, [`@kitty-game-composer/cli`](https://www.npmjs.com/package/@kitty-game-composer/cli), that finds this package and runs it (`npx @kitty-game-composer/cli --help`). It does not install Python for you.
 
 ## Use
 

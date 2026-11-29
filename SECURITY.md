@@ -7,7 +7,7 @@
 | 0.2.x | Yes |
 | < 0.2 | No |
 
-The npm package [`@kitty-game-composer/sdk`](https://www.npmjs.com/package/@kitty-game-composer/sdk) follows the same policy.
+The PyPI package [`kitty-game-composer`](https://pypi.org/project/kitty-game-composer/) and the npm packages [`@kitty-game-composer/cli`](https://www.npmjs.com/package/@kitty-game-composer/cli) and [`@kitty-game-composer/sdk`](https://www.npmjs.com/package/@kitty-game-composer/sdk) follow the same policy.
 
 ## Reporting a vulnerability
 
@@ -26,6 +26,6 @@ You should get an acknowledgement within 7 days. Once a fix is ready, the adviso
 
 ## Scope
 
-In scope: the Python core and CLI (`gamecomposer/`), the desktop app (`desktop/`), the SDK (`sdk/`), the guest images and player pages in `examples/`, and the manifest schema. Registry entries and their player pages are covered by the [registry repo's policy](https://github.com/EnzoVezzaro/game-composer-registry).
+In scope: the Python core and CLI (`gamecomposer/`), the desktop app (`desktop/`), the SDK (`sdk/`), the npm launcher (`cli-npm/`), the guest images and player pages in `examples/`, and the manifest schema. Registry entries and their player pages are covered by the [registry repo's policy](https://github.com/EnzoVezzaro/game-composer-registry).
 
 Out of scope: vulnerabilities in Kiri itself, in upstream emulators, or in third-party games. Report those to their own projects; we will still want to hear about them if Kitty makes them easier to reach.

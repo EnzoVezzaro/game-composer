@@ -41,6 +41,8 @@ Run the suite for every area you touched. CI runs them on `ubuntu-latest` ([.git
 
 `tests/url-source/` and `tests/url-swarm/` are standalone scripts that exit at import time, which is why pytest skips them.
 
+The folders under `tests/e2e-*`, `tests/controller-matrix/` and `tests/virtual-controller/` also hold manual end-to-end drivers that launch real Kiri sandboxes, Electron or a browser. CI does not run them. They load Playwright from `PLAYWRIGHT_MODULE` (default: the `playwright` package) and Electron from `desktop/node_modules`.
+
 UI changes: attach before/after screenshots at desktop width, and check both light and dark themes. Colour contrast is measured, not eyeballed; see [docs/CONTRAST-AUDIT.md](docs/CONTRAST-AUDIT.md).
 
 Runtime changes: say whether you ran a real `kitty up` on Kiri, on which host, and what you observed. If you did not, say so. "Not run" is a fine answer; a guess is not.
@@ -59,7 +61,7 @@ python3 -m venv /tmp/kitty-try && /tmp/kitty-try/bin/pip install dist/*.whl
 /tmp/kitty-try/bin/kitty --version
 ```
 
-The wheel holds only `gamecomposer/` and its JSON schema. Tests, docs, `desktop/` and `registry-staging/` stay out.
+The wheel holds only `gamecomposer/` and its JSON schema. Tests, docs and `desktop/` stay out.
 
 **npm, `@kitty-game-composer/cli`** (a launcher in [cli-npm/](cli-npm)). It has no build step and no dependencies.
 

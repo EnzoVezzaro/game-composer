@@ -9,7 +9,7 @@ Create wizard. NES and SNES templates/library/local flows are unchanged.
 | --- | --- | --- | --- | --- |
 | gopher64 v1.2.4 (Linux aarch64) | `https://github.com/gopher64/gopher64/releases/download/v1.2.4/gopher64-linux-aarch64` | `738390197d834093246d1055b578399c7935a873b855edf5a4a442c57012144b` | 55,385,392 | GPL-3.0 (GitHub repo license: `gpl-3.0`) |
 | gopher64 v1.2.4 (Linux x86_64) | `https://github.com/gopher64/gopher64/releases/download/v1.2.4/gopher64-linux-x86_64` | `d8d342936d5178ec9eccf7e9d793ae11b8fae57c9b98481d65cc3542901d9ab3` | 60,960,792 | GPL-3.0 |
-| Tortimer r1 (N64 homebrew by celerizer) | `https://github.com/celerizer/Tortimer/releases/download/r1/Tortimer.z64` | `fee3ad2e7e3bed2e60f2722c5cb828e8831a800a8a09013dff548f17651ae241` | 229,376 | MIT (`registry-staging/licenses/tortimer-MIT.txt`) |
+| Tortimer r1 (N64 homebrew by celerizer) | `https://github.com/celerizer/Tortimer/releases/download/r1/Tortimer.z64` | `fee3ad2e7e3bed2e60f2722c5cb828e8831a800a8a09013dff548f17651ae241` | 229,376 | MIT ([upstream](https://github.com/celerizer/Tortimer)) |
 
 Digests were computed from the bytes actually downloaded from those URLs
 (Tortimer re-checked 2026-11-29: SHA-256 and size match). Item 193 booted

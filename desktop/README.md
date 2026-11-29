@@ -2,9 +2,9 @@
 
 # Kitty Desktop
 
-Electron app for opening a `gamecomposer.yml` project (one of the showcase templates or your own file) and managing its sandboxes through the Kitty SDK and the shared Python API.
+Electron app for creating and running `gamecomposer.yml` projects (a template, a registry console and game, or your own file) and managing their Kiri sandboxes through the Kitty SDK and the shared Python API.
 
-Release downloads and the other install channels are in [Get Kitty](../docs/INSTALL.md). The v0.2.0 desktop assets are coming with the tag; until then, run from source below.
+The macOS arm64 build is on the [v0.2.1 release](https://github.com/EnzoVezzaro/game-composer/releases/tag/v0.2.1); Linux AppImage and .deb packages build from [docs/LINUX-PACKAGING.md](../docs/LINUX-PACKAGING.md). All channels are in [Get Kitty](../docs/INSTALL.md). To work on the app, run it from source below.
 
 ## Development setup
 
@@ -21,8 +21,13 @@ The app finds its Python interpreter on its own, in this order: `GAMECOMPOSER_PY
 
 ## What it does
 
-- **Project:** pick one of the 10 templates listed in `templates/README.md`, or **Open file…** for any manifest. The manifest is validated by the Python API and parsed by the SDK.
-- **Sandboxes:** one row per service in the manifest, with status pill, CPU/RAM, port or URL, health and last action. Up / Stop / Logs / Down per row or for all rows, and a detail panel with the config and a log tail. Status is **Unknown** until a real `status` result arrives, and `up` shows **Starting** until a status check confirms. The player URL opens in the system browser (loopback only).
+- **Studio:** home base, with runtime and registry status, open projects and quick-start cards.
+- **Discover:** the registry's templates, consoles, games and controllers, each with its licence and size before anything downloads.
+- **Library:** your consoles, games and controllers, stored in a local SQLite catalog ([docs/CATALOG-DATABASE.md](../docs/CATALOG-DATABASE.md)). Games can be any file on your disk; Kitty hashes it locally and never uploads it.
+- **Create:** pick a console, game and controller, configure, then review the generated manifest before launch. **Open file…** loads any manifest; it is validated by the Python API and parsed by the SDK.
+- **Worlds:** one card per project. Up, Stop, Logs and Down follow each sandbox's live Kiri state. Status is **Unknown** until a real `status` result arrives, and destructive actions ask first.
+- **Settings:** the Python and Kiri values the app actually uses, theme and accent, language (EN/ES), and a live controller test.
+- **Player:** a native window on the guest's loopback player, with an overlay for pause, reset, save slots, volume, speed, keymap and an on-screen pad. A phone can pair as a controller by QR code on the same network.
 - Errors name the cause and the next step. For example, when Kiri is missing: "Install and start Kiri, make sure the kiri command is on PATH, then press Refresh status."
 
 ## Multiple sandbox instances
@@ -38,6 +43,6 @@ npm --prefix desktop test        # bridge, IPC handlers, interpreter discovery, 
 
 ## QA without touching containers
 
-`npx electron scripts/qa-launch.cjs` (from `desktop/`) runs the real app, but refuses `up`, `stop` and `down` with the runtime's own "Kiri CLI is required" message. `status` and `logs` still reach Kiri, read-only. `scripts/capture.cjs` drives that app and writes screenshots. See `docs/ux-review-164.md`.
+`npx electron scripts/qa-launch.cjs` (from `desktop/`) runs the real app, but refuses `up`, `stop` and `down` with the runtime's own "Kiri CLI is required" message. `status` and `logs` still reach Kiri, read-only. `scripts/capture.cjs` drives that app and writes screenshots. See [docs/ux-review-164.md](docs/ux-review-164.md).
 
 Brand assets live in `assets/brand/`.

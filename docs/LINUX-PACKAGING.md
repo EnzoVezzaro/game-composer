@@ -43,12 +43,12 @@ Packaged `repositoryRoot` needs no source patch: Electron resolves
 `__dirname` inside `app.asar/src` to `process.resourcesPath`, and the shared
 files above are placed in that directory as `extraResources`.
 
-Outputs are written to `.linux-build/out/` with the release asset names:
+Outputs are written to `.linux-build/out/` with the release asset names (the version comes from `desktop/package.json`, 0.2.1 today):
 
-- `Kitty-0.2.0-x86_64.AppImage`
-- `kitty_0.2.0_amd64.deb`
-- `Kitty-0.2.0-arm64.AppImage`
-- `kitty_0.2.0_arm64.deb`
+- `Kitty-0.2.1-x86_64.AppImage`
+- `kitty_0.2.1_amd64.deb`
+- `Kitty-0.2.1-arm64.AppImage`
+- `kitty_0.2.1_arm64.deb`
 
 `BUILD-INFO.*` in the same directory records `file(1)`, sizes and SHA-256 sums.
 
@@ -66,8 +66,8 @@ This is a packaging boundary, not a game-session pass.
 Usage:
 
 ```sh
-chmod +x Kitty-0.2.0-x86_64.AppImage && ./Kitty-0.2.0-x86_64.AppImage
-sudo apt install ./kitty_0.2.0_amd64.deb
+chmod +x Kitty-0.2.1-x86_64.AppImage && ./Kitty-0.2.1-x86_64.AppImage
+sudo apt install ./kitty_0.2.1_amd64.deb
 ```
 
 ## Launch verification
@@ -95,7 +95,7 @@ saves or playability; see `docs/PLATFORM-MATRIX.md` for those separate claims.
 
 ## Release boundary
 
-No upload is performed by any script here. The v0.2.0 tag currently has an
-empty asset list, so the README/docs/landing links point at assets that are not
-published yet. Attaching these four files to the GitHub release is an external
-write that needs a fresh owner approval.
+No upload is performed by any script here. The v0.2.1 release carries only the
+macOS arm64 `.dmg`; the four Linux files above are not attached to a release yet,
+so the README and install docs point Linux users at this page. Attaching them is
+a maintainer step.

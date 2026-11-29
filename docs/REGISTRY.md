@@ -86,9 +86,9 @@ When a registry release is tagged, a pull request here bumps the pin (see [Pinni
 To add or change a **game, console or controller**, open an issue or pull request at
 [EnzoVezzaro/game-composer-registry](https://github.com/EnzoVezzaro/game-composer-registry).
 Include the licence and a pinned HTTPS URL with SHA-256 for every asset, and only re-host a binary when its
-licence allows redistribution. New entries need a real Kiri session as evidence before they move out of the
-local [registry-staging/](../registry-staging) area; the format and the evidence bar are in
-[REGISTRY-EXPANSION.md](internal/REGISTRY-EXPANSION.md). App and CLI install channels are in [INSTALL.md](INSTALL.md).
+licence allows redistribution. New entries need a real Kiri session as evidence; the registry repo's
+`tools/validate.py` checks the format, pins and licences in its CI. The history of how the current catalog
+was staged and imported is in [REGISTRY-EXPANSION.md](internal/REGISTRY-EXPANSION.md). App and CLI install channels are in [INSTALL.md](INSTALL.md).
 
 
 ## Entry shapes the client understands
