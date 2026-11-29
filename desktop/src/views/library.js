@@ -31,11 +31,12 @@
   }
 
   // Empty state keeps the "library is empty" line and adds the tab's one next step.
-  // "Library is empty" only when every tab is empty; otherwise name this tab.
-  function emptyState(kind, t = k => k, items = {}) {
-    const anyItems = Object.keys(KINDS).some((key) => Array.isArray(items?.[key]) && items[key].length);
-    const lead = anyItems ? t(`library.emptyTab.${kind}`) : t('empty.library');
-    return `<section data-empty="${esc(kind)}"><p>${esc(lead)}</p><p>${esc(t(`library.empty.${kind}`))}</p>`
+  // When another tab already has entries, "your library is empty" would be
+  // false: say this tab is empty instead.
+  function emptyState(kind, t = k => k, items = null) {
+    const others = Object.keys(ADD_KEY).some((other) => other !== kind && ((items && items[other]) || []).length);
+    const title = others ? t(`empty.libraryKind.${kind}`) : t('empty.library');
+    return `<section data-empty="${esc(kind)}"><p>${esc(title)}</p><p>${esc(t(`library.empty.${kind}`))}</p>`
       + `<button type="button" class="primary" data-action="add" data-kind="${esc(kind)}">${esc(t(ADD_KEY[kind]))}</button></section>`;
   }
 

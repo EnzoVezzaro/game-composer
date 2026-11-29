@@ -118,6 +118,9 @@
   --terminal-line: #3a4050;
   --shadow: 0 2px 0 rgba(31, 36, 48, 0.03), 0 10px 26px rgba(31, 36, 48, 0.07);
   --status-color: var(--muted);
+  /* The logo's wordmark is cream on its own night ground: keep that ground
+     behind it on the light grade so KITTY / THE GAME COMPOSER stay legible. */
+  --logo-plate: #100b18;
 }
 
 /* Dark — derived from the same roles; lime stays the one filled action. */
@@ -149,6 +152,7 @@
   --terminal-line: #343a46;
   --shadow: 0 2px 0 rgba(0, 0, 0, 0.3), 0 10px 26px rgba(0, 0, 0, 0.38);
   --status-color: var(--muted);
+  --logo-plate: transparent;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -180,6 +184,7 @@
     --terminal-line: #343a46;
     --shadow: 0 2px 0 rgba(0, 0, 0, 0.3), 0 10px 26px rgba(0, 0, 0, 0.38);
     --status-color: var(--muted);
+    --logo-plate: transparent;
   }
 }
 

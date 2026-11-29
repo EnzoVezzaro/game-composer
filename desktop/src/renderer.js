@@ -343,10 +343,10 @@
     const checking = !state.runtime || state.runtime.checking;
     const count = state.projects.length;
     ui.projectStatus.textContent = busy
-      ? 'Opening and validating the manifest…'
-      : checking ? 'Checking the Python environment…'
-        : !ready ? 'Projects open once the Python setup above is fixed.'
-          : count === 1 ? `Open: ${state.projects[0].configPath}`
+      ? tr('home.opening', 'Opening and validating the manifest…')
+      : checking ? tr('home.checkingPython', 'Checking the Python environment…')
+        : !ready ? tr('home.needsPython', 'Projects open once the Python setup above is fixed.')
+          : count === 1 ? tr('home.openPath', `Open: ${state.projects[0].configPath}`, { path: state.projects[0].configPath })
             : count > 1 ? tr('home.projectsOpen', `${count} projects open. Open more to run them side by side.`, { count }) : '';
     renderError(state.projectError, ui.projectError, ui.projectErrorTitle, ui.projectErrorNext, ui.projectErrorDetail);
     renderTemplates();
@@ -505,8 +505,9 @@
       }
     }
     if (projects !== state.projects) {
-      setState({ projects, openedAt, notice: projects.length === 1 ? tr('home.reopenedOne', 'Reopened 1 project with sandboxes in Kiri.')
-        : tr('home.reopenedMany', `Reopened ${projects.length} projects with sandboxes in Kiri.`, { count: projects.length }) });
+      setState({ projects, openedAt, notice: projects.length === 1
+        ? tr('worlds.reopenedOne', 'Reopened 1 project with sandboxes in Kiri.')
+        : tr('worlds.reopened', `Reopened ${projects.length} projects with sandboxes in Kiri.`, { count: projects.length }) });
       await refresh({ quiet: true });
     }
   }
@@ -760,11 +761,9 @@
     preserveFocus(ui.summary, () => ui.summary.replaceChildren(...worlds.summary(counts, state.filter)));
   }
 
+  const statusText = (status) => tr(`status.${status === 'error' ? 'errorLabel' : status}`, model.STATUS_LABELS[status]);
   function pill(status, extra = '') {
-    return node('span', { className: 'pill', dataset: { status }, text: `${statusLabel(status)}${extra}` });
-  }
-  function statusLabel(status) {
-    return tr(`status.${status === 'error' ? 'errorLabel' : status}`, model.STATUS_LABELS[status]);
+    return node('span', { className: 'pill', dataset: { status }, text: `${statusText(status)}${extra}` });
   }
 
   // Counts shown beside the voxel stage are the same Kiri-derived counts as the
@@ -788,7 +787,7 @@
     const items = [['total', counts.total]];
     for (const status of model.STATUSES) items.push([status, counts[status]]);
     ui.stageCounts.replaceChildren(...items.flatMap(([key, value]) => [
-      node('dt', { text: key }),
+      node('dt', { text: key === 'total' ? tr('stage.total', 'total') : statusText(key).toLowerCase() }),
       node('dd', { dataset: { status: key === 'total' ? undefined : key }, text: String(value) }),
     ]));
   }
@@ -845,7 +844,7 @@
     const spec = row.spec;
     ui.detailTitle.textContent = `${spec.name} #${row.instance}`;
     ui.detailStatus.dataset.status = row.status;
-    ui.detailStatus.textContent = statusLabel(row.status);
+    ui.detailStatus.textContent = statusText(row.status);
     ui.detailSub.textContent = row.error ? `${row.error.title}. ${row.error.next}` : `${projectLabel(row.configPath)} · ${row.detail}`;
     if (ui.detailActions) {
       const controls = worlds.detailControls(row);
@@ -958,11 +957,13 @@
     renderConfirm();
     ui.retryAction.disabled = !state.actionError || (state.actionError.target ? model.isBusy(state.sandboxes, keysFor(state.actionError.target)) : false);
     const count = state.projects.length;
+    const instanceCount = state.sandboxes.groups.filter((group) => !group.placeholder).length;
     ui.sandboxesSub.textContent = !open
-      ? 'Open a project to see its sandboxes.'
+      ? tr('worlds.openFirst', 'Open a project to see its sandboxes.')
       : count === 1 ? `${state.projects[0].config?.name ?? 'Project'} · ${state.projects[0].configPath}`
-        : tr('worlds.projectsInstances', `${count} projects · ${plural(state.sandboxes.groups.filter((group) => !group.placeholder).length, 'instance')}`,
-          { count, instances: instances(state.sandboxes.groups.filter((group) => !group.placeholder).length) });
+        : instanceCount === 1
+          ? tr('worlds.projectsOneInstance', `${count} projects · 1 instance`, { count })
+          : tr('worlds.projectsInstances', `${count} projects · ${plural(instanceCount, 'instance')}`, { count, instances: instanceCount });
     ui.notice.textContent = state.notice;
     const error = state.actionError;
     renderError(error ? { ...error, title: `${capital(error.operation)}: ${error.title}` } : null,
@@ -988,8 +989,8 @@
     ui.navCount.hidden = total === 0;
     ui.navCount.textContent = String(total);
     const count = state.projects.length;
-    ui.projectName.textContent = count === 0 ? tr('crumb.noProject', 'No project open')
-      : count === 1 ? (state.projects[0].config?.name ?? 'Project') : tr('chip.projectsMany', `${count} projects`, { count });
+    ui.projectName.textContent = count === 0 ? tr('top.noProject', tr('crumb.noProject', 'No project open'))
+      : count === 1 ? (state.projects[0].config?.name ?? 'Project') : tr('top.projectsCount', `${count} projects`, { count });
     ui.projectName.dataset.hasProject = count === 0 ? 'false' : 'true';
   }
 

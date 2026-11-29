@@ -30,6 +30,16 @@ for s in light1280 dark1280 compact reduced es; do V6_SETS=$s npx electron scrip
 V6_SETS=error GC_QA_NO_VENV=1 npx electron scripts/capture.cjs docs/screenshots/redesign docs/screenshots/redesign/capture-v6-steps.cjs
 ```
 
+**Final pass recapture (2026-11-28, Opus 5.5 verification).** Every `v6-*` folder above was
+recaptured from this worktree after the final-pass fixes (rail logo on its own night ground in the
+light grade, Worlds stage lighting / darker pads / theme-ink selection plate / non-overlapping
+instance spacing, full-width Library cards, truthful Library empty title, Review label, Select
+template preview, Spanish Studio/Worlds status lines, full-width Discover no-results block). Live
+data at capture time: two restored projects, two running instances, 17 registry entries, Python
+3.12.9 from the worktree `.venv`, Kiri listing 13 records. New folder `v6-narrow/` (step module
+`capture-v6-narrow-steps.cjs`): Studio, Worlds, Discover, Library games and Settings at 900×760 and
+680×820 (bottom bar); the step fails if the page or workspace scrolls horizontally.
+
 Known differences from the reference: the cat is the `kitty_logo.png` tuxedo cat (owner
 decision), not the orange placeholder; covers are procedural pixel landscapes, not illustrated
 art; recent-project times are "opened in this session" (no history store exists); Studio shows

@@ -86,6 +86,7 @@ test('console filter options are readable: platforms first, then named consoles'
   const options = registry.consoleOptions(catalog, (id) => names[id] || id.toUpperCase(), t);
   assert.deepEqual(options.map((o) => o.value), ['nes', 'n64', 'gopher64-n64', 'jsnes-nes']);
   assert.deepEqual(options.map((o) => o.text), ['NES · any console', 'Nintendo 64 · any console', 'gopher64 (N64, aarch64)', 'JSNES (NES)']);
+});
 test('platform filter spans consoles, games, templates and controller mappings', () => {
   const all = [
     { kind: 'console', id: 'ejs-gba-mgba', name: 'GBA (mGBA)', platform: 'gba', core: 'gba', model: 'Game Boy Advance' },

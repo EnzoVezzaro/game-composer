@@ -205,3 +205,40 @@ test('real handle renders only when visible, stops on reduced motion, and dispos
   assert.ok(disposed.includes('box'));
   assert.ok(disposed.includes('plane'));
 });
+
+test('pads carry the darkened state colour so the core cube reads against pad and ground', () => {
+  assert.equal(voxel.padColor('#C2F04A'), '#78952E');
+  assert.equal(voxel.padColor('#FFFFFF', 0.5), '#808080');
+  assert.equal(voxel.padColor('not-a-colour'), '#7E8A8F');
+  const fake = fakeThree();
+  let scene = null;
+  fake.THREE.WebGLRenderer.prototype.render = function render(target) { scene = target; this.renders = (this.renders || 0) + 1; };
+  const handle = voxel.createVoxelScene({
+    THREE: fake.THREE, canvas: { getBoundingClientRect: () => ({}) }, requestFrame: null,
+    state: [{ key: 'p#1#nes', status: 'running' }],
+  });
+  const mesh = scene.children.find((child) => Array.isArray(child.colors));
+  const shape = voxel.voxelShape();
+  const colours = mesh.colors.slice(0, shape.length).map((color) => color.value);
+  shape.forEach((cube, index) => {
+    assert.equal(colours[index], cube.part === 'core' ? '#C2F04A' : '#78952E', `${cube.part} ${index}`);
+  });
+  handle.dispose();
+});
+
+test('the selection plate follows the theme ink, never the running lime', () => {
+  const fake = fakeThree();
+  let scene = null;
+  fake.THREE.WebGLRenderer.prototype.render = function render(target) { scene = target; };
+  const handle = voxel.createVoxelScene({
+    THREE: fake.THREE, canvas: { getBoundingClientRect: () => ({}) }, requestFrame: null,
+    state: [{ key: 'a', status: 'running' }], selectionColor: '#1F2430',
+  });
+  handle.setSelection('a');
+  const plate = scene.children.find((child) => child.geometry && child.geometry.kind === 'box' && !Array.isArray(child.colors));
+  assert.equal(plate.material.color, '#1F2430');
+  assert.notEqual(plate.material.color, voxel.stateVisual('running').color);
+  assert.doesNotThrow(() => handle.setSelectionColor('#f4f5ef'));
+  assert.equal(typeof voxel.createVoxelScene({ canvas: null }).setSelectionColor, 'function', 'static handle keeps the same surface');
+  handle.dispose();
+});
