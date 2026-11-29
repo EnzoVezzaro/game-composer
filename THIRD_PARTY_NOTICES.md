@@ -39,19 +39,14 @@ None of their bytes are in this repository.
 - Fonts: Host Grotesk, JetBrains Mono and Silkscreen, loaded from Google Fonts (SIL OFL 1.1).
 - App screenshots are captures of Kitty itself. Sources and SHA-256 are in
   [`landing/CREDITS.md`](landing/CREDITS.md).
-- `landing/assets/` holds the page runtime and demo material of the tasteskill design kit
-  (v2.5.1) that the site was built with. The icons, logos and stand-in photographs that came
-  with that kit carry per-file credits in these files:
-  - [`landing/assets/icons/demo/icons-credits.json`](landing/assets/icons/demo/icons-credits.json) and
-    [`landing/assets/ui/icons/icons-credits.json`](landing/assets/ui/icons/icons-credits.json):
-    CC0-1.0 (gilbarbara/logos, Simple Icons), ISC (Lucide) and MIT (vscode-icons) icons. Brand logos are
-    trademarks of their owners and are used only to identify them.
-  - [`landing/assets/photos/photos.json`](landing/assets/photos/photos.json),
-    [`landing/assets/layout/img/credits.json`](landing/assets/layout/img/credits.json),
-    [`landing/assets/scenes/_demo/credits.json`](landing/assets/scenes/_demo/credits.json) and
-    [`landing/assets/moments/_demo/credits.json`](landing/assets/moments/_demo/credits.json):
-    Unsplash License, CC0, Public Domain Mark and CC BY / CC BY-SA photographs, with author
-    and source per file.
+- `landing/assets/` vendors the page runtime (CSS and JS: `system.*`, `page.css`, `ui/`,
+  `motion/`, `moments/`, `backgrounds/`, `effects/fx.js`, `icons/icon.css`) of the tasteskill
+  design kit v2.5.1 ([github.com/Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill),
+  tag `v2.5.1`), MIT, © 2026 Leonxlnx. The licence text is
+  [`landing/assets/TASTESKILL-LICENSE`](landing/assets/TASTESKILL-LICENSE), copied from that tag.
+  The kit's demo photographs, icon sets and brand logos were removed; the site ships none of them.
+  Everything else in `landing/assets/` is Kitty's own: `brand/` (logo and icons) and
+  `screenshots/` (captures of the app).
 
 ## Development-only tools (not shipped)
 
