@@ -51,79 +51,7 @@
 <link rel="modulepreload" href="assets/moments/lib.js">
 <link rel="modulepreload" href="assets/moments/line-carries-colour/moment.js">
 
-<style>
-/* the owner's pixel-art mark, on its own dark tile */
-.brand-mark { display: block; border-radius: var(--r-md); background: #100b18; }
-
-/* The kit sizes every section to one or two screens (system.css). This page is
-   screenshot-led, so sections size to their content at every width instead and
-   keep the kit's --padt / --padb rhythm. A screen-tall minimum left 300-400px of
-   empty ground under short sections. */
-main > :is(section, .section), footer.closing {
-  --h: 0; --hm: 0;   /* the kit's tablet and phone minimums are calc(var(--h) * 100vh) */
-  height: auto;
-  min-height: 0;
-}
-main > :is(section, .section) > :is(.wrap, .container), footer.closing > .wrap {
-  height: auto;
-}
-.nav__logo img.nav__mark { height: 30px; width: auto; }
-
-/* real app screenshots: one framed picture, no drawn mock around it */
-.shot { margin: 0; min-width: 0; }
-.shot__frame { display: block; overflow: hidden; border: 1px solid color-mix(in oklab, var(--p-ink) 14%, transparent); border-radius: 14px; background: #fff; box-shadow: 0 1px 2px rgb(11 26 37 / 6%), 0 18px 48px -18px rgb(11 26 37 / 28%); }
-.shot__frame img { display: block; width: 100%; height: auto; }
-.shot--dark .shot__frame { background: #0f1218; }
-.shot figcaption { margin-top: var(--s-3); font-size: var(--t-small); color: var(--muted); max-width: 70ch; }
-.shot-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--card-gap); margin-top: var(--s-7); align-items: start; }
-@media (max-width: 1023px) { .shot-pair { grid-template-columns: minmax(0, 1fr); } }
-
-.hero { padding-top: clamp(40px, 7vw, 96px); }
-.hero__text { max-width: 46rem; }
-.hero__lead { font-size: var(--t-lead); margin-top: var(--s-5); max-width: 40rem; }
-.hero__proof { font-size: var(--t-small); color: var(--muted); margin-top: var(--s-4); }
-.hero .btn-row { margin-top: var(--s-6); }
-.hero .shot { margin-top: clamp(32px, 5vw, 64px); }
-
-.split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 64px); align-items: start; }
-.split--flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
-.split--flip > .split__text { order: 2; }
-.split__text > * + * { margin-top: var(--s-4); }
-@media (max-width: 1023px) { .split, .split--flip { grid-template-columns: minmax(0, 1fr); } .split--flip > .split__text { order: 0; } }
-
-.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--card-gap); margin-top: var(--s-6); list-style: none; padding: 0; }
-.steps li { padding-top: var(--s-4); border-top: 2px solid var(--p-ink); }
-.steps h3 { margin: var(--s-2) 0; font-size: var(--t-lead); }
-@media (max-width: 1023px) { .steps { grid-template-columns: minmax(0, 1fr); } }
-
-.facts { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s-3); }
-.facts li { padding-left: 1.4em; position: relative; }
-.facts li::before { content: ""; position: absolute; left: 0; top: .55em; width: .55em; height: .55em; background: var(--p-accent); outline: 1.5px solid var(--p-ink); }
-
-.code { margin: 0; padding: var(--s-5); border-radius: 12px; background: var(--p-inv-bg); color: var(--p-inv-ink); font: 400 14px/1.7 var(--font-mono); overflow-x: auto; }
-.code b { color: var(--p-accent); font-weight: 400; user-select: none; }
-
-/* the name stands, it is not cropped by its own line box */
-.close__word { line-height: 1.06; padding-top: 0.04em; font-size: clamp(64px, 13vw, 188px); }
-#contact .closing__links > .grid > div { grid-column: auto / span 3; }
-@media (min-width: 640px) and (max-width: 1023px) { #contact .closing__links > .grid > div { grid-column: auto / span 6; } }
-@media (max-width: 639px) {
-  #contact { --padt: 44px; --padb: 52px; }
-  #contact .close__word { display: none; }
-  #contact .closing__links > .grid > div { grid-column: auto / span 6; }
-  .code { font-size: 12.5px; padding: var(--s-4); }
-}
-
-/* the moment's cover begins where the ground changes, not at the section's box edge */
-#limits { border-top: clamp(8px, 1.2vw, 18px) solid var(--p-bg); }
-/* FAQ: heading on top, questions in two columns on wide screens (no empty left column) */
-@media (min-width: 1024px) {
-  #questions .faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(32px, 5vw, 80px); }
-  #questions .faq > .faq__item, #questions .faq > .faq__item:first-child { padding-block: var(--s-5); }
-}
-.keys { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s-2); font-size: var(--t-small); }
-.keys kbd { display: inline-block; min-width: 1.9em; padding: 1px 6px; margin-right: 4px; border: 1px solid color-mix(in oklab, var(--p-ink) 30%, transparent); border-bottom-width: 2px; border-radius: 6px; background: var(--p-surface); font: 500 12px/1.5 var(--font-mono); text-align: center; color: var(--p-ink); }
-</style>
+<link rel="stylesheet" href="assets/page.css">
 </head>
 <body>
 <!-- Screenshots: every picture under assets/screenshots/ is a capture of the real Kitty app.
@@ -132,7 +60,7 @@ main > :is(section, .section) > :is(.wrap, .container), footer.closing > .wrap {
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#main">Skip to content</a>
-    <a class="nav__logo" href="#top" aria-label="Kitty home"><img class="nav__mark" src="assets/brand/logo/kitty-head.png" alt="" width="40" height="30">Kitty</a>
+    <a class="nav__logo brand-badge" href="#top" aria-label="Kitty home"><img class="brand-badge__face" src="assets/brand/logo/kitty-face.png" alt="" width="256" height="192"><img class="brand-badge__word" src="assets/brand/logo/kitty-wordmark.png" alt="Kitty" width="480" height="117"></a>
     <nav class="nav__links" aria-label="Main">
       <div class="nav__item"><a class="nav__link" href="#discover">Discover</a></div>
       <div class="nav__item"><a class="nav__link" href="#create">Create</a></div>
@@ -152,22 +80,27 @@ main > :is(section, .section) > :is(.wrap, .container), footer.closing > .wrap {
 <main id="main">
   <section class="hero" id="top" data-enter aria-labelledby="hero-h">
     <div class="wrap">
-      <div class="hero__text">
-        <p class="t-label">Open-source desktop app</p>
-        <h1 id="hero-h">Retro games in a sandbox on your own machine</h1>
-        <p class="hero__lead">Kitty sets up a game from one <code>gamecomposer.yml</code> file that names the console, emulator, game, controls and save folders. Kiri runs it in a Linux sandbox on your computer, and you play in Kitty's own player window.</p>
-        <div class="btn-row">
-          <a class="btn btn--primary" href="https://github.com/EnzoVezzaro/game-composer">Get Kitty on GitHub<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-          <a class="btn btn--secondary" href="#discover">See the app</a>
+      <div class="hero__grid">
+        <div class="hero__text">
+          <h1 id="hero-h">Retro games in a sandbox on your own machine</h1>
+          <p class="hero__lead">Kitty is an open-source desktop app. It sets up a game from one <code>gamecomposer.yml</code> file that names the console, emulator, game, controls and save folders. Kiri runs it in a Linux sandbox on your computer, and you play in Kitty's own player window.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="https://github.com/EnzoVezzaro/game-composer">Get Kitty on GitHub<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+            <a class="btn btn--secondary" href="#discover">See the app</a>
+          </div>
+          <p class="hero__proof">MIT licensed. One player window for every console, with keyboard, gamepad and on-screen controls. Ships homebrew only: no commercial ROMs, BIOS or firmware.</p>
         </div>
-        <p class="hero__proof">MIT licensed. One player window for every console, with keyboard, gamepad and on-screen controls. Ships homebrew only: no commercial ROMs, BIOS or firmware.</p>
+        <div class="hero__stage">
+          <img class="hero__logo" src="assets/brand/logo/kitty-lockup-alpha.webp" width="800" height="642" fetchpriority="high"
+               alt="The Kitty logo: a pixel-art tuxedo cat in lime headphones leaning over a game console, above the word KITTY and the line The Game Composer.">
+        </div>
       </div>
-      <figure class="shot">
+      <figure class="shot hero__shot">
         <span class="shot__frame">
           <img src="assets/screenshots/studio-home-1600.webp"
                srcset="assets/screenshots/studio-home-800.webp 800w, assets/screenshots/studio-home-1600.webp 1600w"
                sizes="(min-width: 1360px) 1280px, calc(100vw - 32px)"
-               width="1600" height="731" fetchpriority="high"
+               width="1600" height="731"
                alt="Kitty's Studio home screen. A sidebar with the pixel-art Kitty cat logo lists Studio, Worlds, Discover, Library and Settings. The main area shows an Open file button, Runtime ready and Registry online status chips, and three quick-start cards: Create a sandbox, Discover a template and Open your worlds.">
         </span>
         <figcaption>Studio home: open a project, start from a template or jump to your running worlds.</figcaption>
@@ -194,9 +127,9 @@ main > :is(section, .section) > :is(.wrap, .container), footer.closing > .wrap {
           <figcaption>Discover: search and filter the catalog, then preview a template.</figcaption>
         </figure>
       </div>
-      <div class="split split--flip" style="margin-top: clamp(48px, 7vw, 96px)">
+      <div class="split split--flip split--next">
         <div class="split__text">
-          <h3 class="t-lead" style="font-weight:600">Your own library, kept on this computer</h3>
+          <h3 class="sub-h">Your own library, kept on this computer</h3>
           <p class="t-body">Add the consoles, games and controllers you use, edit them or remove them. Kitty stores the library in a local SQLite catalog, and a game you add keeps the cover you gave it.</p>
         </div>
         <figure class="shot">
@@ -213,7 +146,7 @@ main > :is(section, .section) > :is(.wrap, .container), footer.closing > .wrap {
     </div>
   </section>
 
-  <section class="section" id="create" aria-labelledby="create-h">
+  <section class="section band-tint" id="create" aria-labelledby="create-h">
     <div class="wrap">
       <div class="section-head"><h2 id="create-h">From a ROM to a running sandbox in three steps</h2></div>
       <ol class="steps">
@@ -221,7 +154,7 @@ main > :is(section, .section) > :is(.wrap, .container), footer.closing > .wrap {
         <li><span class="step-num">2</span><h3>Configure</h3><p>Name the sandbox and check its settings before anything is written.</p></li>
         <li><span class="step-num">3</span><h3>Review and launch</h3><p>Read the full manifest. Only Create writes the project and asks Kiri to start it. Back and Cancel leave nothing behind.</p></li>
       </ol>
-      <div class="shot-pair">
+      <div class="shot-pair shot-pair--stagger">
         <figure class="shot">
           <span class="shot__frame">
             <img src="assets/screenshots/create-select-1600.webp"
@@ -248,31 +181,29 @@ main > :is(section, .section) > :is(.wrap, .container), footer.closing > .wrap {
 
   <section class="section" id="worlds" aria-labelledby="worlds-h">
     <div class="wrap">
-      <div class="split">
-        <div class="split__text">
-          <h2 id="worlds-h">Every running game in one place</h2>
-          <p class="t-lead">Worlds reads live state from Kiri: what's running, starting, stopped or failing, each sandbox's local address and health, and the CPU and memory it declared.</p>
-          <ul class="facts">
-            <li>Open the player, read logs, restart, copy the address, invite a phone controller or stop from each row.</li>
-            <li>Start a second copy of the same game with New instance. Each copy gets its own containers, save folders and port.</li>
-            <li>Closing Kitty doesn't stop your sandboxes. They're back in the list the next time you open it.</li>
-          </ul>
-        </div>
-        <figure class="shot">
-          <span class="shot__frame">
-            <img src="assets/screenshots/worlds-1600.webp"
-                 srcset="assets/screenshots/worlds-800.webp 800w, assets/screenshots/worlds-1600.webp 1600w"
-                 sizes="(min-width: 1024px) 58vw, calc(100vw - 32px)"
-                 width="1600" height="971" loading="lazy" decoding="async"
-                 alt="Kitty's Worlds screen. A live voxel stage and counters show two sandboxes, both running. The gc174-acceptance project has an NES service running 8-Bit Table Tennis at 127.0.0.1 with 1 CPU and 256MiB, health responding, and Open player and Logs buttons. A second project, test, sits below it. The side panel shows the selected service, snes #1, with a live preview of Pocket Bugs, an Open player button, Logs and its local address.">
-          </span>
-          <figcaption>Worlds: two sandboxes running, with the selected one's live preview in the side panel.</figcaption>
-        </figure>
+      <div class="worlds-head">
+        <h2 id="worlds-h">Every running game in one place</h2>
+        <p class="t-lead">Worlds reads live state from Kiri: what's running, starting, stopped or failing, each sandbox's local address and health, and the CPU and memory it declared.</p>
       </div>
+      <figure class="shot">
+        <span class="shot__frame">
+          <img src="assets/screenshots/worlds-1600.webp"
+               srcset="assets/screenshots/worlds-800.webp 800w, assets/screenshots/worlds-1600.webp 1600w"
+               sizes="(min-width: 1360px) 1280px, calc(100vw - 32px)"
+               width="1600" height="971" loading="lazy" decoding="async"
+               alt="Kitty's Worlds screen. A live voxel stage and counters show two sandboxes, both running. The gc174-acceptance project has an NES service running 8-Bit Table Tennis at 127.0.0.1 with 1 CPU and 256MiB, health responding, and Open player and Logs buttons. A second project, test, sits below it. The side panel shows the selected service, snes #1, with a live preview of Pocket Bugs, an Open player button, Logs and its local address.">
+        </span>
+        <figcaption>Worlds: two sandboxes running, with the selected one's live preview in the side panel.</figcaption>
+      </figure>
+      <ul class="facts facts--row">
+        <li>Open the player, read logs, restart, copy the address, invite a phone controller or stop from each row.</li>
+        <li>Start a second copy of the same game with New instance. Each copy gets its own containers, save folders and port.</li>
+        <li>Closing Kitty doesn't stop your sandboxes. They're back in the list the next time you open it.</li>
+      </ul>
     </div>
   </section>
 
-  <section class="section" id="player" aria-labelledby="player-h">
+  <section class="section ground-inverse band-player" id="player" aria-labelledby="player-h">
     <div class="wrap">
       <div class="split">
         <div class="split__text">
@@ -285,8 +216,8 @@ main > :is(section, .section) > :is(.wrap, .container), footer.closing > .wrap {
             <li>An on-screen D-pad with A, B, X, Y, Select and Start for mouse or touch, and a line that shows whether a gamepad is connected.</li>
           </ul>
         </div>
-        <div class="split__text">
-          <h3 class="t-lead" style="font-weight:600">Keyboard</h3>
+        <div class="split__text player-aside">
+          <h3 class="sub-h">Keyboard</h3>
           <ul class="keys" aria-label="Player keyboard shortcuts">
             <li><kbd>H</kbd> or <kbd>F1</kbd> show or hide the controls</li>
             <li><kbd>P</kbd> pause or resume</li>
@@ -295,12 +226,12 @@ main > :is(section, .section) > :is(.wrap, .container), footer.closing > .wrap {
             <li><kbd>X</kbd> A &nbsp; <kbd>Z</kbd> B &nbsp; <kbd>Left Shift</kbd> Select</li>
             <li>SNES adds <kbd>Y</kbd> X &nbsp; <kbd>A</kbd> Y &nbsp; <kbd>W</kbd> L &nbsp; <kbd>Q</kbd> R</li>
           </ul>
-          <h3 class="t-lead" style="font-weight:600">Use your phone as the controller</h3>
+          <h3 class="sub-h">Use your phone as the controller</h3>
           <p class="t-body">Pick Phone controller and Kitty shows a QR code. Scan it with a phone on the same local network and you get a D-pad with A, B, Start and Select. No account, tunnel or cloud relay, and one guest at a time. It works with the streamed NES player today.</p>
         </div>
       </div>
       <div class="shot-pair">
-        <figure class="shot shot--dark">
+        <figure class="shot">
           <span class="shot__frame">
             <img src="assets/screenshots/player-overlay-shown-1600.webp"
                  srcset="assets/screenshots/player-overlay-shown-800.webp 800w, assets/screenshots/player-overlay-shown-1600.webp 1600w"
@@ -363,15 +294,22 @@ main > :is(section, .section) > :is(.wrap, .container), footer.closing > .wrap {
     <div class="wrap">
       <div class="split">
         <div class="split__text">
-          <h2 id="start-h">Run it from source</h2>
-          <p class="t-lead">There's no installer yet. You need Python 3.10 or newer, Node.js with npm, and the Kiri CLI installed and on your PATH.</p>
-          <p class="t-body">Run these from the repository root. The app finds a working Python on its own and tells you the exact install command if one is missing.</p>
+          <h2 id="start-h">Install the SDK from npm</h2>
+          <p class="t-lead">The Kitty SDK gives your own scripts and tools typed calls for manifests and sandbox lifecycle. It's being published as <code>@kitty-game-composer/sdk</code> and isn't on npm yet. Once it is, this is the whole install.</p>
+          <p class="t-body">The desktop app is separate. It needs Python 3.10 or newer, Node.js with npm, and the Kiri CLI on your PATH.</p>
         </div>
-        <pre class="code" aria-label="Commands to install and start the Kitty desktop app"><code><b>$ </b>python3 -m venv .venv
+        <div class="install">
+          <pre class="code code--npm" aria-label="Command to install the Kitty SDK from npm"><code><b>$ </b>npm i @kitty-game-composer/sdk</code></pre>
+          <details class="source-run">
+            <summary>Prefer running the desktop app from source?</summary>
+            <p>Run these from the repository root. The app finds a working Python on its own and tells you the exact install command if one is missing. The <a href="https://github.com/EnzoVezzaro/game-composer/tree/main/desktop#readme">desktop README</a> has the details.</p>
+            <pre class="code" aria-label="Commands to install and start the Kitty desktop app from source"><code><b>$ </b>python3 -m venv .venv
 <b>$ </b>.venv/bin/python -m pip install -e .
 <b>$ </b>npm --prefix sdk ci &amp;&amp; npm --prefix sdk run build
 <b>$ </b>npm --prefix desktop ci
 <b>$ </b>npm --prefix desktop start</code></pre>
+          </details>
+        </div>
       </div>
     </div>
   </section>
@@ -379,50 +317,35 @@ main > :is(section, .section) > :is(.wrap, .container), footer.closing > .wrap {
   <section class="section" id="questions" aria-labelledby="questions-h">
     <div class="wrap">
       <div class="section-head"><h2 id="questions-h">Questions</h2></div>
-        <div class="faq">
+      <div class="faq faq--cols">
           <div class="faq__item"><h3>Do I need Docker?</h3><p>No. Kitty calls the Kiri CLI directly. You don't install a Docker daemon, write a Compose file or manage images; Kiri builds and runs the containers.</p></div>
           <div class="faq__item"><h3>Can I use my own ROM?</h3><p>Yes. Pick a local ROM file in Create, or point a URL source at it. Manifests can pin each file by SHA-256, and Kitty refuses to launch when a pinned file doesn't match.</p></div>
-          <div class="faq__item"><h3>Which consoles work?</h3><p>The ten templates and the public registry cover NES and SNES, and the Create wizard can set up an N64 sandbox from URL sources. The app's catalog also lists a staging set that is not in the public registry yet: EmulatorJS consoles for NES, SNES, Game Boy, Game Boy Color, Game Boy Advance, Atari 2600, Master System, Neo Geo Pocket, WonderSwan and Virtual Boy, 40 open-licensed homebrew games and 11 controllers. Each of those passed a real sandbox session.</p></div>
+          <div class="faq__item"><h3>Which consoles work?</h3><p><strong>Public today:</strong> NES and SNES, through the ten templates and the registry. Create can also set up N64 from URL sources.</p><p><strong>In staging:</strong> EmulatorJS players for Game Boy, Game Boy Color, Game Boy Advance, Atari 2600, Master System, Neo Geo Pocket, WonderSwan and Virtual Boy, plus NES and SNES, with 40 homebrew games and 11 controllers. Each passed a real sandbox session but isn't in the public registry yet.</p></div>
           <div class="faq__item"><h3>Where do my saves go?</h3><p>Into the save folders the manifest declares inside your project. Removing a sandbox's containers keeps those folders.</p></div>
           <div class="faq__item"><h3>What does it cost?</h3><p>Kitty is open source under the MIT licence. Third-party code and games bundled with it keep their own licences.</p></div>
-        </div>
+      </div>
     </div>
   </section>
 </main>
 
-<footer class="footer closing footer--statement" id="contact" aria-labelledby="close-h">
+<footer class="footer site-foot ground-inverse" id="contact" aria-labelledby="close-h">
   <div class="wrap">
-    <div class="closing__cta close--word">
-      <div class="section-head--split">
-        <div><h2 id="close-h">Get Kitty</h2><p class="t-lead">The code, docs and issue tracker are on GitHub.</p></div>
+    <div class="site-foot__close">
+      <img class="site-foot__logo" src="assets/brand/logo/kitty-lockup-alpha.webp" width="800" height="642" loading="lazy"
+           alt="The Kitty logo: the pixel-art tuxedo cat in lime headphones over the word KITTY and the line The Game Composer.">
+      <div class="site-foot__cta">
+        <h2 id="close-h">Get Kitty</h2>
+        <p class="t-lead">The code, docs and issue tracker are on GitHub.</p>
         <a class="btn btn--primary" href="https://github.com/EnzoVezzaro/game-composer">Get Kitty on GitHub<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
-      <p class="close__word" aria-hidden="true">Kitty</p>
     </div>
-    <div class="closing__links">
-      <div class="grid">
-        <div class="span-3 stack-4">
-          <img class="brand-mark" src="assets/brand/kitty_logo.png" alt="Kitty, the game composer" width="72" height="72" loading="lazy">
-          <p class="t-label">Product</p>
-          <ul><li><a href="#discover">Discover</a></li><li><a href="#create">Create</a></li><li><a href="#worlds">Worlds</a></li><li><a href="#player">Player</a></li></ul>
-        </div>
-        <div class="span-3 stack-4">
-          <p class="t-label">Help</p>
-          <ul><li><a href="#start">Run from source</a></li><li><a href="#questions">FAQ</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer#readme">README</a></li></ul>
-        </div>
-        <div class="span-3 stack-4">
-          <p class="t-label">Support</p>
-          <ul><li><a href="https://ko-fi.com/enzojuniorvezzaro" rel="noopener">Ko-fi</a></li><li><a href="https://github.com/sponsors/EnzoVezzaro" rel="noopener">GitHub Sponsors</a></li></ul>
-        </div>
-        <div class="span-3 stack-4">
-          <p class="t-label">Source</p>
-          <ul><li><a href="https://github.com/EnzoVezzaro/game-composer">GitHub</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/releases">Releases</a></li></ul>
-        </div>
-      </div>
-      <div class="footer__legal">
-        <span>&copy; 2026 Kitty &nbsp; MIT licence</span>
-      </div>
-    </div>
+    <nav class="site-foot__links" aria-label="Footer">
+      <div><p class="site-foot__label">Product</p><ul><li><a href="#discover">Discover</a></li><li><a href="#create">Create</a></li><li><a href="#worlds">Worlds</a></li><li><a href="#player">Player</a></li></ul></div>
+      <div><p class="site-foot__label">Help</p><ul><li><a href="#start">Install</a></li><li><a href="#questions">FAQ</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer#readme">README</a></li></ul></div>
+      <div><p class="site-foot__label">Support</p><ul><li><a href="https://ko-fi.com/enzojuniorvezzaro" rel="noopener">Ko-fi</a></li><li><a href="https://github.com/sponsors/EnzoVezzaro" rel="noopener">GitHub Sponsors</a></li></ul></div>
+      <div><p class="site-foot__label">Source</p><ul><li><a href="https://github.com/EnzoVezzaro/game-composer">GitHub</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/releases">Releases</a></li></ul></div>
+    </nav>
+    <p class="site-foot__legal">&copy; 2026 Kitty. MIT licence.</p>
   </div>
 </footer>
 

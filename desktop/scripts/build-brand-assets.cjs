@@ -26,6 +26,9 @@ const crops = {
   'kitty-cat.png': ['700x385+190+215', 480], // cat on its console with gamepad and blocks: rail mark
   'kitty-head.png': ['380x290+335+222', 96], // head with headphones: top bar, small sizes
   'kitty-peek.png': ['400x320+330+222', 240], // head + paws on the console edge: tour card
+  'kitty-face.png': ['330x250+352+226', 256], // tight head, no gamepad or blocks: landing header badge
+  'kitty-wordmark.png': ['672x162+204+600', 480], // the KITTY lettering alone; cream letters, for dark grounds
+  'kitty-lockup-alpha.png': ['740x620+170+222', 800], // cat + KITTY + tagline without its tile, for dark grounds
 };
 for (const [name, [geometry, width]] of Object.entries(crops)) {
   magick(alpha, '-crop', geometry, '+repage', '-trim', '+repage', '-resize', `${width}x`, '-strip', path.join(OUT, name));

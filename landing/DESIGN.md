@@ -9,30 +9,45 @@ eyes over the wordmark `KITTY / THE GAME COMPOSER`.
 - Local copy: `landing/assets/brand/kitty_logo.png` — byte-identical to the committed
   original (SHA-256 `c41c2778df11b85e1a3bda0b9b48e1cc72c7cc0baee975ef8dfa9dd0ec4d01f2`).
   The original file was not edited.
-- Used in the footer link column at 72 x 72, with `alt="Kitty, the game composer"`. The
-  hero's text column stays text-first; the logo also shows inside the real app screenshots.
-- Dark treatment: the PNG already carries its own near-black tile (`#100b18`). The
-  `.brand-mark` rule sets a matching background and a soft radius so the mark sits on
-  the page's dark ground without a light halo. No invert, tint or substitute mark.
+- Crops: `desktop/scripts/build-brand-assets.cjs` cuts every landing brand image from that
+  PNG; nothing is redrawn. The landing uses three of them:
+  - Header: `logo/kitty-face.png` (tight cat head) and `logo/kitty-wordmark.png` (the logo's
+    own KITTY lettering) inside one navy badge (`.brand-badge`, #0b1a25), 40px and 22px tall.
+  - Hero and footer: `logo/kitty-lockup-alpha.webp`, the cat, KITTY and THE GAME COMPOSER
+    without the logo's tile, on the navy stage (hero) and the navy footer.
+- The cut-outs lose the dark plate behind the cream KITTY letters, so they only go on dark
+  grounds. Never place them on cream.
 
-The header mark is `assets/brand/logo/kitty-head.png` (a crop of the same logo, from
-`desktop/assets/brand/logo/`) next to the live text wordmark "Kitty". The favicon and touch
-icon are the desktop app icons `png/icon-16.png`, `icon-32.png` and `icon-256.png`. The older
-orange cat-and-crate SVGs (`mark-*.svg`, `lockup-*.svg`, `app-icon.svg`, tray icons) were
-removed from the landing on 2026-11-29 and must not come back. See `assets/brand/README.md`.
+The favicon and touch icon are the desktop app icons `png/icon-16.png`, `icon-32.png` and
+`icon-256.png`. No orange cat, fox or other mark; see `assets/brand/README.md`.
+
+## Palette
+
+One palette with the app and the logo: cream ground (#f5f7f0), one cream-lime tint band
+(#edf1e1, Create), navy (#0b1a25) for every dark surface (hero stage, Player band, Know the
+limits, code blocks, footer, header badge), lime (#d1f760) for actions, bullets and selection.
 
 ## Section sizing
 
 The kit sizes each section to one or two screens. This page is screenshot-led, so
-`index.html` overrides that: every section sizes to its content at every width and keeps
-the kit's `--padt` / `--padb` padding, which gives the same rhythm between sections.
+`assets/page.css` overrides that: every section sizes to its content, and `--padt` and
+`--padb` are one value (64-92px) top and bottom at every width.
+
+## Composition
+
+Hero: words left, logo stage right, Studio screenshot full width below (stage first under
+1024px). Discover: split, then flipped split. Create: tint band, three steps, staggered
+screenshot pair. Worlds: heading row, one wide screenshot, facts in three columns. Player:
+navy band with a keyboard panel and the two player shots. Settings: flipped split. Limits:
+navy rows with the moment. Install: npm command, source steps folded in a details element.
+FAQ: two CSS columns so no answer is stretched. Footer: lockup, ask, four link columns.
 
 ## Page design
 
 - Kind: software; manifest-driven game sandbox desktop app. Main action: Get Kitty.
-- Deal: hero collage, green-black-bone palette, Host Grotesk + JetBrains Mono,
-  nav-centre, footer-statement, close-word, surface-pairs, arrow buttons; one dealt
-  moment (`line-carries-colour`) in Evidence; sage lit ground in the hero only.
+- Deal: Silkscreen display + Host Grotesk + JetBrains Mono, nav-centre, arrow buttons; one
+  dealt moment (`line-carries-colour`) on Know the limits. The footer is the page's own navy
+  footer (`.site-foot`), not the kit's statement footer.
 - Copy: `COPY.md`, technical-dry with proof, scoped claims and stated limits.
 
 ## Gate
