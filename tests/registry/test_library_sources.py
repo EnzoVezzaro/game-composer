@@ -229,3 +229,10 @@ def test_url_template_with_local_files_lists_what_is_missing(sandboxes, net):
 def test_template_folder_without_manifest_is_rejected(sandboxes, tmp_path):
     with pytest.raises(SandboxError, match="has no gamecomposer.yml"):
         template_sources.plan(sandboxes, {"path": str(tmp_path)})
+
+
+def test_url_items_keep_the_url_file_name(lib, registry, net):
+    core = add_source(lib, registry, "console", url=CORE_URL, sha256=sha(net.files[CORE_URL]), base_id="jsnes-nes")
+    game = add_source(lib, registry, "game", url=GAME_URL, sha256=sha(net.files[GAME_URL]), console_id="jsnes-nes")
+    assert core["fileName"] == "jsnes.min.js" and Path(core["storedPath"]).name == "jsnes.min.js"
+    assert game["fileName"] == "tennis.nes"

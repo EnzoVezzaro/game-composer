@@ -275,14 +275,12 @@ class Library:
             return existing
         filename = Path(unquote(parsed.path)).name or ("game.bin" if kind == "game" else "emulator.bin")
         filename = safe_file_name(filename)
-        with tempfile.NamedTemporaryFile(dir=self.store if self.store.is_dir() else None,
-                                         prefix=".url-", delete=False) as temp:
-            temp.write(data)
-            temporary = Path(temp.name)
-        try:
+        # Stage under the URL's own file name: the store keeps the source name
+        # (and extension), not the temporary one.
+        with tempfile.TemporaryDirectory(prefix=".url-") as staging:
+            temporary = Path(staging) / filename
+            temporary.write_bytes(data)
             stored, digest, stored_size = self._store_copy(temporary, limit)
-        finally:
-            temporary.unlink(missing_ok=True)
         if console_id and registry is not None:
             platform = self.console_entry(console_id, registry)["platform"]
         item_id = f"url-{digest[:12]}"

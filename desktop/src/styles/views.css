@@ -294,6 +294,7 @@ input.switch:focus-visible { outline: 2px solid var(--focus); outline-offset: 2p
 .segmented .segment[aria-checked="true"], .segmented .segment[aria-selected="true"] { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-strong); }
 .segmented .segment:focus-visible { outline: 2px solid var(--line-strong); outline-offset: 2px; }
 .source-input { display: grid; }
+.source-input > .segmented { justify-self: start; }
 .source-input .file-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .source-input .file-row input { flex: 1 1 220px; min-width: 0; }
 .source-fields[hidden] { display: none; }

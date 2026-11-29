@@ -1,0 +1,30 @@
+== sources-local-world
+13:      build: ./image
+20:      source:
+21:        path: ./assets/my-jsnes.js
+22:        sha256: 574f7181c68a3e26fd60744a09e9a7b671d1bc5a6a19f191d7362f10cd76578e
+30:      source:
+31:        path: ./assets/url-r4ocv7fj
+32:        sha256: 05122457672f95fcf2ee518c3f37e506617725c2d031100b1b1c8b7785068ea3
+41:      profile:
+42:        path: ./controller/desk-pad.json
+43:        sha256: 88a01ec43a5f07a4f5d7b7ebabb1841dd7c48bc0f87180e800a53510471706f8
+nes: running http://127.0.0.1:63089/
+== sources-url-world
+13:      build: ./image
+20:      source:
+21:        url: https://unpkg.com/jsnes@2.1.0/dist/jsnes.min.js
+22:        sha256: 84946f0dae4bcf3b2dfebe84ad3bfeb1dbcb413bd9b1a69e1f45910a95fd7b41
+31:      source:
+32:        path: ./assets/url-r4ocv7fj
+33:        sha256: 05122457672f95fcf2ee518c3f37e506617725c2d031100b1b1c8b7785068ea3
+42:      profile:
+43:        url: https://127.0.0.1:8443/web-pad.json
+44:        sha256: 1d203ec4c1b92f01d753edafb2cafb80feef9c3950e257e7e9dcf5e48c5fab59
+1d203ec4c1b92f01d753edafb2cafb80feef9c3950e257e7e9dcf5e48c5fab59
+84946f0dae4bcf3b2dfebe84ad3bfeb1dbcb413bd9b1a69e1f45910a95fd7b41
+nes: running http://127.0.0.1:63175/
+63089 player 200
+63175 player 200
+nes: removed; saves and user data preserved
+nes: removed; saves and user data preserved
