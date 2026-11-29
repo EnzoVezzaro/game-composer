@@ -344,8 +344,13 @@ function onUpgrade(req, socket) {
 // ---- HTTP -----------------------------------------------------------------
 const playerHtml = readFileSync(join(here, "player.html"));
 const license = readFileSync(join(here, "JSNES-LICENSE"));
+// The phone-controller hook is a separate script so player.html needs only one
+// added tag. Its fixed bytes are hashed into the same strict CSP as the inline
+// player code; the hook never sees the ROM or emulator state.
+const controllerScript = readFileSync(join(here, "vc-player.js"));
 const inlineScript = /<script>([\s\S]*?)<\/script>/.exec(playerHtml.toString("utf8"))?.[1] ?? "";
 const scriptHash = createHash("sha256").update(inlineScript).digest("base64");
+const controllerScriptHash = createHash("sha256").update(controllerScript).digest("base64");
 
 function send(res, status, type, body, extra = {}) {
   res.writeHead(status, {
@@ -365,10 +370,11 @@ function onRequest(req, res) {
   }
   if (path === "/") {
     const host = LOOPBACK_HOSTS.has((req.headers.host ?? "").replace(/:\d+$/, "")) ? req.headers.host : "127.0.0.1";
-    const csp = `default-src 'none'; script-src 'sha256-${scriptHash}'; style-src 'unsafe-inline'; `
+    const csp = `default-src 'none'; script-src 'sha256-${scriptHash}' 'sha256-${controllerScriptHash}'; style-src 'unsafe-inline'; `
       + `connect-src 'self' ws://${host}; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`;
     return send(res, 200, "text/html; charset=utf-8", playerHtml, { "Content-Security-Policy": csp });
   }
+  if (path === "/vc-player.js") return send(res, 200, "text/javascript; charset=utf-8", controllerScript);
   if (path === "/license") return send(res, 200, "text/plain; charset=utf-8", license);
   return send(res, 404, "text/plain", Buffer.from("not found"));
 }

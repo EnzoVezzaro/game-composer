@@ -676,6 +676,19 @@
     const vars = { who: `${row.service} #${row.instance} in ${projectLabel(row.configPath)}`, count: 1 };
     if (action === 'open') { if (row.url) desktop.openSandboxUrl(row.url); return; }
     if (action === 'copy-url') { if (row.url) copyText(row.url, `${row.key}|copy`); return; }
+    if (action === 'phone') {
+      if (!row.url) return;
+      (async () => {
+        try {
+          const session = await desktop.startPhoneController(row.url);
+          await desktop.openSandboxUrl(session.qrUrl);
+          setState({ notice: `Phone controller ready at ${session.lanIp}:${session.port}. Scan the QR code in the browser that just opened.` });
+        } catch (error) {
+          setState({ notice: `Phone controller failed: ${error?.message || String(error)}` });
+        }
+      })();
+      return;
+    }
     if (action === 'refresh') { refresh(); return; }
     if (action === 'restart') { askConfirm('restart', vars, () => restart(row)); return; }
     if (acts.needsConfirm(action)) { askConfirm(action, vars, () => runAction(action, rowTarget(row))); return; }

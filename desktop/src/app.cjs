@@ -136,7 +136,7 @@ function boot(overrides = {}) {
     handlers?.abortAll();
     if (process.platform !== 'darwin') app.quit();
   });
-  app.on('before-quit', () => { tray?.stop(); tray = null; });
+  app.on('before-quit', () => { tray?.stop(); tray = null; handlers?.controllerStop?.(); });
 }
 
 module.exports = { boot, repositoryRoot };

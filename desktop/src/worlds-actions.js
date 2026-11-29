@@ -24,7 +24,7 @@
     if (status === 'running') {
       return Object.freeze({
         primary: row.url ? 'open' : 'logs',
-        secondary: freeze([row.url ? 'logs' : null, 'restart', row.url ? 'copy-url' : null]),
+        secondary: freeze([row.url ? 'logs' : null, 'restart', row.url ? 'copy-url' : null, row.url ? 'phone' : null]),
         danger: freeze(['stop', 'down']),
       });
     }
@@ -100,6 +100,7 @@
     logs: ['worlds.actLogs', 'Logs'],
     restart: ['worlds.actRestart', 'Restart'],
     'copy-url': ['worlds.actCopyUrl', 'Copy address'],
+    phone: ['worlds.actPhone', 'Phone controller'],
     refresh: ['worlds.refresh', 'Refresh status'],
     stop: ['worlds.actStop', 'Stop'],
     down: ['worlds.actDown', 'Remove containers'],

@@ -39,6 +39,7 @@ contextBridge.exposeInMainWorld('gameComposerDesktop', Object.freeze({
   closeProject: (configPath) => ipcRenderer.invoke('project:close', String(configPath)),
   probeSandbox: (url) => ipcRenderer.invoke('sandbox:probe', String(url)),
   openSandboxUrl: (url) => ipcRenderer.invoke('sandbox:openUrl', String(url)),
+  startPhoneController: (url) => ipcRenderer.invoke('controller:start', { url: String(url) }),
   onTrayNavigate: (callback) => {
     if (typeof callback !== 'function') return () => {};
     const listener = (_event, request) => callback(request);

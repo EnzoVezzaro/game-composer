@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#12151d"><title>Phone controller · Game Composer</title>
+<meta http-equiv="Content-Security-Policy" content="__CSP__">
+<style>body{background:#12151d;color:#f4f6fb;font:16px system-ui,-apple-system,sans-serif;margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}h1{font-size:1.2rem;margin:0;letter-spacing:.04em}#qr{background:#fff;padding:14px;border-radius:16px;line-height:0;max-width:min(78vw,360px)}#qr svg{width:100%;height:auto}a{color:#93c5fd}code{display:block;max-width:34rem;overflow-wrap:anywhere;background:#202a3f;border-radius:8px;padding:8px;font-size:.78rem}button{background:#3b82f6;border:0;border-radius:10px;color:#fff;font:inherit;padding:10px 16px;cursor:pointer}p{color:#9aa6bf;max-width:34rem;font-size:.9rem;margin:0}</style></head><body>
+<h1>Scan with your phone</h1>
+<div id="qr">__QR_SVG__</div>
+<p>The code opens a local virtual controller. Your phone and this computer must be on the same Wi‑Fi / LAN. No account, download, tunnel or public address is involved.</p>
+<code>__JOIN_URL__</code>
+<button id="copy" type="button">Copy link</button>
+<p id="note" aria-live="polite"></p>
+<script>
+(() => {
+  const note = document.querySelector('#note');
+  document.querySelector('#copy').addEventListener('click', async () => {
+    const url = document.querySelector('code').textContent;
+    try { await navigator.clipboard.writeText(url); note.textContent = 'Copied'; }
+    catch (_) { note.textContent = 'Select the link above and copy it manually.'; }
+  });
+})();
+</script></body></html>
