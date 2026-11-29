@@ -96,6 +96,10 @@
       {
         "from": "../LICENSE",
         "to": "repo/LICENSE"
+      },
+      {
+        "from": "../THIRD_PARTY_NOTICES.md",
+        "to": "repo/THIRD_PARTY_NOTICES.md"
       }
     ],
     "mac": {

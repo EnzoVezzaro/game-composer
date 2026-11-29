@@ -1,5 +1,6 @@
 const assert = require('node:assert/strict');
 const path = require('node:path');
+const fs = require('node:fs');
 const test = require('node:test');
 const { resolveRepositoryRoot } = require('../src/bundle-paths.cjs');
 
@@ -28,4 +29,13 @@ test('electron-builder config bundles every repository path the app reads', () =
     assert.ok(extra.includes(needed), `${needed} is bundled`);
   }
   assert.ok(!pkg.build.files.some((pattern) => /^test|docs/.test(pattern)), 'tests and docs are not packaged');
+});
+
+test('electron-builder config ships the licence and third-party notices', () => {
+  const pkg = require('../package.json');
+  const extra = pkg.build.extraResources.map((entry) => entry.to);
+  for (const needed of ['repo/LICENSE', 'repo/THIRD_PARTY_NOTICES.md']) assert.ok(extra.includes(needed), `${needed} is bundled`);
+  for (const entry of pkg.build.extraResources) {
+    assert.ok(fs.existsSync(path.resolve(__dirname, '..', entry.from)), `${entry.from} exists`);
+  }
 });
