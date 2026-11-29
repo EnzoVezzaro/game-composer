@@ -139,7 +139,7 @@ function createDesktopHandlers({
   function checkRuntime(force = false) {
     if (force || !pythonPromise) {
       const override = storedSettings().runtime?.pythonPath || '';
-      pythonPromise = Promise.resolve(pythonLocator({ repositoryRoot, ...(override ? { override } : {}) })).catch((error) => {
+      pythonPromise = Promise.resolve(pythonLocator({ repositoryRoot, ...(appInfo?.packaged ? { packaged: true } : {}), ...(override ? { override } : {}) })).catch((error) => {
         pythonPromise = null;
         throw error;
       });

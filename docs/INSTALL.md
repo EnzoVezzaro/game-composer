@@ -8,13 +8,11 @@ The v0.2.0 builds are distributed as GitHub release assets:
 
 | Platform | Download | Status |
 | --- | --- | --- |
-| macOS, Apple Silicon | [Kitty-0.2.0-arm64.dmg](https://github.com/EnzoVezzaro/game-composer/releases/download/v0.2.0/Kitty-0.2.0-arm64.dmg) | coming with v0.2.0 assets |
+| macOS, Apple Silicon | [Kitty-0.2.0-arm64.dmg](https://github.com/EnzoVezzaro/game-composer/releases/download/v0.2.0/Kitty-0.2.0-arm64.dmg) | available on v0.2.0 |
 | Linux, x86_64 | [Kitty-0.2.0-x86_64.AppImage](https://github.com/EnzoVezzaro/game-composer/releases/download/v0.2.0/Kitty-0.2.0-x86_64.AppImage) | coming with v0.2.0 assets |
 | Linux, amd64 | [kitty_0.2.0_amd64.deb](https://github.com/EnzoVezzaro/game-composer/releases/download/v0.2.0/kitty_0.2.0_amd64.deb) | coming with v0.2.0 assets |
 
-<!-- TODO (CEO): the v0.2.0 assets are not uploaded yet — `gh release view v0.2.0 -R EnzoVezzaro/game-composer --json assets` returned {"assets":[]} on 2026-11-29. When they land, flip the three statuses above from "coming with v0.2.0 assets" to live downloads and remove this line. -->
-
-Until the assets land, run the desktop app from source below.
+The macOS arm64 build is attached to v0.2.0 and was verified to install and launch. The Linux builds are not attached yet; until they land, run the desktop app from source below.
 
 ## CLI — `kitty`
 

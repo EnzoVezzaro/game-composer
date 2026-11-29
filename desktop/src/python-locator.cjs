@@ -1,7 +1,13 @@
 // Finds a Python interpreter that can run the Game Composer package.
 // Order: GAMECOMPOSER_PYTHON, the repository .venv, then python3 / python on PATH.
-// Each candidate is probed; the first one with every required module wins.
+// A packaged app (Kitty.app) has no repository .venv: it tries the Kitty
+// Python environment (~/.kitty/python) instead, and after PATH the Homebrew
+// locations, because an app opened from Finder gets a minimal PATH.
+// Each candidate is probed; the first Python 3.10+ with every required module wins.
+// The gamecomposer module itself always comes from repositoryRoot on PYTHONPATH
+// (the bundled source in a packaged app), so only PyYAML and jsonschema must be installed.
 const fs = require('node:fs');
+const os = require('node:os');
 const path = require('node:path');
 const { execFile } = require('node:child_process');
 
@@ -21,22 +27,42 @@ const PROBE_SCRIPT = [
 ].join('\n');
 
 const PACKAGE_NAMES = Object.freeze({ yaml: 'PyYAML', jsonschema: 'jsonschema', gamecomposer: 'game-composer' });
+// Same pins as pyproject.toml [project].dependencies.
+const RUNTIME_REQUIREMENTS = Object.freeze(['PyYAML>=6,<7', 'jsonschema>=4.18,<5']);
+const MIN_VERSION = Object.freeze([3, 10]);
+const HOMEBREW_PYTHONS = Object.freeze(['/opt/homebrew/bin/python3', '/usr/local/bin/python3']);
 
-function venvPython(repositoryRoot, platform) {
-  return platform === 'win32'
-    ? path.join(repositoryRoot, '.venv', 'Scripts', 'python.exe')
-    : path.join(repositoryRoot, '.venv', 'bin', 'python');
+function kittyEnvironment(home = os.homedir()) {
+  return path.join(home, '.kitty', 'python');
 }
 
-function candidateList({ repositoryRoot, env = process.env, platform = process.platform, override = '' }) {
+function envPython(directory, platform) {
+  return platform === 'win32' ? path.join(directory, 'Scripts', 'python.exe') : path.join(directory, 'bin', 'python');
+}
+
+function supportedVersion(version) {
+  const [major, minor] = String(version || '').split('.').map(Number);
+  if (!Number.isInteger(major) || !Number.isInteger(minor)) return false;
+  return major > MIN_VERSION[0] || (major === MIN_VERSION[0] && minor >= MIN_VERSION[1]);
+}
+
+function venvPython(repositoryRoot, platform) {
+  return envPython(path.join(repositoryRoot, '.venv'), platform);
+}
+
+function candidateList({ repositoryRoot, env = process.env, platform = process.platform, override = '', packaged = false, home = os.homedir() }) {
   const list = [];
   // A Settings override is tried first; when it cannot run the package the
   // usual order still applies, so a bad path never strands the app.
   if (override) list.push({ executable: override, source: 'Settings override', mustExist: true });
   if (env.GAMECOMPOSER_PYTHON) list.push({ executable: env.GAMECOMPOSER_PYTHON, source: 'GAMECOMPOSER_PYTHON' });
-  list.push({ executable: venvPython(repositoryRoot, platform), source: 'repository .venv', mustExist: true });
+  if (packaged) list.push({ executable: envPython(kittyEnvironment(home), platform), source: 'Kitty Python environment', mustExist: true });
+  else list.push({ executable: venvPython(repositoryRoot, platform), source: 'repository .venv', mustExist: true });
   if (platform !== 'win32') list.push({ executable: 'python3', source: 'PATH' });
   list.push({ executable: 'python', source: 'PATH' });
+  if (packaged && platform === 'darwin') {
+    for (const executable of HOMEBREW_PYTHONS) list.push({ executable, source: 'Homebrew', mustExist: true });
+  }
   return list;
 }
 
@@ -61,7 +87,19 @@ function defaultProbe(executable, { repositoryRoot, env }) {
   });
 }
 
-function installCommand({ repositoryRoot, hasUv }) {
+function installCommand({ repositoryRoot, hasUv, packaged = false, home = os.homedir(), platform = process.platform, basePython = 'python3' }) {
+  if (packaged) {
+    // The app bundle is read-only to pip; install the two dependencies into ~/.kitty/python.
+    // basePython is a detected 3.10+ interpreter when there is one: under Finder's PATH
+    // a bare python3 is the macOS 3.9 stub.
+    const target = kittyEnvironment(home);
+    const python = envPython(target, platform);
+    const requirements = RUNTIME_REQUIREMENTS.map((spec) => `"${spec}"`).join(' ');
+    const base = basePython === 'python3' ? basePython : `"${basePython}"`;
+    return hasUv
+      ? `uv venv --python ">=3.10" "${target}" && uv pip install --python "${python}" ${requirements}`
+      : `${base} -m venv "${target}" && "${python}" -m pip install ${requirements}`;
+  }
   const cd = `cd "${repositoryRoot}"`;
   return hasUv
     ? `${cd} && uv venv && uv pip install -e .`
@@ -92,28 +130,39 @@ async function locatePython({
   exists = fs.existsSync,
   uvAvailable = () => hasCommand(platform === 'win32' ? 'uv.exe' : 'uv', env),
   override = '',
+  packaged = false,
+  home = os.homedir(),
 } = {}) {
   if (!repositoryRoot) throw new TypeError('repositoryRoot is required.');
-  const command = installCommand({ repositoryRoot, hasUv: uvAvailable() });
+  const hasUv = uvAvailable();
+  const command = installCommand({ repositoryRoot, hasUv, packaged, home, platform });
   let firstIncomplete = null;
-  for (const candidate of candidateList({ repositoryRoot, env, platform, override })) {
+  const seen = new Set();
+  for (const candidate of candidateList({ repositoryRoot, env, platform, override, packaged, home })) {
+    if (seen.has(candidate.executable)) continue;
+    seen.add(candidate.executable);
     if (candidate.mustExist && !exists(candidate.executable)) continue;
     const result = await probe(candidate.executable, { repositoryRoot, env });
     if (!result.ok) continue;
+    // macOS ships /usr/bin/python3 3.9, which cannot import the package: skip it.
+    if (!supportedVersion(result.version)) continue;
     if (result.missing.length === 0) {
       return Object.freeze({ ok: true, executable: candidate.executable, source: candidate.source, version: result.version });
     }
     firstIncomplete ??= { ...candidate, ...result };
   }
   if (firstIncomplete) {
+    const fixCommand = packaged
+      ? installCommand({ repositoryRoot, hasUv, packaged, home, platform, basePython: firstIncomplete.executable })
+      : command;
     return Object.freeze({
       ok: false,
       reason: 'missing-deps',
       executable: firstIncomplete.executable,
       source: firstIncomplete.source,
       missing: Object.freeze([...firstIncomplete.missing]),
-      command,
-      message: missingDepsMessage({ executable: firstIncomplete.executable, missing: firstIncomplete.missing, command }),
+      command: fixCommand,
+      message: missingDepsMessage({ executable: firstIncomplete.executable, missing: firstIncomplete.missing, command: fixCommand }),
     });
   }
   return Object.freeze({
@@ -124,4 +173,7 @@ async function locatePython({
   });
 }
 
-module.exports = { locatePython, candidateList, installCommand, missingDepsMessage, REQUIRED_MODULES, PROBE_SCRIPT };
+module.exports = {
+  locatePython, candidateList, installCommand, missingDepsMessage, supportedVersion, kittyEnvironment,
+  REQUIRED_MODULES, RUNTIME_REQUIREMENTS, PROBE_SCRIPT,
+};

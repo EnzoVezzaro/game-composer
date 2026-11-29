@@ -8,13 +8,179 @@
   "scripts": {
     "start": "electron .",
     "check": "for f in src/*.cjs src/*.js scripts/*.cjs; do node --check \"$f\" || exit 1; done",
-    "test": "node --test test/*.test.cjs"
+    "test": "node --test test/*.test.cjs",
+    "dist:mac": "npm --prefix ../sdk run build && electron-builder --mac dmg --arm64 --publish never",
+    "dist:linux": "npm --prefix ../sdk run build && electron-builder --linux AppImage deb --x64 --arm64 --publish never"
   },
   "devDependencies": {
     "axe-core": "4.10.3",
-    "electron": "^38.0.0"
+    "electron": "^38.0.0",
+    "electron-builder": "26.18.1"
   },
   "dependencies": {
     "three": "0.158.0"
-  }
+  },
+  "productName": "Kitty",
+  "desktopName": "kitty.desktop",
+  "author": "EnzoVezzaro",
+  "build": {
+    "appId": "dev.kitty.gamecomposer",
+    "productName": "Kitty",
+    "copyright": "Copyright © 2026 Enzo Vezzaro. MIT License.",
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets/brand"
+    },
+    "files": [
+      "package.json",
+      "src/**/*",
+      "assets/**/*",
+      "!**/node_modules/three/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "../gamecomposer",
+        "to": "repo/gamecomposer",
+        "filter": [
+          "**/*.py",
+          "**/*.json",
+          "!**/__pycache__/**"
+        ]
+      },
+      {
+        "from": "../templates",
+        "to": "repo/templates",
+        "filter": [
+          "**/*",
+          "!**/.gamecomposer/**",
+          "!**/.DS_Store"
+        ]
+      },
+      {
+        "from": "../specs/game-compose.schema.json",
+        "to": "repo/specs/game-compose.schema.json"
+      },
+      {
+        "from": "../sdk/dist",
+        "to": "repo/sdk/dist",
+        "filter": [
+          "**/*.js"
+        ]
+      },
+      {
+        "from": "../sdk/package.json",
+        "to": "repo/sdk/package.json"
+      },
+      {
+        "from": "../sdk/node_modules/yaml",
+        "to": "repo/sdk/node_modules/yaml"
+      },
+      {
+        "from": "virtual-controller",
+        "to": "repo/desktop/virtual-controller",
+        "filter": [
+          "**/*.cjs",
+          "**/*.html",
+          "**/*.css",
+          "**/*.js"
+        ]
+      },
+      {
+        "from": "../registry-staging",
+        "to": "repo/registry-staging",
+        "filter": [
+          "**/*",
+          "!**/.DS_Store"
+        ]
+      },
+      {
+        "from": "../examples/n64/image",
+        "to": "repo/examples/n64/image"
+      },
+      {
+        "from": "../tests/catalog_seed/assets",
+        "to": "repo/tests/catalog_seed/assets"
+      },
+      {
+        "from": "../LICENSE",
+        "to": "repo/LICENSE"
+      }
+    ],
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ],
+      "icon": "assets/brand/app-icon.icns",
+      "category": "public.app-category.developer-tools",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "notarize": false
+    },
+    "dmg": {
+      "artifactName": "Kitty-${version}-${arch}.dmg",
+      "title": "Kitty ${version}",
+      "icon": "assets/brand/app-icon.icns",
+      "backgroundColor": "#f3eee6",
+      "window": {
+        "width": 540,
+        "height": 360
+      },
+      "contents": [
+        {
+          "x": 150,
+          "y": 180,
+          "type": "file"
+        },
+        {
+          "x": 390,
+          "y": 180,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ]
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        },
+        {
+          "target": "deb",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "icon": "assets/brand/png/icon-512.png",
+      "category": "Game",
+      "executableName": "kitty",
+      "synopsis": "Kitty game composer: declare and launch Kiri-backed game sandboxes",
+      "description": "Desktop studio for Game Composer. Needs Python 3.10+ (PyYAML, jsonschema) and the Kiri CLI.",
+      "maintainer": "EnzoVezzaro (https://github.com/EnzoVezzaro/game-composer)",
+      "vendor": "EnzoVezzaro",
+      "syncDesktopName": true
+    },
+    "appImage": {
+      "artifactName": "Kitty-${version}-${arch}.AppImage"
+    },
+    "deb": {
+      "artifactName": "kitty_${version}_${arch}.deb",
+      "packageName": "kitty-game-composer",
+      "depends": [
+        "python3 (>= 3.10)"
+      ]
+    }
+  },
+  "homepage": "https://github.com/EnzoVezzaro/game-composer"
 }

@@ -10,8 +10,9 @@ const { createPlayerWindowOpener } = require('./player-window.cjs');
 const { PRODUCT_NAME } = require('./product.js');
 const { createWindowOpenHandler, openAllowed, REPO_URLS } = require('./sponsor-links.cjs');
 const { createPreviewStore } = require('./sandbox-preview.cjs');
+const { resolveRepositoryRoot } = require('./bundle-paths.cjs');
 
-const repositoryRoot = path.resolve(__dirname, '../..');
+const repositoryRoot = resolveRepositoryRoot({ isPackaged: app.isPackaged, resourcesPath: process.resourcesPath, sourceDirectory: __dirname });
 const ICON_PATH = path.join(__dirname, '..', 'assets', 'brand', 'png', 'icon-512.png');
 
 function boot(overrides = {}) {

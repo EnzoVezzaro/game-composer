@@ -10,7 +10,7 @@
 - SNES: Kit's Rooftop Run, MIT licensed code and CC0 game assets; 8-Bit Table Tennis from mike42. No commercial ROMs, BIOS or firmware bundled.
 - Users can load any game file from their own computer; the registry lists only games whose licence allows redistribution.
 - Limits to admit: no native remote streaming, no public game catalog, no cross-host scheduling; player links bind to loopback. Playability, gamepad behaviour, audio and saves are not claimed.
-- Install channels: desktop releases (arm64 dmg, x86_64 AppImage, amd64 deb — coming with v0.2.0 assets), Python CLI `kitty` via pipx, npm launcher, SDK on npm (published), and the registry in its own repo. CLI packages are not published yet.
+- Install channels: desktop releases (arm64 dmg available on v0.2.0; x86_64 AppImage and amd64 deb still coming), Python CLI `kitty` via pipx, npm launcher, SDK on npm (published), and the registry in its own repo. CLI packages are not published yet.
 - Main action: Get Kitty, to the `#start` install section on the page and the guide at https://github.com/EnzoVezzaro/game-composer/blob/main/docs/INSTALL.md. Docs link: ../README.md.
 - Own material: the owner's kitty_logo.png and its crops in desktop/assets/brand; real app screenshots listed in landing/CREDITS.md.
 
@@ -94,7 +94,7 @@ Get Kitty
 
 The desktop app ships as release assets, the kitty CLI as a Python package and a small npm launcher, and the SDK on npm. Everything is MIT licensed.
 
-Desktop: Kitty-0.2.0-arm64.dmg (macOS arm64), Kitty-0.2.0-x86_64.AppImage and kitty_0.2.0_amd64.deb (Linux) — coming with v0.2.0 assets.
+Desktop: Kitty-0.2.0-arm64.dmg (macOS arm64) is available on v0.2.0; Kitty-0.2.0-x86_64.AppImage and kitty_0.2.0_amd64.deb (Linux) are still coming.
 
 CLI: pipx install kitty-game-composer and npx @kitty-game-composer/cli --help. Neither package is published yet (404 today).
 

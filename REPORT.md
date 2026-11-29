@@ -1,3 +1,5 @@
+# Integrated worker reports (CEO, 2026-11-29)
+
 # Item 212 — registry wiring (hy4 handoff)
 
 Worktree: `gc-registry-hy4`, branch `ceo/gc-registry-hy4`, based on local `main` = `a710b81`.
@@ -98,3 +100,120 @@ i.e. the cached index was reused as designed. No regressions were found; no fixe
 
 Nothing outstanding. The registry repo work was already done and pushed by the other worker; this repo is
 pinned to it, all suites are green, and the change is committed locally with no push.
+
+---
+
+# Item 211 — Kitty macOS release build report
+
+Date: 2026-11-29
+Worktree: `/Users/mac/orca/workspaces/game-composer/gc-dmg-hy4`
+Branch: `ceo/gc-dmg-hy4` (local commit only — nothing pushed)
+Base: `main` at `a710b81` (integrated `main`; `origin/main` left at `66baed2`)
+
+## Build
+
+Built from this worktree with:
+
+```sh
+npm --prefix desktop run dist:mac
+# = npm --prefix ../sdk run build && electron-builder --mac dmg --arm64 --publish never
+```
+
+electron-builder 26.18.1, Electron 38.8.6, macOS 26.6.2 (arm64).
+
+- Artifact: `desktop/dist/Kitty-0.2.0-arm64.dmg`
+- Size: 121,035,047 bytes (115 MiB)
+- SHA-256: `c15f3c326d007952b236f339e9b0f671d3fcb23da826a17c11c27d458eb67faa`
+- `hdiutil imageinfo`: `UDZO` read-only compressed image, GUID partition scheme
+- `codesign -dv --verbose=4 desktop/dist/mac-arm64/Kitty.app`: ad-hoc signature,
+  identifier `dev.kitty.gamecomposer`, thin arm64 Mach-O
+- Bundled `Contents/Resources/repo/` contains `gamecomposer/`, `templates/`,
+  `specs/game-compose.schema.json`, `sdk/dist/`, `sdk/node_modules/yaml/`,
+  `desktop/virtual-controller/`, `registry-staging/`, `examples/`,
+  `tests/catalog_seed/assets/` and `LICENSE` — every path the app reads at runtime.
+
+## Salvaged WIP
+
+From `/Users/mac/orca/workspaces/game-composer/gc-dmg` (not copied wholesale):
+
+- `desktop/src/bundle-paths.cjs` + `desktop/test/bundle-paths.test.cjs` — resolve the
+  repository root from `process.resourcesPath/repo` when packaged, from the checkout
+  otherwise; the test also guards the electron-builder `extraResources` list. Its
+  expected specs path was corrected to the actual bundled
+  `repo/specs/game-compose.schema.json`.
+- `desktop/src/python-locator.cjs` + its test — packaged-aware candidate order
+  (`~/.kitty/python`, PATH, Homebrew), Python 3.10+ gate, dependency-only install
+  command that never writes into the read-only bundle.
+- Two one-line changes in `desktop/src/app.cjs` / `desktop/src/main.cjs` wiring the
+  above into boot and `runtime:check`.
+- `desktop/package.json` build config, `productName: Kitty`, and `dist:mac`.
+- The ~4,200-line WIP `package-lock.json` diff was **not** adopted; the lock file was
+  regenerated with `npm --prefix desktop install` against the reviewed `package.json`.
+
+## Install and launch verification
+
+1. `python3 -m venv "$HOME/.kitty/python"` and installed `PyYAML>=6,<7` and
+   `jsonschema>=4.18,<5` there (PyYAML 6.0.4, jsonschema 4.26.0). This is the runtime
+   the packaged locator expects; the bundle itself stays read-only.
+2. `hdiutil attach desktop/dist/Kitty-0.2.0-arm64.dmg -nobrowse -mountpoint ...`
+   returned `/dev/disk5` and exposed `Kitty.app` plus an `Applications` symlink.
+3. `cp -R <mount>/Kitty.app /Applications/Kitty.app` (no pre-existing install was
+   overwritten), `xattr -dr com.apple.quarantine`, then
+   `codesign -v /Applications/Kitty.app` — clean.
+4. `open -n -a /Applications/Kitty.app --args --user-data-dir=<isolated profile>` —
+   exit 0; `pgrep -fl` showed the main process (PID 51691) and its GPU, network and
+   renderer helpers running from `/Applications/Kitty.app`.
+5. Made that window frontmost with `osascript` and captured the screen with
+   `screencapture -x`:
+   `desktop/docs/screenshots/dmg/studio-home-ready-arm64.png`
+   (2880x1800 PNG, SHA-256 `1b28bf28271b02248677c7f5fe21684ed411a3416ef5d8a5fc6b4479c997fd26`).
+   It shows the Studio home with **Runtime ready**, **Python 3.14.7 · Kitty Python
+   environment**, **Kiri: ready · 20 in listing** and **Registry online** — i.e. the
+   installed app launches and detects the bundled repo plus Python.
+6. Cleanup: quit only the two Kitty instances launched for this check (PIDs 51691 and
+   54590), detached `/dev/disk5`, left the unrelated worker's PID 86651 untouched.
+   `/Applications/Kitty.app` was left installed.
+
+## Checks
+
+| Check | Command | Result |
+| --- | --- | --- |
+| Desktop | `npm --prefix desktop test` | 418 tests, 413 pass, 5 skip, 0 fail |
+| SDK | `npm --prefix sdk test` | 22 tests, 22 pass, 0 fail |
+| Python | `.venv/bin/python -m pytest -q tests --ignore=tests/url-source/test_url_source.py --ignore=tests/url-swarm` | 293 passed, 11 subtests passed |
+
+The Python venv was created at the repo root with `python3 -m venv .venv` and
+`pip install -e . pytest` (so jsonschema is present). `npm --prefix sdk ci &&
+npm --prefix sdk run build` was required before the desktop suite — without the built
+SDK the desktop tests fail on a missing `yaml` package, as CI already notes.
+
+## Release asset
+
+- Uploaded with `gh release upload v0.2.0 desktop/dist/Kitty-0.2.0-arm64.dmg -R
+  EnzoVezzaro/game-composer`.
+- Release: https://github.com/EnzoVezzaro/game-composer/releases/tag/v0.2.0
+- Live asset URL: https://github.com/EnzoVezzaro/game-composer/releases/download/v0.2.0/Kitty-0.2.0-arm64.dmg
+- GitHub asset id `808662341`, name `Kitty-0.2.0-arm64.dmg`, state `uploaded`, size
+  `121035047`, digest `sha256:c15f3c326d007952b236f339e9b0f671d3fcb23da826a17c11c27d458eb67faa`
+  (matches the local build).
+- Liveness verified by `gh api repos/EnzoVezzaro/game-composer/releases/assets/808662341
+  -H 'Accept: application/octet-stream'`: full 121,035,047 bytes downloaded and the
+  SHA-256 matched the local artifact.
+- Caveat: this repository is **private**, so an anonymous `curl` to the
+  `browserDownloadUrl` (and to the repo web page) returns 404 without a browser
+  session. That is an access restriction, not a missing asset; the authenticated API
+  confirms the asset is live. No auth values are recorded here.
+
+## Documentation
+
+`README.md`, `docs/INSTALL.md`, `landing/index.html` and `landing/COPY.md` now mark the
+macOS arm64 asset as available on v0.2.0 using the real release URL; the Linux rows stay
+"coming with v0.2.0 assets" because those builds are not part of this item. The stale
+TODO in `docs/INSTALL.md` was removed.
+
+## Not done / left
+
+- No branch push, no merge to main, no Vercel deploy, no other release touched.
+- Linux AppImage/deb assets are not built or attached here (separate item).
+- The installed `/Applications/Kitty.app` and `~/.kitty/python` remain on this machine
+  as the result of the install/launch verification.

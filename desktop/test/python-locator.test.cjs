@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const test = require('node:test');
-const { locatePython, candidateList, installCommand } = require('../src/python-locator.cjs');
+const { locatePython, candidateList, installCommand, supportedVersion } = require('../src/python-locator.cjs');
 
 const ROOT = '/repo';
 const VENV = path.join(ROOT, '.venv', 'bin', 'python');
@@ -77,4 +77,72 @@ test('real discovery finds an interpreter that can import the package from this 
   const result = await locatePython({ repositoryRoot: path.resolve(__dirname, '../..') });
   if (!result.ok) return t.skip(`no usable Python on this machine. ${result.message}`);
   assert.match(result.version, /^3\.\d+/);
+});
+
+// Packaged Kitty.app: no repository .venv, a Kitty environment in the home folder,
+// Homebrew Pythons after PATH, and an install command that never touches the bundle.
+const HOME = '/Users/kit';
+const KITTY_PY = path.join(HOME, '.kitty', 'python', 'bin', 'python');
+const BUNDLE = '/Applications/Kitty.app/Contents/Resources/repo';
+
+test('packaged candidates: Kitty environment replaces the repo .venv, Homebrew follows PATH', () => {
+  const list = candidateList({ repositoryRoot: BUNDLE, env: {}, platform: 'darwin', packaged: true, home: HOME });
+  assert.deepEqual(list.map((c) => c.executable), [KITTY_PY, 'python3', 'python', '/opt/homebrew/bin/python3', '/usr/local/bin/python3']);
+  assert.ok(!list.some((c) => c.executable.startsWith(BUNDLE)), 'no interpreter is expected inside the app bundle');
+});
+
+test('packaged install command installs only the dependencies into ~/.kitty/python', () => {
+  const plain = installCommand({ repositoryRoot: BUNDLE, hasUv: false, packaged: true, home: HOME, platform: 'darwin' });
+  assert.equal(plain, `python3 -m venv "${HOME}/.kitty/python" && "${KITTY_PY}" -m pip install "PyYAML>=6,<7" "jsonschema>=4.18,<5"`);
+  const uv = installCommand({ repositoryRoot: BUNDLE, hasUv: true, packaged: true, home: HOME, platform: 'darwin' });
+  assert.match(uv, /^uv venv --python ">=3.10" "\/Users\/kit\/\.kitty\/python" && uv pip install --python /);
+  assert.ok(!plain.includes(BUNDLE) && !uv.includes(BUNDLE));
+});
+
+test('packaged: Homebrew python3 is found when Finder PATH only has the 3.9 system python', async () => {
+  const { probe, calls } = probeFrom({
+    python3: { ok: true, version: '3.9.6', missing: ['gamecomposer'] },
+    '/opt/homebrew/bin/python3': { ok: true, version: '3.13.1', missing: [] },
+  });
+  const exists = (file) => file === '/opt/homebrew/bin/python3';
+  const result = await locatePython({ repositoryRoot: BUNDLE, env: {}, platform: 'darwin', probe, exists, uvAvailable: () => false, packaged: true, home: HOME });
+  assert.deepEqual({ ...result }, { ok: true, executable: '/opt/homebrew/bin/python3', source: 'Homebrew', version: '3.13.1' });
+  assert.deepEqual(calls, ['python3', 'python', '/opt/homebrew/bin/python3']);
+});
+
+test('packaged: a Python missing PyYAML reports the ~/.kitty/python command', async () => {
+  const { probe } = probeFrom({ python3: { ok: true, version: '3.12.4', missing: ['yaml', 'jsonschema'] } });
+  const result = await locatePython({ repositoryRoot: BUNDLE, env: {}, platform: 'darwin', probe, exists: () => false, uvAvailable: () => false, packaged: true, home: HOME });
+  assert.equal(result.ok, false);
+  assert.equal(result.reason, 'missing-deps');
+  assert.match(result.message, /missing PyYAML, jsonschema/);
+  assert.match(result.command, /\.kitty\/python/);
+  assert.ok(result.command.startsWith('python3 -m venv '));
+});
+
+test('packaged: the venv command starts from the detected 3.10+ Python, not the 3.9 stub', async () => {
+  const { probe } = probeFrom({
+    python3: { ok: true, version: '3.9.6', missing: ['gamecomposer', 'jsonschema'] },
+    '/opt/homebrew/bin/python3': { ok: true, version: '3.14.0', missing: ['jsonschema'] },
+  });
+  const exists = (file) => file === '/opt/homebrew/bin/python3';
+  const result = await locatePython({ repositoryRoot: BUNDLE, env: {}, platform: 'darwin', probe, exists, uvAvailable: () => false, packaged: true, home: HOME });
+  assert.equal(result.executable, '/opt/homebrew/bin/python3');
+  assert.equal(result.command, `"/opt/homebrew/bin/python3" -m venv "${HOME}/.kitty/python" && "${KITTY_PY}" -m pip install "PyYAML>=6,<7" "jsonschema>=4.18,<5"`);
+  assert.match(result.message, /"\/opt\/homebrew\/bin\/python3" -m venv/);
+});
+
+test('Python older than 3.10 is never selected', async () => {
+  const { probe } = probeFrom({ python3: { ok: true, version: '3.9.6', missing: [] } });
+  const result = await locatePython({ repositoryRoot: ROOT, env: {}, platform: 'darwin', probe, exists: () => false, uvAvailable: () => false });
+  assert.equal(result.ok, false);
+  assert.equal(result.reason, 'no-python');
+  assert.match(result.message, /3\.10\+/);
+});
+
+test('supportedVersion compares major and minor numerically', () => {
+  assert.equal(supportedVersion('3.10.0'), true);
+  assert.equal(supportedVersion('3.9.18'), false);
+  assert.equal(supportedVersion('4.0'), true);
+  assert.equal(supportedVersion(''), false);
 });

@@ -90,7 +90,7 @@ Also in v0.2.0: light and dark themes with four accents (0 axe colour-contrast v
 
 | Channel | Install / download | Status |
 | --- | --- | --- |
-| Desktop — macOS arm64 | [Kitty-0.2.0-arm64.dmg](https://github.com/EnzoVezzaro/game-composer/releases/download/v0.2.0/Kitty-0.2.0-arm64.dmg) | coming with v0.2.0 assets |
+| Desktop — macOS arm64 | [Kitty-0.2.0-arm64.dmg](https://github.com/EnzoVezzaro/game-composer/releases/download/v0.2.0/Kitty-0.2.0-arm64.dmg) | available on v0.2.0 |
 | Desktop — Linux x86_64 | [Kitty-0.2.0-x86_64.AppImage](https://github.com/EnzoVezzaro/game-composer/releases/download/v0.2.0/Kitty-0.2.0-x86_64.AppImage) | coming with v0.2.0 assets |
 | Desktop — Linux amd64 | [kitty_0.2.0_amd64.deb](https://github.com/EnzoVezzaro/game-composer/releases/download/v0.2.0/kitty_0.2.0_amd64.deb) | coming with v0.2.0 assets |
 | CLI — Python | `pipx install kitty-game-composer` ([PyPI](https://pypi.org/project/kitty-game-composer/)) | not published yet (404 today) |
@@ -121,7 +121,7 @@ kitty down                                     # remove containers, keep saves
 
 ### From source (CLI and desktop app)
 
-The desktop builds are listed in [Get Kitty](#-get-kitty); until the v0.2.0 assets land, run from source:
+The desktop builds are listed in [Get Kitty](#-get-kitty); the macOS arm64 build is available on v0.2.0, and until the Linux assets land you can run from source:
 
 ```sh
 git clone https://github.com/EnzoVezzaro/game-composer.git
