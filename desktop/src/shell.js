@@ -447,6 +447,9 @@
         node('div', { className: 'panel panel-pad' }, [node('h2', { text: t('editor.readOnly') }), node('p', { className: 'lede', text: t('create.launchNote') })]),
         node('pre', { className: 'terminal', text: w.manifestText || t('create.noSource') }),
       ]);
+      if (!w.manifestText && w.source.type === 'template' && w.source.id) {
+        aside.lastChild.textContent = t('create.templatePicked', { id: w.source.id });
+      }
       body.append(aside); aside = null;
     } else if (w.stage === 1) {
       const split = await configureStage();
@@ -474,6 +477,14 @@
   async function selectStage() {
     const w = state.wizard;
     if (!state.catalogLoaded) { try { await loadCatalog(); } catch (error) { state.error = describe(error); } }
+    // A template picked in Discover shows its pinned manifest here. registry.preview
+    // is the same read-only call Discover detail uses; nothing is written or started.
+    if (w.source.type === 'template' && w.source.id && !w.manifestText) {
+      try {
+        const preview = await request('registry.preview', { kind: 'template', id: w.source.id });
+        if (state.wizard === w && w.source.type === 'template') w.manifestText = preview.manifestText || '';
+      } catch { /* the aside keeps the "template selected" line; Continue retries */ }
+    }
     const sources = node('div', { className: 'source-grid' });
     const options = [
       ['template', t('create.sourceTemplate'), t('create.fromTemplate')],
@@ -487,6 +498,7 @@
         onClick: () => {
           if (type === 'template') navigate(`registry/detail/${encodeURIComponent(state.catalog[0]?.id || '')}`);
           else {
+            if (w.source.type !== type) { w.manifestText = ''; w.document = null; }
             w.source = { type };
             if (type === 'url' && !w.emulatorUrl && !w.gameUrl) Object.assign(w, URL_PRESETS.n64);
             renderWizard();
@@ -817,7 +829,7 @@
         : w.source.type === 'url' ? `${w.emulatorUrl} + ${w.gameUrl}` : w.source.id],
       ...(w.source.type === 'template' ? [] : [[t('create.pickConsole'), w.consoleId || '—'], [t('create.pickController'), w.controllerId || '—']]),
       [t('create.declared'), w.document ? t('create.services', { count: Object.keys(w.document.services || {}).length }) : '—'],
-      [t('status.valid'), w.validation ? (w.validation.ok ? t('status.valid') : t('status.invalid')) : '—'],
+      [t('create.validation'), w.validation ? (w.validation.ok ? t('status.valid') : t('status.invalid')) : '—'],
     ];
     return node('div', { className: 'create-form' }, [
       node('h2', { text: t('create.reviewTitle') }),
@@ -1089,7 +1101,9 @@
         visible: false,
         reducedMotion: state.prefs.reducedMotion,
         groundColor: themeGround() || '#edf8cc',
+        selectionColor: themeToken('--ink') || '#1F2430',
         extent: 4.5, // one instance fills the stage; the camera never implies scale as data
+        spacing: 4.2, // 3-wide pads + a visible gap: each instance stays its own island
         width: 640, height: 240,
       });
     } catch (error) {
@@ -1105,12 +1119,14 @@
     voxelSignature = JSON.stringify(voxelState(snapshot));
     updateVoxelSelection(snapshot);
   }
-  function themeGround() {
-    try { return root.getComputedStyle(doc.documentElement).getPropertyValue('--lime-soft').trim() || null; } catch { return null; }
+  function themeToken(name) {
+    try { return root.getComputedStyle(doc.documentElement).getPropertyValue(name).trim() || null; } catch { return null; }
   }
+  function themeGround() { return themeToken('--lime-soft'); }
   function syncVoxelPrefs() {
     if (!voxel) return;
     voxel.setGround?.(themeGround());
+    voxel.setSelectionColor?.(themeToken('--ink'));
     voxel.setReducedMotion(state.prefs.reducedMotion);
     setVoxelVisibility();
   }

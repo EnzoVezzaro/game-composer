@@ -102,6 +102,17 @@
     });
   }
 
+  // The pad is the core's own state colour, darkened, so the core cube reads
+  // against both its pad and the theme ground. Same hue = same state; no metric.
+  function padColor(hex, factor = 0.62) {
+    const match = /^#?([0-9a-f]{6})$/i.exec(String(hex || ''));
+    if (!match) return '#7E8A8F';
+    const f = Math.max(0, Math.min(1, Number(factor) || 0));
+    const value = parseInt(match[1], 16);
+    const channel = (shift) => Math.round(((value >> shift) & 255) * f).toString(16).padStart(2, '0');
+    return `#${channel(16)}${channel(8)}${channel(0)}`.toUpperCase();
+  }
+
   function staticHandle(reason, options = {}) {
     let state = Object.freeze({
       available: false,
@@ -126,6 +137,7 @@
       setSelection(key) { patch({ selected: text(key) || null }); },
       setVisible(value) { patch({ visible: Boolean(value) }); },
       setGround() {},
+      setSelectionColor() {},
       setReducedMotion(value) { patch({ reducedMotion: Boolean(value) }); },
       resize() {},
       render() {},
@@ -184,8 +196,11 @@
     camera.updateProjectionMatrix?.();
 
     const scene = new THREE.Scene();
-    scene.add(new THREE.AmbientLight(0xffffff, 0.7));
-    const sun = new THREE.DirectionalLight(0xffffff, 0.85);
+    // Physically based light units (three r155+): ambient + sun sum to ~PI so
+    // the theme ground and state colours render at their real value instead
+    // of the muddy ~70% the legacy 0.7 / 0.85 intensities produced.
+    scene.add(new THREE.AmbientLight(0xffffff, 1.45));
+    const sun = new THREE.DirectionalLight(0xffffff, 2.1);
     sun.position.set(8, 16, 10);
     sun.castShadow = true;
     if (sun.shadow) {
@@ -235,11 +250,13 @@
         if (!place) return;
         if (item.key === selected) selectedPosition = place;
         const emphasized = item.key === hovered || item.key === selected;
-        const color = new THREE.Color(stateVisual(item.status, emphasized).color);
+        const hex = stateVisual(item.status, emphasized).color;
+        const color = new THREE.Color(hex);
+        const pad = new THREE.Color(padColor(hex));
         for (const cube of shape) {
           matrix.makeTranslation(place.x + cube.x, cube.y, place.z + cube.z);
           mesh.setMatrixAt(index, matrix);
-          mesh.setColorAt(index, color);
+          mesh.setColorAt(index, cube.part === 'pad' ? pad : color);
           index += 1;
         }
       });
@@ -248,11 +265,12 @@
       if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
 
       if (!selectionBox) {
-        // Selection is a filled lime base plate under the instance's pad
-        // (same solid-voxel language as the Studio island), not a wireframe.
+        // Selection is a filled base plate under the instance's pad (same
+        // solid-voxel language as the Studio island), not a wireframe. It uses
+        // the theme ink, not lime, so it never merges with a running pad.
         selectionBox = new THREE.Mesh(
           new THREE.BoxGeometry(3.8, 0.3, 3.8),
-          new THREE.MeshLambertMaterial({ color: '#B8EC2C' }),
+          new THREE.MeshLambertMaterial({ color: options.selectionColor || '#1F2430' }),
         );
         scene.add(selectionBox);
       }
@@ -348,6 +366,11 @@
         planeMaterial.color.set(String(color).trim());
         render();
       },
+      setSelectionColor(color) {
+        if (!color || typeof selectionBox?.material?.color?.set !== 'function') return;
+        selectionBox.material.color.set(String(color).trim());
+        render();
+      },
       setReducedMotion(value) {
         reducedMotion = Boolean(value);
         syncLoop();
@@ -405,6 +428,6 @@
 
   return Object.freeze({
     STATES, ACTIVE_STATES, STATE_COLOR, emptyCounts, normalizeSandboxState,
-    voxelLayout, voxelShape, stateVisual, createVoxelScene,
+    voxelLayout, voxelShape, stateVisual, padColor, createVoxelScene,
   });
 });
