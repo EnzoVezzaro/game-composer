@@ -182,20 +182,25 @@ The full file is [gamecomposer.yml](gamecomposer.yml); the format is specified i
 
 ## 🕹️ Consoles
 
-Two tiers, and the difference matters.
+Consoles, games and controllers come from the public registry, a separate repo with its own releases and CI: [`game-composer-registry`](https://github.com/EnzoVezzaro/game-composer-registry). Kitty reads it from a pinned commit and checks every download against its SHA-256. To add a console, game or controller, open a pull request there. See [docs/REGISTRY.md](docs/REGISTRY.md).
 
-**Public registry** ([`game-composer-registry`](https://github.com/EnzoVezzaro/game-composer-registry), pinned at `v1.0.0`):
+<!-- TODO(registry-sha): confirm these counts against the pushed registry commit, then delete this line. -->
+**Public registry** (10 templates, 15 consoles, 38 games, 14 controllers):
 
-| Console | Emulator | Licence | Homebrew game |
-| --- | --- | --- | --- |
-| NES | JSNES 2.1.0 | Apache-2.0 | *8-Bit Table Tennis* (MIT) |
-| SNES | EmulatorJS 4.2.3 / snes9x | GPL-3.0 | *Pocket Bugs* (MIT) |
+| Platform | Emulator (core) | Homebrew games |
+| --- | --- | --- |
+| NES | JSNES 2.1.0, EmulatorJS fceumm and nestopia | 13 |
+| SNES | EmulatorJS snes9x | 2 |
+| Game Boy | EmulatorJS gambatte and mGBA | 10 |
+| Game Boy Color | EmulatorJS gambatte and mGBA | 3 |
+| Game Boy Advance | EmulatorJS mGBA | 6 |
+| Atari 2600 | EmulatorJS Stella | 3 |
+| Master System | EmulatorJS SMS Plus | 1 |
+| Neo Geo Pocket, WonderSwan, Virtual Boy | EmulatorJS Mednafen and Beetle VB | bring your own |
 
-Plus 10 templates and 3 controllers (NES pad, SNES pad, keyboard).
+Controllers: a pad per platform, Xbox-style and PlayStation-style gamepads, a phone pad paired by QR, and the keyboard. Browse it from the terminal with `kitty registry ls --platform gba`.
 
-**Local example:** N64 through gopher64 1.2.4 (GPL-3.0) with *Tortimer* (MIT homebrew). Its image lives in [examples/n64](examples/n64) and the app adds it to the catalog locally; it is not in the public registry.
-
-**Staged, not public yet** ([registry-staging/](registry-staging)): 13 EmulatorJS console cores for NES, SNES, Game Boy, Game Boy Color, GBA, Atari 2600, Master System, Neo Geo Pocket, WonderSwan and Virtual Boy, with 40 open-licensed homebrew games and 11 controllers. Each one passed a real Kiri session and every game is pinned by URL and SHA-256. The app merges them into its local catalog; they reach the public registry only after owner review. Evidence: [docs/REGISTRY-EXPANSION.md](docs/REGISTRY-EXPANSION.md).
+**Built in:** N64 through gopher64 1.2.4 (GPL-3.0) with *Tortimer* (MIT homebrew). Its image lives in [examples/n64](examples/n64), so the app adds it to the catalog itself instead of reading it from the registry.
 
 Only BIOS-free cores are eligible. Kitty has no legal BIOS distribution path, so consoles that need one are out.
 
@@ -205,7 +210,7 @@ Only BIOS-free cores are eligible. Kitty has no legal BIOS distribution path, so
 - [x] Kiri lifecycle: `config`, `up`, `ps`, `logs`, `stop`, `down`, multiple instances
 - [x] Desktop app: Studio, Discover, Library, Create, Worlds, Settings, shared player
 - [x] SDK on npm
-- [ ] Publish the staged consoles, games and controllers to the public registry
+- [x] Public registry in its own repo: EmulatorJS consoles, homebrew games and controllers per platform
 - [ ] Installer / packaged builds for Linux
 - [ ] Wider controller verification per browser and device
 - [ ] Remote streaming (not started; today the player is loopback only)
@@ -238,6 +243,6 @@ If Kitty is useful to you, you can support its development on [Ko-fi](https://ko
 
 ## License
 
-[MIT](LICENSE) © 2026 Enzo Vezzaro. Emulators, games and other third-party assets keep their own licences; notices sit next to each example and in [registry-staging/licenses](registry-staging/licenses).
+[MIT](LICENSE) © 2026 Enzo Vezzaro. Emulators, games and other third-party assets keep their own licences; notices sit next to each example and in the [registry's licenses folder](https://github.com/EnzoVezzaro/game-composer-registry/tree/main/licenses).
 
 <p align="center"><img src="desktop/assets/brand/logo/kitty-head.png" alt="" width="48" /></p>

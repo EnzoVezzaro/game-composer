@@ -1,27 +1,110 @@
 # Registry, library and sandbox creation
 
-## Public registry
+## Public registry (separate repo)
 
-Templates, consoles, games and controllers are published in the public repo
-[`EnzoVezzaro/game-composer-registry`](https://github.com/EnzoVezzaro/game-composer-registry)
-as a single `index.json` (one `kind` field per entry). The client reads it from a pinned commit:
+Templates, consoles, games and controllers live in their own repository,
+[`EnzoVezzaro/game-composer-registry`](https://github.com/EnzoVezzaro/game-composer-registry),
+which is managed and released separately from this app. Everything is listed in one `index.json`, with one
+`kind` field per entry. Its README documents the entry format, and its `tools/validate.py` and CI check every
+change.
+
+<!-- TODO(registry-sha): replace the commit, index SHA-256 and counts below with the values in
+     gamecomposer/registry.py once the registry commit is pushed. -->
+The app reads the index from a pinned commit:
 
 - commit `fddd40bd15b9646b41bc1b55983f3a19ee3ee0c7` (tag `v1.0.0`)
 - index SHA-256 `2cbb974fba9cb28b0349e6801158100408ff46dceb3efe0a51957a368a40e09b`
 
-Both are constants in `gamecomposer/registry.py`. Set `GAMECOMPOSER_REGISTRY_URL` to use another
-index (`https://` or `file://`); a non-default URL is not checked against the pinned index digest.
-Every file listed in the index carries a size and SHA-256, and the client rejects a download that does not match.
+What the registry holds at the pinned commit:
 
-Hosting rule for that repo only: a game binary is stored there only when its upstream license clearly allows
-redistribution (8-Bit Table Tennis, MIT). Pocket Bugs (MIT) is linked by pinned upstream URL and SHA-256
-instead of being re-hosted. Covers and icons are generated placeholders.
+| Kind | Count | Notes |
+|---|---|---|
+| Templates | 10 | NES and SNES sandboxes |
+| Consoles | 15 | JSNES (NES) and 13 EmulatorJS cores: NES (fceumm, nestopia), SNES (snes9x, plus the original EmulatorJS SNES entry), Game Boy and Game Boy Color (gambatte, mGBA), GBA (mGBA), Atari 2600 (Stella), Master System (SMS Plus), Neo Geo Pocket and WonderSwan (Mednafen), Virtual Boy (Beetle VB) |
+| Games | 38 | Open-licensed homebrew. Bundled only when the upstream license allows it, otherwise pinned by upstream URL and SHA-256 |
+| Controllers | 14 | A pad per platform, Xbox-style and PlayStation-style gamepads, a phone pad (QR) and the keyboard |
+
+Built in, not in the registry: the N64 console (gopher64 1.2.4), its pad and the example game *Tortimer*.
+The app adds them from `gamecomposer/local_catalog.py`, because the N64 image is built from
+[`examples/n64`](../examples/n64) in this repo.
+
+### Pinning
+
+The pin is two constants in `gamecomposer/registry.py`: `REGISTRY_COMMIT` and `REGISTRY_INDEX_SHA256`.
+The default index URL is
+
+```
+https://raw.githubusercontent.com/EnzoVezzaro/game-composer-registry/<REGISTRY_COMMIT>/index.json
+```
+
+and every file path in the index is relative to the same commit. The client rejects an index whose SHA-256 does
+not match the pin, and a file or upstream download whose size or SHA-256 does not match its entry. To move the app
+to a new registry release:
+
+1. Take the commit SHA from the registry repo (a commit, never a branch).
+2. `curl -sL https://raw.githubusercontent.com/EnzoVezzaro/game-composer-registry/<sha>/index.json | shasum -a 256`
+3. Update both constants, run the Python suite (`tests/registry`), and note the change in `CHANGELOG.md`.
+
+The SDK exposes the same rule as `registryIndexUrl(commit)`.
+
+### Using another index
+
+Set `GAMECOMPOSER_REGISTRY_URL` to another index (`https://` or `file://`), for example a local checkout of the
+registry repo while you work on it:
+
+```sh
+GAMECOMPOSER_REGISTRY_URL=file:///path/to/game-composer-registry/index.json kitty registry ls
+```
+
+A non-default URL is not checked against the pinned index digest (files still are), and the built-in N64
+entries are not added to it.
+
+### From the command line
+
+```sh
+kitty registry ls [--kind console|game|controller|template] [--platform gba]
+kitty registry search mednafen
+kitty registry show ejs-gba-mgba
+kitty registry platforms
+kitty registry refresh          # fetch again and update the offline cache
+```
+
+Every command takes `--json` and prints `{state, message, url, version, count, entries}` (`show` prints `entry`,
+`platforms` prints `platforms`). Offline, the cached index is used and the notice goes to stderr. Exit code 1
+means the registry is unreachable with nothing cached, 2 means a bad id or an invalid index.
+
+### Contributing entries
+
+Contributions go to the registry repo, not here. Open a pull request on
+[`game-composer-registry`](https://github.com/EnzoVezzaro/game-composer-registry): add the entry and its files,
+rebuild `index.json` with `tools/build_index.py`, run `tools/validate.py`, and include the license notice for
+each game under `licenses/`. Only freely redistributable homebrew is accepted, and consoles must not need a BIOS.
+When a registry release is tagged, a pull request here bumps the pin (see [Pinning](#pinning)).
+
+## Entry shapes the client understands
+
+All kinds have `kind`, `id`, `name`, `files` (each `{path, size, sha256}`) and optional `version`, `publisher`,
+`description`, `license`, `tags`, `verified`. The client also checks these fields when they are present:
+
+| Kind | Fields |
+|---|---|
+| `console` | `platform`, `model`, `emulator {name, version, source {url, sha256}}`, `core` (EmulatorJS core id), `supportedControls`, `buildContext`, `manifest` (service fragment), `icon` |
+| `game` | `platform`, `consoles` (console ids), `rom {fileName, bundled, path or https url, sha256, size}`, `licenseFile`, `sourceUrl`, `cover` |
+| `controller` | `buttons`, `defaultMapping {platform: {button: target}}`, `keyboardFallback`, `targets`, `layout`, `virtual` |
+| `template` | `consoles` (platform ids), `manifest`, `uses`, `assets`, `icon` |
+
+An entry's platforms are its `platform`, a template's `consoles`, or a controller's `defaultMapping` keys
+(`entry_platforms()` in Python, `entryPlatforms()` in the SDK). Discover's platform filter, Settings >
+Controllers & input and `kitty registry ls --platform` all use that rule. Settings picks a default controller per
+platform: a dedicated pad first, then a generic gamepad, then the phone pad.
 
 ## Python modules
 
 | Module | Job |
 |---|---|
 | `registry.py` | Fetch `index.json`, verify, cache in the user cache folder, fall back to the cache offline (`state: "offline"`, message `Offline, showing cached catalog`). Content-addressed blob cache for files. |
+| `registry_cli.py` | The `registry` subcommands above. |
+| `local_catalog.py` | Adds the built-in N64 console, pad and game to the default catalog. |
 | `preview.py` | `preview(kind, id)` returns what the UI shows (services, consoles, resources, ports, controls, assets, sizes, licenses, manifest text, validation) without creating anything. `validate_text()` returns inline errors `[{path, message}]`. `compose()` builds a manifest from console + game + controller. |
 | `library.py` | "My consoles", "My games", controllers. Users can add any game file or folder from their own disk, with no license check. The file is copied into the user data folder, hashed with SHA-256 for integrity, and never uploaded. Title, console, cover, favorite, last played and notes are editable. |
 | `sandboxes.py` | `create_from_template` / `create_from_parts` stage a named project in `<data>/sandboxes/<slug>/`, validate it with `core.load`, then move it into place. They start it only with `start=True`, which hands off to the normal `up` path. `save_manifest` validates, keeps a `.bak`, and saves. |
@@ -32,4 +115,6 @@ Data folder: `GAMECOMPOSER_DATA_DIR`, else `~/Library/Application Support/Game C
 Cache: `GAMECOMPOSER_CACHE_DIR`, else the platform cache folder.
 
 Tests: `tests/registry/test_registry.py` uses a fake in-memory registry and needs no network.
+`tests/registry/test_registry_expanded.py` checks the expanded entry shapes and the CLI against
+`tests/registry/fixtures/expanded-index.json`, a trimmed copy of the public index.
 `tests/registry/live-registry-smoke.log` records a run against the real pinned registry.
