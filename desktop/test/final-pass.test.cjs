@@ -55,16 +55,17 @@ test('Select shows a picked template through the read-only registry.preview only
   assert.ok(en['create.templatePicked'].includes('{id}') && es['create.templatePicked'].includes('{id}'));
 });
 
-test('the owner logo stays the rail mark and sits on its own night ground in the light grade only', () => {
+test('the owner logo stays the rail mark with no dark plate or crop', () => {
   const html = read('index.html');
-  assert.match(html, /<img class="rail-mark" src="\.\.\/assets\/brand\/kitty-logo-transparent\.png" alt="Kitty"/);
+  assert.ok(html.includes('class="rail-mark"') && html.includes('kitty-logo-transparent.png'), 'transparent Kitty logo is the rail mark');
   const tokens = read('styles/tokens.css');
-  assert.equal((tokens.match(/--logo-plate:/g) || []).length, 3, 'light, dark and system-dark define the plate');
-  assert.match(tokens, /--logo-plate: #100b18;/);
-  assert.equal((tokens.match(/--logo-plate: transparent;/g) || []).length, 2);
+  assert.ok(!tokens.includes('--logo-plate'), 'no background plate token');
   const css = read('styles.css');
-  assert.match(css, /\.rail-mark \{[^}]*background: var\(--logo-plate, transparent\)/);
-  assert.match(css, /\.rail-mark \{[^}]*object-view-box: inset\(/);
+  const rule = css.match(/\.rail-mark \{[^}]*\}/);
+  assert.ok(rule, 'rail mark rule exists');
+  assert.ok(!rule[0].includes('background:'), 'no dark background behind the logo');
+  assert.ok(!rule[0].includes('object-view-box'), 'logo is shown whole, not cropped');
+  assert.match(rule[0], /width: 184px/);
 });
 
 test('Discover filtered-empty block spans the whole grid', () => {
