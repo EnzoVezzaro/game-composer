@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-ground="sage" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kitty docs</title>
+<meta name="description" content="Kitty is an open-source desktop app that sets up a retro game from one manifest file, runs it in a local Kiri sandbox and opens it in a native player window.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kitty docs">
+<meta property="og:description" content="Set up a game from one gamecomposer.yml file. Kiri runs it on your machine, Kitty opens the player window, and your phone can be the controller.">
+<meta property="og:image" content="share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kitty's Studio home screen with the pixel-art cat logo and quick-start cards">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/brand/png/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../assets/brand/png/icon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="../assets/brand/png/icon-256.png">
+<meta name="theme-color" content="#f5f7f0">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400..500&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/system.css">
+<link rel="stylesheet" href="../assets/ui/cards.css">
+<link rel="stylesheet" href="../assets/motion/motion.css">
+<link rel="stylesheet" href="../assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="../assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #f5f7f0; --p-surface: #fbfbf6; --p-ink: #0b1a25; --p-muted: #576162;
+  --p-accent: #d1f760; --p-accent-ink: #0b1a25; --p-action: #d1f760; --p-action-ink: #0b1a25;
+  --p-inv-bg: #0b1a25; --p-inv-surface: #162a35; --p-inv-ink: #f5f7f0; --p-inv-muted: #a8b4b2;
+  --p-inv-accent: #d1f760; --p-inv-accent-ink: #0b1a25; --p-inv-action: #d1f760; --p-inv-action-ink: #0b1a25;
+  --font-display: "Silkscreen", "Host Grotesk", system-ui, sans-serif;
+  --font-text: "Host Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.01em;
+  --display-tracking-xl: -0.015em;
+}
+</style>
+<link rel="stylesheet" href="../assets/ui/base.css">
+
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="../assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="../assets/moments/moments.js">
+<link rel="modulepreload" href="../assets/moments/lib.js">
+<link rel="modulepreload" href="../assets/moments/line-carries-colour/moment.js">
+
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body>
+<!-- Screenshots: every picture under assets/screenshots/ is a capture of the real Kitty app.
+     Source path and SHA-256 for each file are recorded in landing/CREDITS.md. -->
+
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="nav__logo brand-badge" href="index.html" aria-label="Kitty home"><img class="brand-badge__face" src="../assets/brand/logo/kitty-face.png" alt="" width="256" height="192"><img class="brand-badge__word" src="../assets/brand/logo/kitty-wordmark.png" alt="Kitty" width="480" height="117"></a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="../index.html#discover">Discover</a></div>
+      <div class="nav__item"><a class="nav__link" href="../index.html#create">Create</a></div>
+      <div class="nav__item"><a class="nav__link" href="../index.html#worlds">Worlds</a></div>
+      <div class="nav__item"><a class="nav__link" href="../index.html#player">Player</a></div>
+      <div class="nav__item"><a class="nav__link" href="index.html">Docs</a></div>
+      <div class="nav__item"><a class="nav__link" href="../index.html#questions">FAQ</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="../index.html#start">Get Kitty<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section doc-page">
+    <div class="wrap doc-page__wrap">
+      <p class="doc-page__crumb"><a href="index.html">Docs</a> / architecture</p>
+      <h1 class="doc-page__title">Kitty architecture</h1>
+      <p class="doc-page__source">Source: <code>docs/architecture.md</code></p>
+      <div class="doc-prose"><p>Install channels are in <a href="#">INSTALL.md</a>.</p>
+<p><strong>Status:</strong> the CLI, manifest validator, and Kiri runtime adapter are implemented at commit <code>321e188</code>. The TypeScript SDK, Electron desktop shell, and browser/web surfaces are scaffolds or proposed. Sections below label the implemented boundaries as <strong>Implemented</strong> and the rest as <strong>Proposed</strong>.</p>
+<h2 id="product-boundary">Product boundary</h2>
+<p>Game Composer should provide a versioned declarative manifest and a consistent lifecycle around a project of named services. Each service declares an emulated console, its OCI environment and emulator, game assets, controller mapping, resource limits, saves, network policy, and outputs. Dependencies govern startup and teardown within one host. The initial manifest contract is <a href="#">Game Compose v0.1</a>.</p>
+<p>The product has three different concerns that must remain separate:</p>
+<ol type="1">
+<li><strong>Library and project description:</strong> manifests and metadata say what a session needs; they do not provide games or firmware.</li>
+<li><strong>Runtime and device access:</strong> a backend launches the emulator and connects permitted host resources.</li>
+<li><strong>Streaming transport:</strong> a separate service encodes video/audio and carries controller input when the client is remote or browser-based.</li>
+</ol>
+<p>OCI container support solves only part of item 2. It does not automatically solve graphics acceleration, audio routing, controller discovery, or interactive streaming.</p>
+<h2 id="proposed-components">Proposed components</h2>
+<h3 id="manifest-and-schema">Manifest and schema</h3>
+<p>The manifest is runtime-neutral. The CLI parses YAML or JSON, validates the declared API version, resolves project-relative paths, and negotiates requested features against a backend's advertised capabilities. Unknown fields fail closed in v0.1. The runtime must reject an unsupported request rather than silently dropping a device, network restriction, or output mode.</p>
+<p>The JSON Schema is a structural check, not a security boundary. The implementation must also canonicalize paths and defend against traversal and symlink escapes; inspect resolved image references; validate arguments and resource bounds; and confirm backend support before launch.</p>
+<h3 id="cli-and-local-session-service--implemented-cli-proposed-session-service">CLI and local session service — Implemented CLI, proposed session service</h3>
+<p>The CLI in <code>gamecomposer/cli.py</code> owns the user-facing workflow: <code>config</code>, <code>up</code>, <code>ps</code>/<code>status</code>, <code>logs</code>, <code>stop</code>, and <code>down</code>, with <code>--file</code>/<code>-f</code> and <code>--no-open</code> flags. <code>gamecomposer/api.py::execute</code> is the shared entry point, and <code>gamecomposer/core.py::load</code> performs JSON-Schema validation, dependency ordering, and path normalization. The CLI is real and executable; this resolves review finding R5 (see <a href="#">REVIEW-NOTES.md</a>). A separate local session service is <strong>proposed</strong> and not implemented: lifecycle state currently lives in Kiri container labels (<code>gamecomposer.managed</code>, <code>.project</code>, <code>.service</code>, <code>.config</code>), so simultaneous UI/CLI requests are not serialized by a host service.</p>
+<p>Launching is an explicit operator action. Reading a manifest, opening a project, or loading the desktop/web UI must not pull an image, execute a command, or start a game implicitly. Every launch should show the image, resolved file mounts, network policy, device requests, resource limits, and output destinations before execution.</p>
+<h3 id="runtime-adapters">Runtime adapters</h3>
+<p>An adapter translates the Game Composer session model into a runtime-specific request and reports a capability set such as <code>oci.run</code>, <code>resource.cpu</code>, <code>resource.memory</code>, <code>storage.project-relative</code>, <code>input.gamepad</code>, <code>output.video.local</code>, <code>output.audio.local</code>, <code>output.video.web-stream</code>, and <code>network.isolated</code>.</p>
+<p>Kiri is the implemented adapter (<code>gamecomposer/runtime.py</code>). It invokes the Kiri CLI through an argument vector and never invokes <code>docker</code> or manages a Docker daemon; Kiri-specific behavior is isolated in one module. Kiri is Docker-API-compatible and builds/runs container images through its own CLI, but that compatibility is not proof of gaming-device support. This shared wording resolves review finding R2 (see <a href="#">REVIEW-NOTES.md</a>). The implemented capability check fails closed before launch for non-Linux guests, a missing <code>image</code>/<code>build</code>, browser outputs without bridge networking, and gamepads without a browser player.</p>
+<p>Known Kiri evidence must be stated narrowly: Kiri documents beta USB passthrough, and its USB documentation says continuous isochronous streams used by audio/video devices do not currently pass through. This is a documented limitation of that USB passthrough path, not proof that all host audio output or every audio backend is impossible. The reviewed documentation does not establish accelerated GPU access, general gamepad support, or browser game-streaming support for this product. Those remain unverified capabilities, not claims that the hardware cannot do them. See the <a href="#">project landscape</a> and <a href="https://docs.runkiri.com/usb/">Kiri USB documentation</a>.</p>
+<h3 id="emulator-and-game-assets">Emulator and game assets</h3>
+<p>The emulator image contains the emulator software and its dependencies. In the implemented v0.2 contract a source is either a project-relative <code>./path</code> supplied by the operator or an HTTPS <code>url</code> with a required SHA-256; on explicit <code>up</code> the adapter downloads and verifies URL sources into <code>.gamecomposer/cache/&lt;sha256&gt;/&lt;filename&gt;</code> and mounts them read-only. <code>config</code> never downloads. All local paths are canonicalized and confined to the project root, and only the declared <code>storage.saves</code> / <code>storage.writable</code> directories are created and preserved on shutdown. This is stronger than the v0.1 "no URL fetch" rule while keeping asset fetch off the read/validation path.</p>
+<p>Kitty does not bundle or link commercial ROMs, BIOS files or firmware; you can load any game file from your own computer, and the registry lists only games whose licence allows redistribution. Do not package, redistribute, or imply the right to distribute commercial ROMs, console keys, or proprietary firmware. The <code>license</code> field is descriptive provenance supplied by the operator, not a legal determination.</p>
+<h3 id="controls-and-local-outputs">Controls and local outputs</h3>
+<p><code>controls.gamepads</code> and <code>controls.mapping</code> express intent. A backend must map that intent to devices and input events only when it can actually access the requested device. It must not pretend that a manifest mapping has paired a Bluetooth controller or forwarded a USB controller. The first implementation should choose one supported host/controller path and document its measured behavior.</p>
+<p>Local video and audio are separate output requirements. A manifest requesting <code>web-stream</code> requires an adapter and transport that explicitly support it. Lack of a capability should be reported before launch with the backend and missing capability named.</p>
+<h3 id="desktop-app--proposed-scaffold-at-321e188">Desktop app — Proposed (scaffold at <code>321e188</code>)</h3>
+<p>The Electron shell in <code>desktop/</code> is a scaffold that shows an unverified contract and does not yet drive the Python runtime. It should become a user-facing shell over the same service and schema used by the CLI: create/open a project, edit or inspect its manifest, show validation and capability results, explicitly start/stop a session, view logs, and show detected controls. It must not implement a second independent lifecycle or schema.</p>
+<h3 id="web-app-and-streaming--proposed">Web app and streaming — Proposed</h3>
+<p>The web UI can manage projects and display session status, but a web page alone cannot execute a local emulator. A local agent/service must own host execution and expose a narrowly scoped, authenticated API to the browser UI. Do not expose the Docker/Kiri socket to the browser or public internet.</p>
+<p>Interactive streaming is a distinct data plane from the management/control plane. The control plane can use ordinary authenticated HTTPS/WebSocket requests for configuration and status. A real game-stream data plane must be selected and tested for encoded video, audio, controller input, latency, reconnect behavior, and access control. Kiri Share is documented as a public HTTPS tunnel for a local port; its existence does not demonstrate low-latency game streaming, so it is not a substitute for this design. <a href="https://docs.runkiri.com/share/">Kiri Share docs</a></p>
+<h2 id="session-lifecycle">Session lifecycle</h2>
+<p>The lifecycle as implemented (with proposed parts called out) is:</p>
+<ol type="1">
+<li><strong>Read — Implemented:</strong> <code>load()</code> resolves the manifest and identifies its root without executing it.</li>
+<li><strong>Validate — Implemented:</strong> JSON-Schema validation, dependency/cycle checks, path canonicalization, and confinement to the project root happen before any runtime call.</li>
+<li><strong>Negotiate — Implemented for Kiri:</strong> <code>_capability_check</code> compares the request against the adapter's fixed capabilities and fails closed. A general capability-query protocol is proposed.</li>
+<li><strong>Preview — Partly implemented:</strong> <code>config</code> prints the normalized manifest as JSON. A separate human-readable plan with resolved mounts and devices is proposed.</li>
+<li><strong>Start — Implemented:</strong> <code>up</code> launches in dependency order after an explicit command; each container carries labels and a config fingerprint as its session record.</li>
+<li><strong>Observe — Implemented:</strong> <code>ps</code>/<code>status</code> and <code>logs</code> report observed state and output with actionable errors and no silent fallback.</li>
+<li><strong>Stop — Implemented:</strong> <code>stop</code> refuses to strand active dependents and halts in reverse order; <code>down</code> removes managed containers and retains declared saves and user data.</li>
+</ol>
+<h2 id="security-and-trust-model">Security and trust model</h2>
+<ul>
+<li>Treat manifests, game files, emulator images, and project paths as untrusted input.</li>
+<li>Never construct a shell command by interpolating manifest values; pass an executable and argument vector.</li>
+<li>Never mount the runtime socket, a home directory, secrets, or arbitrary host paths into an emulator by default.</li>
+<li>Keep sessions unprivileged, isolated from the network by default, and bounded by CPU/memory/process limits.</li>
+<li>Require explicit, adapter-enforced destination rules before enabling network access.</li>
+<li>Do not offer public sharing without authentication, an explicit exposure step, and a clear view of who can connect.</li>
+<li>Do not auto-download game assets or firmware on manifest read or <code>config</code>; URL assets are fetched only on an explicit <code>up</code>, over HTTPS, with digest and size checks.</li>
+<li>Surface the effective runtime configuration so users can verify what was launched.</li>
+</ul>
+<h2 id="compatibility-and-evidence">Compatibility and evidence</h2>
+<p>Compatibility should be recorded as a matrix by host OS/architecture, runtime and version, emulator image and digest, GPU path, audio path, controller model/transport, and output mode. Distinguish documentary support, unit-level adapter behavior, and a real end-to-end session on the target host. Only the last category proves the full path.</p>
+<p>Real artifacts at <code>321e188</code> are the CLI (<code>gamecomposer/cli.py</code>), validator (<code>gamecomposer/core.py</code>), Kiri adapter (<code>gamecomposer/runtime.py</code>), the v0.2 schema, and the NES/SNES examples; <code>config</code> was executed against both examples. There is still no recorded E2E launch, so nothing here constitutes playability evidence. Review findings R2 and R5 are closed against these artifacts in <a href="#">REVIEW-NOTES.md</a>.</p>
+<p>The first architecture decision gate is a reproducible vertical slice on a declared host. If Kiri cannot provide a required capability, Game Composer should report that incompatibility and evaluate another adapter instead of weakening the manifest's promise.</p>
+<p>For current host and guest support, see the <a href="#">platform matrix</a> and <a href="#">PS3 guest adjudication</a>. These documents replace the earlier platform and guest-OS swarm notes.</p>
+</div>
+      <p class="doc-page__back"><a href="index.html">Back to all docs</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer site-foot ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="site-foot__close">
+      <img class="site-foot__logo" src="../assets/brand/logo/kitty-lockup-alpha.webp" width="800" height="642" loading="lazy"
+           alt="The Kitty logo: the pixel-art tuxedo cat in lime headphones over the word KITTY and the line The Game Composer.">
+      <div class="site-foot__cta">
+        <h2 id="close-h">Get Kitty</h2>
+        <p class="t-lead">The code, docs and issue tracker are on GitHub.</p>
+        <a class="btn btn--primary" href="../index.html#start">Get Kitty on GitHub<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+    </div>
+    <nav class="site-foot__links" aria-label="Footer">
+      <div><p class="site-foot__label">Product</p><ul><li><a href="../index.html#discover">Discover</a></li><li><a href="../index.html#create">Create</a></li><li><a href="../index.html#worlds">Worlds</a></li><li><a href="../index.html#player">Player</a></li></ul></div>
+      <div><p class="site-foot__label">Help</p><ul><li><a href="../index.html#start">Install</a></li><li><a href="index.html">Docs</a></li><li><a href="../index.html#questions">FAQ</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer#readme">README</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/blob/main/docs/user-guide.md">User guide</a></li></ul></div>
+      <div><p class="site-foot__label">Support</p><ul><li><a href="https://ko-fi.com/enzojuniorvezzaro" rel="noopener">Ko-fi</a></li><li><a href="https://github.com/sponsors/EnzoVezzaro" rel="noopener">GitHub Sponsors</a></li></ul></div>
+      <div><p class="site-foot__label">Source</p><ul><li><a href="https://github.com/EnzoVezzaro/game-composer">GitHub</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer-registry">Registry</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/releases">Releases</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/blob/main/CHANGELOG.md">Changelog</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/issues">Issues</a></li><li><a href="https://www.npmjs.com/package/@kitty-game-composer/sdk">npm</a></li></ul></div>
+    </nav>
+    <p class="site-foot__legal">&copy; 2026 Kitty. MIT licence.</p>
+  </div>
+</footer>
+
+<script type="module" src="../assets/system.js"></script>
+<script type="module" src="../assets/motion/motion.js"></script>
+</body>
+</html>

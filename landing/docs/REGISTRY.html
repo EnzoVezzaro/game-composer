@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-ground="sage" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kitty docs</title>
+<meta name="description" content="Kitty is an open-source desktop app that sets up a retro game from one manifest file, runs it in a local Kiri sandbox and opens it in a native player window.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kitty docs">
+<meta property="og:description" content="Set up a game from one gamecomposer.yml file. Kiri runs it on your machine, Kitty opens the player window, and your phone can be the controller.">
+<meta property="og:image" content="share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kitty's Studio home screen with the pixel-art cat logo and quick-start cards">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/brand/png/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../assets/brand/png/icon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="../assets/brand/png/icon-256.png">
+<meta name="theme-color" content="#f5f7f0">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400..500&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/system.css">
+<link rel="stylesheet" href="../assets/ui/cards.css">
+<link rel="stylesheet" href="../assets/motion/motion.css">
+<link rel="stylesheet" href="../assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="../assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #f5f7f0; --p-surface: #fbfbf6; --p-ink: #0b1a25; --p-muted: #576162;
+  --p-accent: #d1f760; --p-accent-ink: #0b1a25; --p-action: #d1f760; --p-action-ink: #0b1a25;
+  --p-inv-bg: #0b1a25; --p-inv-surface: #162a35; --p-inv-ink: #f5f7f0; --p-inv-muted: #a8b4b2;
+  --p-inv-accent: #d1f760; --p-inv-accent-ink: #0b1a25; --p-inv-action: #d1f760; --p-inv-action-ink: #0b1a25;
+  --font-display: "Silkscreen", "Host Grotesk", system-ui, sans-serif;
+  --font-text: "Host Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.01em;
+  --display-tracking-xl: -0.015em;
+}
+</style>
+<link rel="stylesheet" href="../assets/ui/base.css">
+
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="../assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="../assets/moments/moments.js">
+<link rel="modulepreload" href="../assets/moments/lib.js">
+<link rel="modulepreload" href="../assets/moments/line-carries-colour/moment.js">
+
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body>
+<!-- Screenshots: every picture under assets/screenshots/ is a capture of the real Kitty app.
+     Source path and SHA-256 for each file are recorded in landing/CREDITS.md. -->
+
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="nav__logo brand-badge" href="index.html" aria-label="Kitty home"><img class="brand-badge__face" src="../assets/brand/logo/kitty-face.png" alt="" width="256" height="192"><img class="brand-badge__word" src="../assets/brand/logo/kitty-wordmark.png" alt="Kitty" width="480" height="117"></a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="../index.html#discover">Discover</a></div>
+      <div class="nav__item"><a class="nav__link" href="../index.html#create">Create</a></div>
+      <div class="nav__item"><a class="nav__link" href="../index.html#worlds">Worlds</a></div>
+      <div class="nav__item"><a class="nav__link" href="../index.html#player">Player</a></div>
+      <div class="nav__item"><a class="nav__link" href="index.html">Docs</a></div>
+      <div class="nav__item"><a class="nav__link" href="../index.html#questions">FAQ</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="../index.html#start">Get Kitty<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section doc-page">
+    <div class="wrap doc-page__wrap">
+      <p class="doc-page__crumb"><a href="index.html">Docs</a> / REGISTRY</p>
+      <h1 class="doc-page__title">Registry, library and sandbox creation</h1>
+      <p class="doc-page__source">Source: <code>docs/REGISTRY.md</code></p>
+      <div class="doc-prose"><h2 id="public-registry-separate-repo">Public registry (separate repo)</h2>
+<p>Templates, consoles, games and controllers live in their own repository,<br />
+<a href="https://github.com/EnzoVezzaro/game-composer-registry"><code>EnzoVezzaro/game-composer-registry</code></a>,<br />
+which is managed and released separately from this app. Everything is listed in one <code>index.json</code>, with one<br />
+<code>kind</code> field per entry. Its README documents the entry format, and its <code>tools/validate.py</code> and CI check every<br />
+change.</p>
+<p>The app reads the index from a pinned commit:</p>
+<ul>
+<li>commit <code>ecdb90a49a0a7e5115421c53731a61543dde1f9a</code> (tag <code>2026.11.29</code>)</li>
+<li>index SHA-256 <code>75f02abd8e527f2c637a7f65f9105623c1cf71b4be41b9a446c9dcea62a2c830</code></li>
+</ul>
+<p>What the registry holds at the pinned commit:</p>
+<p>Hosting rule for that repo only: a game binary is stored there only when its upstream license clearly allows<br />
+redistribution (8-Bit Table Tennis, MIT). Pocket Bugs (MIT) is linked by pinned upstream URL and SHA-256<br />
+instead of being re-hosted. Covers and icons are generated placeholders. Kitty itself does not bundle or link<br />
+commercial ROMs, BIOS files or firmware; you can load any game file from your own computer.</p>
+<table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Count</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Templates</td>
+<td>10</td>
+<td>NES and SNES sandboxes</td>
+</tr>
+<tr>
+<td>Consoles</td>
+<td>15</td>
+<td>JSNES (NES) and 13 EmulatorJS cores: NES (fceumm, nestopia), SNES (snes9x, plus the original EmulatorJS SNES entry), Game Boy and Game Boy Color (gambatte, mGBA), GBA (mGBA), Atari 2600 (Stella), Master System (SMS Plus), Neo Geo Pocket and WonderSwan (Mednafen), Virtual Boy (Beetle VB)</td>
+</tr>
+<tr>
+<td>Games</td>
+<td>38</td>
+<td>Open-licensed homebrew. Bundled only when the upstream license allows it, otherwise pinned by upstream URL and SHA-256</td>
+</tr>
+<tr>
+<td>Controllers</td>
+<td>14</td>
+<td>A pad per platform, Xbox-style and PlayStation-style gamepads, a phone pad (QR) and the keyboard</td>
+</tr>
+</tbody>
+</table>
+<p>Built in, not in the registry: the N64 console (gopher64 1.2.4), its pad and the example game <em>Tortimer</em>.<br />
+The app adds them from <code>gamecomposer/local_catalog.py</code>, because the N64 image is built from<br />
+<code>examples/n64</code> in this repo.</p>
+<h3 id="pinning">Pinning</h3>
+<p>The pin is two constants in <code>gamecomposer/registry.py</code>: <code>REGISTRY_COMMIT</code> and <code>REGISTRY_INDEX_SHA256</code>.<br />
+The default index URL is</p>
+<pre><code>https://raw.githubusercontent.com/EnzoVezzaro/game-composer-registry/&lt;REGISTRY_COMMIT&gt;/index.json</code></pre>
+<p>and every file path in the index is relative to the same commit. The client rejects an index whose SHA-256 does<br />
+not match the pin, and a file or upstream download whose size or SHA-256 does not match its entry. To move the app<br />
+to a new registry release:</p>
+<ol type="1">
+<li>Take the commit SHA from the registry repo (a commit, never a branch).</li>
+<li><code>curl -sL https://raw.githubusercontent.com/EnzoVezzaro/game-composer-registry/&lt;sha&gt;/index.json | shasum -a 256</code></li>
+<li>Update both constants, run the Python suite (<code>tests/registry</code>), and note the change in <code>CHANGELOG.md</code>.</li>
+</ol>
+<p>The SDK exposes the same rule as <code>registryIndexUrl(commit)</code>.</p>
+<h3 id="using-another-index">Using another index</h3>
+<p>Set <code>GAMECOMPOSER_REGISTRY_URL</code> to another index (<code>https://</code> or <code>file://</code>), for example a local checkout of the<br />
+registry repo while you work on it:</p>
+<pre class="sh"><code>GAMECOMPOSER_REGISTRY_URL=file:///path/to/game-composer-registry/index.json kitty registry ls</code></pre>
+<p>A non-default URL is not checked against the pinned index digest (files still are), and the built-in N64<br />
+entries are not added to it.</p>
+<h3 id="from-the-command-line">From the command line</h3>
+<pre class="sh"><code>kitty registry ls [--kind console|game|controller|template] [--platform gba]
+kitty registry search mednafen
+kitty registry show ejs-gba-mgba
+kitty registry platforms
+kitty registry refresh          # fetch again and update the offline cache</code></pre>
+<p>Every command takes <code>--json</code> and prints <code>{state, message, url, version, count, entries}</code> (<code>show</code> prints <code>entry</code>,<br />
+<code>platforms</code> prints <code>platforms</code>). Offline, the cached index is used and the notice goes to stderr. Exit code 1<br />
+means the registry is unreachable with nothing cached, 2 means a bad id or an invalid index.</p>
+<h3 id="contributing-entries">Contributing entries</h3>
+<p>Contributions go to the registry repo, not here. Open a pull request on<br />
+<a href="https://github.com/EnzoVezzaro/game-composer-registry"><code>game-composer-registry</code></a>: add the entry and its files,<br />
+rebuild <code>index.json</code> with <code>tools/build_index.py</code>, run <code>tools/validate.py</code>, and include the license notice for<br />
+each game under <code>licenses/</code>. Only freely redistributable homebrew is accepted, and consoles must not need a BIOS.<br />
+When a registry release is tagged, a pull request here bumps the pin (see <a href="#pinning">Pinning</a>).<br />
+To add or change a <strong>game, console or controller</strong>, open an issue or pull request at<br />
+<a href="https://github.com/EnzoVezzaro/game-composer-registry">EnzoVezzaro/game-composer-registry</a>.<br />
+Include the licence and a pinned HTTPS URL with SHA-256 for every asset, and only re-host a binary when its<br />
+licence allows redistribution. New entries need a real Kiri session as evidence before they move out of the<br />
+local registry-staging/ area; the format and the evidence bar are in<br />
+<a href="#">REGISTRY-EXPANSION.md</a>. App and CLI install channels are in <a href="#">INSTALL.md</a>.</p>
+<h2 id="entry-shapes-the-client-understands">Entry shapes the client understands</h2>
+<p>All kinds have <code>kind</code>, <code>id</code>, <code>name</code>, <code>files</code> (each <code>{path, size, sha256}</code>) and optional <code>version</code>, <code>publisher</code>,<br />
+<code>description</code>, <code>license</code>, <code>tags</code>, <code>verified</code>. The client also checks these fields when they are present:</p>
+<table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>console</code></td>
+<td><code>platform</code>, <code>model</code>, <code>emulator {name, version, source {url, sha256}}</code>, <code>core</code> (EmulatorJS core id), <code>supportedControls</code>, <code>buildContext</code>, <code>manifest</code> (service fragment), <code>icon</code></td>
+</tr>
+<tr>
+<td><code>game</code></td>
+<td><code>platform</code>, <code>consoles</code> (console ids), <code>rom {fileName, bundled, path or https url, sha256, size}</code>, <code>licenseFile</code>, <code>sourceUrl</code>, <code>cover</code></td>
+</tr>
+<tr>
+<td><code>controller</code></td>
+<td><code>buttons</code>, <code>defaultMapping {platform: {button: target}}</code>, <code>keyboardFallback</code>, <code>targets</code>, <code>layout</code>, <code>virtual</code></td>
+</tr>
+<tr>
+<td><code>template</code></td>
+<td><code>consoles</code> (platform ids), <code>manifest</code>, <code>uses</code>, <code>assets</code>, <code>icon</code></td>
+</tr>
+</tbody>
+</table>
+<p>An entry's platforms are its <code>platform</code>, a template's <code>consoles</code>, or a controller's <code>defaultMapping</code> keys<br />
+(<code>entry_platforms()</code> in Python, <code>entryPlatforms()</code> in the SDK). Discover's platform filter, Settings &gt;<br />
+Controllers &amp; input and <code>kitty registry ls --platform</code> all use that rule. Settings picks a default controller per<br />
+platform: a dedicated pad first, then a generic gamepad, then the phone pad.</p>
+<h2 id="python-modules">Python modules</h2>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Job</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>registry.py</code></td>
+<td>Fetch <code>index.json</code>, verify, cache in the user cache folder, fall back to the cache offline (<code>state: "offline"</code>, message <code>Offline, showing cached catalog</code>). Content-addressed blob cache for files.</td>
+</tr>
+<tr>
+<td><code>registry_cli.py</code></td>
+<td>The <code>registry</code> subcommands above.</td>
+</tr>
+<tr>
+<td><code>local_catalog.py</code></td>
+<td>Adds the built-in N64 console, pad and game to the default catalog.</td>
+</tr>
+<tr>
+<td><code>preview.py</code></td>
+<td><code>preview(kind, id)</code> returns what the UI shows (services, consoles, resources, ports, controls, assets, sizes, licenses, manifest text, validation) without creating anything. <code>validate_text()</code> returns inline errors <code>[{path, message}]</code>. <code>compose()</code> builds a manifest from console + game + controller.</td>
+</tr>
+<tr>
+<td><code>library.py</code></td>
+<td>"My consoles", "My games", controllers. Users can add any game file or folder from their own disk, with no license check. The file is copied into the user data folder, hashed with SHA-256 for integrity, and never uploaded. Title, console, cover, favorite, last played and notes are editable.</td>
+</tr>
+<tr>
+<td><code>sandboxes.py</code></td>
+<td><code>create_from_template</code> / <code>create_from_parts</code> stage a named project in <code>&lt;data&gt;/sandboxes/&lt;slug&gt;/</code>, validate it with <code>core.load</code>, then move it into place. They start it only with <code>start=True</code>, which hands off to the normal <code>up</code> path. <code>save_manifest</code> validates, keeps a <code>.bak</code>, and saves.</td>
+</tr>
+<tr>
+<td><code>api.py</code></td>
+<td><code>request(operation, payload)</code> / <code>request_json(...)</code> give a JSON envelope <code>{ok, data}</code> or <code>{ok: false, error}</code> for the desktop app.</td>
+</tr>
+</tbody>
+</table>
+<p>Data folder: <code>GAMECOMPOSER_DATA_DIR</code>, else <code>~/Library/Application Support/Game Composer</code> (macOS),<br />
+<code>%APPDATA%\Game Composer</code> (Windows), <code>$XDG_DATA_HOME/game-composer</code> (Linux).<br />
+Cache: <code>GAMECOMPOSER_CACHE_DIR</code>, else the platform cache folder.</p>
+<p>Tests: <code>tests/registry/test_registry.py</code> uses a fake in-memory registry and needs no network.<br />
+<code>tests/registry/test_registry_expanded.py</code> checks the expanded entry shapes and the CLI against<br />
+<code>tests/registry/fixtures/expanded-index.json</code>, a trimmed copy of the public index.<br />
+The <code>.log</code> files in <code>tests/registry/</code> are dated evidence from the earlier <code>v1.0.0</code> pin; a fresh<br />
+live check of the current <code>2026.11.29</code> pin is recorded in <a href="#">REPORT.md</a>.</p>
+</div>
+      <p class="doc-page__back"><a href="index.html">Back to all docs</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer site-foot ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="site-foot__close">
+      <img class="site-foot__logo" src="../assets/brand/logo/kitty-lockup-alpha.webp" width="800" height="642" loading="lazy"
+           alt="The Kitty logo: the pixel-art tuxedo cat in lime headphones over the word KITTY and the line The Game Composer.">
+      <div class="site-foot__cta">
+        <h2 id="close-h">Get Kitty</h2>
+        <p class="t-lead">The code, docs and issue tracker are on GitHub.</p>
+        <a class="btn btn--primary" href="../index.html#start">Get Kitty on GitHub<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+    </div>
+    <nav class="site-foot__links" aria-label="Footer">
+      <div><p class="site-foot__label">Product</p><ul><li><a href="../index.html#discover">Discover</a></li><li><a href="../index.html#create">Create</a></li><li><a href="../index.html#worlds">Worlds</a></li><li><a href="../index.html#player">Player</a></li></ul></div>
+      <div><p class="site-foot__label">Help</p><ul><li><a href="../index.html#start">Install</a></li><li><a href="index.html">Docs</a></li><li><a href="../index.html#questions">FAQ</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer#readme">README</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/blob/main/docs/user-guide.md">User guide</a></li></ul></div>
+      <div><p class="site-foot__label">Support</p><ul><li><a href="https://ko-fi.com/enzojuniorvezzaro" rel="noopener">Ko-fi</a></li><li><a href="https://github.com/sponsors/EnzoVezzaro" rel="noopener">GitHub Sponsors</a></li></ul></div>
+      <div><p class="site-foot__label">Source</p><ul><li><a href="https://github.com/EnzoVezzaro/game-composer">GitHub</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer-registry">Registry</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/releases">Releases</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/blob/main/CHANGELOG.md">Changelog</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/issues">Issues</a></li><li><a href="https://www.npmjs.com/package/@kitty-game-composer/sdk">npm</a></li></ul></div>
+    </nav>
+    <p class="site-foot__legal">&copy; 2026 Kitty. MIT licence.</p>
+  </div>
+</footer>
+
+<script type="module" src="../assets/system.js"></script>
+<script type="module" src="../assets/motion/motion.js"></script>
+</body>
+</html>

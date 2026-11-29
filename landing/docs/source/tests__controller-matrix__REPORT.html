@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-ground="sage" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kitty docs</title>
+<meta name="description" content="Kitty is an open-source desktop app that sets up a retro game from one manifest file, runs it in a local Kiri sandbox and opens it in a native player window.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kitty docs">
+<meta property="og:description" content="Set up a game from one gamecomposer.yml file. Kiri runs it on your machine, Kitty opens the player window, and your phone can be the controller.">
+<meta property="og:image" content="share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kitty's Studio home screen with the pixel-art cat logo and quick-start cards">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/brand/png/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../../assets/brand/png/icon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/brand/png/icon-256.png">
+<meta name="theme-color" content="#f5f7f0">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400..500&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/system.css">
+<link rel="stylesheet" href="../../assets/ui/cards.css">
+<link rel="stylesheet" href="../../assets/motion/motion.css">
+<link rel="stylesheet" href="../../assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="../../assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #f5f7f0; --p-surface: #fbfbf6; --p-ink: #0b1a25; --p-muted: #576162;
+  --p-accent: #d1f760; --p-accent-ink: #0b1a25; --p-action: #d1f760; --p-action-ink: #0b1a25;
+  --p-inv-bg: #0b1a25; --p-inv-surface: #162a35; --p-inv-ink: #f5f7f0; --p-inv-muted: #a8b4b2;
+  --p-inv-accent: #d1f760; --p-inv-accent-ink: #0b1a25; --p-inv-action: #d1f760; --p-inv-action-ink: #0b1a25;
+  --font-display: "Silkscreen", "Host Grotesk", system-ui, sans-serif;
+  --font-text: "Host Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.01em;
+  --display-tracking-xl: -0.015em;
+}
+</style>
+<link rel="stylesheet" href="../../assets/ui/base.css">
+
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="../../assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="../../assets/moments/moments.js">
+<link rel="modulepreload" href="../../assets/moments/lib.js">
+<link rel="modulepreload" href="../../assets/moments/line-carries-colour/moment.js">
+
+<link rel="stylesheet" href="../../assets/page.css">
+<link rel="stylesheet" href="../../assets/docs.css">
+</head>
+<body>
+<!-- Screenshots: every picture under assets/screenshots/ is a capture of the real Kitty app.
+     Source path and SHA-256 for each file are recorded in landing/CREDITS.md. -->
+
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="nav__logo brand-badge" href="../index.html" aria-label="Kitty home"><img class="brand-badge__face" src="../../assets/brand/logo/kitty-face.png" alt="" width="256" height="192"><img class="brand-badge__word" src="../../assets/brand/logo/kitty-wordmark.png" alt="Kitty" width="480" height="117"></a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="../../index.html#discover">Discover</a></div>
+      <div class="nav__item"><a class="nav__link" href="../../index.html#create">Create</a></div>
+      <div class="nav__item"><a class="nav__link" href="../../index.html#worlds">Worlds</a></div>
+      <div class="nav__item"><a class="nav__link" href="../../index.html#player">Player</a></div>
+      <div class="nav__item"><a class="nav__link" href="../index.html">Docs</a></div>
+      <div class="nav__item"><a class="nav__link" href="../../index.html#questions">FAQ</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="../../index.html#start">Get Kitty<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section doc-page">
+    <div class="wrap doc-page__wrap">
+      <p class="doc-page__crumb"><a href="../index.html">Docs</a> / REPORT</p>
+      <h1 class="doc-page__title">Item 214 — Controller verification matrix</h1>
+      <p class="doc-page__source">Source: <code>tests/controller-matrix/REPORT.md</code></p>
+      <div class="doc-prose"><p><strong>Result:</strong> the keyboard, Gamepad API and on-screen-pad paths are verified PASS on every<br />
+engine × browser/runtime combination exercised here, after one real fix to the shared player<br />
+shell. The phone-QR path is verified only by the earlier, already-accepted end-to-end proof<br />
+(cited below, not re-run). Rows that could not actually be exercised are marked <strong>NOT TESTED</strong><br />
+with the reason; none are reported as PASS without evidence.</p>
+<h2 id="1-scope-and-environment">1. Scope and environment</h2>
+<ul>
+<li><p>Worktree: <code>gc-controller-hy4</code>, branch <code>ceo/gc-controller-hy4</code>, base commit <code>a710b81</code>.<br />
+No push, no merge, no deploy, no other worker's worktree or sandbox was modified.</p></li>
+<li><p>Host: macOS (darwin, arm64), Node <code>v22.23.4</code>, Python <code>3.14.7</code>, Kiri CLI <code>~/.kiri/bin/kiri</code>.<br />
+System Python lacks <code>jsonschema</code>; sandbox creation used the already-present local<br />
+<code>.venv</code> interpreter at <code>/Users/mac/orca/workspaces/game-composer/gc-controller-matrix/.venv/bin/python</code><br />
+(read-only use). Playwright and its browsers were already installed locally.</p></li>
+<li><p>Run window: 2026-11-29T14:21Z–14:41Z (UTC), exact per-report timestamps in the JSON files below.</p></li>
+<li><p>Sandboxes created by this run and removed at the end (no other container touched):</p>
+<table>
+<thead>
+<tr>
+<th>Target</th>
+<th>Manifest</th>
+<th>Container</th>
+<th>URL before fix</th>
+<th>URL after fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>stream-nes</code></td>
+<td><code>templates/02-nes-local-homebrew/gamecomposer.yml</code></td>
+<td><code>gc-239b28431a2b-nes</code></td>
+<td><code>http://127.0.0.1:60756/</code></td>
+<td><code>http://127.0.0.1:61769/</code></td>
+</tr>
+<tr>
+<td><code>jsnes-nes</code></td>
+<td><code>templates/05-nes-no-network/gamecomposer.yml</code></td>
+<td><code>gc-d3ec1a530a6d-nes</code></td>
+<td><code>http://127.0.0.1:60827/</code></td>
+<td><code>http://127.0.0.1:61760/</code></td>
+</tr>
+<tr>
+<td><code>ejs-snes</code></td>
+<td><code>examples/snes/gamecomposer.yml</code></td>
+<td><code>gc-9fb783f6f145-snes</code></td>
+<td><code>http://127.0.0.1:60828/</code></td>
+<td><code>http://127.0.0.1:61753/</code></td>
+</tr>
+</tbody>
+</table>
+<p>The two NES targets are real local ROMs in the checkout (VOID LANCER and 8-Bit Table Tennis);<br />
+the SNES target fetches the committed, SHA-pinned Kit's Rooftop Run ROM and EmulatorJS 4.2.3<br />
+loader from the manifest sources. The served <code>player.html</code> byte hashes matched the working<br />
+tree at both stages, so the pages under test are the ones in this commit.</p></li>
+</ul>
+<h2 id="2-method-and-pass-criterion">2. Method and pass criterion</h2>
+<p><code>tests/controller-matrix/drive.cjs</code> drives a real player page in a real browser. Before any page<br />
+script runs it installs a probe that records:</p>
+<ol type="1">
+<li>the <strong>shell input boundary</strong>: every <code>KittyPlayerShell.adapter.press(name, down)</code> call, with<br />
+the logical button name (this is where all four local paths converge);</li>
+<li>the <strong>engine boundary</strong>: <code>{t:"down"/"up",b:...}</code> WebSocket messages for the in-container<br />
+stream engine, and <code>gameManager.simulateInput(player,index,value)</code> calls for EmulatorJS,<br />
+with the index from the shipped <code>EJS_INPUT_HOOK</code>.</li>
+</ol>
+<p>A path is <strong>PASS</strong> when every control mapped for that platform reaches the shell boundary with<br />
+the expected name and no other button fires in the same window. Engine-boundary entries and<br />
+three screenshots per path (before / idle / after, SHA-256 recorded in each JSON) are<br />
+corroborating evidence. A small pixel diff is <em>not</em> used to fail a row: for a static title or an<br />
+animated idle scene the frame can legitimately stay unchanged, while the engine log still shows<br />
+the press and release. The <code>frameChanged</code> field is recorded so this is visible, not hidden.</p>
+<p>Actuation per path:</p>
+<ul>
+<li><strong>Keyboard</strong> — real Playwright <code>keyboard.down/up</code> events with the codes from <code>config.keys</code>.</li>
+<li><strong>Gamepad API</strong> — a <strong>synthetic <code>navigator.getGamepads()</code> standard-layout pad</strong> injected by the<br />
+probe, enabled only for that path. This exercises the real browser API code path in the real<br />
+player, but it is <strong>not a physical gamepad</strong> (see NOT TESTED below).</li>
+<li><strong>On-screen pad</strong> — real pointer (<code>mouse.down/up</code>) events on the rendered <code>#virtual-pad</code> buttons.</li>
+<li><strong>Phone QR</strong> — not re-run; see §5.</li>
+</ul>
+<h2 id="3-matrix-after-the-fix">3. Matrix (after the fix)</h2>
+<p>Each cell is <code>PASS</code> with the evidence file named in the last column. <code>NOT TESTED</code> means no<br />
+run was performed and no evidence exists for that cell.</p>
+<table>
+<thead>
+<tr>
+<th>Browser / runtime</th>
+<th>Engine / core</th>
+<th>Keyboard</th>
+<th>Gamepad API (synthetic)</th>
+<th>On-screen pad</th>
+<th>Phone QR</th>
+<th>Evidence (JSON)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chrome 158.0.8127.38</td>
+<td>stream / jsnes in Kiri (NES)</td>
+<td>PASS</td>
+<td>PASS</td>
+<td>PASS</td>
+<td>PASS (prior proof, §5)</td>
+<td><code>evidence/chrome-after-report.json</code></td>
+</tr>
+<tr>
+<td>Chrome 158.0.8127.38</td>
+<td>jsnes 2.1.0 in browser (NES)</td>
+<td>PASS</td>
+<td>PASS</td>
+<td>PASS</td>
+<td>NOT TESTED</td>
+<td><code>evidence/chrome-after-report.json</code></td>
+</tr>
+<tr>
+<td>Chrome 158.0.8127.38</td>
+<td>EmulatorJS 4.2.3 / snes9x (SNES)</td>
+<td>PASS</td>
+<td>PASS</td>
+<td>PASS</td>
+<td>NOT TESTED</td>
+<td><code>evidence/chrome-after-report.json</code></td>
+</tr>
+<tr>
+<td>Chromium 156.0.8078.4</td>
+<td>stream / jsnes in Kiri (NES)</td>
+<td>PASS</td>
+<td>PASS</td>
+<td>PASS</td>
+<td>NOT TESTED</td>
+<td><code>evidence/chromium-after-report.json</code></td>
+</tr>
+<tr>
+<td>Chromium 156.0.8078.4</td>
+<td>jsnes 2.1.0 in browser (NES)</td>
+<td>PASS</td>
+<td>PASS</td>
+<td>PASS</td>
+<td>NOT TESTED</td>
+<td><code>evidence/chromium-after-report.json</code></td>
+</tr>
+<tr>
+<td>Chromium 156.0.8078.4</td>
+<td>EmulatorJS 4.2.3 / snes9x (SNES)</td>
+<td>PASS</td>
+<td>PASS</td>
+<td>PASS</td>
+<td>NOT TESTED</td>
+<td><code>evidence/chromium-after-report.json</code></td>
+</tr>
+<tr>
+<td>Firefox 157.0</td>
+<td>stream / jsnes in Kiri (NES)</td>
+<td>PASS</td>
+<td>PASS</td>
+<td>PASS</td>
+<td>NOT TESTED</td>
+<td><code>evidence/firefox-after-report.json</code></td>
+</tr>
+<tr>
+<td>Firefox 157.0</td>
+<td>jsnes 2.1.0 in browser (NES)</td>
+<td>PASS</td>
+<td>PASS</td>
+<td>PASS</td>
+<td>NOT TESTED</td>
+<td><code>evidence/firefox-after-report.json</code></td>
+</tr>
+<tr>
+<td>Firefox 157.0</td>
+<td>EmulatorJS 4.2.3 / snes9x (SNES)</td>
+<td>NOT TESTED</td>
+<td>NOT TESTED</td>
+<td>NOT TESTED</td>
+<td>NOT TESTED</td>
+<td><code>evidence/firefox-after-report.json</code> (<code>ERROR</code>, see §6)</td>
+</tr>
+<tr>
+<td>WebKit 27.2</td>
+<td>stream / jsnes in Kiri (NES)</td>
+<td>PASS</td>
+<td>PASS</td>
+<td>PASS</td>
+<td>NOT TESTED</td>
+<td><code>evidence/webkit-after-report.json</code></td>
+</tr>
+<tr>
+<td>WebKit 27.2</td>
+<td>jsnes 2.1.0 in browser (NES)</td>
+<td>PASS</td>
+<td>PASS</td>
+<td>PASS</td>
+<td>NOT TESTED</td>
+<td><code>evidence/webkit-after-report.json</code></td>
+</tr>
+<tr>
+<td>WebKit 27.2</td>
+<td>EmulatorJS 4.2.3 / snes9x (SNES)</td>
+<td>PASS</td>
+<td>PASS</td>
+<td>PASS</td>
+<td>NOT TESTED</td>
+<td><code>evidence/webkit-after-report.json</code></td>
+</tr>
+<tr>
+<td>Electron 38.8.6 / Chrome 140.0.7339.249 (native Kitty player window)</td>
+<td>stream / jsnes in Kiri (NES)</td>
+<td>PASS</td>
+<td>PASS</td>
+<td>PASS</td>
+<td>NOT TESTED</td>
+<td><code>evidence/electron-after-report.json</code></td>
+</tr>
+<tr>
+<td>Electron 38.8.6 / Chrome 140.0.7339.249</td>
+<td>jsnes 2.1.0 in browser (NES)</td>
+<td>PASS</td>
+<td>PASS</td>
+<td>PASS</td>
+<td>NOT TESTED</td>
+<td><code>evidence/electron-after-report.json</code></td>
+</tr>
+<tr>
+<td>Electron 38.8.6 / Chrome 140.0.7339.249</td>
+<td>EmulatorJS 4.2.3 / snes9x (SNES)</td>
+<td>PASS</td>
+<td>PASS</td>
+<td>PASS</td>
+<td>NOT TESTED</td>
+<td><code>evidence/electron-after-report.json</code></td>
+</tr>
+</tbody>
+</table>
+<p>Totals actually exercised: <strong>42 PASS cells</strong> (14 engine × runtime combinations × 3 local<br />
+paths), <strong>1 engine × runtime combination NOT TESTED</strong> (Firefox + EmulatorJS = 3 cells), plus the<br />
+phone-QR cells described in §5.</p>
+<h2 id="4-failure-found-and-fixed">4. Failure found and fixed</h2>
+<p>Baseline run (<code>evidence/chrome-baseline-report.json</code>, 2026-11-29T14:26:29Z): Gamepad API <strong>FAIL</strong><br />
+on all three engines. The standard W3C pad reports SELECT at index 8 and START at index 9, but<br />
+the player shell expected 2 and 3 — those are actually X and Y on a standard pad — and did not<br />
+map X/Y/L/R at all. Consequences: START/SELECT never reached the emulator; on SNES pressing X<br />
+fired SELECT and pressing Y fired START. The settings "Test input" panel already used the<br />
+correct W3C indices (<code>desktop/src/input-defaults.js</code>), so the player shell was the outlier.</p>
+<p>Fix (commit in this worktree):</p>
+<ul>
+<li><code>templates/_shared/player-shell/shell.js</code>: <code>GAMEPAD_INDEX</code> now uses W3C standard indices<br />
+(A 0, B 1, X 2, Y 3, L 4, R 5, SELECT 8, START 9, D-pad 12–15); added L/R to <code>BUTTON_NAMES</code><br />
+and <code>LEFT_TOP_SHOULDER</code>/<code>RIGHT_TOP_SHOULDER</code> to the EmulatorJS hook codes.</li>
+<li>Regenerated all 29 player pages and the 13 registry pins with<br />
+<code>node templates/_shared/player-shell/build.cjs</code> (never hand-edited a generated page).</li>
+<li>Fresh sandboxes were built from the regenerated pages; the served bytes were hash-checked<br />
+against the working tree before re-running.</li>
+<li>After fix (<code>evidence/chrome-after-report.json</code>, 2026-11-29T14:29:40Z): all three Gamepad API<br />
+rows PASS on Chrome, and the same on Chromium, Firefox, WebKit and Electron.</li>
+</ul>
+<h2 id="5-phone-qr-carried-forward-not-re-run">5. Phone QR (carried forward, not re-run)</h2>
+<p>The QR/LAN bridge and player overlay were already proven earlier in this repository; this run<br />
+builds on that proof and does not repeat it. Source:<br />
+<code>tests/virtual-controller/evidence/report.md</code> (and <code>report.json</code> plus the committed PNGs,<br />
+QR decode and emulator input log in the same directory). It records a real Kiri NES stream<br />
+sandbox, an independently decoded QR invite (<code>VALUE=http://192.168.1.117:52105/#…</code>), a LAN bridge<br />
+to the loopback player, a simulated phone browser pressing a control, and emulator input events<br />
+0 → 2 with a 17.2% changed-pixel frame difference, timestamped 2026-11-29T01:38:44Z.</p>
+<p>Verified scope of that proof: <strong>phone QR on the NES stream engine in a Chromium/CDP browser</strong>.<br />
+It is <strong>NOT TESTED</strong> for the browser-jsnes engine, the EmulatorJS SNES engine, Firefox, WebKit,<br />
+Electron, or with a physical phone. The bridge's unit/integration tests pass in this run<br />
+(<code>desktop test</code> cases 371–376: button mapping, wire allowlist, QR round-trip, LAN guards,<br />
+real HTTP/WebSocket round trip).</p>
+<h2 id="6-not-tested-and-known-issues">6. NOT TESTED and known issues</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Status</th>
+<th>Reason / evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EmulatorJS + Firefox</td>
+<td>NOT TESTED</td>
+<td>All CDN requests fail with <code>SSL_ERROR_UNKNOWN</code> in this host's Firefox (own CA store); <code>EmulatorJS is not defined</code>, so the engine never starts. <code>ignoreHTTPSErrors</code> did not help. Screenshot <code>evidence/firefox-ejs-debug.png</code>, console log reproduced by <code>data/debug-firefox-ejs.cjs</code>. The six non-EJS Firefox cells PASS. No app input-path conclusion is drawn from this cell.</td>
+</tr>
+<tr>
+<td>Physical Bluetooth gamepads (Xbox Wireless Controller, Stadia Controller)</td>
+<td>NOT TESTED</td>
+<td>Both are paired on this Mac but not connected, and no physical button actuation is available to automation. Only the synthetic standard-layout pad was exercised; do not read the Gamepad API PASS cells as hardware certification.</td>
+</tr>
+<tr>
+<td>Physical phone / real QR scan by a phone</td>
+<td>NOT TESTED</td>
+<td>Prior proof used a simulated phone browser on the LAN bridge; no handset was actuated.</td>
+</tr>
+<tr>
+<td>Safari proper</td>
+<td>NOT TESTED</td>
+<td>WebKit 27.2 was exercised; no Safari automation bridge was enabled on this host.</td>
+</tr>
+<tr>
+<td>N64 frame engine, and the other EmulatorJS platforms in <code>registry-staging</code></td>
+<td>NOT TESTED</td>
+<td>No sandboxes for those cores were created in this run; no evidence gathered.</td>
+</tr>
+<tr>
+<td>EmulatorJS native input handlers</td>
+<td>Known issue, <strong>not fixed</strong></td>
+<td>EJS's own keyboard/gamepad handling fires alongside Kitty's hook and sends additional <code>simulateInput</code> indices (e.g. Kitty A → index 0 and native → index 8; keyboard B → index 1 and native → index 8). Observed in every EJS run, before and after the fix; recorded as <code>nativeExtras</code> in the JSON reports. Suppressing it changes emulator behaviour and needs an owner decision, so it was documented rather than guessed.</td>
+</tr>
+<tr>
+<td>Canvas frame change on some cells</td>
+<td>Caveat</td>
+<td><code>frameChanged=false</code> on several on-screen-pad / animated-idle cells (notably jsnes pad). Input delivery is proven by the engine log; no game-state response is claimed for those cells.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-desktop-suite">7. Desktop suite</h2>
+<ul>
+<li><code>npm --prefix desktop test</code> (bare, this fresh worktree): <strong>389 pass / 12 fail / 5 skip</strong>, exit 1.<br />
+All 12 failures are lifecycle tests that need local npm/Python dependencies absent from a fresh<br />
+worktree (<code>Cannot find package 'yaml' imported from sdk/dist/config.js</code>; system <code>python3</code><br />
+lacks <code>jsonschema</code>). See <code>data/desktop-test.log</code>.</li>
+<li>With those dependencies supplied read-only from the already-installed local cache and<br />
+<code>GAMECOMPOSER_PYTHON=…/.venv/bin/python</code>: <strong>406 pass / 0 fail / 0 skip</strong>, exit 0.<br />
+See <code>data/desktop-test-with-deps.log</code>. No source change was needed to reach 406/406.</li>
+<li>Harness syntax check: <code>node --check</code> on <code>drive.cjs</code> and <code>run.cjs</code> (both load and run).</li>
+</ul>
+<h2 id="8-evidence-inventory">8. Evidence inventory</h2>
+<ul>
+<li><code>evidence/*-report.json</code> — per-run machine-readable records: browser/runtime version, start and<br />
+finish timestamps, engine config, sandbox URL, every button press with expected and observed<br />
+boundary events, idle/input pixel diffs, screenshot SHA-256, and page errors.<br />
+Prefixes: <code>chrome-before</code> (first-pass harness, superseded), <code>chrome-baseline</code> (corrected harness,<br />
+pre-fix), <code>chrome-after</code>, <code>chromium-after</code>, <code>firefox-after</code>, <code>firefox-ejs-ignore-tls</code> (failed<br />
+retry), <code>webkit-after</code>, <code>electron-after</code>.</li>
+<li>127 PNG screenshots under <code>evidence/</code> (before / idle / after for each exercised path in each<br />
+runtime), plus <code>evidence/firefox-ejs-debug.png</code>.</li>
+<li><code>data/*.log</code> — exact stdout of every sandbox up/down, every matrix run and both desktop suites.</li>
+<li><code>data/targets.json</code> — the three real sandbox targets and their URLs.</li>
+<li><code>data/debug-*.cjs</code> — the diagnostics used to attribute the jsnes instrumentation gap, the<br />
+Electron boot condition and the Firefox CDN TLS failure.</li>
+</ul>
+<p>Reproduce (from the repo root, with a Python that has <code>jsonschema</code> and Playwright installed):</p>
+<pre class="sh"><code>node templates/_shared/player-shell/build.cjs
+PYTHONPATH=. python3 -m gamecomposer.cli -f templates/02-nes-local-homebrew/gamecomposer.yml --no-open --new up nes
+PYTHONPATH=. python3 -m gamecomposer.cli -f templates/05-nes-no-network/gamecomposer.yml --no-open --new up nes
+PYTHONPATH=. python3 -m gamecomposer.cli -f examples/snes/gamecomposer.yml --no-open --new up snes
+# put the three printed URLs in data/targets.json, then:
+node tests/controller-matrix/run.cjs --targets tests/controller-matrix/data/targets.json \
+  --browser chrome --out tests/controller-matrix/evidence --label chrome-after
+# repeat with --browser chromium|firefox|webkit|electron
+npm --prefix desktop test</code></pre>
+</div>
+      <p class="doc-page__back"><a href="../index.html">Back to all docs</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer site-foot ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="site-foot__close">
+      <img class="site-foot__logo" src="../../assets/brand/logo/kitty-lockup-alpha.webp" width="800" height="642" loading="lazy"
+           alt="The Kitty logo: the pixel-art tuxedo cat in lime headphones over the word KITTY and the line The Game Composer.">
+      <div class="site-foot__cta">
+        <h2 id="close-h">Get Kitty</h2>
+        <p class="t-lead">The code, docs and issue tracker are on GitHub.</p>
+        <a class="btn btn--primary" href="../../index.html#start">Get Kitty on GitHub<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+    </div>
+    <nav class="site-foot__links" aria-label="Footer">
+      <div><p class="site-foot__label">Product</p><ul><li><a href="../../index.html#discover">Discover</a></li><li><a href="../../index.html#create">Create</a></li><li><a href="../../index.html#worlds">Worlds</a></li><li><a href="../../index.html#player">Player</a></li></ul></div>
+      <div><p class="site-foot__label">Help</p><ul><li><a href="../../index.html#start">Install</a></li><li><a href="../index.html">Docs</a></li><li><a href="../../index.html#questions">FAQ</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer#readme">README</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/blob/main/docs/user-guide.md">User guide</a></li></ul></div>
+      <div><p class="site-foot__label">Support</p><ul><li><a href="https://ko-fi.com/enzojuniorvezzaro" rel="noopener">Ko-fi</a></li><li><a href="https://github.com/sponsors/EnzoVezzaro" rel="noopener">GitHub Sponsors</a></li></ul></div>
+      <div><p class="site-foot__label">Source</p><ul><li><a href="https://github.com/EnzoVezzaro/game-composer">GitHub</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer-registry">Registry</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/releases">Releases</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/blob/main/CHANGELOG.md">Changelog</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/issues">Issues</a></li><li><a href="https://www.npmjs.com/package/@kitty-game-composer/sdk">npm</a></li></ul></div>
+    </nav>
+    <p class="site-foot__legal">&copy; 2026 Kitty. MIT licence.</p>
+  </div>
+</footer>
+
+<script type="module" src="../../assets/system.js"></script>
+<script type="module" src="../../assets/motion/motion.js"></script>
+</body>
+</html>

@@ -1,0 +1,912 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-ground="sage" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kitty docs</title>
+<meta name="description" content="Kitty is an open-source desktop app that sets up a retro game from one manifest file, runs it in a local Kiri sandbox and opens it in a native player window.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kitty docs">
+<meta property="og:description" content="Set up a game from one gamecomposer.yml file. Kiri runs it on your machine, Kitty opens the player window, and your phone can be the controller.">
+<meta property="og:image" content="share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kitty's Studio home screen with the pixel-art cat logo and quick-start cards">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/brand/png/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../assets/brand/png/icon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="../assets/brand/png/icon-256.png">
+<meta name="theme-color" content="#f5f7f0">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400..500&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/system.css">
+<link rel="stylesheet" href="../assets/ui/cards.css">
+<link rel="stylesheet" href="../assets/motion/motion.css">
+<link rel="stylesheet" href="../assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="../assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #f5f7f0; --p-surface: #fbfbf6; --p-ink: #0b1a25; --p-muted: #576162;
+  --p-accent: #d1f760; --p-accent-ink: #0b1a25; --p-action: #d1f760; --p-action-ink: #0b1a25;
+  --p-inv-bg: #0b1a25; --p-inv-surface: #162a35; --p-inv-ink: #f5f7f0; --p-inv-muted: #a8b4b2;
+  --p-inv-accent: #d1f760; --p-inv-accent-ink: #0b1a25; --p-inv-action: #d1f760; --p-inv-action-ink: #0b1a25;
+  --font-display: "Silkscreen", "Host Grotesk", system-ui, sans-serif;
+  --font-text: "Host Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.01em;
+  --display-tracking-xl: -0.015em;
+}
+</style>
+<link rel="stylesheet" href="../assets/ui/base.css">
+
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="../assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="../assets/moments/moments.js">
+<link rel="modulepreload" href="../assets/moments/lib.js">
+<link rel="modulepreload" href="../assets/moments/line-carries-colour/moment.js">
+
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body>
+<!-- Screenshots: every picture under assets/screenshots/ is a capture of the real Kitty app.
+     Source path and SHA-256 for each file are recorded in landing/CREDITS.md. -->
+
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="nav__logo brand-badge" href="index.html" aria-label="Kitty home"><img class="brand-badge__face" src="../assets/brand/logo/kitty-face.png" alt="" width="256" height="192"><img class="brand-badge__word" src="../assets/brand/logo/kitty-wordmark.png" alt="Kitty" width="480" height="117"></a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="../index.html#discover">Discover</a></div>
+      <div class="nav__item"><a class="nav__link" href="../index.html#create">Create</a></div>
+      <div class="nav__item"><a class="nav__link" href="../index.html#worlds">Worlds</a></div>
+      <div class="nav__item"><a class="nav__link" href="../index.html#player">Player</a></div>
+      <div class="nav__item"><a class="nav__link" href="index.html">Docs</a></div>
+      <div class="nav__item"><a class="nav__link" href="../index.html#questions">FAQ</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="../index.html#start">Get Kitty<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section doc-page">
+    <div class="wrap doc-page__wrap">
+      <p class="doc-page__crumb"><a href="index.html">Docs</a> / GAMECOMPOSER-SPEC</p>
+      <h1 class="doc-page__title">Game Composer Manifest &amp; Lifecycle Specification (gamecomposer.yml)</h1>
+      <p class="doc-page__source">Source: <code>docs/GAMECOMPOSER-SPEC.md</code></p>
+      <div class="doc-prose"><p><strong>Status:</strong> Normative contract for the implemented manifest schema and the <code>config</code> / <code>up</code> / <code>ps</code> / <code>status</code> / <code>logs</code> / <code>stop</code> / <code>down</code> lifecycle. <strong>Aligned with reviewed code; not proven playable.</strong></p>
+<blockquote>
+<p>This document specifies a contract and records what the reviewed code does. It makes <strong>no playability claim</strong>: no launch → input → display E2E pass record exists for any emulator/game pair (<code>tests/e2e-strategy/STRATEGY.md</code>; <code>docs/PLAYER-UX.md</code> §10; review finding R1). Facts not established by a reviewed artifact are marked <strong>UNKNOWN</strong>. A successful Kiri start plus an HTTP 200 for a loopback page is delivery evidence only; it does not prove rendered frames, audio, controller response, or acceptable latency.</p>
+</blockquote>
+<p><strong>Authority.</strong> The authoritative structural schema is <code>specs/game-compose.schema.json</code> (JSON Schema draft 2020-12). The Python loader enforces it (<code>gamecomposer/core.py</code>; the package copy <code>gamecomposer/game-compose.schema.json</code> is a symlink to the same file). Only <code>apiVersion: gamecomposer.dev/v0.2</code> is accepted. <a href="#"><code>specs/game-compose-v0.1.md</code></a> is <strong>superseded</strong> and must not be implemented. Earlier material in this repository describing <code>version: 1</code> with top-level <code>environment</code> / <code>emulator</code> / <code>game</code> / <code>config</code> / <code>resources</code> / <code>controls</code> is superseded by this document and by the v0.2 schema.</p>
+<hr />
+<h2 id="1-scope-authority-and-non-goals">1. Scope, authority, and non-goals</h2>
+<h3 id="11-in-scope">1.1 In scope</h3>
+<ul>
+<li>The file format and field schema of <code>gamecomposer.yml</code> (and <code>.json</code>).</li>
+<li>Where the emulator and game come from (<strong>project-relative path</strong> or <strong>HTTPS URL + SHA-256</strong>) and how sources are validated.</li>
+<li>The <code>services</code> model, dependency ordering, and per-service sections.</li>
+<li>The <code>config</code>, <code>up</code>, <code>ps</code> / <code>status</code>, <code>logs</code>, <code>stop</code>, and <code>down</code> contract, including its CLI, Python SDK, and TypeScript SDK surfaces.</li>
+<li>The runtime boundary: <strong>Kiri</strong> is the only runtime engine in v0.2; Docker CLI is not invoked.</li>
+</ul>
+<h3 id="12-out-of-scope-owned-elsewhere">1.2 Out of scope (owned elsewhere)</h3>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Owner / document</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Per-OS Kiri compatibility and proof commands</td>
+<td><code>docs/PLATFORM-MATRIX.md</code></td>
+</tr>
+<tr>
+<td>Browser/gamepad player states, input actions, status events, errors</td>
+<td><code>docs/PLAYER-UX.md</code></td>
+</tr>
+<tr>
+<td>Manifest → launch descriptor transform and <code>sessionId</code> minting</td>
+<td>Unowned — see §6 / R3</td>
+</tr>
+<tr>
+<td>Electron desktop shell and browser player implementation</td>
+<td><code>desktop/</code>, player owner</td>
+</tr>
+<tr>
+<td>E2E harness, fixtures, and pass/fail records</td>
+<td><code>tests/e2e-strategy/</code></td>
+</tr>
+<tr>
+<td>User-facing quickstart and troubleshooting</td>
+<td><code>README.md</code>, <code>docs/user-guide.md</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="13-conformance-language">1.3 Conformance language</h3>
+<p><strong>MUST</strong>, <strong>MUST NOT</strong>, <strong>SHOULD</strong>, <strong>SHOULD NOT</strong>, and <strong>MAY</strong> follow RFC 2119.</p>
+<h3 id="14-status-labels-used-in-this-document">1.4 Status labels used in this document</h3>
+<table>
+<thead>
+<tr>
+<th>Label</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SPECIFIED</code></td>
+<td>Normative rule declared by this document / the authoritative schema. Implementation may be partial.</td>
+</tr>
+<tr>
+<td><code>EVIDENCED</code></td>
+<td>Backed by a reviewed artifact (cited). <strong>Code-level review, not execution or playability.</strong></td>
+</tr>
+<tr>
+<td><code>ACCEPTANCE TARGET</code></td>
+<td>Named by item 159 acceptance and fixed in the authoritative schema.</td>
+</tr>
+<tr>
+<td><code>ILLUSTRATIVE</code></td>
+<td>Example value only; <strong>not</strong> normative and <strong>not</strong> evidence of support.</td>
+</tr>
+<tr>
+<td><code>UNKNOWN</code></td>
+<td>Not established by any reviewed artifact. Must not be assumed or advertised as fact.</td>
+</tr>
+</tbody>
+</table>
+<p>A rule marked <code>SPECIFIED</code> is a decision of this contract, <strong>not</strong> a claim that code implements it. §8 records what is actually evidenced. Nothing in this document was executed in the authoring session (the <code>jsonschema</code> dependency was not installed here), so all runtime behavior is labelled at code-review level only.</p>
+<hr />
+<h2 id="2-runtime-boundary-kiri-no-docker-cli">2. Runtime boundary: Kiri, no Docker CLI</h2>
+<ol type="1">
+<li>In v0.2 <code>runtime.engine</code> is the single value <code>kiri</code>. <code>SPECIFIED</code> / <code>ACCEPTANCE TARGET</code>; <code>EVIDENCED</code> (<code>specs/game-compose.schema.json</code> const, <code>gamecomposer.yml</code>). The runtime-neutral <code>auto</code> / <code>docker</code> / <code>podman</code> choices in the superseded v0.1 draft are <strong>not</strong> accepted by the v0.2 schema.</li>
+<li>Game Composer <strong>MUST NOT</strong> require the user to install, configure, or run Docker CLI: no Docker daemon requirement, no Compose file, and no user-managed Docker images are part of this contract. <code>SPECIFIED</code>. <code>EVIDENCED</code> for the "no Docker CLI invocation" claim (<code>gamecomposer/runtime.py</code> calls the <code>kiri</code> binary only); whether Kiri's engine is Docker-API-compatible is a fact about Kiri, not a dependency of Game Composer (<code>docs/PLATFORM-MATRIX.md</code>).</li>
+<li>Kiri internals are out of scope. The adapter invokes Kiri's CLI (<code>kiri build</code>, <code>run</code>, <code>start</code>, <code>inspect</code>, <code>logs</code>, <code>stop</code>, <code>rm</code>, <code>image inspect</code>). <code>EVIDENCED</code> (<code>gamecomposer/runtime.py</code>). Whether the implementation builds images, pulls images, or supplies sources only via mounts is decision-dependent: the reviewed adapter builds a local image from <code>environment.build</code> and mounts sources; image-pull behavior is <code>UNKNOWN</code>.</li>
+<li><code>environment.os</code> (§4.2) expresses declared intent. The current Kiri adapter <strong>fails preflight for any value other than <code>linux</code></strong>. <code>EVIDENCED</code> (<code>_capability_check</code> in <code>gamecomposer/runtime.py</code>). The only supported guest OS is Linux. Linux-host compatibility is <strong>NOT_CHECKED</strong>; macOS evidence describes the development host, and Windows and SteamOS hosts are out of scope (<code>docs/PLATFORM-MATRIX.md</code>).</li>
+<li>Kiri install commands, minimum version, and per-OS support are in <code>docs/PLATFORM-MATRIX.md</code> and are <strong>not</strong> restated or guaranteed here. Linux is the target host; macOS is the development host. Windows and SteamOS hosts are out of scope for now.</li>
+</ol>
+<hr />
+<h2 id="3-the-manifest-file">3. The manifest file</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Rule</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Filename</td>
+<td><code>gamecomposer.yml</code> is the default (<code>--file</code> / <code>-f</code> overrides it).</td>
+<td><code>SPECIFIED</code> / <code>EVIDENCED</code> (<code>gamecomposer/cli.py</code>)</td>
+</tr>
+<tr>
+<td>JSON form</td>
+<td>A <code>.json</code> file is parsed with <code>json.loads</code>; other suffixes use YAML.</td>
+<td><code>EVIDENCED</code> (<code>gamecomposer/core.py</code> <code>load</code>)</td>
+</tr>
+<tr>
+<td>Root structure</td>
+<td>A YAML/JSON <strong>mapping</strong> with required <code>apiVersion</code>, <code>name</code>, <code>runtime</code>, <code>services</code>.</td>
+<td><code>EVIDENCED</code> (schema <code>required</code>; core root check)</td>
+</tr>
+<tr>
+<td>API version</td>
+<td><code>apiVersion: gamecomposer.dev/v0.2</code> is a schema <code>const</code>; other values fail schema validation.</td>
+<td><code>SPECIFIED</code> / <code>EVIDENCED</code> (schema)</td>
+</tr>
+<tr>
+<td>Duplicate YAML keys</td>
+<td>Rejected by the loader.</td>
+<td><code>EVIDENCED</code> (custom <code>SafeLoader</code> mapping constructor)</td>
+</tr>
+<tr>
+<td>Unknown fields</td>
+<td>Rejected by the schema (<code>additionalProperties: false</code> at root and in every object).</td>
+<td><code>EVIDENCED</code> (schema) / <code>SPECIFIED</code></td>
+</tr>
+<tr>
+<td>Name</td>
+<td><code>name</code> is 1–80 chars matching <code>^[a-zA-Z0-9][a-zA-Z0-9._ -]*$</code>.</td>
+<td><code>SPECIFIED</code> / <code>EVIDENCED</code> (schema)</td>
+</tr>
+<tr>
+<td>Paths</td>
+<td><code>path</code> / <code>build</code> / <code>saves</code> / <code>writable</code> must start with <code>./</code>, resolve inside the project after resolution, and (for inputs) exist.</td>
+<td><code>EVIDENCED</code> (<code>_resolve_project_path</code>)</td>
+</tr>
+<tr>
+<td>Discovery</td>
+<td>Exact ancestor search / alternate names beyond <code>--file</code> are <code>UNKNOWN</code>.</td>
+<td><code>UNKNOWN</code></td>
+</tr>
+</tbody>
+</table>
+<p>The Python loader is schema-enforcing: <code>load()</code> parses, validates against the draft-2020-12 schema, verifies the dependency graph, normalizes paths, and returns a document. <code>EVIDENCED</code> (<code>gamecomposer/core.py</code>). The TypeScript SDK is deliberately schema-agnostic (<code>parseConfig</code> returns a frozen <code>Record&lt;string, unknown&gt;</code> and enforces only YAML-level rules). <code>EVIDENCED</code> (<code>sdk/src/config.ts</code>). Field-level validation therefore exists in Python but <strong>not</strong> in the TypeScript SDK — see R7 in §7.</p>
+<hr />
+<h2 id="4-schema-reference-v02">4. Schema reference (v0.2)</h2>
+<h3 id="41-top-level-fields">4.1 Top-level fields</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Status</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>apiVersion</code></td>
+<td>const</td>
+<td>yes</td>
+<td><code>SPECIFIED</code> / <code>EVIDENCED</code></td>
+<td><code>gamecomposer.dev/v0.2</code>.</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td>yes</td>
+<td><code>SPECIFIED</code> / <code>EVIDENCED</code></td>
+<td>Project label; see §3 for format.</td>
+</tr>
+<tr>
+<td><code>runtime</code></td>
+<td>mapping</td>
+<td>yes</td>
+<td><code>SPECIFIED</code> / <code>EVIDENCED</code></td>
+<td><code>engine: kiri</code> only; no extra keys.</td>
+</tr>
+<tr>
+<td><code>services</code></td>
+<td>mapping</td>
+<td>yes</td>
+<td><code>SPECIFIED</code> / <code>EVIDENCED</code></td>
+<td>1–64 entries; keys match <code>^[a-z][a-z0-9_-]{0,62}$</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>All other root keys are invalid. <code>EVIDENCED</code> (schema <code>additionalProperties: false</code>).</p>
+<h3 id="42-services-and-depends_on">4.2 <code>services</code> and <code>depends_on</code></h3>
+<p>Each service is an independent session with required <code>console</code>, <code>environment</code>, <code>emulator</code>, <code>game</code>, <code>controls</code>, <code>resources</code>, <code>storage</code>, <code>network</code>, <code>outputs</code>, <code>lifecycle</code>; <code>depends_on</code> is optional. <code>SPECIFIED</code> / <code>EVIDENCED</code> (schema <code>required</code>).</p>
+<ul>
+<li><code>depends_on</code>: array of service names, max 64, unique. References must resolve; self-dependency and cycles are rejected; selection includes transitive dependencies; start order is topological and stop order is reverse. <code>EVIDENCED</code> (<code>gamecomposer/core.py</code> <code>order</code>, <code>gamecomposer/runtime.py</code> <code>_names</code> / stop loop).</li>
+<li>A dependency being "running" is observed via Kiri state; it does not imply application health or ongoing supervision. <code>UNKNOWN</code> beyond that observation.</li>
+<li>Stopping a selection that would strand an active dependent is refused. <code>EVIDENCED</code> (<code>_dependents_outside</code>).</li>
+</ul>
+<h3 id="43-console">4.3 <code>console</code></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Status</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>platform</code></td>
+<td>string</td>
+<td>yes</td>
+<td><code>SPECIFIED</code> / <code>EVIDENCED</code></td>
+<td>Emulated target id (e.g. <code>nes</code>, <code>snes</code>), <code>^[a-zA-Z0-9._+-]+$</code>.</td>
+</tr>
+<tr>
+<td><code>model</code></td>
+<td>string</td>
+<td>no</td>
+<td><code>SPECIFIED</code> / <code>EVIDENCED</code></td>
+<td>Operator label for the target.</td>
+</tr>
+</tbody>
+</table>
+<p><code>generation</code> and <code>systemAssets</code> from the superseded v0.1 draft are <strong>not</strong> in the v0.2 schema. <code>EVIDENCED</code> (schema <code>additionalProperties: false</code>).</p>
+<h3 id="44-environment">4.4 <code>environment</code></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Status</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>os</code></td>
+<td>enum <code>linux</code> / <code>windows</code> / <code>macos</code> / <code>steamos</code></td>
+<td>yes</td>
+<td><code>SPECIFIED</code> / <code>EVIDENCED</code></td>
+<td>Declared guest OS; only <code>linux</code> launches today.</td>
+</tr>
+<tr>
+<td><code>distribution</code></td>
+<td>string</td>
+<td>no</td>
+<td><code>SPECIFIED</code> / <code>EVIDENCED</code></td>
+<td>Descriptive label (e.g. <code>alpine</code>).</td>
+</tr>
+<tr>
+<td><code>image</code></td>
+<td>string</td>
+<td>exactly one of <code>image</code> / <code>build</code></td>
+<td><code>SPECIFIED</code> / <code>EVIDENCED</code></td>
+<td>OCI image reference.</td>
+</tr>
+<tr>
+<td><code>build</code></td>
+<td>project path</td>
+<td>exactly one of <code>image</code> / <code>build</code></td>
+<td><code>SPECIFIED</code> / <code>EVIDENCED</code></td>
+<td>Directory containing a <code>Dockerfile</code>.</td>
+</tr>
+<tr>
+<td><code>command</code></td>
+<td>argv, min 1 item</td>
+<td>yes</td>
+<td><code>SPECIFIED</code> / <code>EVIDENCED</code></td>
+<td>Entry-point vector.</td>
+</tr>
+<tr>
+<td><code>args</code></td>
+<td>argv</td>
+<td>yes</td>
+<td><code>SPECIFIED</code> / <code>EVIDENCED</code></td>
+<td>Extra argv appended before the emulator.</td>
+</tr>
+<tr>
+<td><code>workingDir</code></td>
+<td>absolute path</td>
+<td>yes</td>
+<td><code>SPECIFIED</code> / <code>EVIDENCED</code></td>
+<td>Container working directory.</td>
+</tr>
+<tr>
+<td><code>env</code></td>
+<td>mapping</td>
+<td>yes</td>
+<td><code>SPECIFIED</code> / <code>EVIDENCED</code></td>
+<td>Non-secret env vars; keys <code>^[A-Z_][A-Z0-9_]{0,127}$</code>.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The adapter rejects a service with neither <code>image</code> nor <code>build</code>, and rejects non-<code>linux</code> <code>os</code> before launch. <code>EVIDENCED</code> (<code>_capability_check</code>).</li>
+<li>Whether <code>os</code>, <code>distribution</code>, <code>restart</code> and image selection map to anything beyond the reviewed behavior is <code>UNKNOWN</code>.</li>
+</ul>
+<h3 id="45-source-object-emulatorsource-gamesource">4.5 Source object (<code>emulator.source</code>, <code>game.source</code>)</h3>
+<p>Exactly one shape is valid: <code>{path}</code> <strong>or</strong> <code>{url, sha256, maxBytes?}</code>. <code>SPECIFIED</code> / <code>EVIDENCED</code> (schema <code>oneOf</code>; <code>_normalize_source</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Status</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>path</code></td>
+<td>project path</td>
+<td>iff local</td>
+<td><code>SPECIFIED</code> / <code>EVIDENCED</code></td>
+<td>Must start <code>./</code>, exist, and stay inside the project.</td>
+</tr>
+<tr>
+<td><code>url</code></td>
+<td>HTTPS URI</td>
+<td>iff remote</td>
+<td><code>SPECIFIED</code> / <code>EVIDENCED</code></td>
+<td>No embedded credentials.</td>
+</tr>
+<tr>
+<td><code>sha256</code></td>
+<td>64 hex chars</td>
+<td>iff remote</td>
+<td><code>SPECIFIED</code> / <code>EVIDENCED</code></td>
+<td>Required for URL sources; verified after download.</td>
+</tr>
+<tr>
+<td><code>maxBytes</code></td>
+<td>integer</td>
+<td>no</td>
+<td><code>SPECIFIED</code> / <code>EVIDENCED</code></td>
+<td>1…8589934592, default 2147483648; capped at the adapter limit.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>URL sources are downloaded to a content-addressed <code>.gamecomposer/cache</code> directory and mounted read-only; a digest mismatch or oversize aborts launch. <code>EVIDENCED</code> (<code>_source_path</code> in <code>gamecomposer/runtime.py</code>).</li>
+<li>Redirect policy, archive extraction, artifact formats, and fetch timing beyond launch are <code>UNKNOWN</code>. Mixing local emulator + URL game (or reverse) is schema-valid; it has not been executed. <code>UNKNOWN</code>.</li>
+</ul>
+<h3 id="46-emulator-game-controls-resources-storage-network-outputs-lifecycle">4.6 <code>emulator</code>, <code>game</code>, <code>controls</code>, <code>resources</code>, <code>storage</code>, <code>network</code>, <code>outputs</code>, <code>lifecycle</code></h3>
+<table>
+<thead>
+<tr>
+<th>Section</th>
+<th>Required members</th>
+<th>Status</th>
+<th>Meaning / evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>emulator</code></td>
+<td><code>source</code>, <code>executable</code>, <code>args</code></td>
+<td><code>SPECIFIED</code> / <code>EVIDENCED</code></td>
+<td>Argument vector, never a shell string. Executable + <code>{game}</code> / <code>{emulator}</code> placeholders are substituted.</td>
+</tr>
+<tr>
+<td><code>game</code></td>
+<td><code>title</code>, <code>source</code>; optional <code>platform</code></td>
+<td><code>SPECIFIED</code> / <code>EVIDENCED</code></td>
+<td>Title and asset source.</td>
+</tr>
+<tr>
+<td><code>controls</code></td>
+<td><code>gamepads</code> (0–8), <code>mapping</code> (open object)</td>
+<td><code>SPECIFIED</code> / <code>EVIDENCED</code></td>
+<td>Intent only. Gamepads &gt; 0 without a browser player fail preflight. <code>EVIDENCED</code> (<code>_capability_check</code>).</td>
+</tr>
+<tr>
+<td><code>resources</code></td>
+<td><code>cpus</code> (&gt;0, ≤256), <code>memory</code> (e.g. <code>256MiB</code>)</td>
+<td><code>SPECIFIED</code> / <code>EVIDENCED</code></td>
+<td>Passed to Kiri as <code>--cpus</code> / <code>--memory</code>; enforcement is <code>UNKNOWN</code>.</td>
+</tr>
+<tr>
+<td><code>storage</code></td>
+<td><code>saves</code>, <code>writable</code></td>
+<td><code>SPECIFIED</code> / <code>EVIDENCED</code></td>
+<td>Project-relative; overlap rejected; mounted at <code>/gamecomposer/saves</code> and <code>/gamecomposer/user</code>. <code>EVIDENCED</code> (<code>_ensure_dirs</code>).</td>
+</tr>
+<tr>
+<td><code>network</code></td>
+<td><code>mode</code>: <code>none</code> or <code>bridge</code></td>
+<td><code>SPECIFIED</code> / <code>EVIDENCED</code></td>
+<td><code>bridge</code> required for <code>browser-local</code> outputs. <code>EVIDENCED</code> (<code>_capability_check</code>).</td>
+</tr>
+<tr>
+<td><code>outputs</code></td>
+<td><code>video</code>, <code>audio</code>: <code>browser-local</code> or <code>none</code>; optional <code>port</code> 1–65535</td>
+<td><code>SPECIFIED</code> / <code>EVIDENCED</code></td>
+<td><code>browser-local</code> publishes a loopback page; it is browser-executed emulation, <strong>not</strong> relayed video. <code>web-stream</code> is <strong>not</strong> in v0.2.</td>
+</tr>
+<tr>
+<td><code>lifecycle</code></td>
+<td><code>restart</code>: <code>never</code> / <code>on-failure</code>; <code>stopGraceSeconds</code> 0–3600</td>
+<td><code>SPECIFIED</code> / <code>EVIDENCED</code></td>
+<td><code>stopGraceSeconds</code> → <code>--stop-timeout</code>. Whether <code>restart</code> is honoured is <code>UNKNOWN</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="47-canonical-example-structural-only">4.7 Canonical example (structural only)</h3>
+<pre class="yaml"><code>apiVersion: gamecomposer.dev/v0.2
+name: color-arcade
+runtime:
+  engine: kiri
+services:
+  nes:
+    console: { platform: nes, model: NES-compatible }
+    environment:
+      os: linux
+      build: ./image
+      command: [&quot;/usr/bin/env&quot;]
+      args: []
+      workingDir: /gamecomposer
+      env: {}
+    emulator:
+      source:
+        url: https://unpkg.com/jsnes@2.1.0/dist/jsnes.min.js
+        sha256: 84946f0dae4bcf3b2dfebe84ad3bfeb1dbcb413bd9b1a69e1f45910a95fd7b41
+      executable: /usr/local/bin/python
+      args: [&quot;/opt/player/serve.py&quot;, &quot;{game}&quot;]
+    game:
+      title: 8-Bit Table Tennis
+      platform: nes
+      source:
+        url: https://example.invalid/game.nes
+        sha256: 05122457672f95fcf2ee518c3f37e506617725c2d031100b1b1c8b7785068ea3
+    controls: { gamepads: 1, mapping: { a: south, b: east } }
+    resources: { cpus: 1, memory: 256MiB }
+    storage: { saves: ./data/saves, writable: ./data/user }
+    network: { mode: bridge }
+    outputs: { video: browser-local, audio: browser-local, port: 8080 }
+    lifecycle: { restart: never, stopGraceSeconds: 3 }</code></pre>
+<p>Field names and shapes are normative; values are <code>ILLUSTRATIVE</code> (the <code>example.invalid</code> URL is deliberately not a real asset). Structural validity does not prove the image, assets, licenses, or host device I/O.</p>
+<h3 id="48-validation-rules">4.8 Validation rules</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Rule</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V1</td>
+<td>Root is a mapping; duplicate YAML keys rejected.</td>
+<td><code>EVIDENCED</code> (<code>gamecomposer/core.py</code>)</td>
+</tr>
+<tr>
+<td>V2</td>
+<td>Required root keys and <code>apiVersion</code> const hold.</td>
+<td><code>EVIDENCED</code> (schema)</td>
+</tr>
+<tr>
+<td>V3</td>
+<td>Every service has the required sections with schema-typed members.</td>
+<td><code>EVIDENCED</code> (schema + <code>jsonschema</code> in <code>core.load</code>)</td>
+</tr>
+<tr>
+<td>V4</td>
+<td><code>environment.os</code>, <code>network.mode</code>, <code>outputs.*</code>, <code>lifecycle.restart</code> enums hold.</td>
+<td><code>EVIDENCED</code> (schema)</td>
+</tr>
+<tr>
+<td>V5</td>
+<td>Each source is exactly one of <code>path</code> / <code>url+sha256</code>; paths stay in project; URLs are HTTPS.</td>
+<td><code>EVIDENCED</code> (schema + <code>_normalize_source</code>)</td>
+</tr>
+<tr>
+<td>V6</td>
+<td><code>depends_on</code> references resolve and the graph is acyclic.</td>
+<td><code>EVIDENCED</code> (<code>order</code>)</td>
+</tr>
+<tr>
+<td>V7</td>
+<td>Unknown keys are rejected by the schema; the TS parser preserves them.</td>
+<td><code>EVIDENCED</code> (schema; <code>sdk/src/config.ts</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>V3–V7 are enforced in Python by <code>gamecomposer/core.py</code> using this schema. The <code>jsonschema</code> dependency is declared in <code>pyproject.toml</code>; it was not installed in the authoring session, so no validation run is recorded here. See R7 in §7.</p>
+<hr />
+<h2 id="5-lifecycle-contract-config-up-ps--status-logs-stop-down">5. Lifecycle contract: <code>config</code>, <code>up</code>, <code>ps</code> / <code>status</code>, <code>logs</code>, <code>stop</code>, <code>down</code></h2>
+<h3 id="51-surfaces">5.1 Surfaces</h3>
+<table>
+<thead>
+<tr>
+<th>Surface</th>
+<th>Operation mapping</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CLI</td>
+<td><code>kitty [--file PATH] [--no-open] &lt;action&gt; [SERVICE ...]</code>, actions <code>config</code>, <code>up</code>, <code>ps</code>, <code>status</code>, <code>logs</code>, <code>stop</code>, <code>down</code>. Install channels are in <a href="#">INSTALL.md</a>.</td>
+<td><code>EVIDENCED</code> (<code>gamecomposer/cli.py</code>, <code>pyproject.toml</code> scripts)</td>
+</tr>
+<tr>
+<td>Python SDK</td>
+<td><code>gamecomposer.sdk.load_manifest(path)</code>, <code>run_project(path, action, services)</code>, <code>RuntimeAdapter</code> protocol (<code>name</code>, <code>capabilities()</code>, <code>invoke()</code>).</td>
+<td><code>EVIDENCED</code> (<code>gamecomposer/sdk.py</code>)</td>
+</tr>
+<tr>
+<td>TypeScript SDK</td>
+<td><code>GameComposerClient.up/down/status()</code> → <code>LifecycleTransport.invoke({operation, projectDirectory?, configPath?, signal?})</code>; <code>parseConfig</code> for YAML parsing.</td>
+<td><code>EVIDENCED</code> (<code>sdk/src/lifecycle.ts</code>, <code>sdk/src/config.ts</code>)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>config</code> prints normalized configuration as <strong>JSON</strong> and starts no process. <code>EVIDENCED</code> (<code>gamecomposer/api.py</code> <code>execute</code>).</li>
+<li>Exit codes: 0 success; 1 operation/runtime failure (<code>RuntimeError</code> / <code>OSError</code>); 2 invalid input or validation failure (<code>ValueError</code>, including <code>ManifestError</code>). <code>EVIDENCED</code> (<code>gamecomposer/cli.py</code>).</li>
+<li><code>--json</code> flag and machine-readable <code>up</code> / <code>ps</code> / <code>logs</code> output are <strong>not</strong> implemented; <code>UNKNOWN</code>. The superseded interfaces draft proposed them.</li>
+<li>The TS SDK result shapes are generic (<code>Result = unknown</code>) and no concrete transport is bundled: exact status payloads, errors, and cancellation behavior are <code>UNKNOWN</code>. <code>EVIDENCED</code> (SDK boundary) / <code>UNKNOWN</code> (results).</li>
+</ul>
+<h3 id="52-operations">5.2 Operations</h3>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Target behavior</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>config</code></td>
+<td>Parse, schema-validate, resolve paths, order services, print normalized JSON; no process start.</td>
+<td><code>EVIDENCED</code> (code); not executed here</td>
+</tr>
+<tr>
+<td><code>up</code></td>
+<td>Build/select the Kiri image, provision mounts and env, start each selected service in dependency order, print a per-service line with a loopback URL when browser output is requested.</td>
+<td><code>EVIDENCED</code> (code); <code>UNKNOWN</code> at runtime</td>
+</tr>
+<tr>
+<td><code>ps</code> / <code>status</code></td>
+<td>Report each selected service's Kiri state (<code>absent</code>, <code>running</code>, other Kiri status strings) and URL if running.</td>
+<td><code>EVIDENCED</code> (code); exact enum <code>UNKNOWN</code></td>
+</tr>
+<tr>
+<td><code>logs</code></td>
+<td>Retrieve Kiri logs for selected services; a failed read is an error, not empty success.</td>
+<td><code>EVIDENCED</code> (code)</td>
+</tr>
+<tr>
+<td><code>stop</code></td>
+<td>Stop selected services in reverse order; preserve declared saves/user data; refuse a selection that strands an active dependent.</td>
+<td><code>EVIDENCED</code> (code)</td>
+</tr>
+<tr>
+<td><code>down</code></td>
+<td>Stop and remove owned Kiri containers; preserve declared saves/user data.</td>
+<td><code>EVIDENCED</code> (code)</td>
+</tr>
+</tbody>
+</table>
+<p>Notes:</p>
+<ol type="1">
+<li><code>ps</code> / <code>status</code> MUST NOT be interpreted as proof that a game launched, accepted input, or displayed frames. <code>SPECIFIED</code>. That requires the E2E gate in §8; no pass record exists (R1).</li>
+<li>Runtime identity is a project ID derived from the manifest path plus service name (<code>gc-&lt;id&gt;-&lt;service&gt;</code>); configuration changes are detected by a fingerprint label and require <code>down</code> before <code>up</code>. <code>EVIDENCED</code> (<code>gamecomposer/runtime.py</code>).</li>
+<li>Capability negotiation: <code>RuntimeAdapter.capabilities()</code> is declared in the Python SDK protocol, but the reviewed Kiri adapter does <strong>not</strong> consult it. No <code>capabilities</code> CLI/API endpoint exists. Capability reporting and negotiation are <code>UNKNOWN</code> / target-only.</li>
+<li>Session correlation: no <code>sessionId</code> is minted by CLI/SDK/runtime; the TS SDK request carries no session identifier. Player descriptor correlation is <code>UNKNOWN</code> (R3).</li>
+<li>Cancellation: the TS SDK forwards an optional <code>AbortSignal</code>; whether an adapter honours it and what partial state remains are <code>UNKNOWN</code>.</li>
+<li>Serialization across concurrent callers is <code>UNKNOWN</code> (no lock found in reviewed code).</li>
+</ol>
+<h3 id="53-failure-behavior">5.3 Failure behavior</h3>
+<ul>
+<li>Failed schema validation, unknown service, cycle, missing path, or unsafe path → validation error (CLI exit 2). <code>EVIDENCED</code> (<code>core.py</code> <code>ManifestError</code>).</li>
+<li>Unsupported guest OS, missing image/build, browser output without <code>bridge</code>, or gamepads without a browser player → preflight runtime error (CLI exit 1). <code>EVIDENCED</code> (<code>runtime.py</code> <code>_capability_check</code>).</li>
+<li>Idempotency of repeated <code>up</code>, <code>down</code> with no session, artifact deletion on <code>down</code>, timeouts/retries, and detach/foreground behavior beyond the reviewed argparse flow are <code>UNKNOWN</code>.</li>
+</ul>
+<hr />
+<h2 id="6-relationship-to-the-player-launch-descriptor-r3--ownership">6. Relationship to the player launch descriptor (R3 — ownership)</h2>
+<p><code>docs/PLAYER-UX.md</code> §5.1 defines a <strong>launch descriptor</strong> consumed by the browser player. It is a distinct artifact from <code>gamecomposer.yml</code>; this spec does not rename manifest fields to match it.</p>
+<table>
+<thead>
+<tr>
+<th>Descriptor concept</th>
+<th>Present in <code>gamecomposer.yml</code> (v0.2)?</th>
+<th>Status / notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sessionId</code></td>
+<td>No</td>
+<td>Not minted by reviewed code; where/how is <code>UNKNOWN</code>.</td>
+</tr>
+<tr>
+<td><code>game.title</code></td>
+<td><code>game.title</code></td>
+<td>Name matches; value mapping is <code>UNKNOWN</code>.</td>
+</tr>
+<tr>
+<td><code>game.id</code>, <code>game.version</code></td>
+<td>No</td>
+<td><code>UNKNOWN</code>.</td>
+</tr>
+<tr>
+<td><code>emulator.coreId</code>, <code>coreVersion</code></td>
+<td>No</td>
+<td>No core identity in the manifest; <code>UNKNOWN</code>.</td>
+</tr>
+<tr>
+<td><code>emulator.platform</code></td>
+<td>Approx. <code>console.platform</code></td>
+<td>Mapping is <code>UNKNOWN</code>.</td>
+</tr>
+<tr>
+<td><code>bundle.url</code></td>
+<td><code>game.source.url</code> or resolved local path</td>
+<td>Descriptor needs a URL; local-path handling is <code>UNKNOWN</code>.</td>
+</tr>
+<tr>
+<td><code>bundle.checksum</code></td>
+<td><code>game.source.sha256</code> (URL sources)</td>
+<td>Digest exists in v0.2; whether it satisfies the descriptor field is <code>UNKNOWN</code>.</td>
+</tr>
+<tr>
+<td><code>bundle.sizeBytes</code></td>
+<td><code>game.source.maxBytes</code> is a cap, not a measured size</td>
+<td><code>UNKNOWN</code>.</td>
+</tr>
+<tr>
+<td><code>inputProfile</code></td>
+<td>Approx. <code>controls.mapping</code></td>
+<td>Mapping is <code>UNKNOWN</code>.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>R3 ownership (unresolved).</strong> The transform from a validated manifest (+ generated artifacts/URLs) into a player descriptor, and the minting of <code>sessionId</code>, are <strong>unowned</strong> in the reviewed worktrees. This specification/schema is <strong>not</strong> the owner; the authoritative descriptor schema is owned by the schema/player-UX owners (<code>docs/PLAYER-UX.md</code> §5.1), and the producer was to be supplied by a host/runtime owner that has no implementation here. Until an owner is named, the transform and <code>sessionId</code> minting are <code>UNKNOWN</code> and the player cannot be launched from a manifest by a described code path.</p>
+<p>Separately, two state vocabularies are unreconciled: this document's minimum distinctions (no session / in-progress / running / failure, surfaced as Kiri state strings) versus <code>docs/PLAYER-UX.md</code> §5.2's eight-state machine. Which document is authoritative for the state enum, and who owns the mapping, are <code>UNKNOWN</code> (R3). No mapping is invented here.</p>
+<hr />
+<h2 id="7-review-of-parallel-artifacts-and-open-findings">7. Review of parallel artifacts and open findings</h2>
+<p>This section records the reconciliation performed for item 159; no non-owned artifact was edited.</p>
+<ul>
+<li><strong>Implemented manifest + runtime (<code>gamecomposer.yml</code>, <code>examples/*</code>, <code>gamecomposer/*.py</code>):</strong> the shipped manifests use <code>apiVersion: gamecomposer.dev/v0.2</code> with <code>services</code>, matching the authoritative schema. <code>core.py</code> performs schema validation, path normalization, and dependency ordering; <code>runtime.py</code> implements the Kiri lifecycle. No E2E pass record accompanies them. Aligned here; no change made.</li>
+<li><strong>CLI / SDK:</strong> <code>kitty</code> actions and exit codes are implemented in Python; the TypeScript SDK is a transport-agnostic scaffold. Install channels are in <a href="#">INSTALL.md</a>. The superseded <code>specs/interfaces-v0.1.md</code> described <code>--json</code>, host HTTP APIs, and diagnostic codes that do not exist — reconciled in that file.</li>
+<li><strong><code>specs/game-compose-v0.1.md</code>:</strong> superseded v0.1 draft (<code>gamecompose.dev/v0.1</code>, <code>auto</code>/<code>docker</code>/<code>podman</code>, <code>web-stream</code>, <code>license</code>, <code>systemAssets</code>). Marked superseded there; the v0.2 schema is authoritative.</li>
+<li><strong><code>README.md</code> / <code>docs/user-guide.md</code>:</strong> now describe the v0.2 manifest and the implemented CLI; they defer schema authority here. No conflict found.</li>
+<li><strong><code>docs/PLATFORM-MATRIX.md</code>:</strong> supplies Kiri/OS evidence and the no-playability boundary; its "Docker-API-compatible" wording is a fact about Kiri, not a user-facing Docker dependency. Consistent with §2.</li>
+<li><strong><code>docs/PLAYER-UX.md</code>:</strong> descriptor field names differ from manifest names by design; §6 flags unmapped concepts rather than inventing a bridge (R3).</li>
+<li><strong><code>tests/e2e-strategy/STRATEGY.md</code>:</strong> defines launch/input/display gates; no pass record found (R1).</li>
+</ul>
+<h3 id="r7--validator-ownership--gap">R7 — validator ownership / gap</h3>
+<p>Review finding R7 ("field-level validation has no identified implementation or owner") is <strong>partially closed</strong>: <code>gamecomposer/core.py</code> now implements field-level validation by calling <code>jsonschema.Draft202012Validator</code> against <code>specs/game-compose.schema.json</code> (V1–V7 in §4.8), with <code>jsonschema</code> declared in <code>pyproject.toml</code>. The owner is the <strong>Python CLI/runtime</strong> (<code>gamecomposer/core.py</code>), and validation runs in <code>load()</code>, before any process starts. It was <strong>not executed</strong> in this session (dependency absent here), so runtime behavior is <code>UNKNOWN</code> at execution level. R7 remains <strong>open</strong> for the <strong>TypeScript SDK</strong>, whose <code>parseConfig</code> is schema-agnostic: no field-level validator, no shared schema import, and no owner identified there. <code>UNKNOWN</code> who will implement TS-side validation. This is recorded, not resolved, by this document.</p>
+<h3 id="r3--manifest-to-descriptor-ownership">R3 — manifest-to-descriptor ownership</h3>
+<p>See §6. The manifest→descriptor transform, <code>sessionId</code> minting, and the status-enum reconciliation remain <strong>unowned / UNKNOWN</strong>; this document records the gap and refuses to invent a mapping.</p>
+<hr />
+<h2 id="8-verification-status-and-proof-obligations">8. Verification status and proof obligations</h2>
+<table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Evidence</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v0.2 schema matches shipped manifests</td>
+<td><code>specs/game-compose.schema.json</code>, <code>gamecomposer.yml</code>, <code>examples/*</code></td>
+<td><code>EVIDENCED</code> (structural review)</td>
+</tr>
+<tr>
+<td>Field-level validation code present</td>
+<td><code>gamecomposer/core.py</code> (<code>jsonschema</code> call), <code>pyproject.toml</code></td>
+<td><code>EVIDENCED</code> (code); execution <code>UNKNOWN</code></td>
+</tr>
+<tr>
+<td>CLI actions, flags, exit codes</td>
+<td><code>gamecomposer/cli.py</code></td>
+<td><code>EVIDENCED</code> (code); not executed here</td>
+</tr>
+<tr>
+<td>Python + TypeScript SDK surfaces</td>
+<td><code>gamecomposer/sdk.py</code>, <code>sdk/src/*.ts</code></td>
+<td><code>EVIDENCED</code> (code)</td>
+</tr>
+<tr>
+<td>TS field-level validation</td>
+<td>none found</td>
+<td><code>UNKNOWN</code> (R7 open)</td>
+</tr>
+<tr>
+<td>Kiri lifecycle calls</td>
+<td><code>gamecomposer/runtime.py</code></td>
+<td><code>EVIDENCED</code> (code); not executed here</td>
+</tr>
+<tr>
+<td>Kiri runs on macOS host</td>
+<td><code>docs/PLATFORM-MATRIX.md</code> local evidence</td>
+<td><code>EVIDENCED</code> for Kiri, <strong>not</strong> playability</td>
+</tr>
+<tr>
+<td>Kiri on Linux host</td>
+<td><code>docs/PLATFORM-MATRIX.md</code></td>
+<td><strong>NOT_CHECKED</strong>; Linux is the target host</td>
+</tr>
+<tr>
+<td>Manifest → launch descriptor / <code>sessionId</code></td>
+<td>no producer found</td>
+<td><code>UNKNOWN</code> (R3)</td>
+</tr>
+<tr>
+<td>Emulator/game launch, input, display for any manifest</td>
+<td>no E2E pass record</td>
+<td><code>UNKNOWN</code> — <strong>playability not claimed</strong> (R1)</td>
+</tr>
+</tbody>
+</table>
+<p>What would resolve the <code>UNKNOWN</code>s: execute <code>config</code> with <code>jsonschema</code> installed and record V3–V7 results; a TS-side validator or explicit decision to keep TS schema-agnostic; a named owner and code for the manifest→descriptor transform and <code>sessionId</code> (R3); a single authoritative status enum; a real Linux-host <code>kiri version</code> / <code>kiri ps</code> run; and the seven E2E scenarios in <code>docs/PLAYER-UX.md</code> §10.1 with artifacts per <code>tests/e2e-strategy/REPORT_TEMPLATE.md</code>.</p>
+<hr />
+<h2 id="9-open-questions--cross-owner-dependencies">9. Open questions / cross-owner dependencies</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Question</th>
+<th>Owner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q1</td>
+<td>Machine-readable (<code>--json</code>) output and exact status/log payloads for CLI and TS SDK.</td>
+<td>CLI / SDK owner</td>
+</tr>
+<tr>
+<td>Q2</td>
+<td>Where TS field-level validation runs, or a decision to remain schema-agnostic (R7).</td>
+<td>SDK owner</td>
+</tr>
+<tr>
+<td>Q3</td>
+<td>Runtime capability reporting/advertising adapter: wire <code>RuntimeAdapter.capabilities()</code> or drop it.</td>
+<td>Runtime owner</td>
+</tr>
+<tr>
+<td>Q4</td>
+<td><code>resources</code> enforcement by Kiri and <code>lifecycle.restart</code> behavior.</td>
+<td>Runtime owner</td>
+</tr>
+<tr>
+<td>Q5</td>
+<td>Whether <code>controls.mapping</code> uses PLAYER-UX logical action names (R3).</td>
+<td>Schema + player UX owners</td>
+</tr>
+<tr>
+<td>Q6</td>
+<td>Manifest → launch descriptor transform and <code>sessionId</code> minting; authoritative state enum (R3).</td>
+<td>Unowned — must be assigned</td>
+</tr>
+<tr>
+<td>Q7</td>
+<td>URL schemes, <code>maxBytes</code> semantics, archive formats, and fetch timing.</td>
+<td>Runtime owner</td>
+</tr>
+<tr>
+<td>Q8</td>
+<td>Idempotency and failure semantics of repeated <code>up</code> / <code>down</code>.</td>
+<td>CLI / runtime owner</td>
+</tr>
+<tr>
+<td>Q9</td>
+<td>Manifest discovery rules beyond <code>--file</code>.</td>
+<td>CLI / SDK owner</td>
+</tr>
+<tr>
+<td>Q10</td>
+<td>Per-OS <code>environment</code> extensions and real-host proof commands.</td>
+<td>Platform owner</td>
+</tr>
+</tbody>
+</table>
+<p>Until Q1–Q10 and R3/R7 are resolved, implementations and docs must keep describing this contract as <strong>aligned with code but unverified</strong>, and must not claim playability.</p>
+</div>
+      <p class="doc-page__back"><a href="index.html">Back to all docs</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer site-foot ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="site-foot__close">
+      <img class="site-foot__logo" src="../assets/brand/logo/kitty-lockup-alpha.webp" width="800" height="642" loading="lazy"
+           alt="The Kitty logo: the pixel-art tuxedo cat in lime headphones over the word KITTY and the line The Game Composer.">
+      <div class="site-foot__cta">
+        <h2 id="close-h">Get Kitty</h2>
+        <p class="t-lead">The code, docs and issue tracker are on GitHub.</p>
+        <a class="btn btn--primary" href="../index.html#start">Get Kitty on GitHub<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+    </div>
+    <nav class="site-foot__links" aria-label="Footer">
+      <div><p class="site-foot__label">Product</p><ul><li><a href="../index.html#discover">Discover</a></li><li><a href="../index.html#create">Create</a></li><li><a href="../index.html#worlds">Worlds</a></li><li><a href="../index.html#player">Player</a></li></ul></div>
+      <div><p class="site-foot__label">Help</p><ul><li><a href="../index.html#start">Install</a></li><li><a href="index.html">Docs</a></li><li><a href="../index.html#questions">FAQ</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer#readme">README</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/blob/main/docs/user-guide.md">User guide</a></li></ul></div>
+      <div><p class="site-foot__label">Support</p><ul><li><a href="https://ko-fi.com/enzojuniorvezzaro" rel="noopener">Ko-fi</a></li><li><a href="https://github.com/sponsors/EnzoVezzaro" rel="noopener">GitHub Sponsors</a></li></ul></div>
+      <div><p class="site-foot__label">Source</p><ul><li><a href="https://github.com/EnzoVezzaro/game-composer">GitHub</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer-registry">Registry</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/releases">Releases</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/blob/main/CHANGELOG.md">Changelog</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/issues">Issues</a></li><li><a href="https://www.npmjs.com/package/@kitty-game-composer/sdk">npm</a></li></ul></div>
+    </nav>
+    <p class="site-foot__legal">&copy; 2026 Kitty. MIT licence.</p>
+  </div>
+</footer>
+
+<script type="module" src="../assets/system.js"></script>
+<script type="module" src="../assets/motion/motion.js"></script>
+</body>
+</html>

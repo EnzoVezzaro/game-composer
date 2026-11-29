@@ -1,0 +1,34 @@
+/* Docs pages: same tokens as the landing, readable long-form layout. */
+.doc-page { min-height: auto; padding: clamp(28px, 5vw, 72px) 0 96px; }
+.doc-page__wrap { max-width: 860px; }
+.doc-page__crumb { margin: 0 0 18px; color: var(--p-muted); font: 500 12px/1.4 var(--font-mono); }
+.doc-page__crumb a, .doc-page__back a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.doc-page__title { margin: 0 0 12px; font: 400 clamp(30px, 5vw, 52px)/1.05 var(--font-display); letter-spacing: var(--display-tracking-xl); }
+.doc-page__back { margin-top: 48px; padding-top: 20px; border-top: 1px solid color-mix(in oklab, var(--p-ink) 14%, transparent); color: var(--p-muted); }
+.doc-prose { color: var(--p-ink); font: 400 16px/1.7 var(--font-text); }
+.doc-prose > * + * { margin-top: 18px; }
+.doc-prose h2, .doc-prose h3, .doc-prose h4 { margin: 36px 0 10px; font-family: var(--font-display); font-weight: 400; letter-spacing: var(--display-tracking); line-height: 1.2; }
+.doc-prose h2 { font-size: 26px; }
+.doc-prose h3 { font-size: 21px; }
+.doc-prose h4 { font-size: 18px; }
+.doc-prose p, .doc-prose li { max-width: 72ch; }
+.doc-prose ul, .doc-prose ol { padding-left: 24px; }
+.doc-prose li + li { margin-top: 6px; }
+.doc-prose a { color: var(--p-ink); text-decoration: underline; text-decoration-color: var(--p-accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.doc-prose a:hover { background: var(--p-accent); color: var(--p-accent-ink); text-decoration: none; }
+.doc-prose code { padding: 2px 5px; border-radius: 5px; background: color-mix(in oklab, var(--p-ink) 7%, transparent); font: 500 0.88em/1.4 var(--font-mono); }
+.doc-prose pre { overflow-x: auto; padding: 16px 18px; border: 1px solid color-mix(in oklab, var(--p-ink) 14%, transparent); border-radius: 12px; background: #0b1a25; color: #eaf2e4; }
+.doc-prose pre code { padding: 0; background: none; color: inherit; font: 400 13px/1.6 var(--font-mono); }
+.doc-prose blockquote { margin-left: 0; padding: 4px 0 4px 18px; border-left: 3px solid var(--p-accent); color: var(--p-muted); }
+.doc-prose table { display: block; width: max-content; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: 14px; }
+.doc-prose th, .doc-prose td { padding: 9px 12px; border: 1px solid color-mix(in oklab, var(--p-ink) 16%, transparent); text-align: left; vertical-align: top; }
+.doc-prose th { background: color-mix(in oklab, var(--p-ink) 5%, transparent); }
+.doc-prose img { max-width: 100%; height: auto; border-radius: 10px; }
+.doc-prose hr { border: 0; border-top: 1px solid color-mix(in oklab, var(--p-ink) 14%, transparent); }
+.doc-index h2 { margin: 34px 0 10px; font: 400 22px/1.2 var(--font-display); }
+.doc-index__list { display: grid; gap: 8px; padding: 0; margin: 0; list-style: none; }
+.doc-index__list li { padding: 10px 14px; border: 1px solid color-mix(in oklab, var(--p-ink) 12%, transparent); border-radius: 10px; background: var(--p-surface); }
+.doc-index__list a { text-decoration: none; }
+.doc-index__list a:hover { text-decoration: underline; text-underline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .doc-prose a { transition: none; } }
+.doc-page__source { margin: 0 0 24px; color: var(--p-muted); font: 400 12px/1.5 var(--font-mono); }

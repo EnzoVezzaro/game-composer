@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-ground="sage" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kitty docs</title>
+<meta name="description" content="Kitty is an open-source desktop app that sets up a retro game from one manifest file, runs it in a local Kiri sandbox and opens it in a native player window.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kitty docs">
+<meta property="og:description" content="Set up a game from one gamecomposer.yml file. Kiri runs it on your machine, Kitty opens the player window, and your phone can be the controller.">
+<meta property="og:image" content="share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kitty's Studio home screen with the pixel-art cat logo and quick-start cards">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/brand/png/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../assets/brand/png/icon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="../assets/brand/png/icon-256.png">
+<meta name="theme-color" content="#f5f7f0">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400..500&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/system.css">
+<link rel="stylesheet" href="../assets/ui/cards.css">
+<link rel="stylesheet" href="../assets/motion/motion.css">
+<link rel="stylesheet" href="../assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="../assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #f5f7f0; --p-surface: #fbfbf6; --p-ink: #0b1a25; --p-muted: #576162;
+  --p-accent: #d1f760; --p-accent-ink: #0b1a25; --p-action: #d1f760; --p-action-ink: #0b1a25;
+  --p-inv-bg: #0b1a25; --p-inv-surface: #162a35; --p-inv-ink: #f5f7f0; --p-inv-muted: #a8b4b2;
+  --p-inv-accent: #d1f760; --p-inv-accent-ink: #0b1a25; --p-inv-action: #d1f760; --p-inv-action-ink: #0b1a25;
+  --font-display: "Silkscreen", "Host Grotesk", system-ui, sans-serif;
+  --font-text: "Host Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.01em;
+  --display-tracking-xl: -0.015em;
+}
+</style>
+<link rel="stylesheet" href="../assets/ui/base.css">
+
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="../assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="../assets/moments/moments.js">
+<link rel="modulepreload" href="../assets/moments/lib.js">
+<link rel="modulepreload" href="../assets/moments/line-carries-colour/moment.js">
+
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body>
+<!-- Screenshots: every picture under assets/screenshots/ is a capture of the real Kitty app.
+     Source path and SHA-256 for each file are recorded in landing/CREDITS.md. -->
+
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="nav__logo brand-badge" href="index.html" aria-label="Kitty home"><img class="brand-badge__face" src="../assets/brand/logo/kitty-face.png" alt="" width="256" height="192"><img class="brand-badge__word" src="../assets/brand/logo/kitty-wordmark.png" alt="Kitty" width="480" height="117"></a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="../index.html#discover">Discover</a></div>
+      <div class="nav__item"><a class="nav__link" href="../index.html#create">Create</a></div>
+      <div class="nav__item"><a class="nav__link" href="../index.html#worlds">Worlds</a></div>
+      <div class="nav__item"><a class="nav__link" href="../index.html#player">Player</a></div>
+      <div class="nav__item"><a class="nav__link" href="index.html">Docs</a></div>
+      <div class="nav__item"><a class="nav__link" href="../index.html#questions">FAQ</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="../index.html#start">Get Kitty<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section doc-page">
+    <div class="wrap doc-page__wrap">
+      <p class="doc-page__crumb"><a href="index.html">Docs</a> / DECLARATIVE-INPUT</p>
+      <h1 class="doc-page__title">Declarative Input System &amp; Portable Controller Profiles (RFC)</h1>
+      <p class="doc-page__source">Source: <code>docs/DECLARATIVE-INPUT.md</code></p>
+      <div class="doc-prose"><h2 id="goals">Goals</h2>
+<p>YAML is the source of truth for input configuration. Support automatic, manual and hybrid mapping equally, offline, without mandatory accounts or registry. UI edits must round-trip to YAML without silently losing unrelated fields. Preserve backward compatibility with existing manifests.</p>
+<h2 id="proposed-schema-illustrative-not-existing-api">Proposed schema (illustrative, not existing API)</h2>
+<pre class="yaml"><code>input:
+  players:
+    - slot: 1
+      device: auto
+      mapping: hybrid
+      profile: ./profiles/dualshock.yaml
+      overrides:
+        south: game.b
+    - slot: 2
+      device: virtual
+      mapping: manual
+      profile: ./profiles/snes-touch.yaml</code></pre>
+<p>Version profile schema; support inline profiles, relative local files and optional pinned registry/Git references. Profiles declare device matching (standard layout, vendor/product where available, not machine-specific IDs), logical controls, button/axis mappings, dead zones, sensitivity, inversion, vibration where supported, accessibility and optional player assignment. Manual mode requires explicit mappings; auto selects compatible profiles deterministically; hybrid overlays explicit overrides. Document precedence and conflicts; reject invalid mappings with actionable errors. Export self-contained configurations with resolved profiles; never include secrets or machine-specific bindings by default.</p>
+<h2 id="architecture">Architecture</h2>
+<p>Input providers (keyboard, USB/Bluetooth gamepads, phone touch controls over a paired web page, browser Gamepad API and native host as supported) -&gt; normalized virtual controls -&gt; emulator-specific adapters. Declare supported capabilities and report unsupported features, never silently claim support. Handle hotplug, reconnect, stable player slots, multiple controllers, focus loss and release of held inputs. Remote multiplayer input may use the same normalized interface with authorization and isolation; no dependency on multiplayer implementation. No arbitrary executable code in profiles.</p>
+<h2 id="virtual-mobile-controller-via-qr-proposed">Virtual mobile controller via QR (proposed)</h2>
+<p><code>device: virtual</code> selects a phone-as-controller source for a player slot; the profile defines the touch layout and maps its buttons to the same normalized controls used by physical devices. The persistent YAML contains the controller type, slot and profile only. Pairing URLs, tokens and session IDs are ephemeral runtime state and must never be written into the manifest, exported profile or logs.</p>
+<h3 id="user-flow">User flow</h3>
+<ol type="1">
+<li>In the Desktop App, choose <strong>Virtual controller (QR)</strong> for a player slot. Game Composer starts a temporary, session-scoped pairing endpoint and displays a QR code plus a short manual URL/code fallback.</li>
+<li>Scan with a phone on the same local network. The link opens a responsive, touch-first controller page in the phone browser; the user does not install an app or create an account.</li>
+<li>After pairing, the phone page shows the selected profile (for example, a SNES layout). Touch press/release events travel over the local transport to Game Composer, become normalized input events, then go through the emulator adapter.</li>
+<li>Closing the phone page, losing its heartbeat, stopping the game or ending the pairing session releases every held input and invalidates the pairing credential.</li>
+</ol>
+<h3 id="pairing-and-transport-requirements">Pairing and transport requirements</h3>
+<ul>
+<li>Pairing is explicit and local by default: bind only to the required LAN interface, use a high-entropy single-use token, bind it to one running game session and player slot, expire it quickly, and allow immediate revocation. Reject reused, expired, malformed or wrong-session tokens.</li>
+<li>Do not create a public tunnel or expose the host API to the internet. Use authenticated HTTPS/WSS on the local network; treat certificate/trust bootstrap for phones as an explicit design requirement. A relay, if added later, must be opt-in and separately reviewed.</li>
+<li>The phone page receives only the control schema/layout and session status; it must not receive local filesystem paths, ROM bytes or other host capabilities. Enforce origin checks, message-size/rate limits and per-slot authorization.</li>
+<li>Use ordered press/release messages, a heartbeat/deadman timeout, and an <code>all-buttons-up</code> reset on disconnect, page hide, tab close, host stop and controller replacement. Haptics are optional and capability-gated.</li>
+<li>Pair one phone to one player slot initially. Multi-phone/multiplayer support must define slot ownership and conflict behavior rather than merging inputs silently.</li>
+</ul>
+<h3 id="acceptance-for-the-virtual-controller-path">Acceptance for the virtual-controller path</h3>
+<ol type="1">
+<li>Selecting the virtual controller in Desktop displays a fresh QR; scanning it on a phone opens the controller page and pairs only to the selected live session/slot.</li>
+<li>Pressing and releasing each mapped touch control emits the expected normalized events and reaches the emulator adapter; verify actual gameplay with input-correlated display evidence, not merely a connected socket.</li>
+<li>Expired, reused, revoked and wrong-session QR credentials are rejected; pairing works on a private LAN without requiring a cloud account or public tunnel.</li>
+<li>Phone disconnect, lost heartbeat, game stop and page refresh release held inputs within the documented timeout; reconnect requires a new valid pairing.</li>
+<li>Verify the desktop and phone layouts at narrow/mobile sizes, touch target sizes, screen rotation, keyboard/screen-reader labels and one-hand accessibility where supported.</li>
+</ol>
+<h2 id="profile-registries">Profile registries</h2>
+<p>Ship curated offline defaults for Xbox, PlayStation, Nintendo, generic controllers and keyboard; support community registries, Git URLs and local collections. Registries optional and discovery-only; version/pin profiles, validate schema and integrity, cache locally, explicit updates, export/import, search by device/console/accessibility. No central server required. Profiles are portable declarative data, not executable plugins.</p>
+<h2 id="acceptance">Acceptance</h2>
+<ol type="1">
+<li>Schema validation, deterministic auto/manual/hybrid resolution, overrides and backwards compatibility tests.</li>
+<li>NES and SNES adapters with actual gameplay input verification, not just simulated frames; document platform/device limitations.</li>
+<li>Test keyboard, representative USB/Bluetooth controllers, two players, hotplug, reconnect, focus loss, unsupported controls and duplicate assignments.</li>
+<li>UI mapping wizard, live input preview, profile import/export and YAML round-trip; transfer profile to another compatible machine and verify identical logical mappings offline.</li>
+<li>Registry discovery, pinned offline cache, malformed profile rejection and no mandatory network access.</li>
+<li>Document configuration examples and emulator capability matrix; do not claim hardware tests without evidence.</li>
+</ol>
+<p>Design RFC only; implementation and testing remain pending.</p>
+</div>
+      <p class="doc-page__back"><a href="index.html">Back to all docs</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer site-foot ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="site-foot__close">
+      <img class="site-foot__logo" src="../assets/brand/logo/kitty-lockup-alpha.webp" width="800" height="642" loading="lazy"
+           alt="The Kitty logo: the pixel-art tuxedo cat in lime headphones over the word KITTY and the line The Game Composer.">
+      <div class="site-foot__cta">
+        <h2 id="close-h">Get Kitty</h2>
+        <p class="t-lead">The code, docs and issue tracker are on GitHub.</p>
+        <a class="btn btn--primary" href="../index.html#start">Get Kitty on GitHub<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+    </div>
+    <nav class="site-foot__links" aria-label="Footer">
+      <div><p class="site-foot__label">Product</p><ul><li><a href="../index.html#discover">Discover</a></li><li><a href="../index.html#create">Create</a></li><li><a href="../index.html#worlds">Worlds</a></li><li><a href="../index.html#player">Player</a></li></ul></div>
+      <div><p class="site-foot__label">Help</p><ul><li><a href="../index.html#start">Install</a></li><li><a href="index.html">Docs</a></li><li><a href="../index.html#questions">FAQ</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer#readme">README</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/blob/main/docs/user-guide.md">User guide</a></li></ul></div>
+      <div><p class="site-foot__label">Support</p><ul><li><a href="https://ko-fi.com/enzojuniorvezzaro" rel="noopener">Ko-fi</a></li><li><a href="https://github.com/sponsors/EnzoVezzaro" rel="noopener">GitHub Sponsors</a></li></ul></div>
+      <div><p class="site-foot__label">Source</p><ul><li><a href="https://github.com/EnzoVezzaro/game-composer">GitHub</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer-registry">Registry</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/releases">Releases</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/blob/main/CHANGELOG.md">Changelog</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/issues">Issues</a></li><li><a href="https://www.npmjs.com/package/@kitty-game-composer/sdk">npm</a></li></ul></div>
+    </nav>
+    <p class="site-foot__legal">&copy; 2026 Kitty. MIT licence.</p>
+  </div>
+</footer>
+
+<script type="module" src="../assets/system.js"></script>
+<script type="module" src="../assets/motion/motion.js"></script>
+</body>
+</html>

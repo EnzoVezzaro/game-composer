@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-ground="sage" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kitty docs</title>
+<meta name="description" content="Kitty is an open-source desktop app that sets up a retro game from one manifest file, runs it in a local Kiri sandbox and opens it in a native player window.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kitty docs">
+<meta property="og:description" content="Set up a game from one gamecomposer.yml file. Kiri runs it on your machine, Kitty opens the player window, and your phone can be the controller.">
+<meta property="og:image" content="share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kitty's Studio home screen with the pixel-art cat logo and quick-start cards">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/brand/png/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../assets/brand/png/icon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="../assets/brand/png/icon-256.png">
+<meta name="theme-color" content="#f5f7f0">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400..500&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/system.css">
+<link rel="stylesheet" href="../assets/ui/cards.css">
+<link rel="stylesheet" href="../assets/motion/motion.css">
+<link rel="stylesheet" href="../assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="../assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #f5f7f0; --p-surface: #fbfbf6; --p-ink: #0b1a25; --p-muted: #576162;
+  --p-accent: #d1f760; --p-accent-ink: #0b1a25; --p-action: #d1f760; --p-action-ink: #0b1a25;
+  --p-inv-bg: #0b1a25; --p-inv-surface: #162a35; --p-inv-ink: #f5f7f0; --p-inv-muted: #a8b4b2;
+  --p-inv-accent: #d1f760; --p-inv-accent-ink: #0b1a25; --p-inv-action: #d1f760; --p-inv-action-ink: #0b1a25;
+  --font-display: "Silkscreen", "Host Grotesk", system-ui, sans-serif;
+  --font-text: "Host Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.01em;
+  --display-tracking-xl: -0.015em;
+}
+</style>
+<link rel="stylesheet" href="../assets/ui/base.css">
+
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="../assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="../assets/moments/moments.js">
+<link rel="modulepreload" href="../assets/moments/lib.js">
+<link rel="modulepreload" href="../assets/moments/line-carries-colour/moment.js">
+
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body>
+<!-- Screenshots: every picture under assets/screenshots/ is a capture of the real Kitty app.
+     Source path and SHA-256 for each file are recorded in landing/CREDITS.md. -->
+
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="nav__logo brand-badge" href="index.html" aria-label="Kitty home"><img class="brand-badge__face" src="../assets/brand/logo/kitty-face.png" alt="" width="256" height="192"><img class="brand-badge__word" src="../assets/brand/logo/kitty-wordmark.png" alt="Kitty" width="480" height="117"></a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="../index.html#discover">Discover</a></div>
+      <div class="nav__item"><a class="nav__link" href="../index.html#create">Create</a></div>
+      <div class="nav__item"><a class="nav__link" href="../index.html#worlds">Worlds</a></div>
+      <div class="nav__item"><a class="nav__link" href="../index.html#player">Player</a></div>
+      <div class="nav__item"><a class="nav__link" href="index.html">Docs</a></div>
+      <div class="nav__item"><a class="nav__link" href="../index.html#questions">FAQ</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="../index.html#start">Get Kitty<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section doc-page">
+    <div class="wrap doc-page__wrap">
+      <p class="doc-page__crumb"><a href="index.html">Docs</a> / E2E-INDEPENDENT-REVIEW</p>
+      <h1 class="doc-page__title">Independent E2E Claims Review</h1>
+      <p class="doc-page__source">Source: <code>docs/E2E-INDEPENDENT-REVIEW.md</code></p>
+      <div class="doc-prose"><h2 id="scope-and-disposition">Scope and disposition</h2>
+<ul>
+<li>Reviewed revision: <code>321e188727d82dca419181c143d700a8f66febc3</code> (<code>feat: integrate Game Composer runtime and examples</code>).</li>
+<li>Review timestamp: <code>2026-11-27T22:37:05-0500 EST</code>.</li>
+<li>Scope: independently challenge claims about game launch, player input, and rendered game output. No source files were changed and no E2E session was launched as part of this review.</li>
+<li><strong>Disposition: UNVERIFIED for playable E2E.</strong> The reviewed tree contains the E2E strategy and an empty report template, but no completed run report or timestamped before/after display captures. The repository documents runnable examples and a runtime path; these are not evidence that a real emulator accepted a game, received input, and rendered the resulting state.</li>
+</ul>
+<h2 id="claim-by-claim-assessment">Claim-by-claim assessment</h2>
+<table>
+<thead>
+<tr>
+<th>Claim in revision</th>
+<th>Status</th>
+<th>Finding and exact command/evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>README calls the Python lifecycle and “browser-based NES example” <strong>Working</strong>.</td>
+<td><strong>UNVERIFIED</strong> as an E2E/playability claim.</td>
+<td>Source and manifest establish that an implementation is present, not that it ran in a real browser or responded to input. The README's suggested launch is <code>gamecompose up</code>, but no timestamped run evidence accompanies it. Exact documentation locator: `git grep -n -i -E 'Working:</td>
+</tr>
+<tr>
+<td>README and SNES example describe <code>gamecompose up</code> as building/starting a service and providing an interactive local player; the SNES page says browser video/audio/controller input are handled by EmulatorJS.</td>
+<td><strong>UNVERIFIED</strong> for live behavior and <strong>UNVERIFIED</strong> for playable response.</td>
+<td>The command printed in the docs is <code>gamecompose --file examples/snes/gamecomposer.yml up</code>; the README NES command is <code>gamecompose up</code>. Neither command alone proves the emulator loaded the artifact, input reached it, or the display changed. Exact documentation locator: `git grep -n -i -E 'gamecompose.*up</td>
+</tr>
+<tr>
+<td>Platform matrix says there is no game-playability claim and that its recorded Kiri container proves only container service, not launch/input/display.</td>
+<td><strong>VERIFIED</strong> as a correctly bounded statement in the document; the historical Kiri observations were not rerun here.</td>
+<td>Its described commands (<code>kiri version</code>, <code>kiri boot --pings 2</code>, <code>kiri ps</code>) prove runtime/container facts only. Exact locator: <code>git grep -n -A 4 'Playability boundary' 321e188 -- docs/PLATFORM-MATRIX.md</code>. No emulator identity, input event, or frame pair is attached there.</td>
+</tr>
+<tr>
+<td>User guide and game-composer spec say no E2E launch/input/display evidence is recorded and do not claim playability.</td>
+<td><strong>VERIFIED</strong> against the committed tree at the reviewed revision.</td>
+<td>Exact evidence inventory: `git ls-tree -r --name-only 321e188</td>
+</tr>
+<tr>
+<td>E2E strategy and acceptance docs require a real emulator launch, deterministic real input, before/after frames, timestamps, and repeat sessions.</td>
+<td><strong>VERIFIED</strong> as requirements/specification only; <strong>UNVERIFIED</strong> as completed execution.</td>
+<td>Exact locator: `git grep -n -E 'Emulator launch</td>
+</tr>
+<tr>
+<td>Player UX says its contracts are not playability evidence and gates any playability statement on real-browser/real-core scenarios.</td>
+<td><strong>VERIFIED</strong> as a documented claims policy; <strong>UNVERIFIED</strong> as scenario execution.</td>
+<td>Exact locator: `git grep -n -E 'Playability disclaimer</td>
+</tr>
+</tbody>
+</table>
+<h2 id="evidence-bar-for-a-verified-playable-claim">Evidence bar for a VERIFIED playable claim</h2>
+<p>No claim that an example is playable or that launch/input/display works can be promoted to VERIFIED from this revision. A follow-up run must record, in one report tied to the commit and exact game/core/browser/host matrix:</p>
+<ol type="1">
+<li>The exact generation/build and launch commands, their exit results, and an ISO-8601 timestamp with timezone for each event.</li>
+<li>The real emulator name/version, host/runtime identity, loaded artifact path and SHA-256, and evidence the emulator reached the running game state.</li>
+<li>A deterministic input control plus press and release timestamps and evidence of delivery to that emulator.</li>
+<li>Raw, timestamped before-input and after-input frames with SHA-256 values, plus an explanation of the visible in-game response. Static page screenshots or an HTTP 200 are insufficient.</li>
+<li>A fresh second-session repeat with its own launch, input, and before/after frame evidence, or a documented justification for a different repeat count.</li>
+</ol>
+<p>Use <code>tests/e2e-strategy/REPORT_TEMPLATE.md</code>; preserve raw logs and captures. A process/container start, served page, loaded JavaScript/ROM, source inspection, or manifest validation does not satisfy the launch → input → display bar.</p>
+<h2 id="reproduction-of-this-reviews-evidence-inventory">Reproduction of this review's evidence inventory</h2>
+<p>Commands were run from the repository root against the checked-out <code>321e188</code> tree:</p>
+<pre class="sh"><code>git rev-parse 321e188^{commit}
+git ls-tree -r --name-only 321e188 | rg -i &#39;(^|/)(REPORT|E2E|.*evidence|.*frame|.*capture)&#39;
+find . -type f \( -iname &#39;*.png&#39; -o -iname &#39;*.jpg&#39; -o -iname &#39;*.jpeg&#39; -o -iname &#39;*.webp&#39; -o -iname &#39;*.mp4&#39; -o -iname &#39;*.webm&#39; \) -not -path &#39;./.git/*&#39; -not -path &#39;*/node_modules/*&#39; -print</code></pre>
+<p>The tracked-file search finds the strategy and blank template only. The workspace search finds no raw image/video captures. This is a revision/workspace inventory, not proof that evidence could not exist outside the repository.</p>
+</div>
+      <p class="doc-page__back"><a href="index.html">Back to all docs</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer site-foot ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="site-foot__close">
+      <img class="site-foot__logo" src="../assets/brand/logo/kitty-lockup-alpha.webp" width="800" height="642" loading="lazy"
+           alt="The Kitty logo: the pixel-art tuxedo cat in lime headphones over the word KITTY and the line The Game Composer.">
+      <div class="site-foot__cta">
+        <h2 id="close-h">Get Kitty</h2>
+        <p class="t-lead">The code, docs and issue tracker are on GitHub.</p>
+        <a class="btn btn--primary" href="../index.html#start">Get Kitty on GitHub<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+    </div>
+    <nav class="site-foot__links" aria-label="Footer">
+      <div><p class="site-foot__label">Product</p><ul><li><a href="../index.html#discover">Discover</a></li><li><a href="../index.html#create">Create</a></li><li><a href="../index.html#worlds">Worlds</a></li><li><a href="../index.html#player">Player</a></li></ul></div>
+      <div><p class="site-foot__label">Help</p><ul><li><a href="../index.html#start">Install</a></li><li><a href="index.html">Docs</a></li><li><a href="../index.html#questions">FAQ</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer#readme">README</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/blob/main/docs/user-guide.md">User guide</a></li></ul></div>
+      <div><p class="site-foot__label">Support</p><ul><li><a href="https://ko-fi.com/enzojuniorvezzaro" rel="noopener">Ko-fi</a></li><li><a href="https://github.com/sponsors/EnzoVezzaro" rel="noopener">GitHub Sponsors</a></li></ul></div>
+      <div><p class="site-foot__label">Source</p><ul><li><a href="https://github.com/EnzoVezzaro/game-composer">GitHub</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer-registry">Registry</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/releases">Releases</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/blob/main/CHANGELOG.md">Changelog</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/issues">Issues</a></li><li><a href="https://www.npmjs.com/package/@kitty-game-composer/sdk">npm</a></li></ul></div>
+    </nav>
+    <p class="site-foot__legal">&copy; 2026 Kitty. MIT licence.</p>
+  </div>
+</footer>
+
+<script type="module" src="../assets/system.js"></script>
+<script type="module" src="../assets/motion/motion.js"></script>
+</body>
+</html>

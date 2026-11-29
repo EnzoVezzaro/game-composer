@@ -1,0 +1,1158 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-ground="sage" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kitty docs</title>
+<meta name="description" content="Kitty is an open-source desktop app that sets up a retro game from one manifest file, runs it in a local Kiri sandbox and opens it in a native player window.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kitty docs">
+<meta property="og:description" content="Set up a game from one gamecomposer.yml file. Kiri runs it on your machine, Kitty opens the player window, and your phone can be the controller.">
+<meta property="og:image" content="share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kitty's Studio home screen with the pixel-art cat logo and quick-start cards">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/brand/png/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../assets/brand/png/icon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="../assets/brand/png/icon-256.png">
+<meta name="theme-color" content="#f5f7f0">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400..500&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/system.css">
+<link rel="stylesheet" href="../assets/ui/cards.css">
+<link rel="stylesheet" href="../assets/motion/motion.css">
+<link rel="stylesheet" href="../assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="../assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #f5f7f0; --p-surface: #fbfbf6; --p-ink: #0b1a25; --p-muted: #576162;
+  --p-accent: #d1f760; --p-accent-ink: #0b1a25; --p-action: #d1f760; --p-action-ink: #0b1a25;
+  --p-inv-bg: #0b1a25; --p-inv-surface: #162a35; --p-inv-ink: #f5f7f0; --p-inv-muted: #a8b4b2;
+  --p-inv-accent: #d1f760; --p-inv-accent-ink: #0b1a25; --p-inv-action: #d1f760; --p-inv-action-ink: #0b1a25;
+  --font-display: "Silkscreen", "Host Grotesk", system-ui, sans-serif;
+  --font-text: "Host Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.01em;
+  --display-tracking-xl: -0.015em;
+}
+</style>
+<link rel="stylesheet" href="../assets/ui/base.css">
+
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="../assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="../assets/moments/moments.js">
+<link rel="modulepreload" href="../assets/moments/lib.js">
+<link rel="modulepreload" href="../assets/moments/line-carries-colour/moment.js">
+
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body>
+<!-- Screenshots: every picture under assets/screenshots/ is a capture of the real Kitty app.
+     Source path and SHA-256 for each file are recorded in landing/CREDITS.md. -->
+
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="nav__logo brand-badge" href="index.html" aria-label="Kitty home"><img class="brand-badge__face" src="../assets/brand/logo/kitty-face.png" alt="" width="256" height="192"><img class="brand-badge__word" src="../assets/brand/logo/kitty-wordmark.png" alt="Kitty" width="480" height="117"></a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="../index.html#discover">Discover</a></div>
+      <div class="nav__item"><a class="nav__link" href="../index.html#create">Create</a></div>
+      <div class="nav__item"><a class="nav__link" href="../index.html#worlds">Worlds</a></div>
+      <div class="nav__item"><a class="nav__link" href="../index.html#player">Player</a></div>
+      <div class="nav__item"><a class="nav__link" href="index.html">Docs</a></div>
+      <div class="nav__item"><a class="nav__link" href="../index.html#questions">FAQ</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="../index.html#start">Get Kitty<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section doc-page">
+    <div class="wrap doc-page__wrap">
+      <p class="doc-page__crumb"><a href="index.html">Docs</a> / REGISTRY-EXPANSION</p>
+      <h1 class="doc-page__title">Registry expansion — audit, additions and evidence</h1>
+      <p class="doc-page__source">Source: <code>docs/REGISTRY-EXPANSION.md</code></p>
+      <div class="doc-prose"><p>Branch <code>EnzoVezzaro/gc-registry-expand</code>, base <code>8db94f4</code> (item 189 SQLite catalog +<br />
+URL/N64 wizard, item 184 catalog seed). Local commits only; no push, PR, merge,<br />
+public-registry edit, credentials, tunnel change or spend. Work is confined to<br />
+this worktree; the main checkout was not touched.</p>
+<p>The audit below was compiled before any catalog entry was added. Phase 3 is<br />
+filled in with real, one-by-one sessions after the additions.</p>
+<h2 id="1-what-exists-today">1. What exists today</h2>
+<table>
+<thead>
+<tr>
+<th>Surface</th>
+<th>Reality</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Public registry <code>EnzoVezzaro/game-composer-registry</code> at pinned commit <code>fddd40bd…</code></td>
+<td>2 real consoles (<code>jsnes-nes</code>, <code>emulatorjs-snes</code>), 2 games (<code>8bit-table-tennis</code>, <code>pocket-bugs</code>), 3 controllers (<code>nes-pad</code>, <code>snes-pad</code>, <code>keyboard</code>); 10 templates. N64 trio is merged locally by <code>gamecomposer/local_catalog.py</code> at read time.</td>
+</tr>
+<tr>
+<td>Item 184 local catalog seed</td>
+<td>10/10/10, but 7 of the 10 consoles and 6 of the 10 controllers are saved configurations of the same three/four registry items, and all 10 games are synthetic <code>Composer Test Cart</code> ROMs (<code>tests/catalog_seed/FINAL-REPORT.md</code>). Not real platform coverage.</td>
+</tr>
+<tr>
+<td>Source of truth</td>
+<td><code>catalog.sqlite3</code> via <code>CatalogDB</code>; <code>library.json</code> is a mirror. <code>Library.resolve_parts</code> turns saved configs back into registry ids.</td>
+</tr>
+<tr>
+<td>Runtime</td>
+<td><code>preview.compose</code> builds a v0.2 manifest from a console's <code>manifest</code> fragment + a game + a controller. <code>sandboxes.create*</code> writes it with verified assets, then <code>gamecompose up</code> builds/runs it on Kiri. Linux is the target guest; macOS is only the dev host.</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Pin update (item 212): the public registry has since advanced to commit<br />
+<code>ecdb90a49a0a7e5115421c53731a61543dde1f9a</code> (tag <code>2026.11.29</code>), which now<br />
+ships the full 15 consoles / 38 games / 14 controllers / 10 templates. The<br />
+<code>fddd40bd…</code> row above is the historical snapshot that this audit was taken<br />
+against; see <a href="#">REGISTRY.md</a> for the current pin.</p>
+</blockquote>
+<h3 id="what-a-console-entry-needs-to-actually-run">What a console entry needs to actually run</h3>
+<ol type="1">
+<li><code>manifest.environment</code>: Linux guest, <code>build: ./image</code>, command/args/workingDir/env.</li>
+<li><code>manifest.emulator</code>: pinned HTTPS <code>source</code> (SHA-256, size cap), executable and argv; <code>{game}</code> is replaced with the mounted ROM.</li>
+<li><code>manifest.outputs</code>: <code>video: browser-local</code> plus a <code>port</code>; the guest serves a player page on that port.</li>
+<li><code>buildContext</code> + <code>files</code>: the image context (<code>Dockerfile</code>, <code>player.html</code>, <code>serve.py</code>) copied into the sandbox.</li>
+<li><code>supportedControls</code> and at least one controller with a <code>defaultMapping</code> for the console's <code>platform</code>.</li>
+<li>A game whose <code>platform</code> equals the console's <code>platform</code>, with a fetchable, verified ROM.</li>
+<li>A BIOS-free core — the architecture has no legal BIOS distribution path.</li>
+</ol>
+<p>Existing consoles:</p>
+<table>
+<thead>
+<tr>
+<th>Console</th>
+<th>Emulator/core</th>
+<th>Image</th>
+<th>Player page</th>
+<th>Port</th>
+<th>Input</th>
+<th>Game source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>jsnes-nes</code></td>
+<td>JSNES 2.1.0 (<code>Apache-2.0</code>)</td>
+<td><code>python:3.12-alpine</code>, JSNES + license bundled</td>
+<td><code>consoles/jsnes-nes/image/player.html</code> (JSNES browser canvas, gamepad polling, save/load)</td>
+<td>8080</td>
+<td>NES pad / keyboard</td>
+<td>MIT <code>table_tennis_v1.0.nes</code> (bundled)</td>
+</tr>
+<tr>
+<td><code>emulatorjs-snes</code></td>
+<td>EmulatorJS 4.2.3 / <code>snes9x</code> (<code>GPL-3.0</code>)</td>
+<td><code>python:3.12-alpine</code>, loader at runtime from pinned CDN</td>
+<td><code>consoles/emulatorjs-snes/image/player.html</code> (<code>EJS_core='snes9x'</code>, <code>window.__GC_SNES_INPUT__</code>)</td>
+<td>8084</td>
+<td>SNES pad</td>
+<td>MIT <code>pocket-bugs.sfc</code> by pinned URL</td>
+</tr>
+<tr>
+<td><code>gopher64-n64</code></td>
+<td>gopher64 1.2.4 (<code>GPL-3.0</code>)</td>
+<td><code>ubuntu:24.04</code> + Xvfb/xdotool/ImageMagick</td>
+<td><code>examples/n64/image/player.html</code> (<code>/frame.jpg</code>, <code>/input</code>)</td>
+<td>8086</td>
+<td>N64 pad via X11 key events</td>
+<td>user-supplied URL, SHA-pinned</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-console-candidates-emulatorjs--libretro-browser-player-model">2. Console candidates (EmulatorJS / libretro browser player model)</h2>
+<p>Core names, BIOS requirements and licensing were read from<br />
+<code>https://emulatorjs.org/docs/systems/*</code> and <code>/docs4devs/cores</code> (EmulatorJS 4.2.3);<br />
+the loader at <code>https://cdn.emulatorjs.org/4.2.3/data/loader.js</code> is pinned by<br />
+SHA-256 in the existing registry. Core binaries are fetched by the browser at<br />
+run time and are not re-hosted, so the GPL/MPL license is honored without<br />
+redistributing emulator bytes.</p>
+<table>
+<thead>
+<tr>
+<th>System</th>
+<th>EJS core</th>
+<th>Core license</th>
+<th>BIOS</th>
+<th>Runs in current architecture?</th>
+<th>Disposition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NES/Famicom</td>
+<td><code>nes</code> → fceumm</td>
+<td>GPL-2.0</td>
+<td>none (Disk System/Game Genie only)</td>
+<td>yes, browser player</td>
+<td><strong>added</strong> <code>ejs-nes-fceumm</code></td>
+</tr>
+<tr>
+<td>NES/Famicom</td>
+<td><code>nestopia</code></td>
+<td>GPL-2.0</td>
+<td>none</td>
+<td>yes</td>
+<td><strong>added</strong> <code>ejs-nes-nestopia</code></td>
+</tr>
+<tr>
+<td>SNES</td>
+<td><code>snes9x</code></td>
+<td>GPL-2.0</td>
+<td>none (BS-X optional)</td>
+<td>yes</td>
+<td><strong>added</strong> <code>ejs-snes-snes9x</code></td>
+</tr>
+<tr>
+<td>SNES</td>
+<td><code>bsnes</code></td>
+<td>GPL-3.0</td>
+<td>none</td>
+<td>core did not start in a real browser session (90 s timeout, also with the upstream <code>pocket-bugs</code> ROM)</td>
+<td><strong>blocked, not added</strong>: <code>ejs-snes-bsnes</code></td>
+</tr>
+<tr>
+<td>Game Boy</td>
+<td><code>gb</code> → gambatte</td>
+<td>GPL-2.0</td>
+<td>optional</td>
+<td>yes</td>
+<td><strong>added</strong> <code>ejs-gb-gambatte</code></td>
+</tr>
+<tr>
+<td>Game Boy</td>
+<td><code>mgba</code></td>
+<td>MPL-2.0</td>
+<td>optional</td>
+<td>yes</td>
+<td><strong>added</strong> <code>ejs-gb-mgba</code></td>
+</tr>
+<tr>
+<td>Game Boy Color</td>
+<td><code>gb</code> → gambatte (accepts <code>.gbc</code>)</td>
+<td>GPL-2.0</td>
+<td>optional</td>
+<td>yes</td>
+<td><strong>added</strong> <code>ejs-gbc-gambatte</code></td>
+</tr>
+<tr>
+<td>Game Boy Color</td>
+<td><code>mgba</code></td>
+<td>MPL-2.0</td>
+<td>optional</td>
+<td>yes</td>
+<td><strong>added</strong> <code>ejs-gbc-mgba</code></td>
+</tr>
+<tr>
+<td>Game Boy Advance</td>
+<td><code>gba</code> → mGBA</td>
+<td>MPL-2.0</td>
+<td>optional</td>
+<td>yes</td>
+<td><strong>added</strong> <code>ejs-gba-mgba</code></td>
+</tr>
+<tr>
+<td>Nintendo 64</td>
+<td><code>mupen64plus_next</code></td>
+<td>GPL-2.0</td>
+<td>none</td>
+<td>started but frame counter stayed at 1 (<code>table index is out of bounds</code>)</td>
+<td><strong>blocked, not added</strong>: <code>ejs-n64-mupen</code></td>
+</tr>
+<tr>
+<td>Nintendo 64</td>
+<td><code>parallel-n64</code></td>
+<td>GPL-2.0</td>
+<td>none</td>
+<td>core did not start in a real browser session (90 s timeout)</td>
+<td><strong>blocked, not added</strong>: <code>ejs-n64-parallel</code></td>
+</tr>
+<tr>
+<td>Atari 2600</td>
+<td><code>stella2014</code></td>
+<td>GPL-2.0</td>
+<td>none</td>
+<td>yes</td>
+<td><strong>added</strong> <code>ejs-a2600-stella</code></td>
+</tr>
+<tr>
+<td>Sega Master System</td>
+<td><code>segaMS</code> → smsplus</td>
+<td>GPL-2.0</td>
+<td>none required by smsplus</td>
+<td>yes</td>
+<td><strong>added</strong> <code>ejs-sms-smsplus</code> (MIT RoboZZle ROM)</td>
+</tr>
+<tr>
+<td>Sega Game Gear</td>
+<td><code>segaGG</code> → genesis_plus_gx</td>
+<td>GPL-2.0</td>
+<td>optional</td>
+<td>core starts but the captured canvas stays black (no visible game/input response)</td>
+<td><strong>blocked, not added</strong>: <code>ejs-gg-genesis</code></td>
+</tr>
+<tr>
+<td>Mega Drive / Genesis</td>
+<td><code>segaMD</code> → genesis_plus_gx</td>
+<td>GPL-2.0</td>
+<td>TMSS optional</td>
+<td>core starts, frame counter advances, but title screen never changes on input</td>
+<td><strong>blocked, not added</strong>: <code>ejs-md-genesis</code></td>
+</tr>
+<tr>
+<td>Atari 5200</td>
+<td><code>atari5200</code> → a5200</td>
+<td>GPL-2.0</td>
+<td>none</td>
+<td>yes</td>
+<td>blocked: no licensed game found.</td>
+</tr>
+<tr>
+<td>Atari 7800</td>
+<td><code>atari7800</code> → prosystem</td>
+<td>GPL-2.0</td>
+<td>optional</td>
+<td>yes</td>
+<td>blocked: no licensed game found.</td>
+</tr>
+<tr>
+<td>PC Engine / TurboGrafx-16</td>
+<td><code>pce</code> → mednafen_pce</td>
+<td>GPL-2.0</td>
+<td>none</td>
+<td><code>PAGEERROR: memory access out of bounds</code>, frame counter stuck at 1</td>
+<td><strong>blocked, not added</strong>: <code>ejs-pce-mednafen</code></td>
+</tr>
+<tr>
+<td>Neo Geo Pocket</td>
+<td><code>ngp</code> → mednafen_ngp</td>
+<td>GPL-2.0</td>
+<td>none</td>
+<td>yes</td>
+<td><strong>added</strong> <code>ejs-ngp-mednafen</code> (GPLv3+ Fast And Fourier ROM)</td>
+</tr>
+<tr>
+<td>WonderSwan</td>
+<td><code>ws</code> → mednafen_wswan</td>
+<td>GPL-2.0</td>
+<td>none</td>
+<td>yes</td>
+<td><strong>added</strong> <code>ejs-ws-mednafen</code> (GPLv3+ Ihmesorsa ROM)</td>
+</tr>
+<tr>
+<td>Virtual Boy</td>
+<td><code>vb</code> → beetle_vb</td>
+<td>GPL-2.0</td>
+<td>none</td>
+<td>yes</td>
+<td><strong>added</strong> <code>ejs-vb-beetle</code> (GPLv3+ Hover Demo ROM)</td>
+</tr>
+<tr>
+<td>Sega 32X</td>
+<td><code>sega32x</code> → picodrive</td>
+<td>GPL-2.0</td>
+<td>none</td>
+<td>yes (docs warn some picodrive cores are broken)</td>
+<td>blocked: no licensed game found.</td>
+</tr>
+<tr>
+<td>Atari Lynx</td>
+<td><code>handy</code></td>
+<td>GPL-2.0</td>
+<td><strong>required</strong> proprietary <code>lynxboot.img</code></td>
+<td>no</td>
+<td>skipped: no legal BIOS path.</td>
+</tr>
+<tr>
+<td>ColecoVision</td>
+<td><code>gearcoleco</code></td>
+<td>GPL-2.0</td>
+<td><strong>required</strong> proprietary <code>colecovision.rom</code></td>
+<td>no</td>
+<td>skipped.</td>
+</tr>
+<tr>
+<td>Nintendo DS</td>
+<td><code>melonds</code>/<code>desmume</code></td>
+<td>GPL-2.0</td>
+<td><strong>required</strong> proprietary ARM BIOS + firmware</td>
+<td>no</td>
+<td>skipped.</td>
+</tr>
+<tr>
+<td>PlayStation</td>
+<td><code>pcsx_rearmed</code>/<code>mednafen_psx_hw</code></td>
+<td>GPL-2.0</td>
+<td><strong>required</strong> proprietary BIOS</td>
+<td>no</td>
+<td>skipped.</td>
+</tr>
+<tr>
+<td>Sega CD / Saturn / 3DO / PSP / C64 etc.</td>
+<td>picodrive / yabause / opera / ppsspp / vice</td>
+<td>various</td>
+<td>proprietary BIOS or system ROMs</td>
+<td>no</td>
+<td>skipped.</td>
+</tr>
+<tr>
+<td>MSX</td>
+<td>no core in EJS 4.2.3</td>
+<td>—</td>
+<td>—</td>
+<td>no</td>
+<td>skipped: unsupported core.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-game-candidates">3. Game candidates</h2>
+<p><code>/Users/mac/Desktop/Github/awesome-homebrew-games/data/collection.json</code> was the<br />
+first source: 70 entries, all hubs/scenes/tools/links; only 7 are named games,<br />
+none has a license field, a direct ROM URL, a size or a digest. It is useful as<br />
+a discovery index but cannot evidence redistribution rights, so no entry was<br />
+taken from it.</p>
+<p>Licensed games were instead taken from three authoritative Homebrew Hub<br />
+databases, whose <code>game.json</code> carries an explicit <code>gameLicense</code> and developer:</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Pinned commit</th>
+<th>Entries scanned</th>
+<th>With explicit game license</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nesdev-org/homebrew-db</code></td>
+<td><code>7410c2d3e7cebbea4b4c68fd151c76c4aa46791c</code></td>
+<td>25</td>
+<td>8</td>
+</tr>
+<tr>
+<td><code>gbdev/database</code></td>
+<td><code>da546b35b9f732177a417701d527d3d9ce1df39d</code></td>
+<td>1377</td>
+<td>90 (filtered to MIT/GPL/Zlib/CC-BY/Unlicense)</td>
+</tr>
+<tr>
+<td><code>gbadev-org/games</code></td>
+<td><code>fa2a53895c130c37d4a49533f8f28b559b0618a8</code></td>
+<td>255</td>
+<td>14</td>
+</tr>
+</tbody>
+</table>
+<p>Plus well-known single-project homebrew from canonical release/raw URLs with<br />
+the author's MIT/GPL license in the source repository. Every selected game is<br />
+pinned by canonical HTTPS URL + SHA-256 + byte size; the license metadata (or<br />
+license text) is stored in <code>registry-staging/licenses/</code> next to the asset<br />
+descriptor. No commercial ROM, abandonware, BIOS or unclear-license file was<br />
+added. Game files larger than 5 MiB are pinned by URL+SHA only; in fact <strong>all</strong><br />
+staged games are URL+SHA pins, so no third-party ROM bytes are committed.</p>
+<h2 id="4-controller-candidates">4. Controller candidates</h2>
+<p>One real input profile per supported system (layout, button names, default<br />
+keyboard and gamepad mapping) plus generic Xbox/PlayStation/phone profiles.<br />
+The phone virtual pad uses the wire names from item 187<br />
+(<code>desktop/virtual-controller/input-map.cjs</code>: A/B/SELECT/START/UP/DOWN/LEFT/RIGHT)<br />
+and <code>gamepads: 0</code>. No saved-configuration variants were used as filler.</p>
+<h2 id="5-what-was-added">5. What was added</h2>
+<ul>
+<li><code>registry-staging/</code> — <code>catalog-spec.json</code>, <code>generate.py</code>, generated <code>index.json</code><br />
+(64 entries in the public one-<code>kind</code> format), image contexts, icons, layouts<br />
+and 40 license files. Every file is pinned by path/size/SHA-256.</li>
+<li><code>gamecomposer/staging_catalog.py</code> — additive merge of the staged index into<br />
+the default catalog; local files get <code>localPath</code> so <code>Registry.file</code> reads them.</li>
+<li><code>gamecomposer/local_catalog.py</code> — one additive call to the staging merge.</li>
+<li><code>gamecomposer/catalog_seed.py</code> — <code>install_expansion()</code> installs all staged<br />
+entries through the real <code>Library</code>/SQLite API; games go through<br />
+<code>add_from_url</code> with SHA/size verification. Existing <code>install()</code> unchanged.</li>
+<li><code>tests/registry-expansion/test_staging_catalog.py</code> — 10 tests, no network.</li>
+<li><code>tests/registry-expansion/e2e.py</code> + <code>capture.cjs</code> — one real Kiri/browser session per staged entry.</li>
+</ul>
+<p>Counts after merge (real entries, excluding config variants): <strong>16 consoles</strong><br />
+(3 existing + 13 new), <strong>43 games</strong> (3 existing + 40 new), <strong>15 controllers</strong><br />
+(4 existing + 11 new).</p>
+<h2 id="6-phase-3--real-sessions-one-entry-at-a-time">6. Phase 3 — real sessions, one entry at a time</h2>
+<p>Evidence is produced by <code>tests/registry-expansion/e2e.py</code> (Python/API lifecycle)<br />
+and <code>tests/registry-expansion/capture.cjs</code> (Playwright). Each row uses a fresh<br />
+disposable sandbox, a real <code>gamecompose up</code> against Kiri, a real browser click<br />
+on Start Game, deterministic input through the page's input boundary, before/<br />
+after canvas captures with SHA-256, and <code>down</code> of only that disposable sandbox.<br />
+No existing sandbox (including <code>gc174-acceptance</code>) is stopped or removed.</p>
+<p>The PASS/FAIL table is written to <code>tests/registry-expansion/evidence/REPORT.md</code><br />
+and reproduced in section 8. A row is PASS only when all of: container up,<br />
+player HTTP 200, emulator <code>started</code>, a frame captured, input delivered to the<br />
+core, and a distinct after-frame. Static checks or API-only evidence never<br />
+count as PASS. Result: <strong>all 64 staged entries PASS</strong> (13 consoles, 40 games,<br />
+11 controllers). Eight additional candidates failed this bar and were removed<br />
+from the staged catalog; they are recorded in section 9.</p>
+<h2 id="7-honest-boundary">7. Honest boundary</h2>
+<p>Adding an entry is not the same as publishing it: the public registry and its<br />
+pinned digest are untouched. Hosting ROM bytes or the emulator cores in that<br />
+repo would require a separate license review and the owner's approval.</p>
+<h2 id="8-final-per-entry-report">8. Final per-entry report</h2>
+<p>Every row below has a real Kiri session behind it. PASS requires: container up, player HTTP 200, emulator started, canvas frame captured, input delivered to the core, and a distinct after-frame. No static check is counted.</p>
+<p>PASS counts: <strong>13/13 consoles, 40/40 games, 11/11 controllers</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>kind</th>
+<th>id</th>
+<th>license</th>
+<th>SHA-256 (ROM)</th>
+<th>status</th>
+<th>evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>console</td>
+<td><code>ejs-nes-fceumm</code></td>
+<td>GPL-3.0</td>
+<td><code>—</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/console-ejs-nes-fceumm.json</code></td>
+</tr>
+<tr>
+<td>console</td>
+<td><code>ejs-nes-nestopia</code></td>
+<td>GPL-2.0</td>
+<td><code>—</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/console-ejs-nes-nestopia.json</code></td>
+</tr>
+<tr>
+<td>console</td>
+<td><code>ejs-snes-snes9x</code></td>
+<td>GPL-2.0</td>
+<td><code>—</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/console-ejs-snes-snes9x.json</code></td>
+</tr>
+<tr>
+<td>console</td>
+<td><code>ejs-gb-gambatte</code></td>
+<td>GPL-2.0</td>
+<td><code>—</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/console-ejs-gb-gambatte.json</code></td>
+</tr>
+<tr>
+<td>console</td>
+<td><code>ejs-gb-mgba</code></td>
+<td>MPL-2.0</td>
+<td><code>—</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/console-ejs-gb-mgba.json</code></td>
+</tr>
+<tr>
+<td>console</td>
+<td><code>ejs-gbc-gambatte</code></td>
+<td>GPL-2.0</td>
+<td><code>—</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/console-ejs-gbc-gambatte.json</code></td>
+</tr>
+<tr>
+<td>console</td>
+<td><code>ejs-gbc-mgba</code></td>
+<td>MPL-2.0</td>
+<td><code>—</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/console-ejs-gbc-mgba.json</code></td>
+</tr>
+<tr>
+<td>console</td>
+<td><code>ejs-gba-mgba</code></td>
+<td>MPL-2.0</td>
+<td><code>—</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/console-ejs-gba-mgba.json</code></td>
+</tr>
+<tr>
+<td>console</td>
+<td><code>ejs-a2600-stella</code></td>
+<td>GPL-2.0</td>
+<td><code>—</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/console-ejs-a2600-stella.json</code></td>
+</tr>
+<tr>
+<td>console</td>
+<td><code>ejs-sms-smsplus</code></td>
+<td>GPL-2.0</td>
+<td><code>—</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/console-ejs-sms-smsplus.json</code></td>
+</tr>
+<tr>
+<td>console</td>
+<td><code>ejs-ngp-mednafen</code></td>
+<td>GPL-2.0</td>
+<td><code>—</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/console-ejs-ngp-mednafen.json</code></td>
+</tr>
+<tr>
+<td>console</td>
+<td><code>ejs-ws-mednafen</code></td>
+<td>GPL-2.0</td>
+<td><code>—</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/console-ejs-ws-mednafen.json</code></td>
+</tr>
+<tr>
+<td>console</td>
+<td><code>ejs-vb-beetle</code></td>
+<td>GPL-2.0</td>
+<td><code>—</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/console-ejs-vb-beetle.json</code></td>
+</tr>
+<tr>
+<td>game</td>
+<td><code>db-annalog</code></td>
+<td>GPL-3.0-or-later</td>
+<td><code>4f485e6583b3543ec6976c618c0bcfccd2a164ed7018cf92ff8c0f27b507061d</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/game-db-annalog.json</code></td>
+</tr>
+<tr>
+<td>game</td>
+<td><code>db-croom</code></td>
+<td>GPL-3.0-or-later</td>
+<td><code>9b0b1e9b14b07a2e69db287e04f711e16af42b6cc85523b66bdfa640df80507a</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/game-db-croom.json</code></td>
+</tr>
+<tr>
+<td>game</td>
+<td><code>db-cybercoaster</code></td>
+<td>CC-BY-4.0</td>
+<td><code>40a7631e1ae15b2120437f080b623ea23c11d475429d568f11d33b0f80e234b1</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/game-db-cybercoaster.json</code></td>
+</tr>
+<tr>
+<td>game</td>
+<td><code>db-novathesquirrel</code></td>
+<td>GPL-3.0-or-later</td>
+<td><code>e4780e90b9d1587489bfb797d2ca395be21371ea9262fa9f87f99324ec6960ab</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/game-db-novathesquirrel.json</code></td>
+</tr>
+<tr>
+<td>game</td>
+<td><code>db-rhde</code></td>
+<td>FSFAP</td>
+<td><code>b2c4748a5b3651e393572046daf126213653b58b55472cdfdf4b863834dd0241</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/game-db-rhde.json</code></td>
+</tr>
+<tr>
+<td>game</td>
+<td><code>db-thwaite</code></td>
+<td>GPL-3.0-or-later</td>
+<td><code>80e0918ea17577477c2f1b16beefadf457f207931ffbeae7612d8d230f999843</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/game-db-thwaite.json</code></td>
+</tr>
+<tr>
+<td>game</td>
+<td><code>db-zap-ruder</code></td>
+<td>Zlib</td>
+<td><code>dc007ccbeeb8aebe19e8ec08091c0a1140a22254804d7443dc82f3b955934d8b</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/game-db-zap-ruder.json</code></td>
+</tr>
+<tr>
+<td>game</td>
+<td><code>db-flooder</code></td>
+<td>MIT</td>
+<td><code>fc5b3c68dc9a8685eabe3dc69f937a0e703a236821b3d710bc60c797a85957e4</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/game-db-flooder.json</code></td>
+</tr>
+<tr>
+<td>game</td>
+<td><code>db-tobutobugirl</code></td>
+<td>MIT</td>
+<td><code>5d3871cae77db2287807e8914fd21f76203e73aa3fec20955489d45cb4571d8f</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/game-db-tobutobugirl.json</code></td>
+</tr>
+<tr>
+<td>game</td>
+<td><code>db-porklike-gb</code></td>
+<td>MIT</td>
+<td><code>d4ee86833a580c92aa789aef03407b90a6cc6eb27e70d3477c41c970d0cf3f11</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/game-db-porklike-gb.json</code></td>
+</tr>
+<tr>
+<td>game</td>
+<td><code>db-droneboy</code></td>
+<td>MIT</td>
+<td><code>5c7aeadb6ee836f6091975d5e57c0759705c4c3d5ead5d19cd6496f7c7e8134a</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/game-db-droneboy.json</code></td>
+</tr>
+<tr>
+<td>game</td>
+<td><code>db-wyrmhole</code></td>
+<td>MIT</td>
+<td><code>a5e07f89119ee9c93aa50ec1ff828b2441781fa9b1a137f03af7b6c53ce03252</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/game-db-wyrmhole.json</code></td>
+</tr>
+<tr>
+<td>game</td>
+<td><code>db-plantboy</code></td>
+<td>MIT</td>
+<td><code>4b62569dfa8eda20912166b66306ff71885282916e78d760e2a7e3ec4ab3aa01</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/game-db-plantboy.json</code></td>
+</tr>
+<tr>
+<td>game</td>
+<td><code>db-shock-lobster</code></td>
+<td>ZLib</td>
+<td><code>f14efd0340903b1b00d7e8b4b39687d4bc33355ac7742267ccfddfe92f54a611</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/game-db-shock-lobster.json</code></td>
+</tr>
+<tr>
+<td>game</td>
+<td><code>db-carazu</code></td>
+<td>GPL-3.0-or-later</td>
+<td><code>eef9dea9ecba15be7b21f3495e8c8bad937a0b2245cac09eec8baf61dfc91fb5</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/game-db-carazu.json</code></td>
+</tr>
+<tr>
+<td>game</td>
+<td><code>db-maxpirate</code></td>
+<td>MIT</td>
+<td><code>ade748a976cc87d382cf538daf441a3545c324c81d5fcda1f89ec0511b227d7a</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/game-db-maxpirate.json</code></td>
+</tr>
+<tr>
+<td>game</td>
+<td><code>db-bit-bang</code></td>
+<td>GPL-3.0-or-later</td>
+<td><code>2a4e25370cab3fa7b76a7ca630321b585be70aa4030ac776228c0641154c7735</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/game-db-bit-bang.json</code></td>
+</tr>
+<tr>
+<td>game</td>
+<td><code>db-tobutobugirldeluxe</code></td>
+<td>MIT</td>
+<td><code>0a0e8018dbbc8d7f8cd99f05e7cdc7b4cc9e358ecfe9377ebfb2291a84c6e310</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/game-db-tobutobugirldeluxe.json</code></td>
+</tr>
+<tr>
+<td>game</td>
+<td><code>db-gbhack</code></td>
+<td>MIT</td>
+<td><code>f93a27e8b6272771bbba96105a2754f27ffc3f8317d71c063bdbd60dd0d74527</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/game-db-gbhack.json</code></td>
+</tr>
+<tr>
+<td>game</td>
+<td><code>db-a-slime-travel</code></td>
+<td>Zlib</td>
+<td><code>a92919a1e0d78683f0a245de55d3fc1a0fc07df74a758084ab2e552cb3bc115c</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/game-db-a-slime-travel.json</code></td>
+</tr>
+<tr>
+<td>game</td>
+<td><code>db-minicraft-gba</code></td>
+<td>GPL-3.0-or-later</td>
+<td><code>d0a62b6457b0d6fab383c417dca7ce9bcb9e239ced4c047e5fcbd1e010844caf</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/game-db-minicraft-gba.json</code></td>
+</tr>
+<tr>
+<td>game</td>
+<td><code>db-grimlight</code></td>
+<td>MIT</td>
+<td><code>440759f57cde56652713421c1d537c9742363981fe5a3190960962a46f6f8132</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/game-db-grimlight.json</code></td>
+</tr>
+<tr>
+<td>game</td>
+<td><code>db-meteorain-gba-jam-2021</code></td>
+<td>MIT</td>
+<td><code>ce45d4624c385bf2aa4545aee8613cfff5f4b1f3879a0c704dfc5e349f64798d</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/game-db-meteorain-gba-jam-2021.json</code></td>
+</tr>
+<tr>
+<td>game</td>
+<td><code>db-ucity-advance</code></td>
+<td>GPL-3.0-or-later</td>
+<td><code>c94413b46c45af5d4ba050f69a53db0df7a4bd5f58b13e347f64f8eed03cff7a</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/game-db-ucity-advance.json</code></td>
+</tr>
+<tr>
+<td>game</td>
+<td><code>db-gbatris</code></td>
+<td>GPL-3.0-or-later</td>
+<td><code>607ba9f6ad2a3b7af9863bc8ee979fe77c77619119c22e8ab04cfa4729255c67</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/game-db-gbatris.json</code></td>
+</tr>
+<tr>
+<td>game</td>
+<td><code>db-xniq</code></td>
+<td>MIT</td>
+<td><code>49da35070ebfc3760a07354a0f90a68c16bd0590046cc99d8a7dfcd947563cc1</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/game-db-xniq.json</code></td>
+</tr>
+<tr>
+<td>game</td>
+<td><code>galaxy-patrol</code></td>
+<td>MIT</td>
+<td><code>97c1757ffd6a5bc1a591809b2b0f8988741f61f6abd82889c148ecae8a2f471f</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/game-galaxy-patrol.json</code></td>
+</tr>
+<tr>
+<td>game</td>
+<td><code>falling-nes</code></td>
+<td>MIT</td>
+<td><code>e22b947542c2d7e595bf84725b333be7af8189c5965b9c53e356a249c7d79943</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/game-falling-nes.json</code></td>
+</tr>
+<tr>
+<td>game</td>
+<td><code>stallar</code></td>
+<td>MIT</td>
+<td><code>b5584e142db178fc356b70d635cb290f250a85569461b5915969617740c551f0</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/game-stallar.json</code></td>
+</tr>
+<tr>
+<td>game</td>
+<td><code>famidash</code></td>
+<td>MIT</td>
+<td><code>128910cf18ed312d9623249e32751329cd2696f5f870bbd65cd7ca50cece859d</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/game-famidash.json</code></td>
+</tr>
+<tr>
+<td>game</td>
+<td><code>poachermon</code></td>
+<td>MIT</td>
+<td><code>67a4109d6aad21a59c3f9f267966e838fa04d24a7a04e2359f5052b3548dfa3c</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/game-poachermon.json</code></td>
+</tr>
+<tr>
+<td>game</td>
+<td><code>roborun-nes</code></td>
+<td>GPL-3.0-or-later</td>
+<td><code>16a3c5d52d8f4d71322e2e24530c66292c015f5969d38ace826a9231eb5ea516</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/game-roborun-nes.json</code></td>
+</tr>
+<tr>
+<td>game</td>
+<td><code>tortimer</code></td>
+<td>MIT</td>
+<td><code>fee3ad2e7e3bed2e60f2722c5cb828e8831a800a8a09013dff548f17651ae241</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/game-tortimer.json</code></td>
+</tr>
+<tr>
+<td>game</td>
+<td><code>pipes-2600</code></td>
+<td>MIT</td>
+<td><code>5313fe8d2733d7d8e0ce5b53c4708552b8fb4daffe25fb5fb841cee350e7ff60</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/game-pipes-2600.json</code></td>
+</tr>
+<tr>
+<td>game</td>
+<td><code>atari-pong</code></td>
+<td>MIT</td>
+<td><code>1d0a3c775cdebcc161b7db10e6f6c0701126d11bd8ebb91fe9a7fdd17e571ea2</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/game-atari-pong.json</code></td>
+</tr>
+<tr>
+<td>game</td>
+<td><code>cyloid</code></td>
+<td>MIT</td>
+<td><code>1f000378288dedd61cbb4970f53d66cbd82406bad5f48127db683d2c3954e12a</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/game-cyloid.json</code></td>
+</tr>
+<tr>
+<td>game</td>
+<td><code>robozzle-sms</code></td>
+<td>MIT</td>
+<td><code>c6ce30e7f0aaec6e2fdc951734c50778dd8b265522fd3ffdc6b8178177a2ce5d</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/game-robozzle-sms.json</code></td>
+</tr>
+<tr>
+<td>game</td>
+<td><code>fast-and-fourier-ngp</code></td>
+<td>GPL-3.0-or-later (ps5-payload-dev/websrv repository license)</td>
+<td><code>12f983e9f688357e71060d781cf59da02733f7d1e08f3503906bf3a4a46ee46a</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/game-fast-and-fourier-ngp.json</code></td>
+</tr>
+<tr>
+<td>game</td>
+<td><code>ihmesorsa-ws</code></td>
+<td>GPL-3.0-or-later (ps5-payload-dev/websrv repository license)</td>
+<td><code>a068b9506ccb646acd0bbf99d97d63a112b385acee72ebaeccd9915e1888a7f6</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/game-ihmesorsa-ws.json</code></td>
+</tr>
+<tr>
+<td>game</td>
+<td><code>hover-vb</code></td>
+<td>GPL-3.0-or-later (ps5-payload-dev/websrv repository license)</td>
+<td><code>60c02282f65caa7e0dec750c839fdf3da3ade545227138572795660f90319bcf</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/game-hover-vb.json</code></td>
+</tr>
+<tr>
+<td>controller</td>
+<td><code>gb-pad</code></td>
+<td>MIT</td>
+<td><code>—</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/controller-gb-pad.json</code></td>
+</tr>
+<tr>
+<td>controller</td>
+<td><code>gbc-pad</code></td>
+<td>MIT</td>
+<td><code>—</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/controller-gbc-pad.json</code></td>
+</tr>
+<tr>
+<td>controller</td>
+<td><code>gba-pad</code></td>
+<td>MIT</td>
+<td><code>—</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/controller-gba-pad.json</code></td>
+</tr>
+<tr>
+<td>controller</td>
+<td><code>sms-pad</code></td>
+<td>MIT</td>
+<td><code>—</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/controller-sms-pad.json</code></td>
+</tr>
+<tr>
+<td>controller</td>
+<td><code>a2600-pad</code></td>
+<td>MIT</td>
+<td><code>—</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/controller-a2600-pad.json</code></td>
+</tr>
+<tr>
+<td>controller</td>
+<td><code>ngp-pad</code></td>
+<td>MIT</td>
+<td><code>—</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/controller-ngp-pad.json</code></td>
+</tr>
+<tr>
+<td>controller</td>
+<td><code>ws-pad</code></td>
+<td>MIT</td>
+<td><code>—</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/controller-ws-pad.json</code></td>
+</tr>
+<tr>
+<td>controller</td>
+<td><code>vb-pad</code></td>
+<td>MIT</td>
+<td><code>—</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/controller-vb-pad.json</code></td>
+</tr>
+<tr>
+<td>controller</td>
+<td><code>xbox-pad</code></td>
+<td>MIT</td>
+<td><code>—</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/controller-xbox-pad.json</code></td>
+</tr>
+<tr>
+<td>controller</td>
+<td><code>playstation-pad</code></td>
+<td>MIT</td>
+<td><code>—</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/controller-playstation-pad.json</code></td>
+</tr>
+<tr>
+<td>controller</td>
+<td><code>phone-virtual</code></td>
+<td>MIT</td>
+<td><code>—</code></td>
+<td>PASS</td>
+<td><code>tests/registry-expansion/evidence/controller-phone-virtual.json</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="9-runtime-blocked-and-removed-candidates">9. Runtime-blocked and removed candidates</h2>
+<p>Every candidate below was staged and exercised in a real session, then removed<br />
+because it did not meet the evidence bar (or had no console at all). Raw<br />
+evidence files remain under <code>tests/registry-expansion/evidence/</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Candidate</th>
+<th>Exact reason</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ejs-snes-bsnes</code></td>
+<td><code>page.waitForFunction: Timeout 90000ms exceeded</code>; core never set <code>EJS_emulator.started</code>, also with the upstream <code>pocket-bugs</code> ROM.</td>
+<td><code>console-ejs-snes-bsnes.json</code></td>
+</tr>
+<tr>
+<td><code>ejs-n64-mupen</code></td>
+<td>Core started but frame counter stayed at 1 and <code>PAGEERROR: table index is out of bounds</code>; frames identical.</td>
+<td><code>console-ejs-n64-mupen.json</code></td>
+</tr>
+<tr>
+<td><code>ejs-n64-parallel</code></td>
+<td><code>page.waitForFunction: Timeout 90000ms exceeded</code>; core never started.</td>
+<td><code>console-ejs-n64-parallel.json</code></td>
+</tr>
+<tr>
+<td><code>ejs-gg-genesis</code> / <code>gg-pad</code> with Sega Tween</td>
+<td>Core started and frames advanced, but the captured canvas stayed black (no visible game or input response), including a <code>requestAnimationFrame</code> / <code>toDataURL</code> capture.</td>
+<td><code>session-01fix2.json</code>, <code>diag-gg-rAF-before.png</code></td>
+</tr>
+<tr>
+<td><code>ejs-md-genesis</code> / <code>md-pad</code> with the MIT test ROM and The Kessler Incident</td>
+<td>Core started and frames advanced, but the title screen never changed after 14 gamepad indexes and keyboard input; no input-to-display proof.</td>
+<td><code>session-02fix2.json</code>, <code>session-03fix1.json</code></td>
+</tr>
+<tr>
+<td><code>ejs-pce-mednafen</code> / <code>pce-pad</code></td>
+<td><code>PAGEERROR: memory access out of bounds</code>, frame counter stuck at 1; after fixing the unsafe ROM filename the core still did not render.</td>
+<td><code>session-03fix2.json</code></td>
+</tr>
+<tr>
+<td><code>a5200-pad</code>, <code>a7800-pad</code></td>
+<td><strong>staged, no console yet</strong>: no open-licensed homebrew ROM with a canonical URL could be found for Atari 5200/7800; their earlier PASS rows were on GB systems and proved nothing, so they were removed.</td>
+<td><code>controller-a5200-pad.json</code>, <code>controller-a7800-pad.json</code> (historical, invalid)</td>
+</tr>
+<tr>
+<td><code>gg-pad</code>, <code>md-pad</code>, <code>pce-pad</code></td>
+<td>Removed together with their consoles above: staged, no console that passes the evidence bar.</td>
+<td>see rows above</td>
+</tr>
+</tbody>
+</table>
+<p>The four replacement pads <em>were</em> fixed with real consoles and games of their<br />
+own systems: <code>sms-pad</code> → <code>ejs-sms-smsplus</code> + MIT RoboZZle SMS, <code>ngp-pad</code> →<br />
+<code>ejs-ngp-mednafen</code> + Fast And Fourier, <code>ws-pad</code> → <code>ejs-ws-mednafen</code> +<br />
+Ihmesorsa, <code>vb-pad</code> → <code>ejs-vb-beetle</code> + Hover Demo. The three generic profiles<br />
+were re-checked against real games: <code>xbox-pad</code> on <code>RoboRun NES 1.1</code><br />
+(<code>ejs-nes-nestopia</code>), <code>playstation-pad</code> on <code>Annalog</code> (<code>ejs-nes-fceumm</code>), and<br />
+<code>phone-virtual</code> on <code>Annalog</code> (<code>ejs-nes-fceumm</code>). All three show a captured<br />
+frame pair with input delivered to the core.</p>
+<h2 id="10-runtime-network-dependency-loaderjs--cores">10. Runtime network dependency (loader.js / cores)</h2>
+<p>The EmulatorJS player page requests <code>/emulator.js</code>, which the guest serves from<br />
+the manifest's pinned emulator source:<br />
+<code>https://cdn.emulatorjs.org/4.2.3/data/loader.js</code>, SHA-256<br />
+<code>69e0903bf1e2f62ced78895e7e511fa26e11316f7eb734925c35e919ba1287b2</code> (7,594 bytes). The digest is verified on every fetch and the<br />
+player also sets <code>EJS_pathtodata</code> to the same pinned 4.2.3 CDN directory, so the<br />
+libretro core WASM/data are downloaded by the browser at run time. <strong>This is a<br />
+real network dependency</strong>; offline runs need those bytes cached. Vendoring<br />
+<code>loader.js</code> would be cheap (7.6 KB per console image), but the cores are much<br />
+larger and still CDN-hosted, and changing the player contract would require<br />
+re-running all 64 sessions, so it was not done in this review. Pinning is<br />
+already in place and enforced by <code>registry.py</code>.</p>
+<h2 id="11-verification-and-cleanup-review-follow-up">11. Verification and cleanup (review follow-up)</h2>
+<ul>
+<li><code>npm --prefix desktop test</code>: <strong>303 tests, 303 pass, 0 fail</strong>.</li>
+<li><code>npm --prefix desktop run check</code>: clean, exit 0.</li>
+<li><code>npm --prefix sdk test</code>: <strong>18 tests, 18 pass, 0 fail</strong>.</li>
+<li>Python suite (<code>PYTHONPATH=. .venv/bin/python -m pytest -q --ignore=tests/url-source --ignore=tests/url-swarm</code>):<br />
+<strong>256 passed, 11 subtests passed</strong>.</li>
+<li><code>git diff --check</code>: clean.</li>
+<li>All disposable sandboxes created by the original run and this review were<br />
+<code>down</code>-ed and removed. <code>gc174-acceptance</code> and every pre-existing sandbox<br />
+were left untouched.</li>
+</ul>
+</div>
+      <p class="doc-page__back"><a href="index.html">Back to all docs</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer site-foot ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="site-foot__close">
+      <img class="site-foot__logo" src="../assets/brand/logo/kitty-lockup-alpha.webp" width="800" height="642" loading="lazy"
+           alt="The Kitty logo: the pixel-art tuxedo cat in lime headphones over the word KITTY and the line The Game Composer.">
+      <div class="site-foot__cta">
+        <h2 id="close-h">Get Kitty</h2>
+        <p class="t-lead">The code, docs and issue tracker are on GitHub.</p>
+        <a class="btn btn--primary" href="../index.html#start">Get Kitty on GitHub<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+    </div>
+    <nav class="site-foot__links" aria-label="Footer">
+      <div><p class="site-foot__label">Product</p><ul><li><a href="../index.html#discover">Discover</a></li><li><a href="../index.html#create">Create</a></li><li><a href="../index.html#worlds">Worlds</a></li><li><a href="../index.html#player">Player</a></li></ul></div>
+      <div><p class="site-foot__label">Help</p><ul><li><a href="../index.html#start">Install</a></li><li><a href="index.html">Docs</a></li><li><a href="../index.html#questions">FAQ</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer#readme">README</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/blob/main/docs/user-guide.md">User guide</a></li></ul></div>
+      <div><p class="site-foot__label">Support</p><ul><li><a href="https://ko-fi.com/enzojuniorvezzaro" rel="noopener">Ko-fi</a></li><li><a href="https://github.com/sponsors/EnzoVezzaro" rel="noopener">GitHub Sponsors</a></li></ul></div>
+      <div><p class="site-foot__label">Source</p><ul><li><a href="https://github.com/EnzoVezzaro/game-composer">GitHub</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer-registry">Registry</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/releases">Releases</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/blob/main/CHANGELOG.md">Changelog</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/issues">Issues</a></li><li><a href="https://www.npmjs.com/package/@kitty-game-composer/sdk">npm</a></li></ul></div>
+    </nav>
+    <p class="site-foot__legal">&copy; 2026 Kitty. MIT licence.</p>
+  </div>
+</footer>
+
+<script type="module" src="../assets/system.js"></script>
+<script type="module" src="../assets/motion/motion.js"></script>
+</body>
+</html>

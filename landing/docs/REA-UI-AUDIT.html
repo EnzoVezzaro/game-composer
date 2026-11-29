@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-ground="sage" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kitty docs</title>
+<meta name="description" content="Kitty is an open-source desktop app that sets up a retro game from one manifest file, runs it in a local Kiri sandbox and opens it in a native player window.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kitty docs">
+<meta property="og:description" content="Set up a game from one gamecomposer.yml file. Kiri runs it on your machine, Kitty opens the player window, and your phone can be the controller.">
+<meta property="og:image" content="share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kitty's Studio home screen with the pixel-art cat logo and quick-start cards">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/brand/png/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../assets/brand/png/icon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="../assets/brand/png/icon-256.png">
+<meta name="theme-color" content="#f5f7f0">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400..500&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/system.css">
+<link rel="stylesheet" href="../assets/ui/cards.css">
+<link rel="stylesheet" href="../assets/motion/motion.css">
+<link rel="stylesheet" href="../assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="../assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #f5f7f0; --p-surface: #fbfbf6; --p-ink: #0b1a25; --p-muted: #576162;
+  --p-accent: #d1f760; --p-accent-ink: #0b1a25; --p-action: #d1f760; --p-action-ink: #0b1a25;
+  --p-inv-bg: #0b1a25; --p-inv-surface: #162a35; --p-inv-ink: #f5f7f0; --p-inv-muted: #a8b4b2;
+  --p-inv-accent: #d1f760; --p-inv-accent-ink: #0b1a25; --p-inv-action: #d1f760; --p-inv-action-ink: #0b1a25;
+  --font-display: "Silkscreen", "Host Grotesk", system-ui, sans-serif;
+  --font-text: "Host Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.01em;
+  --display-tracking-xl: -0.015em;
+}
+</style>
+<link rel="stylesheet" href="../assets/ui/base.css">
+
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="../assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="../assets/moments/moments.js">
+<link rel="modulepreload" href="../assets/moments/lib.js">
+<link rel="modulepreload" href="../assets/moments/line-carries-colour/moment.js">
+
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body>
+<!-- Screenshots: every picture under assets/screenshots/ is a capture of the real Kitty app.
+     Source path and SHA-256 for each file are recorded in landing/CREDITS.md. -->
+
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="nav__logo brand-badge" href="index.html" aria-label="Kitty home"><img class="brand-badge__face" src="../assets/brand/logo/kitty-face.png" alt="" width="256" height="192"><img class="brand-badge__word" src="../assets/brand/logo/kitty-wordmark.png" alt="Kitty" width="480" height="117"></a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="../index.html#discover">Discover</a></div>
+      <div class="nav__item"><a class="nav__link" href="../index.html#create">Create</a></div>
+      <div class="nav__item"><a class="nav__link" href="../index.html#worlds">Worlds</a></div>
+      <div class="nav__item"><a class="nav__link" href="../index.html#player">Player</a></div>
+      <div class="nav__item"><a class="nav__link" href="index.html">Docs</a></div>
+      <div class="nav__item"><a class="nav__link" href="../index.html#questions">FAQ</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="../index.html#start">Get Kitty<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section doc-page">
+    <div class="wrap doc-page__wrap">
+      <p class="doc-page__crumb"><a href="index.html">Docs</a> / REA-UI-AUDIT</p>
+      <h1 class="doc-page__title">REA UI audit — Kitty desktop app (2026-11-28)</h1>
+      <p class="doc-page__source">Source: <code>docs/REA-UI-AUDIT.md</code></p>
+      <div class="doc-prose"><p>Scope: phase 1 of the owner's 2026 UI/UX redesign. Subject is the first-party Electron app in<br />
+<code>desktop/</code> on branch <code>gc-ui-voxel</code> (baseline: local <code>main</code>, which already contains the first<br />
+gaming-console redesign). Excluded from analysis: <code>node_modules/</code>, historical screenshots,<br />
+generated artifacts, the separate landing page worktree, and this repository's <code>.venv</code>.</p>
+<p>REA output is <strong>static evidence only</strong>. Every claim below that affects the redesign was checked<br />
+against source, tests, or a safe read-only inspection; runtime behaviour that was not exercised is<br />
+listed under "Unresolved questions". Historical screenshots are evidence of what was captured,<br />
+not proof of the current build.</p>
+<h2 id="1-rea-command-result">1. REA command result</h2>
+<p>CLI available: <code>npx rea-agents@latest</code> resolved to <code>rea@6.10.1</code>.</p>
+<p>First attempt (with CSS and HTML paths included) <strong>failed</strong>. Exact error:</p>
+<pre class="json"><code>{&quot;error&quot;:&quot;JavaScript application analysis failed&quot;,&quot;code&quot;:&quot;invalid_request&quot;,&quot;category&quot;:&quot;invalid_input&quot;,&quot;message&quot;:&quot;Analysis input is invalid. Check the arguments and try again.&quot;,&quot;retryable&quot;:false,&quot;remediation&quot;:{&quot;action&quot;:&quot;Read the declared input schema or CLI usage for analyze_javascript_application; if using MCP and the catalog may be stale, call tools/list. Correct the listed fields, then retry. Do not repeat the unchanged call.&quot;},&quot;recovery&quot;:{&quot;kind&quot;:&quot;inspect_input_contract&quot;,&quot;operation&quot;:&quot;analyze_javascript_application&quot;},&quot;details&quot;:{&quot;operation&quot;:&quot;analyze_javascript_application&quot;,&quot;issues&quot;:[{&quot;path&quot;:[&quot;sourcePath&quot;,18],&quot;reason&quot;:&quot;invalid_value&quot;,&quot;message&quot;:&quot;Select an exact relevant file path from the artifact inventory; no globs or path aliases.&quot;},{&quot;path&quot;:[&quot;sourcePath&quot;,26],&quot;reason&quot;:&quot;invalid_value&quot;,&quot;message&quot;:&quot;Select an exact relevant file path from the artifact inventory; no globs or path aliases.&quot;},{&quot;path&quot;:[&quot;sourcePath&quot;,27],&quot;reason&quot;:&quot;invalid_value&quot;,&quot;message&quot;:&quot;Select an exact relevant file path from the artifact inventory; no globs or path aliases.&quot;}]}}</code></pre>
+<p>The rejected paths were <code>src/styles.css</code>, <code>src/styles/tokens.css</code> and <code>src/styles/views.css</code>:<br />
+REA inventories JavaScript application sources only. No fallback source audit was needed.</p>
+<p>Successful command, run from <code>desktop/</code> (source list = the 30 first-party <code>.js</code>/<code>.cjs</code> files under<br />
+<code>src/</code>, written to a temporary <code>--source-paths-json</code> file outside the repo):</p>
+<pre class="sh"><code>npx rea-agents@latest analyze-javascript-application . \
+  --artifact-format directory \
+  --source-paths-json &lt;tmp&gt;/js-paths.json \
+  --detail summary \
+  --evidence_output &lt;tmp&gt;/rea-evidence.json \
+  --format json</code></pre>
+<p>Exit 0. Summary evidence id<br />
+<code>ev_727973a0704e817aa82f3d587ad68394d97c75222c2d036a9f4160bd8c94b159</code>; parent analysis evidence<br />
+id <code>ev_17934bb66e43ea008c67078a94a7e15ee403f74d73007efb90ef677c8f87b420</code>. Coverage<br />
+<code>complete-within-view</code> (examined 215 / total 215 inventory rows); 67 relevant files, 30 parsed<br />
+JavaScript files, 0 parse failures, 30,222 AST nodes, 232 findings, 188,709 text bytes read.<br />
+The evidence bundle and summaries were kept outside the worktree; nothing was committed.</p>
+<p>REA's Electron boundary summary: 1 BrowserWindow, 4 explicit <code>webPreferences</code>, 1 preload<br />
+entrypoint, 1 <code>contextBridge</code> API, 22 IPC operations / 21 literal channels, 20 renderer<br />
+transmissions, 2 renderer listeners, <code>electron_semantics: partial</code>, 22 limitations. Important<br />
+limitations: 37 inventoried files outside the caller-selected scope; 1 Electron-loading source<br />
+only partially examined; 20 renderer transmissions ambiguous; <code>main_handlers: 0</code> and<br />
+<code>exposed_api_members: 0</code> are <strong>not evidence of absence</strong> (handlers are registered through an<br />
+injected <code>ipcMain</code> object and the bridge object is built dynamically). Source and tests confirm<br />
+19 <code>ipcMain.handle</code> channels, 19 matching <code>ipcRenderer.invoke</code> channels, and 20 frozen bridge<br />
+members (<code>desktop/test/preload-contract.test.cjs</code>, "the preload exposes only the documented<br />
+bridge functions").</p>
+<h2 id="2-verified-findings">2. Verified findings</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Finding</th>
+<th>Evidence (static + verification)</th>
+<th>Consequence for redesign</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1</td>
+<td>Electron shell has <code>contextIsolation: true</code>, <code>nodeIntegration: false</code>, <code>sandbox: true</code>, preload from <code>src/preload.cjs</code>; navigation is denied (<code>will-navigate</code> prevented, <code>setWindowOpenHandler</code> denies).</td>
+<td>REA BrowserWindow/webPreferences; <code>app.cjs</code> <code>createWindow</code>; <code>preload-contract</code> and <code>desktop-functionality</code> tests.</td>
+<td>Keep exactly these preferences; renderer must stay plain local HTML/CSS/JS with no Node access.</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>Strict CSP: <code>default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:</code>.</td>
+<td><code>index.html</code> line 7; <code>ui-ux</code> test.</td>
+<td>No CDN scripts or remote fonts; any future 3D or font asset must be a local <code>'self'</code> file.</td>
+</tr>
+<tr>
+<td>F3</td>
+<td>One frozen <code>contextBridge</code> API with 20 functions; 19 invoke channels are paired with 19 <code>ipcMain.handle</code> handlers; two event channels (<code>lifecycle:phase</code>, <code>tray:navigate</code>).</td>
+<td><code>preload.cjs</code>; <code>main.cjs</code>; <code>preload-contract</code> test. REA could not pair them statically.</td>
+<td>Preserve the IPC contract and channel names; new UI must call these functions, not add renderer-side Node.</td>
+</tr>
+<tr>
+<td>F4</td>
+<td>IPC inputs are validated: lifecycle allow-list <code>up/status/logs/stop/down</code>, instance id <code>/^[a-z0-9]{1,16}$/</code>, service-name patterns, project must be open, registry operation and payload object required, settings validated and versioned, loopback-only URL for player links.</td>
+<td><code>main.cjs</code> (<code>LIFECYCLE_OPERATIONS</code>, <code>instanceFrom</code>, <code>isLoopbackUrl</code>, <code>registry:request</code>), <code>settings-schema.js</code>, <code>python-api-bridge.cjs</code>; corresponding tests.</td>
+<td>Keep every guard; "AI-native" presentation must not bypass validation.</td>
+</tr>
+<tr>
+<td>F5</td>
+<td>Python is the single source of truth for YAML and schema validation via <code>gamecomposer.api</code>; renderer has no YAML library and asks Python for parse/dump/validate/import.</td>
+<td><code>main.cjs</code> <code>registry:request</code>; <code>python-request-bridge.cjs</code>; <code>gamecomposer/api.py</code> <code>REGISTRY_OPERATIONS</code>; <code>tests/schema</code>, <code>tests/registry</code>.</td>
+<td>Do not reimplement validation in the renderer; manifest editor stays two-way synced through Python.</td>
+</tr>
+<tr>
+<td>F6</td>
+<td>Sandboxes are real Kiri state. <code>gamecompose ls</code> feeds <code>sandboxes:list</code>; the model maps container states to <code>unknown/starting/running/stopped/error</code>. Several instances per project and several projects are supported; per-instance request keys prevent cross-cancellation.</td>
+<td><code>main.cjs</code> <code>listSandboxes</code>, <code>requestKey</code>; <code>sandbox-model.js</code>; <code>tests/instances</code>, <code>desktop/test/sandbox-model.test.cjs</code>, <code>contract-adapter.test.cjs</code>.</td>
+<td>New "Worlds/Sandboxes" surface must keep the record shape and instance identity <code>(project, instance, service, manifest, template)</code>.</td>
+</tr>
+<tr>
+<td>F7</td>
+<td>Declared resources (CPUs/memory) are manifest specs, not measured telemetry. Health is a loopback probe (<code>responding</code> / <code>HTTP n</code> / <code>no response</code>); <code>views/sandboxes.js</code> has <code>uptime</code>, <code>cpu</code>, <code>memory</code> columns that are not wired to live values.</td>
+<td><code>sandbox-model.js</code> <code>describeService</code>; <code>main.cjs</code> <code>sandbox:probe</code>; <code>views/sandboxes.js</code>.</td>
+<td>Never render fake metrics, CPU graphs or uptime clocks in the new design; show declared values labelled as declared.</td>
+</tr>
+<tr>
+<td>F8</td>
+<td>Preview is read-only; only the final wizard <code>Create</code> calls <code>sandbox.create*</code> with <code>start: true</code>. Cancel, Back and validation failures create nothing.</td>
+<td><code>wizard-shell.js</code> <code>advanceWizard</code>, <code>preview</code>; <code>gamecomposer/api.py</code>; acceptance evidence <code>desktop/docs/screenshots/174/README.md</code>.</td>
+<td>Keep explicit Create before any sandbox or container exists.</td>
+</tr>
+<tr>
+<td>F9</td>
+<td>Local games stay local: file picker/drag-drop path + SHA-256, copied into the user data library; registry entries are downloaded with pinned digests; no upload path exists.</td>
+<td><code>preload.cjs</code> pickers; <code>wizard-shell.js</code> drop target; <code>gamecomposer/library.py</code>, <code>registry.py</code>; <code>tests/registry</code>.</td>
+<td>Do not add cloud sync, upload or remote font/image fetches.</td>
+</tr>
+<tr>
+<td>F10</td>
+<td>Navigation is duplicated: <code>renderer.js</code> owns <code>project</code>/<code>sandboxes</code> <code>showView</code>, while <code>wizard-shell.js</code> owns <code>registry</code>, <code>consoles</code>, <code>games</code>, <code>controllers</code>, <code>settings</code> in a dynamically appended <code>.wizard-shell</code> panel and rebinds the same two rail buttons. <code>nav.js</code> has a back stack and breadcrumbs but <code>wizard-shell</code> only calls <code>nav.go</code>; its Back is a wizard-step decrement.</td>
+<td>Source of both files; <code>nav.js</code>; <code>wizard-modules.test.cjs</code>.</td>
+<td>Replace with a single routed shell; preserve existing route ids as aliases so tests and capabilities stay intact.</td>
+</tr>
+<tr>
+<td>F11</td>
+<td>Five-step wizard is a panel overlay with no route of its own: Source → Name + description → Configure → Manifest → Review &amp; Create. Schema form walks all v0.2 properties and folds advanced keys into <code>&lt;details&gt;</code>.</td>
+<td><code>views/wizard.js</code>, <code>schema-form.js</code>, <code>wizard-shell.js</code>; <code>views-wizard</code>/<code>schema-form</code> tests.</td>
+<td>Compress to Select / Configure / Review &amp; Launch without dropping fields, validation, Back or Advanced.</td>
+</tr>
+<tr>
+<td>F12</td>
+<td>Settings has nine groups and a versioned main-process store; defaults include <code>appearance.accent: 'blue'</code>, which the current CSS does not use. Theme/locale can change live; some changes say "restart needed".</td>
+<td><code>settings-schema.js</code>, <code>settings-store.cjs</code>, <code>views/settings.js</code>, <code>settings.cjs</code>; <code>settings-store</code>/<code>views-settings</code> tests.</td>
+<td>Keep keys/migration stable; map accent to the new lime system in phase 5 without breaking stored settings.</td>
+</tr>
+<tr>
+<td>F13</td>
+<td>i18n tables exist for en/es and cover registry/wizard/settings labels, but the renderer, wizard shell, status pills and rail labels contain hard-coded English strings, and <code>aria-label</code>s are often constructed in English.</td>
+<td><code>i18n/en.js</code>, <code>es.js</code>, <code>i18n.js</code>; <code>renderer.js</code>, <code>wizard-shell.js</code>; <code>views-*/i18n</code> tests (table parity only).</td>
+<td>Move all new copy through <code>t()</code>; audit hard-coded strings while rebuilding each surface.</td>
+</tr>
+<tr>
+<td>F14</td>
+<td>Focus is partially preserved by <code>preserveFocus()</code> and <code>data-focus-key</code> after full list rebuilds; rail arrows and table row arrows are keyboard-navigable; focus ring is 2px.</td>
+<td><code>renderer.js</code> <code>preserveFocus</code>/<code>initKeyboard</code>; <code>styles.css</code>; <code>ui-ux</code> test.</td>
+<td>Keep keyboard paths and focus-visible rings; prefer stable DOM regions over rebuild-and-restore.</td>
+</tr>
+<tr>
+<td>F15</td>
+<td>Baseline visual language is the v4 gaming-console pass (lime window bezel, 112px rail, 64px display type, stat strip, kind-coded covers, chunky framed panels). The cat mark in <code>desktop/assets/brand/</code> is unchanged.</td>
+<td><code>DESIGN.md</code> (baseline), <code>desktop/docs/screenshots/redesign/README.md</code>, <code>index.html</code>, <code>styles.css</code>/<code>styles/*</code>.</td>
+<td>Replace composition and surfaces where the new brief conflicts; keep the cat asset file names and all ids/aria-labels/tests.</td>
+</tr>
+<tr>
+<td>F16</td>
+<td>Historical v4 capture evidence is unreliable: <code>v4-02-registry.png</code> and <code>v4-06-sandboxes.png</code> are byte-identical (MD5 <code>c89c592f5c126084cdae1827afdb34ff</code>), and only four distinct hashes exist across twelve <code>v4-*.png</code> files.</td>
+<td>Direct hash comparison of <code>desktop/docs/screenshots/redesign/v4-*.png</code>.</td>
+<td>Do not use those frames as route proof in the new work; recapture with per-view assertions when phase 5 lands.</td>
+</tr>
+<tr>
+<td>F17</td>
+<td>Baseline suites are green in this worktree after installing local dependencies: desktop 185 pass / 0 fail, SDK 18 / 0 fail, Python 215 pass + 11 subtests (URL-source test excluded), <code>npm run check</code> OK.</td>
+<td>Commands recorded in §5; no code changed in phase 1.</td>
+<td>Use these counts as the regression baseline for phases 2–5.</td>
+</tr>
+</tbody>
+</table>
+<p>The tray/menu-bar path (<code>tray.cjs</code>, <code>tray-menu.cjs</code>, <code>insight.cjs</code>) reads the same Kiri listing and<br />
+validates <code>manifest</code>/<code>instance</code>/<code>service</code> against it before <code>stop</code>/<code>down</code>/<code>logs</code>; the store's<br />
+<code>showInMenuBar</code> key is the only setting it exposes. It is part of the state inventory even though<br />
+it lives outside the renderer.</p>
+<h2 id="3-route-feature-and-state-inventory">3. Route, feature and state inventory</h2>
+<h3 id="destinations-and-routes-existing-identifiers-must-survive">Destinations and routes (existing identifiers must survive)</h3>
+<table>
+<thead>
+<tr>
+<th>Existing route / id</th>
+<th>Current host</th>
+<th>What it does</th>
+<th>New home (phase 2)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>project</code> (<code>#view-project</code>, <code>#nav-project</code>)</td>
+<td><code>renderer.js</code></td>
+<td>Runtime banner, open manifest/file, local template cards</td>
+<td>Studio home (same route id)</td>
+</tr>
+<tr>
+<td><code>sandboxes</code> (<code>#view-sandboxes</code>, <code>#nav-sandboxes</code>)</td>
+<td><code>renderer.js</code> + <code>sandbox-model.js</code></td>
+<td>Live Kiri list, summary, instance/service actions, detail + logs, "other" sandboxes</td>
+<td>Sandboxes / Worlds</td>
+</tr>
+<tr>
+<td><code>registry</code> (<code>data-route</code>)</td>
+<td><code>wizard-shell.js</code>, <code>views/registry.js</code></td>
+<td>Catalog grid, chips/search, read-only preview, Add to library / Use in new sandbox</td>
+<td>Discover registry</td>
+</tr>
+<tr>
+<td><code>registry/detail</code> (implicit preview overlay)</td>
+<td><code>wizard-shell.js</code> <code>preview()</code></td>
+<td>Detail of one pinned entry and its read-only manifest</td>
+<td>Discover registry → detail panel (keep as subroute)</td>
+</tr>
+<tr>
+<td><code>consoles</code>, <code>games</code>, <code>controllers</code></td>
+<td><code>wizard-shell.js</code>, <code>views/library.js</code>, <code>views/controller.js</code></td>
+<td>Local library lists, add local game, favorite/edit (games), controller layout/remap module</td>
+<td>Library (three sections)</td>
+</tr>
+<tr>
+<td>wizard overlay (<code>wizard</code> state, 5 steps)</td>
+<td><code>views/wizard.js</code>, <code>wizard-shell.js</code>, <code>schema-form.js</code></td>
+<td>Select source, name/description, schema form, YAML editor + validation, Create</td>
+<td>3-stage creation flow (route alias retained)</td>
+</tr>
+<tr>
+<td><code>settings</code> (<code>data-route</code>, 9 groups)</td>
+<td><code>wizard-shell.js</code>, <code>views/settings.js</code>, settings store</td>
+<td>Appearance, language, runtime, registry, library, sandboxes, controllers, menu bar, about</td>
+<td>Settings</td>
+</tr>
+<tr>
+<td>tray navigation (<code>newSandbox</code>, <code>sandbox</code>, <code>logs</code>)</td>
+<td><code>app.cjs</code>, <code>tray.cjs</code></td>
+<td>Opens/focuses the app and selects a row or the creation path</td>
+<td>Entry points into Studio / Worlds</td>
+</tr>
+<tr>
+<td><code>nav.js</code> back stack + breadcrumb</td>
+<td><code>nav.js</code></td>
+<td>Route labels for six destinations plus wizard</td>
+<td>Shared by the single routed shell</td>
+</tr>
+</tbody>
+</table>
+<h3 id="feature-inventory-all-preserved">Feature inventory (all preserved)</h3>
+<ul>
+<li>Runtime check/install command/copy; Python re-detect; runtime HUD.</li>
+<li>Open manifest from disk; open shipped templates; multiple projects open simultaneously; close project without stopping sandboxes; restore projects from Kiri listing.</li>
+<li>Registry catalog online/offline cache, four kinds, search, kind/console filters, detail, preview, verified checksum/license/version metadata, Add to library, Use in new sandbox.</li>
+<li>Library: consoles, games (file/folder, title, console, cover, favorite, edit, notes, last played), controllers; local files stored/hashed in user data dir.</li>
+<li>Wizard: local ROM picker and drag-drop, title/console/controller detection, unique name check, description, schema-driven form for every v0.2 property (Advanced fold), two-way YAML editor with inline validation, Review → Create, Back/Cancel create nothing.</li>
+<li>Portable manifest: parse/dump/import/export/save/duplicate, <code>path</code> + <code>sha256</code>, "file needed on the other machine" note; CLI parity (<code>gamecompose --file … config|up</code>).</li>
+<li>Lifecycle: <code>up</code>, <code>status</code>, <code>logs</code>, <code>stop</code>, <code>down</code>, <code>up --new</code>, per-instance and all-instances actions, Cancel in flight, retry/copy details, log follow, health probe, loopback player open.</li>
+<li>Sandbox detail: declared spec fields, container id, URL, log tail, last action, health, other Kiri sandboxes read-only.</li>
+<li>Settings: theme (system/light/dark), accent, density, reduced motion, en/es, runtime paths/ports/resources, registry URL/cache/offline, library folder, sandbox defaults, controller defaults, menu bar, versions/licenses, reset group.</li>
+<li>Keyboard: skip link, rail arrows, row arrows, visible focus, ARIA live status/log/stepper.</li>
+</ul>
+<h3 id="state-inventory">State inventory</h3>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>Source of truth</th>
+<th>Rendered today</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python/runtime ready</td>
+<td><code>runtime:check</code></td>
+<td>Chip + install banner + disabled project actions</td>
+</tr>
+<tr>
+<td>Open projects</td>
+<td>main-process <code>projects</code> Map + renderer <code>state.projects</code></td>
+<td>Breadcrumb, template "Open", project headers in the table</td>
+</tr>
+<tr>
+<td>Catalog</td>
+<td>pinned registry index via Python, cached</td>
+<td>Registry stats, chips, cards, preview</td>
+</tr>
+<tr>
+<td>Library</td>
+<td>local user-data library</td>
+<td>Consoles/Games/Controllers lists</td>
+</tr>
+<tr>
+<td>Sandbox list</td>
+<td><code>gamecompose ls</code> (Kiri labels)</td>
+<td>Table rows, summary counts, nav badge, "other" list</td>
+</tr>
+<tr>
+<td>Container state</td>
+<td>Kiri state text mapped by <code>mapRuntimeState</code></td>
+<td>Status pill: unknown/starting/running/stopped/error</td>
+</tr>
+<tr>
+<td>Health</td>
+<td>loopback fetch</td>
+<td><code>responding</code>, <code>HTTP n</code>, <code>no response</code>, <code>not checked</code></td>
+</tr>
+<tr>
+<td>Pending/action result</td>
+<td>renderer <code>inFlight</code>, <code>sandbox-model</code> reducer</td>
+<td>Button busy/Cancel, notice line, error panel with recovery</td>
+</tr>
+<tr>
+<td>Logs</td>
+<td><code>logs</code> IPC, capped 20k tail</td>
+<td>Terminal frame, follow while running</td>
+</tr>
+<tr>
+<td>Wizard draft</td>
+<td><code>wizard-shell.state.wizard</code> + <code>views/wizard</code> reducer</td>
+<td>Stepper, fields, YAML editor, errors</td>
+</tr>
+<tr>
+<td>Settings</td>
+<td>versioned JSON store</td>
+<td>Nine grouped forms, live theme/locale changes</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-obsolete-ui-patterns-to-remove-in-the-redesign">4. Obsolete UI patterns to remove in the redesign</h2>
+<ol type="1">
+<li><strong>Two navigation systems and duplicate rail listeners</strong> (<code>renderer.js</code> + <code>wizard-shell.js</code>): one routed shell only; route ids preserved.</li>
+<li><strong>Overlay routing by <code>hidden</code> + <code>display:none</code></strong> and a dynamically appended panel: replace with declarative routed sections; no stale hidden h1 can be mistaken for the active view.</li>
+<li><strong>"Project" as the home concept</strong>: Studio home keeps the <code>project</code> route id but presents open work, discovery and creation together.</li>
+<li><strong>Five-step wizard as an unrouted overlay</strong>: three stages (Select / Configure / Review &amp; Launch) with a real stepper and Back; keep the v0.2 schema form and Advanced fold.</li>
+<li><strong>v4 storefront composition</strong>: 64px uppercase display heading, four-cell kind stat strip, oversized <code>kind</code> cover bands, lime window bezel and 112px key rail are baseline, not the new system; retain hard edges and real catalog data, change the composition.</li>
+<li><strong>Unicode icon substitutes</strong> (<code>⚙</code> gear, <code>★</code>/<code>☆</code> favorites): draw SVG icons in one consistent stroke.</li>
+<li><strong>Rebuild-everything rendering</strong> with <code>preserveFocus</code> repair: stable regions and incremental updates; keyboard focus must not depend on a restore hack.</li>
+<li><strong>Hard-coded English in shell/status/aria text</strong>: all copy through <code>t()</code> with en/es parity.</li>
+<li><strong>Unused pure view modules</strong> (<code>views/sandboxes.js</code> metrics table, <code>views/controller.js</code> remap markup): either wire them to real state or fold them into the new components; never show invented uptime/CPU/RAM.</li>
+<li><strong>Split token ownership</strong> (<code>styles.css</code> vs <code>styles/tokens.css</code> vs <code>styles/views.css</code>): one token source per theme, with the light grade defining every surface colour (the earlier dark-on-dark defect came from a missing <code>--bg</code> override).</li>
+<li><strong>Default accent <code>blue</code></strong> with no visual effect: map to the new lime system while keeping the stored key and validation contract.</li>
+<li><strong>Historical captures as proof</strong>: v2/v3/v4 frames are provenance only; the identical v4 files (F16) must not be cited as route evidence.</li>
+</ol>
+<h2 id="5-unresolved-questions-for-phase-5-verification">5. Unresolved questions for phase 5 verification</h2>
+<ol type="1">
+<li>Live rail behaviour after the duplicate handlers: which listener wins when Project/Sandboxes is clicked while the overlay is open? Needs a real-app DOM assertion; not claimed here.</li>
+<li>Whether <code>registry.detail</code> can become a first-class route without breaking the existing preview overlay or <code>nav.back()</code> semantics.</li>
+<li>Whether the <code>accent</code> setting should be migrated to the lime palette or kept as a cosmetic choice; stored values must remain valid.</li>
+<li>How to vendor Three.js for the sandboxed <code>file://</code> renderer without changing CSP or <code>nodeIntegration</code> (phase 4 module is injectable; phase 5 must load a local UMD build or bundle locally).</li>
+<li>Whether every hard-coded string can be routed through i18n without changing test-visible labels/aria-labels; preserve test selectors.</li>
+<li>Real i18n of error panels and validation messages (currently English from Python plus the local <code>describeError</code> table).</li>
+<li>Live Kiri verification of any new "Worlds" grouping: the model is verified by tests, but this phase did not start/stop containers.</li>
+</ol>
+<h2 id="6-baseline-checks-and-evidence-used">6. Baseline checks and evidence used</h2>
+<ul>
+<li><code>cd desktop &amp;&amp; npm test</code> → <strong>185 pass, 0 fail</strong>; <code>npm run check</code> → OK.</li>
+<li><code>cd sdk &amp;&amp; npm test</code> → <strong>18 pass, 0 fail</strong> (after <code>npm ci</code> supplied <code>typescript</code>/<code>yaml</code>).</li>
+<li><code>.venv/bin/python -m pytest tests -q --ignore=tests/url-source/test_url_source.py</code> → <strong>215 passed, 11 subtests passed</strong>.</li>
+<li><code>git diff --check</code> → clean at the time of the audit.</li>
+<li>Read: <code>PRODUCT.md</code>, <code>DESIGN.md</code> (baseline), <code>README.md</code>, <code>HANDOFF.md</code>, <code>HANDOFF-174.md</code>,<br />
+<code>desktop/README.md</code>, <code>desktop/docs/screenshots/174/README.md</code>,<br />
+<code>desktop/docs/screenshots/redesign/README.md</code>, <code>docs/instances.md</code>, <code>docs/architecture.md</code>.</li>
+<li>Source inspected: entrypoint, <code>main.cjs</code>, <code>preload.cjs</code>, <code>index.html</code>, renderer, <code>nav.js</code>,<br />
+<code>ui-core.js</code>, <code>sandbox-model.js</code>, view modules, wizard shell, schema form, settings schema/store,<br />
+Python bridges, tray/insight, tests. No containers, Kiri daemon or native dialogs were touched.</li>
+</ul>
+</div>
+      <p class="doc-page__back"><a href="index.html">Back to all docs</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer site-foot ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="site-foot__close">
+      <img class="site-foot__logo" src="../assets/brand/logo/kitty-lockup-alpha.webp" width="800" height="642" loading="lazy"
+           alt="The Kitty logo: the pixel-art tuxedo cat in lime headphones over the word KITTY and the line The Game Composer.">
+      <div class="site-foot__cta">
+        <h2 id="close-h">Get Kitty</h2>
+        <p class="t-lead">The code, docs and issue tracker are on GitHub.</p>
+        <a class="btn btn--primary" href="../index.html#start">Get Kitty on GitHub<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+    </div>
+    <nav class="site-foot__links" aria-label="Footer">
+      <div><p class="site-foot__label">Product</p><ul><li><a href="../index.html#discover">Discover</a></li><li><a href="../index.html#create">Create</a></li><li><a href="../index.html#worlds">Worlds</a></li><li><a href="../index.html#player">Player</a></li></ul></div>
+      <div><p class="site-foot__label">Help</p><ul><li><a href="../index.html#start">Install</a></li><li><a href="index.html">Docs</a></li><li><a href="../index.html#questions">FAQ</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer#readme">README</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/blob/main/docs/user-guide.md">User guide</a></li></ul></div>
+      <div><p class="site-foot__label">Support</p><ul><li><a href="https://ko-fi.com/enzojuniorvezzaro" rel="noopener">Ko-fi</a></li><li><a href="https://github.com/sponsors/EnzoVezzaro" rel="noopener">GitHub Sponsors</a></li></ul></div>
+      <div><p class="site-foot__label">Source</p><ul><li><a href="https://github.com/EnzoVezzaro/game-composer">GitHub</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer-registry">Registry</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/releases">Releases</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/blob/main/CHANGELOG.md">Changelog</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/issues">Issues</a></li><li><a href="https://www.npmjs.com/package/@kitty-game-composer/sdk">npm</a></li></ul></div>
+    </nav>
+    <p class="site-foot__legal">&copy; 2026 Kitty. MIT licence.</p>
+  </div>
+</footer>
+
+<script type="module" src="../assets/system.js"></script>
+<script type="module" src="../assets/motion/motion.js"></script>
+</body>
+</html>

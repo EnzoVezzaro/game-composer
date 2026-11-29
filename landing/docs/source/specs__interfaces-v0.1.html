@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-ground="sage" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kitty docs</title>
+<meta name="description" content="Kitty is an open-source desktop app that sets up a retro game from one manifest file, runs it in a local Kiri sandbox and opens it in a native player window.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kitty docs">
+<meta property="og:description" content="Set up a game from one gamecomposer.yml file. Kiri runs it on your machine, Kitty opens the player window, and your phone can be the controller.">
+<meta property="og:image" content="share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kitty's Studio home screen with the pixel-art cat logo and quick-start cards">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/brand/png/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../../assets/brand/png/icon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/brand/png/icon-256.png">
+<meta name="theme-color" content="#f5f7f0">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400..500&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/system.css">
+<link rel="stylesheet" href="../../assets/ui/cards.css">
+<link rel="stylesheet" href="../../assets/motion/motion.css">
+<link rel="stylesheet" href="../../assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="../../assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #f5f7f0; --p-surface: #fbfbf6; --p-ink: #0b1a25; --p-muted: #576162;
+  --p-accent: #d1f760; --p-accent-ink: #0b1a25; --p-action: #d1f760; --p-action-ink: #0b1a25;
+  --p-inv-bg: #0b1a25; --p-inv-surface: #162a35; --p-inv-ink: #f5f7f0; --p-inv-muted: #a8b4b2;
+  --p-inv-accent: #d1f760; --p-inv-accent-ink: #0b1a25; --p-inv-action: #d1f760; --p-inv-action-ink: #0b1a25;
+  --font-display: "Silkscreen", "Host Grotesk", system-ui, sans-serif;
+  --font-text: "Host Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.01em;
+  --display-tracking-xl: -0.015em;
+}
+</style>
+<link rel="stylesheet" href="../../assets/ui/base.css">
+
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="../../assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="../../assets/moments/moments.js">
+<link rel="modulepreload" href="../../assets/moments/lib.js">
+<link rel="modulepreload" href="../../assets/moments/line-carries-colour/moment.js">
+
+<link rel="stylesheet" href="../../assets/page.css">
+<link rel="stylesheet" href="../../assets/docs.css">
+</head>
+<body>
+<!-- Screenshots: every picture under assets/screenshots/ is a capture of the real Kitty app.
+     Source path and SHA-256 for each file are recorded in landing/CREDITS.md. -->
+
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="nav__logo brand-badge" href="../index.html" aria-label="Kitty home"><img class="brand-badge__face" src="../../assets/brand/logo/kitty-face.png" alt="" width="256" height="192"><img class="brand-badge__word" src="../../assets/brand/logo/kitty-wordmark.png" alt="Kitty" width="480" height="117"></a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="../../index.html#discover">Discover</a></div>
+      <div class="nav__item"><a class="nav__link" href="../../index.html#create">Create</a></div>
+      <div class="nav__item"><a class="nav__link" href="../../index.html#worlds">Worlds</a></div>
+      <div class="nav__item"><a class="nav__link" href="../../index.html#player">Player</a></div>
+      <div class="nav__item"><a class="nav__link" href="../index.html">Docs</a></div>
+      <div class="nav__item"><a class="nav__link" href="../../index.html#questions">FAQ</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="../../index.html#start">Get Kitty<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section doc-page">
+    <div class="wrap doc-page__wrap">
+      <p class="doc-page__crumb"><a href="../index.html">Docs</a> / interfaces-v0.1</p>
+      <h1 class="doc-page__title">Game Composer interfaces — implemented surfaces and targets</h1>
+      <p class="doc-page__source">Source: <code>specs/interfaces-v0.1.md</code></p>
+      <div class="doc-prose"><p><strong>Status:</strong> reconciled with the reviewed implementation. The manifest contract is <code>game-compose.schema.json</code> (<code>apiVersion: gamecomposer.dev/v0.2</code>); see <a href="#"><code>docs/GAMECOMPOSER-SPEC.md</code></a>. This file was previously a proposal labelled v0.1; it now distinguishes <strong>implemented</strong> surfaces (<code>EVIDENCED</code>, code-reviewed) from <strong>target / UNKNOWN</strong> surfaces.</p>
+<blockquote>
+<p><strong>No playability claim.</strong> No launch → input → display E2E pass record exists. Code-level review is not execution and is not evidence that any game is playable. Facts not established by a reviewed artifact are <strong>UNKNOWN</strong>.</p>
+</blockquote>
+<h2 id="1-cli-implemented">1. CLI (implemented)</h2>
+<p>The installed executable is <code>gamecompose</code>, with <code>game-compose</code> as an installed alias (<code>pyproject.toml</code> scripts). Both dispatch to <code>gamecomposer.cli:main</code>. <code>EVIDENCED</code> (<code>gamecomposer/cli.py</code>, <code>pyproject.toml</code>).</p>
+<pre class="text"><code>gamecompose [--file MANIFEST] [--no-open] config
+gamecompose [--file MANIFEST] up [SERVICE ...]
+gamecompose [--file MANIFEST] ps|status|logs|stop|down [SERVICE ...]</code></pre>
+<table>
+<thead>
+<tr>
+<th>Behavior</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--file</code> / <code>-f</code> selects the manifest; default <code>gamecomposer.yml</code>.</td>
+<td><code>EVIDENCED</code> (argparse)</td>
+</tr>
+<tr>
+<td>Actions: <code>config</code>, <code>up</code>, <code>ps</code>, <code>status</code>, <code>logs</code>, <code>stop</code>, <code>down</code>; optional service names select services.</td>
+<td><code>EVIDENCED</code></td>
+</tr>
+<tr>
+<td><code>config</code> prints normalized configuration as <strong>JSON</strong> and starts no process.</td>
+<td><code>EVIDENCED</code> (<code>gamecomposer/api.py</code>)</td>
+</tr>
+<tr>
+<td><code>up</code> prints one line per service (`name: started</td>
+<td>running</td>
+</tr>
+<tr>
+<td><code>ps</code> / <code>status</code> print Kiri-observed state per service; <code>logs</code> prints labelled output and errors on a failed read; <code>stop</code> / <code>down</code> stop in reverse order and preserve saves/user data.</td>
+<td><code>EVIDENCED</code> (code); exact state strings <code>UNKNOWN</code></td>
+</tr>
+<tr>
+<td>Exit 0 success; 1 operation/runtime failure (<code>RuntimeError</code>, <code>OSError</code>); 2 invalid input or validation (<code>ValueError</code>, including <code>ManifestError</code>).</td>
+<td><code>EVIDENCED</code> (<code>cli.py</code>)</td>
+</tr>
+<tr>
+<td><code>--json</code> machine-readable flag; structured per-service result objects; stable diagnostic codes; plan revision / stale-revision rejection.</td>
+<td><strong>Not implemented — target / <code>UNKNOWN</code></strong></td>
+</tr>
+<tr>
+<td>Manifest discovery beyond <code>--file</code> (ancestor search, alternate filenames).</td>
+<td><code>UNKNOWN</code></td>
+</tr>
+</tbody>
+</table>
+<p>Selection rules implemented: no service arguments selects all services; explicit names include transitive <code>depends_on</code> dependencies; a partial <code>stop</code> / <code>down</code> that would strand an active dependent is refused. <code>EVIDENCED</code> (<code>gamecomposer/core.py</code> <code>order</code>, <code>gamecomposer/runtime.py</code> <code>_dependents_outside</code>). Serialization of concurrent mutating commands is <code>UNKNOWN</code> (no lock found).</p>
+<h2 id="2-sdks-implemented-boundaries">2. SDKs (implemented boundaries)</h2>
+<h3 id="python-gamecomposersdkpy--evidenced">Python (<code>gamecomposer/sdk.py</code>) — <code>EVIDENCED</code></h3>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Behavior</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>load_manifest(path)</code></td>
+<td>Load, schema-validate, normalize, and return the manifest without starting a process.</td>
+<td><code>EVIDENCED</code></td>
+</tr>
+<tr>
+<td><code>run_project(path, action="config", services=())</code></td>
+<td>Use the same validation and runtime path as the CLI/desktop (<code>gamecomposer.api.execute</code>).</td>
+<td><code>EVIDENCED</code></td>
+</tr>
+<tr>
+<td><code>RuntimeAdapter</code> protocol</td>
+<td>Declares <code>name</code>, <code>capabilities() -&gt; set[str]</code>, and <code>invoke(manifest_path, action, services)</code>.</td>
+<td><code>EVIDENCED</code> (declaration)</td>
+</tr>
+<tr>
+<td>Capability negotiation via <code>capabilities()</code></td>
+<td>Declared but <strong>not consulted</strong> by the reviewed Kiri adapter; no CLI/API surface reports capabilities.</td>
+<td><code>UNKNOWN</code> / target</td>
+</tr>
+</tbody>
+</table>
+<h3 id="typescript-sdk--evidenced-boundary-unknown-results">TypeScript (<code>sdk/</code>) — <code>EVIDENCED</code> boundary, <code>UNKNOWN</code> results</h3>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Behavior</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>parseConfig(source, options?)</code></td>
+<td>Parses YAML, requires a mapping root, rejects duplicate keys, freezes result; <code>ConfigParseError</code> carries a source name. <strong>Schema-agnostic</strong> — no field-level validation.</td>
+<td><code>EVIDENCED</code> (<code>sdk/src/config.ts</code>)</td>
+</tr>
+<tr>
+<td><code>GameComposerClient.up/down/status()</code></td>
+<td>Forward <code>{operation, projectDirectory?, configPath?, signal?}</code> to a generic <code>LifecycleTransport.invoke&lt;Result&gt;</code>; result shapes supplied by the adapter (<code>Result = unknown</code>).</td>
+<td><code>EVIDENCED</code> (<code>sdk/src/lifecycle.ts</code>)</td>
+</tr>
+<tr>
+<td>Concrete transport / adapter</td>
+<td>None bundled; no host API client implementation.</td>
+<td><code>UNKNOWN</code></td>
+</tr>
+<tr>
+<td>Field-level validation (R7)</td>
+<td>Absent in TS; the Python loader validates against the shared JSON Schema. Owner of a TS-side validator is unidentified.</td>
+<td><code>UNKNOWN</code> (R7 open)</td>
+</tr>
+</tbody>
+</table>
+<p>Cancellation: the TS SDK forwards an optional <code>AbortSignal</code>; whether an adapter honours it and what partial state remains are <code>UNKNOWN</code>. Session identifiers are not present in the SDK request; correlation with a player descriptor is <code>UNKNOWN</code> (R3).</p>
+<h2 id="3-desktop">3. Desktop</h2>
+<table>
+<thead>
+<tr>
+<th>Surface</th>
+<th>Behavior</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tk client (<code>gamecomposer.desktop</code>)</td>
+<td>In-process client over <code>api.execute</code>; choose a manifest, list services, run <code>config</code> / <code>up</code> / <code>status</code> / <code>logs</code> / <code>stop</code> / <code>down</code>, show output, open the loopback player URL after <code>up</code>.</td>
+<td><code>EVIDENCED</code> (<code>gamecomposer/desktop.py</code>)</td>
+</tr>
+<tr>
+<td>Electron shell (<code>desktop/</code>)</td>
+<td>Prototype; displays an unverified state and is not wired to the Python runtime.</td>
+<td><code>EVIDENCED</code> as prototype; integration <code>UNKNOWN</code></td>
+</tr>
+<tr>
+<td>Project registration, browser sessions, authorization, host credentials</td>
+<td>Not implemented in reviewed code.</td>
+<td><code>UNKNOWN</code> / target</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-host-api--target-only-not-implemented">4. Host API — target only (not implemented)</h2>
+<p>The following operations were proposed in the earlier draft. <strong>No HTTP host service exists in the reviewed code</strong>; the Tk client calls <code>api.execute</code> in-process. These routes are <code>UNKNOWN</code> and must not be treated as available.</p>
+<table>
+<thead>
+<tr>
+<th>Proposed operation</th>
+<th>Behavior (target)</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET /v1/projects</code></td>
+<td>List authorized local project IDs and display names.</td>
+<td><code>UNKNOWN</code></td>
+</tr>
+<tr>
+<td><code>GET /v1/projects/{project}/services</code></td>
+<td>Read observed state of each service.</td>
+<td><code>UNKNOWN</code></td>
+</tr>
+<tr>
+<td><code>POST /v1/projects/{project}/plan</code></td>
+<td>Return a plan and diagnostics without starting a game.</td>
+<td><code>UNKNOWN</code></td>
+</tr>
+<tr>
+<td><code>POST /v1/projects/{project}/operations</code></td>
+<td>Submit a lifecycle action with selected service IDs; return an operation ID and serialize mutations.</td>
+<td><code>UNKNOWN</code></td>
+</tr>
+<tr>
+<td><code>GET /v1/operations/{operation}</code></td>
+<td>Read progress or terminal results, including per-service failures.</td>
+<td><code>UNKNOWN</code></td>
+</tr>
+<tr>
+<td><code>GET /v1/projects/{project}/services/{service}/logs</code></td>
+<td>Read service-labelled logs within the project's access scope.</td>
+<td><code>UNKNOWN</code></td>
+</tr>
+</tbody>
+</table>
+<p>Plan-revision freshness, per-project authorization, loopback binding, authentication, and browser-origin checks are <strong>target requirements</strong>, not implemented behavior. <code>UNKNOWN</code>.</p>
+<h2 id="5-browser-play-r3">5. Browser play (R3)</h2>
+<p>A descriptor-driven browser player is <strong>not implemented</strong>. <code>docs/PLAYER-UX.md</code> §5.1 defines the launch descriptor the player would consume; no producer exists in the reviewed code. The implemented NES/SNES examples instead serve a loopback page <strong>inside the Kiri guest</strong> and open it in the operator's browser — browser-executed emulation, not remote video streaming and not a descriptor-driven player.</p>
+<ul>
+<li>Manifest → launch descriptor transform and <code>sessionId</code> minting are <strong>unowned / <code>UNKNOWN</code></strong> (review finding R3). This spec/schema does not own them; the authoritative descriptor field set is owned by the schema/player-UX owners, and the producer was to be supplied by a host/runtime owner with no implementation here. See <code>docs/GAMECOMPOSER-SPEC.md</code> §6.</li>
+<li>Native streaming from a remote host (<code>web-stream</code> in the superseded v0.1 draft) is not represented in the v0.2 schema and is <strong>not implemented</strong>. <code>UNKNOWN</code> / out of scope.</li>
+<li>Player states (<code>docs/PLAYER-UX.md</code> §5.2, eight states) and CLI/runtime status strings are two unreconciled vocabularies; which is authoritative and who owns the mapping are <code>UNKNOWN</code> (R3).</li>
+</ul>
+<h2 id="6-diagnostics">6. Diagnostics</h2>
+<p>Stable diagnostic codes (invalid manifests, unknown services, dependency cycles, missing assets, unsupported capabilities, runtime failures, required teardown) were proposed but are <strong>not implemented</strong>. The CLI surfaces exception text on stderr and an exit code; the TS SDK has no typed error taxonomy beyond <code>ConfigParseError</code>. Exact codes, fields, and UI display rules are <code>UNKNOWN</code> / target.</p>
+<h2 id="7-findings-carried-into-closeout">7. Findings carried into closeout</h2>
+<ul>
+<li><strong>R7 (validator gap):</strong> the Python loader (<code>gamecomposer/core.py</code>) now performs field-level validation against <code>specs/game-compose.schema.json</code> via <code>jsonschema</code>; it was not executed in this session (dependency absent here), so runtime behavior is <code>UNKNOWN</code> at execution level. The TypeScript SDK remains schema-agnostic with no identified validator owner — R7 is <strong>partially closed</strong>.</li>
+<li><strong>R3 (manifest→descriptor ownership):</strong> transform, <code>sessionId</code> minting, and status-enum reconciliation remain <strong>unowned / <code>UNKNOWN</code></strong>. Documented, not resolved.</li>
+<li><strong>R1 (no playability evidence):</strong> no E2E pass record; nothing in this file supports a playability claim.</li>
+</ul>
+</div>
+      <p class="doc-page__back"><a href="../index.html">Back to all docs</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer site-foot ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="site-foot__close">
+      <img class="site-foot__logo" src="../../assets/brand/logo/kitty-lockup-alpha.webp" width="800" height="642" loading="lazy"
+           alt="The Kitty logo: the pixel-art tuxedo cat in lime headphones over the word KITTY and the line The Game Composer.">
+      <div class="site-foot__cta">
+        <h2 id="close-h">Get Kitty</h2>
+        <p class="t-lead">The code, docs and issue tracker are on GitHub.</p>
+        <a class="btn btn--primary" href="../../index.html#start">Get Kitty on GitHub<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+    </div>
+    <nav class="site-foot__links" aria-label="Footer">
+      <div><p class="site-foot__label">Product</p><ul><li><a href="../../index.html#discover">Discover</a></li><li><a href="../../index.html#create">Create</a></li><li><a href="../../index.html#worlds">Worlds</a></li><li><a href="../../index.html#player">Player</a></li></ul></div>
+      <div><p class="site-foot__label">Help</p><ul><li><a href="../../index.html#start">Install</a></li><li><a href="../index.html">Docs</a></li><li><a href="../../index.html#questions">FAQ</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer#readme">README</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/blob/main/docs/user-guide.md">User guide</a></li></ul></div>
+      <div><p class="site-foot__label">Support</p><ul><li><a href="https://ko-fi.com/enzojuniorvezzaro" rel="noopener">Ko-fi</a></li><li><a href="https://github.com/sponsors/EnzoVezzaro" rel="noopener">GitHub Sponsors</a></li></ul></div>
+      <div><p class="site-foot__label">Source</p><ul><li><a href="https://github.com/EnzoVezzaro/game-composer">GitHub</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer-registry">Registry</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/releases">Releases</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/blob/main/CHANGELOG.md">Changelog</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/issues">Issues</a></li><li><a href="https://www.npmjs.com/package/@kitty-game-composer/sdk">npm</a></li></ul></div>
+    </nav>
+    <p class="site-foot__legal">&copy; 2026 Kitty. MIT licence.</p>
+  </div>
+</footer>
+
+<script type="module" src="../../assets/system.js"></script>
+<script type="module" src="../../assets/motion/motion.js"></script>
+</body>
+</html>

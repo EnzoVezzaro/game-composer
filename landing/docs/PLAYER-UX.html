@@ -1,0 +1,924 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-ground="sage" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kitty docs</title>
+<meta name="description" content="Kitty is an open-source desktop app that sets up a retro game from one manifest file, runs it in a local Kiri sandbox and opens it in a native player window.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kitty docs">
+<meta property="og:description" content="Set up a game from one gamecomposer.yml file. Kiri runs it on your machine, Kitty opens the player window, and your phone can be the controller.">
+<meta property="og:image" content="share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kitty's Studio home screen with the pixel-art cat logo and quick-start cards">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/brand/png/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../assets/brand/png/icon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="../assets/brand/png/icon-256.png">
+<meta name="theme-color" content="#f5f7f0">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400..500&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/system.css">
+<link rel="stylesheet" href="../assets/ui/cards.css">
+<link rel="stylesheet" href="../assets/motion/motion.css">
+<link rel="stylesheet" href="../assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="../assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #f5f7f0; --p-surface: #fbfbf6; --p-ink: #0b1a25; --p-muted: #576162;
+  --p-accent: #d1f760; --p-accent-ink: #0b1a25; --p-action: #d1f760; --p-action-ink: #0b1a25;
+  --p-inv-bg: #0b1a25; --p-inv-surface: #162a35; --p-inv-ink: #f5f7f0; --p-inv-muted: #a8b4b2;
+  --p-inv-accent: #d1f760; --p-inv-accent-ink: #0b1a25; --p-inv-action: #d1f760; --p-inv-action-ink: #0b1a25;
+  --font-display: "Silkscreen", "Host Grotesk", system-ui, sans-serif;
+  --font-text: "Host Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.01em;
+  --display-tracking-xl: -0.015em;
+}
+</style>
+<link rel="stylesheet" href="../assets/ui/base.css">
+
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="../assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="../assets/moments/moments.js">
+<link rel="modulepreload" href="../assets/moments/lib.js">
+<link rel="modulepreload" href="../assets/moments/line-carries-colour/moment.js">
+
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body>
+<!-- Screenshots: every picture under assets/screenshots/ is a capture of the real Kitty app.
+     Source path and SHA-256 for each file are recorded in landing/CREDITS.md. -->
+
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="nav__logo brand-badge" href="index.html" aria-label="Kitty home"><img class="brand-badge__face" src="../assets/brand/logo/kitty-face.png" alt="" width="256" height="192"><img class="brand-badge__word" src="../assets/brand/logo/kitty-wordmark.png" alt="Kitty" width="480" height="117"></a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="../index.html#discover">Discover</a></div>
+      <div class="nav__item"><a class="nav__link" href="../index.html#create">Create</a></div>
+      <div class="nav__item"><a class="nav__link" href="../index.html#worlds">Worlds</a></div>
+      <div class="nav__item"><a class="nav__link" href="../index.html#player">Player</a></div>
+      <div class="nav__item"><a class="nav__link" href="index.html">Docs</a></div>
+      <div class="nav__item"><a class="nav__link" href="../index.html#questions">FAQ</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="../index.html#start">Get Kitty<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section doc-page">
+    <div class="wrap doc-page__wrap">
+      <p class="doc-page__crumb"><a href="index.html">Docs</a> / PLAYER-UX</p>
+      <h1 class="doc-page__title">Player UX Contract — Browser &amp; Gamepad</h1>
+      <p class="doc-page__source">Source: <code>docs/PLAYER-UX.md</code></p>
+      <div class="doc-prose"><p><strong>Status:</strong> Normative specification (contract). This document is the single source of truth for the <em>player-facing</em> behavior of Game Composer. It defines what a player sees and does, and the interfaces the player consumes from other owners (platform, schema, runtime, SDK). It does not define those other owners' internals.</p>
+<blockquote>
+<p><strong>Playability disclaimer.</strong> This document specifies contracts only. Nothing here asserts that any composed game is <em>playable</em>. Playability is a verified property that requires the E2E scenarios in <a href="#10-verification--e2e-gating">§10</a> to pass end to end. Until those pass, the player surface MUST be described as <strong>contract-ready / unverified</strong>, never as "playable" or "working".</p>
+</blockquote>
+<hr />
+<h2 id="1-scope-and-non-goals">1. Scope and non-goals</h2>
+<h3 id="11-in-scope">1.1 In scope</h3>
+<ul>
+<li>The <strong>browser player surface</strong>: launching a composed game into an emulator core, the launch/status lifecycle, and all user-facing states and errors.</li>
+<li><strong>Input mapping</strong> for keyboard and Standard Gamepad, including resolution, device lifecycle, and remapping UX.</li>
+<li><strong>Status display</strong> requirements for every lifecycle state.</li>
+<li><strong>Error taxonomy</strong>, user-facing message requirements, and recovery semantics.</li>
+</ul>
+<h3 id="12-out-of-scope-owned-elsewhere">1.2 Out of scope (owned elsewhere)</h3>
+<ul>
+<li>Emulator core implementation, runtime lifecycle internals, and the runtime→player transport — <strong>runtime owner</strong>.</li>
+<li>Launch descriptor schema, its validation rules, and storage — <strong>schema/platform owners</strong>. This document only lists the <em>fields the player consumes</em>; it does not redefine their schema.</li>
+<li>CLI, SDK API surface, and desktop shell — <strong>CLI/SDK/desktop owners</strong>.</li>
+<li>Test harness, fixtures, and automation implementation — <strong>E2E owner</strong> (this doc defines required scenarios, not their code).</li>
+</ul>
+<h3 id="13-normative-language">1.3 Normative language</h3>
+<p>The key words <strong>MUST</strong>, <strong>MUST NOT</strong>, <strong>SHOULD</strong>, <strong>SHOULD NOT</strong>, and <strong>MAY</strong> are to be interpreted as described in RFC 2119.</p>
+<hr />
+<h2 id="2-assumptions">2. Assumptions</h2>
+<p>These are inputs to this spec, not decisions made by it. If an owner changes one, this contract must be revised.</p>
+<ul>
+<li><strong>A1.</strong> The player is a web application running in an evergreen browser with WebAssembly and the W3C Gamepad API.</li>
+<li><strong>A2.</strong> A composed game is delivered as a <strong>bundle</strong> (game data/ROM) plus an <strong>emulator core identifier</strong>; a runtime (owned elsewhere) exposes an API to boot a core with a bundle and to emit status events and accept input.</li>
+<li><strong>A3.</strong> The host/platform supplies a <strong>launch descriptor</strong> to the player. The player consumes a defined subset (<a href="#51-launch-descriptor-player-consumable-fields">§5.1</a>); the descriptor's authoritative schema is owned by the schema owner.</li>
+<li><strong>A4.</strong> The baseline gamepad is the <strong>Standard Gamepad</strong> mapping (<code>Gamepad.mapping === "standard"</code>). Non-standard pads are handled via a best-effort fallback (<a href="#64-mapping-resolution">§6.4</a>).</li>
+<li><strong>A5.</strong> Emulator cores expose a fixed set of <strong>logical actions</strong> (<a href="#61-logical-actions">§6.1</a>); games map core-specific controls onto those actions through an input profile.</li>
+</ul>
+<hr />
+<h2 id="3-roles-and-surfaces">3. Roles and surfaces</h2>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Responsibility</th>
+<th>Owns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Player (end user)</td>
+<td>Selects a game, launches it, supplies input, interprets status/errors.</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Player surface</td>
+<td>Browser UI: library entry, launch orchestration, input capture, status/error rendering.</td>
+<td>This document</td>
+</tr>
+<tr>
+<td>Host / platform</td>
+<td>Provides launch descriptor, Authorization/session context, library metadata.</td>
+<td>Schema / platform owners</td>
+</tr>
+<tr>
+<td>Runtime</td>
+<td>Boots core with bundle, emits status events, receives input actions, owns session lifetime.</td>
+<td>Runtime owner</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Boundary rule:</strong> The player MUST NOT reach into emulator internals. All cross-boundary interaction MUST go through the descriptor, the status-event stream, and the input-action stream defined here.</p>
+<hr />
+<h2 id="4-player-surfaces">4. Player surfaces</h2>
+<p>The player MUST support both surfaces concurrently:</p>
+<ol type="1">
+<li><strong>Browser surface</strong> — rendered UI, keyboard input, mouse for menus.</li>
+<li><strong>Gamepad surface</strong> — Standard Gamepad input to gameplay and, where specified, to menu navigation.</li>
+</ol>
+<p>Both surfaces feed the <strong>same logical action stream</strong> (<a href="#6-input-mapping-contract">§6</a>); they MUST NOT create separate input paths. A player MUST be able to complete the full launch→play→exit flow using the keyboard alone, and MUST be able to play (once launched) using a gamepad alone.</p>
+<hr />
+<h2 id="5-launch-contract--emulator--game">5. Launch contract — emulator + game</h2>
+<h3 id="51-launch-descriptor-player-consumable-fields">5.1 Launch descriptor (player-consumable fields)</h3>
+<p>The player MUST consume at least the following fields from the launch descriptor. Missing or invalid required fields produce <code>E_DESCRIPTOR_INVALID</code> (<a href="#81-error-taxonomy">§8.1</a>).</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Player use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sessionId</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Correlate all status/input events; display in error details.</td>
+</tr>
+<tr>
+<td><code>game.id</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Identity for library/relaunch.</td>
+</tr>
+<tr>
+<td><code>game.title</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Displayed in status and errors.</td>
+</tr>
+<tr>
+<td><code>game.version</code></td>
+<td>string</td>
+<td>no</td>
+<td>Displayed in details.</td>
+</tr>
+<tr>
+<td><code>emulator.coreId</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Displayed as "engine"; passed to runtime.</td>
+</tr>
+<tr>
+<td><code>emulator.coreVersion</code></td>
+<td>string</td>
+<td>no</td>
+<td>Displayed in details.</td>
+</tr>
+<tr>
+<td><code>emulator.platform</code></td>
+<td>string</td>
+<td>no</td>
+<td>Displayed as "system" (e.g. "8-bit").</td>
+</tr>
+<tr>
+<td><code>bundle.url</code></td>
+<td>string (URL)</td>
+<td>yes</td>
+<td>Source of game data.</td>
+</tr>
+<tr>
+<td><code>bundle.checksum</code></td>
+<td>string</td>
+<td>no</td>
+<td>Verified before launch when present.</td>
+</tr>
+<tr>
+<td><code>bundle.sizeBytes</code></td>
+<td>number</td>
+<td>no</td>
+<td>Enables determinate load progress.</td>
+</tr>
+<tr>
+<td><code>inputProfile</code></td>
+<td>string</td>
+<td>no</td>
+<td>Selects a named binding profile (<a href="#65-remapping-optional-but-contractual">§6.5</a>).</td>
+</tr>
+</tbody>
+</table>
+<p>The player MUST NOT assume fields beyond this table. Additional descriptor fields MUST be ignored for display purposes.</p>
+<h3 id="52-launch-state-machine">5.2 Launch state machine</h3>
+<p>The player lifecycle is a finite state machine. Every state transition MUST be driven by either a user action or a status event from the runtime; the player MUST NOT advance state on a timer or guess.</p>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>Entry condition</th>
+<th>Permitted exits</th>
+<th>Player obligation on entry</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>idle</code></td>
+<td>Initial load, or "Back to library"</td>
+<td>→ <code>resolving</code> (user selects game)</td>
+<td>Show game library; no runtime session active.</td>
+</tr>
+<tr>
+<td><code>resolving</code></td>
+<td>User selected a game</td>
+<td>→ <code>loading</code> (descriptor valid); → <code>error</code> (invalid/unavailable)</td>
+<td>Validate descriptor; show "Preparing <em>title</em>".</td>
+</tr>
+<tr>
+<td><code>loading</code></td>
+<td>Descriptor valid</td>
+<td>→ <code>ready</code> (<code>core.ready</code>); → <code>error</code> (fetch/init failure); → <code>idle</code> (user cancels)</td>
+<td>Fetch/verify bundle via runtime; show progress (<a href="#72-display-requirements-per-state">§7.2</a>); offer <strong>Cancel</strong>.</td>
+</tr>
+<tr>
+<td><code>ready</code></td>
+<td>Runtime reports core ready</td>
+<td>→ <code>running</code> (user Start/Play); → <code>error</code>; → <code>idle</code> (user exits)</td>
+<td>Show title, engine, controls hint; surface primary "Play" action. MUST NOT auto-start audio (<a href="#9-accessibility--edge-cases">§9</a>).</td>
+</tr>
+<tr>
+<td><code>running</code></td>
+<td>User confirmed start</td>
+<td>→ <code>paused</code> (pause); → <code>error</code> (session lost); → <code>terminated</code> (end)</td>
+<td>Render gameplay surface; hide loading UI; capture input; start audio from the user gesture.</td>
+</tr>
+<tr>
+<td><code>paused</code></td>
+<td>Pause requested</td>
+<td>→ <code>running</code> (resume); → <code>loading</code> (restart); → <code>terminated</code> (exit)</td>
+<td>Show overlay with Resume / Restart / Exit; suspend input to gameplay.</td>
+</tr>
+<tr>
+<td><code>terminated</code></td>
+<td>Session ended or exited</td>
+<td>→ <code>idle</code> (back to library); → <code>resolving</code> (relaunch)</td>
+<td>Show end summary and Relaunch / Library actions.</td>
+</tr>
+<tr>
+<td><code>error</code></td>
+<td>Any state on failure</td>
+<td>→ <code>resolving</code> or <code>loading</code> (retry); → <code>idle</code> (back to library)</td>
+<td>Show error panel (<a href="#8-error-contract">§8</a>); preserve <code>sessionId</code> for retry.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Invariants:</strong></p>
+<ul>
+<li>The player MUST NOT initiate a second launch for the same <code>sessionId</code> while a launch is in flight (no double-boot).</li>
+<li>All status events MUST be correlated by <code>sessionId</code>; events for a stale/superseded session MUST be ignored.</li>
+<li>A transition to <code>error</code> MUST be attributable to a specific error code (<a href="#81-error-taxonomy">§8.1</a>).</li>
+</ul>
+<h3 id="53-launch-sequence-happy-path">5.3 Launch sequence (happy path)</h3>
+<ol type="1">
+<li>User selects a game in the library → player enters <code>resolving</code>.</li>
+<li>Player validates the descriptor (<a href="#51-launch-descriptor-player-consumable-fields">§5.1</a>). On failure → <code>error</code> with <code>E_DESCRIPTOR_INVALID</code>.</li>
+<li>Player enters <code>loading</code> and asks the runtime to boot <code>emulator.coreId</code> with <code>bundle.url</code>. Progress is reported via <code>launch.progress</code> events (<a href="#73-status-event-contract">§7.3</a>).</li>
+<li>If <code>bundle.checksum</code> is present, the runtime verifies it before declaring ready; mismatch → <code>E_BUNDLE_CHECKSUM_MISMATCH</code>.</li>
+<li>On <code>core.ready</code>, player enters <code>ready</code> and displays title/engine/controls with a primary <strong>Play</strong> action.</li>
+<li>User activates Play (mouse, keyboard, or gamepad Start) → player enters <code>running</code>, renders gameplay, and starts audio from that gesture.</li>
+<li>Session proceeds under <code>running</code>/<code>paused</code> until exit → <code>terminated</code> → <code>idle</code>.</li>
+</ol>
+<h3 id="54-launch-ux-requirements">5.4 Launch UX requirements</h3>
+<ul>
+<li>The player MUST always show <strong>which game</strong> and <strong>which engine</strong> is being launched before gameplay begins.</li>
+<li>The player MUST offer a <strong>Cancel</strong> control during <code>resolving</code> and <code>loading</code> that returns to <code>idle</code> without leaving a dangling runtime session.</li>
+<li>The player MUST NOT present any game as "playable" or "verified" as part of launch; status copy MUST be neutral (e.g. "Ready", "Launching").</li>
+<li>Retry after a launch failure MUST re-run from the failed step, not from <code>idle</code>, unless the user chose "Back to library".</li>
+</ul>
+<hr />
+<h2 id="6-input-mapping-contract">6. Input mapping contract</h2>
+<h3 id="61-logical-actions">6.1 Logical actions</h3>
+<p>All input — keyboard and gamepad — MUST resolve to this fixed set of logical actions. Games reference actions by name, not by physical key/button.</p>
+<table>
+<thead>
+<tr>
+<th>Action group</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Menu navigation</td>
+<td><code>MenuUp</code>, <code>MenuDown</code>, <code>MenuLeft</code>, <code>MenuRight</code>, <code>MenuConfirm</code>, <code>MenuBack</code></td>
+</tr>
+<tr>
+<td>D-pad</td>
+<td><code>DPadUp</code>, <code>DPadDown</code>, <code>DPadLeft</code>, <code>DPadRight</code></td>
+</tr>
+<tr>
+<td>Face buttons</td>
+<td><code>FaceSouth</code>, <code>FaceEast</code>, <code>FaceWest</code>, <code>FaceNorth</code></td>
+</tr>
+<tr>
+<td>Shoulder / trigger</td>
+<td><code>ShoulderL</code>, <code>ShoulderR</code>, <code>TriggerL</code>, <code>TriggerR</code></td>
+</tr>
+<tr>
+<td>System</td>
+<td><code>Start</code>, <code>Select</code>, <code>SystemPause</code></td>
+</tr>
+<tr>
+<td>Analog</td>
+<td><code>AxisLeftX</code>, <code>AxisLeftY</code>, <code>AxisRightX</code>, <code>AxisRightY</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>SystemPause</code> is a <strong>player-owned</strong> action mapped to the pause overlay and MUST NOT be forwarded to the emulator as gameplay input.</p>
+<h3 id="62-keyboard-default-map">6.2 Keyboard default map</h3>
+<p>These defaults MUST apply when no user binding or profile binding exists.</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Default key(s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MenuUp</code> / <code>MenuDown</code> / <code>MenuLeft</code> / <code>MenuRight</code></td>
+<td>Arrow keys; W/A/S/D</td>
+</tr>
+<tr>
+<td><code>MenuConfirm</code></td>
+<td>Enter / Space</td>
+</tr>
+<tr>
+<td><code>MenuBack</code></td>
+<td>Escape</td>
+</tr>
+<tr>
+<td><code>DPad*</code></td>
+<td>Arrow keys</td>
+</tr>
+<tr>
+<td><code>FaceSouth</code></td>
+<td>Z</td>
+</tr>
+<tr>
+<td><code>FaceEast</code></td>
+<td>X</td>
+</tr>
+<tr>
+<td><code>FaceWest</code></td>
+<td>A</td>
+</tr>
+<tr>
+<td><code>FaceNorth</code></td>
+<td>S</td>
+</tr>
+<tr>
+<td><code>ShoulderL</code> / <code>ShoulderR</code></td>
+<td>Q / E</td>
+</tr>
+<tr>
+<td><code>TriggerL</code> / <code>TriggerR</code></td>
+<td>1 / 2</td>
+</tr>
+<tr>
+<td><code>Start</code></td>
+<td>Enter</td>
+</tr>
+<tr>
+<td><code>Select</code></td>
+<td>Shift</td>
+</tr>
+<tr>
+<td><code>SystemPause</code></td>
+<td>Escape / P</td>
+</tr>
+</tbody>
+</table>
+<p>Reserved host shortcuts (e.g. browser-level keys) MUST NOT be rebindable; the player MUST ignore attempts to bind them and surface a non-blocking notice.</p>
+<h3 id="63-gamepad-default-map-standard-gamepad">6.3 Gamepad default map (Standard Gamepad)</h3>
+<p>Button indices follow the Standard Gamepad layout (<code>buttons[0..16]</code>, <code>axes[0..3]</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Standard Gamepad source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DPadUp/Down/Left/Right</code></td>
+<td><code>buttons[12]/[13]/[14]/[15]</code></td>
+</tr>
+<tr>
+<td><code>FaceSouth/East/West/North</code></td>
+<td><code>buttons[0]/[1]/[2]/[3]</code></td>
+</tr>
+<tr>
+<td><code>ShoulderL/R</code></td>
+<td><code>buttons[4]/[5]</code></td>
+</tr>
+<tr>
+<td><code>TriggerL/R</code></td>
+<td><code>buttons[6]/[7]</code></td>
+</tr>
+<tr>
+<td><code>Select</code> / <code>Start</code></td>
+<td><code>buttons[8]/[9]</code></td>
+</tr>
+<tr>
+<td><code>SystemPause</code></td>
+<td><code>buttons[9]</code> (Start) held long-press, or <code>buttons[10]</code> (L3) — configurable</td>
+</tr>
+<tr>
+<td><code>AxisLeftX/Y</code></td>
+<td><code>axes[0]/[1]</code></td>
+</tr>
+<tr>
+<td><code>AxisRightX/Y</code></td>
+<td><code>axes[2]/[3]</code></td>
+</tr>
+<tr>
+<td><code>MenuConfirm</code></td>
+<td><code>FaceSouth</code> (<code>buttons[0]</code>)</td>
+</tr>
+<tr>
+<td><code>MenuBack</code></td>
+<td><code>FaceEast</code> (<code>buttons[1]</code>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="64-mapping-resolution">6.4 Mapping resolution</h3>
+<p>Resolution order, highest precedence first:</p>
+<ol type="1">
+<li><strong>Explicit user binding</strong> (from remapping UI, <a href="#65-remapping-optional-but-contractual">§6.5</a>).</li>
+<li><strong>Input-profile binding</strong> (from <code>inputProfile</code> in the descriptor).</li>
+<li><strong>Default binding</strong> (<a href="#62-keyboard-default-map">§6.2</a>, <a href="#63-gamepad-default-map-standard-gamepad">§6.3</a>).</li>
+</ol>
+<p>Additional resolution rules:</p>
+<ul>
+<li><strong>Deadzone / digital threshold:</strong> Analog axes MUST apply a deadzone (recommended <code>0.25</code>) and MUST produce digital D-pad events only past a threshold (recommended <code>0.5</code>) with hysteresis to prevent chatter.</li>
+<li><strong>Dual sources:</strong> Keyboard and gamepad MAY both be active simultaneously. Both MUST feed one action stream; a single logical action MUST NOT be double-fired for one physical event. The most recently used device MUST drive the displayed control hints.</li>
+<li><strong>Focus loss:</strong> On <code>window.blur</code> or <code>visibilitychange</code> to hidden, the player MUST clear all held inputs (release every pressed action) to avoid stuck inputs, and SHOULD enter <code>paused</code> if <code>running</code>.</li>
+<li><strong>Device lifecycle:</strong>
+<ul>
+<li>On first gamepad connection, the player MUST auto-select it as the active player pad and announce it non-blockingly.</li>
+<li>On disconnect, held inputs MUST be cleared and a status notice emitted (<a href="#73-status-event-contract">§7.3</a>); gameplay MUST NOT crash.</li>
+<li>On reconnect, bindings MUST be restored by device <code>id</code>/<code>index</code> where possible.</li>
+<li>Multiple connected pads: only the active player pad drives gameplay by default; additional pads MUST be ignored unless a future multi-player profile is defined.</li>
+</ul></li>
+<li><strong>Non-standard pads:</strong> If <code>mapping !== "standard"</code>, the player SHOULD fall back to a raw button-index best-effort map and MUST show a notice that the pad may not map correctly. This is a warning, not an error (<a href="#81-error-taxonomy">§8.1</a>).</li>
+</ul>
+<h3 id="65-remapping-optional-but-contractual">6.5 Remapping (optional but contractual)</h3>
+<p>If a remapping UI is provided, it MUST:</p>
+<ul>
+<li>Let the user rebind any non-reserved action for keyboard and for the active gamepad.</li>
+<li>Detect and reject conflicting bindings with an explicit <code>E_BINDING_CONFLICT</code> notice (<a href="#81-error-taxonomy">§8.1</a>).</li>
+<li>Persist bindings keyed by <code>inputProfile</code> (or a local profile id) and offer <strong>Reset to defaults</strong>.</li>
+<li>Apply immediately to the action stream without requiring a page reload.</li>
+</ul>
+<hr />
+<h2 id="7-status-display-contract">7. Status display contract</h2>
+<h3 id="71-status-model">7.1 Status model</h3>
+<p>The runtime/host MUST supply, and the player MUST consume and render, the following status fields:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sessionId</code></td>
+<td>string</td>
+<td>Correlation id; must match the descriptor.</td>
+</tr>
+<tr>
+<td><code>state</code></td>
+<td>enum</td>
+<td>One of the states in <a href="#52-launch-state-machine">§5.2</a>.</td>
+</tr>
+<tr>
+<td><code>title</code></td>
+<td>string</td>
+<td>Game title for display.</td>
+</tr>
+<tr>
+<td><code>engine</code></td>
+<td>string</td>
+<td>Core name/id for display.</td>
+</tr>
+<tr>
+<td><code>progress</code></td>
+<td>number | null</td>
+<td><code>0..1</code> for determinate loading; <code>null</code> for indeterminate.</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td>string (optional)</td>
+<td>Human-readable detail for the current state.</td>
+</tr>
+<tr>
+<td><code>error</code></td>
+<td>error object (optional)</td>
+<td>Present only in <code>error</code> state (<a href="#84-error-event-contract">§8.4</a>).</td>
+</tr>
+</tbody>
+</table>
+<p>The player MUST treat status as <strong>authoritative input</strong> and MUST NOT synthesize <code>state</code> locally except for purely local UI (e.g. showing the library on <code>idle</code>).</p>
+<h3 id="72-display-requirements-per-state">7.2 Display requirements per state</h3>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>Required display elements</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>idle</code></td>
+<td>Game library; no active-session artifacts.</td>
+</tr>
+<tr>
+<td><code>resolving</code></td>
+<td>"Preparing <em>title</em>" message; non-blocking spinner.</td>
+</tr>
+<tr>
+<td><code>loading</code></td>
+<td>"Loading <em>title</em>"; determinate progress bar if <code>progress != null</code>, otherwise indeterminate bar; visible <strong>Cancel</strong>.</td>
+</tr>
+<tr>
+<td><code>ready</code></td>
+<td>Title, engine, controls hint, primary <strong>Play</strong> action.</td>
+</tr>
+<tr>
+<td><code>running</code></td>
+<td>Gameplay surface front and center; minimal HUD (title, pause hint); no loading/resolving UI.</td>
+</tr>
+<tr>
+<td><code>paused</code></td>
+<td>Dimmed gameplay with overlay: <strong>Resume</strong>, <strong>Restart</strong>, <strong>Exit</strong>.</td>
+</tr>
+<tr>
+<td><code>terminated</code></td>
+<td>End summary and <strong>Relaunch</strong> / <strong>Library</strong> actions.</td>
+</tr>
+<tr>
+<td><code>error</code></td>
+<td>Error panel with code-based message, details, and recovery actions (<a href="#8-error-contract">§8</a>).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="73-status-event-contract">7.3 Status event contract</h3>
+<p>The runtime MUST emit the following events on the player-facing channel, each carrying at least <code>sessionId</code> and <code>state</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>When</th>
+<th>Required payload</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>launch.requested</code></td>
+<td>Player asks runtime to boot core</td>
+<td><code>sessionId</code>, core id, bundle url</td>
+</tr>
+<tr>
+<td><code>launch.progress</code></td>
+<td>Bundle load advances</td>
+<td><code>sessionId</code>, <code>progress</code></td>
+</tr>
+<tr>
+<td><code>core.ready</code></td>
+<td>Core booted, ready to start</td>
+<td><code>sessionId</code>, <code>title</code>, <code>engine</code></td>
+</tr>
+<tr>
+<td><code>session.started</code></td>
+<td>User confirmed start</td>
+<td><code>sessionId</code></td>
+</tr>
+<tr>
+<td><code>session.paused</code> / <code>session.resumed</code></td>
+<td>Pause toggled</td>
+<td><code>sessionId</code></td>
+</tr>
+<tr>
+<td><code>session.ended</code></td>
+<td>Session terminated</td>
+<td><code>sessionId</code>, reason</td>
+</tr>
+<tr>
+<td><code>error.raised</code></td>
+<td>Any failure</td>
+<td><code>sessionId</code>, error object (<a href="#84-error-event-contract">§8.4</a>)</td>
+</tr>
+<tr>
+<td><code>input.device.changed</code></td>
+<td>Gamepad connected/disconnected/remapped</td>
+<td><code>sessionId?</code>, device id/index, change type</td>
+</tr>
+</tbody>
+</table>
+<p>Ordering guarantees the player MAY rely on: <code>core.ready</code> always precedes <code>session.started</code>; <code>error.raised</code> is terminal for the current attempt until a retry is issued; events for a superseded <code>sessionId</code> MUST be ignored by the player.</p>
+<h3 id="74-display-rules">7.4 Display rules</h3>
+<ul>
+<li>State changes MUST be reflected in the UI within one animation frame, or at most 100 ms, of receiving the corresponding event.</li>
+<li>Progress updates MUST NOT block rendering of other UI.</li>
+<li>A politely-announced live region (e.g. <code>aria-live="polite"</code>) MUST mirror state changes for assistive technology (<a href="#9-accessibility--edge-cases">§9</a>).</li>
+<li>The player MUST NOT display raw runtime diagnostics in primary status copy; diagnostics belong in expandable details.</li>
+</ul>
+<hr />
+<h2 id="8-error-contract">8. Error contract</h2>
+<h3 id="81-error-taxonomy">8.1 Error taxonomy</h3>
+<p>Every error surfaced to the player MUST carry one of these codes. The player MUST map each code to the specified user-facing intent and recovery actions.</p>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Cause</th>
+<th>User-facing intent (copy, not exact text)</th>
+<th>Recovery</th>
+<th>Retryable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>E_DESCRIPTOR_INVALID</code></td>
+<td>Missing/invalid required descriptor field</td>
+<td>"This game can't be launched because its information is incomplete."</td>
+<td>Back to library; contact support</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>E_BUNDLE_FETCH_FAILED</code></td>
+<td>Network/HTTP failure fetching bundle</td>
+<td>"Couldn't download the game. Check your connection."</td>
+<td>Retry; Back to library</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>E_BUNDLE_CHECKSUM_MISMATCH</code></td>
+<td>Bundle integrity check failed</td>
+<td>"The game data didn't pass verification."</td>
+<td>Retry download once; then support</td>
+<td>Yes (bounded)</td>
+</tr>
+<tr>
+<td><code>E_CORE_UNAVAILABLE</code></td>
+<td>Core missing/incompatible</td>
+<td>"The engine needed for this game isn't available."</td>
+<td>Back to library; support</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>E_CORE_INIT_FAILED</code></td>
+<td>Core failed during initialization</td>
+<td>"The engine failed to start."</td>
+<td>Retry; Back to library</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>E_WASM_UNSUPPORTED</code></td>
+<td>Browser lacks WebAssembly/required API</td>
+<td>"This browser can't run the emulator. Try an up-to-date browser."</td>
+<td>Back to library; guidance link</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>E_SESSION_LOST</code></td>
+<td>Runtime/session crashed mid-play</td>
+<td>"The session was interrupted."</td>
+<td>Relaunch; Library</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>E_BINDING_CONFLICT</code></td>
+<td>Duplicate input binding (remapping)</td>
+<td>"That control is already assigned."</td>
+<td>Rebind; Reset to defaults</td>
+<td>No (local)</td>
+</tr>
+<tr>
+<td><code>E_UNKNOWN</code></td>
+<td>Unclassified runtime/other failure</td>
+<td>"Something went wrong."</td>
+<td>Retry; Library</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>A missing gamepad is <strong>not</strong> an error: it is a warning/informational notice, because keyboard remains available. This MUST NOT block launch or play.</li>
+</ul>
+<h3 id="82-user-facing-message-requirements">8.2 User-facing message requirements</h3>
+<ul>
+<li>Messages MUST be human-readable, state what happened in plain language, and offer a concrete next step.</li>
+<li>Raw stack traces, internal URLs, and opaque identifiers MUST NOT appear in primary copy. An expandable <strong>Details</strong> section MAY include code, <code>sessionId</code>, and timestamp.</li>
+<li>The error panel MUST expose at least one recovery action appropriate to the code (<a href="#81-error-taxonomy">§8.1</a>).</li>
+<li>Error copy MUST NOT claim the game is or was "playable"; it MUST describe only the failed operation.</li>
+</ul>
+<h3 id="83-recovery-semantics">8.3 Recovery semantics</h3>
+<ul>
+<li><strong>Retry</strong> MUST re-run the launch pipeline from the failed step, preserving <code>sessionId</code> and prior successful artifacts where safe (e.g. a verified bundle need not be re-fetched).</li>
+<li><strong>Bounded auto-retry:</strong> only <code>E_BUNDLE_FETCH_FAILED</code> MAY auto-retry, at most 3 attempts with exponential backoff; after exhaustion, stop and require user action. The player MUST NOT silently retry forever.</li>
+<li><strong>Back to library</strong> MUST tear down any partial runtime session before returning to <code>idle</code>.</li>
+<li>All recovery actions MUST be reachable by keyboard and, where applicable, gamepad.</li>
+</ul>
+<h3 id="84-error-event-contract">8.4 Error event contract</h3>
+<p>The <code>error</code> object carried by <code>error.raised</code> and by <code>state === "error"</code> MUST contain:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td>enum from <a href="#81-error-taxonomy">§8.1</a></td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td>string (developer-facing detail)</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>sessionId</code></td>
+<td>string</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>retryable</code></td>
+<td>boolean</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td>object (raw diagnostics, optional)</td>
+<td>no</td>
+</tr>
+</tbody>
+</table>
+<p>The player MUST select user-facing copy from <code>code</code>, never display <code>message</code> directly as primary copy.</p>
+<hr />
+<h2 id="9-accessibility--edge-cases">9. Accessibility &amp; edge cases</h2>
+<ul>
+<li><strong>Keyboard-only:</strong> Every menu, launch, pause, error, and remapping flow MUST be fully operable with the keyboard alone.</li>
+<li><strong>Focus management:</strong> On entering <code>ready</code>, <code>paused</code>, <code>terminated</code>, or <code>error</code>, focus MUST move to the primary action; focus MUST NOT be trapped where escape is expected.</li>
+<li><strong>Reduced motion:</strong> Spinners/progress animations MUST respect <code>prefers-reduced-motion</code>.</li>
+<li><strong>Contrast:</strong> Status text, progress, and error copy MUST meet WCAG AA contrast against their backgrounds.</li>
+<li><strong>Live region:</strong> State changes MUST be announced via <code>aria-live="polite"</code> (<a href="#74-display-rules">§7.4</a>).</li>
+<li><strong>Audio autoplay:</strong> The player MUST NOT start audio before a user gesture. Audio context MUST be resumed on the <code>running</code> transition triggered by the user's Start/Play activation.</li>
+<li><strong>No gamepad:</strong> Launch and keyboard play MUST proceed with an informational notice; gamepad absence MUST NOT be an error (<a href="#81-error-taxonomy">§8.1</a>).</li>
+<li><strong>Tab visibility:</strong> Hiding the tab MUST clear held inputs and SHOULD pause <code>running</code> sessions (<a href="#64-mapping-resolution">§6.4</a>).</li>
+</ul>
+<hr />
+<h2 id="10-verification--e2e-gating">10. Verification &amp; E2E gating</h2>
+<p>This section is the gate for any playability statement. Contract-level checks (static review, unit tests of state transitions, message mapping) are necessary but <strong>not sufficient</strong>. A playability claim requires the E2E scenarios below to pass against a real browser and a real emulator core.</p>
+<h3 id="101-required-e2e-scenarios">10.1 Required E2E scenarios</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Scenario</th>
+<th>Pass condition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Cold launch from library to <code>running</code></td>
+<td>All states in <a href="#52-launch-state-machine">§5.2</a> observed in order; gameplay surface rendered.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Keyboard input reaches emulator</td>
+<td>A key-driven action produces an observable change in the running game.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Gamepad connect → map → input</td>
+<td>Connection notice shown; a gamepad action produces an observable change in-game.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Pause / resume / restart / exit</td>
+<td>Overlay actions produce correct state transitions; no dangling session.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Every error code in <a href="#81-error-taxonomy">§8.1</a></td>
+<td>Correct message intent, details, and recovery action; retry is bounded.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Gamepad disconnect / reconnect</td>
+<td>Held inputs cleared; no crash; bindings restored.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Blur / visibility change</td>
+<td>Held inputs cleared; running session paused; no stuck input after refocus.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="102-claims-policy">10.2 Claims policy</h3>
+<ul>
+<li><strong>Before</strong> all scenarios in <a href="#101-required-e2e-scenarios">§10.1</a> pass: the player surface MUST be referred to as <strong>"contract-ready / unverified"</strong>. No documentation, UI copy, commit message, or report from any owner may claim the game is playable.</li>
+<li><strong>After</strong> they pass: a playability claim MUST be scoped to the exact game/core/browser matrix that was exercised, and MUST cite the E2E run (commit, date, environment).</li>
+<li>This document's own status ("contract-ready") is independent of E2E results.</li>
+</ul>
+<h3 id="103-acceptance-checklist-contract-conformance">10.3 Acceptance checklist (contract conformance)</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" />Descriptor consumption limited to <a href="#51-launch-descriptor-player-consumable-fields">§5.1</a>; no guessed fields.</label></li>
+<li><label><input type="checkbox" />State machine <a href="#52-launch-state-machine">§5.2</a> implemented with session correlation and no double-launch.</label></li>
+<li><label><input type="checkbox" />Logical action set <a href="#61-logical-actions">§6.1</a> is the only input path; keyboard and gamepad share it.</label></li>
+<li><label><input type="checkbox" />Status events <a href="#73-status-event-contract">§7.3</a> consumed; display rules <a href="#74-display-rules">§7.4</a> met.</label></li>
+<li><label><input type="checkbox" />All error codes <a href="#81-error-taxonomy">§8.1</a> mapped to copy and recovery; retry bounded.</label></li>
+<li><label><input type="checkbox" />Accessibility requirements <a href="#9-accessibility--edge-cases">§9</a> satisfied.</label></li>
+<li><label><input type="checkbox" />E2E gate <a href="#10-verification--e2e-gating">§10</a> respected in all claims.</label></li>
+</ul>
+<hr />
+<h2 id="11-open-questions--cross-owner-dependencies">11. Open questions / cross-owner dependencies</h2>
+<p>These need confirmation from other owners; they do not block this contract but may refine it.</p>
+<ol type="1">
+<li><strong>Schema owner:</strong> Confirm the exact descriptor field names/types in <a href="#51-launch-descriptor-player-consumable-fields">§5.1</a> match the canonical schema; reconcile any differences.</li>
+<li><strong>Runtime owner:</strong> Confirm event names and payloads in <a href="#73-status-event-contract">§7.3</a> and the error object in <a href="#84-error-event-contract">§8.4</a>; confirm the input-action channel accepts the logical actions in <a href="#61-logical-actions">§6.1</a>.</li>
+<li><strong>Platform owner:</strong> Confirm where the player obtains the descriptor (host injection vs. fetch) and how <code>sessionId</code> is minted.</li>
+<li><strong>E2E owner:</strong> Confirm the scenarios in <a href="#101-required-e2e-scenarios">§10.1</a> are automatable with the chosen harness; flag any that need a seeded fixture or a real core build.</li>
+<li><strong>SDK/Desktop owners:</strong> Confirm the browser player is the canonical play surface for those integrations, or note where their UX diverges (this doc then needs a companion).</li>
+</ol>
+</div>
+      <p class="doc-page__back"><a href="index.html">Back to all docs</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer site-foot ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="site-foot__close">
+      <img class="site-foot__logo" src="../assets/brand/logo/kitty-lockup-alpha.webp" width="800" height="642" loading="lazy"
+           alt="The Kitty logo: the pixel-art tuxedo cat in lime headphones over the word KITTY and the line The Game Composer.">
+      <div class="site-foot__cta">
+        <h2 id="close-h">Get Kitty</h2>
+        <p class="t-lead">The code, docs and issue tracker are on GitHub.</p>
+        <a class="btn btn--primary" href="../index.html#start">Get Kitty on GitHub<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+    </div>
+    <nav class="site-foot__links" aria-label="Footer">
+      <div><p class="site-foot__label">Product</p><ul><li><a href="../index.html#discover">Discover</a></li><li><a href="../index.html#create">Create</a></li><li><a href="../index.html#worlds">Worlds</a></li><li><a href="../index.html#player">Player</a></li></ul></div>
+      <div><p class="site-foot__label">Help</p><ul><li><a href="../index.html#start">Install</a></li><li><a href="index.html">Docs</a></li><li><a href="../index.html#questions">FAQ</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer#readme">README</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/blob/main/docs/user-guide.md">User guide</a></li></ul></div>
+      <div><p class="site-foot__label">Support</p><ul><li><a href="https://ko-fi.com/enzojuniorvezzaro" rel="noopener">Ko-fi</a></li><li><a href="https://github.com/sponsors/EnzoVezzaro" rel="noopener">GitHub Sponsors</a></li></ul></div>
+      <div><p class="site-foot__label">Source</p><ul><li><a href="https://github.com/EnzoVezzaro/game-composer">GitHub</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer-registry">Registry</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/releases">Releases</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/blob/main/CHANGELOG.md">Changelog</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/issues">Issues</a></li><li><a href="https://www.npmjs.com/package/@kitty-game-composer/sdk">npm</a></li></ul></div>
+    </nav>
+    <p class="site-foot__legal">&copy; 2026 Kitty. MIT licence.</p>
+  </div>
+</footer>
+
+<script type="module" src="../assets/system.js"></script>
+<script type="module" src="../assets/motion/motion.js"></script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-ground="sage" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kitty docs</title>
+<meta name="description" content="Kitty is an open-source desktop app that sets up a retro game from one manifest file, runs it in a local Kiri sandbox and opens it in a native player window.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kitty docs">
+<meta property="og:description" content="Set up a game from one gamecomposer.yml file. Kiri runs it on your machine, Kitty opens the player window, and your phone can be the controller.">
+<meta property="og:image" content="share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kitty's Studio home screen with the pixel-art cat logo and quick-start cards">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/brand/png/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../assets/brand/png/icon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="../assets/brand/png/icon-256.png">
+<meta name="theme-color" content="#f5f7f0">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400..500&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/system.css">
+<link rel="stylesheet" href="../assets/ui/cards.css">
+<link rel="stylesheet" href="../assets/motion/motion.css">
+<link rel="stylesheet" href="../assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="../assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #f5f7f0; --p-surface: #fbfbf6; --p-ink: #0b1a25; --p-muted: #576162;
+  --p-accent: #d1f760; --p-accent-ink: #0b1a25; --p-action: #d1f760; --p-action-ink: #0b1a25;
+  --p-inv-bg: #0b1a25; --p-inv-surface: #162a35; --p-inv-ink: #f5f7f0; --p-inv-muted: #a8b4b2;
+  --p-inv-accent: #d1f760; --p-inv-accent-ink: #0b1a25; --p-inv-action: #d1f760; --p-inv-action-ink: #0b1a25;
+  --font-display: "Silkscreen", "Host Grotesk", system-ui, sans-serif;
+  --font-text: "Host Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.01em;
+  --display-tracking-xl: -0.015em;
+}
+</style>
+<link rel="stylesheet" href="../assets/ui/base.css">
+
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="../assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="../assets/moments/moments.js">
+<link rel="modulepreload" href="../assets/moments/lib.js">
+<link rel="modulepreload" href="../assets/moments/line-carries-colour/moment.js">
+
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body>
+<!-- Screenshots: every picture under assets/screenshots/ is a capture of the real Kitty app.
+     Source path and SHA-256 for each file are recorded in landing/CREDITS.md. -->
+
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="nav__logo brand-badge" href="index.html" aria-label="Kitty home"><img class="brand-badge__face" src="../assets/brand/logo/kitty-face.png" alt="" width="256" height="192"><img class="brand-badge__word" src="../assets/brand/logo/kitty-wordmark.png" alt="Kitty" width="480" height="117"></a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="../index.html#discover">Discover</a></div>
+      <div class="nav__item"><a class="nav__link" href="../index.html#create">Create</a></div>
+      <div class="nav__item"><a class="nav__link" href="../index.html#worlds">Worlds</a></div>
+      <div class="nav__item"><a class="nav__link" href="../index.html#player">Player</a></div>
+      <div class="nav__item"><a class="nav__link" href="index.html">Docs</a></div>
+      <div class="nav__item"><a class="nav__link" href="../index.html#questions">FAQ</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="../index.html#start">Get Kitty<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section doc-page">
+    <div class="wrap doc-page__wrap">
+      <p class="doc-page__crumb"><a href="index.html">Docs</a> / SECURITY-REVIEW-GC3</p>
+      <h1 class="doc-page__title">Security Review — Game Composer</h1>
+      <p class="doc-page__source">Source: <code>docs/SECURITY-REVIEW-GC3.md</code></p>
+      <div class="doc-prose"><p><strong>Reviewer:</strong> security worker (Orca dispatch <code>task_f9122ad15400</code>)<br />
+<strong>Date:</strong> 2026-11-27<br />
+<strong>Ownership:</strong> <code>docs/SECURITY-REVIEW.md</code> is the only file authored in this worktree. No source edits, no push, no merge, no deploy.<br />
+<strong>Method:</strong> read-only static review of the files listed below. No dynamic testing, no exploit execution, no running containers. Line numbers refer to the reviewed checkout (commit <code>321e188</code>).</p>
+<h2 id="scope">Scope</h2>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Files reviewed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Player server / checkpoint</td>
+<td><code>examples/nes/image/serve.py</code>, <code>examples/snes/image/serve.py</code>, <code>examples/nes/image/player.html</code>, <code>examples/snes/image/player.html</code></td>
+</tr>
+<tr>
+<td>Path traversal</td>
+<td><code>gamecomposer/core.py</code>, <code>gamecomposer/runtime.py</code>, <code>gamecomposer/api.py</code></td>
+</tr>
+<tr>
+<td>YAML / schema</td>
+<td><code>gamecomposer/core.py</code>, <code>specs/game-compose.schema.json</code>, <code>gamecomposer/game-compose.schema.json</code> (symlink), <code>gamecomposer.yml</code>, <code>examples/*/gamecomposer.yml</code></td>
+</tr>
+<tr>
+<td><code>gamecomposer/</code> API</td>
+<td><code>gamecomposer/__init__.py</code>, <code>api.py</code>, <code>cli.py</code>, <code>sdk.py</code>, <code>desktop.py</code> (plus <code>desktop/src/main.cjs</code>, <code>preload.cjs</code> as adjacent surface)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="summary">Summary</h2>
+<p>No Critical or High findings. Twelve findings are recorded: 3 Medium, 8 Low, 1 Informational. The code is unusually disciplined: YAML uses <code>SafeLoader</code> with duplicate-key rejection, filesystem paths are constrained with <code>resolve()</code> + <code>relative_to()</code>, URL assets are SHA-256 pinned and size-capped, subprocesses use argument lists rather than shells, and the HTTP route tables use exact-match lookups that do not permit traversal. The most material issue is that the NES checkpoint endpoint's cross-origin check derives the trusted origin from the attacker-controlled <code>Host</code> header, so DNS rebinding can read and overwrite save data.</p>
+<p>Severity reflects impact in the intended deployment (a loopback-published, single-user local player). Reusing the same images with a network-facing port mapping raises several Low items to Medium/High.</p>
+<h2 id="findings">Findings</h2>
+<h3 id="s1--medium--nes-checkpoint-origin-check-is-trivially-defeated-by-dns-rebinding">S1 — Medium — NES checkpoint origin check is trivially defeated by DNS rebinding</h3>
+<p><code>examples/nes/image/serve.py:18-19</code></p>
+<pre class="python"><code>if (self.path != &quot;/checkpoint&quot; or self.headers.get(&quot;X-Game-Composer&quot;) != &quot;checkpoint&quot;
+        or self.headers.get(&quot;Origin&quot;) != &quot;http://&quot; + self.headers.get(&quot;Host&quot;, &quot;&quot;)):</code></pre>
+<p>The "allowed" origin is constructed from the request's own <code>Host</code> header. A page served from an attacker domain that is rebound to <code>127.0.0.1</code> sends <code>Host: evil.example:&lt;port&gt;</code> and <code>Origin: http://evil.example:&lt;port&gt;</code>; both match, so the check passes and the attacker can POST arbitrary save data. The <code>X-Game-Composer</code> header is a static value the attacker's script can set, so it adds no authentication. The sibling GET route is even less protected: <code>/checkpoint</code> is a normal entry in the public route table (<code>examples/nes/image/serve.py:13-14</code>, <code>:36-50</code>) with no origin check at all, so a rebound same-origin page can read the current save state.</p>
+<p><strong>Impact:</strong> disclosure and integrity loss of checkpoint/save data (game progress), reachable from a malicious web page without user credentials. No host code execution.</p>
+<p><strong>Recommendation:</strong> compare <code>Origin</code> against a fixed allowlist (<code>http://127.0.0.1:&lt;port&gt;</code>, <code>http://localhost:&lt;port&gt;</code>) and reject unexpected <code>Host</code> values; require a per-session unguessable token or SameSite cookie for <code>/checkpoint</code>; add <code>GET /checkpoint</code> to the same protection; bind to loopback (see S7).</p>
+<h3 id="s2--medium--checkpoint-writes-accept-arbitrary-bytes-with-no-validation-quota-or-rate-limit">S2 — Medium — Checkpoint writes accept arbitrary bytes with no validation, quota, or rate limit</h3>
+<p><code>examples/nes/image/serve.py:22-32</code></p>
+<p>The POST handler enforces only a per-request <code>Content-Length</code> between 1 and 4,000,000 bytes (<code>:23</code>). It does not validate that the body is JSON, that it matches the emulator state shape, or that the mounted save volume has room. Every accepted request performs a <code>NamedTemporaryFile</code> write and an atomic <code>replace</code> into the single fixed path <code>/gamecomposer/saves/checkpoint.json</code> (<code>:13</code>, <code>:30-32</code>). Repeated large POSTs can fill the host-side <code>saves</code> bind mount, and arbitrary bytes can corrupt the save so that <code>player.nes.fromJSON()</code> fails on the next load (<code>examples/nes/image/player.html:22</code>).</p>
+<p><strong>Impact:</strong> host-volume exhaustion (availability) and persistent save corruption (integrity). Reachable via S1 or by any local/network client that can reach the port.</p>
+<p><strong>Recommendation:</strong> validate JSON and a bounded state schema before writing; enforce a total size quota and rate limit; <code>flush()</code> + <code>os.fsync()</code> before <code>replace</code> for durability; clean up the temp file with <code>try/finally</code> if <code>replace</code> fails.</p>
+<h3 id="s3--medium--an-untrusted-manifest-is-effectively-code-arbitrary-container-command-plus-writable-host-mounts">S3 — Medium — An untrusted manifest is effectively code: arbitrary container command plus writable host mounts</h3>
+<p><code>gamecomposer/runtime.py:288-291</code>, <code>:326-329</code>, <code>:178-186</code></p>
+<p><code>command</code> and <code>args</code> from the manifest are passed verbatim into the container command vector (<code>:288-291</code>) — only NUL bytes and non-string types are rejected. The host <code>saves</code> and <code>writable</code> directories are bind-mounted read-write (<code>:328-329</code>) after being created with default umask permissions (<code>:184-185</code>). A manifest obtained from an untrusted source therefore controls what runs inside the container and can write arbitrary files into two host directories under the project root. The schema correctly pins the emulator/game assets by SHA-256, but it does not constrain the command.</p>
+<p><strong>Impact:</strong> host filesystem writes bounded to the project's <code>saves</code>/<code>user</code> directories, plus arbitrary in-container execution, when a user runs <code>up</code> on a manifest they did not author. This is a trust-boundary issue, not a bug in the adapter itself.</p>
+<p><strong>Recommendation:</strong> document manifests as executable/trusted input; review manifests before <code>up</code>; avoid running <code>up</code> on untrusted repositories; consider read-only mounts for untrusted projects and an explicit allowlist of container entrypoints.</p>
+<h3 id="s4--low--kiri-executable-is-resolved-from-path-without-pinning">S4 — Low — Kiri executable is resolved from PATH without pinning</h3>
+<p><code>gamecomposer/runtime.py:36-48</code></p>
+<p><code>_kiri()</code> prefers <code>shutil.which("kiri")</code> and only falls back to fixed absolute paths when that fails. Any executable named <code>kiri</code> earlier in a user's <code>PATH</code> is invoked with the user's privileges for every <code>up</code>, <code>logs</code>, <code>stop</code>, and <code>down</code> operation (<code>:51-63</code>).</p>
+<p><strong>Impact:</strong> local binary planting leads to arbitrary code execution at the invoking user's privilege. Requires local write access to a directory on <code>PATH</code> or a compromised shell environment.</p>
+<p><strong>Recommendation:</strong> make the Kiri path an explicit configuration value, prefer the pinned absolute candidates over <code>PATH</code>, and optionally verify a known signature/hash.</p>
+<h3 id="s5--low--ssrf-via-url-sources-format-uri-in-the-schema-is-not-enforced">S5 — Low — SSRF via URL sources; <code>format: uri</code> in the schema is not enforced</h3>
+<p><code>gamecomposer/core.py:66-70</code>, <code>gamecomposer/runtime.py:118-134</code>, <code>specs/game-compose.schema.json:51</code></p>
+<p><code>_normalize_source</code> requires an HTTPS URL without embedded credentials and a SHA-256 pin, but permits any host, including loopback, RFC1918, and link-local addresses (<code>https://127.0.0.1/...</code>, <code>https://169.254.169.254/...</code>). On <code>up</code>, <code>_source_path</code> actually fetches the URL (<code>:129-134</code>). SHA-256 verification prevents substituting the downloaded bytes but does not prevent the request itself. The schema's <code>"format": "uri"</code> is not enforced because <code>Draft202012Validator</code> is constructed without a <code>FormatChecker</code> (<code>gamecomposer/core.py:160-164</code>); only the <code>^https://</code> pattern is enforced.</p>
+<p><strong>Impact:</strong> a manifest from an untrusted source can induce the host to make HTTPS requests to internal services (SSRF). Response bodies are hash-checked and only written on match, limiting data return.</p>
+<p><strong>Recommendation:</strong> resolve and block loopback/private/link-local destinations, allowlist allowed download hosts, pass <code>format_checker=jsonschema.FormatChecker()</code>, and keep redirects from downgrading or crossing into private ranges.</p>
+<h3 id="s6--low--unbounded-yaml-alias-expansion-json-path-skips-duplicate-key-rejection">S6 — Low — Unbounded YAML alias expansion; JSON path skips duplicate-key rejection</h3>
+<p><code>gamecomposer/core.py:14-38</code>, <code>:146-150</code></p>
+<p><code>_yaml_load</code> correctly subclasses <code>yaml.SafeLoader</code> (<code>:20</code>), but PyYAML's loader expands anchors/aliases without a size or depth bound, so a crafted local manifest can exhaust host memory during <code>yaml.load()</code> (<code>:34</code>). Separately, duplicate YAML keys are rejected by the custom mapping constructor (<code>:23-30</code>), but the JSON branch uses plain <code>json.loads</code> (<code>:148</code>), where duplicate keys silently resolve last-wins — an inconsistency that could hide a conflicting field from review.</p>
+<p><strong>Impact:</strong> local denial of service during manifest load; inconsistent validation depending on file suffix.</p>
+<p><strong>Recommendation:</strong> reject alias nodes or cap expansion/document size before parsing; apply the same duplicate-key detection to JSON (e.g., <code>object_pairs_hook</code>).</p>
+<h3 id="s7--low--player-servers-bind-all-interfaces-with-no-authentication">S7 — Low — Player servers bind all interfaces with no authentication</h3>
+<p><code>examples/nes/image/serve.py:52</code>, <code>examples/snes/image/serve.py:36</code></p>
+<p>Both servers call <code>ThreadingHTTPServer(("0.0.0.0", 8080), ...)</code> and serve the player, ROM, and (for NES) checkpoint with no authentication. In the supported path this is contained by the host-side loopback publish (<code>gamecomposer/runtime.py:311-312</code>), but running the images directly with <code>-p 8080:8080</code> exposes an unauthenticated player and checkpoint read/write endpoint on the network.</p>
+<p><strong>Impact:</strong> exposure increases with S1/S2; default posture is unsafe outside the adapter.</p>
+<p><strong>Recommendation:</strong> bind <code>127.0.0.1</code> by default and only opt into <code>0.0.0.0</code> with explicit authentication, or require the adapter's loopback publish.</p>
+<h3 id="s8--low--missing-response-hardening-headers-on-the-nes-server">S8 — Low — Missing response hardening headers on the NES server</h3>
+<p><code>examples/nes/image/serve.py:36-50</code>, <code>:46-49</code> (compare <code>examples/snes/image/serve.py:28-33</code>)</p>
+<p>The SNES server sends <code>X-Content-Type-Options: nosniff</code> (<code>examples/snes/image/serve.py:31</code>); the NES server does not. Neither server sets a Content Security Policy, and <code>/checkpoint</code> responses have no <code>Cache-Control: no-store</code> (the player mitigates client-side with <code>cache:'no-store'</code> at <code>examples/nes/image/player.html:20</code>). The NES server also emits Python's default <code>Server</code> header via <code>BaseHTTPRequestHandler.send_error</code>.</p>
+<p><strong>Impact:</strong> MIME-sniffing and caching edge cases; minor version information disclosure.</p>
+<p><strong>Recommendation:</strong> add <code>X-Content-Type-Options: nosniff</code>, a restrictive CSP, <code>Cache-Control: no-store</code> on <code>/checkpoint</code>, and suppress/override the <code>Server</code> header.</p>
+<h3 id="s9--low--no-socket-timeouts-or-connection-limits-on-the-http-servers">S9 — Low — No socket timeouts or connection limits on the HTTP servers</h3>
+<p><code>examples/nes/image/serve.py:52</code>, <code>examples/snes/image/serve.py:36</code></p>
+<p><code>ThreadingHTTPServer</code> spawns a thread per connection and <code>BaseHTTPRequestHandler</code> sets no read timeout. A client that opens connections and sends nothing can consume threads and file descriptors indefinitely.</p>
+<p><strong>Impact:</strong> local or network denial of service.</p>
+<p><strong>Recommendation:</strong> set a socket <code>timeout</code>, cap concurrent threads, and enable <code>daemon_threads</code> (already true for <code>ThreadingHTTPServer</code>, but not a connection cap).</p>
+<h3 id="s10--low--checkpoint-temp-file-can-be-orphaned-and-is-not-fsynced">S10 — Low — Checkpoint temp file can be orphaned and is not fsynced</h3>
+<p><code>examples/nes/image/serve.py:30-32</code></p>
+<p><code>NamedTemporaryFile(..., delete=False)</code> writes the body and immediately calls <code>replace()</code>. If <code>replace</code> fails (disk error, permission change, process kill between the two calls), the temp file remains in the saves directory. There is no <code>flush()</code>/<code>fsync()</code> before the atomic swap, so a crash can lose an acknowledged save.</p>
+<p><strong>Impact:</strong> disk clutter and durability loss; low severity because acknowledged writes are normally atomic.</p>
+<p><strong>Recommendation:</strong> wrap creation and replace in <code>try/finally</code> with cleanup, and <code>flush()</code> + <code>os.fsync()</code> the temp file before <code>replace</code>.</p>
+<h3 id="s11--low--path-normalization-has-no-exploitable-traversal-but-leaves-local-toctou--platform-ambiguity-residue">S11 — Low — Path normalization has no exploitable traversal, but leaves local TOCTOU / platform-ambiguity residue</h3>
+<p><code>gamecomposer/core.py:41-56</code>, <code>gamecomposer/runtime.py:101-111</code>, <code>:114-127</code></p>
+<p>No path-traversal vulnerability was found. <code>_resolve_project_path</code> requires a <code>./</code> prefix, rejects absolute paths and <code>..</code> components (<code>:42-46</code>), then follows with <code>resolve()</code> + <code>relative_to(root)</code> (<code>:47-52</code>). <code>_safe_project_path</code> independently repeats the <code>resolve()</code> + <code>relative_to</code> boundary check (<code>runtime.py:105-110</code>), and URL-derived filenames reject <code>/</code>, <code>\</code>, <code>\0</code>, and <code>.</code>/<code>..</code> after <code>unquote</code> (<code>:121-123</code>). The HTTP layer is safe by construction: both servers use exact dictionary membership on <code>self.path</code> (<code>serve.py:37-40</code> NES, <code>:19-22</code> SNES), so query strings or <code>../</code> segments simply 404.</p>
+<p>Residual issues: (a) <code>PurePosixPath</code> does not treat <code>\</code> as a separator, so on a Windows host a value such as <code>./..\secret</code> survives the component filter and is only caught by the later <code>relative_to</code> check — correct today, but the two-layer defense is platform-dependent; (b) paths are resolved at validation time and re-resolved at mount time, leaving a symlink-swap TOCTOU window for a local attacker with write access to the project directory.</p>
+<p><strong>Impact:</strong> no direct exploit; hardening gap.</p>
+<p><strong>Recommendation:</strong> re-validate immediately before mount, use a single canonical boundary check (<code>os.path.commonpath</code>) on all platforms, and avoid following symlinks for project-controlled paths.</p>
+<h3 id="s12--informational--url-opened-via-webbrowseropen-originates-from-kiri-output">S12 — Informational — URL opened via <code>webbrowser.open</code> originates from Kiri output</h3>
+<p><code>gamecomposer/cli.py:18-20</code>, <code>gamecomposer/desktop.py:183-186</code>, <code>gamecomposer/runtime.py:200-207</code></p>
+<p><code>_url()</code> builds <code>http://127.0.0.1:&lt;HostPort&gt;/</code> from <code>kiri inspect</code> output, and the CLI/desktop hand the first such line to <code>webbrowser.open</code>. The scheme and host are hardcoded, so a crafted <code>HostPort</code> cannot change the scheme, but a compromised or mocked Kiri binary (see S4) controls the port value.</p>
+<p><strong>Impact:</strong> negligible in the normal path; note as a trust boundary.</p>
+<p><strong>Recommendation:</strong> validate <code>HostPort</code> as a decimal 1–65535 before use.</p>
+<h2 id="controls-observed-working">Controls observed working</h2>
+<ul>
+<li><strong>No HTTP path traversal:</strong> exact-match route lookup — <code>examples/nes/image/serve.py:37-40</code>, <code>examples/snes/image/serve.py:19-22</code>.</li>
+<li><strong>Safe YAML parsing:</strong> <code>SafeLoader</code> subclass plus duplicate-key rejection — <code>gamecomposer/core.py:20-34</code>.</li>
+<li><strong>Constrained project paths:</strong> <code>./</code> requirement, component rejection, <code>resolve()</code> + <code>relative_to()</code> — <code>gamecomposer/core.py:41-56</code>; independent re-check — <code>gamecomposer/runtime.py:101-111</code>.</li>
+<li><strong>Pinned remote assets:</strong> HTTPS-only without embedded credentials, SHA-256 required (<code>core.py:66-70</code>), verified with a byte cap (<code>runtime.py:118-157</code>); example manifests follow the practice (<code>gamecomposer.yml:21-23</code>, <code>:32-34</code>).</li>
+<li><strong>Strict schema:</strong> <code>additionalProperties: false</code> throughout, <code>projectPath</code> and 64-hex <code>sha256</code> patterns, integer port bounds — <code>specs/game-compose.schema.json:7</code>, <code>:35-37</code>, <code>:48-53</code>, <code>:167</code>; schema is loaded through a package-local symlink with error handling — <code>gamecomposer/core.py:156-168</code>.</li>
+<li><strong>Injection guards:</strong> Kiri mount spec rejects <code>,</code>, CR, LF (<code>runtime.py:168-175</code>); env keys/values regex-checked (<code>:322-325</code>); service names allowlisted (<code>:28</code>, <code>:95-99</code>).</li>
+<li><strong>No shell execution:</strong> <code>subprocess.run</code> with argument lists and timeouts — <code>gamecomposer/runtime.py:51-63</code>.</li>
+<li><strong>Action allowlist:</strong> <code>gamecomposer/api.py:14-15</code>.</li>
+<li><strong>Hardened Electron shell:</strong> <code>contextIsolation: true</code>, <code>nodeIntegration: false</code> — <code>desktop/src/main.cjs:12-16</code>; no privileged APIs exposed by the preload beyond a fixed adapter — <code>desktop/src/preload.cjs:8-12</code>.</li>
+</ul>
+<h2 id="limitations">Limitations</h2>
+<ul>
+<li>Static review only; no dynamic verification, no Kiri interaction, no HTTP requests, no container execution.</li>
+<li>Findings assume the intended loopback-published deployment; exposing port 8080 directly to a network changes risk materially.</li>
+<li>No source files were modified. Recommendations are advisory, not applied.</li>
+</ul>
+</div>
+      <p class="doc-page__back"><a href="index.html">Back to all docs</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer site-foot ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="site-foot__close">
+      <img class="site-foot__logo" src="../assets/brand/logo/kitty-lockup-alpha.webp" width="800" height="642" loading="lazy"
+           alt="The Kitty logo: the pixel-art tuxedo cat in lime headphones over the word KITTY and the line The Game Composer.">
+      <div class="site-foot__cta">
+        <h2 id="close-h">Get Kitty</h2>
+        <p class="t-lead">The code, docs and issue tracker are on GitHub.</p>
+        <a class="btn btn--primary" href="../index.html#start">Get Kitty on GitHub<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+    </div>
+    <nav class="site-foot__links" aria-label="Footer">
+      <div><p class="site-foot__label">Product</p><ul><li><a href="../index.html#discover">Discover</a></li><li><a href="../index.html#create">Create</a></li><li><a href="../index.html#worlds">Worlds</a></li><li><a href="../index.html#player">Player</a></li></ul></div>
+      <div><p class="site-foot__label">Help</p><ul><li><a href="../index.html#start">Install</a></li><li><a href="index.html">Docs</a></li><li><a href="../index.html#questions">FAQ</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer#readme">README</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/blob/main/docs/user-guide.md">User guide</a></li></ul></div>
+      <div><p class="site-foot__label">Support</p><ul><li><a href="https://ko-fi.com/enzojuniorvezzaro" rel="noopener">Ko-fi</a></li><li><a href="https://github.com/sponsors/EnzoVezzaro" rel="noopener">GitHub Sponsors</a></li></ul></div>
+      <div><p class="site-foot__label">Source</p><ul><li><a href="https://github.com/EnzoVezzaro/game-composer">GitHub</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer-registry">Registry</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/releases">Releases</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/blob/main/CHANGELOG.md">Changelog</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/issues">Issues</a></li><li><a href="https://www.npmjs.com/package/@kitty-game-composer/sdk">npm</a></li></ul></div>
+    </nav>
+    <p class="site-foot__legal">&copy; 2026 Kitty. MIT licence.</p>
+  </div>
+</footer>
+
+<script type="module" src="../assets/system.js"></script>
+<script type="module" src="../assets/motion/motion.js"></script>
+</body>
+</html>

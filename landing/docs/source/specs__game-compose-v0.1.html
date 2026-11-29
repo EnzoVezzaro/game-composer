@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-ground="sage" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kitty docs</title>
+<meta name="description" content="Kitty is an open-source desktop app that sets up a retro game from one manifest file, runs it in a local Kiri sandbox and opens it in a native player window.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kitty docs">
+<meta property="og:description" content="Set up a game from one gamecomposer.yml file. Kiri runs it on your machine, Kitty opens the player window, and your phone can be the controller.">
+<meta property="og:image" content="share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kitty's Studio home screen with the pixel-art cat logo and quick-start cards">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/brand/png/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../../assets/brand/png/icon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/brand/png/icon-256.png">
+<meta name="theme-color" content="#f5f7f0">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400..500&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/system.css">
+<link rel="stylesheet" href="../../assets/ui/cards.css">
+<link rel="stylesheet" href="../../assets/motion/motion.css">
+<link rel="stylesheet" href="../../assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="../../assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #f5f7f0; --p-surface: #fbfbf6; --p-ink: #0b1a25; --p-muted: #576162;
+  --p-accent: #d1f760; --p-accent-ink: #0b1a25; --p-action: #d1f760; --p-action-ink: #0b1a25;
+  --p-inv-bg: #0b1a25; --p-inv-surface: #162a35; --p-inv-ink: #f5f7f0; --p-inv-muted: #a8b4b2;
+  --p-inv-accent: #d1f760; --p-inv-accent-ink: #0b1a25; --p-inv-action: #d1f760; --p-inv-action-ink: #0b1a25;
+  --font-display: "Silkscreen", "Host Grotesk", system-ui, sans-serif;
+  --font-text: "Host Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.01em;
+  --display-tracking-xl: -0.015em;
+}
+</style>
+<link rel="stylesheet" href="../../assets/ui/base.css">
+
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="../../assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="../../assets/moments/moments.js">
+<link rel="modulepreload" href="../../assets/moments/lib.js">
+<link rel="modulepreload" href="../../assets/moments/line-carries-colour/moment.js">
+
+<link rel="stylesheet" href="../../assets/page.css">
+<link rel="stylesheet" href="../../assets/docs.css">
+</head>
+<body>
+<!-- Screenshots: every picture under assets/screenshots/ is a capture of the real Kitty app.
+     Source path and SHA-256 for each file are recorded in landing/CREDITS.md. -->
+
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="nav__logo brand-badge" href="../index.html" aria-label="Kitty home"><img class="brand-badge__face" src="../../assets/brand/logo/kitty-face.png" alt="" width="256" height="192"><img class="brand-badge__word" src="../../assets/brand/logo/kitty-wordmark.png" alt="Kitty" width="480" height="117"></a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="../../index.html#discover">Discover</a></div>
+      <div class="nav__item"><a class="nav__link" href="../../index.html#create">Create</a></div>
+      <div class="nav__item"><a class="nav__link" href="../../index.html#worlds">Worlds</a></div>
+      <div class="nav__item"><a class="nav__link" href="../../index.html#player">Player</a></div>
+      <div class="nav__item"><a class="nav__link" href="../index.html">Docs</a></div>
+      <div class="nav__item"><a class="nav__link" href="../../index.html#questions">FAQ</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="../../index.html#start">Get Kitty<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section doc-page">
+    <div class="wrap doc-page__wrap">
+      <p class="doc-page__crumb"><a href="../index.html">Docs</a> / game-compose-v0.1</p>
+      <h1 class="doc-page__title">Game Compose manifest v0.1 — SUPERSEDED DRAFT</h1>
+      <p class="doc-page__source">Source: <code>specs/game-compose-v0.1.md</code></p>
+      <div class="doc-prose"><p><strong>Status: SUPERSEDED / historical. Do not implement from this document.</strong> The authoritative, implemented contract is <code>game-compose.schema.json</code> (<code>apiVersion: gamecomposer.dev/v0.2</code>) as described in <a href="#"><code>docs/GAMECOMPOSER-SPEC.md</code></a>. This file is retained only to record the design lineage of item 159. Every capability below is a <strong>target proposal</strong>; nothing here is evidence of an implemented feature or of playability.</p>
+<blockquote>
+<p><strong>No playability claim.</strong> There is no launch → input → display E2E pass record for any emulator/game pair. Facts not established by a reviewed artifact are <strong>UNKNOWN</strong>. The implemented behavior is summarized in the reconciliation table below and in the authoritative spec.</p>
+</blockquote>
+<h2 id="reconciliation-with-the-implemented-v02-manifest-and-sdk">Reconciliation with the implemented v0.2 manifest and SDK</h2>
+<p>The shipped <code>gamecomposer.yml</code> and both example manifests use <code>apiVersion: gamecomposer.dev/v0.2</code> with a <code>services</code> mapping. The Python loader (<code>gamecomposer/core.py</code>) validates them against the authoritative schema; <code>gamecomposer/runtime.py</code> implements the Kiri lifecycle. The differences below are intentional and are <strong>not</strong> to be read as defects in the implementation.</p>
+<table>
+<thead>
+<tr>
+<th>Concept in this v0.1 draft</th>
+<th>Implemented v0.2 contract</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>apiVersion: gamecompose.dev/v0.1</code></td>
+<td><code>apiVersion: gamecomposer.dev/v0.2</code> (schema <code>const</code>)</td>
+<td><code>EVIDENCED</code> (schema)</td>
+</tr>
+<tr>
+<td><code>runtime.engine</code>: <code>auto</code> / <code>kiri</code> / <code>docker</code> / <code>podman</code>; "runtime-neutral"</td>
+<td><code>runtime.engine: kiri</code> only; no extra keys</td>
+<td><code>EVIDENCED</code> (schema, <code>gamecomposer.yml</code>)</td>
+</tr>
+<tr>
+<td>File <code>game-compose.yaml</code>; JSON valid after YAML parsing</td>
+<td><code>gamecomposer.yml</code> default; <code>.json</code> parsed with <code>json.loads</code>, other suffixes via YAML</td>
+<td><code>EVIDENCED</code> (<code>cli.py</code>, <code>core.py</code>)</td>
+</tr>
+<tr>
+<td>One <code>services</code> mapping of sessions</td>
+<td>Same shape retained; 1–64 entries, keys <code>^[a-z][a-z0-9_-]{0,62}$</code></td>
+<td><code>EVIDENCED</code> (schema)</td>
+</tr>
+<tr>
+<td><code>depends_on</code> acyclic, topological start / reverse stop</td>
+<td>Implemented (<code>order</code>, <code>_names</code>, <code>_dependents_outside</code>)</td>
+<td><code>EVIDENCED</code> (<code>core.py</code>, <code>runtime.py</code>)</td>
+</tr>
+<tr>
+<td><code>console</code>: <code>platform</code>, <code>model</code>, <code>generation</code>, <code>systemAssets</code></td>
+<td><code>platform</code> (required), <code>model</code> (optional); <code>generation</code> / <code>systemAssets</code> rejected</td>
+<td><code>EVIDENCED</code> (schema <code>additionalProperties: false</code>)</td>
+</tr>
+<tr>
+<td><code>environment</code>: OCI image, command, args, workingDir, env, no guest OS</td>
+<td><code>os</code> (enum), <code>distribution</code>, exactly one of <code>image</code> / <code>build</code>, <code>command</code>, <code>args</code>, <code>workingDir</code>, <code>env</code>. Only <code>os: linux</code> launches</td>
+<td><code>EVIDENCED</code> (schema, <code>_capability_check</code>)</td>
+</tr>
+<tr>
+<td><code>emulator</code>: <code>executable</code> + <code>args</code> (no source)</td>
+<td><code>source</code> (<code>path</code> or <code>url</code>+<code>sha256</code>), <code>executable</code>, <code>args</code></td>
+<td><code>EVIDENCED</code> (schema)</td>
+</tr>
+<tr>
+<td><code>game</code>: <code>title</code>, <code>assets[]</code> with <code>license</code>, optional <code>platform</code></td>
+<td><code>title</code>, <code>source</code>, optional <code>platform</code>; no <code>assets</code> / <code>license</code> field</td>
+<td><code>EVIDENCED</code> (schema)</td>
+</tr>
+<tr>
+<td>Operator-supplied assets; never fetch ROMs during <code>up</code></td>
+<td>HTTPS URL sources with required SHA-256 are downloaded and verified during <code>up</code>; local paths also supported</td>
+<td><code>EVIDENCED</code> (<code>_source_path</code>)</td>
+</tr>
+<tr>
+<td><code>controls</code>: gamepads + logical mapping</td>
+<td>Same shape; gamepads &gt; 0 without browser output fails preflight</td>
+<td><code>EVIDENCED</code> (schema, <code>_capability_check</code>)</td>
+</tr>
+<tr>
+<td><code>resources</code>: CPU / memory limits</td>
+<td><code>cpus</code>, <code>memory</code>; passed to Kiri, enforcement <code>UNKNOWN</code></td>
+<td><code>EVIDENCED</code> (code) / <code>UNKNOWN</code> (enforcement)</td>
+</tr>
+<tr>
+<td><code>storage</code>: saves + writable</td>
+<td>Same; overlap rejected, mounted at <code>/gamecomposer/{saves,user}</code></td>
+<td><code>EVIDENCED</code> (<code>_ensure_dirs</code>)</td>
+</tr>
+<tr>
+<td><code>network</code>: <code>none</code> baseline, <code>allow</code> with allowlist</td>
+<td><code>mode: none</code> or <code>bridge</code> only; no <code>allow</code> / allowlist</td>
+<td><code>EVIDENCED</code> (schema)</td>
+</tr>
+<tr>
+<td><code>outputs</code>: <code>local</code>, <code>browser-local</code>, <code>web-stream</code></td>
+<td><code>video</code> / <code>audio</code>: <code>browser-local</code> or <code>none</code>; optional <code>port</code>. No <code>web-stream</code></td>
+<td><code>EVIDENCED</code> (schema)</td>
+</tr>
+<tr>
+<td><code>outputs.web-stream</code> capability-gated remote streaming</td>
+<td>Not represented in v0.2; native remote streaming is <strong>not implemented</strong></td>
+<td><code>UNKNOWN</code> / out of scope</td>
+</tr>
+<tr>
+<td>Capability list (<code>oci.run</code>, <code>input.gamepad</code>, <code>output.*.web-stream</code>, …)</td>
+<td><code>RuntimeAdapter.capabilities()</code> declared but not consulted by the Kiri adapter; no endpoint</td>
+<td><code>UNKNOWN</code> (target only)</td>
+</tr>
+<tr>
+<td>CLI <code>game-compose config/up/ps/logs/stop/down</code></td>
+<td>CLI <code>gamecompose</code> (alias <code>game-compose</code>) with <code>config</code>, <code>up</code>, <code>ps</code>, <code>status</code>, <code>logs</code>, <code>stop</code>, <code>down</code></td>
+<td><code>EVIDENCED</code> (<code>cli.py</code>, <code>pyproject.toml</code>)</td>
+</tr>
+<tr>
+<td>Unknown fields are validation errors</td>
+<td>Enforced by schema <code>additionalProperties: false</code> in Python; TS parser preserves them</td>
+<td><code>EVIDENCED</code> / <code>UNKNOWN</code> (TS)</td>
+</tr>
+</tbody>
+</table>
+<p>The v0.1 example and prose below remain as a <strong>historical record only</strong> and are not the contract to implement.</p>
+<hr />
+<p><em>(Original v0.1 draft text follows, unmodified and superseded.)</em></p>
+<h1 id="game-compose-manifest-v01">Game Compose manifest v0.1</h1>
+<p><strong>Status: Draft proposal.</strong> This is a target contract, not an implemented feature. Unsupported fields or capabilities must fail explicitly; adapters must not silently ignore them.</p>
+<p>Game Compose is a Compose-like declarative format for bringing up one or more <strong>emulated console environments</strong>. It does not install an operating system on a physical console, modify console firmware, or promise that arbitrary console hardware can be virtualized. Each service describes the console target, an OCI environment, an emulator process, the game and operator-provided assets, controls, resource limits, storage, network policy, outputs, and lifecycle.</p>
+<p>The host/runtime executes the emulator and game. A browser streaming client is separate: requesting web output does not create a video server, remote session, or low-latency input path. Each adapter must advertise and verify those capabilities before launch.</p>
+<h2 id="format-and-versioning">Format and versioning</h2>
+<ul>
+<li>Default filename: <code>game-compose.yaml</code>; JSON is also valid after YAML parsing.</li>
+<li>Required <code>apiVersion</code>: <code>gamecompose.dev/v0.1</code>.</li>
+<li>Unknown fields are validation errors. Incompatible changes require a new API version.</li>
+<li><code>runtime.engine</code> selects a runtime adapter (<code>auto</code>, <code>kiri</code>, <code>docker</code>, or <code>podman</code>). The manifest contract stays runtime-neutral.</li>
+<li>Paths are relative to the manifest directory. They must resolve within that project after symlink resolution.</li>
+<li>Game and system assets are supplied by the operator. The manifest never fetches or redistributes ROMs, BIOS, keys, firmware, or proprietary system files.</li>
+</ul>
+<h2 id="top-level-model">Top-level model</h2>
+<p><code>services</code> is a mapping of stable service names to independent emulated-console sessions. Service names are identifiers, not display names. Optional <code>depends_on</code> declares startup dependencies. In v0.1 the dependency graph must be acyclic; startup uses topological order and shutdown uses reverse order. A failed dependency prevents dependent services from starting and is reported by name.</p>
+<p>Each service contains:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>console</code></td>
+<td>Emulated target: platform, optional model/generation, and system files supplied by the operator when needed. This identifies the emulated target; it does not emulate physical hardware by itself.</td>
+</tr>
+<tr>
+<td><code>environment</code></td>
+<td>OCI image and process setup: image, command, arguments, working directory, and non-secret environment variables. Pin images by digest for reproducibility.</td>
+</tr>
+<tr>
+<td><code>emulator</code></td>
+<td>Emulator executable and argument vector. Values are passed as arguments, never concatenated into a shell command.</td>
+</tr>
+<tr>
+<td><code>game</code></td>
+<td>Title, optional platform override, and game assets supplied by the operator. License text is descriptive provenance only.</td>
+</tr>
+<tr>
+<td><code>controls</code></td>
+<td>Requested gamepad count and logical button mapping.</td>
+</tr>
+<tr>
+<td><code>resources</code></td>
+<td>CPU and memory limits. Limits do not guarantee frame rate or performance.</td>
+</tr>
+<tr>
+<td><code>storage</code></td>
+<td>Project-relative save and writable data directories.</td>
+</tr>
+<tr>
+<td><code>network</code></td>
+<td><code>none</code> is the baseline; <code>allow</code> requires explicit destination allowlist.</td>
+</tr>
+<tr>
+<td><code>outputs</code></td>
+<td>Requested <code>local</code>, <code>browser-local</code>, or <code>web-stream</code> video/audio sinks. Browser-local means browser-executed emulation through a loopback-served page, not relayed video. Web stream is capability-gated and not implied by OCI execution.</td>
+</tr>
+<tr>
+<td><code>lifecycle</code></td>
+<td>Restart behavior and stop grace period.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="example">Example</h2>
+<pre class="yaml"><code>apiVersion: gamecompose.dev/v0.1
+name: retro-room
+runtime:
+  engine: kiri
+
+services:
+  snes-demo:
+    console:
+      platform: snes
+      model: &quot;SNES-compatible&quot;
+      generation: &quot;16-bit era&quot;
+      systemAssets: []
+    environment:
+      image: ghcr.io/example/retro-environment:1.0.0
+      command: [&quot;/usr/local/bin/session-entry&quot;]
+      args: []
+      workingDir: /game
+      env:
+        VIDEO_MODE: fullscreen
+    emulator:
+      executable: /usr/local/bin/snes-emulator
+      args: [&quot;--fullscreen&quot;, &quot;/game/roms/0/sample-homebrew.sfc&quot;]
+    game:
+      title: Sample Homebrew
+      assets:
+        - path: ./games/sample-homebrew.sfc
+          license: &quot;Operator-provided homebrew; verify redistribution terms&quot;
+    controls:
+      gamepads: 1
+      mapping:
+        a: south
+        b: east
+        start: start
+        select: back
+    resources:
+      cpus: 2
+      memory: 2GiB
+    storage:
+      saves: ./data/snes-demo/saves
+      writable: ./data/snes-demo/user
+    network:
+      mode: none
+    outputs:
+      video: local
+      audio: local
+    lifecycle:
+      restart: never
+      stopGraceSeconds: 10</code></pre>
+<p>Names and image references are illustrative. The example validates structurally; it does not prove the image exists, that its assets are authorized, or that any runtime can deliver the requested device I/O.</p>
+<h2 id="launch-plan">Launch plan</h2>
+<p>Resolve each OCI image to a platform and digest. Build the process argument vector by appending <code>environment.args</code> and then <code>emulator.executable</code> and <code>emulator.args</code> to <code>environment.command</code>. The environment entry point must launch that emulator and forward stop signals and exit status. An environment image is responsible for emulator-specific flags and configuration. Game Composer passes a normalized controller profile through the chosen device integration and fails preflight when that profile cannot be applied.</p>
+<p>Mount each game asset read-only at <code>/game/roms/&lt;zero-based-index&gt;/&lt;filename&gt;</code> and each system asset at <code>/game/system/&lt;zero-based-index&gt;/&lt;filename&gt;</code>. Mount the two declared persistent directories at <code>/game/saves</code> and <code>/game/user</code>. The emulator environment configures its save and user-data destinations to those paths. Use separate writable roots per service and reject overlapping writable roots or writable paths that cover a read-only input.</p>
+<h2 id="proposed-cli-behavior">Proposed CLI behavior</h2>
+<p>These semantics are proposals for the future CLI, not implemented commands:</p>
+<ul>
+<li><code>game-compose config</code>: parse, validate, resolve local paths, and print normalized configuration. It must not pull images or execute commands.</li>
+<li><code>game-compose up [SERVICE...]</code>: check all requested runtime capabilities, show planned images/mounts/devices/network policy, then start services in dependency order. Do not partially start dependents when a prerequisite fails.</li>
+<li><code>game-compose ps</code>: list declared services and observed state (<code>created</code>, <code>starting</code>, <code>running</code>, <code>stopped</code>, <code>failed</code>, <code>unknown</code>) with runtime identity and last error.</li>
+<li><code>game-compose logs [SERVICE...]</code>: stream or retrieve logs for only the selected services; preserve service labels and return runtime errors rather than empty success.</li>
+<li><code>game-compose stop [SERVICE...]</code>: stop selected services gracefully; default selection is all running services, in reverse dependency order. Preserve save directories.</li>
+<li><code>game-compose down [SERVICE...]</code>: stop services and remove their ephemeral runtime resources. Preserve declared host save/data paths unless the operator explicitly chooses a future destructive cleanup option.</li>
+</ul>
+<p>Without service arguments, <code>up</code> selects every service. With explicit service names it includes their transitive dependencies. Validate dependency references and cycles before execution. A dependency is satisfied when the runtime observes its process running. This startup rule does not imply application health or ongoing dependency supervision. A failed start blocks dependents and returns a nonzero status. Previously running services and independently started services remain visible in <code>ps</code>.</p>
+<p><code>stop</code> and <code>down</code> refuse a partial selection that would leave an active dependent outside that selection. For a valid selection, stop dependents first. <code>stop</code> retains runtime objects for inspection or restart and <code>down</code> removes the selected services' owned runtime objects. Both preserve saves and user data.</p>
+<p>Repeated <code>up</code> reuses an unchanged running service and starts an unchanged stopped service. For changed configuration, v0.1 reports that explicit teardown is required before relaunch. Serialize mutating commands per project and identify owned objects by a stable project ID tied to the canonical manifest path and service name. V0.1 does not promise cross-host scheduling, remote orchestration, hot image upgrades, online game catalogs, account management, or browser streaming.</p>
+<h2 id="capability-negotiation">Capability negotiation</h2>
+<p>Adapters report concrete capabilities independently, at minimum: <code>oci.run</code>, <code>resource.cpu</code>, <code>resource.memory</code>, <code>storage.project-relative</code>, <code>network.isolated</code>, <code>input.gamepad</code>, <code>network.egress-allowlist</code>, <code>output.video.local</code>, <code>output.audio.local</code>, <code>output.video.browser-local</code>, <code>output.audio.browser-local</code>, <code>output.video.web-stream</code>, and <code>output.audio.web-stream</code>. Browser-local uses loopback publication and browser-side execution; web-stream carries encoded output from a remote game process. The planner compares each request with the selected adapter and host before any service starts. Missing capabilities produce a named error and no silent fallback.</p>
+<p><code>kiri</code> is an adapter candidate, not a promise of complete game support. Do not mark GPU acceleration, host gamepad access, audio routing, or web-stream output as supported without a real end-to-end integration proving it on that host configuration.</p>
+<h2 id="security-and-content-boundaries">Security and content boundaries</h2>
+<ul>
+<li>V0.1 is for emulated console environments. Physical-console OS replacement and firmware flashing are out of scope.</li>
+<li>Do not fetch game assets from arbitrary URLs during <code>up</code>. Do not bundle or redistribute copyrighted ROMs, BIOS, keys, firmware, or system files. The operator supplies files they are authorized to use.</li>
+<li>Resolve and validate every asset/storage path against the project root; reject traversal and symlink escapes.</li>
+<li>Never run an environment as privileged by default. Never mount the runtime socket, user home, secrets, or arbitrary host directories into a service.</li>
+<li>Set <code>network.mode: none</code> for the baseline. <code>allow</code> must be explicit, adapter-enforced, and validated; no implicit host networking.</li>
+<li>Treat environment images as executable supply-chain inputs. Show the resolved image reference/digest before first execution; do not infer trust from a tag name.</li>
+<li>Never interpolate manifest values into shell text. Use executable plus argument vector and a minimal, explicit environment.</li>
+<li>Browser control or streaming must use a separately designed authenticated transport; never expose an unauthenticated runtime/control socket.</li>
+</ul>
+</div>
+      <p class="doc-page__back"><a href="../index.html">Back to all docs</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer site-foot ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="site-foot__close">
+      <img class="site-foot__logo" src="../../assets/brand/logo/kitty-lockup-alpha.webp" width="800" height="642" loading="lazy"
+           alt="The Kitty logo: the pixel-art tuxedo cat in lime headphones over the word KITTY and the line The Game Composer.">
+      <div class="site-foot__cta">
+        <h2 id="close-h">Get Kitty</h2>
+        <p class="t-lead">The code, docs and issue tracker are on GitHub.</p>
+        <a class="btn btn--primary" href="../../index.html#start">Get Kitty on GitHub<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+    </div>
+    <nav class="site-foot__links" aria-label="Footer">
+      <div><p class="site-foot__label">Product</p><ul><li><a href="../../index.html#discover">Discover</a></li><li><a href="../../index.html#create">Create</a></li><li><a href="../../index.html#worlds">Worlds</a></li><li><a href="../../index.html#player">Player</a></li></ul></div>
+      <div><p class="site-foot__label">Help</p><ul><li><a href="../../index.html#start">Install</a></li><li><a href="../index.html">Docs</a></li><li><a href="../../index.html#questions">FAQ</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer#readme">README</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/blob/main/docs/user-guide.md">User guide</a></li></ul></div>
+      <div><p class="site-foot__label">Support</p><ul><li><a href="https://ko-fi.com/enzojuniorvezzaro" rel="noopener">Ko-fi</a></li><li><a href="https://github.com/sponsors/EnzoVezzaro" rel="noopener">GitHub Sponsors</a></li></ul></div>
+      <div><p class="site-foot__label">Source</p><ul><li><a href="https://github.com/EnzoVezzaro/game-composer">GitHub</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer-registry">Registry</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/releases">Releases</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/blob/main/CHANGELOG.md">Changelog</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/issues">Issues</a></li><li><a href="https://www.npmjs.com/package/@kitty-game-composer/sdk">npm</a></li></ul></div>
+    </nav>
+    <p class="site-foot__legal">&copy; 2026 Kitty. MIT licence.</p>
+  </div>
+</footer>
+
+<script type="module" src="../../assets/system.js"></script>
+<script type="module" src="../../assets/motion/motion.js"></script>
+</body>
+</html>

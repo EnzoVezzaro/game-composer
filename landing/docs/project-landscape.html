@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-ground="sage" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kitty docs</title>
+<meta name="description" content="Kitty is an open-source desktop app that sets up a retro game from one manifest file, runs it in a local Kiri sandbox and opens it in a native player window.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kitty docs">
+<meta property="og:description" content="Set up a game from one gamecomposer.yml file. Kiri runs it on your machine, Kitty opens the player window, and your phone can be the controller.">
+<meta property="og:image" content="share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kitty's Studio home screen with the pixel-art cat logo and quick-start cards">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/brand/png/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../assets/brand/png/icon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="../assets/brand/png/icon-256.png">
+<meta name="theme-color" content="#f5f7f0">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400..500&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/system.css">
+<link rel="stylesheet" href="../assets/ui/cards.css">
+<link rel="stylesheet" href="../assets/motion/motion.css">
+<link rel="stylesheet" href="../assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="../assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #f5f7f0; --p-surface: #fbfbf6; --p-ink: #0b1a25; --p-muted: #576162;
+  --p-accent: #d1f760; --p-accent-ink: #0b1a25; --p-action: #d1f760; --p-action-ink: #0b1a25;
+  --p-inv-bg: #0b1a25; --p-inv-surface: #162a35; --p-inv-ink: #f5f7f0; --p-inv-muted: #a8b4b2;
+  --p-inv-accent: #d1f760; --p-inv-accent-ink: #0b1a25; --p-inv-action: #d1f760; --p-inv-action-ink: #0b1a25;
+  --font-display: "Silkscreen", "Host Grotesk", system-ui, sans-serif;
+  --font-text: "Host Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.01em;
+  --display-tracking-xl: -0.015em;
+}
+</style>
+<link rel="stylesheet" href="../assets/ui/base.css">
+
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="../assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="../assets/moments/moments.js">
+<link rel="modulepreload" href="../assets/moments/lib.js">
+<link rel="modulepreload" href="../assets/moments/line-carries-colour/moment.js">
+
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body>
+<!-- Screenshots: every picture under assets/screenshots/ is a capture of the real Kitty app.
+     Source path and SHA-256 for each file are recorded in landing/CREDITS.md. -->
+
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="nav__logo brand-badge" href="index.html" aria-label="Kitty home"><img class="brand-badge__face" src="../assets/brand/logo/kitty-face.png" alt="" width="256" height="192"><img class="brand-badge__word" src="../assets/brand/logo/kitty-wordmark.png" alt="Kitty" width="480" height="117"></a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="../index.html#discover">Discover</a></div>
+      <div class="nav__item"><a class="nav__link" href="../index.html#create">Create</a></div>
+      <div class="nav__item"><a class="nav__link" href="../index.html#worlds">Worlds</a></div>
+      <div class="nav__item"><a class="nav__link" href="../index.html#player">Player</a></div>
+      <div class="nav__item"><a class="nav__link" href="index.html">Docs</a></div>
+      <div class="nav__item"><a class="nav__link" href="../index.html#questions">FAQ</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="../index.html#start">Get Kitty<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section doc-page">
+    <div class="wrap doc-page__wrap">
+      <p class="doc-page__crumb"><a href="index.html">Docs</a> / project-landscape</p>
+      <h1 class="doc-page__title">Project landscape: adjacent work and reuse boundaries</h1>
+      <p class="doc-page__source">Source: <code>docs/research/project-landscape.md</code></p>
+      <div class="doc-prose"><p><strong>Reviewed:</strong> 2026-11-27<br />
+<strong>Purpose:</strong> identify what Game Composer can learn from existing projects without mistaking a partial overlap for a complete Docker Compose-style gaming runtime.</p>
+<h2 id="summary">Summary</h2>
+<p>This review did not find one project that combines a declarative game environment, runtime orchestration, CLI, SDK, desktop app, and browser surface as one coherent product. The closest references cover different layers. Game Composer should borrow interface ideas and interoperability patterns, not assume any project proves GPU, controller, audio, or browser-streaming support for Kiri.</p>
+<h2 id="projects">Projects</h2>
+<table>
+<thead>
+<tr>
+<th>Project</th>
+<th>What its primary docs/source say it does</th>
+<th>Relevance and limits</th>
+<th>License</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/libracoder/kiri">Kiri</a></td>
+<td>Docker-compatible container runtime for macOS, Windows, and Linux; exposes Docker/Compose/buildx workflows.</td>
+<td>Candidate execution engine. Compose compatibility does not establish game-device support. This review found no documented proof of GPU acceleration/passthrough, controller access, low-latency audio/video, or browser streaming for emulators. These are Gate 0 prototype questions.</td>
+<td>Apache-2.0 (repo license metadata)</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Zendevve/OpenCade">OpenCade</a></td>
+<td>Rust server, Tauri/React desktop client, emulator adapter SDK, TOML game definitions, safe local launch, and netplay features. Its README explicitly calls several networking and real two-machine scenarios unproven/experimental.</td>
+<td>Useful examples for adapter boundaries, declarative game definitions, safe process launching, and desktop UX. It targets arcade matchmaking/netplay, not general-purpose container orchestration or arbitrary hosted game environments.</td>
+<td>Apache-2.0</td>
+</tr>
+<tr>
+<td><a href="https://github.com/onegayunicorn/gameforge-portal">GameForge Portal</a></td>
+<td>Windows/Electron launcher plus installable PWA; includes a CLI and JSON game-project schema, serves a local catalog, and documents features not implemented.</td>
+<td>Useful for how CLI, desktop wrapper, and PWA can share a project catalog. It is focused on building/browsing web-game projects; it does not establish emulation containers, physical controller passthrough, or generic game streaming. License should be confirmed from its <code>LICENSE</code> file before copying any implementation.</td>
+<td>Not verified in this review</td>
+</tr>
+<tr>
+<td><a href="https://github.com/tacocats/EmuPlay">EmuPlay</a></td>
+<td>Client project with Android TV, Apple TV, emulation, streaming, and RomM integration; repository README describes streaming games and is MIT-licensed.</td>
+<td>Relevant client reference for TV/mobile controls and streaming UX. Its documented setup relies on a separately deployed server stack; it is not a hosted public game service or a general Compose-compatible runtime. Verify the exact current server contract before integrating.</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td><a href="https://github.com/rommapp/romm">RomM</a> and <a href="https://github.com/rommapp/docs/blob/main/docs/using/in-browser-play/emulatorjs.md">EmulatorJS docs</a></td>
+<td>RomM manages a self-hosted game library; its docs describe in-browser play through EmulatorJS, which uses RetroArch cores compiled to WebAssembly/Emscripten.</td>
+<td>Useful for library metadata and browser emulation. This is a browser/emulation stack, not a universal native-container orchestrator; legal game-file sourcing remains the operator’s responsibility.</td>
+<td>Verify component/repository licenses before reuse</td>
+</tr>
+<tr>
+<td><a href="https://github.com/gaseous-project/gaseous-server">Gaseous</a></td>
+<td>Self-hosted ROM manager with built-in web-based emulator; repo includes server, CLI, and configurator components.</td>
+<td>Useful reference for library management, metadata, and web-emulator integration. It is not evidence of arbitrary OCI game environments, desktop runtime management, or native GPU/controller passthrough.</td>
+<td>AGPL-3.0; assess obligations before code reuse or linking/distribution</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-this-means-for-game-composer">What this means for Game Composer</h2>
+<ol type="1">
+<li><strong>Treat Kiri as a replaceable backend.</strong> Define Game Composer's runtime adapter contract independently, then implement the Kiri adapter behind it.</li>
+<li><strong>Prototype hardware access before polishing the product surfaces.</strong> On a supported Linux host, prove one legal/homebrew game can launch with working accelerated graphics, audio, controller input, persistent saves, and clean shutdown. Record host/runtime versions and measured results.</li>
+<li><strong>Keep library, runtime, and streaming separate.</strong> A catalog/ROM manager, an emulator process, and a video/control transport are distinct components with different host and security requirements.</li>
+<li><strong>Use source-first research.</strong> For public source repositories, inspect source, docs, tests, and licenses directly. REA's own skill says to skip REA for ordinary source-repository architecture analysis and reserve it for shipped binaries or behavior not established by source.</li>
+<li><strong>Do not infer compatibility from platform labels.</strong> “Apple TV,” “Android TV,” or “browser” in a repository topic is not a verified end-to-end device result. Require a reproducible test on the actual target.</li>
+</ol>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>Kiri README and license: <a href="https://github.com/libracoder/kiri">https://github.com/libracoder/kiri</a></li>
+<li>Kiri feature documentation: <a href="https://docs.runkiri.com/features/">https://docs.runkiri.com/features/</a></li>
+<li>OpenCade README, architecture, and license: <a href="https://github.com/Zendevve/OpenCade">https://github.com/Zendevve/OpenCade</a> and <a href="https://github.com/Zendevve/OpenCade/blob/main/docs/ARCHITECTURE.md">https://github.com/Zendevve/OpenCade/blob/main/docs/ARCHITECTURE.md</a></li>
+<li>GameForge Portal README: <a href="https://github.com/onegayunicorn/gameforge-portal">https://github.com/onegayunicorn/gameforge-portal</a></li>
+<li>EmuPlay README/license: <a href="https://github.com/tacocats/EmuPlay">https://github.com/tacocats/EmuPlay</a></li>
+<li>RomM web-emulation docs: <a href="https://github.com/rommapp/docs/blob/main/docs/using/in-browser-play/emulatorjs.md">https://github.com/rommapp/docs/blob/main/docs/using/in-browser-play/emulatorjs.md</a></li>
+<li>Gaseous README/license: <a href="https://github.com/gaseous-project/gaseous-server">https://github.com/gaseous-project/gaseous-server</a></li>
+<li>REA skill: <a href="https://github.com/morluto/rea/blob/main/.agents/skills/reverse-engineer-anything/SKILL.md">https://github.com/morluto/rea/blob/main/.agents/skills/reverse-engineer-anything/SKILL.md</a></li>
+</ul>
+<p>This is a source/docs review only; no repositories were installed, executed, or decompiled.</p>
+</div>
+      <p class="doc-page__back"><a href="index.html">Back to all docs</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer site-foot ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="site-foot__close">
+      <img class="site-foot__logo" src="../assets/brand/logo/kitty-lockup-alpha.webp" width="800" height="642" loading="lazy"
+           alt="The Kitty logo: the pixel-art tuxedo cat in lime headphones over the word KITTY and the line The Game Composer.">
+      <div class="site-foot__cta">
+        <h2 id="close-h">Get Kitty</h2>
+        <p class="t-lead">The code, docs and issue tracker are on GitHub.</p>
+        <a class="btn btn--primary" href="../index.html#start">Get Kitty on GitHub<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+    </div>
+    <nav class="site-foot__links" aria-label="Footer">
+      <div><p class="site-foot__label">Product</p><ul><li><a href="../index.html#discover">Discover</a></li><li><a href="../index.html#create">Create</a></li><li><a href="../index.html#worlds">Worlds</a></li><li><a href="../index.html#player">Player</a></li></ul></div>
+      <div><p class="site-foot__label">Help</p><ul><li><a href="../index.html#start">Install</a></li><li><a href="index.html">Docs</a></li><li><a href="../index.html#questions">FAQ</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer#readme">README</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/blob/main/docs/user-guide.md">User guide</a></li></ul></div>
+      <div><p class="site-foot__label">Support</p><ul><li><a href="https://ko-fi.com/enzojuniorvezzaro" rel="noopener">Ko-fi</a></li><li><a href="https://github.com/sponsors/EnzoVezzaro" rel="noopener">GitHub Sponsors</a></li></ul></div>
+      <div><p class="site-foot__label">Source</p><ul><li><a href="https://github.com/EnzoVezzaro/game-composer">GitHub</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer-registry">Registry</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/releases">Releases</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/blob/main/CHANGELOG.md">Changelog</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/issues">Issues</a></li><li><a href="https://www.npmjs.com/package/@kitty-game-composer/sdk">npm</a></li></ul></div>
+    </nav>
+    <p class="site-foot__legal">&copy; 2026 Kitty. MIT licence.</p>
+  </div>
+</footer>
+
+<script type="module" src="../assets/system.js"></script>
+<script type="module" src="../assets/motion/motion.js"></script>
+</body>
+</html>

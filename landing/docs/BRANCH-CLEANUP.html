@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-ground="sage" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kitty docs</title>
+<meta name="description" content="Kitty is an open-source desktop app that sets up a retro game from one manifest file, runs it in a local Kiri sandbox and opens it in a native player window.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kitty docs">
+<meta property="og:description" content="Set up a game from one gamecomposer.yml file. Kiri runs it on your machine, Kitty opens the player window, and your phone can be the controller.">
+<meta property="og:image" content="share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kitty's Studio home screen with the pixel-art cat logo and quick-start cards">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/brand/png/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../assets/brand/png/icon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="../assets/brand/png/icon-256.png">
+<meta name="theme-color" content="#f5f7f0">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400..500&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/system.css">
+<link rel="stylesheet" href="../assets/ui/cards.css">
+<link rel="stylesheet" href="../assets/motion/motion.css">
+<link rel="stylesheet" href="../assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="../assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #f5f7f0; --p-surface: #fbfbf6; --p-ink: #0b1a25; --p-muted: #576162;
+  --p-accent: #d1f760; --p-accent-ink: #0b1a25; --p-action: #d1f760; --p-action-ink: #0b1a25;
+  --p-inv-bg: #0b1a25; --p-inv-surface: #162a35; --p-inv-ink: #f5f7f0; --p-inv-muted: #a8b4b2;
+  --p-inv-accent: #d1f760; --p-inv-accent-ink: #0b1a25; --p-inv-action: #d1f760; --p-inv-action-ink: #0b1a25;
+  --font-display: "Silkscreen", "Host Grotesk", system-ui, sans-serif;
+  --font-text: "Host Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.01em;
+  --display-tracking-xl: -0.015em;
+}
+</style>
+<link rel="stylesheet" href="../assets/ui/base.css">
+
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="../assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="../assets/moments/moments.js">
+<link rel="modulepreload" href="../assets/moments/lib.js">
+<link rel="modulepreload" href="../assets/moments/line-carries-colour/moment.js">
+
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body>
+<!-- Screenshots: every picture under assets/screenshots/ is a capture of the real Kitty app.
+     Source path and SHA-256 for each file are recorded in landing/CREDITS.md. -->
+
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="nav__logo brand-badge" href="index.html" aria-label="Kitty home"><img class="brand-badge__face" src="../assets/brand/logo/kitty-face.png" alt="" width="256" height="192"><img class="brand-badge__word" src="../assets/brand/logo/kitty-wordmark.png" alt="Kitty" width="480" height="117"></a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="../index.html#discover">Discover</a></div>
+      <div class="nav__item"><a class="nav__link" href="../index.html#create">Create</a></div>
+      <div class="nav__item"><a class="nav__link" href="../index.html#worlds">Worlds</a></div>
+      <div class="nav__item"><a class="nav__link" href="../index.html#player">Player</a></div>
+      <div class="nav__item"><a class="nav__link" href="index.html">Docs</a></div>
+      <div class="nav__item"><a class="nav__link" href="../index.html#questions">FAQ</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="../index.html#start">Get Kitty<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section doc-page">
+    <div class="wrap doc-page__wrap">
+      <p class="doc-page__crumb"><a href="index.html">Docs</a> / BRANCH-CLEANUP</p>
+      <h1 class="doc-page__title">Branch cleanup archive</h1>
+      <p class="doc-page__source">Source: <code>docs/BRANCH-CLEANUP.md</code></p>
+      <div class="doc-prose"><p>Consolidated on 144b7ce. No push was performed; <code>main</code> stays local-only.</p>
+<h2 id="branches-not-merged-by-content">Branches not merged by content</h2>
+<p>These branches contained historical or superseded patches that conflicted with the integrated work. Their commits remain reachable through the backup tag <code>pre-branch-cleanup</code> until that tag is removed, and their unique commits are listed below for traceability.</p>
+<ul>
+<li><code>EnzoVezzaro/desktop-integration</code> (0 unique patches)</li>
+<li><code>EnzoVezzaro/gc-168-audio</code> (0 unique patches)</li>
+<li><code>EnzoVezzaro/gc-168a-image</code> (1 unique patches)
+<ul>
+<li><code>1a240e1f911d76dd52c9e1899cc1c8c25cb7bd8d</code></li>
+</ul></li>
+<li><code>EnzoVezzaro/gc-168b-runtime</code> (1 unique patches)
+<ul>
+<li><code>2f18cd1072c185ca564250c4128ccf630554332b</code></li>
+</ul></li>
+<li><code>EnzoVezzaro/gc-codex-desktop</code> (3 unique patches)
+<ul>
+<li><code>e622880bfa91f82a8420de86576cd71b5d614894</code></li>
+<li><code>06c322778cd39c46e4c0d61339e68abb2c4f250e</code></li>
+<li><code>30d853896a295ab465cba2a2f3570f17ba75d98c</code></li>
+</ul></li>
+<li><code>EnzoVezzaro/gc-codex-e2e</code> (0 unique patches)</li>
+<li><code>EnzoVezzaro/gc-hy4-docs</code> (0 unique patches)</li>
+<li><code>EnzoVezzaro/gc-hy4-review</code> (1 unique patches)
+<ul>
+<li><code>a15dc7dc278dcfb1a432ad441b4003f4d0402b65</code></li>
+</ul></li>
+<li><code>EnzoVezzaro/gc-hy4-schema</code> (1 unique patches)
+<ul>
+<li><code>8165060112970822a41868979e0e963e7c34dd77</code></li>
+</ul></li>
+<li><code>EnzoVezzaro/gc-snes-black</code> (1 unique patches)
+<ul>
+<li><code>0133f08ecb7e5a0aba53d8300ff810105eff9ddf</code></li>
+</ul></li>
+<li><code>EnzoVezzaro/gc2-codex-cli</code> (2 unique patches)
+<ul>
+<li><code>222158c2c3e584e1dcce018620b7d287afbcc4f9</code></li>
+<li><code>00a730bad4016638734e955fed097099e8b3b636</code></li>
+</ul></li>
+<li><code>EnzoVezzaro/gc2-codex-desktop</code> (1 unique patches)
+<ul>
+<li><code>de613d81f941410cdef79ab0241e788b3202d57b</code></li>
+</ul></li>
+<li><code>EnzoVezzaro/gc2-codex-review</code> (2 unique patches)
+<ul>
+<li><code>616476912eec72cad5390fa566ef326067feb8e8</code></li>
+<li><code>176e4ee51f7bd5f2522b086533e3e887ff0193ba</code></li>
+</ul></li>
+<li><code>EnzoVezzaro/gc2-hy4-evidence</code> (0 unique patches)</li>
+<li><code>EnzoVezzaro/gc2-hy4-spec</code> (0 unique patches)</li>
+<li><code>EnzoVezzaro/gc2-hy4-url</code> (3 unique patches)
+<ul>
+<li><code>4f5e6de99249288b73d9ada3b8e32b9192e376bc</code></li>
+<li><code>337ed29780af5eb63d0e50add13572728de944db</code></li>
+<li><code>db9bf480bd2ed4bd54bd32919506aa87a493a53d</code></li>
+</ul></li>
+<li><code>EnzoVezzaro/gc3-codex-sdk</code> (0 unique patches)</li>
+<li><code>EnzoVezzaro/gc3-hy4-cli</code> (1 unique patches)
+<ul>
+<li><code>f4704d1b4a33eb76d04d5a65a44dfa53eb4b68cf</code></li>
+</ul></li>
+<li><code>EnzoVezzaro/kitty-mvp-owner-a</code> (0 unique patches)</li>
+<li><code>EnzoVezzaro/logo-design</code> (1 unique patches)
+<ul>
+<li><code>cf6553153c6ae172f8fab7aa4aa6dd6fba1afb35</code></li>
+</ul></li>
+<li><code>EnzoVezzaro/opus-ux-integration</code> (0 unique patches)</li>
+<li><code>EnzoVezzaro/template-01</code> (0 unique patches)</li>
+<li><code>EnzoVezzaro/ux-review</code> (0 unique patches)</li>
+<li><code>impl-2-readiness-gate</code> (0 unique patches)</li>
+<li><code>integration/gc-impl-runtime</code> (2 unique patches)
+<ul>
+<li><code>688cee8d030a0d309ce9047d8d710fa077da7e40</code></li>
+<li><code>9f041255399997161dc277d4cf230f60b31ec5fd</code></li>
+</ul></li>
+<li><code>item-168-acceptance-harness</code> (2 unique patches)
+<ul>
+<li><code>f1a025da0ec4f3803440d466a03eddd9ba17aec1</code></li>
+<li><code>380e6c687e2d7cd1f5531158fcf57693e2a9adfe</code></li>
+</ul></li>
+<li><code>local/gc-url-deadline-impl1</code> (1 unique patches)
+<ul>
+<li><code>1dea103569c7e5f2bb4f23e49ac405e0af9fd885</code></li>
+</ul></li>
+</ul>
+<h2 id="worktrees-with-uncommitted-state-at-cleanup">Worktrees with uncommitted state at cleanup</h2>
+<ul>
+<li><code>/Users/mac/orca/workspaces/game-composer/gamecomposer-closeout-reconcile</code> (refs/heads/integration/gamecomposer-closeout): 2 entries
+<ul>
+<li><code>?? .gamecomposer/</code></li>
+<li><code>?? desktop/node_modules/</code></li>
+</ul></li>
+<li><code>/Users/mac/orca/workspaces/game-composer/gc-hy4-review</code> (refs/heads/EnzoVezzaro/gc-hy4-review): 9 entries
+<ul>
+<li><code>?? gamecomposer/__init__.py</code></li>
+<li><code>?? gamecomposer/__pycache__/</code></li>
+<li><code>?? gamecomposer/api.py</code></li>
+<li><code>?? gamecomposer/core.py</code></li>
+<li><code>?? gamecomposer/desktop.py</code></li>
+<li><code>?? gamecomposer/game-compose.schema.json</code></li>
+<li><code>?? gamecomposer/runtime.py</code></li>
+<li><code>?? gamecomposer/sdk.py</code></li>
+<li><code>?? tests/cli-impl/cli/__pycache__/</code></li>
+</ul></li>
+<li><code>/Users/mac/orca/workspaces/game-composer/gc-tray-175</code> (refs/heads/EnzoVezzaro/gc-tray-175): 8 entries
+<ul>
+<li><code> M README.md</code></li>
+<li><code> M docs/PS3-ADAPTER-FEASIBILITY.md</code></li>
+<li><code> M docs/architecture.md</code></li>
+<li><code> M docs/roadmap.md</code></li>
+<li><code> M examples/snes/README.md</code></li>
+<li><code> M specs/game-compose-v0.1.md</code></li>
+<li><code> M templates/README.md</code></li>
+<li><code>?? docs/PLATFORM-SWARM.md</code></li>
+<li>tracked diff archived in <code>docs/branch-cleanup/gc-tray-175.patch</code></li>
+</ul></li>
+<li><code>/Users/mac/orca/workspaces/game-composer/gc-ui-164</code> (refs/heads/EnzoVezzaro/gc-ui-164): 2 entries
+<ul>
+<li><code>?? examples/snes/.gamecomposer/</code></li>
+<li><code>?? templates/02-nes-local-homebrew/.gamecomposer/</code></li>
+</ul></li>
+<li><code>/Users/mac/orca/workspaces/game-composer/gc2-codex-desktop</code> (refs/heads/EnzoVezzaro/gc2-codex-desktop): 2 entries
+<ul>
+<li><code>?? .gamecomposer/</code></li>
+<li><code>?? desktop/node_modules/</code></li>
+</ul></li>
+<li><code>/Users/mac/orca/workspaces/game-composer/gc2-codex-e2e</code> (refs/heads/EnzoVezzaro/gc-closeout-g3-c99b4de): 1 entries
+<ul>
+<li><code>?? .gamecomposer/</code></li>
+</ul></li>
+<li><code>/Users/mac/orca/workspaces/game-composer/gc2-codex-python</code> (refs/heads/EnzoVezzaro/gc2-codex-python): 1 entries
+<ul>
+<li><code>?? uv.lock</code></li>
+</ul></li>
+<li><code>/Users/mac/orca/workspaces/game-composer/gc2-hy4-cli</code> (refs/heads/EnzoVezzaro/gc2-nes-product-path): 4 entries
+<ul>
+<li><code>?? examples/nes/.gamecomposer/</code></li>
+<li><code>?? tests/cli/_explore_cdp.py</code></li>
+<li><code>?? tests/cli/_probe_local.py</code></li>
+<li><code>?? tests/cli/bin/</code></li>
+</ul></li>
+<li><code>/Users/mac/orca/workspaces/game-composer/gc3-codex-desktop</code> (refs/heads/EnzoVezzaro/gc3-codex-desktop): 6 entries
+<ul>
+<li><code> M desktop/package.json</code></li>
+<li><code> M desktop/src/contract-adapter.cjs</code></li>
+<li><code> M desktop/src/index.html</code></li>
+<li><code> M desktop/src/main.cjs</code></li>
+<li><code> M desktop/src/preload.cjs</code></li>
+<li><code> M desktop/src/renderer.js</code></li>
+<li>tracked diff archived in <code>docs/branch-cleanup/gc3-codex-desktop.patch</code></li>
+</ul></li>
+<li><code>/Users/mac/orca/workspaces/game-composer/gc3-hy4-cli</code> (refs/heads/EnzoVezzaro/gc3-hy4-cli): 2 entries
+<ul>
+<li><code>?? examples/nes/.gamecomposer/</code></li>
+<li><code>?? tests/cli/</code></li>
+</ul></li>
+<li><code>/Users/mac/orca/workspaces/game-composer/gc3-hy4-review</code> (refs/heads/EnzoVezzaro/gc3-hy4-review): 1 entries
+<ul>
+<li><code>?? docs/PR1-5-IMPLEMENTATION-PLAN.md</code></li>
+</ul></li>
+<li><code>/Users/mac/orca/workspaces/game-composer/gc3-hy4-spec</code> (refs/heads/EnzoVezzaro/gc3-hy4-spec): 1 entries
+<ul>
+<li><code>?? docs/CONFIG-SURFACE-AUDIT.md</code></li>
+</ul></li>
+<li><code>/Users/mac/orca/workspaces/game-composer/kitty-mvp-gate-audit</code> (refs/heads/EnzoVezzaro/kitty-mvp-gate-audit): 1 entries
+<ul>
+<li><code>?? docs/MVP-SANDBOX-GATE-AUDIT.md</code></li>
+</ul></li>
+<li><code>/Users/mac/orca/workspaces/game-composer/kitty-mvp-integration</code> (refs/heads/kitty-mvp-integration): 2 entries
+<ul>
+<li><code>?? templates/02-nes-local-homebrew/.gamecomposer/</code></li>
+<li><code>?? templates/02-nes-local-homebrew/data/</code></li>
+</ul></li>
+</ul>
+</div>
+      <p class="doc-page__back"><a href="index.html">Back to all docs</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer site-foot ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="site-foot__close">
+      <img class="site-foot__logo" src="../assets/brand/logo/kitty-lockup-alpha.webp" width="800" height="642" loading="lazy"
+           alt="The Kitty logo: the pixel-art tuxedo cat in lime headphones over the word KITTY and the line The Game Composer.">
+      <div class="site-foot__cta">
+        <h2 id="close-h">Get Kitty</h2>
+        <p class="t-lead">The code, docs and issue tracker are on GitHub.</p>
+        <a class="btn btn--primary" href="../index.html#start">Get Kitty on GitHub<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+    </div>
+    <nav class="site-foot__links" aria-label="Footer">
+      <div><p class="site-foot__label">Product</p><ul><li><a href="../index.html#discover">Discover</a></li><li><a href="../index.html#create">Create</a></li><li><a href="../index.html#worlds">Worlds</a></li><li><a href="../index.html#player">Player</a></li></ul></div>
+      <div><p class="site-foot__label">Help</p><ul><li><a href="../index.html#start">Install</a></li><li><a href="index.html">Docs</a></li><li><a href="../index.html#questions">FAQ</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer#readme">README</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/blob/main/docs/user-guide.md">User guide</a></li></ul></div>
+      <div><p class="site-foot__label">Support</p><ul><li><a href="https://ko-fi.com/enzojuniorvezzaro" rel="noopener">Ko-fi</a></li><li><a href="https://github.com/sponsors/EnzoVezzaro" rel="noopener">GitHub Sponsors</a></li></ul></div>
+      <div><p class="site-foot__label">Source</p><ul><li><a href="https://github.com/EnzoVezzaro/game-composer">GitHub</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer-registry">Registry</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/releases">Releases</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/blob/main/CHANGELOG.md">Changelog</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/issues">Issues</a></li><li><a href="https://www.npmjs.com/package/@kitty-game-composer/sdk">npm</a></li></ul></div>
+    </nav>
+    <p class="site-foot__legal">&copy; 2026 Kitty. MIT licence.</p>
+  </div>
+</footer>
+
+<script type="module" src="../assets/system.js"></script>
+<script type="module" src="../assets/motion/motion.js"></script>
+</body>
+</html>
