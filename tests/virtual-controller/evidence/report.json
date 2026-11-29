@@ -1,0 +1,196 @@
+{
+  "startedAt": "2026-11-29T01:38:44.009Z",
+  "outcome": "passed",
+  "steps": [
+    {
+      "at": "2026-11-29T01:38:45.387Z",
+      "message": "throwaway Kiri sandbox instance 2 at http://127.0.0.1:52077/"
+    },
+    {
+      "at": "2026-11-29T01:38:48.560Z",
+      "message": "Kitty window attached over CDP"
+    },
+    {
+      "at": "2026-11-29T01:38:51.683Z",
+      "message": "opened the local-homebrew template in the real app"
+    },
+    {
+      "at": "2026-11-29T01:38:53.124Z",
+      "message": "clicked the real app Phone controller action"
+    },
+    {
+      "at": "2026-11-29T01:38:53.165Z",
+      "message": "LAN bridge 192.168.1.117:52105 forwarding to http://127.0.0.1:52077/"
+    },
+    {
+      "at": "2026-11-29T01:38:58.307Z",
+      "message": "QR code independently decoded by macOS Vision to the LAN invite URL"
+    },
+    {
+      "at": "2026-11-29T01:38:58.771Z",
+      "message": "simulated phone on http://192.168.1.117:52105 connected: Connected · press any button"
+    },
+    {
+      "at": "2026-11-29T01:38:59.716Z",
+      "message": "frame changed: dff2f8b843c45f1e -> 092713b8090801e1 (17.2% pixels), emulator inputEvents 0 -> 2"
+    },
+    {
+      "at": "2026-11-29T01:38:59.777Z",
+      "message": "container gc-92466c712658_2-nes logged 2 input edges"
+    },
+    {
+      "at": "2026-11-29T01:39:00.525Z",
+      "message": "removed throwaway sandbox instance 2"
+    }
+  ],
+  "sandbox": {
+    "manifest": "templates/02-nes-local-homebrew/gamecomposer.yml",
+    "instance": "2",
+    "playerUrl": "http://127.0.0.1:52077/"
+  },
+  "app": {
+    "electron": "/Users/mac/orca/workspaces/game-composer/gc-virtual-controller/desktop/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron",
+    "pid": 95259,
+    "cdpPort": 9237,
+    "phoneActionClicked": true
+  },
+  "controller": {
+    "lanIp": "192.168.1.117",
+    "port": 52105,
+    "endpoint": "http://127.0.0.1:52077/",
+    "qrUrl": "http://192.168.1.117:52105/qr",
+    "sessionFile": "/Users/mac/Library/Application Support/game-composer-desktop-shell/gc-virtual-controller-session.json",
+    "servicePid": 95428,
+    "joinOrigin": "http://192.168.1.117:52105/",
+    "tokenLength": 32,
+    "health": {
+      "ok": true,
+      "endpoint": "ws://127.0.0.1:52077/stream",
+      "lanIp": "192.168.1.117",
+      "port": 52105,
+      "upstream": "connected",
+      "clients": 0,
+      "held": [],
+      "inputEvents": 0,
+      "forwarded": 0,
+      "expiresAt": 1795916932543,
+      "guestConnected": false
+    }
+  },
+  "container": {
+    "name": "gc-92466c712658_2-nes",
+    "inputLines": [
+      "emulator-host: input down START frame=818",
+      "emulator-host: input up START frame=841"
+    ]
+  },
+  "frame": {
+    "before": "dff2f8b843c45f1e85623a39340a29a6294c392e26ecf46cd854e59f6782ce9a",
+    "baseline": "dff2f8b843c45f1e85623a39340a29a6294c392e26ecf46cd854e59f6782ce9a",
+    "after": "092713b8090801e1b9afb124b36482d5070ca154276dc9ded21b88af616abef8",
+    "size": [
+      512,
+      481
+    ],
+    "changedPixels": 42292,
+    "totalPixels": 246272,
+    "changedRatio": 0.171729,
+    "meanAbsoluteRgbDifference": 17.4585
+  },
+  "emulator": {
+    "before": {
+      "frame": 816,
+      "pid": 2,
+      "pausedReason": null,
+      "clients": 2,
+      "inputEvents": 0,
+      "lastInput": null,
+      "held": [],
+      "emulator": "jsnes@2.1.0",
+      "emulatorSha256": "84946f0dae4bcf3b2dfebe84ad3bfeb1dbcb413bd9b1a69e1f45910a95fd7b41",
+      "sampleRate": 48000,
+      "frameHz": 60.0988,
+      "uptimeSeconds": 14
+    },
+    "after": {
+      "frame": 850,
+      "pid": 2,
+      "pausedReason": null,
+      "clients": 2,
+      "inputEvents": 2,
+      "lastInput": {
+        "kind": "up",
+        "button": "START",
+        "frame": 841
+      },
+      "held": [],
+      "emulator": "jsnes@2.1.0",
+      "emulatorSha256": "84946f0dae4bcf3b2dfebe84ad3bfeb1dbcb413bd9b1a69e1f45910a95fd7b41",
+      "sampleRate": 48000,
+      "frameHz": 60.0988,
+      "uptimeSeconds": 15
+    }
+  },
+  "qr": {
+    "decoded": "VALUE=http://192.168.1.117:52105/#4i_8LOyVE3CHooLCRVUsiibMII2JHK2V",
+    "verifiedBy": "macOS Vision VNDetectBarcodesRequest"
+  },
+  "finishedAt": "2026-11-29T01:39:00.525Z",
+  "artifacts": [
+    {
+      "path": "tests/virtual-controller/evidence/app-phone-action.png",
+      "bytes": 437574,
+      "sha256": "c27a90db92ccc78b491e18bacb6b50d8d012fa8ef58ad3c6fc1884818ac42b81"
+    },
+    {
+      "path": "tests/virtual-controller/evidence/player-before.png",
+      "bytes": 7141,
+      "sha256": "dff2f8b843c45f1e85623a39340a29a6294c392e26ecf46cd854e59f6782ce9a"
+    },
+    {
+      "path": "tests/virtual-controller/evidence/player-baseline.png",
+      "bytes": 7141,
+      "sha256": "dff2f8b843c45f1e85623a39340a29a6294c392e26ecf46cd854e59f6782ce9a"
+    },
+    {
+      "path": "tests/virtual-controller/evidence/qr-page.png",
+      "bytes": 28513,
+      "sha256": "249aae2b0fd35d617e529f2eae09aa6c60ad7551ce76a760aa3aa1c339ce628f"
+    },
+    {
+      "path": "tests/virtual-controller/evidence/qr.svg",
+      "bytes": 7639,
+      "sha256": "1457fb8695b7f33d4f6196ae43c6de0ccb431b42728c0a7ed328b6cd6ad97a90"
+    },
+    {
+      "path": "tests/virtual-controller/evidence/qr-module.png",
+      "bytes": 1436,
+      "sha256": "1cb8c8b9332c29243b83ff51e0c43ecaaa7da666693ad2bdf87f2922a7d1de4b"
+    },
+    {
+      "path": "tests/virtual-controller/evidence/qr-decoded.txt",
+      "bytes": 67,
+      "sha256": "9a6c77be374e8f2154183382fa349fa524f1b007408ee823d73bcd3cf62faba7"
+    },
+    {
+      "path": "tests/virtual-controller/evidence/controller-page.png",
+      "bytes": 22658,
+      "sha256": "c9cd288eba7f2fbb895648350bb6a5479e980ba58376f61831a617d1ebea5533"
+    },
+    {
+      "path": "tests/virtual-controller/evidence/player-after.png",
+      "bytes": 6825,
+      "sha256": "092713b8090801e1b9afb124b36482d5070ca154276dc9ded21b88af616abef8"
+    },
+    {
+      "path": "tests/virtual-controller/evidence/frame-analysis.json",
+      "bytes": 156,
+      "sha256": "bc08c5b08b3082861a2ad4c6ca5f2d96a64f2d3e3d2f45fe53f61498d1d9ecb0"
+    },
+    {
+      "path": "tests/virtual-controller/evidence/kiri-emulator-input.log",
+      "bytes": 82,
+      "sha256": "1ed5bacfee26f74d4b2cc58ceb5497ec0eedfd49af097bf3781c78c35de0edfe"
+    }
+  ]
+}

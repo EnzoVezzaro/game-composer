@@ -10,6 +10,7 @@ const { defaults: DEFAULT_SETTINGS } = require('./settings-schema.js');
 const { locatePython } = require('./python-locator.cjs');
 const runtimeFacts = require('./runtime-facts.cjs');
 const { listTemplates, resolveTemplate } = require('./templates.cjs');
+const { createControllerManager } = require('./virtual-controller.cjs');
 
 const LIFECYCLE_OPERATIONS = Object.freeze(['up', 'status', 'logs', 'stop', 'down']);
 const DEFAULT_TIMEOUT_MS = 30_000;
@@ -112,6 +113,7 @@ function createDesktopHandlers({
   let detectedPromise = null;
   const settingsStore = userDataPath ? createSettingsStore(path.join(userDataPath, 'settings.json')) : null;
   const active = new Map();
+  const controller = createControllerManager({ repositoryRoot, userDataPath });
 
   function loadSdk() {
     const url = sdkUrl || require('node:url').pathToFileURL(path.resolve(repositoryRoot, 'sdk/dist/index.js')).href;
@@ -363,6 +365,17 @@ function createDesktopHandlers({
     return true;
   });
 
+  // Phone controller: start a LAN bridge for this sandbox's loopback player
+  // URL, then the renderer opens the returned QR page in the system browser.
+  ipcMain.handle('controller:start', async (_event, request) => {
+    try {
+      return await controller.start(request?.url);
+    } catch (error) {
+      throw actionableError(error, 'Starting the phone controller');
+    }
+  });
+  ipcMain.handle('controller:stop', async () => controller.stop());
+
   // Tray actions identify one Kiri-listed manifest, instance and service.
   // Load the manifest before dispatch so the shared SDK lifecycle keeps its
   // normal validation, dependency handling and stop grace period.
@@ -477,6 +490,7 @@ function createDesktopHandlers({
 
   return {
     trayLifecycle,
+    controllerStop: () => controller.stop(),
     abortAll() {
       for (const controller of active.values()) controller.abort(new Error('The desktop window closed.'));
       active.clear();

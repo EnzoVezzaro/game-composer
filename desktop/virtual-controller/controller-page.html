@@ -1,0 +1,88 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no"><meta name="theme-color" content="#12151d"><title>Game Composer · Controller</title>
+<meta http-equiv="Content-Security-Policy" content="__CSP__">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%}body{background:#12151d;color:#f4f6fb;font:16px system-ui,-apple-system,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px env(safe-area-inset-bottom);touch-action:manipulation;overflow:hidden}
+header{text-align:center}strong{font-size:1.1rem;letter-spacing:.08em;text-transform:uppercase}#status{display:block;margin-top:6px;color:#9aa6bf;font-size:.85rem}#status[data-state="ok"]{color:#6ee7a8}#status[data-state="error"]{color:#fca5a5}
+.pad{display:grid;grid-template-columns:repeat(3,72px);grid-template-rows:repeat(3,72px);gap:6px;justify-content:center}
+.pad button,.actions button{width:100%;height:100%;border:1px solid #33405e;border-radius:14px;background:#202a3f;color:#eaf0ff;font-size:1.25rem;font-weight:700;touch-action:none;user-select:none;transition:transform .06s,background .06s}
+.pad button:active,.pad button.pressed,.actions button:active,.actions button.pressed{background:#3b82f6;border-color:#60a5fa;transform:scale(.94)}
+.pad .up{grid-area:1/2}.pad .left{grid-area:2/1}.pad .right{grid-area:2/3}.pad .down{grid-area:3/2}.pad .center{grid-area:2/2;border:0;background:transparent;pointer-events:none}
+.actions{display:grid;grid-template-columns:repeat(4,72px);gap:6px}.actions button{height:64px;font-size:.9rem}
+.small{display:flex;gap:6px}.small button{width:72px;height:48px;border:1px solid #33405e;border-radius:10px;background:#182033;color:#b8c6e4;font-size:.78rem;touch-action:none}
+footer{color:#6b7690;font-size:.75rem;text-align:center;max-width:26rem}
+</style></head><body>
+<header><strong>Game Composer</strong><span id="status" role="status" aria-live="polite" data-state="idle">Connecting…</span></header>
+<div class="pad" aria-label="D-pad"><button class="up" data-button="UP" aria-label="Up">▲</button><button class="left" data-button="LEFT" aria-label="Left">◀</button><span class="center"></span><button class="right" data-button="RIGHT" aria-label="Right">▶</button><button class="down" data-button="DOWN" aria-label="Down">▼</button></div>
+<div class="actions"><button data-button="SELECT" aria-label="Select">SELECT</button><button data-button="START" aria-label="Start">START</button><button data-button="B" aria-label="B button">B</button><button data-button="A" aria-label="A button">A</button></div>
+<footer>Buttons go to the emulator running inside the sandbox. Keep this page open while playing; closing it releases every button.</footer>
+<script>
+(() => {
+  const status = document.querySelector('#status');
+  const say = (text, state) => { status.textContent = text; status.dataset.state = state || 'idle'; };
+  const token = location.hash.replace(/^#/, '').trim();
+  const pressed = new Set();
+  let socket = null;
+
+  const send = (message) => {
+    if (!socket || socket.readyState !== WebSocket.OPEN) return false;
+    socket.send(JSON.stringify(message));
+    return true;
+  };
+  const releaseAll = () => {
+    for (const button of pressed) send({ t: 'up', b: button });
+    pressed.clear();
+    for (const node of document.querySelectorAll('[data-button]')) node.classList.remove('pressed');
+  };
+
+  function connect(session) {
+    socket = new WebSocket('ws://' + location.host + '/stream?session=' + encodeURIComponent(session), 'gamecomposer.v1');
+    socket.onopen = () => say('Connected · press any button', 'ok');
+    socket.onmessage = (event) => {
+      if (typeof event.data === 'string' && event.data.startsWith('{')) {
+        try { const msg = JSON.parse(event.data); if (msg.error) say(msg.error, 'error'); } catch (_) {}
+      }
+    };
+    socket.onclose = () => { socket = null; releaseAll(); say('Disconnected · reload to rejoin', 'error'); };
+    socket.onerror = () => say('Connection failed', 'error');
+  }
+
+  async function join() {
+    if (!token) { say('Open this page from the QR code on the player', 'error'); return; }
+    try {
+      const response = await fetch('/join', { method: 'POST', headers: { Authorization: 'Bearer ' + token } });
+      const body = await response.json();
+      if (!response.ok || !body.session) { say(body.error || 'Invite rejected', 'error'); return; }
+      connect(body.session);
+    } catch (error) { say('Join failed: ' + error.message, 'error'); }
+  }
+
+  function bind(node) {
+    const button = node.dataset.button;
+    const down = (event) => {
+      event.preventDefault();
+      if (pressed.has(button)) return;
+      if (send({ t: 'down', b: button })) { pressed.add(button); node.classList.add('pressed'); }
+    };
+    const up = (event) => {
+      event.preventDefault();
+      if (!pressed.has(button)) return;
+      send({ t: 'up', b: button });
+      pressed.delete(button);
+      node.classList.remove('pressed');
+    };
+    node.addEventListener('pointerdown', down);
+    for (const type of ['pointerup', 'pointercancel', 'pointerleave']) node.addEventListener(type, up);
+    if (!window.PointerEvent) {
+      node.addEventListener('mousedown', down);
+      node.addEventListener('mouseup', up);
+      node.addEventListener('touchstart', down, { passive: false });
+      node.addEventListener('touchend', up, { passive: false });
+    }
+  }
+  for (const node of document.querySelectorAll('[data-button]')) bind(node);
+  addEventListener('blur', releaseAll);
+  addEventListener('pagehide', releaseAll);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) releaseAll(); });
+  join();
+})();
+</script></body></html>

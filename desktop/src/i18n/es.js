@@ -442,6 +442,7 @@
   'worlds.actLogs':"Registros",
   'worlds.actRestart':"Reiniciar",
   'worlds.actCopyUrl':"Copiar dirección",
+  'worlds.actPhone':"Controlador por teléfono",
   'worlds.actStop':"Detener",
   'worlds.actDown':"Eliminar contenedores",
   'worlds.actClose':"Cerrar proyecto",

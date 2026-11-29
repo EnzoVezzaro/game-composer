@@ -442,6 +442,7 @@
   'worlds.actLogs':"Logs",
   'worlds.actRestart':"Restart",
   'worlds.actCopyUrl':"Copy address",
+  'worlds.actPhone':"Phone controller",
   'worlds.actStop':"Stop",
   'worlds.actDown':"Remove containers",
   'worlds.actClose':"Close project",
