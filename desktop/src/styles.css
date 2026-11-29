@@ -76,7 +76,7 @@ code, pre, .mono { font-family: var(--mono); }
   overflow-y: auto;
 }
 .rail-brand { display: grid; place-items: center; padding: 4px 0 18px; }
-.rail-mark { width: 160px; height: auto; display: block; image-rendering: auto; }
+.rail-mark { width: 160px; max-width: 100%; height: auto; max-height: 140px; object-fit: contain; display: block; image-rendering: auto; }
 .rail-group-label {
   margin: 16px 6px 6px;
   font: 700 13px/1 var(--caps);
