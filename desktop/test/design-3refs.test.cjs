@@ -61,16 +61,16 @@ test('cards, stepper and settings sub-navigation use the rounded card rhythm', (
   assert.match(views, /\.settings-section\s*\{[^}]*border-radius: var\(--radius-l\)/);
 });
 
-test('settings keeps all nine groups, adds glyphs and a decorative mascot', () => {
+test('settings keeps all nine groups and adds glyphs', () => {
   for (const group of ['appearance', 'language', 'runtime', 'registry', 'library', 'sandboxes', 'controllers', 'menuBar', 'about']) {
     assert.match(settingsView, new RegExp(`data-group="\\$\\{g\\}"`), 'group buttons still drive navigation');
     assert.ok(settingsView.includes(`'${group}'`), group);
   }
   assert.match(settingsView, /GROUP_ICONS/);
-  assert.match(settingsView, /class="settings-art"/);
-  assert.match(settingsView, /logo\/kitty-peek\.png/);
-  assert.match(settingsView, /pixel\/grass-block\.svg/);
-  assert.match(views, /\.settings-section\[data-group='about'\] \.settings-art \{ display: none; \}/);
+  // Item 191 owner feedback: the settings decoration was removed entirely.
+  assert.doesNotMatch(settingsView, /class="settings-art"/);
+  assert.doesNotMatch(settingsView, /pixel\/grass-block\.svg/);
+  assert.doesNotMatch(views, /\.settings-art/);
 });
 
 test('studio hero island is brighter but keeps its tested voxel contract', () => {

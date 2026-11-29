@@ -8,6 +8,7 @@ const { createTrayController } = require('./tray.cjs');
 const { createSettingsStore } = require('./settings.cjs');
 const { createPlayerWindowOpener } = require('./player-window.cjs');
 const { PRODUCT_NAME } = require('./product.js');
+const { createWindowOpenHandler } = require('./sponsor-links.cjs');
 
 const repositoryRoot = path.resolve(__dirname, '../..');
 const ICON_PATH = path.join(__dirname, '..', 'assets', 'brand', 'png', 'icon-512.png');
@@ -52,7 +53,9 @@ function boot(overrides = {}) {
       },
     });
     // Links never navigate the app window; loopback player URLs go through sandbox:openUrl.
-    window.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
+    // The two rail sponsor links (exact URLs) open in the system browser; every
+    // other window.open is denied exactly as before.
+    window.webContents.setWindowOpenHandler(createWindowOpenHandler((url) => shell.openExternal(url)));
     window.webContents.on('will-navigate', (event) => event.preventDefault());
     mainWindow = window;
     window.once('closed', () => { if (mainWindow === window) mainWindow = null; handlers?.abortAll(); });

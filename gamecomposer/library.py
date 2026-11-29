@@ -13,6 +13,7 @@ into the registry id and overrides that ``preview.compose`` takes.
 """
 from __future__ import annotations
 
+import base64
 import hashlib
 import json
 import os
@@ -300,6 +301,28 @@ class Library:
             raise LibraryError(f"cover must be an image file ({', '.join(sorted(COVER_SUFFIXES))}): {cover}")
         stored, digest, _ = self._store_copy(cover, MAX_COVER_BYTES)
         return {"coverPath": str(stored), "coverSha256": digest}
+
+    def cover_data(self, item_id: str) -> dict:
+        """The stored cover of a game as a data URI, for the desktop cards.
+
+        Read-only. Only a file the library itself stored is read: it must sit
+        under ``self.store``, keep an allowed image suffix and size, and still
+        match the SHA-256 recorded when it was added. Anything else -> None.
+        """
+        item = self.item("game", item_id)
+        path, digest = item.get("coverPath"), item.get("coverSha256")
+        if not path or not digest:
+            return {"id": item_id, "dataUri": None}
+        cover = Path(path).resolve(strict=False)
+        store = self.store.resolve(strict=False)
+        if store not in cover.parents or cover.suffix.lower() not in COVER_SUFFIXES or not cover.is_file():
+            return {"id": item_id, "dataUri": None}
+        data = cover.read_bytes()
+        if not data or len(data) > MAX_COVER_BYTES or hashlib.sha256(data).hexdigest() != digest:
+            return {"id": item_id, "dataUri": None}
+        mime = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp",
+                ".gif": "image/gif", ".svg": "image/svg+xml"}[cover.suffix.lower()]
+        return {"id": item_id, "dataUri": f"data:{mime};base64,{base64.b64encode(data).decode('ascii')}"}
 
     # ------------------------------------------------------------ edits
     def update_game(self, item_id: str, registry: Registry | None = None, **fields) -> dict:

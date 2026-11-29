@@ -147,15 +147,6 @@ input[aria-invalid="true"] { border-color: var(--danger); }
 .settings-groups button[aria-current="page"] .icon { color: var(--on-lime); }
 .settings-section { position: relative; padding: 20px 22px; border: 1px solid var(--line); border-radius: var(--radius-l); background: var(--surface); box-shadow: var(--shadow); }
 .settings-section h2 { font: 700 26px/1.1 var(--display); margin-bottom: 16px; }
-/* Owner reference: a small mascot on a grass block keeps the settings pages
-   company. Decoration only — it never covers a control. */
-.settings-art { position: absolute; top: 18px; right: 20px; width: 132px; height: 116px; pointer-events: none; }
-.settings-art img { position: absolute; image-rendering: auto; }
-.settings-art img:first-child { top: -4px; left: 10px; width: 112px; height: auto; z-index: 1; }
-.settings-art-block { bottom: 0; left: 18px; width: 96px; height: auto; z-index: 0; }
-.settings-section[data-group='about'] .settings-art { display: none; }
-@media (min-width: 1100px) { .settings-section:not([data-group='about']) { padding-right: 186px; } }
-@media (max-width: 1099px) { .settings-art { display: none; } }
 .settings-row { display: grid; grid-template-columns: minmax(160px, 240px) minmax(0, 1fr); gap: 12px; align-items: start; padding: 12px 0; border-bottom: 1px solid var(--line); }
 .settings-row > label, .settings-row > .settings-label { padding-top: 11px; font: 500 14px/1.3 var(--ui); }
 .settings-control { display: grid; gap: 6px; min-width: 0; }
