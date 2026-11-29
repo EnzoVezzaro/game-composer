@@ -33,7 +33,8 @@ test('markup has landmarks, skip link, live regions and alerts', () => {
     assert.match(html, new RegExp(`id="${id}"[^>]*role="alert"[^>]*hidden`));
   }
   assert.match(html, /id="detail-log"[^>]*role="log"[^>]*aria-live="off"/);
-  assert.match(html, /<th scope="col">Status<\/th>/);
+  assert.match(html, /id="worlds-confirm"[^>]*hidden/);
+  assert.match(html, /role="alertdialog"[^>]*aria-modal="true"[^>]*aria-labelledby="worlds-confirm-title"/);
 });
 
 test('every id the renderer looks up exists exactly once in the markup', () => {
@@ -64,8 +65,9 @@ test('styles: visible focus, responsive card layout at narrow widths, reduced mo
   assert.match(css, /:focus-visible\s*\{[^}]*outline:\s*2px solid/);
   assert.match(css, /\.skip-link:focus\s*\{[^}]*top:/);
   assert.doesNotMatch(css, /(^|\n)body\s*\{[^}]*min-width/);
-  assert.match(css, /@media \(max-width: 860px\)[\s\S]*?\.sandbox-table thead \{ display: none; \}/);
-  assert.match(css, /td\[data-label\]::before\s*\{[^}]*content: attr\(data-label\)/);
+  assert.match(css, /\.world-list \{[^}]*container-type: inline-size/);
+  assert.match(css, /@container worlds \(max-width: 620px\)/);
+  assert.match(css, /::selection \{[^}]*background: var\(--selection\)/);
   assert.match(css, /@media \(max-width: 700px\)[\s\S]*?\.rail \{[^}]*flex-direction: row/);
   assert.match(css, /prefers-reduced-motion: reduce/);
   for (const status of ['unknown', 'starting', 'running', 'stopped', 'error']) {
@@ -197,7 +199,7 @@ test('sandbox list renders one row per service with real status, resources and s
   const { el } = loadRenderer(bridge());
   await settle();
   await openTemplate(el, 1);
-  const rows = el('sandbox-rows').querySelectorAll('TR').filter((row) => row.dataset.key);
+  const rows = el('sandbox-rows').querySelectorAll('[data-key]');
   assert.equal(rows.length, 2);
   assert.equal(rows[0].dataset.name, 'nes');
   const pills = el('sandbox-rows').querySelectorAll('.pill');
@@ -223,9 +225,9 @@ test('several projects stay open together, grouped by project, each instance wit
   );
   await openTemplate(el, 1);
   await openTemplate(el, 0);
-  const projects = el('sandbox-rows').querySelectorAll('TR').filter((row) => row.dataset.project);
+  const projects = el('sandbox-rows').querySelectorAll('[data-project]');
   assert.deepEqual(projects.map((row) => row.dataset.project), [DUO_PATH, NES_PATH]);
-  const groups = el('sandbox-rows').querySelectorAll('TR').filter((row) => row.dataset.group);
+  const groups = el('sandbox-rows').querySelectorAll('[data-group]');
   assert.equal(groups.length, 3);
   const links = ['50001', '50002', '50003', '50004'].map((port) => el('sandbox-rows').querySelectorAll('.link').find((link) => link.textContent.includes(port)));
   assert.ok(links.every(Boolean), 'every instance shows its own player URL');
@@ -253,7 +255,13 @@ test('row and instance actions carry their project and instance, so Down on #2 n
   await openTemplate(el, 0);
   await el('sandbox-rows').querySelector(`[data-focus-key="${fk(NES_PATH, '2', 'nes', 'down')}"]`).click();
   await settle();
+  assert.equal(desktop.calls.filter(([op]) => op === 'down').length, 0, 'Down waits for confirmation');
+  assert.match(el('worlds-confirm-body').textContent, /removes the containers of nes #2 in nes-url-homebrew/);
+  await el('worlds-confirm-ok').click();
+  await settle();
   await el('sandbox-rows').querySelector(`[data-focus-key="${NES_PATH}#1|group-stop"]`).click();
+  await settle();
+  await el('worlds-confirm-ok').click();
   await settle();
   const actions = desktop.calls.filter(([op]) => op === 'down' || op === 'stop');
   assert.equal(JSON.stringify(actions), JSON.stringify([['down', ['nes'], NES_PATH, '2'], ['stop', [], NES_PATH, '1']]));
@@ -282,7 +290,7 @@ test('after a restart the app reopens every project that still has sandboxes in 
   assert.deepEqual(desktop.calls.filter(([op]) => op === 'restore'), [['restore', NES_PATH]]);
   await el('nav-sandboxes').click();
   assert.equal(el('sandbox-layout').hidden, false);
-  assert.equal(el('sandbox-rows').querySelectorAll('TR').filter((row) => row.dataset.group).length, 2);
+  assert.equal(el('sandbox-rows').querySelectorAll('[data-group]').length, 2);
   assert.equal(el('sandbox-others').hidden, false, 'a sandbox from an unknown project is listed read-only');
   assert.match(el('sandbox-others-list').textContent, /gc-fff000000000-nes/);
   assert.equal(el('sandbox-others-list').querySelectorAll('BUTTON').length, 0, 'no actions on sandboxes this app does not own');
@@ -294,6 +302,10 @@ test('Close hides a project here without stopping its sandboxes', async () => {
   await settle();
   await openTemplate(el, 0);
   await el('sandbox-rows').querySelector(`[data-focus-key="${NES_PATH}|close"]`).click();
+  await settle();
+  assert.equal(el('worlds-confirm').hidden, false);
+  assert.match(el('worlds-confirm-body').textContent, /keep running in Kiri/);
+  await el('worlds-confirm-ok').click();
   await settle();
   assert.deepEqual(desktop.calls.filter(([op]) => op === 'close'), [['close', NES_PATH]]);
   assert.equal(desktop.calls.filter(([op]) => ['stop', 'down'].includes(op)).length, 0);
@@ -330,7 +342,7 @@ test('running status with a URL shows the link and probes health', async () => {
   await el('nav-sandboxes').click();
   const link = el('sandbox-rows').querySelector(`[data-focus-key="${fk(DUO_PATH, '1', 'nes', 'url')}"]`);
   assert.equal(link.textContent, '127.0.0.1:49153/');
-  const rows = el('sandbox-rows').querySelectorAll('TR').filter((row) => row.dataset.key);
+  const rows = el('sandbox-rows').querySelectorAll('[data-key]');
   assert.match(rows[0].textContent, /responding/);
   assert.equal(el('log-note').textContent, 'Following logs every 4 s while running.');
 });
@@ -386,15 +398,18 @@ test('a pending row action turns into Cancel, which cancels that exact request',
   const cancel = el('sandbox-rows').querySelector(`[data-focus-key="${fk(DUO_PATH, '1', 'nes', 'up')}"]`);
   assert.equal(cancel.textContent, 'Cancel');
   assert.equal(cancel.disabled, false);
-  assert.equal(el('sandbox-rows').querySelector(`[data-focus-key="${fk(DUO_PATH, '1', 'nes', 'stop')}"]`).disabled, true);
-  assert.equal(el('sandbox-rows').querySelector(`[data-focus-key="${fk(DUO_PATH, '1', 'snes', 'stop')}"]`).disabled, false, 'other rows stay usable');
+  const nesBusy = el('sandbox-rows').querySelectorAll('[data-key]').find((row) => row.dataset.key === `${DUO_PATH}#1#nes`);
+  assert.equal(nesBusy.getAttribute('aria-busy'), 'true');
+  assert.equal(nesBusy.querySelectorAll('BUTTON').filter((item) => item.dataset.focusKey && item.dataset.focusKey.endsWith('|logs')).length, 0, 'no other action while up runs');
+  assert.match(nesBusy.textContent, /Starting…/);
+  assert.equal(el('sandbox-rows').querySelector(`[data-focus-key="${fk(DUO_PATH, '1', 'snes', 'up')}"]`).disabled, false, 'other rows stay usable');
   await cancel.click();
   await settle();
   assert.equal(JSON.stringify(cancelled), JSON.stringify([{ operation: 'up', configPath: DUO_PATH, services: ['nes'], instance: '1' }]));
   assert.equal(el('sandbox-error-title').textContent, 'Up: Cancelled');
   const pills = el('sandbox-rows').querySelectorAll('.pill').map((pill) => pill.dataset.status);
   assert.deepEqual(pills, ['stopped', 'stopped'], 'a cancelled up never claims running or error; Kiri is re-read');
-  const nesRow = el('sandbox-rows').querySelectorAll('TR').find((row) => row.dataset.key === `${DUO_PATH}#1#nes`);
+  const nesRow = el('sandbox-rows').querySelectorAll('[data-key]').find((row) => row.dataset.key === `${DUO_PATH}#1#nes`);
   assert.match(nesRow.textContent, /Cancelled/);
 });
 
@@ -408,10 +423,13 @@ test('Retry re-runs the failed action for the same sandbox and instance', async 
       return { output: '' };
     },
   });
+  desktop.kiri.push(record('duo000000000', '1', 'snes', 'running', 50004));
   const { el } = loadRenderer(desktop);
   await settle();
   await openTemplate(el, 1);
   await el('sandbox-rows').querySelector(`[data-focus-key="${fk(DUO_PATH, '1', 'snes', 'stop')}"]`).click();
+  await settle();
+  await el('worlds-confirm-ok').click();
   await settle();
   assert.equal(el('sandbox-error').hidden, false);
   assert.equal(el('sandbox-error-title').textContent, 'Stop: Kiri is not responding');

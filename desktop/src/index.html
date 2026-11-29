@@ -136,11 +136,12 @@
               <h1 id="sandboxes-title" tabindex="-1" data-i18n="worlds.title">Sandboxes &amp; worlds</h1>
               <p class="lede" id="sandboxes-sub">Open a project to see its sandboxes.</p>
             </div>
-            <div class="toolbar" role="group" aria-label="All sandboxes">
-              <button class="button" type="button" id="refresh-status" disabled data-i18n="worlds.refresh">Refresh status</button>
-              <button class="button primary" type="button" id="up-all" disabled data-i18n="worlds.upAll">Up all</button>
-              <button class="button" type="button" id="stop-all" disabled data-i18n="worlds.stopAll">Stop all</button>
-              <button class="button danger" type="button" id="down-all" disabled data-i18n="worlds.downAll">Down all</button>
+            <div class="toolbar worlds-toolbar" role="group" aria-label="All sandboxes">
+              <button class="button primary" type="button" id="up-all" disabled><span class="icon icon-play" aria-hidden="true"></span><span data-i18n="worlds.upAll">Start all</span></button>
+              <span class="toolbar-danger" role="group" aria-label="Stop or remove every sandbox">
+                <button class="button" type="button" id="stop-all" disabled data-i18n="worlds.stopAll">Stop all…</button>
+                <button class="button danger" type="button" id="down-all" disabled data-i18n="worlds.downAll">Remove all…</button>
+              </span>
             </div>
           </div>
 
@@ -159,7 +160,14 @@
             </div>
           </section>
 
-          <ul class="summary" id="summary" aria-label="Sandboxes by status"></ul>
+          <div class="worlds-bar">
+            <ul class="summary" id="summary" aria-label="Filter sandboxes by status"></ul>
+            <p class="kiri-read" id="kiri-read" data-state="unknown">
+              <span class="kiri-read-dot" aria-hidden="true"></span>
+              <span id="kiri-read-text">Not read from Kiri yet</span>
+              <button class="button small ghost" type="button" id="refresh-status" disabled><span class="icon icon-refresh" aria-hidden="true"></span><span data-i18n="action.refresh">Refresh</span></button>
+            </p>
+          </div>
           <p class="status-line" id="sandbox-notice" role="status" aria-live="polite"></p>
           <div class="error-panel" id="sandbox-error" role="alert" hidden>
             <h2 id="sandbox-error-title"></h2>
@@ -179,21 +187,9 @@
           </div>
 
           <div class="sandbox-layout" id="sandbox-layout" hidden>
-            <div class="table-frame">
-              <table class="sandbox-table" aria-labelledby="sandboxes-title">
-                <thead>
-                  <tr>
-                    <th scope="col">Sandbox</th>
-                    <th scope="col">Status</th>
-                    <th scope="col">Resources</th>
-                    <th scope="col">Port / URL</th>
-                    <th scope="col">Health</th>
-                    <th scope="col">Last action</th>
-                    <th scope="col"><span class="visually-hidden">Actions</span></th>
-                  </tr>
-                </thead>
-                <tbody id="sandbox-rows"></tbody>
-              </table>
+            <div class="world-list-frame">
+              <div class="world-list" id="sandbox-rows" role="region" aria-label="Open projects and their sandboxes"></div>
+              <p class="empty filter-empty" id="filter-empty" hidden>Nothing matches this filter.</p>
             </div>
 
             <aside class="detail" id="sandbox-detail" aria-labelledby="detail-title">
@@ -202,11 +198,17 @@
                 <span class="pill" id="detail-status" data-status="unknown">Unknown</span>
               </div>
               <p class="detail-sub" id="detail-sub"></p>
-              <dl class="config" id="detail-config"></dl>
+              <div class="detail-actions" id="detail-actions"></div>
               <div class="world-inspector" id="world-inspector" hidden>
-                <h3 id="world-inspector-title" data-i18n="worlds.inspector">Operational detail</h3>
+                <h3 id="world-inspector-title" data-i18n="worlds.inspector">Live from Kiri</h3>
                 <dl class="config" id="world-inspector-config"></dl>
-                <button class="button small" type="button" id="edit-manifest" data-i18n="world.editManifest">Edit manifest</button>
+              </div>
+              <div class="detail-declared">
+                <div class="log-head">
+                  <h3 data-i18n="worlds.declared">Declared in manifest</h3>
+                  <button class="button small ghost" type="button" id="edit-manifest" data-i18n="world.editManifest">Edit manifest</button>
+                </div>
+                <dl class="config" id="detail-config"></dl>
               </div>
               <div class="detail-logs">
                 <div class="log-head">
@@ -225,6 +227,17 @@
             <ul class="other-list" id="sandbox-others-list"></ul>
           </section>
         </section>
+
+        <div class="confirm-layer" id="worlds-confirm" hidden>
+          <div class="confirm" role="alertdialog" aria-modal="true" aria-labelledby="worlds-confirm-title" aria-describedby="worlds-confirm-body">
+            <h2 id="worlds-confirm-title">Confirm</h2>
+            <p id="worlds-confirm-body"></p>
+            <div class="toolbar confirm-actions">
+              <button class="button" type="button" id="worlds-confirm-cancel" data-i18n="action.cancel">Cancel</button>
+              <button class="button danger solid" type="button" id="worlds-confirm-ok">Confirm</button>
+            </div>
+          </div>
+        </div>
 
         <section class="view route-panel" id="view-shell" aria-label="Kitty destinations" hidden></section>
       </main>
@@ -254,6 +267,8 @@
     <script src="./studio-status.js"></script>
     <script src="./ui-core.js"></script>
     <script src="./sandbox-model.js"></script>
+    <script src="./worlds-actions.js"></script>
+    <script src="./worlds-view.js"></script>
     <script src="./motion.js"></script>
     <script src="./scenes/voxel-scene.js"></script>
     <script src="./scenes/voxel-island.js"></script>

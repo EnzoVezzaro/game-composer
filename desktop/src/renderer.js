@@ -8,6 +8,7 @@
   const desktop = root.gameComposerDesktop;
   const { formatTime, describeError } = root.GCCore;
   const model = root.GCSandbox;
+  const acts = root.GCWorldsActions;
   const LOG_POLL_MS = 4000;
   const el = (id) => doc.getElementById(id);
   const status = root.GCStudioStatus || null;
@@ -80,6 +81,15 @@
     stageCounts: el('stage-counts'),
     inspector: el('world-inspector'),
     inspectorConfig: el('world-inspector-config'),
+    kiriRead: el('kiri-read'),
+    kiriReadText: el('kiri-read-text'),
+    filterEmpty: el('filter-empty'),
+    detailActions: el('detail-actions'),
+    confirm: el('worlds-confirm'),
+    confirmTitle: el('worlds-confirm-title'),
+    confirmBody: el('worlds-confirm-body'),
+    confirmOk: el('worlds-confirm-ok'),
+    confirmCancel: el('worlds-confirm-cancel'),
   };
 
   let state = {
@@ -97,7 +107,11 @@
     openedAt: {}, // configPath -> ms when this session opened or restored it
     kiri: { status: 'unknown', count: 0 }, // last Kiri listing result
     registry: { status: 'unknown', count: 0 }, // set by the shell from registry.catalog
-    menuOpen: null, // configPath whose recent-row menu is open
+    menuOpen: null, // open overflow menu: a configPath (Studio home) or a Worlds menu id
+    filter: 'all', // Worlds status filter, driven by the count chips
+    confirm: null, // { operation, copy, onConfirm, opener } while a confirmation is open
+    copied: null, // focus key of the copy control that just succeeded
+    refreshing: false, // a Kiri listing call is in flight
   };
   let logTimer = null;
   const inFlight = new Map(); // row key -> request it waits on
@@ -411,24 +425,30 @@
   }
 
   // Reads every instance from Kiri. Only the newest refresh may apply its result.
+  // The "Last read from Kiri" line reports the outcome; quiet calls (after an
+  // action, log follow, restore) do not mark the Refresh control busy.
   async function refresh({ quiet = false } = {}) {
     const seq = ++refreshSeq;
+    if (!quiet) setState({ refreshing: true });
     try {
       const records = await desktop.listSandboxes();
       if (seq !== refreshSeq) return null;
-      const sandboxes = model.reduceSandboxes(state.sandboxes, { type: 'listing', projects: state.projects, records, at: Date.now() });
+      const at = Date.now();
+      const sandboxes = model.reduceSandboxes(state.sandboxes, { type: 'listing', projects: state.projects, records, at });
       setState({
         sandboxes,
-        kiri: { status: 'ok', count: Array.isArray(records) ? records.length : 0 },
+        refreshing: false,
+        kiri: { status: 'ok', count: Array.isArray(records) ? records.length : 0, at },
         selected: sandboxes.rows[state.selected] ? state.selected : sandboxes.order[0] || null,
-        ...(quiet ? {} : { notice: `Status read from Kiri at ${formatTime(Date.now())}.` }),
+        ...(quiet || state.actionError?.operation !== 'status' ? {} : { actionError: null }),
       });
       probeHealth();
       return records;
     } catch (error) {
       if (seq !== refreshSeq) return null;
       const described = describeError(error);
-      setState({ kiri: { status: 'error', count: 0 }, actionError: { ...described, operation: 'status', target: null }, notice: `Status failed at ${formatTime(Date.now())}.` });
+      const at = Date.now();
+      setState({ refreshing: false, kiri: { status: 'error', count: 0, at }, actionError: { ...described, operation: 'status', target: null }, notice: `Status failed at ${formatTime(at)}.` });
       return null;
     }
   }
@@ -567,19 +587,118 @@
     }
   }
 
+  // ---------- Worlds list (cards, rows, menus, confirmations) ----------
+
+  const rel = (ms) => (status && ms ? status.relativeTime(ms, Date.now(), locale(), translator) : formatTime(ms));
+  const worlds = root.GCWorldsView.create({
+    node,
+    icon,
+    tr,
+    model,
+    actions: acts,
+    inFlight,
+    getState: () => state,
+    projectLabel: (configPath) => projectLabel(configPath),
+    rel,
+    abs: (ms) => formatTime(ms),
+    handlers: {
+      select: (key) => setState({ selected: key, menuOpen: null }),
+      act: (action, row) => serviceAction(action, row),
+      groupAct: (op, group, rows) => groupAction(op, group, rows),
+      newInstance: (project) => { setState({ menuOpen: null }); runAction('up', { configPath: project.configPath, newInstance: true, services: [] }); },
+      askClose: (project) => askConfirm('close', { who: project.config?.name ?? 'Project', count: 0 }, () => closeProject(project.configPath)),
+      editManifest: (project) => {
+        const group = state.sandboxes.groups.find((item) => item.configPath === project.configPath);
+        setState({ menuOpen: null });
+        if (root.GCStudio && typeof root.GCStudio.navigate === 'function') root.GCStudio.navigate(`sandbox/${encodeURIComponent(project.configPath)}#${group ? group.instance : model.DEFAULT_INSTANCE}`);
+      },
+      copy: (text, focusKey) => copyText(text, focusKey),
+      toggleMenu: (id) => setState({ menuOpen: state.menuOpen === id ? null : id }),
+      cancel: (key) => cancelRequest(key),
+      setFilter: (filter) => setState({ filter: state.filter === filter && filter !== 'all' ? 'all' : filter }),
+    },
+  });
+
+  async function copyText(text, focusKey) {
+    try {
+      await root.navigator.clipboard.writeText(String(text));
+      setState({ copied: focusKey });
+      root.setTimeout(() => { if (state.copied === focusKey) setState({ copied: null }); }, 1800);
+    } catch {
+      setState({ notice: tr('worlds.copyFailed', `Copy failed. Select the text and press Cmd+C: ${text}`, { text }) });
+    }
+  }
+
+  // One confirmation at a time, naming the exact target and consequence.
+  // Cancel returns focus to the control that asked.
+  function askConfirm(operation, vars, onConfirm) {
+    const copy = acts.confirmCopy(operation, vars, tr);
+    const opener = state.menuOpen ? `${state.menuOpen}|menu` : doc.activeElement;
+    setState({ menuOpen: null, confirm: { operation, copy, onConfirm, opener } });
+    ui.confirmCancel?.focus();
+  }
+
+  function settleConfirm(accepted) {
+    const pending = state.confirm;
+    if (!pending) return;
+    setState({ confirm: null });
+    if (accepted) { pending.onConfirm(); return; }
+    if (typeof pending.opener === 'string') {
+      const holders = [ui.rows, ui.detailActions].filter(Boolean);
+      const match = holders.flatMap((holder) => [...holder.querySelectorAll('[data-focus-key]')]).find((item) => item.dataset.focusKey === pending.opener);
+      if (match) match.focus();
+    } else if (pending.opener && typeof pending.opener.focus === 'function') {
+      pending.opener.focus();
+    }
+  }
+
+  function renderConfirm() {
+    if (!ui.confirm) return;
+    const pending = state.confirm;
+    ui.confirm.hidden = !pending;
+    if (!pending) return;
+    ui.confirmTitle.textContent = pending.copy.title;
+    ui.confirmBody.textContent = pending.copy.body;
+    ui.confirmOk.textContent = pending.copy.confirm;
+    ui.confirmOk.className = pending.operation === 'close' || pending.operation === 'restart' ? 'button primary' : 'button danger solid';
+  }
+
+  async function restart(row) {
+    const target = rowTarget(row);
+    await runAction('stop', target);
+    const after = state.sandboxes.rows[row.key];
+    if (after && after.status !== 'error') await runAction('up', target);
+  }
+
+  // Row and detail-panel actions. Destructive ones confirm first.
+  function serviceAction(action, row) {
+    setState({ selected: row.key, menuOpen: null });
+    const vars = { who: `${row.service} #${row.instance} in ${projectLabel(row.configPath)}`, count: 1 };
+    if (action === 'open') { if (row.url) desktop.openSandboxUrl(row.url); return; }
+    if (action === 'copy-url') { if (row.url) copyText(row.url, `${row.key}|copy`); return; }
+    if (action === 'refresh') { refresh(); return; }
+    if (action === 'restart') { askConfirm('restart', vars, () => restart(row)); return; }
+    if (acts.needsConfirm(action)) { askConfirm(action, vars, () => runAction(action, rowTarget(row))); return; }
+    runAction(action, rowTarget(row));
+  }
+
+  function groupAction(op, group, rows) {
+    const target = { configPath: group.configPath, instance: group.instance, services: [] };
+    const live = rows.filter((row) => row.status === 'running' || row.status === 'starting').length;
+    const vars = { who: `instance #${group.instance} of ${projectLabel(group.configPath)}`, count: op === 'stop' ? live : rows.length };
+    if (acts.needsConfirm(op)) askConfirm(op, vars, () => runAction(op, target));
+    else { setState({ menuOpen: null }); runAction(op, target); }
+  }
+
+  function everywhere(operation) {
+    const rows = state.sandboxes.order.map((key) => state.sandboxes.rows[key]);
+    const count = operation === 'stop' ? rows.filter((row) => row.status === 'running' || row.status === 'starting').length : rows.filter((row) => row.container).length;
+    askConfirm(`${operation}-all`, { count }, () => runEverywhere(operation));
+  }
+
   function renderSummary() {
     const counts = model.summarize(state.sandboxes);
-    const items = [node('li', { className: 'summary-item total' }, [
-      node('span', { className: 'summary-count', text: String(counts.total) }),
-      node('span', { className: 'summary-label', text: counts.total === 1 ? 'sandbox' : 'sandboxes' }),
-    ])];
-    for (const status of model.STATUSES) {
-      items.push(node('li', { className: 'summary-item', dataset: { status, zero: counts[status] === 0 ? 'true' : 'false' } }, [
-        node('span', { className: 'summary-count', text: String(counts[status]) }),
-        node('span', { className: 'summary-label', text: model.STATUS_LABELS[status] }),
-      ]));
-    }
-    ui.summary.replaceChildren(...items);
+    preserveFocus(ui.summary, () => ui.summary.replaceChildren(...worlds.summary(counts, state.filter)));
   }
 
   function pill(status, extra = '') {
@@ -621,150 +740,13 @@
     return { configPath: row.configPath, instance: row.instance, services: [row.service] };
   }
 
-  function actionButton(label, operation, row, variant = '') {
-    const who = `${row.service} #${row.instance} in ${projectLabel(row.configPath)}`;
-    const focusKey = `${row.key}|${operation}`;
-    const pending = inFlight.get(row.key);
-    if (row.pending === operation && pending && pending.target.services.length === 1) {
-      return node('button', {
-        type: 'button', className: 'button small', 'aria-label': `Cancel ${label.toLowerCase()} for ${who}`,
-        dataset: { focusKey }, text: 'Cancel', onClick: () => cancelRequest(row.key),
-      });
-    }
-    return node('button', {
-      type: 'button',
-      className: `button small ${variant}`.trim(),
-      disabled: Boolean(row.pending) || null,
-      'aria-label': `${label} ${who}`,
-      dataset: { focusKey },
-      text: row.pending === operation ? `${label}…` : label,
-      onClick: () => {
-        setState({ selected: row.key });
-        runAction(operation, rowTarget(row));
-      },
-    });
-  }
-
-  function urlCell(row) {
-    if (!row.url) {
-      const port = row.spec.port === null ? '—' : `container :${row.spec.port}`;
-      return node('td', { 'data-label': 'Port / URL' }, [
-        node('span', { className: 'mono', text: port }),
-        node('span', { className: 'cell-sub', text: 'host port assigned on start' }),
-      ]);
-    }
-    const link = node('button', {
-      type: 'button',
-      className: 'link mono',
-      text: row.url.replace(/^https?:\/\//, ''),
-      'aria-label': `Open ${row.service} #${row.instance} player at ${row.url}`,
-      dataset: { focusKey: `${row.key}|url` },
-      onClick: () => desktop.openSandboxUrl(row.url),
-    });
-    return node('td', { 'data-label': 'Port / URL' }, [link]);
-  }
-
-  function groupButton(label, operation, group, variant = '') {
-    const busy = model.isBusy(state.sandboxes, group.rowKeys);
-    return node('button', {
-      type: 'button',
-      className: `button small ${variant}`.trim(),
-      disabled: busy || null,
-      'aria-label': `${label} instance #${group.instance} of ${projectLabel(group.configPath)}`,
-      dataset: { focusKey: `${group.key}|group-${operation}` },
-      text: label,
-      onClick: () => runAction(operation, { configPath: group.configPath, instance: group.instance, services: [] }),
-    });
-  }
-
-  function projectHeader(project) {
-    const creating = Boolean(state.creating[project.configPath]);
-    const count = state.sandboxes.groups.filter((group) => group.configPath === project.configPath && !group.placeholder).length;
-    return node('tr', { className: 'project-row', dataset: { project: project.configPath } }, [
-      node('th', { scope: 'rowgroup', colspan: '7' }, [
-        node('span', { className: 'project-title', text: project.config?.name ?? 'Project' }),
-        node('span', { className: 'group-sub', text: `${count} instance${count === 1 ? '' : 's'} · ${project.configPath}` }),
-        node('span', { className: 'project-actions' }, [
-          node('button', {
-            type: 'button',
-            className: 'button small primary',
-            disabled: creating || null,
-            'aria-label': `Start a new instance of ${project.config?.name ?? 'this project'}`,
-            dataset: { focusKey: `${project.configPath}|new` },
-            text: creating ? 'Starting…' : 'New instance',
-            onClick: () => runAction('up', { configPath: project.configPath, newInstance: true, services: [] }),
-          }),
-          node('button', {
-            type: 'button',
-            className: 'button small',
-            'aria-label': `Close ${project.config?.name ?? 'this project'}; its sandboxes keep running`,
-            dataset: { focusKey: `${project.configPath}|close` },
-            text: 'Close',
-            onClick: () => closeProject(project.configPath),
-          }),
-        ]),
-      ]),
-    ]);
-  }
-
-  function instanceHeader(group) {
-    const rows = group.rowKeys.map((key) => state.sandboxes.rows[key]);
-    const running = rows.filter((row) => row.status === 'running').length;
-    return node('tr', { className: 'instance-row', dataset: { group: group.key } }, [
-      node('th', { scope: 'rowgroup', colspan: '6' }, [
-        node('span', { className: 'instance-id mono', text: `#${group.instance}` }),
-        node('span', { className: 'group-sub', text: group.placeholder ? 'not started yet' : `${running}/${rows.length} running` }),
-      ]),
-      node('td', { className: 'row-actions' }, [
-        groupButton('Up', 'up', group, 'primary'),
-        groupButton('Stop', 'stop', group),
-        groupButton('Down', 'down', group, 'danger'),
-      ]),
-    ]);
-  }
-
-  function serviceRow(row, index) {
-    const selected = state.selected === row.key;
-    const select = node('button', {
-      type: 'button',
-      className: 'row-select',
-      'aria-pressed': selected ? 'true' : 'false',
-      dataset: { index: String(index), focusKey: `${row.key}|select` },
-      onClick: () => setState({ selected: row.key }),
-    }, [
-      node('span', { className: 'row-name', text: row.service }),
-      node('span', { className: 'row-sub', text: `${row.spec.platform} · ${row.spec.game}` }),
-    ]);
-    const statusDetail = row.error ? row.error.title : row.detail;
-    return node('tr', { className: selected ? 'selected' : '', dataset: { name: row.service, key: row.key, instance: row.instance } }, [
-      node('th', { scope: 'row', 'data-label': 'Sandbox' }, [select]),
-      node('td', { 'data-label': 'Status' }, [pill(row.status), node('span', { className: 'cell-sub', text: statusDetail })]),
-      node('td', { 'data-label': 'Resources', className: 'mono', text: model.resourcesLabel(row.spec) }),
-      urlCell(row),
-      node('td', { 'data-label': 'Health', text: row.health }),
-      node('td', { 'data-label': 'Last action', className: 'mono' }, [
-        node('span', { text: row.lastAction ? `${row.lastAction} · ${formatTime(row.lastActionAt)}` : '—' }),
-      ]),
-      node('td', { className: 'row-actions', 'data-label': 'Actions' }, [
-        actionButton('Up', 'up', row, 'primary'),
-        actionButton('Stop', 'stop', row),
-        actionButton('Logs', 'logs', row),
-        actionButton('Down', 'down', row, 'danger'),
-      ]),
-    ]);
-  }
-
   function renderRows() {
-    const out = [];
-    let index = 0;
-    for (const project of state.projects) {
-      out.push(projectHeader(project));
-      for (const group of state.sandboxes.groups.filter((item) => item.configPath === project.configPath)) {
-        out.push(instanceHeader(group));
-        for (const key of group.rowKeys) out.push(serviceRow(state.sandboxes.rows[key], index++));
-      }
+    const built = worlds.list(state.filter);
+    preserveFocus(ui.rows, () => ui.rows.replaceChildren(...built.cards));
+    if (ui.filterEmpty) {
+      ui.filterEmpty.hidden = built.visible > 0 || state.filter === 'all';
+      ui.filterEmpty.textContent = tr('worlds.filterEmpty', 'Nothing matches this filter.');
     }
-    preserveFocus(ui.rows, () => ui.rows.replaceChildren(...out));
   }
 
   // Sandboxes Kiri reports for projects not open here (another checkout, or
@@ -790,9 +772,10 @@
     const row = state.selected ? state.sandboxes.rows[state.selected] : null;
     ui.refreshLogs.disabled = !row || Boolean(row.pending) || !row.container;
     if (!row) {
-      ui.detailTitle.textContent = 'Select a sandbox';
+      ui.detailTitle.textContent = tr('worlds.selectSandbox', 'Select a sandbox');
       ui.detailSub.textContent = '';
       ui.detailConfig.replaceChildren();
+      ui.detailActions?.replaceChildren();
       ui.detailLog.hidden = true;
       ui.logNote.textContent = 'Logs appear here after you load them.';
       return;
@@ -801,17 +784,20 @@
     ui.detailTitle.textContent = `${spec.name} #${row.instance}`;
     ui.detailStatus.dataset.status = row.status;
     ui.detailStatus.textContent = model.STATUS_LABELS[row.status];
-    ui.detailSub.textContent = row.error ? `${row.error.title}. ${row.error.next}` : row.detail;
+    ui.detailSub.textContent = row.error ? `${row.error.title}. ${row.error.next}` : `${projectLabel(row.configPath)} · ${row.detail}`;
+    if (ui.detailActions) {
+      const controls = worlds.detailControls(row);
+      const addressLine = row.url ? node('p', { className: 'detail-address' }, [
+        node('span', { className: 'mono', text: row.url, title: row.url }),
+        worlds.copyButton(row.url, `detail:${row.key}|copy`, tr('worlds.copyUrl', `Copy address ${row.url}`, { url: row.url })),
+      ]) : null;
+      preserveFocus(ui.detailActions, () => ui.detailActions.replaceChildren(...[node('div', { className: 'detail-buttons' }, controls), addressLine].filter(Boolean)));
+    }
     const fields = [
-      ['Project', projectLabel(row.configPath)],
-      ['Instance', `#${row.instance}`],
       ['Container', row.container || 'not created'],
-      ['URL', row.url || '—'],
       ['Console', spec.model ? `${spec.platform} (${spec.model})` : spec.platform],
       ['Game', spec.game],
       ['Emulator', spec.emulator],
-      ['Resources', model.resourcesLabel(spec)],
-      ['Container port', spec.port === null ? '—' : String(spec.port)],
       ['Output', `video ${spec.video} · audio ${spec.audio}`],
       ['Network', spec.network],
       ['Gamepads', spec.gamepads === null ? '—' : String(spec.gamepads)],
@@ -833,7 +819,7 @@
         ['Player URL', row.url || '— (no running container)'],
         ['Health probe', row.health],
         ['Logs', row.logs ? `${row.logs.length} characters loaded` : 'not loaded'],
-        ['Lifecycle', 'up · status · logs · stop · down · up --new'],
+        ['Last action', row.lastAction ? `${row.lastAction} · ${rel(row.lastActionAt)} (${formatTime(row.lastActionAt)})` : '—'],
       ];
       ui.inspectorConfig.replaceChildren(...facts.flatMap(([term, value]) => [
         node('dt', { text: term }),
@@ -851,6 +837,19 @@
       : !row.container ? 'No container yet, so there are no logs. Press Up to start it.'
         : row.status === 'running' ? `Following logs every ${LOG_POLL_MS / 1000} s while running.`
           : hasLogs ? 'Showing the last loaded logs.' : 'No logs loaded. Press Refresh logs to read them.';
+  }
+
+  // "Last read from Kiri 2 minutes ago" from the real listing timestamp.
+  function renderKiriRead() {
+    if (!ui.kiriReadText) return;
+    const kiri = state.kiri;
+    ui.kiriRead.dataset.state = state.refreshing ? 'checking' : kiri.status;
+    ui.kiriReadText.textContent = state.refreshing ? tr('worlds.reading', 'Reading Kiri…')
+      : kiri.status === 'error' ? tr('worlds.readFailed', `Kiri read failed ${rel(kiri.at)}`, { time: rel(kiri.at) })
+        : kiri.at ? tr('worlds.lastRead', `Last read from Kiri ${rel(kiri.at)}`, { time: rel(kiri.at) })
+          : tr('worlds.notRead', 'Not read from Kiri yet');
+    ui.kiriReadText.setAttribute('title', kiri.at ? formatTime(kiri.at) : '');
+    ui.refreshStatus.setAttribute('aria-busy', state.refreshing ? 'true' : 'false');
   }
 
   function syncLogPolling() {
@@ -884,8 +883,15 @@
     ui.sandboxEmpty.hidden = open;
     ui.layout.hidden = !open;
     ui.summary.hidden = !open;
-    ui.refreshStatus.disabled = !runtimeReady();
-    for (const button of [ui.upAll, ui.stopAll, ui.downAll]) button.disabled = !open || busy;
+    ui.refreshStatus.disabled = !runtimeReady() || state.refreshing;
+    // Toolbar actions follow the real state: nothing to start, stop or remove
+    // means the control is off.
+    const rows = state.sandboxes.order.map((key) => state.sandboxes.rows[key]);
+    ui.upAll.disabled = !open || busy || rows.every((row) => row.status === 'running');
+    ui.stopAll.disabled = !open || busy || !rows.some((row) => row.status === 'running' || row.status === 'starting');
+    ui.downAll.disabled = !open || busy || !rows.some((row) => row.container);
+    renderKiriRead();
+    renderConfirm();
     ui.retryAction.disabled = !state.actionError || (state.actionError.target ? model.isBusy(state.sandboxes, keysFor(state.actionError.target)) : false);
     const count = state.projects.length;
     ui.sandboxesSub.textContent = !open
@@ -995,7 +1001,7 @@
       const index = selects.indexOf(current);
       const target = selects[event.key === 'ArrowDown' ? Math.min(index + 1, selects.length - 1) : Math.max(index - 1, 0)];
       target.focus();
-      setState({ selected: target.closest('tr').dataset.key });
+      setState({ selected: target.dataset.focusKey.replace(/\|select$/, '') });
     });
   }
 
@@ -1019,8 +1025,12 @@
     ui.openFile.addEventListener('click', () => openProject(() => desktop.openProject(), null));
     ui.refreshStatus.addEventListener('click', () => refresh());
     ui.upAll.addEventListener('click', () => runEverywhere('up'));
-    ui.stopAll.addEventListener('click', () => runEverywhere('stop'));
-    ui.downAll.addEventListener('click', () => runEverywhere('down'));
+    ui.stopAll.addEventListener('click', () => everywhere('stop'));
+    ui.downAll.addEventListener('click', () => everywhere('down'));
+    ui.confirmOk?.addEventListener('click', () => settleConfirm(true));
+    ui.confirmCancel?.addEventListener('click', () => settleConfirm(false));
+    // Relative times ("2 minutes ago") stay honest while Worlds is open.
+    root.setInterval(() => { if (state.view === 'sandboxes' && state.projects.length) render(); }, 30000);
     ui.retryAction.addEventListener('click', () => {
       const failed = state.actionError;
       if (!failed) return;
@@ -1070,10 +1080,14 @@
       // Escape or a click elsewhere closes an open recent-project menu and
       // returns focus to its toggle.
       doc.addEventListener('keydown', (event) => {
-        if (event.key !== 'Escape' || !state.menuOpen) return;
+        if (event.key !== 'Escape') return;
+        if (state.confirm) { settleConfirm(false); return; }
+        if (!state.menuOpen) return;
         const key = `${state.menuOpen}|menu`;
         setState({ menuOpen: null });
-        [...ui.studioRecentList.querySelectorAll('[data-focus-key]')].find((item) => item.dataset.focusKey === key)?.focus();
+        [ui.studioRecentList, ui.rows, ui.detailActions].filter(Boolean)
+          .flatMap((holder) => [...holder.querySelectorAll('[data-focus-key]')])
+          .find((item) => item.dataset.focusKey === key)?.focus();
       });
       doc.addEventListener('click', (event) => {
         if (state.menuOpen && !(event.target && event.target.closest && event.target.closest('.kebab'))) closeMenus();

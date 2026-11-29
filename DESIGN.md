@@ -107,9 +107,22 @@ filling the row; card title 16–18px; body 15px; mono meta 12–13px.
   step "Done"). Steps highlight the rail, Discover, Worlds and Create a sandbox. ←/→ step, Escape
   skips. Completion is stored in `localStorage` (`kitty.tour.v1`); Settings › About offers "Show
   the tour again".
-- **Worlds**: stage panel (voxel state cubes on a theme-coloured ground, counts, legend), lime
-  total chip + status chips, table in a rounded frame, sticky detail with declared/measured facts,
-  dark log terminal.
+- **Worlds**: stage panel (voxel state cubes on a theme-coloured ground, counts, legend); count
+  chips that filter the list (lime = active filter) beside "Last read from Kiri <relative time> ·
+  Refresh"; one card per project (pixel name, worst-state badge, short manifest path with the full
+  path as tooltip + copy, New instance, kebab with Edit manifest / Close project…), instance groups
+  (`#n · x/y running`, Start all, kebab with Stop / Remove containers), and one row per service
+  (state dot, name, console · game, pill + Kiri detail, address with copy, resources · health ·
+  last action with relative time). Actions follow state (`desktop/src/worlds-actions.js`): running
+  → Open player, stopped/error → Start, unknown → Refresh; Logs beside it; Restart / Copy address
+  and the danger items Stop… / Remove containers… in the row kebab. Stop, Remove, Restart, Close and
+  the toolbar Stop all / Remove all open a confirmation (`#worlds-confirm`) that names the target and
+  the consequence. While a call runs the row is `aria-busy` and offers only Cancel or a disabled
+  busy label. Row grid collapses by container query (≤820px address under name, ≤620px stacked),
+  so 1024 and 1280 have no horizontal scroll. The sticky detail panel repeats the row's controls,
+  then "Live from Kiri" facts, "Declared in manifest", and the dark log terminal.
+- **Selection**: `::selection` uses its own soft blue (`--selection`, light `#bcd9f5` on
+  `#10233d`; dark `#2f5c8a` on white) so selected text never looks like a lime control.
 - **Create**: three-stage stepper (current = lime, complete = lime border), two-column body
   (form | read-only manifest), actions Cancel / Back / Continue → Create.
 - **Settings**: grouped nav (lime current), form rows with hairlines, About shows the logo lockup.
