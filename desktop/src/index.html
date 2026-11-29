@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="./styles.css" />
     <link rel="stylesheet" href="./styles/motion.css" />
     <link rel="stylesheet" href="./styles/views.css" />
+    <link rel="stylesheet" href="./styles/opus-pages.css" />
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -39,6 +40,34 @@
           <span class="rail-text" data-i18n="nav.library">Library</span>
         </button>
         <span class="rail-spacer" aria-hidden="true"></span>
+        <div class="rail-support" id="rail-support" role="group" aria-labelledby="rail-support-label">
+          <span class="rail-group-label" id="rail-support-label" data-i18n="rail.support">Support</span>
+          <a class="rail-link" id="rail-kofi" href="https://ko-fi.com/enzojuniorvezzaro" target="_blank" rel="noreferrer noopener" aria-label="Buy a coffee on Ko-fi (opens in browser)" title="Ko-fi — buy a coffee">
+            <svg class="rail-pixel" viewBox="0 0 16 16" width="22" height="22" shape-rendering="crispEdges" aria-hidden="true">
+              <rect x="5" y="1" width="1" height="2" fill="#a9d636"/><rect x="8" y="1" width="1" height="2" fill="#a9d636"/><rect x="6" y="3" width="1" height="1" fill="#a9d636"/><rect x="9" y="3" width="1" height="1" fill="#a9d636"/>
+              <rect x="2" y="5" width="10" height="1" fill="currentColor"/><rect x="2" y="6" width="1" height="6" fill="currentColor"/><rect x="11" y="6" width="1" height="6" fill="currentColor"/><rect x="3" y="12" width="8" height="1" fill="currentColor"/>
+              <rect x="3" y="6" width="8" height="2" fill="#8f5a2c"/><rect x="3" y="8" width="8" height="4" fill="#ffffff"/>
+              <rect x="12" y="6" width="2" height="1" fill="currentColor"/><rect x="14" y="7" width="1" height="3" fill="currentColor"/><rect x="12" y="10" width="2" height="1" fill="currentColor"/>
+              <rect x="1" y="13" width="12" height="1" fill="#c7f144"/><rect x="1" y="14" width="12" height="1" fill="currentColor"/>
+            </svg>
+            <span class="rail-text" data-i18n="nav.kofi">Ko-fi</span>
+          </a>
+          <a class="rail-link" id="rail-sponsor" href="https://github.com/sponsors/EnzoVezzaro" target="_blank" rel="noreferrer noopener" aria-label="Sponsor on GitHub (opens in browser)" title="GitHub Sponsors">
+            <svg class="rail-pixel" viewBox="0 0 16 16" width="22" height="22" shape-rendering="crispEdges" aria-hidden="true">
+              <rect x="2" y="3" width="4" height="1" fill="currentColor"/><rect x="10" y="3" width="4" height="1" fill="currentColor"/>
+              <rect x="1" y="4" width="1" height="4" fill="currentColor"/><rect x="14" y="4" width="1" height="4" fill="currentColor"/><rect x="6" y="4" width="1" height="1" fill="currentColor"/><rect x="9" y="4" width="1" height="1" fill="currentColor"/><rect x="7" y="5" width="2" height="1" fill="currentColor"/>
+              <rect x="2" y="4" width="4" height="4" fill="#ea4c89"/><rect x="10" y="4" width="4" height="4" fill="#ea4c89"/><rect x="6" y="5" width="1" height="3" fill="#ea4c89"/><rect x="9" y="5" width="1" height="3" fill="#ea4c89"/><rect x="7" y="6" width="2" height="2" fill="#ea4c89"/>
+              <rect x="3" y="5" width="2" height="1" fill="#ffffff"/>
+              <rect x="2" y="8" width="1" height="1" fill="currentColor"/><rect x="13" y="8" width="1" height="1" fill="currentColor"/><rect x="3" y="8" width="10" height="2" fill="#ea4c89"/>
+              <rect x="3" y="9" width="1" height="1" fill="currentColor"/><rect x="12" y="9" width="1" height="1" fill="currentColor"/>
+              <rect x="4" y="10" width="1" height="1" fill="currentColor"/><rect x="11" y="10" width="1" height="1" fill="currentColor"/><rect x="5" y="10" width="6" height="1" fill="#ea4c89"/>
+              <rect x="5" y="11" width="1" height="1" fill="currentColor"/><rect x="10" y="11" width="1" height="1" fill="currentColor"/><rect x="6" y="11" width="4" height="1" fill="#ea4c89"/>
+              <rect x="6" y="12" width="1" height="1" fill="currentColor"/><rect x="9" y="12" width="1" height="1" fill="currentColor"/><rect x="7" y="12" width="2" height="1" fill="#ea4c89"/>
+              <rect x="7" y="13" width="2" height="1" fill="currentColor"/>
+            </svg>
+            <span class="rail-text" data-i18n="nav.sponsor">Sponsor</span>
+          </a>
+        </div>
         <span class="rail-group-label" id="rail-settings-label" data-i18n="rail.settings">Settings</span>
         <button class="rail-button settings-button" type="button" data-route="settings" aria-label="Settings">
           <span class="icon icon-gear" aria-hidden="true"></span>
@@ -265,6 +294,7 @@
     <script src="./i18n/es.js"></script>
     <script src="./i18n.js"></script>
     <script src="./pixel-art.js"></script>
+    <script src="./hardware-art.js"></script>
     <script src="./studio-status.js"></script>
     <script src="./ui-core.js"></script>
     <script src="./sandbox-model.js"></script>

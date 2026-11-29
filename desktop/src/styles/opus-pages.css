@@ -1,0 +1,163 @@
+/* Item 191 — full-page review against kitti_screen 1–3 (inspiration, not spec).
+   Layout and feel only: every control, route and state stays as it was.
+   Loaded last so each rule reads as a deliberate override of the base sheets. */
+
+/* ---------- Rail ----------
+   The transparent logo file carries ~21% empty canvas above and ~25% below
+   the artwork. Pull the group labels up under the mark, as in the references,
+   without resizing or recropping the logo asset itself. */
+.rail-brand { padding: 0; }
+.rail-mark { margin: -26px auto -34px; }
+
+/* ---------- Library cards ----------
+   The global `.card-actions` (Worlds card head) set grid-column: 2 and leaked
+   into Library cards, splitting each into a thumb column and a button column.
+   Reset it here and give library cards the reference's stacked rhythm:
+   full-width cover, title, meta, then an action row pinned to the bottom. */
+.library-grid { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+.library-grid article {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-bottom: 14px;
+  transition: border-color var(--motion-feedback) var(--ease-ui), box-shadow var(--motion-feedback) var(--ease-ui), transform var(--motion-feedback) var(--ease-ui);
+}
+.library-grid article:hover, .library-grid article:focus-within { border-color: var(--line-strong); box-shadow: var(--shadow); transform: translateY(-2px); }
+.library-grid article > h2 { margin-top: 10px; }
+.library-grid article > h2:first-child { margin-top: 16px; }
+.library-grid .card-actions {
+  grid-column: auto;
+  grid-row: auto;
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 12px;
+}
+.library-grid article > p { margin-bottom: 4px; overflow-wrap: anywhere; }
+
+/* ---------- Empty states ----------
+   References show friendly, centred empty states with the mascot rather than
+   a dashed mono line. Same text, same element, same place in the flow. */
+[data-empty] {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 28px 24px 30px;
+  border: 1.5px dashed var(--lime-line);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+  color: var(--muted);
+  font: 500 15px/1.5 var(--ui);
+  text-align: center;
+}
+[data-empty]::before {
+  content: '';
+  width: 168px;
+  height: 100px;
+  background: url('../../assets/brand/logo/kitty-cat.png') center / contain no-repeat;
+}
+.catalog-grid > [data-empty] { grid-column: 1 / -1; padding: 28px 24px 30px; color: var(--muted); font: 500 15px/1.5 var(--ui); }
+.library-grid section[data-empty] { justify-items: center; }
+.library-grid section[data-empty] p { max-width: 52ch; }
+
+/* ---------- Create: source picker ----------
+   Four sources in a 2×2 grid (no orphan tile), each with a voxel glyph and a
+   check on the selected one, like the reference template picker. */
+.source-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.source-option {
+  position: relative;
+  grid-template-columns: 44px minmax(0, 1fr);
+  column-gap: 12px;
+  row-gap: 2px;
+  align-content: center;
+  min-height: 84px;
+  padding: 14px 36px 14px 14px;
+  border-radius: var(--radius);
+  transition: border-color var(--motion-feedback) var(--ease-ui), box-shadow var(--motion-feedback) var(--ease-ui);
+}
+.source-option > * { grid-column: 2; }
+.source-option::before {
+  content: '';
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  align-self: center;
+  width: 44px;
+  height: 44px;
+  background: center / contain no-repeat;
+  image-rendering: pixelated;
+}
+.source-option[data-source='template']::before { background-image: url('../../assets/brand/pixel/grass-block.svg'); }
+.source-option[data-source='library']::before { background-image: url('../../assets/brand/pixel/bookshelf.svg'); }
+.source-option[data-source='local']::before { background-image: url('../../assets/brand/pixel/gamepad.svg'); }
+.source-option[data-source='url']::before { background-image: url('../../assets/brand/pixel/crate.svg'); }
+.source-option[aria-pressed='true'] { box-shadow: 0 0 0 3px var(--lime-soft); }
+.source-option[aria-pressed='true']::after {
+  content: '✓';
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--ok);
+  color: var(--surface);
+  font: 700 13px/1 var(--ui);
+}
+
+/* ---------- Worlds: live voxel stage ----------
+   The ground plane is lit by Lambert shading, which renders the lime-soft
+   token as a muddy olive. Lift it back to the reference's bright, friendly
+   grade in light themes only; data and colours-by-state are untouched. */
+:root { --stage-lift: 1.38; }
+:root[data-theme='dark'] { --stage-lift: 1; }
+@media (prefers-color-scheme: dark) { :root[data-theme='system'] { --stage-lift: 1; } }
+.stage-canvas canvas { filter: brightness(var(--stage-lift)) saturate(1.06); }
+
+/* ---------- Registry detail ----------
+   Lift the detail card like every other white card. */
+.registry-detail { box-shadow: var(--shadow); }
+
+/* ---------- Manifest editor aside ----------
+   Reference shows a friendly validation card beside the editor. */
+.manifest-split > :last-child { position: sticky; top: 12px; }
+
+@media (max-width: 1080px) {
+  .source-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .source-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- Settings rows ----------
+   Give the control column more room so detected paths (Kiri, Python, data
+   folder) are readable, as in the reference's label-left / control-right
+   rows. */
+.settings-row { grid-template-columns: minmax(150px, 200px) minmax(0, 1fr); }
+@media (max-width: 860px) { .settings-row { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Rail: support links (Ko-fi, GitHub Sponsors) ----------
+   Real anchors, same height/alignment as rail buttons; the main process opens
+   only these two exact URLs in the system browser (sponsor-links.cjs). */
+.rail-support { display: flex; flex-direction: column; gap: 3px; }
+.rail-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 10px 8px 12px;
+  border-radius: var(--radius);
+  color: var(--ink);
+  font: 600 15px/1.2 var(--ui);
+  text-decoration: none;
+  transition: background-color var(--motion-feedback) var(--ease-ui);
+}
+.rail-link:hover { background: var(--raised); }
+.rail-link:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.rail-pixel { flex: none; width: 22px; height: 22px; image-rendering: pixelated; }
+@media (max-width: 700px) {
+  .rail-support { flex-direction: row; flex: 2; }
+  .rail-link { flex: 1; flex-direction: column; gap: 4px; width: auto; min-height: 52px; padding: 6px 10px; font-size: 12px; }
+}

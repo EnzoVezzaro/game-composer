@@ -46,6 +46,7 @@ REGISTRY_OPERATIONS = (
     "library.addConsole", "library.addController", "library.updateItem",
     "library.addFromUrl", "library.addUpload", "library.findByUrl", "library.findBySha256",
     "library.inspectUrl", "sandbox.composeFromUrls", "sandbox.createFromUrls",
+    "library.cover",
 )
 
 # ROM extension -> registry platform. Used only to pre-select a console in the
@@ -168,6 +169,8 @@ def _dispatch(operation, p):
         return preview(registry, p["kind"], p["id"])
     if operation == "library.list":
         return library.load()
+    if operation == "library.cover":
+        return library.cover_data(p["id"])
     if operation == "library.add":
         return library.add_from_registry(registry, p["kind"], p["id"], favorite=p.get("favorite", True))
     if operation == "library.addFromUrl":

@@ -282,7 +282,31 @@
   }
   const art = root.GCPixelArt || null;
   const KIND_FOR_ROUTE = { consoles: 'console', games: 'game', controllers: 'controller' };
-  const coverFor = (entry, routeKind) => (art ? art.dataUri(art.coverSvg(String(entry?.id || entry?.title || entry?.name || ''), KIND_FOR_ROUTE[routeKind] || entry?.kind || 'template')) : '');
+  const hardware = root.GCHardwareArt || null;
+  // Library/Discover cover band, in order: a game's own stored cover (loaded
+  // into state.covers by renderLibrary), the hardware catalog drawing for
+  // consoles and controllers, then the generated pixel scene.
+  const coverFor = (entry, routeKind) => {
+    const kind = KIND_FOR_ROUTE[routeKind] || entry?.kind || 'template';
+    if (kind === 'game' && state.covers?.[entry?.id]) return state.covers[entry.id];
+    if (art && hardware && kind === 'console') return art.dataUri(hardware.consoleSvg(entry));
+    if (art && hardware && kind === 'controller') return art.dataUri(hardware.controllerSvg(entry));
+    return art ? art.dataUri(art.coverSvg(String(entry?.id || entry?.title || entry?.name || ''), kind)) : '';
+  };
+  // Stored covers arrive as data URIs from the Python API (library.cover),
+  // which only reads files the library itself stored and hash-checked.
+  async function loadGameCovers(games) {
+    const wanted = (games || []).filter((game) => game?.coverPath && game?.id);
+    const covers = { ...(state.covers || {}) };
+    await Promise.all(wanted.map(async (game) => {
+      try {
+        const out = await request('library.cover', { id: game.id });
+        if (out?.dataUri) covers[game.id] = out.dataUri; else delete covers[game.id];
+      } catch { delete covers[game.id]; }
+    }));
+    for (const id of Object.keys(covers)) if (!wanted.some((game) => game.id === id)) delete covers[id];
+    state.covers = covers;
+  }
 
   async function renderDiscover(kind) {
     const epoch = state.epoch;
@@ -379,6 +403,7 @@
     try {
       state.library = await request('library.list');
     } catch (error) { showError(error, () => navigate(kind)); return; }
+    if (kind === 'games') await loadGameCovers(state.library?.games);
     const tabs = node('nav', { className: 'library-tabs', 'aria-label': t('nav.library') });
     for (const route of ['consoles', 'games', 'controllers']) {
       const item = node('button', { type: 'button', dataset: { route }, text: t(`nav.${route}`), onClick: () => navigate(route) });
@@ -483,7 +508,7 @@
     ];
     for (const [type, title, detail] of options) {
       sources.append(node('button', {
-        type: 'button', className: 'source-option', 'aria-pressed': String(w.source.type === type),
+        type: 'button', className: 'source-option', dataset: { source: type }, 'aria-pressed': String(w.source.type === type),
         onClick: () => {
           if (type === 'template') navigate(`registry/detail/${encodeURIComponent(state.catalog[0]?.id || '')}`);
           else {

@@ -7,6 +7,8 @@ const { app, BrowserWindow } = require('electron');
 
 const [outDir, stepsFile] = process.argv.slice(-2);
 const steps = require(path.resolve(stepsFile));
+// Optional isolated profile so a verification run never touches real settings.
+if (process.env.GC_QA_USER_DATA) app.setPath('userData', path.resolve(process.env.GC_QA_USER_DATA));
 require('./qa-launch.cjs');
 
 app.on('browser-window-created', (_event, win) => {
