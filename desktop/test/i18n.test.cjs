@@ -51,3 +51,22 @@ test('Spanish is a complete translation (no English leftovers in structure)', ()
     assert.ok(es[key].length > 0, `es.${key} empty`);
   }
 });
+
+// QA sweep 2026-11-29: in Spanish, Worlds and Studio home still showed English
+// counts, notices and status words because renderer.js used plain literals.
+test('every literal tr(...) key in renderer.js exists in both tables and is translated', () => {
+  const text = fs.readFileSync(path.join(SRC, 'renderer.js'), 'utf8');
+  const used = new Set();
+  const re = /\b(?:tr|opNotice)\(\s*'([a-zA-Z0-9._-]+)'/g;
+  let m; while ((m = re.exec(text))) used.add(m[1]);
+  for (const key of ['crumb.noProject', 'home.projectsOpen', 'worlds.projectClosed', 'worlds.opFinished', 'worlds.projectsInstances', 'worlds.logsNoContainer']) {
+    assert.ok(used.has(key), `renderer uses ${key}`);
+    assert.notEqual(es[key], en[key], `${key} is translated`);
+  }
+  const missing = [...used].filter((key) => !(key in en) || !(key in es));
+  assert.deepEqual(missing, [], `missing keys: ${missing.join(', ')}`);
+  // Restart reports "Restart finished", not its second half ("Up finished").
+  assert.match(text, /opNotice\('worlds\.opFinished', 'restart'/);
+  // After Remove containers the old log tail is hidden with the container.
+  assert.match(text, /const hasLogs = Boolean\(row\.logs\) && Boolean\(row\.container\);/);
+});
