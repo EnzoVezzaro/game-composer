@@ -37,13 +37,14 @@ test('cream ground, white cards and one lime action colour are tokens, not local
     assert.match(dark, new RegExp(`${name}:\\s*${value}`), `dark ${name}`);
   }
   assert.match(tokens, /--radius-l:\s*20px/);
-  assert.match(tokens, /--rail-width:\s*196px/);
+  assert.match(tokens, /--rail-width:\s*212px/);
 });
 
 test('the rail keeps every destination and adds the owner SETTINGS group label', () => {
   for (const id of ['nav-project', 'nav-sandboxes']) assert.match(html, new RegExp(`id="${id}"`));
   for (const route of ['registry', 'consoles', 'settings']) assert.match(html, new RegExp(`data-route="${route}"`));
   assert.match(html, /id="rail-settings-label" data-i18n="rail.settings"/);
+  assert.match(html, /class="rail-mark" src="\.\.\/assets\/brand\/kitty-logo-transparent\.png" alt="Kitty" width="184" height="184"/);
   const en = read(SRC, 'i18n', 'en.js');
   const es = read(SRC, 'i18n', 'es.js');
   assert.match(en, /'rail.settings':"Settings"/);

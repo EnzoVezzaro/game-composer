@@ -82,7 +82,7 @@ pixel faces stay — the reference screens guide layout, cards and colour, not t
 
 ## Layout and components
 
-- **Shell**: 196px rail (184px ≤1180px; bottom bar ≤700px) + 56px top bar + scrolling workspace,
+- **Shell**: 212px rail (196px ≤1180px; bottom bar ≤700px) + 56px top bar + scrolling workspace,
   content max 1180px.
 - **Rail**: logo cat on top; small caps groups STUDIO (Studio, Worlds + live count badge), FIND
   (Discover, Library) and SETTINGS (pinned at the bottom). Active item = lime pill with navy text;
