@@ -1,0 +1,65 @@
+name: Bug report
+description: Something in Kitty, the CLI or the SDK does not work as documented.
+title: "bug: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Please do not attach or link commercial ROMs, BIOS files or firmware; use the homebrew examples or a synthetic file.
+        Security problem? Use the private report link instead of this form.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Desktop app
+        - Player
+        - CLI (gamecompose)
+        - Python core / manifest validation
+        - SDK (@kitty-game-composer/sdk)
+        - Registry / catalog
+        - Docs
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what you saw instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. gamecompose --file examples/snes/gamecomposer.yml up
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or error output
+      description: Output of `gamecompose logs <service>`, the CLI error, or the desktop app message. Remove any personal paths you do not want to share.
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: Kitty version or commit
+      placeholder: v0.2.0 or a commit SHA
+    validations:
+      required: true
+  - type: input
+    id: host
+    attributes:
+      label: Host OS and Kiri version
+      placeholder: "Ubuntu 24.04, kiri x.y.z  /  macOS 15 (dev host), kiri x.y.z"
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: Screenshots, the manifest (trimmed), controller model, browser.

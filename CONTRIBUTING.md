@@ -1,0 +1,60 @@
+# Contributing to Kitty
+
+Thanks for helping. This page covers setup, the tests to run before a pull request, and the house rules.
+
+## Ground rules
+
+- **Homebrew and open-licensed content only.** Do not add, link, mirror or describe how to obtain commercial ROMs, BIOS files, proprietary keys or console firmware. That includes test fixtures, screenshots and issue comments. Pull requests that do will be closed. New consoles must use a BIOS-free core.
+- Every remote asset is pinned by HTTPS URL and SHA-256. A game is only re-hosted when its licence clearly allows redistribution; otherwise link the upstream release by URL and digest.
+- Linux is the target host and macOS the development host. Windows and SteamOS hosts are out of scope for now, so please open an issue before starting work there.
+- Be kind. This project follows the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## Setup
+
+You need Python 3.10+, Node.js 18+ (CI uses 22) and, to actually launch games, the Kiri CLI on `PATH` as `kiri`. The unit tests do not need Kiri.
+
+```sh
+git clone https://github.com/EnzoVezzaro/game-composer.git
+cd game-composer
+
+python3 -m venv .venv
+.venv/bin/python -m pip install -e . pytest
+
+npm --prefix sdk ci && npm --prefix sdk run build
+npm --prefix desktop ci
+npm --prefix desktop start      # optional: run the app
+```
+
+## Tests
+
+Run the suite for every area you touched. CI runs all three on `ubuntu-latest` ([.github/workflows/tests.yml](.github/workflows/tests.yml)).
+
+| Area | Command |
+| --- | --- |
+| Python core and CLI | `.venv/bin/python -m pytest -q tests --ignore=tests/url-source/test_url_source.py --ignore=tests/url-swarm` |
+| SDK | `npm --prefix sdk test` (build, typecheck, node:test) |
+| Desktop app | `npm --prefix desktop run check && npm --prefix desktop test` |
+| Whitespace | `git diff --check` |
+
+`tests/url-source/` and `tests/url-swarm/` are standalone scripts that exit at import time, which is why pytest skips them.
+
+UI changes: attach before/after screenshots at desktop width, and check both light and dark themes. Colour contrast is measured, not eyeballed; see [docs/CONTRAST-AUDIT.md](docs/CONTRAST-AUDIT.md).
+
+Runtime changes: say whether you ran a real `gamecompose up` on Kiri, on which host, and what you observed. If you did not, say so. "Not run" is a fine answer; a guess is not.
+
+## Branches and commits
+
+- Branch from `main`. Name the branch after the change, for example `fix/player-resize` or `feat/registry-gb`.
+- Commits use [Conventional Commits](https://www.conventionalcommits.org/) with a scope when it helps:
+  `feat(player): ...`, `fix(landing): ...`, `docs(readme): ...`, `chore(sdk): ...`, `test(registry): ...`.
+  Types in use: `feat`, `fix`, `refactor`, `docs`, `test`, `chore`, `perf`, `ci`.
+- Keep pull requests focused. Fill in the [pull request template](.github/PULL_REQUEST_TEMPLATE.md), including which tests you ran.
+- Do not commit secrets, `.env` files, local data folders or `node_modules`.
+
+## Adding a console, game or controller
+
+The staging catalog lives in [registry-staging/](registry-staging). Edit `catalog-spec.json`, run `generate.py`, and include the licence notice for each game under `registry-staging/licenses/`. A new entry needs a real Kiri session as evidence before it can move to the public registry. The format and the evidence bar are described in [docs/REGISTRY.md](docs/REGISTRY.md) and [docs/REGISTRY-EXPANSION.md](docs/REGISTRY-EXPANSION.md).
+
+## Security issues
+
+Do not open a public issue for a vulnerability. Follow [SECURITY.md](SECURITY.md).

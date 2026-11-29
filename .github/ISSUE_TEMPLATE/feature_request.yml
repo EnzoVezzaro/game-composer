@@ -1,0 +1,32 @@
+name: Feature request
+description: Suggest an improvement, a new console core, or a homebrew game for the catalog.
+title: "feat: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: Describe the situation, not only the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: What you would like Kitty to do. Mockups or a sample manifest help.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you considered
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Content rules
+      options:
+        - label: This does not need commercial ROMs, BIOS files or firmware. Any game or core I mention is open-licensed or homebrew.
+          required: true
+        - label: It targets Linux hosts (or macOS as a dev host). Windows and SteamOS hosts are out of scope for now.
+          required: false

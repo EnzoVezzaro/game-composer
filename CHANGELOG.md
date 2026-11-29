@@ -1,0 +1,57 @@
+# Changelog
+
+All notable changes to Kitty are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+### Added
+
+- Open-source project files: rewritten README, CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, this changelog, issue and pull request templates, FUNDING, and a CI workflow for the Python, SDK and desktop test suites.
+
+## [0.2.0] - 2026-11-29
+
+First tagged release of Kitty, the game composer: a desktop app that sets up a retro game from one `gamecomposer.yml` manifest and runs it in a Linux sandbox through the local Kiri runtime. The SDK is published on npm as [`@kitty-game-composer/sdk`](https://www.npmjs.com/package/@kitty-game-composer/sdk) 0.2.0.
+
+### Added
+
+**Desktop app redesign**
+
+- Pixel/voxel studio look across every view: Studio home with a Three.js voxel island, Worlds, Discover, Library, a three-stage Create flow, the manifest editor and Settings. Light and dark themes, with a choice of accents (lime, mint, blue, amber).
+- The Kitty brand comes from one source logo (`desktop/assets/brand/kitty_logo.png`). App icons, the tray icon and in-app marks are generated from it.
+- Colour contrast is measured in the real app: 0 axe colour-contrast violations in 4 themes × 4 accents. See `docs/CONTRAST-AUDIT.md`.
+- Onboarding tour and EN/ES copy.
+
+**Library and worlds**
+
+- Add, edit and remove consoles, games (any file from your computer, hashed locally and never uploaded) and controllers in the Library, then pick them in Create to build a world.
+- Worlds: one card per project, actions that follow each sandbox's state, confirmation before destructive actions, and live state read from Kiri.
+- Settings shows the values Kitty actually uses (detected or yours), with Re-detect. "Controllers & input" sets a default controller per platform and has a live input test.
+
+**Player**
+
+- One shared player for every platform. The game fills the window, and the window is sized to an integer multiple of the console's native resolution.
+- A hideable overlay with pause/reset, save slots, volume, fullscreen, screenshot, speed, the keymap, an on-screen pad and gamepad status.
+- Phone controller: scan a QR code on the same local network.
+
+**Catalog**
+
+- Local SQLite catalog, URL sources and an N64 example (Tortimer, MIT homebrew).
+- Registry expansion staged in `registry-staging/`: 13 consoles (EmulatorJS cores for NES, SNES, Game Boy, Game Boy Color, GBA, Atari 2600, Master System, Neo Geo Pocket, WonderSwan and Virtual Boy), 40 open-licensed homebrew games and 11 controllers. Each one passed a real Kiri session, and every game is pinned by URL and SHA-256. They are not on the public registry yet. See `docs/REGISTRY-EXPANSION.md`.
+
+**Landing page**
+
+- `landing/` has real screenshots of the current app.
+
+### Known limits
+
+- Linux is the target host. macOS works as a development host with Kiri in its VM. Windows and SteamOS hosts are out of scope.
+- Player links bind to 127.0.0.1. Kitty does not stream games over the internet.
+- Kitty ships homebrew under open licences only. No commercial ROMs, BIOS files or firmware are included or linked.
+- There is no installer yet. To run from source, follow the README.
+
+### Checks on this tag
+
+Desktop tests 382/382, `npm run check` clean, SDK tests 18/18, Python tests 262 passed + 11 subtests, `git diff --check` clean.
+
+[Unreleased]: https://github.com/EnzoVezzaro/game-composer/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/EnzoVezzaro/game-composer/releases/tag/v0.2.0
