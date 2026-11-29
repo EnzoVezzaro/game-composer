@@ -1,0 +1,205 @@
+{
+  "startedAt": "2026-11-29T03:07:13.241Z",
+  "environment": {
+    "repo": "/Users/mac/orca/workspaces/game-composer/gc-n64-url",
+    "dataDir": "/Users/mac/orca/workspaces/game-composer/gc-n64-url/tests/e2e-n64-real/.data",
+    "python": "/private/var/folders/lt/lfbc4_451gg2pb0vvbz8lc4m0000gn/T/opencode/gc-n64-venv/bin/python",
+    "name": "sm64-wizard-e2e"
+  },
+  "steps": [
+    {
+      "at": "2026-11-29T03:07:15.629Z",
+      "name": "electron",
+      "detail": "window opened"
+    },
+    {
+      "at": "2026-11-29T03:07:16.159Z",
+      "name": "wizard",
+      "detail": "URL source selected and N64 preset filled"
+    },
+    {
+      "at": "2026-11-29T03:07:22.607Z",
+      "name": "wizard",
+      "detail": "stage 1 reached with composed manifest"
+    },
+    {
+      "at": "2026-11-29T03:07:22.860Z",
+      "name": "wizard",
+      "detail": "Create pressed; waiting for project and Kiri start"
+    },
+    {
+      "at": "2026-11-29T03:07:40.886Z",
+      "name": "create",
+      "detail": "undefined written, source={\"kind\":\"urls\",\"consoleId\":\"gopher64-n64\",\"controllerId\":\"n64-pad\",\"gameId\":\"url-17ce077343c6\",\"emulatorId\":\"url-738390197d83\"}"
+    },
+    {
+      "at": "2026-11-29T03:07:41.424Z",
+      "name": "kiri",
+      "detail": "published player URL http://127.0.0.1:58212/"
+    },
+    {
+      "at": "2026-11-29T03:07:51.156Z",
+      "name": "video",
+      "detail": "rendered frame: 23313 bytes, player <img> width=640"
+    },
+    {
+      "at": "2026-11-29T03:07:55.115Z",
+      "name": "input",
+      "detail": "input acknowledged=true, frame changed=true"
+    },
+    {
+      "at": "2026-11-29T03:07:55.251Z",
+      "name": "catalog",
+      "detail": "URL entries read back from SQLite"
+    }
+  ],
+  "errors": [],
+  "wizardFields": [
+    {
+      "label": "Emulator URL",
+      "value": "https://github.com/gopher64/gopher64/releases/download/v1.2.4/gopher64-linux-aarch64"
+    },
+    {
+      "label": "Game URL",
+      "value": "https://github.com/jb1361/Super-Mario-64-AI/raw/development/Super%20Mario%2064%20(USA).z64"
+    },
+    {
+      "label": "Emulator SHA-256 (optional pin)",
+      "value": "738390197d834093246d1055b578399c7935a873b855edf5a4a442c57012144b"
+    },
+    {
+      "label": "Game SHA-256 (optional pin)",
+      "value": "17ce077343c6133f8c9f2d6d6d9a4ab62c8cd2aa57c40aea1f490b4c8bb21d91"
+    },
+    {
+      "label": "Sandbox name",
+      "value": ""
+    }
+  ],
+  "project": {
+    "name": "sm64-wizard-e2e",
+    "description": "",
+    "slug": "sm64-wizard-e2e",
+    "createdAt": 1795921660,
+    "source": {
+      "kind": "urls",
+      "consoleId": "gopher64-n64",
+      "controllerId": "n64-pad",
+      "gameId": "url-17ce077343c6",
+      "emulatorId": "url-738390197d83"
+    },
+    "registry": "https://raw.githubusercontent.com/EnzoVezzaro/game-composer-registry/fddd40bd15b9646b41bc1b55983f3a19ee3ee0c7/index.json",
+    "manifestSha256": "2f6b7c6c7ea76187c6355ec7f743fee5fc7ef4cfdb2fe850953ff13d01a12f59",
+    "lastAction": "created"
+  },
+  "manifestSha256": "2f6b7c6c7ea76187c6355ec7f743fee5fc7ef4cfdb2fe850953ff13d01a12f59",
+  "status": {
+    "stdout": "n64: running http://127.0.0.1:58212/\n",
+    "stderr": "",
+    "code": 0
+  },
+  "playerUrl": "http://127.0.0.1:58212/",
+  "playerImage": {
+    "complete": true,
+    "naturalWidth": 640,
+    "src": "http://127.0.0.1:58212/frame.jpg?t=1795921671050"
+  },
+  "before": {
+    "status": 200,
+    "frameStatus": 200,
+    "frameSha256": "cf09689fa6239d18b5785609b09ec327a12c0e3a9abc3266c6ef471ef56c32a7",
+    "frameBytes": 23313,
+    "player": {
+      "pid": 6,
+      "window": "2097167",
+      "frames": 31,
+      "launchedAt": 1795921661,
+      "error": null
+    }
+  },
+  "after": {
+    "status": 200,
+    "frameStatus": 200,
+    "frameSha256": "670788cf6f41f2b15d6935fd846aecc97d3c12fbbc14cd868082de021eeb475f",
+    "frameBytes": 29438,
+    "player": {
+      "pid": 6,
+      "window": "2097167",
+      "frames": 44,
+      "launchedAt": 1795921661,
+      "error": null
+    }
+  },
+  "input": {
+    "buttonA": true,
+    "startResponses": [
+      {
+        "ok": true,
+        "key": "start",
+        "x11": "Return",
+        "window": "2097167"
+      },
+      {
+        "ok": true,
+        "key": "start",
+        "x11": "Return",
+        "window": "2097167"
+      },
+      {
+        "ok": true,
+        "key": "start",
+        "x11": "Return",
+        "window": "2097167"
+      }
+    ],
+    "framesChanged": true
+  },
+  "catalog": {
+    "consoles": [
+      {
+        "addedAt": 1795921658,
+        "consoleId": "gopher64-n64",
+        "coverPath": null,
+        "favorite": true,
+        "fileName": "url-xyxfep07",
+        "id": "url-738390197d83",
+        "lastPlayedAt": null,
+        "license": "GPL-3.0",
+        "name": "gopher64",
+        "notes": "",
+        "platform": "n64",
+        "provenance": "url",
+        "role": "emulator",
+        "sha256": "738390197d834093246d1055b578399c7935a873b855edf5a4a442c57012144b",
+        "size": 55385392,
+        "source": "url",
+        "storedPath": "/Users/mac/orca/workspaces/game-composer/gc-n64-url/tests/e2e-n64-real/.data/library/files/73/738390197d834093246d1055b578399c7935a873b855edf5a4a442c57012144b/url-xyxfep07",
+        "url": "https://github.com/gopher64/gopher64/releases/download/v1.2.4/gopher64-linux-aarch64"
+      }
+    ],
+    "games": [
+      {
+        "addedAt": 1795921659,
+        "consoleId": "gopher64-n64",
+        "coverPath": null,
+        "favorite": true,
+        "fileName": "url-4me_dj5a",
+        "id": "url-17ce077343c6",
+        "lastPlayedAt": null,
+        "license": null,
+        "name": "Super Mario 64 (USA)",
+        "notes": "",
+        "platform": "n64",
+        "provenance": "url",
+        "sha256": "17ce077343c6133f8c9f2d6d6d9a4ab62c8cd2aa57c40aea1f490b4c8bb21d91",
+        "size": 8388608,
+        "source": "url",
+        "storedPath": "/Users/mac/orca/workspaces/game-composer/gc-n64-url/tests/e2e-n64-real/.data/library/files/17/17ce077343c6133f8c9f2d6d6d9a4ab62c8cd2aa57c40aea1f490b4c8bb21d91/url-4me_dj5a",
+        "url": "https://github.com/jb1361/Super-Mario-64-AI/raw/development/Super%20Mario%2064%20(USA).z64"
+      }
+    ],
+    "controllers": []
+  },
+  "outcome": "PASS",
+  "finishedAt": "2026-11-29T03:07:55.550Z"
+}

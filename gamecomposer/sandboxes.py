@@ -176,6 +176,47 @@ class Sandboxes:
         source = {"kind": "parts", "consoleId": console_id, "gameId": game_id, "controllerId": controller_id}
         return self._materialise(name, description, text, files, [], rom, source, start)
 
+    def create_from_url_assets(self, name: str, description: str, *, emulator: dict, game: dict,
+                               console_id: str, controller_id: str, library: Library,
+                               mapping: dict | None = None, overrides: dict | None = None,
+                               manifest_text: str | None = None, start: bool = False) -> dict:
+        """Create a sandbox from two catalogued URL assets (emulator + game).
+
+        Both assets already live in the local content-addressed store, so the
+        manifest uses verified local paths: no download happens at launch.
+        """
+        check = self.check_name(name)
+        if not check["ok"]:
+            raise SandboxError(check["error"])
+        parts = library.resolve_parts(console_id, controller_id, mapping)
+        descriptor = {"id": game["id"], "title": game.get("name") or game.get("title") or "game",
+                      "platform": game["platform"], "fileName": game["fileName"], "sha256": game["sha256"]}
+        composed = compose(self.registry, name=check["slug"], game=descriptor, **parts)
+        document = deep_merge(composed["document"], overrides or {})
+        if manifest_text:
+            edited = validate_text(manifest_text)
+            if not edited["ok"]:
+                raise SandboxError("manifest is not valid: " + "; ".join(
+                    f"{e['path']}: {e['message']}" for e in edited["errors"]))
+            document = edited["document"]
+        service = document["services"][composed["service"]]
+        emulator_file = emulator["fileName"]
+        service["emulator"]["source"] = {"path": f"./assets/{emulator_file}", "sha256": emulator["sha256"]}
+        # The wizard's preview uses URL sources; the created project uses the
+        # verified local copies so launch never depends on the network.
+        service["game"]["source"] = {"path": f"./assets/{game['fileName']}", "sha256": game["sha256"]}
+        text = _dump_yaml(document)
+        checked = validate_text(text)
+        if not checked["ok"]:
+            raise SandboxError("manifest is not valid: " + "; ".join(
+                f"{e['path']}: {e['message']}" for e in checked["errors"]))
+        files = [(item, item["target"]) for item in composed["files"]]
+        rom = [(Path(emulator["storedPath"]), f"assets/{emulator_file}"),
+               (game_source(game, self.registry), f"assets/{game['fileName']}")]
+        source = {"kind": "urls", "consoleId": console_id, "controllerId": controller_id,
+                  "gameId": game["id"], "emulatorId": emulator["id"]}
+        return self._materialise(name, description, text, files, [], rom, source, start)
+
     def _game(self, game_id: str, library: Library) -> dict:
         try:
             item = library.game(game_id)

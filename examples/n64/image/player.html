@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gopher64 player</title>
+  <style>
+    body { background:#0b0d12; color:#e7ecf3; font:14px system-ui,sans-serif; margin:0; padding:16px; }
+    img { width:100%; max-width:640px; image-rendering:pixelated; border:1px solid #2b3340; background:#000; }
+    .pad { display:flex; flex-wrap:wrap; gap:6px; max-width:640px; margin-top:12px; }
+    button { background:#1e2735; color:inherit; border:1px solid #38455a; border-radius:6px; padding:8px 12px; cursor:pointer; }
+    button:active { background:#3b587f; }
+    #status { color:#9fb0c4; margin-top:10px; }
+  </style>
+</head>
+<body>
+  <h1>N64 — gopher64</h1>
+  <img id="frame" src="/frame.jpg" alt="Live emulator frame">
+  <div class="pad" id="pad"></div>
+  <p id="status">starting…</p>
+  <script>
+    const frame = document.getElementById('frame');
+    const status = document.getElementById('status');
+    const pad = document.getElementById('pad');
+    const keys = ['A','B','Z','L','R','START','UP','DOWN','LEFT','RIGHT'];
+    for (const key of keys) {
+      const button = document.createElement('button');
+      button.textContent = key;
+      button.addEventListener('click', () => send(key));
+      pad.append(button);
+    }
+    function send(key) {
+      fetch('/input', {method:'POST', headers:{'Content-Type':'application/json'},
+                       body: JSON.stringify({key: key.toLowerCase()})})
+        .then(r => r.json()).then(r => { status.textContent = JSON.stringify(r); })
+        .catch(e => { status.textContent = String(e); });
+    }
+    document.addEventListener('keydown', event => {
+      const map = {x:'a', z:'b', s:'z', q:'l', w:'r', enter:'start',
+                   arrowup:'up', arrowdown:'down', arrowleft:'left', arrowright:'right'};
+      const key = map[event.key.toLowerCase()];
+      if (key) { event.preventDefault(); send(key); }
+    });
+    setInterval(() => { frame.src = '/frame.jpg?t=' + Date.now(); }, 250);
+    setInterval(() => { fetch('/status').then(r => r.json()).then(s => {
+      status.textContent = `frames=${s.frames} window=${s.window || 'none'} pid=${s.pid || 'none'}`;
+    }).catch(() => {}); }, 1000);
+  </script>
+</body>
+</html>
