@@ -17,7 +17,8 @@ from gamecomposer import api
 from gamecomposer.catalog_db import CatalogDB
 from gamecomposer.library import Library
 from gamecomposer.local_catalog import (
-    N64_CONSOLE_ID, N64_CONTROLLER_ID, SM64_SHA256, SM64_SIZE, SM64_URL,
+    N64_CONSOLE_ID, N64_CONTROLLER_ID, N64_EXAMPLE_LICENSE, N64_EXAMPLE_SHA256, N64_EXAMPLE_SIZE,
+    N64_EXAMPLE_URL, game_entry,
     console_entry, controller_entry, emulator_asset,
 )
 
@@ -26,10 +27,10 @@ from test_registry import BASE  # noqa: F401  (shared fake-net constant)
 
 @pytest.fixture
 def assets():
-    rom = b"\x00" * 1024 + b"sm64-header"
+    rom = b"\x00" * 1024 + b"n64-homebrew-header"
     binary = b"#!/bin/sh\n" + b"gopher64" * 200
     return {
-        SM64_URL: rom,
+        N64_EXAMPLE_URL: rom,
         emulator_asset()["url"]: binary,
     }
 
@@ -50,14 +51,17 @@ def sha(data: bytes) -> str:
 
 @pytest.fixture
 def pins(assets):
-    return {"game": sha(assets[SM64_URL]), "gameSize": len(assets[SM64_URL]),
+    return {"game": sha(assets[N64_EXAMPLE_URL]), "gameSize": len(assets[N64_EXAMPLE_URL]),
             "emulator": sha(assets[emulator_asset()["url"]])}
 
 
 def test_pinned_urls_are_the_owner_case():
     assert "gopher64/releases/download/v1.2.4" in emulator_asset()["url"]
-    assert SM64_URL.endswith("Super%20Mario%2064%20(USA).z64")
-    assert len(SM64_SHA256) == 64 and SM64_SIZE == 8388608
+    assert N64_EXAMPLE_URL == "https://github.com/celerizer/Tortimer/releases/download/r1/Tortimer.z64"
+    assert N64_EXAMPLE_SHA256 == "fee3ad2e7e3bed2e60f2722c5cb828e8831a800a8a09013dff548f17651ae241"
+    assert N64_EXAMPLE_SIZE == 229376 and N64_EXAMPLE_LICENSE == "MIT"
+    entry = game_entry()
+    assert entry["license"] == "MIT" and entry["rom"]["url"] == N64_EXAMPLE_URL
     assert len(emulator_asset()["sha256"]) == 64
 
 
@@ -136,21 +140,21 @@ def test_read_through_adds_json_only_entries_and_db_is_authoritative(tmp_path):
 
 def test_add_list_find_and_dedupe_by_sha256(tmp_path, fetcher, assets, pins):
     library = Library(tmp_path / "data", fetcher=fetcher)
-    game = library.add_from_url(SM64_URL, name="Super Mario 64 (USA)", platform="n64",
+    game = library.add_from_url(N64_EXAMPLE_URL, name="Tortimer", platform="n64",
                                 license="Unknown (user-provided URL)")
-    again = library.add_from_url(SM64_URL, name="A different title", platform="n64")
+    again = library.add_from_url(N64_EXAMPLE_URL, name="A different title", platform="n64")
     assert again["id"] == game["id"]
     assert len(Library(tmp_path / "data").load()["games"]) == 1
     assert game["sha256"] == pins["game"] and game["size"] == pins["gameSize"]
-    assert Path(game["storedPath"]).read_bytes() == assets[SM64_URL]
+    assert Path(game["storedPath"]).read_bytes() == assets[N64_EXAMPLE_URL]
 
-    assert library.catalog.find_by_url("game", SM64_URL)["id"] == game["id"]
+    assert library.catalog.find_by_url("game", N64_EXAMPLE_URL)["id"] == game["id"]
     assert library.catalog.find_by_sha256("game", pins["game"])["id"] == game["id"]
     row = library.catalog.row(game["id"])
     assert (row["provenance"], row["url"], row["license"], row["sha256"]) == (
-        "url", SM64_URL, "Unknown (user-provided URL)", pins["game"])
+        "url", N64_EXAMPLE_URL, "Unknown (user-provided URL)", pins["game"])
     assert row["added_at"] > 0
-    assert not library.catalog.find_by_url("console", SM64_URL)
+    assert not library.catalog.find_by_url("console", N64_EXAMPLE_URL)
 
     emulator = library.add_from_url(emulator_asset()["url"], kind="console", name="gopher64",
                                     platform="n64", license="GPL-3.0", fetcher=fetcher)
@@ -162,7 +166,7 @@ def test_add_list_find_and_dedupe_by_sha256(tmp_path, fetcher, assets, pins):
 def test_wrong_pinned_digest_is_rejected(tmp_path, fetcher):
     library = Library(tmp_path / "data", fetcher=fetcher)
     with pytest.raises(ValueError, match="SHA-256 mismatch"):
-        library.add_from_url(SM64_URL, sha256="0" * 64, fetcher=fetcher)
+        library.add_from_url(N64_EXAMPLE_URL, sha256="0" * 64, fetcher=fetcher)
     assert library.load()["games"] == []
 
 
@@ -173,11 +177,11 @@ def test_api_url_to_catalog_persistence(tmp_path, monkeypatch, fetcher, pins):
     monkeypatch.setattr(library_module, "fetch_url", fetcher)
     payload = {"dataDir": str(tmp_path / "d"), "cacheDir": str(tmp_path / "c"),
                "registryUrl": BASE + "index.json"}
-    added = api.request("library.addFromUrl", {**payload, "url": SM64_URL, "title": "SM64",
+    added = api.request("library.addFromUrl", {**payload, "url": N64_EXAMPLE_URL, "title": "Tortimer",
                                                 "platform": "n64", "size": pins["gameSize"]})
     assert added["ok"], added
     assert added["data"]["sha256"] == pins["game"]
-    found = api.request("library.findByUrl", {**payload, "kind": "game", "url": SM64_URL})
+    found = api.request("library.findByUrl", {**payload, "kind": "game", "url": N64_EXAMPLE_URL})
     assert found["ok"] and found["data"]["id"] == added["data"]["id"]
     db = CatalogDB(Path(payload["dataDir"]))
     assert db.row(added["data"]["id"])["provenance"] == "url"
@@ -189,9 +193,9 @@ def test_api_url_sources_create_a_persisted_n64_sandbox(tmp_path, monkeypatch, f
     monkeypatch.setattr(library_module, "fetch_url", fetcher)
     payload = {"dataDir": str(tmp_path / "d"), "cacheDir": str(tmp_path / "c"),
                "registryUrl": BASE + "index.json", "name": "N64 from URLs",
-               "emulatorUrl": emulator_asset()["url"], "gameUrl": SM64_URL,
+               "emulatorUrl": emulator_asset()["url"], "gameUrl": N64_EXAMPLE_URL,
                "emulatorSha256": pins["emulator"], "gameSha256": pins["game"],
-               "title": "Super Mario 64 (USA)", "consoleId": N64_CONSOLE_ID,
+               "title": "Tortimer", "consoleId": N64_CONSOLE_ID,
                "controllerId": N64_CONTROLLER_ID}
     # The fake registry does not know the default URL, so inject N64 entries.
     original_context = api._context

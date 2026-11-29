@@ -38,3 +38,5 @@ PASS counts: consoles 10/10 · games 10/10 · controllers 10/10
 | controller | `controller-1e770bd2` | N64 pad — two players | config | PASS | `tests/catalog_seed/evidence/controller-controller-1e770bd2.json` |
 
 Persistence (URL + upload saved in SQLite): **PASS** — `tests/catalog_seed/evidence/persistence-url-and-upload.json`
+
+> Redaction note (2026-11-29, v0.2.0 pre-release): N64 rows in the JSON evidence originally named the old commercial N64 example game by id. That id was redacted; the N64 example is now `tortimer` (MIT homebrew). Re-running `tests/catalog_seed/verify.py` regenerates the evidence with `tortimer`.

@@ -21,7 +21,7 @@ const REPO = path.resolve(__dirname, '..', '..');
 const ART = path.join(__dirname, 'artifacts');
 const DATA = process.env.GC_N64_DATA_DIR || path.join(__dirname, '.data');
 const PY = process.env.GAMECOMPOSER_PYTHON || path.join(REPO, '.venv', 'bin', 'python');
-const NAME = process.env.GC_N64_NAME || 'sm64-wizard-e2e';
+const NAME = process.env.GC_N64_NAME || 'n64-wizard-e2e';
 const sha = (b) => crypto.createHash('sha256').update(b).digest('hex');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 fs.mkdirSync(ART, { recursive: true });

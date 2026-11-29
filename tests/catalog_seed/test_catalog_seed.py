@@ -80,7 +80,7 @@ def test_real_api_composes_every_console_and_controller(seeded):
     games = [item for item in installed["games"] if item.get("platform") == "nes"]
     for console in installed["consoles"]:
         platform = library.console_entry(console["id"], registry)["platform"]
-        game = games[0]["id"] if platform == "nes" else {"snes": "pocket-bugs", "n64": "sm64-url"}[platform]
+        game = games[0]["id"] if platform == "nes" else {"snes": "pocket-bugs", "n64": "tortimer"}[platform]
         controller = next(c for c in registry.entries("controller") if platform in c.get("defaultMapping", {}))
         result = api.request("sandbox.compose", {**base, "name": f"compose-{console['id']}",
                                                   "consoleId": console["id"], "gameId": game,
@@ -91,7 +91,7 @@ def test_real_api_composes_every_console_and_controller(seeded):
     for controller in installed["controllers"]:
         platform = controller.get("platform") or sorted(
             registry.entry("controller", controller.get("baseId", controller["id"]))["defaultMapping"])[0]
-        game = games[0]["id"] if platform == "nes" else {"snes": "pocket-bugs", "n64": "sm64-url"}[platform]
+        game = games[0]["id"] if platform == "nes" else {"snes": "pocket-bugs", "n64": "tortimer"}[platform]
         console = next(c["id"] for c in installed["consoles"]
                        if library.console_entry(c["id"], registry)["platform"] == platform)
         result = api.request("sandbox.compose", {**base, "name": f"compose-{controller['id']}",

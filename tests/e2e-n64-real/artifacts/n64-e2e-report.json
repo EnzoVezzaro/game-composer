@@ -1,10 +1,11 @@
 {
+  "redactionNote": "2026-11-29 (v0.2.0 pre-release): this item 189 report originally recorded a commercial N64 ROM URL and title. Both were redacted, and the screenshots/frames of that game were deleted. Kitty's N64 example is now Tortimer (MIT homebrew). See docs/N64-URL-SOURCES.md.",
   "startedAt": "2026-11-29T03:07:13.241Z",
   "environment": {
     "repo": "/Users/mac/orca/workspaces/game-composer/gc-n64-url",
     "dataDir": "/Users/mac/orca/workspaces/game-composer/gc-n64-url/tests/e2e-n64-real/.data",
     "python": "/private/var/folders/lt/lfbc4_451gg2pb0vvbz8lc4m0000gn/T/opencode/gc-n64-venv/bin/python",
-    "name": "sm64-wizard-e2e"
+    "name": "[redacted]-wizard-e2e"
   },
   "steps": [
     {
@@ -61,7 +62,7 @@
     },
     {
       "label": "Game URL",
-      "value": "https://github.com/jb1361/Super-Mario-64-AI/raw/development/Super%20Mario%2064%20(USA).z64"
+      "value": "[REDACTED: commercial ROM URL removed in v0.2.0 pre-release]"
     },
     {
       "label": "Emulator SHA-256 (optional pin)",
@@ -77,9 +78,9 @@
     }
   ],
   "project": {
-    "name": "sm64-wizard-e2e",
+    "name": "[redacted]-wizard-e2e",
     "description": "",
-    "slug": "sm64-wizard-e2e",
+    "slug": "[redacted]-wizard-e2e",
     "createdAt": 1795921660,
     "source": {
       "kind": "urls",
@@ -187,7 +188,7 @@
         "id": "url-17ce077343c6",
         "lastPlayedAt": null,
         "license": null,
-        "name": "Super Mario 64 (USA)",
+        "name": "[REDACTED commercial title]",
         "notes": "",
         "platform": "n64",
         "provenance": "url",
@@ -195,7 +196,7 @@
         "size": 8388608,
         "source": "url",
         "storedPath": "/Users/mac/orca/workspaces/game-composer/gc-n64-url/tests/e2e-n64-real/.data/library/files/17/17ce077343c6133f8c9f2d6d6d9a4ab62c8cd2aa57c40aea1f490b4c8bb21d91/url-4me_dj5a",
-        "url": "https://github.com/jb1361/Super-Mario-64-AI/raw/development/Super%20Mario%2064%20(USA).z64"
+        "url": "[REDACTED: commercial ROM URL removed in v0.2.0 pre-release]"
       }
     ],
     "controllers": []

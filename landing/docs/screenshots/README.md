@@ -37,7 +37,7 @@ at 1440 found nothing under WCAG AA (4.5:1 body, 3:1 large). The token pairs: mu
 | Hero proof line "Ten example templates in the repo" | Now: "One player window for every console, with keyboard, gamepad and on-screen controls. Ships homebrew only: no commercial ROMs, BIOS or firmware." |
 | Limits row "Keyboard controls work in the NES player" | Now: keyboard and on-screen pad work in every player and the overlay shows gamepad status. How a gamepad maps still depends on the emulator, engine and device, and the phone controller works with the streamed NES player only. The other limits are unchanged and still true |
 | App screenshots older than items 195 and 197 | All seven recaptured from this worktree with the repo's QA harness and a throwaway profile. The steps and drivers are in `desktop/docs/screenshots/landing/` and the PNGs in `desktop/docs/screenshots/landing/app/light-1280/`. Discover now shows 10 templates, 16 consoles, 43 games and 15 controllers. Settings shows the grouped nav with subtitles. Alt text was rewritten to match each new picture. Sources and SHA-256 values are in `landing/CREDITS.md`, and `share.jpg` was rebuilt from the new Studio capture |
-| Create step 1 picture showed an N64 example whose Game URL points at a `Super-Mario-64` repository | Swapped for the Registry template source view, so a commercial-game URL does not appear on a page that says it ships homebrew only. The app's built-in example is unchanged; see "Left open" below |
+| Create step 1 picture showed an N64 example whose Game URL pointed at a commercial-game repository | Swapped for the Registry template source view, so a commercial-game URL does not appear on a page that says it ships homebrew only. The app's built-in example has since been replaced with Tortimer (MIT homebrew) in the v0.2.0 pre-release |
 
 ### Quality
 | Item | Result |
@@ -47,5 +47,5 @@ at 1440 found nothing under WCAG AA (4.5:1 body, 3:1 large). The token pairs: mu
 ## Left open
 - The repo is private and has no releases, so every "Get Kitty" link 404s for the public until it is made public and a release is published.
 - In the app, the overlay's **Pause** button is lime text on a lime fill and is close to unreadable (visible in `player-overlay-shown`). That is a player-shell contrast bug and needs fixing in `templates/_shared/player-shell/shell.css`.
-- The wizard's "Fill N64 / gopher64 example" fills a Game URL from `jb1361/Super-Mario-64-AI`. The owner should decide whether that example fits the homebrew-only claim.
+- ~~The wizard's N64 example pointed at a commercial ROM.~~ Fixed in the v0.2.0 pre-release: it now fills Tortimer (MIT homebrew).
 - `gc174-acceptance` still runs the pre-item-194 player image, so its Worlds preview shows the old player. It was not touched, as instructed.

@@ -62,7 +62,7 @@
         "name": "compose-console-gopher64-n64",
         "consoleId": "gopher64-n64",
         "controllerId": "n64-pad",
-        "gameId": "sm64-url"
+        "gameId": "[redacted: old commercial N64 example, now tortimer]"
       }
     },
     "sandbox.create": null

@@ -36,11 +36,17 @@ EMULATORS = {
     },
 }
 
-# The exact ROM asset the owner named; digest computed from the fetched bytes.
-SM64_URL = ("https://github.com/jb1361/Super-Mario-64-AI/raw/development/"
-            "Super%20Mario%2064%20(USA).z64")
-SM64_SHA256 = "17ce077343c6133f8c9f2d6d6d9a4ab62c8cd2aa57c40aea1f490b4c8bb21d91"
-SM64_SIZE = 8388608
+# The N64 example game: Tortimer, an MIT-licensed homebrew by celerizer.
+# Digest and size computed from the downloaded release bytes (item 193 booted
+# it in gopher64).  Kitty never points to, bundles or suggests commercial ROMs;
+# users can still load any file they own from their own disk.
+N64_EXAMPLE_ID = "tortimer"
+N64_EXAMPLE_NAME = "Tortimer"
+N64_EXAMPLE_URL = "https://github.com/celerizer/Tortimer/releases/download/r1/Tortimer.z64"
+N64_EXAMPLE_SHA256 = "fee3ad2e7e3bed2e60f2722c5cb828e8831a800a8a09013dff548f17651ae241"
+N64_EXAMPLE_SIZE = 229376
+N64_EXAMPLE_LICENSE = "MIT"
+N64_EXAMPLE_SOURCE = "https://github.com/celerizer/Tortimer"
 
 
 def emulator_asset(arch: str = "aarch64") -> dict:
@@ -105,11 +111,13 @@ def controller_entry() -> dict:
 
 
 def game_entry(arch: str = "aarch64") -> dict:
-    """Registry-shaped descriptor for the owner's game URL (catalog use only)."""
-    return {"kind": "game", "id": "sm64-url", "name": "Super Mario 64 (USA)",
-            "platform": N64_PLATFORM, "consoles": [N64_CONSOLE_ID], "license": "Unknown (user-provided URL)",
-            "rom": {"fileName": "Super Mario 64 (USA).z64", "bundled": False, "url": SM64_URL,
-                    "sha256": SM64_SHA256, "size": SM64_SIZE}, "files": []}
+    """Registry-shaped descriptor for the open-licensed N64 example game."""
+    return {"kind": "game", "id": N64_EXAMPLE_ID, "version": "1.0.0", "publisher": "celerizer",
+            "name": N64_EXAMPLE_NAME, "description": "Tortimer for N64 \u2014 MIT homebrew.",
+            "platform": N64_PLATFORM, "consoles": [N64_CONSOLE_ID], "license": N64_EXAMPLE_LICENSE,
+            "sourceUrl": N64_EXAMPLE_SOURCE, "tags": ["n64", "homebrew", "open-license"],
+            "rom": {"fileName": "Tortimer.z64", "bundled": False, "url": N64_EXAMPLE_URL,
+                    "sha256": N64_EXAMPLE_SHA256, "size": N64_EXAMPLE_SIZE}, "files": []}
 
 
 def entries(arch: str = "aarch64") -> list[dict]:
@@ -133,5 +141,5 @@ def merge(index: dict, arch: str | None = None) -> dict:
     return staging_catalog.merge(result)
 
 
-__all__ = ["N64_CONSOLE_ID", "N64_CONTROLLER_ID", "N64_PLATFORM", "SM64_URL", "SM64_SHA256",
-           "SM64_SIZE", "emulator_asset", "console_entry", "controller_entry", "game_entry", "merge"]
+__all__ = ["N64_CONSOLE_ID", "N64_CONTROLLER_ID", "N64_PLATFORM", "N64_EXAMPLE_ID",
+           "N64_EXAMPLE_URL", "N64_EXAMPLE_SHA256", "N64_EXAMPLE_SIZE", "N64_EXAMPLE_LICENSE", "emulator_asset", "console_entry", "controller_entry", "game_entry", "merge"]

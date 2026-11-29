@@ -41,7 +41,7 @@ from gamecomposer.library import Library  # noqa: E402
 from gamecomposer.registry import Registry, cache_dir  # noqa: E402
 
 ALLOWED_PROVENANCE = {"registry", "config", "url", "upload", "file"}
-REGISTRY_GAME_FOR = {"nes": None, "snes": "pocket-bugs", "n64": "sm64-url"}
+REGISTRY_GAME_FOR = {"nes": None, "snes": "pocket-bugs", "n64": "tortimer"}
 
 
 def now() -> str:

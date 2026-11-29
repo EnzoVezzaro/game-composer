@@ -18,15 +18,17 @@
   if (!panel || typeof t !== 'function') return;
 
   const DESTINATIONS = ['project', 'sandboxes', 'registry', 'consoles', 'games', 'controllers', 'settings', 'wizard'];
-  // The owner's N64 case: gopher64 v1.2.4 (GPL-3.0) and the exact SM64 URL.
+  // N64 example: gopher64 v1.2.4 (GPL-3.0) and Tortimer, an MIT-licensed
+  // homebrew (github.com/celerizer/Tortimer). Kitty never points to or suggests
+  // commercial ROMs; users can still pick any file of their own from disk.
   // Digests were computed from the downloaded bytes, not copied from a page.
   const URL_PRESETS = Object.freeze({
     n64: {
       emulatorUrl: 'https://github.com/gopher64/gopher64/releases/download/v1.2.4/gopher64-linux-aarch64',
       emulatorSha256: '738390197d834093246d1055b578399c7935a873b855edf5a4a442c57012144b',
-      gameUrl: 'https://github.com/jb1361/Super-Mario-64-AI/raw/development/Super%20Mario%2064%20(USA).z64',
-      gameSha256: '17ce077343c6133f8c9f2d6d6d9a4ab62c8cd2aa57c40aea1f490b4c8bb21d91',
-      title: 'Super Mario 64 (USA)', consoleId: 'gopher64-n64', controllerId: 'n64-pad', platform: 'n64',
+      gameUrl: 'https://github.com/celerizer/Tortimer/releases/download/r1/Tortimer.z64',
+      gameSha256: 'fee3ad2e7e3bed2e60f2722c5cb828e8831a800a8a09013dff548f17651ae241',
+      title: 'Tortimer', consoleId: 'gopher64-n64', controllerId: 'n64-pad', platform: 'n64',
     },
   });
   studio.URL_PRESETS = URL_PRESETS;
