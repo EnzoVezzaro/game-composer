@@ -1,0 +1,356 @@
+{
+  "at": "2026-11-29T03:29:40+00:00",
+  "dataDir": "/Users/mac/orca/workspaces/game-composer/gc-registry-10/tests/catalog_seed/.data",
+  "evidenceDir": "/Users/mac/orca/workspaces/game-composer/gc-registry-10/tests/catalog_seed/evidence",
+  "catalogDb": "/Users/mac/orca/workspaces/game-composer/gc-registry-10/tests/catalog_seed/.data/catalog.sqlite3",
+  "registryUrl": "https://raw.githubusercontent.com/EnzoVezzaro/game-composer-registry/fddd40bd15b9646b41bc1b55983f3a19ee3ee0c7/index.json",
+  "counts": {
+    "consoles": 10,
+    "games": 10,
+    "controllers": 10
+  },
+  "persistence": {
+    "at": "2026-11-29T03:29:40+00:00",
+    "checks": {
+      "url_entry_added": true,
+      "url_entry_found_by_url": true,
+      "url_row_in_sqlite": true,
+      "upload_entry_added": true,
+      "upload_entry_found_by_sha256": true,
+      "upload_row_in_sqlite": true
+    },
+    "api": {
+      "library.addFromUrl": {
+        "ok": true,
+        "data": {
+          "id": "url-5a04e6cd2c11",
+          "source": "url",
+          "provenance": "url",
+          "url": "https://example.test/seed/url-entered.nes",
+          "name": "URL-entered evidence",
+          "platform": null,
+          "consoleId": null,
+          "storedPath": "/Users/mac/orca/workspaces/game-composer/gc-registry-10/tests/catalog_seed/.data/gc-persistence-h70lc55u/library/files/5a/5a04e6cd2c116a36d7b97af9775616473e83f546ad9e99991f044f856feaead5/url-icv6mwoa",
+          "fileName": "url-icv6mwoa",
+          "sha256": "5a04e6cd2c116a36d7b97af9775616473e83f546ad9e99991f044f856feaead5",
+          "size": 82,
+          "license": null,
+          "favorite": true,
+          "notes": "",
+          "lastPlayedAt": null,
+          "addedAt": 1795922980,
+          "coverPath": null
+        }
+      },
+      "library.findByUrl": {
+        "ok": true,
+        "data": {
+          "addedAt": 1795922980,
+          "consoleId": null,
+          "coverPath": null,
+          "favorite": true,
+          "fileName": "url-icv6mwoa",
+          "id": "url-5a04e6cd2c11",
+          "lastPlayedAt": null,
+          "license": null,
+          "name": "URL-entered evidence",
+          "notes": "",
+          "platform": null,
+          "provenance": "url",
+          "sha256": "5a04e6cd2c116a36d7b97af9775616473e83f546ad9e99991f044f856feaead5",
+          "size": 82,
+          "source": "url",
+          "storedPath": "/Users/mac/orca/workspaces/game-composer/gc-registry-10/tests/catalog_seed/.data/gc-persistence-h70lc55u/library/files/5a/5a04e6cd2c116a36d7b97af9775616473e83f546ad9e99991f044f856feaead5/url-icv6mwoa",
+          "url": "https://example.test/seed/url-entered.nes"
+        }
+      },
+      "library.addUpload": {
+        "ok": true,
+        "data": {
+          "id": "upload-0103f3ceca12",
+          "source": "upload",
+          "provenance": "upload",
+          "name": "Upload-entered evidence",
+          "platform": null,
+          "consoleId": null,
+          "storedPath": "/Users/mac/orca/workspaces/game-composer/gc-registry-10/tests/catalog_seed/.data/gc-persistence-h70lc55u/library/files/01/0103f3ceca12098f5b00889c26c69d5251bef0cdceb19f27775935ce5a9201aa/upload-entered.nes",
+          "originalPath": "/Users/mac/orca/workspaces/game-composer/gc-registry-10/tests/catalog_seed/.data/gc-persistence-h70lc55u/upload-entered.nes",
+          "fileName": "upload-entered.nes",
+          "sha256": "0103f3ceca12098f5b00889c26c69d5251bef0cdceb19f27775935ce5a9201aa",
+          "size": 85,
+          "favorite": true,
+          "notes": "",
+          "lastPlayedAt": null,
+          "addedAt": 1795922980,
+          "coverPath": null
+        }
+      },
+      "library.findBySha256": {
+        "ok": true,
+        "data": {
+          "addedAt": 1795922980,
+          "consoleId": null,
+          "coverPath": null,
+          "favorite": true,
+          "fileName": "upload-entered.nes",
+          "id": "upload-0103f3ceca12",
+          "lastPlayedAt": null,
+          "name": "Upload-entered evidence",
+          "notes": "",
+          "originalPath": "/Users/mac/orca/workspaces/game-composer/gc-registry-10/tests/catalog_seed/.data/gc-persistence-h70lc55u/upload-entered.nes",
+          "platform": null,
+          "provenance": "upload",
+          "sha256": "0103f3ceca12098f5b00889c26c69d5251bef0cdceb19f27775935ce5a9201aa",
+          "size": 85,
+          "source": "upload",
+          "storedPath": "/Users/mac/orca/workspaces/game-composer/gc-registry-10/tests/catalog_seed/.data/gc-persistence-h70lc55u/library/files/01/0103f3ceca12098f5b00889c26c69d5251bef0cdceb19f27775935ce5a9201aa/upload-entered.nes"
+        }
+      }
+    },
+    "evidencePath": "tests/catalog_seed/evidence/persistence-url-and-upload.json",
+    "status": "PASS"
+  },
+  "items": [
+    {
+      "kind": "console",
+      "id": "jsnes-nes",
+      "name": "JSNES (NES)",
+      "provenance": "registry",
+      "status": "PASS",
+      "evidence": "tests/catalog_seed/evidence/console-jsnes-nes.json"
+    },
+    {
+      "kind": "console",
+      "id": "emulatorjs-snes",
+      "name": "EmulatorJS (SNES)",
+      "provenance": "registry",
+      "status": "PASS",
+      "evidence": "tests/catalog_seed/evidence/console-emulatorjs-snes.json"
+    },
+    {
+      "kind": "console",
+      "id": "gopher64-n64",
+      "name": "gopher64 (N64, aarch64)",
+      "provenance": "registry",
+      "status": "PASS",
+      "evidence": "tests/catalog_seed/evidence/console-gopher64-n64.json"
+    },
+    {
+      "kind": "console",
+      "id": "console-df1bdaa4",
+      "name": "NES — low power",
+      "provenance": "config",
+      "status": "PASS",
+      "evidence": "tests/catalog_seed/evidence/console-console-df1bdaa4.json"
+    },
+    {
+      "kind": "console",
+      "id": "console-f843492d",
+      "name": "NES — high memory",
+      "provenance": "config",
+      "status": "PASS",
+      "evidence": "tests/catalog_seed/evidence/console-console-f843492d.json"
+    },
+    {
+      "kind": "console",
+      "id": "console-049426ab",
+      "name": "NES — custom port",
+      "provenance": "config",
+      "status": "PASS",
+      "evidence": "tests/catalog_seed/evidence/console-console-049426ab.json"
+    },
+    {
+      "kind": "console",
+      "id": "console-772be096",
+      "name": "SNES — low power",
+      "provenance": "config",
+      "status": "PASS",
+      "evidence": "tests/catalog_seed/evidence/console-console-772be096.json"
+    },
+    {
+      "kind": "console",
+      "id": "console-330f76a0",
+      "name": "SNES — bridged",
+      "provenance": "config",
+      "status": "PASS",
+      "evidence": "tests/catalog_seed/evidence/console-console-330f76a0.json"
+    },
+    {
+      "kind": "console",
+      "id": "console-72e63f35",
+      "name": "N64 — two cores",
+      "provenance": "config",
+      "status": "PASS",
+      "evidence": "tests/catalog_seed/evidence/console-console-72e63f35.json"
+    },
+    {
+      "kind": "console",
+      "id": "console-b07eb071",
+      "name": "N64 — fast",
+      "provenance": "config",
+      "status": "PASS",
+      "evidence": "tests/catalog_seed/evidence/console-console-b07eb071.json"
+    },
+    {
+      "kind": "game",
+      "id": "upload-2fea965a4346",
+      "name": "Composer Test Cart 01",
+      "provenance": "upload",
+      "status": "PASS",
+      "evidence": "tests/catalog_seed/evidence/game-upload-2fea965a4346.json"
+    },
+    {
+      "kind": "game",
+      "id": "upload-b4de8d275cb4",
+      "name": "Composer Test Cart 02",
+      "provenance": "upload",
+      "status": "PASS",
+      "evidence": "tests/catalog_seed/evidence/game-upload-b4de8d275cb4.json"
+    },
+    {
+      "kind": "game",
+      "id": "upload-f1bbea5d23dc",
+      "name": "Composer Test Cart 03",
+      "provenance": "upload",
+      "status": "PASS",
+      "evidence": "tests/catalog_seed/evidence/game-upload-f1bbea5d23dc.json"
+    },
+    {
+      "kind": "game",
+      "id": "upload-04159c746ca4",
+      "name": "Composer Test Cart 04",
+      "provenance": "upload",
+      "status": "PASS",
+      "evidence": "tests/catalog_seed/evidence/game-upload-04159c746ca4.json"
+    },
+    {
+      "kind": "game",
+      "id": "upload-a8b670430190",
+      "name": "Composer Test Cart 05",
+      "provenance": "upload",
+      "status": "PASS",
+      "evidence": "tests/catalog_seed/evidence/game-upload-a8b670430190.json"
+    },
+    {
+      "kind": "game",
+      "id": "upload-3a3498332649",
+      "name": "Composer Test Cart 06",
+      "provenance": "upload",
+      "status": "PASS",
+      "evidence": "tests/catalog_seed/evidence/game-upload-3a3498332649.json"
+    },
+    {
+      "kind": "game",
+      "id": "upload-371ac880d170",
+      "name": "Composer Test Cart 07",
+      "provenance": "upload",
+      "status": "PASS",
+      "evidence": "tests/catalog_seed/evidence/game-upload-371ac880d170.json"
+    },
+    {
+      "kind": "game",
+      "id": "upload-b3d6ec697504",
+      "name": "Composer Test Cart 08",
+      "provenance": "upload",
+      "status": "PASS",
+      "evidence": "tests/catalog_seed/evidence/game-upload-b3d6ec697504.json"
+    },
+    {
+      "kind": "game",
+      "id": "upload-967a21f46594",
+      "name": "Composer Test Cart 09",
+      "provenance": "upload",
+      "status": "PASS",
+      "evidence": "tests/catalog_seed/evidence/game-upload-967a21f46594.json"
+    },
+    {
+      "kind": "game",
+      "id": "upload-6d9cd069b114",
+      "name": "Composer Test Cart 10",
+      "provenance": "upload",
+      "status": "PASS",
+      "evidence": "tests/catalog_seed/evidence/game-upload-6d9cd069b114.json"
+    },
+    {
+      "kind": "controller",
+      "id": "nes-pad",
+      "name": "NES-style pad",
+      "provenance": "registry",
+      "status": "PASS",
+      "evidence": "tests/catalog_seed/evidence/controller-nes-pad.json"
+    },
+    {
+      "kind": "controller",
+      "id": "snes-pad",
+      "name": "SNES-style pad",
+      "provenance": "registry",
+      "status": "PASS",
+      "evidence": "tests/catalog_seed/evidence/controller-snes-pad.json"
+    },
+    {
+      "kind": "controller",
+      "id": "keyboard",
+      "name": "Keyboard only",
+      "provenance": "registry",
+      "status": "PASS",
+      "evidence": "tests/catalog_seed/evidence/controller-keyboard.json"
+    },
+    {
+      "kind": "controller",
+      "id": "n64-pad",
+      "name": "N64-style pad",
+      "provenance": "registry",
+      "status": "PASS",
+      "evidence": "tests/catalog_seed/evidence/controller-n64-pad.json"
+    },
+    {
+      "kind": "controller",
+      "id": "controller-c4cdbecd",
+      "name": "NES pad — keyboard",
+      "provenance": "config",
+      "status": "PASS",
+      "evidence": "tests/catalog_seed/evidence/controller-controller-c4cdbecd.json"
+    },
+    {
+      "kind": "controller",
+      "id": "controller-3d34327e",
+      "name": "NES pad — two players",
+      "provenance": "config",
+      "status": "PASS",
+      "evidence": "tests/catalog_seed/evidence/controller-controller-3d34327e.json"
+    },
+    {
+      "kind": "controller",
+      "id": "controller-2b9e71b0",
+      "name": "SNES pad — six button",
+      "provenance": "config",
+      "status": "PASS",
+      "evidence": "tests/catalog_seed/evidence/controller-controller-2b9e71b0.json"
+    },
+    {
+      "kind": "controller",
+      "id": "controller-fa8aff55",
+      "name": "SNES pad — keyboard",
+      "provenance": "config",
+      "status": "PASS",
+      "evidence": "tests/catalog_seed/evidence/controller-controller-fa8aff55.json"
+    },
+    {
+      "kind": "controller",
+      "id": "controller-04e84f42",
+      "name": "Keyboard — NES",
+      "provenance": "config",
+      "status": "PASS",
+      "evidence": "tests/catalog_seed/evidence/controller-controller-04e84f42.json"
+    },
+    {
+      "kind": "controller",
+      "id": "controller-1e770bd2",
+      "name": "N64 pad — two players",
+      "provenance": "config",
+      "status": "PASS",
+      "evidence": "tests/catalog_seed/evidence/controller-controller-1e770bd2.json"
+    }
+  ],
+  "status": "PASS"
+}

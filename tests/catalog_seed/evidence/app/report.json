@@ -1,0 +1,117 @@
+{
+  "startedAt": "2026-11-29T03:30:26.649Z",
+  "dataDir": "/Users/mac/orca/workspaces/game-composer/gc-registry-10/tests/catalog_seed/.data",
+  "checks": {
+    "appLaunched": true,
+    "libraryCards": {
+      "consoles": 10,
+      "games": 10,
+      "controllers": 10
+    },
+    "libraryRoutes": {
+      "consoles": {
+        "ids": [
+          "console-049426ab",
+          "console-330f76a0",
+          "console-72e63f35",
+          "console-772be096",
+          "console-b07eb071",
+          "console-df1bdaa4",
+          "console-f843492d",
+          "emulatorjs-snes",
+          "gopher64-n64",
+          "jsnes-nes"
+        ],
+        "titles": [
+          "NES — custom port",
+          "SNES — bridged",
+          "N64 — two cores",
+          "SNES — low power",
+          "N64 — fast",
+          "NES — low power",
+          "NES — high memory",
+          "EmulatorJS (SNES)",
+          "gopher64 (N64, aarch64)",
+          "JSNES (NES)"
+        ]
+      },
+      "games": {
+        "ids": [
+          "upload-04159c746ca4",
+          "upload-2fea965a4346",
+          "upload-371ac880d170",
+          "upload-3a3498332649",
+          "upload-6d9cd069b114",
+          "upload-967a21f46594",
+          "upload-a8b670430190",
+          "upload-b3d6ec697504",
+          "upload-b4de8d275cb4",
+          "upload-f1bbea5d23dc"
+        ],
+        "titles": [
+          "Composer Test Cart 04",
+          "Composer Test Cart 01",
+          "Composer Test Cart 07",
+          "Composer Test Cart 06",
+          "Composer Test Cart 10",
+          "Composer Test Cart 09",
+          "Composer Test Cart 05",
+          "Composer Test Cart 08",
+          "Composer Test Cart 02",
+          "Composer Test Cart 03"
+        ]
+      },
+      "controllers": {
+        "ids": [
+          "controller-04e84f42",
+          "controller-1e770bd2",
+          "controller-2b9e71b0",
+          "controller-3d34327e",
+          "controller-c4cdbecd",
+          "controller-fa8aff55",
+          "keyboard",
+          "n64-pad",
+          "nes-pad",
+          "snes-pad"
+        ],
+        "titles": [
+          "Keyboard — NES",
+          "N64 pad — two players",
+          "SNES pad — six button",
+          "NES pad — two players",
+          "NES pad — keyboard",
+          "SNES pad — keyboard",
+          "Keyboard only",
+          "N64-style pad",
+          "NES-style pad",
+          "SNES-style pad"
+        ]
+      }
+    },
+    "phoneBridge": {
+      "startPhoneController": "function",
+      "shareableUrlGuard": true
+    },
+    "phoneRowAction": "{\"primary\":\"open\",\"secondary\":[\"logs\",\"restart\",\"copy-url\",\"phone\"],\"danger\":[\"stop\",\"down\"]}",
+    "phoneBridgePresent": true
+  },
+  "screenshots": [
+    {
+      "path": "tests/catalog_seed/evidence/app/library-consoles.png",
+      "bytes": 247770,
+      "sha256": "6fb974df02330417f3b211d8ad666871fd9a0ef87aeb8c7159d66108376c0f8f"
+    },
+    {
+      "path": "tests/catalog_seed/evidence/app/library-games.png",
+      "bytes": 199105,
+      "sha256": "a1c13463c24e4eca10554a0105f47aeb5e013a49450f12b9ecc77cf2a4e96d29"
+    },
+    {
+      "path": "tests/catalog_seed/evidence/app/library-controllers.png",
+      "bytes": 224796,
+      "sha256": "d62d98b2cf097facc24d9b7f05c4f94cfa416034653819984334f34b62c16b1c"
+    }
+  ],
+  "errors": [],
+  "outcome": "passed"
+}

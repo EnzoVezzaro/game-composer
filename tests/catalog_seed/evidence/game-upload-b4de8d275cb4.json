@@ -1,0 +1,79 @@
+{
+  "at": "2026-11-29T03:29:35+00:00",
+  "kind": "game",
+  "id": "upload-b4de8d275cb4",
+  "name": "Composer Test Cart 02",
+  "platform": "nes",
+  "provenance": "upload",
+  "sha256": "b4de8d275cb4e09058c0a868dd50b76bd7a7acd4257efc4706bcc050f852e21a",
+  "size": 40972,
+  "addedAt": 1795922972,
+  "library_item": {
+    "id": "upload-b4de8d275cb4",
+    "source": "upload",
+    "provenance": "upload",
+    "name": "Composer Test Cart 02",
+    "platform": "nes",
+    "consoleId": "jsnes-nes",
+    "storedPath": "/Users/mac/orca/workspaces/game-composer/gc-registry-10/tests/catalog_seed/.data/library/files/b4/b4de8d275cb4e09058c0a868dd50b76bd7a7acd4257efc4706bcc050f852e21a/composer-test-cart-02.nes",
+    "originalPath": "/Users/mac/orca/workspaces/game-composer/gc-registry-10/tests/catalog_seed/assets/composer-test-cart-02.nes",
+    "fileName": "composer-test-cart-02.nes",
+    "sha256": "b4de8d275cb4e09058c0a868dd50b76bd7a7acd4257efc4706bcc050f852e21a",
+    "size": 40972,
+    "favorite": true,
+    "notes": "",
+    "lastPlayedAt": null,
+    "addedAt": 1795922972,
+    "coverPath": null
+  },
+  "catalog_row": {
+    "kind": "game",
+    "source": "upload",
+    "provenance": "upload",
+    "name": "Composer Test Cart 02",
+    "platform": "nes",
+    "console_id": "jsnes-nes",
+    "url": null,
+    "sha256": "b4de8d275cb4e09058c0a868dd50b76bd7a7acd4257efc4706bcc050f852e21a",
+    "size": 40972,
+    "license": null,
+    "added_at": 1795922972,
+    "favorite": 1
+  },
+  "checks": {
+    "listed_in_library_api": true,
+    "row_in_sqlite_catalog": true,
+    "has_id_name": true,
+    "has_kind_or_platform": true,
+    "provenance_recorded": true,
+    "added_at_set": true,
+    "file_digest_pinned": true,
+    "compose_manifest_valid": true,
+    "created_with_verified_rom": true
+  },
+  "api_calls": {
+    "library.list": {
+      "ok": true
+    },
+    "sandbox.compose": {
+      "ok": true,
+      "manifestValid": true,
+      "errors": [],
+      "payload": {
+        "dataDir": "/Users/mac/orca/workspaces/game-composer/gc-registry-10/tests/catalog_seed/.data",
+        "cacheDir": "/Users/mac/Library/Caches/Game Composer",
+        "registryUrl": "https://raw.githubusercontent.com/EnzoVezzaro/game-composer-registry/fddd40bd15b9646b41bc1b55983f3a19ee3ee0c7/index.json",
+        "name": "compose-game-upload-b4de8d275cb4",
+        "consoleId": "jsnes-nes",
+        "controllerId": "nes-pad",
+        "gameId": "upload-b4de8d275cb4"
+      }
+    },
+    "sandbox.create": {
+      "ok": true,
+      "project": "seed-upload-b4de8d275cb4",
+      "manifestSha256": "4026762826c1064869ea644076abfd3c75d20089efe4b81c7536fdc01376ff8b",
+      "romSha256Verified": true
+    }
+  }
+}

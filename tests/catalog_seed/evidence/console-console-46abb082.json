@@ -1,0 +1,72 @@
+{
+  "at": "2026-11-29T03:22:01+00:00",
+  "kind": "console",
+  "id": "console-46abb082",
+  "name": "NES — high memory",
+  "platform": "nes",
+  "provenance": "config",
+  "sha256": null,
+  "size": null,
+  "addedAt": 1795922460,
+  "library_item": {
+    "addedAt": 1795922460,
+    "baseId": "jsnes-nes",
+    "favorite": false,
+    "id": "console-46abb082",
+    "model": "NES-compatible",
+    "name": "NES — high memory",
+    "platform": "nes",
+    "provenance": "config",
+    "settings": {
+      "cpus": 2,
+      "memory": "512MiB"
+    },
+    "source": "config",
+    "updatedAt": 1795922460
+  },
+  "catalog_row": {
+    "kind": "console",
+    "source": "config",
+    "provenance": "config",
+    "name": "NES — high memory",
+    "platform": "nes",
+    "console_id": null,
+    "url": null,
+    "sha256": null,
+    "size": null,
+    "license": null,
+    "added_at": 1795922460,
+    "favorite": 0
+  },
+  "checks": {
+    "listed_in_library_api": true,
+    "row_in_sqlite_catalog": true,
+    "has_id_name": true,
+    "has_kind_or_platform": true,
+    "provenance_recorded": true,
+    "added_at_set": true,
+    "file_digest_pinned": true,
+    "compose_manifest_valid": true,
+    "created_with_verified_rom": true
+  },
+  "api_calls": {
+    "library.list": {
+      "ok": true
+    },
+    "sandbox.compose": {
+      "ok": true,
+      "manifestValid": true,
+      "errors": [],
+      "payload": {
+        "dataDir": "/Users/mac/orca/workspaces/game-composer/gc-registry-10/tests/catalog_seed/.data",
+        "cacheDir": "/Users/mac/Library/Caches/Game Composer",
+        "registryUrl": "https://raw.githubusercontent.com/EnzoVezzaro/game-composer-registry/fddd40bd15b9646b41bc1b55983f3a19ee3ee0c7/index.json",
+        "name": "compose-console-console-46abb082",
+        "consoleId": "console-46abb082",
+        "controllerId": "nes-pad",
+        "gameId": "upload-2fea965a4346"
+      }
+    },
+    "sandbox.create": null
+  }
+}

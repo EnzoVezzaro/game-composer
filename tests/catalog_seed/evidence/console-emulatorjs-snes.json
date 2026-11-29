@@ -1,0 +1,70 @@
+{
+  "at": "2026-11-29T03:29:32+00:00",
+  "kind": "console",
+  "id": "emulatorjs-snes",
+  "name": "EmulatorJS (SNES)",
+  "platform": "snes",
+  "provenance": "registry",
+  "sha256": null,
+  "size": null,
+  "addedAt": 1795922972,
+  "library_item": {
+    "id": "emulatorjs-snes",
+    "source": "registry",
+    "provenance": "registry",
+    "name": "EmulatorJS (SNES)",
+    "addedAt": 1795922972,
+    "favorite": true,
+    "registryVersion": "4.2.3",
+    "license": "GPL-3.0",
+    "platform": "snes",
+    "kind": "console",
+    "model": "SNES-compatible",
+    "sourceUrl": "https://github.com/EmulatorJS/EmulatorJS"
+  },
+  "catalog_row": {
+    "kind": "console",
+    "source": "registry",
+    "provenance": "registry",
+    "name": "EmulatorJS (SNES)",
+    "platform": "snes",
+    "console_id": null,
+    "url": null,
+    "sha256": null,
+    "size": null,
+    "license": "GPL-3.0",
+    "added_at": 1795922972,
+    "favorite": 1
+  },
+  "checks": {
+    "listed_in_library_api": true,
+    "row_in_sqlite_catalog": true,
+    "has_id_name": true,
+    "has_kind_or_platform": true,
+    "provenance_recorded": true,
+    "added_at_set": true,
+    "file_digest_pinned": true,
+    "compose_manifest_valid": true,
+    "created_with_verified_rom": true
+  },
+  "api_calls": {
+    "library.list": {
+      "ok": true
+    },
+    "sandbox.compose": {
+      "ok": true,
+      "manifestValid": true,
+      "errors": [],
+      "payload": {
+        "dataDir": "/Users/mac/orca/workspaces/game-composer/gc-registry-10/tests/catalog_seed/.data",
+        "cacheDir": "/Users/mac/Library/Caches/Game Composer",
+        "registryUrl": "https://raw.githubusercontent.com/EnzoVezzaro/game-composer-registry/fddd40bd15b9646b41bc1b55983f3a19ee3ee0c7/index.json",
+        "name": "compose-console-emulatorjs-snes",
+        "consoleId": "emulatorjs-snes",
+        "controllerId": "snes-pad",
+        "gameId": "pocket-bugs"
+      }
+    },
+    "sandbox.create": null
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "at": "2026-11-29T03:23:30+00:00",
+  "kind": "controller",
+  "id": "controller-3b467b4b",
+  "name": "Keyboard — NES",
+  "platform": "nes",
+  "provenance": "config",
+  "sha256": null,
+  "size": null,
+  "addedAt": 1795922593,
+  "library_item": {
+    "id": "controller-3b467b4b",
+    "source": "config",
+    "provenance": "config",
+    "name": "Keyboard — NES",
+    "baseId": "keyboard",
+    "platforms": [
+      "nes",
+      "snes"
+    ],
+    "gamepads": 0,
+    "mapping": {
+      "dpad": "dpad"
+    },
+    "favorite": false,
+    "addedAt": 1795922593,
+    "updatedAt": 1795922593
+  },
+  "catalog_row": {
+    "kind": "controller",
+    "source": "config",
+    "provenance": "config",
+    "name": "Keyboard — NES",
+    "platform": null,
+    "console_id": null,
+    "url": null,
+    "sha256": null,
+    "size": null,
+    "license": null,
+    "added_at": 1795922593,
+    "favorite": 0
+  },
+  "checks": {
+    "listed_in_library_api": true,
+    "row_in_sqlite_catalog": true,
+    "has_id_name": true,
+    "has_kind_or_platform": true,
+    "provenance_recorded": true,
+    "added_at_set": true,
+    "file_digest_pinned": true,
+    "compose_manifest_valid": true,
+    "created_with_verified_rom": true
+  },
+  "api_calls": {
+    "library.list": {
+      "ok": true
+    },
+    "sandbox.compose": {
+      "ok": true,
+      "manifestValid": true,
+      "errors": [],
+      "payload": {
+        "dataDir": "/Users/mac/orca/workspaces/game-composer/gc-registry-10/tests/catalog_seed/.data",
+        "cacheDir": "/Users/mac/Library/Caches/Game Composer",
+        "registryUrl": "https://raw.githubusercontent.com/EnzoVezzaro/game-composer-registry/fddd40bd15b9646b41bc1b55983f3a19ee3ee0c7/index.json",
+        "name": "compose-controller-controller-3b467b4b",
+        "consoleId": "jsnes-nes",
+        "controllerId": "controller-3b467b4b",
+        "gameId": "upload-2fea965a4346"
+      }
+    },
+    "sandbox.create": null
+  }
+}
