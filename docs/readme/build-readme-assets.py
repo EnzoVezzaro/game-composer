@@ -114,16 +114,16 @@ STRIP_CSS = """
 .bob{animation:bob 3.2s ease-in-out infinite;transform-box:fill-box}
 .d1{animation-delay:-.4s}.d2{animation-delay:-.9s}.d3{animation-delay:-1.5s}.d4{animation-delay:-2.1s}.d5{animation-delay:-2.7s}
 .tw{animation:tw 2.4s steps(2) infinite}.t1{animation-delay:-.6s}.t2{animation-delay:-1.2s}.t3{animation-delay:-1.8s}
-.type{animation:type 7s steps(14) infinite}
+.type{animation:type 7s steps(8) infinite}
 .out{animation:out 7s linear infinite}
-.cur{animation:mv 7s steps(14) infinite,blink 1s steps(1) infinite}
+.cur{animation:mv 7s steps(8) infinite,blink 1s steps(1) infinite}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 @keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
-@keyframes type{0%{width:0}30%,100%{width:172px}}
-@keyframes mv{0%{transform:translateX(-172px)}30%,100%{transform:translateX(0)}}
+@keyframes type{0%{width:0}30%,100%{width:100px}}
+@keyframes mv{0%{transform:translateX(-100px)}30%,100%{transform:translateX(0)}}
 @keyframes out{0%,34%{opacity:0}40%,92%{opacity:1}100%{opacity:0}}
 @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
-@media (prefers-reduced-motion: reduce){.bob,.tw,.type,.out,.cur{animation:none}.type{width:172px}.out{opacity:1}.cur{transform:none}}
+@media (prefers-reduced-motion: reduce){.bob,.tw,.type,.out,.cur{animation:none}.type{width:100px}.out{opacity:1}.cur{transform:none}}
 """
 
 
@@ -132,10 +132,10 @@ def build_strip() -> None:
     rnd = random.Random(7)
     p = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" '
-        f'aria-label="Voxel cubes floating above a terminal line: gamecompose up, manifest valid, Kiri sandbox up, player on 127.0.0.1">',
+        f'aria-label="Voxel cubes floating above a terminal line: kitty up, manifest valid, Kiri sandbox up, player on 127.0.0.1">',
         f"<style>{STRIP_CSS}</style>",
         '<defs><clipPath id="c"><rect width="1280" height="132" rx="14"/></clipPath>'
-        '<clipPath id="typeclip"><rect class="type" x="0" y="0" width="172" height="132"/></clipPath></defs>',
+        '<clipPath id="typeclip"><rect class="type" x="0" y="0" width="100" height="132"/></clipPath></defs>',
         f'<g clip-path="url(#c)"><rect width="{w}" height="{h}" fill="{BG}"/>',
     ]
     for gx in range(0, w, 16):
@@ -149,9 +149,9 @@ def build_strip() -> None:
     # terminal line
     p.append(f'<g font-family="{MONO}" font-size="20">')
     p.append(f'<text x="40" y="58" fill="{LIME}">$</text>')
-    p.append(f'<g transform="translate(64 0)"><g clip-path="url(#typeclip)"><text x="0" y="58" fill="{INK}">gamecompose up</text></g>'
+    p.append(f'<g transform="translate(64 0)"><g clip-path="url(#typeclip)"><text x="0" y="58" fill="{INK}">kitty up</text></g>'
              f'<text class="out" x="0" y="92" fill="{MUTED}" font-size="16">manifest ok · sha-256 ok · kiri sandbox up · player 127.0.0.1</text></g>')
-    p.append(f'<rect class="cur" x="236" y="42" width="11" height="20" fill="{LIME}"/>')
+    p.append(f'<rect class="cur" x="164" y="42" width="11" height="20" fill="{LIME}"/>')
     p.append("</g></g></svg>")
     (OUT / "strip.svg").write_text("".join(p))
 
