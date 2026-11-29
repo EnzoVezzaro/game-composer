@@ -1,0 +1,174 @@
+# Contrast failures before item 195 (commit 0119e9e^)
+
+Generated with `node desktop/scripts/contrast-audit/summarize.cjs <report> --details` from a run of this branch's `run.cjs` against the pre-195 app (accent: lime only; accents did not exist yet). Each line shows a distinct failure and how many views it appeared in.
+
+| theme / accent | axe violations | failing computed pairs | failing forced-state checks | total | axe incomplete |
+| --- | --- | --- | --- | --- | --- |
+| light/lime | 8 | 99 | 3 | **110** | 45 |
+| dark/lime | 8 | 121 | 48 | **177** | 45 |
+| system-light/lime | 8 | 97 | 4 | **109** | 45 |
+| system-dark/lime | 8 | 121 | 48 | **177** | 45 |
+
+Total failures: 573; distinct: 162
+- [axe:color-contrast] .selected > .svc-meta > .meta-item[data-health="responding"] > .meta-key #7e8588 on #f1f9d8 = 3.44 (need )  ×8 e.g. light/lime:worlds, light/lime:worlds-menu, light/lime:worlds-selected
+- [axe:color-contrast] .selected > .svc-meta > .meta-item:nth-child(3) > .meta-key #7e8588 on #f1f9d8 = 3.44 (need )  ×8 e.g. light/lime:worlds, light/lime:worlds-menu, light/lime:worlds-selected
+- [text] span.meta-key #7e8588 on #f1f9d8 = 3.45 (need 4.5)  ×8 e.g. light/lime:worlds, light/lime:worlds-menu, light/lime:worlds-selected
+- [text] span.meta-key #818690 on #ffffff = 3.65 (need 4.5)  ×8 e.g. light/lime:worlds, light/lime:worlds-menu, light/lime:worlds-selected
+- [axe:color-contrast] .selected > .svc-meta > .meta-item[data-health="responding"] > .meta-key #90979c on #293318 = 4.48 (need )  ×8 e.g. dark/lime:worlds, dark/lime:worlds-menu, dark/lime:worlds-selected
+- [axe:color-contrast] .selected > .svc-meta > .meta-item:nth-child(3) > .meta-key #90979c on #293318 = 4.48 (need )  ×8 e.g. dark/lime:worlds, dark/lime:worlds-menu, dark/lime:worlds-selected
+- [text] span.meta-key #90979c on #293318 = 4.49 (need 4.5)  ×8 e.g. dark/lime:worlds, dark/lime:worlds-menu, dark/lime:worlds-selected
+- [focus-visible:focus-ring] button.rail-button.tour-target #a9d636 on #fbfaf3 = 1.62 (need 3)  ×7 e.g. light/lime:studio-tour-step3, light/lime:studio-lower, light/lime:studio-menu
+- [placeholder] input #757575 on #1e222b = 3.46 (need 4.5)  ×6 e.g. dark/lime:discover, dark/lime:discover-empty, dark/lime:create-configure
+- [boundary] input #e1dfd1 on #f7f5ea = 1.22 (need 3)  ×4 e.g. light/lime:discover, light/lime:discover-empty, system-light/lime:discover
+- [boundary] select #e1dfd1 on #f7f5ea = 1.22 (need 3)  ×4 e.g. light/lime:discover, light/lime:discover-empty, system-light/lime:discover
+- [boundary] select#setting-appearance-theme[name=appearance.theme] #e1dfd1 on #ffffff = 1.34 (need 3)  ×4 e.g. light/lime:settings-appearance, light/lime:settings-saved-notice, system-light/lime:settings-appearance
+- [boundary] input#setting-appearance-accent[name=appearance.accent] #e1dfd1 on #ffffff = 1.34 (need 3)  ×4 e.g. light/lime:settings-appearance, light/lime:settings-saved-notice, system-light/lime:settings-appearance
+- [boundary] select#setting-appearance-density[name=appearance.density] #e1dfd1 on #ffffff = 1.34 (need 3)  ×4 e.g. light/lime:settings-appearance, light/lime:settings-saved-notice, system-light/lime:settings-appearance
+- [boundary] input #343a46 on #12151b = 1.6 (need 3)  ×4 e.g. dark/lime:discover, dark/lime:discover-empty, system-dark/lime:discover
+- [boundary] select #343a46 on #12151b = 1.6 (need 3)  ×4 e.g. dark/lime:discover, dark/lime:discover-empty, system-dark/lime:discover
+- [text] button.button.small.icon-button #c2410c on #ededee = 4.44 (need 4.5)  ×4 e.g. dark/lime:library-games, dark/lime:library-games-add, system-dark/lime:library-games
+- [hover:text] button.button.small.icon-button #c2410c on #ededee = 4.44 (need 4.5)  ×4 e.g. dark/lime:library-games, dark/lime:library-games-add, system-dark/lime:library-games
+- [active:text] button.button.small.icon-button #c2410c on #ededee = 4.44 (need 4.5)  ×4 e.g. dark/lime:library-games, dark/lime:library-games-add, system-dark/lime:library-games
+- [boundary] select#setting-appearance-theme[name=appearance.theme] #343a46 on #1e222b = 1.39 (need 3)  ×4 e.g. dark/lime:settings-appearance, dark/lime:settings-saved-notice, system-dark/lime:settings-appearance
+- [boundary] input#setting-appearance-accent[name=appearance.accent] #343a46 on #1e222b = 1.39 (need 3)  ×4 e.g. dark/lime:settings-appearance, dark/lime:settings-saved-notice, system-dark/lime:settings-appearance
+- [boundary] select#setting-appearance-density[name=appearance.density] #343a46 on #1e222b = 1.39 (need 3)  ×4 e.g. dark/lime:settings-appearance, dark/lime:settings-saved-notice, system-dark/lime:settings-appearance
+- [boundary] input#setting-appearance-reducedMotion.switch[name=appearance.reducedMotion] #0b0d11 on #1e222b = 1.22 (need 3)  ×4 e.g. dark/lime:settings-appearance, dark/lime:settings-saved-notice, system-dark/lime:settings-appearance
+- [boundary] input #e1dfd1 on #ffffff = 1.34 (need 3)  ×3 e.g. light/lime:create-select, light/lime:create-configure, system-light/lime:create-configure
+- [boundary] select[name=apiVersion] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:create-configure, system-light/lime:create-configure
+- [boundary] input[name=name] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:create-configure, system-light/lime:create-configure
+- [boundary] input[name=project.title] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:create-configure, system-light/lime:create-configure
+- [boundary] input[name=project.description] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:create-configure, system-light/lime:create-configure
+- [boundary] input[name=project.author] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:create-configure, system-light/lime:create-configure
+- [boundary] input[name=project.version] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:create-configure, system-light/lime:create-configure
+- [boundary] input[name=project.license] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:create-configure, system-light/lime:create-configure
+- [boundary] select[name=runtime.engine] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:create-configure, system-light/lime:create-configure
+- [boundary] input[name=services.*.console.platform] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:create-configure, system-light/lime:create-configure
+- [boundary] input[name=services.*.emulator.source] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:create-configure, system-light/lime:create-configure
+- [boundary] input[name=services.*.emulator.source.path] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:create-configure, system-light/lime:create-configure
+- [boundary] input[name=services.*.emulator.source.sha256] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:create-configure, system-light/lime:create-configure
+- [boundary] input[name=services.*.emulator.source.url] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:create-configure, system-light/lime:create-configure
+- [boundary] input[name=services.*.emulator.executable] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:create-configure, system-light/lime:create-configure
+- [boundary] input[name=services.*.emulator.args] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:create-configure, system-light/lime:create-configure
+- [boundary] input[name=services.*.game.title] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:create-configure, system-light/lime:create-configure
+- [boundary] input[name=services.*.game.platform] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:create-configure, system-light/lime:create-configure
+- [boundary] input[name=services.*.game.source] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:create-configure, system-light/lime:create-configure
+- [boundary] input[name=services.*.game.source.path] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:create-configure, system-light/lime:create-configure
+- [boundary] input[name=services.*.game.source.sha256] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:create-configure, system-light/lime:create-configure
+- [boundary] input[name=services.*.game.source.url] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:create-configure, system-light/lime:create-configure
+- [boundary] input[name=services.*.controls.gamepads] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:create-configure, system-light/lime:create-configure
+- [boundary] input[name=services.*.depends_on] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:create-configure, system-light/lime:create-configure
+- [boundary] input[name=services.*.console.model] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:create-configure, system-light/lime:create-configure
+- [boundary] select[name=services.*.environment.os] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:create-configure, system-light/lime:create-configure
+- [boundary] input[name=services.*.environment.distribution] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:create-configure, system-light/lime:create-configure
+- [boundary] input[name=services.*.environment.image] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:create-configure, system-light/lime:create-configure
+- [boundary] input[name=services.*.environment.build] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:create-configure, system-light/lime:create-configure
+- [boundary] input[name=services.*.environment.command] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:create-configure, system-light/lime:create-configure
+- [boundary] input[name=services.*.environment.args] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:create-configure, system-light/lime:create-configure
+- [boundary] input[name=services.*.environment.workingDir] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:create-configure, system-light/lime:create-configure
+- [boundary] input[name=services.*.emulator.source.maxBytes] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:create-configure, system-light/lime:create-configure
+- [boundary] input[name=services.*.game.source.maxBytes] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:create-configure, system-light/lime:create-configure
+- [boundary] input[name=services.*.resources.cpus] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:create-configure, system-light/lime:create-configure
+- [boundary] input[name=services.*.resources.memory] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:create-configure, system-light/lime:create-configure
+- [boundary] input[name=services.*.storage.saves] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:create-configure, system-light/lime:create-configure
+- [boundary] input[name=services.*.storage.writable] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:create-configure, system-light/lime:create-configure
+- [boundary] select[name=services.*.network.mode] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:create-configure, system-light/lime:create-configure
+- [boundary] select[name=services.*.outputs.video] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:create-configure, system-light/lime:create-configure
+- [boundary] select[name=services.*.outputs.audio] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:create-configure, system-light/lime:create-configure
+- [boundary] input[name=services.*.outputs.port] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:create-configure, system-light/lime:create-configure
+- [boundary] select[name=services.*.lifecycle.restart] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:create-configure, system-light/lime:create-configure
+- [boundary] input[name=services.*.lifecycle.stopGraceSeconds] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:create-configure, system-light/lime:create-configure
+- [boundary] select#setting-language[name=language] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:settings-language, system-light/lime:settings-language
+- [boundary] input#setting-runtime-kiriPath[name=runtime.kiriPath] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:settings-runtime, system-light/lime:settings-runtime
+- [boundary] input#setting-runtime-socket[name=runtime.socket] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:settings-runtime, system-light/lime:settings-runtime
+- [boundary] input#setting-runtime-pythonPath[name=runtime.pythonPath] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:settings-runtime, system-light/lime:settings-runtime
+- [boundary] input#setting-runtime-defaultCpus[name=runtime.defaultCpus] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:settings-runtime, system-light/lime:settings-runtime
+- [boundary] input#setting-runtime-defaultMemory[name=runtime.defaultMemory] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:settings-runtime, system-light/lime:settings-runtime
+- [boundary] input#setting-runtime-portStart[name=runtime.portStart] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:settings-runtime, system-light/lime:settings-runtime
+- [boundary] input#setting-runtime-portEnd[name=runtime.portEnd] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:settings-runtime, system-light/lime:settings-runtime
+- [boundary] input#setting-registry-url[name=registry.url] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:settings-registry, system-light/lime:settings-registry
+- [boundary] input#setting-registry-pinnedVersion[name=registry.pinnedVersion] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:settings-registry, system-light/lime:settings-registry
+- [boundary] input#setting-registry-cacheSizeMb[name=registry.cacheSizeMb] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:settings-registry, system-light/lime:settings-registry
+- [boundary] input#setting-library-dataFolder[name=library.dataFolder] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:settings-library, system-light/lime:settings-library
+- [boundary] select#setting-sandboxes-restart[name=sandboxes.restart] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:settings-sandboxes, system-light/lime:settings-sandboxes
+- [boundary] select#setting-controllers-defaults-nes[name=controllers.defaults.nes] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:settings-controllers, system-light/lime:settings-controllers
+- [boundary] select#setting-controllers-defaults-snes[name=controllers.defaults.snes] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:settings-controllers, system-light/lime:settings-controllers
+- [boundary] select#setting-controllers-defaults-n64[name=controllers.defaults.n64] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:settings-controllers, system-light/lime:settings-controllers
+- [boundary] select#setting-controllers-defaults-gb[name=controllers.defaults.gb] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:settings-controllers, system-light/lime:settings-controllers
+- [boundary] select#setting-controllers-defaults-gbc[name=controllers.defaults.gbc] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:settings-controllers, system-light/lime:settings-controllers
+- [boundary] select#setting-controllers-defaults-gba[name=controllers.defaults.gba] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:settings-controllers, system-light/lime:settings-controllers
+- [boundary] select#setting-controllers-defaults-a2600[name=controllers.defaults.a2600] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:settings-controllers, system-light/lime:settings-controllers
+- [boundary] select#setting-controllers-defaults-sms[name=controllers.defaults.sms] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:settings-controllers, system-light/lime:settings-controllers
+- [boundary] select#setting-controllers-defaults-ngp[name=controllers.defaults.ngp] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:settings-controllers, system-light/lime:settings-controllers
+- [boundary] select#setting-controllers-defaults-ws[name=controllers.defaults.ws] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:settings-controllers, system-light/lime:settings-controllers
+- [boundary] select#setting-controllers-defaults-vb[name=controllers.defaults.vb] #e1dfd1 on #ffffff = 1.34 (need 3)  ×2 e.g. light/lime:settings-controllers, system-light/lime:settings-controllers
+- [boundary] select[name=apiVersion] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:create-configure, system-dark/lime:create-configure
+- [boundary] input[name=name] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:create-configure, system-dark/lime:create-configure
+- [boundary] input[name=project.title] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:create-configure, system-dark/lime:create-configure
+- [boundary] input[name=project.description] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:create-configure, system-dark/lime:create-configure
+- [boundary] input[name=project.author] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:create-configure, system-dark/lime:create-configure
+- [boundary] input[name=project.version] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:create-configure, system-dark/lime:create-configure
+- [boundary] input[name=project.license] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:create-configure, system-dark/lime:create-configure
+- [boundary] select[name=runtime.engine] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:create-configure, system-dark/lime:create-configure
+- [boundary] input[name=services.*.console.platform] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:create-configure, system-dark/lime:create-configure
+- [boundary] input[name=services.*.emulator.source] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:create-configure, system-dark/lime:create-configure
+- [boundary] input[name=services.*.emulator.source.path] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:create-configure, system-dark/lime:create-configure
+- [boundary] input[name=services.*.emulator.source.sha256] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:create-configure, system-dark/lime:create-configure
+- [boundary] input[name=services.*.emulator.source.url] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:create-configure, system-dark/lime:create-configure
+- [boundary] input[name=services.*.emulator.executable] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:create-configure, system-dark/lime:create-configure
+- [boundary] input[name=services.*.emulator.args] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:create-configure, system-dark/lime:create-configure
+- [boundary] input[name=services.*.game.title] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:create-configure, system-dark/lime:create-configure
+- [boundary] input[name=services.*.game.platform] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:create-configure, system-dark/lime:create-configure
+- [boundary] input[name=services.*.game.source] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:create-configure, system-dark/lime:create-configure
+- [boundary] input[name=services.*.game.source.path] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:create-configure, system-dark/lime:create-configure
+- [boundary] input[name=services.*.game.source.sha256] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:create-configure, system-dark/lime:create-configure
+- [boundary] input[name=services.*.game.source.url] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:create-configure, system-dark/lime:create-configure
+- [boundary] input[name=services.*.controls.gamepads] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:create-configure, system-dark/lime:create-configure
+- [boundary] input[name=services.*.depends_on] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:create-configure, system-dark/lime:create-configure
+- [boundary] input[name=services.*.console.model] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:create-configure, system-dark/lime:create-configure
+- [boundary] select[name=services.*.environment.os] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:create-configure, system-dark/lime:create-configure
+- [boundary] input[name=services.*.environment.distribution] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:create-configure, system-dark/lime:create-configure
+- [boundary] input[name=services.*.environment.image] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:create-configure, system-dark/lime:create-configure
+- [boundary] input[name=services.*.environment.build] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:create-configure, system-dark/lime:create-configure
+- [boundary] input[name=services.*.environment.command] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:create-configure, system-dark/lime:create-configure
+- [boundary] input[name=services.*.environment.args] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:create-configure, system-dark/lime:create-configure
+- [boundary] input[name=services.*.environment.workingDir] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:create-configure, system-dark/lime:create-configure
+- [boundary] input[name=services.*.emulator.source.maxBytes] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:create-configure, system-dark/lime:create-configure
+- [boundary] input[name=services.*.game.source.maxBytes] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:create-configure, system-dark/lime:create-configure
+- [boundary] input[name=services.*.resources.cpus] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:create-configure, system-dark/lime:create-configure
+- [boundary] input[name=services.*.resources.memory] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:create-configure, system-dark/lime:create-configure
+- [boundary] input[name=services.*.storage.saves] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:create-configure, system-dark/lime:create-configure
+- [boundary] input[name=services.*.storage.writable] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:create-configure, system-dark/lime:create-configure
+- [boundary] select[name=services.*.network.mode] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:create-configure, system-dark/lime:create-configure
+- [boundary] select[name=services.*.outputs.video] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:create-configure, system-dark/lime:create-configure
+- [boundary] select[name=services.*.outputs.audio] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:create-configure, system-dark/lime:create-configure
+- [boundary] input[name=services.*.outputs.port] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:create-configure, system-dark/lime:create-configure
+- [boundary] select[name=services.*.lifecycle.restart] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:create-configure, system-dark/lime:create-configure
+- [boundary] input[name=services.*.lifecycle.stopGraceSeconds] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:create-configure, system-dark/lime:create-configure
+- [boundary] input #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:create-configure, system-dark/lime:create-configure
+- [boundary] textarea.terminal #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:create-configure, system-dark/lime:create-configure
+- [boundary] select#setting-language[name=language] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:settings-language, system-dark/lime:settings-language
+- [boundary] input#setting-runtime-kiriPath[name=runtime.kiriPath] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:settings-runtime, system-dark/lime:settings-runtime
+- [boundary] input#setting-runtime-socket[name=runtime.socket] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:settings-runtime, system-dark/lime:settings-runtime
+- [boundary] input#setting-runtime-pythonPath[name=runtime.pythonPath] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:settings-runtime, system-dark/lime:settings-runtime
+- [boundary] input#setting-runtime-defaultCpus[name=runtime.defaultCpus] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:settings-runtime, system-dark/lime:settings-runtime
+- [boundary] input#setting-runtime-defaultMemory[name=runtime.defaultMemory] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:settings-runtime, system-dark/lime:settings-runtime
+- [boundary] input#setting-runtime-portStart[name=runtime.portStart] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:settings-runtime, system-dark/lime:settings-runtime
+- [boundary] input#setting-runtime-portEnd[name=runtime.portEnd] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:settings-runtime, system-dark/lime:settings-runtime
+- [boundary] input#setting-registry-url[name=registry.url] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:settings-registry, system-dark/lime:settings-registry
+- [boundary] input#setting-registry-pinnedVersion[name=registry.pinnedVersion] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:settings-registry, system-dark/lime:settings-registry
+- [boundary] input#setting-registry-cacheSizeMb[name=registry.cacheSizeMb] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:settings-registry, system-dark/lime:settings-registry
+- [boundary] input#setting-registry-offline.switch[name=registry.offline] #0b0d11 on #1e222b = 1.22 (need 3)  ×2 e.g. dark/lime:settings-registry, system-dark/lime:settings-registry
+- [boundary] input#setting-library-dataFolder[name=library.dataFolder] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:settings-library, system-dark/lime:settings-library
+- [boundary] select#setting-sandboxes-restart[name=sandboxes.restart] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:settings-sandboxes, system-dark/lime:settings-sandboxes
+- [boundary] select#setting-controllers-defaults-nes[name=controllers.defaults.nes] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:settings-controllers, system-dark/lime:settings-controllers
+- [boundary] select#setting-controllers-defaults-snes[name=controllers.defaults.snes] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:settings-controllers, system-dark/lime:settings-controllers
+- [boundary] select#setting-controllers-defaults-n64[name=controllers.defaults.n64] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:settings-controllers, system-dark/lime:settings-controllers
+- [boundary] select#setting-controllers-defaults-gb[name=controllers.defaults.gb] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:settings-controllers, system-dark/lime:settings-controllers
+- [boundary] select#setting-controllers-defaults-gbc[name=controllers.defaults.gbc] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:settings-controllers, system-dark/lime:settings-controllers
+- [boundary] select#setting-controllers-defaults-gba[name=controllers.defaults.gba] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:settings-controllers, system-dark/lime:settings-controllers
+- [boundary] select#setting-controllers-defaults-a2600[name=controllers.defaults.a2600] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:settings-controllers, system-dark/lime:settings-controllers
+- [boundary] select#setting-controllers-defaults-sms[name=controllers.defaults.sms] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:settings-controllers, system-dark/lime:settings-controllers
+- [boundary] select#setting-controllers-defaults-ngp[name=controllers.defaults.ngp] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:settings-controllers, system-dark/lime:settings-controllers
+- [boundary] select#setting-controllers-defaults-ws[name=controllers.defaults.ws] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:settings-controllers, system-dark/lime:settings-controllers
+- [boundary] select#setting-controllers-defaults-vb[name=controllers.defaults.vb] #343a46 on #1e222b = 1.39 (need 3)  ×2 e.g. dark/lime:settings-controllers, system-dark/lime:settings-controllers
+- [boundary] textarea #e1dfd1 on #ffffff = 1.34 (need 3)  ×1 e.g. light/lime:create-select

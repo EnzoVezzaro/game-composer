@@ -10,7 +10,9 @@
 // and writes JPEG screenshots of light and dark.
 //
 //   GC_QA_SIMULATED_STATUS=1 npx electron scripts/contrast-audit/run.cjs <outJson> [<shotDir>]
-//   CONTRAST_THEMES=light,dark  CONTRAST_VIEWS=studio,worlds  (optional filters)
+//   CONTRAST_THEMES=light,dark  CONTRAST_ACCENTS=lime,mint  CONTRAST_VIEWS=studio,worlds  (optional filters)
+//   CONTRAST_SHOT_ACCENT_VIEWS=studio,settings-appearance  views captured for non-lime accents
+// Report keys are "<theme>/<accent>" (accents from Settings › Appearance).
 const path = require('node:path');
 const fs = require('node:fs');
 const os = require('node:os');
@@ -23,9 +25,12 @@ const USER_DATA = process.env.GC_QA_USER_DATA ? path.resolve(process.env.GC_QA_U
 app.setPath('userData', USER_DATA);
 require('../qa-launch.cjs');
 
+const OWNED_ROOTS = [USER_DATA, process.env.GAMECOMPOSER_DATA_DIR].filter(Boolean).map((p) => path.resolve(p) + path.sep);
 const AXE = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 const PAGE = fs.readFileSync(path.join(__dirname, 'page-audit.js'), 'utf8');
 const THEMES = (process.env.CONTRAST_THEMES || 'light,dark,system-light,system-dark').split(',');
+const ACCENTS = (process.env.CONTRAST_ACCENTS || 'lime,mint,blue,amber').split(',');
+const SHOT_ACCENT_VIEWS = (process.env.CONTRAST_SHOT_ACCENT_VIEWS || 'studio,worlds,discover,create-select,settings-appearance').split(',');
 const VIEW_FILTER = process.env.CONTRAST_VIEWS ? process.env.CONTRAST_VIEWS.split(',') : null;
 
 // Interactive selectors whose hover / focus / active / selected states are measured.
@@ -70,10 +75,10 @@ async function main(win) {
   const snapshot = await js(`(() => { const s = window.GCStudio.snapshot(); return { project: (s.projects[0] || {}).configPath || '', instance: (s.instances[0] || {}).instance || '1' }; })()`);
   const templateId = await js(`(async () => { const r = await window.gameComposerDesktop.registryRequest('registry.catalog'); return ((r.data && r.data.entries) || []).find(e => e.kind === 'template')?.id || ''; })()`);
 
-  const setTheme = async (theme) => {
+  const setTheme = async (theme, accent = 'lime') => {
     const [pref, os] = theme.startsWith('system') ? ['system', theme.split('-')[1]] : [theme, theme];
     nativeTheme.themeSource = os;
-    await js(`(async () => { const s = await window.gameComposerDesktop.getSettings(); s.appearance = { ...s.appearance, theme: '${pref}' }; s.language = 'en'; window.GCStudio.applyPreferences(s); return true; })()`);
+    await js(`(async () => { const s = await window.gameComposerDesktop.getSettings(); s.appearance = { ...s.appearance, theme: '${pref}', accent: '${accent}' }; s.language = 'en'; window.GCStudio.applyPreferences(s); return true; })()`);
     await wait(800);
   };
   const go = async (route) => { await js(`(() => { window.GCStudio.navigate(${JSON.stringify(route)}); document.querySelector('.workspace').scrollTop = 0; return true; })()`); await wait(600); };
@@ -103,7 +108,10 @@ async function main(win) {
     { name: 'create-select', run: async () => { await go('wizard'); await wait(300); await js(`(() => { const i = document.querySelector('input[aria-label="Sandbox name"]'); if (i) { i.value = 'contrast-audit-draft'; i.dispatchEvent(new Event('input')); } return true; })()`); } },
     { name: 'create-configure', skip: () => !templateId, run: async () => { await go(`registry/detail/${encodeURIComponent(templateId)}`); await waitFor('detail', shellReady); await click('[data-action="use"]'); await wait(500); await js(`(() => { const i = document.querySelector('input[aria-label="Sandbox name"]'); if (i) { i.value = 'contrast-audit-draft'; i.dispatchEvent(new Event('input')); } return true; })()`); await nextStage(); await wait(700); } },
     { name: 'create-review', skip: () => !templateId, run: async () => { await nextStage(); await wait(700); } },
-    { name: 'manifest-editor', skip: () => !snapshot.project, run: async () => { await go(`sandbox/${encodeURIComponent(snapshot.project)}#${snapshot.instance}`); await wait(800); } },
+    // Only a project inside this run's throwaway folders may be opened: Kiri
+    // lists every instance on the machine, including the owner's sandboxes.
+    // The same split editor is measured in create-configure.
+    { name: 'manifest-editor', skip: () => !snapshot.project || !OWNED_ROOTS.some((root) => snapshot.project.startsWith(root)), run: async () => { await go(`sandbox/${encodeURIComponent(snapshot.project)}#${snapshot.instance}`); await wait(800); } },
     ...['appearance', 'language', 'runtime', 'registry', 'library', 'sandboxes', 'controllers', 'menuBar', 'about'].map((group) => ({
       name: `settings-${group}`,
       run: async () => { await go(`settings/${group}`); await waitFor(`settings ${group}`, `(() => { const s = document.querySelector('#view-shell .settings-section'); return Boolean(s && s.getAttribute('aria-busy') !== 'true' && !document.querySelector('#view-shell [data-source="detecting"]')); })()`); await wait(200); },
@@ -127,8 +135,10 @@ async function main(win) {
   }
 
   const report = { generatedAt: new Date().toISOString(), userData: USER_DATA, themes: {}, templateId, project: snapshot.project ? 'present' : 'none' };
-  for (const theme of THEMES) {
-    await setTheme(theme);
+  for (const combo of THEMES.flatMap((t) => ACCENTS.map((a) => [t, a]))) {
+    const [baseTheme, accent] = combo;
+    const theme = `${baseTheme}/${accent}`;
+    await setTheme(baseTheme, accent);
     report.themes[theme] = {};
     for (const view of VIEWS) {
       if (view.skip && view.skip()) { report.themes[theme][view.name] = { skipped: true }; continue; }
@@ -140,20 +150,34 @@ async function main(win) {
       entry.heading = await js(`([...document.querySelectorAll('.view')].find(v => !v.hidden)?.querySelector('h1')?.innerText || '')`);
       entry.states = {};
       for (const [label, forced] of [['hover', ['hover']], ['focus-visible', ['focus', 'focus-visible']], ['active', ['active', 'hover']]]) {
-        const ids = await forceStates(forced);
+        let ids = await forceStates(forced);
         await wait(80);
-        const axe = await js(`window.__contrastAudit.axeRun({ include: ${JSON.stringify(STATEFUL.map((s) => [s]))} })`);
-        const extra = label === 'focus-visible'
-          ? await js(`window.__contrastAudit.focusRingChecks(${JSON.stringify(STATEFUL.join(', '))})`)
-          : await js(`window.__contrastAudit.textChecks(${JSON.stringify(STATEFUL.join(', '))})`);
-        entry.states[label] = { axe: axe.violations, checks: extra.filter((c) => !c.pass && !c.disabled) };
+        const measure = async () => {
+          const axe = await js(`window.__contrastAudit.axeRun({ include: ${JSON.stringify(STATEFUL.map((s) => [s]))} })`);
+          const extra = label === 'focus-visible'
+            ? await js(`window.__contrastAudit.focusRingChecks(${JSON.stringify(STATEFUL.join(', '))})`)
+            : await js(`window.__contrastAudit.textChecks(${JSON.stringify(STATEFUL.join(', '))})`);
+          return { axe: axe.violations, checks: extra.filter((c) => !c.pass && !c.disabled) };
+        };
+        let result = await measure();
+        // A live re-render (status refresh) can replace forced nodes with
+        // fresh ones that carry no forced state. Re-force once and re-measure
+        // before recording a failure; a real failure survives the retry.
+        if (result.axe.length || result.checks.length) {
+          for (const nodeId of ids) { try { await dbg.sendCommand('CSS.forcePseudoState', { nodeId, forcedPseudoClasses: [] }); } catch { /* detached */ } }
+          ids = await forceStates(forced);
+          await wait(120);
+          result = { ...(await measure()), retried: true };
+        }
+        entry.states[label] = result;
         for (const nodeId of ids) { try { await dbg.sendCommand('CSS.forcePseudoState', { nodeId, forcedPseudoClasses: [] }); } catch { /* detached */ } }
       }
       report.themes[theme][view.name] = entry;
       const fails = entry.axe.violations.length;
       console.log(`[contrast] ${theme} ${view.name}: axe ${fails} violations, ${entry.axe.incomplete.length} incomplete`);
-      if (shotDir && (theme === 'light' || theme === 'dark')) {
-        const dir = path.join(shotDir, theme);
+      const shoot = (baseTheme === 'light' || baseTheme === 'dark') && (accent === 'lime' || SHOT_ACCENT_VIEWS.includes(view.name));
+      if (shotDir && shoot) {
+        const dir = accent === 'lime' ? path.join(shotDir, baseTheme) : path.join(shotDir, 'accents', `${accent}-${baseTheme}`);
         fs.mkdirSync(dir, { recursive: true });
         win.setContentSize(1278, 832); await wait(250); win.setContentSize(1280, 832); await wait(450);
         const image = await win.webContents.capturePage();
