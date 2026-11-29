@@ -120,3 +120,15 @@ test('a game card names its saved console instead of the raw id', () => {
   assert.ok(library.render(items, 'games', i18n.t).includes('nes · Lab NES'));
   assert.ok(library.render({ games: [{ id: 'g', name: 'G', platform: 'nes', consoleId: 'jsnes-nes' }] }, 'games', i18n.t).includes('nes · jsnes-nes'));
 });
+
+// QA sweep 2026-11-29: the Controllers tab said "Your library is empty" while
+// the Consoles and Games tabs had items.
+test('an empty tab in a non-empty library does not claim the whole library is empty', () => {
+  const items = { consoles: [{ id: 'c', name: 'JSNES', platform: 'nes' }], games: [], controllers: [] };
+  const html = library.render(items, 'controllers', i18n.t);
+  assert.ok(html.includes('data-empty="controllers"'));
+  assert.ok(!html.includes('library is empty'), html);
+  assert.ok(html.includes('No controllers saved yet.'));
+  assert.ok(html.includes('>Add controller</button>'));
+  assert.ok(library.render({ consoles: [], games: [], controllers: [] }, 'controllers', i18n.t).includes('library is empty'));
+});

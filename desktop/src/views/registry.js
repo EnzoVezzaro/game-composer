@@ -12,6 +12,19 @@
       (!q || `${e.name || ''} ${e.publisher || ''} ${e.description || ''}`.toLowerCase().includes(q)));
   }
 
+  // Options for the "Compatible console" filter: each platform (any console),
+  // then every console entry by its catalog name. Values stay the ids `filter` matches.
+  function consoleOptions(entries, platformName = (id) => String(id).toUpperCase(), t = k => k) {
+    const list = entries || [];
+    const platforms = [...new Set(list.flatMap((e) => [e.platform]).filter(Boolean))]
+      .map((id) => ({ value: id, text: `${platformName(id)} · ${t('discover.anyConsole')}` }))
+      .sort((a, b) => a.text.localeCompare(b.text));
+    const consoles = list.filter((e) => e.kind === 'console' && e.id)
+      .map((e) => ({ value: e.id, text: String(e.name || e.id) }))
+      .sort((a, b) => a.text.localeCompare(b.text));
+    return [...platforms, ...consoles];
+  }
+
   // kind filter chips + console filter + search input (labels localized)
   function chips(activeKind = '', activeConsole = '', consoles = [], t = k => k) {
     const kinds = ['', ...KINDS].map(k =>
@@ -48,11 +61,11 @@
   <p>${esc(e.description || '')}</p>
   <p>${esc(e.publisher || '')} · ${esc(t('registry.version'))} ${esc(e.version || '')} · ${esc(e.license || '')}</p>
   ${e.verified ? `<p data-verified>${esc(t('registry.verified'))}</p>` : ''}
-  <p><a href="${esc(e.sourceUrl || '#')}" rel="noreferrer noopener">${esc(t('registry.source'))}</a></p>
-  <button type="button" data-action="add" data-id="${esc(e.id)}">${esc(t('registry.add'))}</button>
+  ${e.sourceUrl ? `<p><a href="${esc(e.sourceUrl)}" rel="noreferrer noopener">${esc(t('registry.source'))}</a></p>` : ''}
+  ${e.kind === 'template' ? '' : `<button type="button" data-action="add" data-id="${esc(e.id)}">${esc(t('registry.add'))}</button>`}
   <button type="button" class="primary" data-action="use" data-id="${esc(e.id)}">${esc(t('registry.use'))}</button>
 </article>`;
   }
 
-  return { KINDS, filter, chips, cards, detail };
+  return { KINDS, filter, consoleOptions, chips, cards, detail };
 });

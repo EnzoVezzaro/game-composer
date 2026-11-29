@@ -24,7 +24,7 @@
     const field = (labelKey, control, hint) => node('label', { className: 'field' }, [
       node('span', { text: t(labelKey) }), control, hint ? node('small', { text: hint }) : null,
     ]);
-    function select(labelKey, options, selected, { placeholder = labelKey, required = true } = {}) {
+    function select(labelKey, options, selected, { placeholder = 'field.choose', required = true } = {}) {
       const item = node('select', { 'aria-label': t(labelKey), required });
       item.append(node('option', { value: '', text: t(placeholder) }));
       for (const option of options) item.append(node('option', { value: option.id, text: option.name || option.id }));
@@ -243,9 +243,16 @@
       container.querySelectorAll('[data-action="edit"]').forEach((item) => item.addEventListener('click', () => openForm(route, item.dataset.id)));
       container.querySelectorAll('[data-action="remove"]').forEach((item) => item.addEventListener('click', async () => {
         if (item.dataset.confirm !== 'true') {
+          const label = item.getAttribute('aria-label');
           item.dataset.confirm = 'true';
           item.textContent = t('library.confirmRemove');
-          setTimeout(() => { if (item.dataset) { item.dataset.confirm = 'false'; item.textContent = t('library.remove'); } }, CONFIRM_MS);
+          // The accessible name carries the confirm step too, not only the visible text.
+          if (item.dataset.name) item.setAttribute('aria-label', t('library.confirmRemoveNamed', { name: item.dataset.name }));
+          setTimeout(() => {
+            if (!item.dataset) return;
+            item.dataset.confirm = 'false'; item.textContent = t('library.remove');
+            if (label !== null) item.setAttribute('aria-label', label);
+          }, CONFIRM_MS);
           return;
         }
         try {

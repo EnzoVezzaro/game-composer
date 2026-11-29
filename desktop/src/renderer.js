@@ -246,7 +246,7 @@
       sandboxes,
       menuOpen: null,
       selected: sandboxes.rows[state.selected] ? state.selected : sandboxes.order[0] || null,
-      notice: 'Project closed here. Its sandboxes keep running in Kiri until you stop them.',
+      notice: tr('worlds.projectClosed', 'Project closed here. Its sandboxes keep running in Kiri until you stop them.'),
     });
   }
 
@@ -347,7 +347,7 @@
       : checking ? 'Checking the Python environment…'
         : !ready ? 'Projects open once the Python setup above is fixed.'
           : count === 1 ? `Open: ${state.projects[0].configPath}`
-            : count > 1 ? `${count} projects open. Open more to run them side by side.` : '';
+            : count > 1 ? tr('home.projectsOpen', `${count} projects open. Open more to run them side by side.`, { count }) : '';
     renderError(state.projectError, ui.projectError, ui.projectErrorTitle, ui.projectErrorNext, ui.projectErrorDetail);
     renderTemplates();
     renderStudioHome();
@@ -432,7 +432,7 @@
       ]),
       pill(row.status),
       node('button', {
-        type: 'button', className: 'button small', text: 'Inspect',
+        type: 'button', className: 'button small', text: tr('home.inspect', 'Inspect'),
         'aria-label': `Inspect ${row.service} #${row.instance}`,
         onClick: () => { setState({ selected: row.key }); goView('sandboxes'); },
       }),
@@ -505,7 +505,8 @@
       }
     }
     if (projects !== state.projects) {
-      setState({ projects, openedAt, notice: `Reopened ${projects.length} project${projects.length === 1 ? '' : 's'} with sandboxes in Kiri.` });
+      setState({ projects, openedAt, notice: projects.length === 1 ? tr('home.reopenedOne', 'Reopened 1 project with sandboxes in Kiri.')
+        : tr('home.reopenedMany', `Reopened ${projects.length} projects with sandboxes in Kiri.`, { count: projects.length }) });
       await refresh({ quiet: true });
     }
   }
@@ -581,7 +582,7 @@
       setState({
         sandboxes: model.reduceSandboxes(state.sandboxes, { type: 'action-success', operation, keys, output, at: at() }),
         actionError: operation === 'logs' ? state.actionError : null,
-        notice: `${capital(operation)} finished for ${label} at ${formatTime(at())}.`,
+        notice: opNotice('worlds.opFinished', operation, label, at()),
       });
     } catch (error) {
       const described = describeError(error);
@@ -589,7 +590,7 @@
       setState({
         sandboxes: model.reduceSandboxes(state.sandboxes, { type: 'action-failure', operation, keys, error: described, at: at() }),
         actionError: { ...described, operation, target },
-        notice: `${capital(operation)} failed for ${targetLabel(target)} at ${formatTime(at())}.`,
+        notice: opNotice('worlds.opFailed', operation, targetLabel(target), at()),
       });
     }
     if (operation !== 'logs') await refresh({ quiet: true });
@@ -602,11 +603,12 @@
     await Promise.all(groups.map((group) => runAction(operation, { configPath: group.configPath, instance: group.instance, services: [] })));
     // Each instance reported on its own; sum them up so the last one does not hide the rest.
     const failed = groups.filter((group) => group.rowKeys.some((key) => state.sandboxes.rows[key]?.lastAction === operation && state.sandboxes.rows[key]?.status === 'error'));
-    const count = (n) => `${n} instance${n === 1 ? '' : 's'}`;
+    const count = (n) => instances(n);
     setState({
       notice: failed.length
-        ? `${capital(operation)} failed for ${count(failed.length)} of ${count(groups.length)} at ${formatTime(Date.now())}.`
-        : `${capital(operation)} finished for ${count(groups.length)} at ${formatTime(Date.now())}.`,
+        ? tr('worlds.opFailedOf', `${capital(operation)} failed for ${count(failed.length)} of ${count(groups.length)} at ${formatTime(Date.now())}.`,
+          { op: opLabel(operation), failed: count(failed.length), total: count(groups.length), time: formatTime(Date.now()) })
+        : opNotice('worlds.opFinished', operation, count(groups.length), Date.now()),
     });
   }
 
@@ -700,7 +702,18 @@
     const target = rowTarget(row);
     await runAction('stop', target);
     const after = state.sandboxes.rows[row.key];
-    if (after && after.status !== 'error') await runAction('up', target);
+    if (!after || after.status === 'error') return;
+    await runAction('up', target);
+    // Report the action the person chose, not its second half ("Up finished").
+    if (!state.actionError) setState({ notice: opNotice('worlds.opFinished', 'restart', targetLabel(target), Date.now()) });
+  }
+  function opLabel(operation) { return tr(`worlds.op.${operation}`, capital(operation)); }
+  function opNotice(key, operation, who, when) {
+    const fallback = `${capital(operation)} ${key === 'worlds.opFailed' ? 'failed' : 'finished'} for ${who} at ${formatTime(when)}.`;
+    return tr(key, fallback, { op: opLabel(operation), who, time: formatTime(when) });
+  }
+  function instances(n) {
+    return n === 1 ? tr('worlds.instancesOne', '1 instance') : tr('worlds.instancesMany', `${n} instances`, { count: n });
   }
 
   // Row and detail-panel actions. Destructive ones confirm first.
@@ -748,7 +761,10 @@
   }
 
   function pill(status, extra = '') {
-    return node('span', { className: 'pill', dataset: { status }, text: `${model.STATUS_LABELS[status]}${extra}` });
+    return node('span', { className: 'pill', dataset: { status }, text: `${statusLabel(status)}${extra}` });
+  }
+  function statusLabel(status) {
+    return tr(`status.${status === 'error' ? 'errorLabel' : status}`, model.STATUS_LABELS[status]);
   }
 
   // Counts shown beside the voxel stage are the same Kiri-derived counts as the
@@ -806,7 +822,7 @@
       pill(model.mapRuntimeState(record.state).status),
       node('span', { className: 'cell-sub', text: record.manifest || 'manifest unknown (made by an older version)' }),
       record.manifest ? node('button', {
-        type: 'button', className: 'button small', text: 'Open project',
+        type: 'button', className: 'button small', text: tr('worlds.openProject', 'Open project'),
         'aria-label': `Open the project that owns ${record.container}`,
         onClick: () => openProject(() => desktop.restoreProject(record.manifest), null),
       }) : node('span'),
@@ -829,7 +845,7 @@
     const spec = row.spec;
     ui.detailTitle.textContent = `${spec.name} #${row.instance}`;
     ui.detailStatus.dataset.status = row.status;
-    ui.detailStatus.textContent = model.STATUS_LABELS[row.status];
+    ui.detailStatus.textContent = statusLabel(row.status);
     ui.detailSub.textContent = row.error ? `${row.error.title}. ${row.error.next}` : `${projectLabel(row.configPath)} · ${row.detail}`;
     if (ui.detailActions) {
       const controls = worlds.detailControls(row);
@@ -873,17 +889,18 @@
         node('dd', { className: /Declared/.test(term) ? 'declared' : '', text: value }),
       ]));
     }
-    const hasLogs = Boolean(row.logs);
+    // Logs belong to a container; after Remove containers the old tail is gone too.
+    const hasLogs = Boolean(row.logs) && Boolean(row.container);
     ui.detailLog.hidden = !hasLogs;
     if (hasLogs && ui.detailLog.textContent !== row.logs) {
       ui.detailLog.textContent = row.logs;
       ui.detailLog.scrollTop = ui.detailLog.scrollHeight;
     }
-    ui.logNote.textContent = row.logsError
-      ? `Logs unavailable: ${row.logsError.title}. ${row.logsError.next}`
-      : !row.container ? 'No container yet, so there are no logs. Press Up to start it.'
-        : row.status === 'running' ? `Following logs every ${LOG_POLL_MS / 1000} s while running.`
-          : hasLogs ? 'Showing the last loaded logs.' : 'No logs loaded. Press Refresh logs to read them.';
+    ui.logNote.textContent = row.logsError && row.container
+      ? tr('worlds.logsUnavailable', `Logs unavailable: ${row.logsError.title}. ${row.logsError.next}`, { title: row.logsError.title, next: row.logsError.next })
+      : !row.container ? tr('worlds.logsNoContainer', 'No container yet, so there are no logs. Press Start to run it.')
+        : row.status === 'running' ? tr('worlds.logsFollowing', `Following logs every ${LOG_POLL_MS / 1000} s while running.`, { seconds: LOG_POLL_MS / 1000 })
+          : hasLogs ? tr('worlds.logsLast', 'Showing the last loaded logs.') : tr('worlds.logsNone', 'No logs loaded. Press Refresh logs to read them.');
   }
 
   // "Last read from Kiri 2 minutes ago" from the real listing timestamp.
@@ -944,7 +961,8 @@
     ui.sandboxesSub.textContent = !open
       ? 'Open a project to see its sandboxes.'
       : count === 1 ? `${state.projects[0].config?.name ?? 'Project'} · ${state.projects[0].configPath}`
-        : `${count} projects · ${plural(state.sandboxes.groups.filter((group) => !group.placeholder).length, 'instance')}`;
+        : tr('worlds.projectsInstances', `${count} projects · ${plural(state.sandboxes.groups.filter((group) => !group.placeholder).length, 'instance')}`,
+          { count, instances: instances(state.sandboxes.groups.filter((group) => !group.placeholder).length) });
     ui.notice.textContent = state.notice;
     const error = state.actionError;
     renderError(error ? { ...error, title: `${capital(error.operation)}: ${error.title}` } : null,
@@ -970,8 +988,8 @@
     ui.navCount.hidden = total === 0;
     ui.navCount.textContent = String(total);
     const count = state.projects.length;
-    ui.projectName.textContent = count === 0 ? 'No project open'
-      : count === 1 ? (state.projects[0].config?.name ?? 'Project') : `${count} projects`;
+    ui.projectName.textContent = count === 0 ? tr('crumb.noProject', 'No project open')
+      : count === 1 ? (state.projects[0].config?.name ?? 'Project') : tr('chip.projectsMany', `${count} projects`, { count });
     ui.projectName.dataset.hasProject = count === 0 ? 'false' : 'true';
   }
 
@@ -1171,12 +1189,22 @@
       if (!project || typeof project !== 'object') return null;
       const configPath = project.configPath || project.manifestPath;
       if (typeof configPath !== 'string' || !configPath) return null;
-      const opened = {
+      const origin = project.origin || { kind: 'created', id: project.id || configPath };
+      let opened = {
         ...project,
         configPath,
         projectId: project.projectId || project.id || '',
-        origin: project.origin || { kind: 'created', id: project.id || configPath },
+        origin,
       };
+      // The main process keeps its own open-project map; without it every
+      // status poll, Logs, Stop and Down fail with "not open in this window".
+      // Listing first lets main accept the new manifest, then restore loads
+      // the manifest as written (with the sandbox's real name).
+      try {
+        await desktop.listSandboxes();
+        const restored = await desktop.restoreProject(configPath);
+        if (restored && typeof restored === 'object') opened = { ...opened, ...restored, configPath, origin };
+      } catch { /* the renderer copy still shows the rows; main-side actions report their own error */ }
       await openProject(() => opened, opened.projectId || opened.id || 'file');
       await refresh({ quiet: true });
       return snapshot();

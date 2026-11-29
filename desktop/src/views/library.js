@@ -31,15 +31,18 @@
   }
 
   // Empty state keeps the "library is empty" line and adds the tab's one next step.
-  function emptyState(kind, t = k => k) {
-    return `<section data-empty="${esc(kind)}"><p>${esc(t('empty.library'))}</p><p>${esc(t(`library.empty.${kind}`))}</p>`
+  // "Library is empty" only when every tab is empty; otherwise name this tab.
+  function emptyState(kind, t = k => k, items = {}) {
+    const anyItems = Object.keys(KINDS).some((key) => Array.isArray(items?.[key]) && items[key].length);
+    const lead = anyItems ? t(`library.emptyTab.${kind}`) : t('empty.library');
+    return `<section data-empty="${esc(kind)}"><p>${esc(lead)}</p><p>${esc(t(`library.empty.${kind}`))}</p>`
       + `<button type="button" class="primary" data-action="add" data-kind="${esc(kind)}">${esc(t(ADD_KEY[kind]))}</button></section>`;
   }
 
   // `coverFor(item, kind)` may return a local image URL for the cover band.
   function render(items, kind, t = k => k, coverFor = null) {
     const list = (items && items[kind]) || [];
-    if (!list.length) return emptyState(kind, t);
+    if (!list.length) return emptyState(kind, t, items);
     const cover = (item) => {
       const src = typeof coverFor === 'function' ? coverFor(item, kind) : '';
       return src ? `<div class="cover"><img src="${esc(src)}" alt="" aria-hidden="true"></div>` : '';
@@ -50,7 +53,7 @@
   <h2>${esc(item.title || item.name)}</h2>
   <p>${esc(summary(item, kind, t, items))}</p>
   ${kind === 'games' ? `<button type="button" aria-pressed="${Boolean(item.favorite)}" data-favorite="${esc(item.id)}">${item.favorite ? '★' : '☆'}</button>` : ''}
-  <div class="card-actions">${editable(item) ? `<button type="button" data-action="edit" data-id="${esc(item.id)}">${esc(t('library.edit'))}</button>` : ''}<button type="button" class="danger" data-action="remove" data-id="${esc(item.id)}" aria-label="${esc(t('library.removeNamed', { name: item.title || item.name || item.id }))}">${esc(t('library.remove'))}</button></div>
+  <div class="card-actions">${editable(item) ? `<button type="button" data-action="edit" data-id="${esc(item.id)}">${esc(t('library.edit'))}</button>` : ''}<button type="button" class="danger" data-action="remove" data-id="${esc(item.id)}" data-name="${esc(item.title || item.name || item.id)}" aria-label="${esc(t('library.removeNamed', { name: item.title || item.name || item.id }))}">${esc(t('library.remove'))}</button></div>
 </article>`).join('');
   }
 

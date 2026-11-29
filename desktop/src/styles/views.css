@@ -86,7 +86,8 @@ input[aria-invalid="true"] { border-color: var(--danger); }
 .library-grid section[data-empty] { grid-column: 1 / -1; }
 .rom-drop { display: grid; place-items: center; min-height: 92px; margin: 12px 0; padding: 16px; border: 2px dashed var(--lime-line); border-radius: var(--radius); background: var(--lime-soft); color: var(--ink); text-align: center; font: 500 14px/1.4 var(--ui); cursor: pointer; }
 .rom-drop.is-dragging { border-style: solid; border-color: var(--line-strong); }
-.field { display: grid; gap: 6px; margin-bottom: 14px; }
+.field { display: grid; gap: 6px; margin-bottom: 14px; min-width: 0; }
+.field > select, .field > input, .field > textarea { max-width: 100%; min-width: 0; }
 .field > span { font: 600 13px/1.2 var(--ui); }
 .field small { color: var(--muted); font-size: 12px; }
 .form-actions, .create-actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; margin-top: 18px; }
