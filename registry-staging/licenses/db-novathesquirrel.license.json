@@ -1,0 +1,37 @@
+{
+  "title": "Nova the Squirrel",
+  "slug": "novathesquirrel",
+  "gameLicense": "GPL-3.0-or-later",
+  "assetsLicense": "CC-BY-NC-SA-4.0",
+  "developer": "Nova Squirrel",
+  "repository": "https://github.com/NovaSquirrel/NovaTheSquirrel",
+  "platform": "NES",
+  "typetag": "game",
+  "date": "2019-04-30",
+  "tags": [
+    "Open Source"
+  ],
+  "play": {
+    "enable": true
+  },
+  "screenshots": [
+    "1.png",
+    "2.png",
+    "1.gif",
+    "2.gif"
+  ],
+  "files": [
+    {
+      "default": true,
+      "filename": "nova.nes",
+      "playable": true
+    }
+  ],
+  "gameComposerLicenseNotice": {
+    "license": "GPL-3.0-or-later",
+    "licenseMetadataUrl": "https://raw.githubusercontent.com/nesdev-org/homebrew-db/7410c2d3e7cebbea4b4c68fd151c76c4aa46791c/entries/novathesquirrel/game.json",
+    "canonicalRomUrl": "https://raw.githubusercontent.com/nesdev-org/homebrew-db/7410c2d3e7cebbea4b4c68fd151c76c4aa46791c/entries/novathesquirrel/nova.nes",
+    "sha256": "e4780e90b9d1587489bfb797d2ca395be21371ea9262fa9f87f99324ec6960ab",
+    "size": 262160
+  }
+}

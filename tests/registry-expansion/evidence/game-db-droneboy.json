@@ -1,0 +1,220 @@
+{
+  "at": "2026-11-29T04:13:25+00:00",
+  "entryId": "game-db-droneboy",
+  "platform": "gb",
+  "core": "gb",
+  "game": {
+    "kind": "game",
+    "id": "db-droneboy",
+    "version": "1.0.0",
+    "publisher": "purefunktion",
+    "name": "Droneboy",
+    "description": "Droneboy for GB \u2014 MIT. Source: Homebrew Hub database entry droneboy.",
+    "platform": "gb",
+    "consoles": [
+      "ejs-gb-gambatte",
+      "ejs-gb-mgba"
+    ],
+    "license": "MIT",
+    "licenseFile": "licenses/db-droneboy.license.json",
+    "sourceUrl": "https://github.com/purefunktion/Droneboy",
+    "tags": [
+      "gb",
+      "homebrew",
+      "open-license"
+    ],
+    "rom": {
+      "fileName": "droneboy.gb",
+      "bundled": false,
+      "url": "https://raw.githubusercontent.com/gbdev/database/da546b35b9f732177a417701d527d3d9ce1df39d/entries/droneboy/droneboy.gb",
+      "sha256": "5c7aeadb6ee836f6091975d5e57c0759705c4c3d5ead5d19cd6496f7c7e8134a",
+      "size": 32768
+    },
+    "files": [
+      {
+        "path": "licenses/db-droneboy.license.json",
+        "size": 844,
+        "sha256": "96157580419f53ac09b81bd4d6bf78aead1e55413c7113360dafd0776ef45fd1"
+      }
+    ],
+    "size": 32768,
+    "verified": true
+  },
+  "playerUrl": "http://127.0.0.1:49463/",
+  "state": {
+    "started": true,
+    "paused": false,
+    "failedToStart": false,
+    "system": "gb",
+    "gameUrl": "/rom",
+    "frameCount": 203
+  },
+  "finalState": {
+    "started": true,
+    "paused": false,
+    "frameCount": 533,
+    "inputLog": [
+      {
+        "button": "START",
+        "index": 3,
+        "pressed": true,
+        "ok": true,
+        "t": 1795925593338,
+        "iso": "2026-11-29T04:13:13.338Z"
+      },
+      {
+        "button": "START",
+        "index": 3,
+        "pressed": false,
+        "ok": true,
+        "t": 1795925593533,
+        "iso": "2026-11-29T04:13:13.533Z"
+      },
+      {
+        "button": "BUTTON_2",
+        "index": 0,
+        "pressed": true,
+        "ok": true,
+        "t": 1795925593755,
+        "iso": "2026-11-29T04:13:13.755Z"
+      },
+      {
+        "button": "BUTTON_2",
+        "index": 0,
+        "pressed": false,
+        "ok": true,
+        "t": 1795925593936,
+        "iso": "2026-11-29T04:13:13.936Z"
+      },
+      {
+        "button": "DPAD_UP",
+        "index": 4,
+        "pressed": true,
+        "ok": true,
+        "t": 1795925594158,
+        "iso": "2026-11-29T04:13:14.158Z"
+      },
+      {
+        "button": "DPAD_UP",
+        "index": 4,
+        "pressed": false,
+        "ok": true,
+        "t": 1795925594340,
+        "iso": "2026-11-29T04:13:14.340Z"
+      },
+      {
+        "button": "DPAD_RIGHT",
+        "index": 7,
+        "pressed": true,
+        "ok": true,
+        "t": 1795925594563,
+        "iso": "2026-11-29T04:13:14.563Z"
+      },
+      {
+        "button": "DPAD_RIGHT",
+        "index": 7,
+        "pressed": false,
+        "ok": true,
+        "t": 1795925594752,
+        "iso": "2026-11-29T04:13:14.752Z"
+      },
+      {
+        "button": "BUTTON_1",
+        "index": 8,
+        "pressed": true,
+        "ok": true,
+        "t": 1795925594988,
+        "iso": "2026-11-29T04:13:14.988Z"
+      },
+      {
+        "button": "BUTTON_1",
+        "index": 8,
+        "pressed": false,
+        "ok": true,
+        "t": 1795925595174,
+        "iso": "2026-11-29T04:13:15.174Z"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "button": "START",
+      "accepted": true
+    },
+    {
+      "button": "BUTTON_2",
+      "accepted": true
+    },
+    {
+      "button": "DPAD_UP",
+      "accepted": true
+    },
+    {
+      "button": "DPAD_RIGHT",
+      "accepted": true
+    },
+    {
+      "button": "BUTTON_1",
+      "accepted": true
+    }
+  ],
+  "events": [
+    {
+      "at": "2026-11-29T04:13:05.581Z",
+      "event": "goto",
+      "status": 200
+    },
+    {
+      "at": "2026-11-29T04:13:06.499Z",
+      "event": "start-click"
+    },
+    {
+      "at": "2026-11-29T04:13:13.336Z",
+      "event": "before-frame",
+      "sha256": "fe63c6586025ff3ad7987faac2a9e0019490fc0fb6ee46ce6cb098dfd5ec6afe",
+      "frameCount": 203
+    },
+    {
+      "at": "2026-11-29T04:13:17.324Z",
+      "event": "after-frame",
+      "sha256": "1277cf709c3820a65678a37dfdd3e5cdb8974a6a8cb61a9e18725afb8f275476",
+      "frameCount": 533,
+      "inputCount": 10
+    }
+  ],
+  "consoleErrors": [],
+  "frames": {
+    "before": {
+      "file": "/Users/mac/orca/workspaces/game-composer/gc-registry-expand/tests/registry-expansion/evidence/ejs-gb-gambatte__ngp-pad-before.png",
+      "bytes": 3363,
+      "sha256": "fe63c6586025ff3ad7987faac2a9e0019490fc0fb6ee46ce6cb098dfd5ec6afe"
+    },
+    "after": {
+      "file": "/Users/mac/orca/workspaces/game-composer/gc-registry-expand/tests/registry-expansion/evidence/ejs-gb-gambatte__ngp-pad-after.png",
+      "bytes": 4302,
+      "sha256": "1277cf709c3820a65678a37dfdd3e5cdb8974a6a8cb61a9e18725afb8f275476"
+    }
+  },
+  "checks": {
+    "player_http_ok": true,
+    "emulator_started": true,
+    "core_matches": true,
+    "frame_captured": true,
+    "input_reached_core": true,
+    "frame_changed": true,
+    "frames_advanced": true
+  },
+  "status": "PASS",
+  "captureExit": 0,
+  "captureOutput": "ejs-gb-gambatte__ngp-pad PASS core=gb frames=203->533 inputs=10 sha=fe63c65860->1277cf709c\n\n",
+  "upOutput": "gb: started http://127.0.0.1:49463/\n\n",
+  "down": {
+    "exit": 0,
+    "output": "gb: removed; saves and user data preserved\n\n"
+  },
+  "consoleId": "ejs-gb-gambatte",
+  "controllerId": "ngp-pad",
+  "sandbox": "gc-exp-11-ejs-gb-gambatte-db-droneboy",
+  "manifest": "/Users/mac/orca/workspaces/game-composer/gc-registry-expand/tests/registry-expansion/.data/sandboxes/gc-exp-11-ejs-gb-gambatte-db-droneboy/gamecomposer.yml",
+  "evidencePath": "tests/registry-expansion/evidence/game-db-droneboy.json"
+}

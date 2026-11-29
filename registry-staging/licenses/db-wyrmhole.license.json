@@ -1,0 +1,34 @@
+{
+  "screenshots": [
+    "cover.png",
+    "3CzsYl.png",
+    "QM4jhv.png"
+  ],
+  "typetag": "game",
+  "repository": "https://github.com/QuinnPainter/Wyrmhole",
+  "gameLicense": "MIT",
+  "tags": [
+    "Shooter",
+    "gb-showdown-22"
+  ],
+  "files": [
+    {
+      "default": true,
+      "filename": "Wyrmhole.gb",
+      "playable": true
+    }
+  ],
+  "developer": "quinnp",
+  "date": "2022-06-12T10:00:00",
+  "website": "https://quinnp.itch.io/wyrmhole",
+  "slug": "wyrmhole",
+  "title": "WYRMHOLE",
+  "description": "A fast-paced tunnel shooter for Game Boy",
+  "gameComposerLicenseNotice": {
+    "license": "MIT",
+    "licenseMetadataUrl": "https://raw.githubusercontent.com/gbdev/database/da546b35b9f732177a417701d527d3d9ce1df39d/entries/wyrmhole/game.json",
+    "canonicalRomUrl": "https://raw.githubusercontent.com/gbdev/database/da546b35b9f732177a417701d527d3d9ce1df39d/entries/wyrmhole/Wyrmhole.gb",
+    "sha256": "a5e07f89119ee9c93aa50ec1ff828b2441781fa9b1a137f03af7b6c53ce03252",
+    "size": 32768
+  }
+}

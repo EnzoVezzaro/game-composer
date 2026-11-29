@@ -1,0 +1,172 @@
+{
+  "at": "2026-11-29T04:26:04.682Z",
+  "entryId": "ejs-gbc-gambatte__gbc-pad",
+  "platform": "gbc",
+  "core": "gb",
+  "game": "Tobu Tobu Girl Deluxe",
+  "playerUrl": "http://127.0.0.1:51136/",
+  "state": {
+    "started": true,
+    "paused": false,
+    "failedToStart": false,
+    "system": "gb",
+    "gameUrl": "/rom",
+    "frameCount": 209
+  },
+  "finalState": {
+    "started": true,
+    "paused": false,
+    "frameCount": 451,
+    "inputLog": [
+      {
+        "button": "START",
+        "index": 3,
+        "pressed": true,
+        "ok": true,
+        "t": 1795926360756,
+        "iso": "2026-11-29T04:26:00.756Z"
+      },
+      {
+        "button": "START",
+        "index": 3,
+        "pressed": false,
+        "ok": true,
+        "t": 1795926360942,
+        "iso": "2026-11-29T04:26:00.942Z"
+      },
+      {
+        "button": "BUTTON_2",
+        "index": 0,
+        "pressed": true,
+        "ok": true,
+        "t": 1795926361171,
+        "iso": "2026-11-29T04:26:01.171Z"
+      },
+      {
+        "button": "BUTTON_2",
+        "index": 0,
+        "pressed": false,
+        "ok": true,
+        "t": 1795926361353,
+        "iso": "2026-11-29T04:26:01.353Z"
+      },
+      {
+        "button": "DPAD_UP",
+        "index": 4,
+        "pressed": true,
+        "ok": true,
+        "t": 1795926361575,
+        "iso": "2026-11-29T04:26:01.575Z"
+      },
+      {
+        "button": "DPAD_UP",
+        "index": 4,
+        "pressed": false,
+        "ok": true,
+        "t": 1795926361758,
+        "iso": "2026-11-29T04:26:01.758Z"
+      },
+      {
+        "button": "DPAD_RIGHT",
+        "index": 7,
+        "pressed": true,
+        "ok": true,
+        "t": 1795926361980,
+        "iso": "2026-11-29T04:26:01.980Z"
+      },
+      {
+        "button": "DPAD_RIGHT",
+        "index": 7,
+        "pressed": false,
+        "ok": true,
+        "t": 1795926362162,
+        "iso": "2026-11-29T04:26:02.162Z"
+      },
+      {
+        "button": "BUTTON_1",
+        "index": 8,
+        "pressed": true,
+        "ok": true,
+        "t": 1795926362384,
+        "iso": "2026-11-29T04:26:02.384Z"
+      },
+      {
+        "button": "BUTTON_1",
+        "index": 8,
+        "pressed": false,
+        "ok": true,
+        "t": 1795926362572,
+        "iso": "2026-11-29T04:26:02.572Z"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "button": "START",
+      "accepted": true
+    },
+    {
+      "button": "BUTTON_2",
+      "accepted": true
+    },
+    {
+      "button": "DPAD_UP",
+      "accepted": true
+    },
+    {
+      "button": "DPAD_RIGHT",
+      "accepted": true
+    },
+    {
+      "button": "BUTTON_1",
+      "accepted": true
+    }
+  ],
+  "events": [
+    {
+      "at": "2026-11-29T04:25:55.842Z",
+      "event": "goto",
+      "status": 200
+    },
+    {
+      "at": "2026-11-29T04:25:56.078Z",
+      "event": "start-click"
+    },
+    {
+      "at": "2026-11-29T04:26:00.755Z",
+      "event": "before-frame",
+      "sha256": "d33fb792d1537688d5e10d4a47f2b2b48e0b7f964c960ead0f82a82cc89a0948",
+      "frameCount": 209
+    },
+    {
+      "at": "2026-11-29T04:26:04.682Z",
+      "event": "after-frame",
+      "sha256": "ecfd3251f52d262d2811220ab0f6ad3511f65b141e00fa25b148ab2d7d5029cb",
+      "frameCount": 451,
+      "inputCount": 10
+    }
+  ],
+  "consoleErrors": [],
+  "frames": {
+    "before": {
+      "file": "/Users/mac/orca/workspaces/game-composer/gc-registry-expand/tests/registry-expansion/evidence/ejs-gbc-gambatte__gbc-pad-before.png",
+      "bytes": 5638,
+      "sha256": "d33fb792d1537688d5e10d4a47f2b2b48e0b7f964c960ead0f82a82cc89a0948"
+    },
+    "after": {
+      "file": "/Users/mac/orca/workspaces/game-composer/gc-registry-expand/tests/registry-expansion/evidence/ejs-gbc-gambatte__gbc-pad-after.png",
+      "bytes": 6029,
+      "sha256": "ecfd3251f52d262d2811220ab0f6ad3511f65b141e00fa25b148ab2d7d5029cb"
+    }
+  },
+  "checks": {
+    "player_http_ok": true,
+    "emulator_started": true,
+    "core_matches": true,
+    "frame_captured": true,
+    "input_reached_core": true,
+    "frame_changed": true,
+    "frames_advanced": true
+  },
+  "status": "PASS"
+}

@@ -1,0 +1,39 @@
+{
+  "title": "RHDE: Furniture Fight",
+  "slug": "rhde",
+  "gameLicense": "FSFAP",
+  "developer": "Damian Yerrick",
+  "repository": "https://github.com/pinobatch/rhde-nes",
+  "platform": "NES",
+  "typetag": "game",
+  "date": "2014-05-05",
+  "tags": [
+    "Open Source",
+    "Strategy"
+  ],
+  "play": {
+    "enable": false
+  },
+  "screenshots": [
+    "rhde-title.png",
+    "rhde-help.png",
+    "rhde-raceselect.png",
+    "rhde-play.png",
+    "RHDE_scene_with_bat.jpg",
+    "Poli_with_rocket_launcher.png"
+  ],
+  "files": [
+    {
+      "default": true,
+      "filename": "rhde.nes",
+      "playable": true
+    }
+  ],
+  "gameComposerLicenseNotice": {
+    "license": "FSFAP",
+    "licenseMetadataUrl": "https://raw.githubusercontent.com/nesdev-org/homebrew-db/7410c2d3e7cebbea4b4c68fd151c76c4aa46791c/entries/rhde/game.json",
+    "canonicalRomUrl": "https://raw.githubusercontent.com/nesdev-org/homebrew-db/7410c2d3e7cebbea4b4c68fd151c76c4aa46791c/entries/rhde/rhde.nes",
+    "sha256": "b2c4748a5b3651e393572046daf126213653b58b55472cdfdf4b863834dd0241",
+    "size": 32784
+  }
+}

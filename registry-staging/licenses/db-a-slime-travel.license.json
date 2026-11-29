@@ -1,0 +1,30 @@
+{
+  "developer": "Dribble Studios",
+  "files": [
+    {
+      "default": true,
+      "filename": "aslimetravel.gbc",
+      "playable": true
+    }
+  ],
+  "license": "Zlib",
+  "platform": "GBC",
+  "screenshots": [
+    "aslimetravel0.png",
+    "aslimetravel1.bmp",
+    "aslimetravel2.bmp"
+  ],
+  "slug": "a-slime-travel",
+  "tags": [
+    "Platform"
+  ],
+  "title": "A Slime Travel",
+  "typetag": "game",
+  "gameComposerLicenseNotice": {
+    "license": "Zlib",
+    "licenseMetadataUrl": "https://raw.githubusercontent.com/gbdev/database/da546b35b9f732177a417701d527d3d9ce1df39d/entries/a-slime-travel/game.json",
+    "canonicalRomUrl": "https://raw.githubusercontent.com/gbdev/database/da546b35b9f732177a417701d527d3d9ce1df39d/entries/a-slime-travel/aslimetravel.gbc",
+    "sha256": "a92919a1e0d78683f0a245de55d3fc1a0fc07df74a758084ab2e552cb3bc115c",
+    "size": 262144
+  }
+}

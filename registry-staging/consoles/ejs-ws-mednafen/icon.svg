@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="WonderSwan (EmulatorJS Mednafen)">
+  <rect width="96" height="96" rx="12" fill="#141a24"/>
+  <rect x="8" y="8" width="80" height="80" rx="8" fill="#22304a"/>
+  <text x="48" y="54" text-anchor="middle" font-family="monospace" font-size="20" fill="#dce7f7">WS</text>
+</svg>

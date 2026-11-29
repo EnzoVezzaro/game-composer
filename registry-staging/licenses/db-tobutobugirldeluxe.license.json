@@ -1,0 +1,34 @@
+{
+  "developer": "Tangram Games",
+  "files": [
+    {
+      "default": true,
+      "filename": "tobudx.gb",
+      "playable": true
+    }
+  ],
+  "license": "MIT",
+  "onlineplay": true,
+  "platform": "GB",
+  "gameWebsite": "https://tangramgames.itch.io/tobu-tobu-girl-deluxe",
+  "repository": "https://github.com/SimonLarsen/tobutobugirl-dx",
+  "screenshots": [
+    "1.png",
+    "2.png",
+    "3.png"
+  ],
+  "slug": "tobutobugirldeluxe",
+  "tags": [
+    "Open Source",
+    "Action"
+  ],
+  "title": "Tobu Tobu Girl Deluxe",
+  "typetag": "game",
+  "gameComposerLicenseNotice": {
+    "license": "MIT",
+    "licenseMetadataUrl": "https://raw.githubusercontent.com/gbdev/database/da546b35b9f732177a417701d527d3d9ce1df39d/entries/tobutobugirldeluxe/game.json",
+    "canonicalRomUrl": "https://raw.githubusercontent.com/gbdev/database/da546b35b9f732177a417701d527d3d9ce1df39d/entries/tobutobugirldeluxe/tobudx.gb",
+    "sha256": "0a0e8018dbbc8d7f8cd99f05e7cdc7b4cc9e358ecfe9377ebfb2291a84c6e310",
+    "size": 262144
+  }
+}

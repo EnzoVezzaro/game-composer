@@ -10,3 +10,6 @@ node_modules/
 
 # Taste Skill browser profiles (runtime state, not project files)
 landing/.taste-skill/chrome-*/
+
+.probe-data/
+.probe-data2/

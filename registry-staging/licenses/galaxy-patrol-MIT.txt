@@ -1,0 +1,11 @@
+Game Composer license notice
+
+NES Galaxy Patrol — MIT
+
+Author: rlannon
+Source: https://github.com/rlannon/NES_GalaxyPatrol
+The upstream repository states MIT; see the canonical source for the full text.
+
+ROM: https://raw.githubusercontent.com/rlannon/NES_GalaxyPatrol/master/galaxypatrol.nes
+SHA-256: 97c1757ffd6a5bc1a591809b2b0f8988741f61f6abd82889c148ecae8a2f471f
+Size: 49168 bytes

@@ -1,0 +1,219 @@
+{
+  "at": "2026-11-29T04:45:40+00:00",
+  "entryId": "game-fast-and-fourier-ngp",
+  "platform": "ngp",
+  "core": "ngp",
+  "game": {
+    "kind": "game",
+    "id": "fast-and-fourier-ngp",
+    "version": "1.0.0",
+    "publisher": "ps5-payload-dev/websrv homebrew bundle",
+    "name": "Fast And Fourier",
+    "description": "Fast And Fourier for NGP \u2014 GPL-3.0-or-later (ps5-payload-dev/websrv repository license). Homebrew ROM shipped in the GPLv3+ ps5-payload-dev/websrv repository.",
+    "platform": "ngp",
+    "consoles": [
+      "ejs-ngp-mednafen"
+    ],
+    "license": "GPL-3.0-or-later (ps5-payload-dev/websrv repository license)",
+    "licenseFile": "licenses/fast-and-fourier-ngp-GPL-3.0.txt",
+    "sourceUrl": "https://github.com/ps5-payload-dev/websrv",
+    "tags": [
+      "ngp",
+      "homebrew",
+      "gpl-3.0"
+    ],
+    "rom": {
+      "fileName": "fast-and-fourier.ngp",
+      "bundled": false,
+      "url": "https://raw.githubusercontent.com/ps5-payload-dev/websrv/7748df9d2a43822a5ebfda149f43d4f2696d640b/homebrew/Mednafen/roms/Fast%20And%20Fourier.ngp",
+      "sha256": "12f983e9f688357e71060d781cf59da02733f7d1e08f3503906bf3a4a46ee46a",
+      "size": 106496
+    },
+    "files": [
+      {
+        "path": "licenses/fast-and-fourier-ngp-GPL-3.0.txt",
+        "size": 35179,
+        "sha256": "f1cfe45077e80aeac0e269976af550b31f4c79d3bf7e5d1fe772f8ddbb555303"
+      }
+    ],
+    "size": 106496,
+    "verified": true
+  },
+  "playerUrl": "http://127.0.0.1:53205/",
+  "state": {
+    "started": true,
+    "paused": false,
+    "failedToStart": false,
+    "system": "ngp",
+    "gameUrl": "/rom",
+    "frameCount": 202
+  },
+  "finalState": {
+    "started": true,
+    "paused": false,
+    "frameCount": 445,
+    "inputLog": [
+      {
+        "button": "START",
+        "index": 3,
+        "pressed": true,
+        "ok": true,
+        "t": 1795927534016,
+        "iso": "2026-11-29T04:45:34.016Z"
+      },
+      {
+        "button": "START",
+        "index": 3,
+        "pressed": false,
+        "ok": true,
+        "t": 1795927534202,
+        "iso": "2026-11-29T04:45:34.202Z"
+      },
+      {
+        "button": "BUTTON_2",
+        "index": 0,
+        "pressed": true,
+        "ok": true,
+        "t": 1795927534424,
+        "iso": "2026-11-29T04:45:34.424Z"
+      },
+      {
+        "button": "BUTTON_2",
+        "index": 0,
+        "pressed": false,
+        "ok": true,
+        "t": 1795927534607,
+        "iso": "2026-11-29T04:45:34.607Z"
+      },
+      {
+        "button": "DPAD_UP",
+        "index": 4,
+        "pressed": true,
+        "ok": true,
+        "t": 1795927534830,
+        "iso": "2026-11-29T04:45:34.830Z"
+      },
+      {
+        "button": "DPAD_UP",
+        "index": 4,
+        "pressed": false,
+        "ok": true,
+        "t": 1795927535014,
+        "iso": "2026-11-29T04:45:35.014Z"
+      },
+      {
+        "button": "DPAD_RIGHT",
+        "index": 7,
+        "pressed": true,
+        "ok": true,
+        "t": 1795927535237,
+        "iso": "2026-11-29T04:45:35.237Z"
+      },
+      {
+        "button": "DPAD_RIGHT",
+        "index": 7,
+        "pressed": false,
+        "ok": true,
+        "t": 1795927535420,
+        "iso": "2026-11-29T04:45:35.420Z"
+      },
+      {
+        "button": "BUTTON_1",
+        "index": 8,
+        "pressed": true,
+        "ok": true,
+        "t": 1795927535648,
+        "iso": "2026-11-29T04:45:35.648Z"
+      },
+      {
+        "button": "BUTTON_1",
+        "index": 8,
+        "pressed": false,
+        "ok": true,
+        "t": 1795927535833,
+        "iso": "2026-11-29T04:45:35.833Z"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "button": "START",
+      "accepted": true
+    },
+    {
+      "button": "BUTTON_2",
+      "accepted": true
+    },
+    {
+      "button": "DPAD_UP",
+      "accepted": true
+    },
+    {
+      "button": "DPAD_RIGHT",
+      "accepted": true
+    },
+    {
+      "button": "BUTTON_1",
+      "accepted": true
+    }
+  ],
+  "events": [
+    {
+      "at": "2026-11-29T04:45:28.367Z",
+      "event": "goto",
+      "status": 200
+    },
+    {
+      "at": "2026-11-29T04:45:28.698Z",
+      "event": "start-click"
+    },
+    {
+      "at": "2026-11-29T04:45:34.013Z",
+      "event": "before-frame",
+      "sha256": "12c21ffdd3361be0be0a1f4892028b3702e10e1399be3c2633d11ffaf57e97aa",
+      "frameCount": 202
+    },
+    {
+      "at": "2026-11-29T04:45:37.963Z",
+      "event": "after-frame",
+      "sha256": "0daeacf803fc077f48fb13c7224f71e0950754d3d983adf4531601fe66ce3064",
+      "frameCount": 445,
+      "inputCount": 10
+    }
+  ],
+  "consoleErrors": [],
+  "frames": {
+    "before": {
+      "file": "/Users/mac/orca/workspaces/game-composer/gc-registry-expand/tests/registry-expansion/evidence/ejs-ngp-mednafen__ngp-pad-before.png",
+      "bytes": 3402,
+      "sha256": "12c21ffdd3361be0be0a1f4892028b3702e10e1399be3c2633d11ffaf57e97aa"
+    },
+    "after": {
+      "file": "/Users/mac/orca/workspaces/game-composer/gc-registry-expand/tests/registry-expansion/evidence/ejs-ngp-mednafen__ngp-pad-after.png",
+      "bytes": 8578,
+      "sha256": "0daeacf803fc077f48fb13c7224f71e0950754d3d983adf4531601fe66ce3064"
+    }
+  },
+  "checks": {
+    "player_http_ok": true,
+    "emulator_started": true,
+    "core_matches": true,
+    "frame_captured": true,
+    "input_reached_core": true,
+    "frame_changed": true,
+    "frames_advanced": true
+  },
+  "status": "PASS",
+  "captureExit": 0,
+  "captureOutput": "ejs-ngp-mednafen__ngp-pad PASS core=ngp frames=202->445 inputs=10 sha=12c21ffdd3->0daeacf803\n\n",
+  "upOutput": "ngp: started http://127.0.0.1:53205/\n\n",
+  "down": {
+    "exit": 0,
+    "output": "ngp: removed; saves and user data preserved\n\n"
+  },
+  "consoleId": "ejs-ngp-mednafen",
+  "controllerId": "ngp-pad",
+  "sandbox": "gc-exp-04-ejs-ngp-mednafen-fast-and-fou-fix2",
+  "manifest": "/Users/mac/orca/workspaces/game-composer/gc-registry-expand/tests/registry-expansion/.data/sandboxes/gc-exp-04-ejs-ngp-mednafen-fast-and-fou-fix2/gamecomposer.yml",
+  "evidencePath": "tests/registry-expansion/evidence/game-fast-and-fourier-ngp.json"
+}

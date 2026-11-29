@@ -1,0 +1,34 @@
+{
+  "screenshots": [
+    "cover.gif",
+    "cNaRyT.png",
+    "m9CL2Bv.png",
+    "YRJKMp.png"
+  ],
+  "typetag": "game",
+  "tags": [
+    "Action",
+    "gbajam21"
+  ],
+  "files": [
+    {
+      "default": true,
+      "filename": "MeteoRain.gba",
+      "playable": true
+    }
+  ],
+  "developer": "Dr. Ludos",
+  "website": "https://drludos.itch.io/meteorain-gba-jam-2021",
+  "slug": "meteorain-gba-jam-2021",
+  "title": "MeteoRain (GBA Jam 2021)",
+  "platform": "GBA",
+  "repository": "https://github.com/drludos/meteorain-gba",
+  "license": "MIT",
+  "gameComposerLicenseNotice": {
+    "license": "MIT",
+    "licenseMetadataUrl": "https://raw.githubusercontent.com/gbadev-org/games/fa2a53895c130c37d4a49533f8f28b559b0618a8/entries/meteorain-gba-jam-2021/game.json",
+    "canonicalRomUrl": "https://raw.githubusercontent.com/gbadev-org/games/fa2a53895c130c37d4a49533f8f28b559b0618a8/entries/meteorain-gba-jam-2021/MeteoRain.gba",
+    "sha256": "ce45d4624c385bf2aa4545aee8613cfff5f4b1f3879a0c704dfc5e349f64798d",
+    "size": 1710503
+  }
+}

@@ -97,6 +97,8 @@
   --raised: #eeede1;
   --line: #e1dfd1;
   --line-strong: #1f2430;
+  /* Form-control boundary: 3:1+ on surface, ground, rail and raised (WCAG 1.4.11). */
+  --control-line: #7a808a;
   --ink: #1f2430;
   --muted: #616874;
   --lime: #c7f144;
@@ -127,6 +129,7 @@
   --raised: #282d37;
   --line: #343a46;
   --line-strong: #0b0d11;
+  --control-line: #80879a;
   --ink: #f4f5ef;
   --muted: #aab0bd;
   --lime: #c7f144;
@@ -157,6 +160,7 @@
     --raised: #282d37;
     --line: #343a46;
     --line-strong: #0b0d11;
+    --control-line: #80879a;
     --ink: #f4f5ef;
     --muted: #aab0bd;
     --lime: #c7f144;

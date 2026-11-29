@@ -1,0 +1,36 @@
+{
+  "title": "Cybercoaster",
+  "slug": "cybercoaster",
+  "developer": "Fizzer & noby",
+  "license": "CC-BY-4.0",
+  "platform": "NES",
+  "typetag": "game",
+  "date": "2025-04-20",
+  "tags": [],
+  "play": {
+    "enable": true
+  },
+  "screenshots": [
+    "cybercoaster_000.png",
+    "cybercoaster_001.png",
+    "cybercoaster_002.png",
+    "cybercoaster_003.png"
+  ],
+  "files": [
+    {
+      "default": true,
+      "filename": "cybercoaster.nes",
+      "playable": true
+    },
+    {
+      "filename": "cybercoaster.zip"
+    }
+  ],
+  "gameComposerLicenseNotice": {
+    "license": "CC-BY-4.0",
+    "licenseMetadataUrl": "https://raw.githubusercontent.com/nesdev-org/homebrew-db/7410c2d3e7cebbea4b4c68fd151c76c4aa46791c/entries/cybercoaster/game.json",
+    "canonicalRomUrl": "https://raw.githubusercontent.com/nesdev-org/homebrew-db/7410c2d3e7cebbea4b4c68fd151c76c4aa46791c/entries/cybercoaster/cybercoaster.nes",
+    "sha256": "40a7631e1ae15b2120437f080b623ea23c11d475429d568f11d33b0f80e234b1",
+    "size": 49168
+  }
+}

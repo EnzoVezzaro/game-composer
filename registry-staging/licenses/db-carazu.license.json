@@ -1,0 +1,33 @@
+{
+  "devWebsite": "https://gamejolt.com/@MartinHoltkamp",
+  "developer": "Martin Holtkamp",
+  "files": [
+    {
+      "default": true,
+      "filename": "carazu.gb",
+      "playable": true
+    }
+  ],
+  "gameWebsite": "https://gamejolt.com/games/carazu/184403",
+  "license": "GPL-3.0-or-later",
+  "platform": "GB",
+  "repository": "https://github.com/mholtkamp/carazu",
+  "screenshots": [
+    "screenshot01.bmp",
+    "screenshot02.bmp"
+  ],
+  "slug": "carazu",
+  "tags": [
+    "Platform",
+    "Open Source"
+  ],
+  "title": "Carazu",
+  "typetag": "game",
+  "gameComposerLicenseNotice": {
+    "license": "GPL-3.0-or-later",
+    "licenseMetadataUrl": "https://raw.githubusercontent.com/gbdev/database/da546b35b9f732177a417701d527d3d9ce1df39d/entries/carazu/game.json",
+    "canonicalRomUrl": "https://raw.githubusercontent.com/gbdev/database/da546b35b9f732177a417701d527d3d9ce1df39d/entries/carazu/carazu.gb",
+    "sha256": "eef9dea9ecba15be7b21f3495e8c8bad937a0b2245cac09eec8baf61dfc91fb5",
+    "size": 262144
+  }
+}

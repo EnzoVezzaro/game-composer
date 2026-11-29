@@ -1,0 +1,37 @@
+{
+  "title": "Bit Bang",
+  "slug": "bit_bang",
+  "developer": "StudioGuma",
+  "platform": "GB",
+  "typetag": "game",
+  "screenshots": [
+    "bit_bang_logo.png"
+  ],
+  "files": [
+    {
+      "default": true,
+      "filename": "bit_bang.gb",
+      "playable": true
+    }
+  ],
+  "license": "GPL-3.0-or-later",
+  "assetLicense": "CC-BY-SA-4.0",
+  "description": "A numbers game",
+  "date": "2024-06-09",
+  "tags": [
+    "Open Source",
+    "Puzzle"
+  ],
+  "repository": "https://github.com/StudioGuma/bit_bang",
+  "gameWebsite": "https://studioguma.itch.io/bit-bang",
+  "devWebsite": "https://studioguma.itch.io",
+  "onlineplay": true,
+  "wip": false,
+  "gameComposerLicenseNotice": {
+    "license": "GPL-3.0-or-later",
+    "licenseMetadataUrl": "https://raw.githubusercontent.com/gbdev/database/da546b35b9f732177a417701d527d3d9ce1df39d/entries/bit_bang/game.json",
+    "canonicalRomUrl": "https://raw.githubusercontent.com/gbdev/database/da546b35b9f732177a417701d527d3d9ce1df39d/entries/bit_bang/bit_bang.gb",
+    "sha256": "2a4e25370cab3fa7b76a7ca630321b585be70aa4030ac776228c0641154c7735",
+    "size": 32768
+  }
+}

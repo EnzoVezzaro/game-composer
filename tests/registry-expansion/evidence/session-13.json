@@ -1,0 +1,219 @@
+{
+  "at": "2026-11-29T04:14:09+00:00",
+  "entryId": "ejs-gb-gambatte__vb-pad",
+  "platform": "gb",
+  "core": "gb",
+  "game": {
+    "kind": "game",
+    "id": "db-plantboy",
+    "version": "1.0.0",
+    "publisher": "exezin",
+    "name": "PlantBoy",
+    "description": "PlantBoy for GB \u2014 MIT. Source: Homebrew Hub database entry plantboy.",
+    "platform": "gb",
+    "consoles": [
+      "ejs-gb-gambatte",
+      "ejs-gb-mgba"
+    ],
+    "license": "MIT",
+    "licenseFile": "licenses/db-plantboy.license.json",
+    "sourceUrl": "https://github.com/exezin/PlantBoy",
+    "tags": [
+      "gb",
+      "homebrew",
+      "open-license"
+    ],
+    "rom": {
+      "fileName": "PlantBoy.gb",
+      "bundled": false,
+      "url": "https://raw.githubusercontent.com/gbdev/database/da546b35b9f732177a417701d527d3d9ce1df39d/entries/plantboy/PlantBoy.gb",
+      "sha256": "4b62569dfa8eda20912166b66306ff71885282916e78d760e2a7e3ec4ab3aa01",
+      "size": 16384
+    },
+    "files": [
+      {
+        "path": "licenses/db-plantboy.license.json",
+        "size": 890,
+        "sha256": "8719e6f28018cc688190b9b318c1a2688f4707004cecbc573d99b5db9aedcbc4"
+      }
+    ],
+    "size": 16384,
+    "verified": true
+  },
+  "playerUrl": "http://127.0.0.1:49553/",
+  "state": {
+    "started": true,
+    "paused": false,
+    "failedToStart": false,
+    "system": "gb",
+    "gameUrl": "/rom",
+    "frameCount": 203
+  },
+  "finalState": {
+    "started": true,
+    "paused": false,
+    "frameCount": 462,
+    "inputLog": [
+      {
+        "button": "START",
+        "index": 3,
+        "pressed": true,
+        "ok": true,
+        "t": 1795925642125,
+        "iso": "2026-11-29T04:14:02.125Z"
+      },
+      {
+        "button": "START",
+        "index": 3,
+        "pressed": false,
+        "ok": true,
+        "t": 1795925642322,
+        "iso": "2026-11-29T04:14:02.322Z"
+      },
+      {
+        "button": "BUTTON_2",
+        "index": 0,
+        "pressed": true,
+        "ok": true,
+        "t": 1795925642698,
+        "iso": "2026-11-29T04:14:02.698Z"
+      },
+      {
+        "button": "BUTTON_2",
+        "index": 0,
+        "pressed": false,
+        "ok": true,
+        "t": 1795925642986,
+        "iso": "2026-11-29T04:14:02.986Z"
+      },
+      {
+        "button": "DPAD_UP",
+        "index": 4,
+        "pressed": true,
+        "ok": true,
+        "t": 1795925643222,
+        "iso": "2026-11-29T04:14:03.222Z"
+      },
+      {
+        "button": "DPAD_UP",
+        "index": 4,
+        "pressed": false,
+        "ok": true,
+        "t": 1795925643408,
+        "iso": "2026-11-29T04:14:03.408Z"
+      },
+      {
+        "button": "DPAD_RIGHT",
+        "index": 7,
+        "pressed": true,
+        "ok": true,
+        "t": 1795925643631,
+        "iso": "2026-11-29T04:14:03.631Z"
+      },
+      {
+        "button": "DPAD_RIGHT",
+        "index": 7,
+        "pressed": false,
+        "ok": true,
+        "t": 1795925643815,
+        "iso": "2026-11-29T04:14:03.815Z"
+      },
+      {
+        "button": "BUTTON_1",
+        "index": 8,
+        "pressed": true,
+        "ok": true,
+        "t": 1795925644039,
+        "iso": "2026-11-29T04:14:04.039Z"
+      },
+      {
+        "button": "BUTTON_1",
+        "index": 8,
+        "pressed": false,
+        "ok": true,
+        "t": 1795925644222,
+        "iso": "2026-11-29T04:14:04.222Z"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "button": "START",
+      "accepted": true
+    },
+    {
+      "button": "BUTTON_2",
+      "accepted": true
+    },
+    {
+      "button": "DPAD_UP",
+      "accepted": true
+    },
+    {
+      "button": "DPAD_RIGHT",
+      "accepted": true
+    },
+    {
+      "button": "BUTTON_1",
+      "accepted": true
+    }
+  ],
+  "events": [
+    {
+      "at": "2026-11-29T04:13:56.110Z",
+      "event": "goto",
+      "status": 200
+    },
+    {
+      "at": "2026-11-29T04:13:56.745Z",
+      "event": "start-click"
+    },
+    {
+      "at": "2026-11-29T04:14:02.124Z",
+      "event": "before-frame",
+      "sha256": "5dbe40c48b0d1669e09cc0acd5c2ebb2b10a8b6973f7df2da8634f97bd87932c",
+      "frameCount": 203
+    },
+    {
+      "at": "2026-11-29T04:14:06.488Z",
+      "event": "after-frame",
+      "sha256": "7e1a016206b869af1b2fd37849b2e045522350e8d8113cf18c6aa10437fdc3f8",
+      "frameCount": 462,
+      "inputCount": 10
+    }
+  ],
+  "consoleErrors": [],
+  "frames": {
+    "before": {
+      "file": "/Users/mac/orca/workspaces/game-composer/gc-registry-expand/tests/registry-expansion/evidence/ejs-gb-gambatte__vb-pad-before.png",
+      "bytes": 5134,
+      "sha256": "5dbe40c48b0d1669e09cc0acd5c2ebb2b10a8b6973f7df2da8634f97bd87932c"
+    },
+    "after": {
+      "file": "/Users/mac/orca/workspaces/game-composer/gc-registry-expand/tests/registry-expansion/evidence/ejs-gb-gambatte__vb-pad-after.png",
+      "bytes": 5175,
+      "sha256": "7e1a016206b869af1b2fd37849b2e045522350e8d8113cf18c6aa10437fdc3f8"
+    }
+  },
+  "checks": {
+    "player_http_ok": true,
+    "emulator_started": true,
+    "core_matches": true,
+    "frame_captured": true,
+    "input_reached_core": true,
+    "frame_changed": true,
+    "frames_advanced": true
+  },
+  "status": "PASS",
+  "captureExit": 0,
+  "captureOutput": "ejs-gb-gambatte__vb-pad PASS core=gb frames=203->462 inputs=10 sha=5dbe40c48b->7e1a016206\n\n",
+  "upOutput": "gb: started http://127.0.0.1:49553/\n\n",
+  "down": {
+    "exit": 0,
+    "output": "gb: removed; saves and user data preserved\n\n"
+  },
+  "consoleId": "ejs-gb-gambatte",
+  "controllerId": "vb-pad",
+  "sandbox": "gc-exp-13-ejs-gb-gambatte-db-plantboy",
+  "manifest": "/Users/mac/orca/workspaces/game-composer/gc-registry-expand/tests/registry-expansion/.data/sandboxes/gc-exp-13-ejs-gb-gambatte-db-plantboy/gamecomposer.yml"
+}
