@@ -61,6 +61,7 @@ Scope added later, all still required:
 
 ### Public registry: https://github.com/EnzoVezzaro/game-composer-registry
 - Pinned at commit `fddd40bd15b9646b41bc1b55983f3a19ee3ee0c7` (tag `v1.0.0`). The `index.json` sha256 is `2cbb974fba9cb28b0349e6801158100408ff46dceb3efe0a51957a368a40e09b`.
+  - Item 212 advanced the pin to `ecdb90a49a0a7e5115421c53731a61543dde1f9a` (tag `2026.11.29`, SHA-256 `75f02abd8e527f2c637a7f65f9105623c1cf71b4be41b9a446c9dcea62a2c830`); the values above are the phase-A snapshot.
 - 17 entries:
   - 10 templates.
   - Consoles `jsnes-nes` and `emulatorjs-snes`, each with an image build context.

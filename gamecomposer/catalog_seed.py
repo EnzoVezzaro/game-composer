@@ -1,11 +1,11 @@
 """Additive seed data for the *local* SQLite catalog.
 
-The public registry (pinned at ``fddd40bd``) only ships 2 consoles, 2 games and
-3 controllers; ``local_catalog.py`` adds the N64 trio at read time.  This module
-adds enough entries to the user's local catalog (the SQLite source of truth
-introduced for item 189) to reach ten of each kind.  It never edits the remote
-index, never pushes anything, and writes only through ``Library``, which stores
-every entry in ``catalog.sqlite3``.
+The public registry (pinned at ``ecdb90a4``, tag 2026.11.29) ships 15 consoles,
+38 games, 14 controllers and 10 templates; ``local_catalog.py`` adds the N64
+trio at read time.  This module adds enough entries to the user's local catalog
+(the SQLite source of truth introduced for item 189) to reach ten of each kind.
+It never edits the remote index, never pushes anything, and writes only through
+``Library``, which stores every entry in ``catalog.sqlite3``.
 
 Provenance is recorded for every entry:
 

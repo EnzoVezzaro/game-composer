@@ -17,6 +17,12 @@ filled in with real, one-by-one sessions after the additions.
 | Source of truth | `catalog.sqlite3` via `CatalogDB`; `library.json` is a mirror. `Library.resolve_parts` turns saved configs back into registry ids. |
 | Runtime | `preview.compose` builds a v0.2 manifest from a console's `manifest` fragment + a game + a controller. `sandboxes.create*` writes it with verified assets, then `gamecompose up` builds/runs it on Kiri. Linux is the target guest; macOS is only the dev host. |
 
+> Pin update (item 212): the public registry has since advanced to commit
+> `ecdb90a49a0a7e5115421c53731a61543dde1f9a` (tag `2026.11.29`), which now
+> ships the full 15 consoles / 38 games / 14 controllers / 10 templates. The
+> `fddd40bd…` row above is the historical snapshot that this audit was taken
+> against; see [REGISTRY.md](REGISTRY.md) for the current pin.
+
 ### What a console entry needs to actually run
 
 1. `manifest.environment`: Linux guest, `build: ./image`, command/args/workingDir/env.

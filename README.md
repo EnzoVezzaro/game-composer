@@ -205,7 +205,6 @@ The full file is [gamecomposer.yml](gamecomposer.yml); the format is specified i
 
 Consoles, games and controllers come from the public registry, a separate repo with its own releases and CI: [`game-composer-registry`](https://github.com/EnzoVezzaro/game-composer-registry). Kitty reads it from a pinned commit and checks every download against its SHA-256. To add a console, game or controller, open a pull request there. See [docs/REGISTRY.md](docs/REGISTRY.md).
 
-<!-- TODO(registry-sha): confirm these counts against the pushed registry commit, then delete this line. -->
 **Public registry** (10 templates, 15 consoles, 38 games, 14 controllers):
 
 | Platform | Emulator (core) | Homebrew games |

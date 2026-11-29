@@ -8,12 +8,10 @@ which is managed and released separately from this app. Everything is listed in 
 `kind` field per entry. Its README documents the entry format, and its `tools/validate.py` and CI check every
 change.
 
-<!-- TODO(registry-sha): replace the commit, index SHA-256 and counts below with the values in
-     gamecomposer/registry.py once the registry commit is pushed. -->
 The app reads the index from a pinned commit:
 
-- commit `fddd40bd15b9646b41bc1b55983f3a19ee3ee0c7` (tag `v1.0.0`)
-- index SHA-256 `2cbb974fba9cb28b0349e6801158100408ff46dceb3efe0a51957a368a40e09b`
+- commit `ecdb90a49a0a7e5115421c53731a61543dde1f9a` (tag `2026.11.29`)
+- index SHA-256 `75f02abd8e527f2c637a7f65f9105623c1cf71b4be41b9a446c9dcea62a2c830`
 
 What the registry holds at the pinned commit:
 
@@ -129,4 +127,5 @@ Cache: `GAMECOMPOSER_CACHE_DIR`, else the platform cache folder.
 Tests: `tests/registry/test_registry.py` uses a fake in-memory registry and needs no network.
 `tests/registry/test_registry_expanded.py` checks the expanded entry shapes and the CLI against
 `tests/registry/fixtures/expanded-index.json`, a trimmed copy of the public index.
-`tests/registry/live-registry-smoke.log` records a run against the real pinned registry.
+The `.log` files in `tests/registry/` are dated evidence from the earlier `v1.0.0` pin; a fresh
+live check of the current `2026.11.29` pin is recorded in [REPORT.md](../REPORT.md).
