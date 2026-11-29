@@ -1,0 +1,39 @@
+{
+  "screenshots": [
+    "cover.png",
+    "I240lS.png",
+    "42FpQtF.png",
+    "aEyGgh.png"
+  ],
+  "typetag": "game",
+  "repository": "https://git.sr.ht/~exelotl/xniq",
+  "gameLicense": "MIT",
+  "tags": [
+    "Puzzle",
+    "gbajam21"
+  ],
+  "files": [
+    {
+      "default": true,
+      "filename": "xniq-alpha.gba",
+      "playable": true
+    }
+  ],
+  "developer": [
+    "exelotl",
+    "Rik",
+    "Pyro_Pyro"
+  ],
+  "website": "https://exelotl.itch.io/xniq",
+  "slug": "xniq",
+  "title": "xniq",
+  "description": "a CROSSNIQ clone for the GBA  (alpha)",
+  "platform": "GBA",
+  "gameComposerLicenseNotice": {
+    "license": "MIT",
+    "licenseMetadataUrl": "https://raw.githubusercontent.com/gbadev-org/games/fa2a53895c130c37d4a49533f8f28b559b0618a8/entries/xniq/game.json",
+    "canonicalRomUrl": "https://raw.githubusercontent.com/gbadev-org/games/fa2a53895c130c37d4a49533f8f28b559b0618a8/entries/xniq/xniq-alpha.gba",
+    "sha256": "49da35070ebfc3760a07354a0f90a68c16bd0590046cc99d8a7dfcd947563cc1",
+    "size": 1436448
+  }
+}

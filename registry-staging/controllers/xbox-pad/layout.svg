@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" role="img" aria-label="Xbox-style gamepad layout">
+  <rect width="240" height="200" rx="16" fill="#151b26"/>
+  <rect x="60" y="72" width="120" height="52" rx="26" fill="#222d3d"/>
+  <rect x="16" y="120" width="26" height="26" rx="13" fill="#3b587f"/><text x="29" y="138" text-anchor="middle" font-size="11" fill="#eaf1fb">a</text>
+  <rect x="50" y="120" width="26" height="26" rx="13" fill="#3b587f"/><text x="63" y="138" text-anchor="middle" font-size="11" fill="#eaf1fb">b</text>
+  <rect x="84" y="120" width="26" height="26" rx="13" fill="#3b587f"/><text x="97" y="138" text-anchor="middle" font-size="11" fill="#eaf1fb">x</text>
+  <rect x="118" y="120" width="26" height="26" rx="13" fill="#3b587f"/><text x="131" y="138" text-anchor="middle" font-size="11" fill="#eaf1fb">y</text>
+  <rect x="152" y="120" width="26" height="26" rx="13" fill="#3b587f"/><text x="165" y="138" text-anchor="middle" font-size="11" fill="#eaf1fb">lb</text>
+  <rect x="186" y="120" width="26" height="26" rx="13" fill="#3b587f"/><text x="199" y="138" text-anchor="middle" font-size="11" fill="#eaf1fb">rb</text>
+  <rect x="16" y="154" width="26" height="26" rx="13" fill="#3b587f"/><text x="29" y="172" text-anchor="middle" font-size="11" fill="#eaf1fb">lt</text>
+  <rect x="50" y="154" width="26" height="26" rx="13" fill="#3b587f"/><text x="63" y="172" text-anchor="middle" font-size="11" fill="#eaf1fb">rt</text>
+  <rect x="84" y="154" width="26" height="26" rx="13" fill="#3b587f"/><text x="97" y="172" text-anchor="middle" font-size="11" fill="#eaf1fb">sta</text>
+  <rect x="118" y="154" width="26" height="26" rx="13" fill="#3b587f"/><text x="131" y="172" text-anchor="middle" font-size="11" fill="#eaf1fb">bac</text>
+  <rect x="152" y="154" width="26" height="26" rx="13" fill="#3b587f"/><text x="165" y="172" text-anchor="middle" font-size="11" fill="#eaf1fb">dpa</text>
+</svg>

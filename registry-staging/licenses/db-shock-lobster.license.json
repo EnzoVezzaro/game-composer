@@ -1,0 +1,34 @@
+{
+  "title": "Shock Lobster",
+  "slug": "shock-lobster",
+  "developer": "tbsp",
+  "typetag": "game",
+  "tags": [
+    "gbcompo21",
+    "Open Source",
+    "gbcompo21-shortlist"
+  ],
+  "website": "https://tbsp.itch.io/shock-lobster",
+  "date": "1633053600",
+  "screenshots": [
+    "sh.png",
+    "Ubg+0m.png",
+    "k5Mb8Z.png"
+  ],
+  "files": [
+    {
+      "playable": true,
+      "filename": "shocklobster.gb"
+    }
+  ],
+  "repository": "https://github.com/tbsp/shock-lobster",
+  "license": "ZLib",
+  "platform": "GB",
+  "gameComposerLicenseNotice": {
+    "license": "ZLib",
+    "licenseMetadataUrl": "https://raw.githubusercontent.com/gbdev/database/da546b35b9f732177a417701d527d3d9ce1df39d/entries/shock-lobster/game.json",
+    "canonicalRomUrl": "https://raw.githubusercontent.com/gbdev/database/da546b35b9f732177a417701d527d3d9ce1df39d/entries/shock-lobster/shocklobster.gb",
+    "sha256": "f14efd0340903b1b00d7e8b4b39687d4bc33355ac7742267ccfddfe92f54a611",
+    "size": 32768
+  }
+}

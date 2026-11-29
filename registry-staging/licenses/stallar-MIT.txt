@@ -1,0 +1,12 @@
+Game Composer license notice
+
+Stallar — MIT
+
+Author: wendelscardua
+Source: https://github.com/wendelscardua/stallar
+The upstream repository states MIT; see the canonical source for the full text.
+
+ROM: https://github.com/wendelscardua/stallar/releases/download/0.1.0/stallar.nes
+SHA-256: b5584e142db178fc356b70d635cb290f250a85569461b5915969617740c551f0
+Size: 73744 bytes
+

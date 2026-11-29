@@ -1,0 +1,12 @@
+Game Composer license notice
+
+Famidash Demo 5 — MIT
+
+Author: tfdsoft
+Source: https://github.com/tfdsoft/famidash
+The upstream repository states MIT; see the canonical source for the full text.
+
+ROM: https://github.com/tfdsoft/famidash/releases/download/Demo5/famidash.nes
+SHA-256: 128910cf18ed312d9623249e32751329cd2696f5f870bbd65cd7ca50cece859d
+Size: 786448 bytes
+

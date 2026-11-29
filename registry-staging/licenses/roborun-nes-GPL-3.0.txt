@@ -1,0 +1,12 @@
+Game Composer license notice
+
+RoboRun NES 1.1 — GPL-3.0-or-later
+
+Author: heaven-hm
+Source: https://github.com/heaven-hm/roborun-nes
+The upstream repository states GPL-3.0-or-later; see the canonical source for the full text.
+
+ROM: https://raw.githubusercontent.com/heaven-hm/roborun-nes/master/build/RoboRun-NES_1.1.nes
+SHA-256: 16a3c5d52d8f4d71322e2e24530c66292c015f5969d38ace826a9231eb5ea516
+Size: 40976 bytes
+

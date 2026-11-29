@@ -1,0 +1,2327 @@
+{
+  "schemaVersion": 1,
+  "name": "Game Composer registry expansion staging",
+  "consoles": [
+    {
+      "id": "ejs-nes-fceumm",
+      "kind": "console",
+      "name": "NES / Famicom (EmulatorJS fceumm)",
+      "platform": "nes",
+      "model": "NES / Famicom",
+      "core": "nes",
+      "emulatorName": "fceumm",
+      "emulatorLicense": "GPL-3.0",
+      "version": "1.0.0",
+      "port": 8090,
+      "license": "GPL-3.0",
+      "licenseNote": "EmulatorJS is GPL-3.0; each libretro core is fetched from the pinned CDN at run time and is not re-hosted here."
+    },
+    {
+      "id": "ejs-nes-nestopia",
+      "kind": "console",
+      "name": "NES / Famicom (EmulatorJS nestopia)",
+      "platform": "nes",
+      "model": "NES / Famicom",
+      "core": "nestopia",
+      "emulatorName": "nestopia",
+      "emulatorLicense": "GPL-2.0",
+      "version": "1.0.0",
+      "port": 8091,
+      "license": "GPL-2.0",
+      "licenseNote": "EmulatorJS is GPL-3.0; each libretro core is fetched from the pinned CDN at run time and is not re-hosted here."
+    },
+    {
+      "id": "ejs-snes-snes9x",
+      "kind": "console",
+      "name": "SNES (EmulatorJS snes9x)",
+      "platform": "snes",
+      "model": "SNES",
+      "core": "snes9x",
+      "emulatorName": "snes9x",
+      "emulatorLicense": "GPL-2.0",
+      "version": "1.0.0",
+      "port": 8092,
+      "license": "GPL-2.0",
+      "licenseNote": "EmulatorJS is GPL-3.0; each libretro core is fetched from the pinned CDN at run time and is not re-hosted here."
+    },
+    {
+      "id": "ejs-snes-bsnes",
+      "kind": "console",
+      "name": "SNES (EmulatorJS bsnes)",
+      "platform": "snes",
+      "model": "SNES",
+      "core": "bsnes",
+      "emulatorName": "bsnes",
+      "emulatorLicense": "GPL-3.0",
+      "version": "1.0.0",
+      "port": 8093,
+      "license": "GPL-3.0",
+      "licenseNote": "EmulatorJS is GPL-3.0; each libretro core is fetched from the pinned CDN at run time and is not re-hosted here."
+    },
+    {
+      "id": "ejs-gb-gambatte",
+      "kind": "console",
+      "name": "Game Boy (EmulatorJS gambatte)",
+      "platform": "gb",
+      "model": "Game Boy",
+      "core": "gb",
+      "emulatorName": "gambatte",
+      "emulatorLicense": "GPL-2.0",
+      "version": "1.0.0",
+      "port": 8094,
+      "license": "GPL-2.0",
+      "licenseNote": "EmulatorJS is GPL-3.0; each libretro core is fetched from the pinned CDN at run time and is not re-hosted here."
+    },
+    {
+      "id": "ejs-gb-mgba",
+      "kind": "console",
+      "name": "Game Boy (EmulatorJS mGBA)",
+      "platform": "gb",
+      "model": "Game Boy",
+      "core": "mgba",
+      "emulatorName": "mGBA",
+      "emulatorLicense": "MPL-2.0",
+      "version": "1.0.0",
+      "port": 8095,
+      "license": "MPL-2.0",
+      "licenseNote": "EmulatorJS is GPL-3.0; each libretro core is fetched from the pinned CDN at run time and is not re-hosted here."
+    },
+    {
+      "id": "ejs-gbc-gambatte",
+      "kind": "console",
+      "name": "Game Boy Color (EmulatorJS gambatte)",
+      "platform": "gbc",
+      "model": "Game Boy Color",
+      "core": "gb",
+      "emulatorName": "gambatte",
+      "emulatorLicense": "GPL-2.0",
+      "version": "1.0.0",
+      "port": 8096,
+      "license": "GPL-2.0",
+      "licenseNote": "EmulatorJS is GPL-3.0; each libretro core is fetched from the pinned CDN at run time and is not re-hosted here."
+    },
+    {
+      "id": "ejs-gbc-mgba",
+      "kind": "console",
+      "name": "Game Boy Color (EmulatorJS mGBA)",
+      "platform": "gbc",
+      "model": "Game Boy Color",
+      "core": "mgba",
+      "emulatorName": "mGBA",
+      "emulatorLicense": "MPL-2.0",
+      "version": "1.0.0",
+      "port": 8097,
+      "license": "MPL-2.0",
+      "licenseNote": "EmulatorJS is GPL-3.0; each libretro core is fetched from the pinned CDN at run time and is not re-hosted here."
+    },
+    {
+      "id": "ejs-gba-mgba",
+      "kind": "console",
+      "name": "Game Boy Advance (EmulatorJS mGBA)",
+      "platform": "gba",
+      "model": "Game Boy Advance",
+      "core": "gba",
+      "emulatorName": "mGBA",
+      "emulatorLicense": "MPL-2.0",
+      "version": "1.0.0",
+      "port": 8098,
+      "license": "MPL-2.0",
+      "licenseNote": "EmulatorJS is GPL-3.0; each libretro core is fetched from the pinned CDN at run time and is not re-hosted here."
+    },
+    {
+      "id": "ejs-n64-mupen",
+      "kind": "console",
+      "name": "Nintendo 64 (EmulatorJS Mupen64Plus)",
+      "platform": "n64",
+      "model": "Nintendo 64",
+      "core": "mupen64plus_next",
+      "emulatorName": "Mupen64Plus-Next",
+      "emulatorLicense": "GPL-2.0",
+      "version": "1.0.0",
+      "port": 8099,
+      "license": "GPL-2.0",
+      "licenseNote": "EmulatorJS is GPL-3.0; each libretro core is fetched from the pinned CDN at run time and is not re-hosted here."
+    },
+    {
+      "id": "ejs-n64-parallel",
+      "kind": "console",
+      "name": "Nintendo 64 (EmulatorJS parallel-n64)",
+      "platform": "n64",
+      "model": "Nintendo 64",
+      "core": "parallel-n64",
+      "emulatorName": "parallel-n64",
+      "emulatorLicense": "GPL-2.0",
+      "version": "1.0.0",
+      "port": 8100,
+      "license": "GPL-2.0",
+      "licenseNote": "EmulatorJS is GPL-3.0; each libretro core is fetched from the pinned CDN at run time and is not re-hosted here."
+    },
+    {
+      "id": "ejs-a2600-stella",
+      "kind": "console",
+      "name": "Atari 2600 (EmulatorJS Stella 2014)",
+      "platform": "a2600",
+      "model": "Atari 2600",
+      "core": "stella2014",
+      "emulatorName": "Stella 2014",
+      "emulatorLicense": "GPL-2.0",
+      "version": "1.0.0",
+      "port": 8101,
+      "license": "GPL-2.0",
+      "licenseNote": "EmulatorJS is GPL-3.0; each libretro core is fetched from the pinned CDN at run time and is not re-hosted here."
+    }
+  ],
+  "controllers": [
+    {
+      "id": "gb-pad",
+      "kind": "controller",
+      "name": "Game Boy pad",
+      "version": "1.0.0",
+      "license": "MIT",
+      "description": "Game Boy pad input profile for Game Composer browser players.",
+      "tags": [
+        "gameboy",
+        "gamepad"
+      ],
+      "gamepads": 1,
+      "buttons": [
+        "a",
+        "b",
+        "start",
+        "select",
+        "dpad"
+      ],
+      "defaultMapping": {
+        "gb": {
+          "a": "south",
+          "b": "east",
+          "start": "start",
+          "select": "back",
+          "dpad": "dpad"
+        },
+        "gbc": {
+          "a": "south",
+          "b": "east",
+          "start": "start",
+          "select": "back",
+          "dpad": "dpad"
+        }
+      },
+      "keyboardFallback": {
+        "a": "X",
+        "b": "Z",
+        "start": "Enter",
+        "select": "Shift",
+        "dpad": "Arrow keys"
+      },
+      "targets": [
+        "south",
+        "east",
+        "west",
+        "north",
+        "start",
+        "back",
+        "dpad",
+        "lb",
+        "rb"
+      ],
+      "files": []
+    },
+    {
+      "id": "gbc-pad",
+      "kind": "controller",
+      "name": "Game Boy Color pad",
+      "version": "1.0.0",
+      "license": "MIT",
+      "description": "Game Boy Color pad input profile for Game Composer browser players.",
+      "tags": [
+        "gbc",
+        "gamepad"
+      ],
+      "gamepads": 1,
+      "buttons": [
+        "a",
+        "b",
+        "start",
+        "select",
+        "dpad"
+      ],
+      "defaultMapping": {
+        "gbc": {
+          "a": "south",
+          "b": "east",
+          "start": "start",
+          "select": "back",
+          "dpad": "dpad"
+        }
+      },
+      "keyboardFallback": {
+        "a": "X",
+        "b": "Z",
+        "start": "Enter",
+        "select": "Shift",
+        "dpad": "Arrow keys"
+      },
+      "targets": [
+        "south",
+        "east",
+        "west",
+        "north",
+        "start",
+        "back",
+        "dpad",
+        "lb",
+        "rb"
+      ],
+      "files": []
+    },
+    {
+      "id": "gba-pad",
+      "kind": "controller",
+      "name": "Game Boy Advance pad",
+      "version": "1.0.0",
+      "license": "MIT",
+      "description": "Game Boy Advance pad input profile for Game Composer browser players.",
+      "tags": [
+        "gba",
+        "gamepad",
+        "shoulder"
+      ],
+      "gamepads": 1,
+      "buttons": [
+        "a",
+        "b",
+        "l",
+        "r",
+        "start",
+        "select",
+        "dpad"
+      ],
+      "defaultMapping": {
+        "gba": {
+          "a": "south",
+          "b": "east",
+          "l": "lb",
+          "r": "rb",
+          "start": "start",
+          "select": "back",
+          "dpad": "dpad"
+        }
+      },
+      "keyboardFallback": {
+        "a": "X",
+        "b": "Z",
+        "l": "Q",
+        "r": "W",
+        "start": "Enter",
+        "select": "Shift",
+        "dpad": "Arrow keys"
+      },
+      "targets": [
+        "south",
+        "east",
+        "west",
+        "north",
+        "start",
+        "back",
+        "dpad",
+        "lb",
+        "rb"
+      ],
+      "files": []
+    },
+    {
+      "id": "sms-pad",
+      "kind": "controller",
+      "name": "Master System pad",
+      "version": "1.0.0",
+      "license": "MIT",
+      "description": "Master System pad input profile for Game Composer browser players.",
+      "tags": [
+        "sms",
+        "gamepad"
+      ],
+      "gamepads": 1,
+      "buttons": [
+        "1",
+        "2",
+        "start",
+        "dpad"
+      ],
+      "defaultMapping": {
+        "sms": {
+          "1": "south",
+          "2": "east",
+          "start": "start",
+          "dpad": "dpad"
+        }
+      },
+      "keyboardFallback": {
+        "1": "X",
+        "2": "Z",
+        "start": "Enter",
+        "dpad": "Arrow keys"
+      },
+      "targets": [
+        "south",
+        "east",
+        "west",
+        "north",
+        "start",
+        "back",
+        "dpad",
+        "lb",
+        "rb"
+      ],
+      "files": []
+    },
+    {
+      "id": "gg-pad",
+      "kind": "controller",
+      "name": "Game Gear pad",
+      "version": "1.0.0",
+      "license": "MIT",
+      "description": "Game Gear pad input profile for Game Composer browser players.",
+      "tags": [
+        "gg",
+        "gamepad"
+      ],
+      "gamepads": 1,
+      "buttons": [
+        "1",
+        "2",
+        "start",
+        "dpad"
+      ],
+      "defaultMapping": {
+        "gg": {
+          "1": "south",
+          "2": "east",
+          "start": "start",
+          "dpad": "dpad"
+        }
+      },
+      "keyboardFallback": {
+        "1": "X",
+        "2": "Z",
+        "start": "Enter",
+        "dpad": "Arrow keys"
+      },
+      "targets": [
+        "south",
+        "east",
+        "west",
+        "north",
+        "start",
+        "back",
+        "dpad",
+        "lb",
+        "rb"
+      ],
+      "files": []
+    },
+    {
+      "id": "md-pad",
+      "kind": "controller",
+      "name": "Mega Drive six-button pad",
+      "version": "1.0.0",
+      "license": "MIT",
+      "description": "Mega Drive six-button pad input profile for Game Composer browser players.",
+      "tags": [
+        "genesis",
+        "megadrive",
+        "gamepad",
+        "six-button"
+      ],
+      "gamepads": 1,
+      "buttons": [
+        "a",
+        "b",
+        "c",
+        "x",
+        "y",
+        "z",
+        "start",
+        "mode",
+        "dpad"
+      ],
+      "defaultMapping": {
+        "md": {
+          "a": "south",
+          "b": "east",
+          "c": "west",
+          "x": "north",
+          "y": "lb",
+          "z": "rb",
+          "start": "start",
+          "dpad": "dpad"
+        },
+        "sega32x": {
+          "a": "south",
+          "b": "east",
+          "c": "west",
+          "x": "north",
+          "y": "lb",
+          "z": "rb",
+          "start": "start",
+          "dpad": "dpad"
+        }
+      },
+      "keyboardFallback": {
+        "a": "X",
+        "b": "Z",
+        "c": "A",
+        "x": "S",
+        "y": "Q",
+        "z": "W",
+        "start": "Enter",
+        "dpad": "Arrow keys"
+      },
+      "targets": [
+        "south",
+        "east",
+        "west",
+        "north",
+        "start",
+        "back",
+        "dpad",
+        "lb",
+        "rb"
+      ],
+      "files": []
+    },
+    {
+      "id": "a2600-pad",
+      "kind": "controller",
+      "name": "Atari 2600 joystick",
+      "version": "1.0.0",
+      "license": "MIT",
+      "description": "Atari 2600 joystick input profile for Game Composer browser players.",
+      "tags": [
+        "atari2600",
+        "joystick"
+      ],
+      "gamepads": 1,
+      "buttons": [
+        "fire",
+        "reset",
+        "select",
+        "difficulty",
+        "dpad"
+      ],
+      "defaultMapping": {
+        "a2600": {
+          "fire": "south",
+          "reset": "start",
+          "select": "back",
+          "dpad": "dpad"
+        }
+      },
+      "keyboardFallback": {
+        "fire": "X",
+        "reset": "Enter",
+        "select": "Shift",
+        "dpad": "Arrow keys"
+      },
+      "targets": [
+        "south",
+        "east",
+        "west",
+        "north",
+        "start",
+        "back",
+        "dpad",
+        "lb",
+        "rb"
+      ],
+      "files": []
+    },
+    {
+      "id": "a5200-pad",
+      "kind": "controller",
+      "name": "Atari 5200 controller",
+      "version": "1.0.0",
+      "license": "MIT",
+      "description": "Atari 5200 controller input profile for Game Composer browser players.",
+      "tags": [
+        "atari5200",
+        "gamepad"
+      ],
+      "gamepads": 1,
+      "buttons": [
+        "fire",
+        "start",
+        "reset",
+        "dpad"
+      ],
+      "defaultMapping": {
+        "a5200": {
+          "fire": "south",
+          "start": "start",
+          "reset": "back",
+          "dpad": "dpad"
+        }
+      },
+      "keyboardFallback": {
+        "fire": "X",
+        "start": "Enter",
+        "reset": "Shift",
+        "dpad": "Arrow keys"
+      },
+      "targets": [
+        "south",
+        "east",
+        "west",
+        "north",
+        "start",
+        "back",
+        "dpad",
+        "lb",
+        "rb"
+      ],
+      "files": []
+    },
+    {
+      "id": "a7800-pad",
+      "kind": "controller",
+      "name": "Atari 7800 joystick",
+      "version": "1.0.0",
+      "license": "MIT",
+      "description": "Atari 7800 joystick input profile for Game Composer browser players.",
+      "tags": [
+        "atari7800",
+        "joystick"
+      ],
+      "gamepads": 1,
+      "buttons": [
+        "fire1",
+        "fire2",
+        "start",
+        "pause",
+        "dpad"
+      ],
+      "defaultMapping": {
+        "a7800": {
+          "fire1": "south",
+          "fire2": "east",
+          "start": "start",
+          "pause": "back",
+          "dpad": "dpad"
+        }
+      },
+      "keyboardFallback": {
+        "fire1": "X",
+        "fire2": "Z",
+        "start": "Enter",
+        "pause": "Shift",
+        "dpad": "Arrow keys"
+      },
+      "targets": [
+        "south",
+        "east",
+        "west",
+        "north",
+        "start",
+        "back",
+        "dpad",
+        "lb",
+        "rb"
+      ],
+      "files": []
+    },
+    {
+      "id": "pce-pad",
+      "kind": "controller",
+      "name": "PC Engine pad",
+      "version": "1.0.0",
+      "license": "MIT",
+      "description": "PC Engine pad input profile for Game Composer browser players.",
+      "tags": [
+        "pce",
+        "turbografx",
+        "gamepad"
+      ],
+      "gamepads": 1,
+      "buttons": [
+        "i",
+        "ii",
+        "run",
+        "select",
+        "dpad"
+      ],
+      "defaultMapping": {
+        "pce": {
+          "i": "south",
+          "ii": "east",
+          "run": "start",
+          "select": "back",
+          "dpad": "dpad"
+        }
+      },
+      "keyboardFallback": {
+        "i": "X",
+        "ii": "Z",
+        "run": "Enter",
+        "select": "Shift",
+        "dpad": "Arrow keys"
+      },
+      "targets": [
+        "south",
+        "east",
+        "west",
+        "north",
+        "start",
+        "back",
+        "dpad",
+        "lb",
+        "rb"
+      ],
+      "files": []
+    },
+    {
+      "id": "ngp-pad",
+      "kind": "controller",
+      "name": "Neo Geo Pocket pad",
+      "version": "1.0.0",
+      "license": "MIT",
+      "description": "Neo Geo Pocket pad input profile for Game Composer browser players.",
+      "tags": [
+        "ngp",
+        "gamepad"
+      ],
+      "gamepads": 1,
+      "buttons": [
+        "a",
+        "b",
+        "start",
+        "option",
+        "dpad"
+      ],
+      "defaultMapping": {
+        "ngp": {
+          "a": "south",
+          "b": "east",
+          "start": "start",
+          "option": "back",
+          "dpad": "dpad"
+        }
+      },
+      "keyboardFallback": {
+        "a": "X",
+        "b": "Z",
+        "start": "Enter",
+        "option": "Shift",
+        "dpad": "Arrow keys"
+      },
+      "targets": [
+        "south",
+        "east",
+        "west",
+        "north",
+        "start",
+        "back",
+        "dpad",
+        "lb",
+        "rb"
+      ],
+      "files": []
+    },
+    {
+      "id": "ws-pad",
+      "kind": "controller",
+      "name": "WonderSwan pad",
+      "version": "1.0.0",
+      "license": "MIT",
+      "description": "WonderSwan pad input profile for Game Composer browser players.",
+      "tags": [
+        "ws",
+        "gamepad"
+      ],
+      "gamepads": 1,
+      "buttons": [
+        "a",
+        "b",
+        "start",
+        "select",
+        "dpad"
+      ],
+      "defaultMapping": {
+        "ws": {
+          "a": "south",
+          "b": "east",
+          "start": "start",
+          "select": "back",
+          "dpad": "dpad"
+        }
+      },
+      "keyboardFallback": {
+        "a": "X",
+        "b": "Z",
+        "start": "Enter",
+        "select": "Shift",
+        "dpad": "Arrow keys"
+      },
+      "targets": [
+        "south",
+        "east",
+        "west",
+        "north",
+        "start",
+        "back",
+        "dpad",
+        "lb",
+        "rb"
+      ],
+      "files": []
+    },
+    {
+      "id": "vb-pad",
+      "kind": "controller",
+      "name": "Virtual Boy pad",
+      "version": "1.0.0",
+      "license": "MIT",
+      "description": "Virtual Boy pad input profile for Game Composer browser players.",
+      "tags": [
+        "vb",
+        "gamepad"
+      ],
+      "gamepads": 1,
+      "buttons": [
+        "a",
+        "b",
+        "start",
+        "select",
+        "dpad"
+      ],
+      "defaultMapping": {
+        "vb": {
+          "a": "south",
+          "b": "east",
+          "start": "start",
+          "select": "back",
+          "dpad": "dpad"
+        }
+      },
+      "keyboardFallback": {
+        "a": "X",
+        "b": "Z",
+        "start": "Enter",
+        "select": "Shift",
+        "dpad": "Arrow keys"
+      },
+      "targets": [
+        "south",
+        "east",
+        "west",
+        "north",
+        "start",
+        "back",
+        "dpad",
+        "lb",
+        "rb"
+      ],
+      "files": []
+    },
+    {
+      "id": "xbox-pad",
+      "kind": "controller",
+      "name": "Xbox-style gamepad",
+      "version": "1.0.0",
+      "license": "MIT",
+      "description": "Xbox-style gamepad input profile for Game Composer browser players.",
+      "tags": [
+        "generic",
+        "xbox",
+        "gamepad"
+      ],
+      "gamepads": 4,
+      "buttons": [
+        "a",
+        "b",
+        "x",
+        "y",
+        "lb",
+        "rb",
+        "lt",
+        "rt",
+        "start",
+        "back",
+        "dpad"
+      ],
+      "defaultMapping": {
+        "nes": {
+          "a": "south",
+          "b": "east",
+          "x": "west",
+          "y": "north",
+          "lb": "lb",
+          "rb": "rb",
+          "start": "start",
+          "back": "back",
+          "dpad": "dpad"
+        },
+        "snes": {
+          "a": "south",
+          "b": "east",
+          "x": "west",
+          "y": "north",
+          "lb": "lb",
+          "rb": "rb",
+          "start": "start",
+          "back": "back",
+          "dpad": "dpad"
+        },
+        "gb": {
+          "a": "south",
+          "b": "east",
+          "x": "west",
+          "y": "north",
+          "lb": "lb",
+          "rb": "rb",
+          "start": "start",
+          "back": "back",
+          "dpad": "dpad"
+        },
+        "gbc": {
+          "a": "south",
+          "b": "east",
+          "x": "west",
+          "y": "north",
+          "lb": "lb",
+          "rb": "rb",
+          "start": "start",
+          "back": "back",
+          "dpad": "dpad"
+        },
+        "gba": {
+          "a": "south",
+          "b": "east",
+          "x": "west",
+          "y": "north",
+          "lb": "lb",
+          "rb": "rb",
+          "start": "start",
+          "back": "back",
+          "dpad": "dpad"
+        },
+        "n64": {
+          "a": "south",
+          "b": "east",
+          "x": "west",
+          "y": "north",
+          "lb": "lb",
+          "rb": "rb",
+          "start": "start",
+          "back": "back",
+          "dpad": "dpad"
+        },
+        "sms": {
+          "a": "south",
+          "b": "east",
+          "x": "west",
+          "y": "north",
+          "lb": "lb",
+          "rb": "rb",
+          "start": "start",
+          "back": "back",
+          "dpad": "dpad"
+        },
+        "gg": {
+          "a": "south",
+          "b": "east",
+          "x": "west",
+          "y": "north",
+          "lb": "lb",
+          "rb": "rb",
+          "start": "start",
+          "back": "back",
+          "dpad": "dpad"
+        },
+        "md": {
+          "a": "south",
+          "b": "east",
+          "x": "west",
+          "y": "north",
+          "lb": "lb",
+          "rb": "rb",
+          "start": "start",
+          "back": "back",
+          "dpad": "dpad"
+        },
+        "sega32x": {
+          "a": "south",
+          "b": "east",
+          "x": "west",
+          "y": "north",
+          "lb": "lb",
+          "rb": "rb",
+          "start": "start",
+          "back": "back",
+          "dpad": "dpad"
+        },
+        "a2600": {
+          "a": "south",
+          "b": "east",
+          "x": "west",
+          "y": "north",
+          "lb": "lb",
+          "rb": "rb",
+          "start": "start",
+          "back": "back",
+          "dpad": "dpad"
+        },
+        "a5200": {
+          "a": "south",
+          "b": "east",
+          "x": "west",
+          "y": "north",
+          "lb": "lb",
+          "rb": "rb",
+          "start": "start",
+          "back": "back",
+          "dpad": "dpad"
+        },
+        "a7800": {
+          "a": "south",
+          "b": "east",
+          "x": "west",
+          "y": "north",
+          "lb": "lb",
+          "rb": "rb",
+          "start": "start",
+          "back": "back",
+          "dpad": "dpad"
+        },
+        "pce": {
+          "a": "south",
+          "b": "east",
+          "x": "west",
+          "y": "north",
+          "lb": "lb",
+          "rb": "rb",
+          "start": "start",
+          "back": "back",
+          "dpad": "dpad"
+        },
+        "ngp": {
+          "a": "south",
+          "b": "east",
+          "x": "west",
+          "y": "north",
+          "lb": "lb",
+          "rb": "rb",
+          "start": "start",
+          "back": "back",
+          "dpad": "dpad"
+        },
+        "ws": {
+          "a": "south",
+          "b": "east",
+          "x": "west",
+          "y": "north",
+          "lb": "lb",
+          "rb": "rb",
+          "start": "start",
+          "back": "back",
+          "dpad": "dpad"
+        },
+        "vb": {
+          "a": "south",
+          "b": "east",
+          "x": "west",
+          "y": "north",
+          "lb": "lb",
+          "rb": "rb",
+          "start": "start",
+          "back": "back",
+          "dpad": "dpad"
+        }
+      },
+      "keyboardFallback": {
+        "a": "X",
+        "b": "Z",
+        "x": "A",
+        "y": "S",
+        "lb": "Q",
+        "rb": "W",
+        "start": "Enter",
+        "back": "Shift",
+        "dpad": "Arrow keys"
+      },
+      "targets": [
+        "south",
+        "east",
+        "west",
+        "north",
+        "start",
+        "back",
+        "dpad",
+        "lb",
+        "rb"
+      ],
+      "files": []
+    },
+    {
+      "id": "playstation-pad",
+      "kind": "controller",
+      "name": "PlayStation-style gamepad",
+      "version": "1.0.0",
+      "license": "MIT",
+      "description": "PlayStation-style gamepad input profile for Game Composer browser players.",
+      "tags": [
+        "generic",
+        "playstation",
+        "gamepad"
+      ],
+      "gamepads": 4,
+      "buttons": [
+        "cross",
+        "circle",
+        "square",
+        "triangle",
+        "l1",
+        "r1",
+        "l2",
+        "r2",
+        "start",
+        "select",
+        "dpad"
+      ],
+      "defaultMapping": {
+        "nes": {
+          "cross": "south",
+          "circle": "east",
+          "square": "west",
+          "triangle": "north",
+          "l1": "lb",
+          "r1": "rb",
+          "start": "start",
+          "select": "back",
+          "dpad": "dpad"
+        },
+        "snes": {
+          "cross": "south",
+          "circle": "east",
+          "square": "west",
+          "triangle": "north",
+          "l1": "lb",
+          "r1": "rb",
+          "start": "start",
+          "select": "back",
+          "dpad": "dpad"
+        },
+        "gb": {
+          "cross": "south",
+          "circle": "east",
+          "square": "west",
+          "triangle": "north",
+          "l1": "lb",
+          "r1": "rb",
+          "start": "start",
+          "select": "back",
+          "dpad": "dpad"
+        },
+        "gbc": {
+          "cross": "south",
+          "circle": "east",
+          "square": "west",
+          "triangle": "north",
+          "l1": "lb",
+          "r1": "rb",
+          "start": "start",
+          "select": "back",
+          "dpad": "dpad"
+        },
+        "gba": {
+          "cross": "south",
+          "circle": "east",
+          "square": "west",
+          "triangle": "north",
+          "l1": "lb",
+          "r1": "rb",
+          "start": "start",
+          "select": "back",
+          "dpad": "dpad"
+        },
+        "n64": {
+          "cross": "south",
+          "circle": "east",
+          "square": "west",
+          "triangle": "north",
+          "l1": "lb",
+          "r1": "rb",
+          "start": "start",
+          "select": "back",
+          "dpad": "dpad"
+        },
+        "sms": {
+          "cross": "south",
+          "circle": "east",
+          "square": "west",
+          "triangle": "north",
+          "l1": "lb",
+          "r1": "rb",
+          "start": "start",
+          "select": "back",
+          "dpad": "dpad"
+        },
+        "gg": {
+          "cross": "south",
+          "circle": "east",
+          "square": "west",
+          "triangle": "north",
+          "l1": "lb",
+          "r1": "rb",
+          "start": "start",
+          "select": "back",
+          "dpad": "dpad"
+        },
+        "md": {
+          "cross": "south",
+          "circle": "east",
+          "square": "west",
+          "triangle": "north",
+          "l1": "lb",
+          "r1": "rb",
+          "start": "start",
+          "select": "back",
+          "dpad": "dpad"
+        },
+        "sega32x": {
+          "cross": "south",
+          "circle": "east",
+          "square": "west",
+          "triangle": "north",
+          "l1": "lb",
+          "r1": "rb",
+          "start": "start",
+          "select": "back",
+          "dpad": "dpad"
+        },
+        "a2600": {
+          "cross": "south",
+          "circle": "east",
+          "square": "west",
+          "triangle": "north",
+          "l1": "lb",
+          "r1": "rb",
+          "start": "start",
+          "select": "back",
+          "dpad": "dpad"
+        },
+        "a5200": {
+          "cross": "south",
+          "circle": "east",
+          "square": "west",
+          "triangle": "north",
+          "l1": "lb",
+          "r1": "rb",
+          "start": "start",
+          "select": "back",
+          "dpad": "dpad"
+        },
+        "a7800": {
+          "cross": "south",
+          "circle": "east",
+          "square": "west",
+          "triangle": "north",
+          "l1": "lb",
+          "r1": "rb",
+          "start": "start",
+          "select": "back",
+          "dpad": "dpad"
+        },
+        "pce": {
+          "cross": "south",
+          "circle": "east",
+          "square": "west",
+          "triangle": "north",
+          "l1": "lb",
+          "r1": "rb",
+          "start": "start",
+          "select": "back",
+          "dpad": "dpad"
+        },
+        "ngp": {
+          "cross": "south",
+          "circle": "east",
+          "square": "west",
+          "triangle": "north",
+          "l1": "lb",
+          "r1": "rb",
+          "start": "start",
+          "select": "back",
+          "dpad": "dpad"
+        },
+        "ws": {
+          "cross": "south",
+          "circle": "east",
+          "square": "west",
+          "triangle": "north",
+          "l1": "lb",
+          "r1": "rb",
+          "start": "start",
+          "select": "back",
+          "dpad": "dpad"
+        },
+        "vb": {
+          "cross": "south",
+          "circle": "east",
+          "square": "west",
+          "triangle": "north",
+          "l1": "lb",
+          "r1": "rb",
+          "start": "start",
+          "select": "back",
+          "dpad": "dpad"
+        }
+      },
+      "keyboardFallback": {
+        "cross": "X",
+        "circle": "Z",
+        "square": "A",
+        "triangle": "S",
+        "l1": "Q",
+        "r1": "W",
+        "start": "Enter",
+        "select": "Shift",
+        "dpad": "Arrow keys"
+      },
+      "targets": [
+        "south",
+        "east",
+        "west",
+        "north",
+        "start",
+        "back",
+        "dpad",
+        "lb",
+        "rb"
+      ],
+      "files": []
+    },
+    {
+      "id": "phone-virtual",
+      "kind": "controller",
+      "name": "Phone virtual pad (QR)",
+      "version": "1.0.0",
+      "license": "MIT",
+      "description": "Phone virtual pad (QR) input profile for Game Composer browser players.",
+      "tags": [
+        "generic",
+        "phone",
+        "virtual"
+      ],
+      "gamepads": 0,
+      "buttons": [
+        "a",
+        "b",
+        "start",
+        "select",
+        "dpad"
+      ],
+      "defaultMapping": {
+        "nes": {
+          "a": "south",
+          "b": "east",
+          "start": "start",
+          "select": "back",
+          "dpad": "dpad"
+        },
+        "snes": {
+          "a": "south",
+          "b": "east",
+          "start": "start",
+          "select": "back",
+          "dpad": "dpad"
+        },
+        "gb": {
+          "a": "south",
+          "b": "east",
+          "start": "start",
+          "select": "back",
+          "dpad": "dpad"
+        },
+        "gbc": {
+          "a": "south",
+          "b": "east",
+          "start": "start",
+          "select": "back",
+          "dpad": "dpad"
+        },
+        "gba": {
+          "a": "south",
+          "b": "east",
+          "start": "start",
+          "select": "back",
+          "dpad": "dpad"
+        },
+        "n64": {
+          "a": "south",
+          "b": "east",
+          "start": "start",
+          "select": "back",
+          "dpad": "dpad"
+        },
+        "a2600": {
+          "a": "south",
+          "b": "east",
+          "start": "start",
+          "select": "back",
+          "dpad": "dpad"
+        }
+      },
+      "keyboardFallback": {
+        "a": "X",
+        "b": "Z",
+        "start": "Enter",
+        "select": "Shift",
+        "dpad": "Arrow keys"
+      },
+      "targets": [
+        "south",
+        "east",
+        "west",
+        "north",
+        "start",
+        "back",
+        "dpad",
+        "lb",
+        "rb"
+      ],
+      "files": [],
+      "virtual": true,
+      "note": "Item 187 QR phone controller: buttons use the A/B/SELECT/START/UP/DOWN/LEFT/RIGHT wire names from desktop/virtual-controller/input-map.cjs."
+    }
+  ],
+  "games": [
+    {
+      "id": "db-annalog",
+      "kind": "game",
+      "name": "Annalog",
+      "version": "1.0.0",
+      "publisher": "Matthew Steele, Jon Moran, The Retro Room",
+      "description": "Annalog for NES \u2014 GPL-3.0-or-later. Source: Homebrew Hub database entry annalog.",
+      "platform": "nes",
+      "consoles": [
+        "ejs-nes-fceumm",
+        "ejs-nes-nestopia"
+      ],
+      "license": "GPL-3.0-or-later",
+      "licenseFile": "licenses/db-annalog.license.json",
+      "licenseMetaSource": "https://raw.githubusercontent.com/nesdev-org/homebrew-db/7410c2d3e7cebbea4b4c68fd151c76c4aa46791c/entries/annalog/game.json",
+      "sourceUrl": "https://github.com/mdsteele/annalog",
+      "url": "https://raw.githubusercontent.com/nesdev-org/homebrew-db/7410c2d3e7cebbea4b4c68fd151c76c4aa46791c/entries/annalog/annalog.nes",
+      "fileName": "annalog.nes",
+      "sha256": "4f485e6583b3543ec6976c618c0bcfccd2a164ed7018cf92ff8c0f27b507061d",
+      "size": 393232,
+      "tags": [
+        "nes",
+        "homebrew",
+        "open-license"
+      ]
+    },
+    {
+      "id": "db-croom",
+      "kind": "game",
+      "name": "Concentration Room",
+      "version": "1.0.0",
+      "publisher": "Damian Yerrick",
+      "description": "Concentration Room for NES \u2014 GPL-3.0-or-later. Source: Homebrew Hub database entry croom.",
+      "platform": "nes",
+      "consoles": [
+        "ejs-nes-fceumm",
+        "ejs-nes-nestopia"
+      ],
+      "license": "GPL-3.0-or-later",
+      "licenseFile": "licenses/db-croom.license.json",
+      "licenseMetaSource": "https://raw.githubusercontent.com/nesdev-org/homebrew-db/7410c2d3e7cebbea4b4c68fd151c76c4aa46791c/entries/croom/game.json",
+      "sourceUrl": "https://github.com/pinobatch/croom-nes",
+      "url": "https://raw.githubusercontent.com/nesdev-org/homebrew-db/7410c2d3e7cebbea4b4c68fd151c76c4aa46791c/entries/croom/croom.nes",
+      "fileName": "croom.nes",
+      "sha256": "9b0b1e9b14b07a2e69db287e04f711e16af42b6cc85523b66bdfa640df80507a",
+      "size": 24592,
+      "tags": [
+        "nes",
+        "homebrew",
+        "open-license"
+      ]
+    },
+    {
+      "id": "db-cybercoaster",
+      "kind": "game",
+      "name": "Cybercoaster",
+      "version": "1.0.0",
+      "publisher": "Fizzer & noby",
+      "description": "Cybercoaster for NES \u2014 CC-BY-4.0. Source: Homebrew Hub database entry cybercoaster.",
+      "platform": "nes",
+      "consoles": [
+        "ejs-nes-fceumm",
+        "ejs-nes-nestopia"
+      ],
+      "license": "CC-BY-4.0",
+      "licenseFile": "licenses/db-cybercoaster.license.json",
+      "licenseMetaSource": "https://raw.githubusercontent.com/nesdev-org/homebrew-db/7410c2d3e7cebbea4b4c68fd151c76c4aa46791c/entries/cybercoaster/game.json",
+      "sourceUrl": "https://raw.githubusercontent.com/nesdev-org/homebrew-db/7410c2d3e7cebbea4b4c68fd151c76c4aa46791c/entries/cybercoaster/cybercoaster.nes",
+      "url": "https://raw.githubusercontent.com/nesdev-org/homebrew-db/7410c2d3e7cebbea4b4c68fd151c76c4aa46791c/entries/cybercoaster/cybercoaster.nes",
+      "fileName": "cybercoaster.nes",
+      "sha256": "40a7631e1ae15b2120437f080b623ea23c11d475429d568f11d33b0f80e234b1",
+      "size": 49168,
+      "tags": [
+        "nes",
+        "homebrew",
+        "open-license"
+      ]
+    },
+    {
+      "id": "db-novathesquirrel",
+      "kind": "game",
+      "name": "Nova the Squirrel",
+      "version": "1.0.0",
+      "publisher": "Nova Squirrel",
+      "description": "Nova the Squirrel for NES \u2014 GPL-3.0-or-later. Source: Homebrew Hub database entry novathesquirrel.",
+      "platform": "nes",
+      "consoles": [
+        "ejs-nes-fceumm",
+        "ejs-nes-nestopia"
+      ],
+      "license": "GPL-3.0-or-later",
+      "licenseFile": "licenses/db-novathesquirrel.license.json",
+      "licenseMetaSource": "https://raw.githubusercontent.com/nesdev-org/homebrew-db/7410c2d3e7cebbea4b4c68fd151c76c4aa46791c/entries/novathesquirrel/game.json",
+      "sourceUrl": "https://github.com/NovaSquirrel/NovaTheSquirrel",
+      "url": "https://raw.githubusercontent.com/nesdev-org/homebrew-db/7410c2d3e7cebbea4b4c68fd151c76c4aa46791c/entries/novathesquirrel/nova.nes",
+      "fileName": "nova.nes",
+      "sha256": "e4780e90b9d1587489bfb797d2ca395be21371ea9262fa9f87f99324ec6960ab",
+      "size": 262160,
+      "tags": [
+        "nes",
+        "homebrew",
+        "open-license"
+      ]
+    },
+    {
+      "id": "db-rhde",
+      "kind": "game",
+      "name": "RHDE: Furniture Fight",
+      "version": "1.0.0",
+      "publisher": "Damian Yerrick",
+      "description": "RHDE: Furniture Fight for NES \u2014 FSFAP. Source: Homebrew Hub database entry rhde.",
+      "platform": "nes",
+      "consoles": [
+        "ejs-nes-fceumm",
+        "ejs-nes-nestopia"
+      ],
+      "license": "FSFAP",
+      "licenseFile": "licenses/db-rhde.license.json",
+      "licenseMetaSource": "https://raw.githubusercontent.com/nesdev-org/homebrew-db/7410c2d3e7cebbea4b4c68fd151c76c4aa46791c/entries/rhde/game.json",
+      "sourceUrl": "https://github.com/pinobatch/rhde-nes",
+      "url": "https://raw.githubusercontent.com/nesdev-org/homebrew-db/7410c2d3e7cebbea4b4c68fd151c76c4aa46791c/entries/rhde/rhde.nes",
+      "fileName": "rhde.nes",
+      "sha256": "b2c4748a5b3651e393572046daf126213653b58b55472cdfdf4b863834dd0241",
+      "size": 32784,
+      "tags": [
+        "nes",
+        "homebrew",
+        "open-license"
+      ]
+    },
+    {
+      "id": "db-thwaite",
+      "kind": "game",
+      "name": "Thwaite",
+      "version": "1.0.0",
+      "publisher": "Damian Yerrick",
+      "description": "Thwaite for NES \u2014 GPL-3.0-or-later. Source: Homebrew Hub database entry thwaite.",
+      "platform": "nes",
+      "consoles": [
+        "ejs-nes-fceumm",
+        "ejs-nes-nestopia"
+      ],
+      "license": "GPL-3.0-or-later",
+      "licenseFile": "licenses/db-thwaite.license.json",
+      "licenseMetaSource": "https://raw.githubusercontent.com/nesdev-org/homebrew-db/7410c2d3e7cebbea4b4c68fd151c76c4aa46791c/entries/thwaite/game.json",
+      "sourceUrl": "https://github.com/pinobatch/thwaite-nes",
+      "url": "https://raw.githubusercontent.com/nesdev-org/homebrew-db/7410c2d3e7cebbea4b4c68fd151c76c4aa46791c/entries/thwaite/thwaite128.nes",
+      "fileName": "thwaite128.nes",
+      "sha256": "80e0918ea17577477c2f1b16beefadf457f207931ffbeae7612d8d230f999843",
+      "size": 24592,
+      "tags": [
+        "nes",
+        "homebrew",
+        "open-license"
+      ]
+    },
+    {
+      "id": "db-zap-ruder",
+      "kind": "game",
+      "name": "Zap Ruder",
+      "version": "1.0.0",
+      "publisher": "Damian Yerrick",
+      "description": "Zap Ruder for NES \u2014 Zlib. Source: Homebrew Hub database entry zap-ruder.",
+      "platform": "nes",
+      "consoles": [
+        "ejs-nes-fceumm",
+        "ejs-nes-nestopia"
+      ],
+      "license": "Zlib",
+      "licenseFile": "licenses/db-zap-ruder.license.json",
+      "licenseMetaSource": "https://raw.githubusercontent.com/nesdev-org/homebrew-db/7410c2d3e7cebbea4b4c68fd151c76c4aa46791c/entries/zap-ruder/game.json",
+      "sourceUrl": "https://github.com/pinobatch/zap-ruder",
+      "url": "https://raw.githubusercontent.com/nesdev-org/homebrew-db/7410c2d3e7cebbea4b4c68fd151c76c4aa46791c/entries/zap-ruder/ruder.nes",
+      "fileName": "ruder.nes",
+      "sha256": "dc007ccbeeb8aebe19e8ec08091c0a1140a22254804d7443dc82f3b955934d8b",
+      "size": 24592,
+      "tags": [
+        "nes",
+        "homebrew",
+        "open-license"
+      ]
+    },
+    {
+      "id": "db-flooder",
+      "kind": "game",
+      "name": "Flooder",
+      "version": "1.0.0",
+      "publisher": "Oliver Balfour",
+      "description": "Flooder for GB \u2014 MIT. Source: Homebrew Hub database entry flooder.",
+      "platform": "gb",
+      "consoles": [
+        "ejs-gb-gambatte",
+        "ejs-gb-mgba"
+      ],
+      "license": "MIT",
+      "licenseFile": "licenses/db-flooder.license.json",
+      "licenseMetaSource": "https://raw.githubusercontent.com/gbdev/database/da546b35b9f732177a417701d527d3d9ce1df39d/entries/flooder/game.json",
+      "sourceUrl": "https://github.com/Obalfour/Flooder",
+      "url": "https://raw.githubusercontent.com/gbdev/database/da546b35b9f732177a417701d527d3d9ce1df39d/entries/flooder/flooder.gb",
+      "fileName": "flooder.gb",
+      "sha256": "fc5b3c68dc9a8685eabe3dc69f937a0e703a236821b3d710bc60c797a85957e4",
+      "size": 32768,
+      "tags": [
+        "gb",
+        "homebrew",
+        "open-license"
+      ]
+    },
+    {
+      "id": "db-tobutobugirl",
+      "kind": "game",
+      "name": "Tobu Tobu Girl",
+      "version": "1.0.0",
+      "publisher": "Tangram Games",
+      "description": "Tobu Tobu Girl for GB \u2014 MIT. Source: Homebrew Hub database entry tobutobugirl.",
+      "platform": "gb",
+      "consoles": [
+        "ejs-gb-gambatte",
+        "ejs-gb-mgba"
+      ],
+      "license": "MIT",
+      "licenseFile": "licenses/db-tobutobugirl.license.json",
+      "licenseMetaSource": "https://raw.githubusercontent.com/gbdev/database/da546b35b9f732177a417701d527d3d9ce1df39d/entries/tobutobugirl/game.json",
+      "sourceUrl": "https://github.com/SimonLarsen/tobutobugirl",
+      "url": "https://raw.githubusercontent.com/gbdev/database/da546b35b9f732177a417701d527d3d9ce1df39d/entries/tobutobugirl/tobu.gb",
+      "fileName": "tobu.gb",
+      "sha256": "5d3871cae77db2287807e8914fd21f76203e73aa3fec20955489d45cb4571d8f",
+      "size": 262144,
+      "tags": [
+        "gb",
+        "homebrew",
+        "open-license"
+      ]
+    },
+    {
+      "id": "db-porklike-gb",
+      "kind": "game",
+      "name": "Porklike GB",
+      "version": "1.0.0",
+      "publisher": "binji",
+      "description": "Porklike GB for GB \u2014 MIT. Source: Homebrew Hub database entry porklike-gb.",
+      "platform": "gb",
+      "consoles": [
+        "ejs-gb-gambatte",
+        "ejs-gb-mgba"
+      ],
+      "license": "MIT",
+      "licenseFile": "licenses/db-porklike-gb.license.json",
+      "licenseMetaSource": "https://raw.githubusercontent.com/gbdev/database/da546b35b9f732177a417701d527d3d9ce1df39d/entries/porklike-gb/game.json",
+      "sourceUrl": "https://github.com/binji/porklike.gb",
+      "url": "https://raw.githubusercontent.com/gbdev/database/da546b35b9f732177a417701d527d3d9ce1df39d/entries/porklike-gb/porklike.gb",
+      "fileName": "porklike.gb",
+      "sha256": "d4ee86833a580c92aa789aef03407b90a6cc6eb27e70d3477c41c970d0cf3f11",
+      "size": 65536,
+      "tags": [
+        "gb",
+        "homebrew",
+        "open-license"
+      ]
+    },
+    {
+      "id": "db-droneboy",
+      "kind": "game",
+      "name": "Droneboy",
+      "version": "1.0.0",
+      "publisher": "purefunktion",
+      "description": "Droneboy for GB \u2014 MIT. Source: Homebrew Hub database entry droneboy.",
+      "platform": "gb",
+      "consoles": [
+        "ejs-gb-gambatte",
+        "ejs-gb-mgba"
+      ],
+      "license": "MIT",
+      "licenseFile": "licenses/db-droneboy.license.json",
+      "licenseMetaSource": "https://raw.githubusercontent.com/gbdev/database/da546b35b9f732177a417701d527d3d9ce1df39d/entries/droneboy/game.json",
+      "sourceUrl": "https://github.com/purefunktion/Droneboy",
+      "url": "https://raw.githubusercontent.com/gbdev/database/da546b35b9f732177a417701d527d3d9ce1df39d/entries/droneboy/droneboy.gb",
+      "fileName": "droneboy.gb",
+      "sha256": "5c7aeadb6ee836f6091975d5e57c0759705c4c3d5ead5d19cd6496f7c7e8134a",
+      "size": 32768,
+      "tags": [
+        "gb",
+        "homebrew",
+        "open-license"
+      ]
+    },
+    {
+      "id": "db-wyrmhole",
+      "kind": "game",
+      "name": "WYRMHOLE",
+      "version": "1.0.0",
+      "publisher": "quinnp",
+      "description": "WYRMHOLE for GB \u2014 MIT. Source: Homebrew Hub database entry wyrmhole.",
+      "platform": "gb",
+      "consoles": [
+        "ejs-gb-gambatte",
+        "ejs-gb-mgba"
+      ],
+      "license": "MIT",
+      "licenseFile": "licenses/db-wyrmhole.license.json",
+      "licenseMetaSource": "https://raw.githubusercontent.com/gbdev/database/da546b35b9f732177a417701d527d3d9ce1df39d/entries/wyrmhole/game.json",
+      "sourceUrl": "https://github.com/QuinnPainter/Wyrmhole",
+      "url": "https://raw.githubusercontent.com/gbdev/database/da546b35b9f732177a417701d527d3d9ce1df39d/entries/wyrmhole/Wyrmhole.gb",
+      "fileName": "Wyrmhole.gb",
+      "sha256": "a5e07f89119ee9c93aa50ec1ff828b2441781fa9b1a137f03af7b6c53ce03252",
+      "size": 32768,
+      "tags": [
+        "gb",
+        "homebrew",
+        "open-license"
+      ]
+    },
+    {
+      "id": "db-plantboy",
+      "kind": "game",
+      "name": "PlantBoy",
+      "version": "1.0.0",
+      "publisher": "exezin",
+      "description": "PlantBoy for GB \u2014 MIT. Source: Homebrew Hub database entry plantboy.",
+      "platform": "gb",
+      "consoles": [
+        "ejs-gb-gambatte",
+        "ejs-gb-mgba"
+      ],
+      "license": "MIT",
+      "licenseFile": "licenses/db-plantboy.license.json",
+      "licenseMetaSource": "https://raw.githubusercontent.com/gbdev/database/da546b35b9f732177a417701d527d3d9ce1df39d/entries/plantboy/game.json",
+      "sourceUrl": "https://github.com/exezin/PlantBoy",
+      "url": "https://raw.githubusercontent.com/gbdev/database/da546b35b9f732177a417701d527d3d9ce1df39d/entries/plantboy/PlantBoy.gb",
+      "fileName": "PlantBoy.gb",
+      "sha256": "4b62569dfa8eda20912166b66306ff71885282916e78d760e2a7e3ec4ab3aa01",
+      "size": 16384,
+      "tags": [
+        "gb",
+        "homebrew",
+        "open-license"
+      ]
+    },
+    {
+      "id": "db-shock-lobster",
+      "kind": "game",
+      "name": "Shock Lobster",
+      "version": "1.0.0",
+      "publisher": "tbsp",
+      "description": "Shock Lobster for GB \u2014 ZLib. Source: Homebrew Hub database entry shock-lobster.",
+      "platform": "gb",
+      "consoles": [
+        "ejs-gb-gambatte",
+        "ejs-gb-mgba"
+      ],
+      "license": "ZLib",
+      "licenseFile": "licenses/db-shock-lobster.license.json",
+      "licenseMetaSource": "https://raw.githubusercontent.com/gbdev/database/da546b35b9f732177a417701d527d3d9ce1df39d/entries/shock-lobster/game.json",
+      "sourceUrl": "https://github.com/tbsp/shock-lobster",
+      "url": "https://raw.githubusercontent.com/gbdev/database/da546b35b9f732177a417701d527d3d9ce1df39d/entries/shock-lobster/shocklobster.gb",
+      "fileName": "shocklobster.gb",
+      "sha256": "f14efd0340903b1b00d7e8b4b39687d4bc33355ac7742267ccfddfe92f54a611",
+      "size": 32768,
+      "tags": [
+        "gb",
+        "homebrew",
+        "open-license"
+      ]
+    },
+    {
+      "id": "db-carazu",
+      "kind": "game",
+      "name": "Carazu",
+      "version": "1.0.0",
+      "publisher": "Martin Holtkamp",
+      "description": "Carazu for GB \u2014 GPL-3.0-or-later. Source: Homebrew Hub database entry carazu.",
+      "platform": "gb",
+      "consoles": [
+        "ejs-gb-gambatte",
+        "ejs-gb-mgba"
+      ],
+      "license": "GPL-3.0-or-later",
+      "licenseFile": "licenses/db-carazu.license.json",
+      "licenseMetaSource": "https://raw.githubusercontent.com/gbdev/database/da546b35b9f732177a417701d527d3d9ce1df39d/entries/carazu/game.json",
+      "sourceUrl": "https://github.com/mholtkamp/carazu",
+      "url": "https://raw.githubusercontent.com/gbdev/database/da546b35b9f732177a417701d527d3d9ce1df39d/entries/carazu/carazu.gb",
+      "fileName": "carazu.gb",
+      "sha256": "eef9dea9ecba15be7b21f3495e8c8bad937a0b2245cac09eec8baf61dfc91fb5",
+      "size": 262144,
+      "tags": [
+        "gb",
+        "homebrew",
+        "open-license"
+      ]
+    },
+    {
+      "id": "db-maxpirate",
+      "kind": "game",
+      "name": "Max Pirate",
+      "version": "1.0.0",
+      "publisher": "Lemmy Hawkins",
+      "description": "Max Pirate for GB \u2014 MIT. Source: Homebrew Hub database entry maxpirate.",
+      "platform": "gb",
+      "consoles": [
+        "ejs-gb-gambatte",
+        "ejs-gb-mgba"
+      ],
+      "license": "MIT",
+      "licenseFile": "licenses/db-maxpirate.license.json",
+      "licenseMetaSource": "https://raw.githubusercontent.com/gbdev/database/da546b35b9f732177a417701d527d3d9ce1df39d/entries/maxpirate/game.json",
+      "sourceUrl": "https://github.com/MWehrstedt/MaxPirate",
+      "url": "https://raw.githubusercontent.com/gbdev/database/da546b35b9f732177a417701d527d3d9ce1df39d/entries/maxpirate/maxpirate.gb",
+      "fileName": "maxpirate.gb",
+      "sha256": "ade748a976cc87d382cf538daf441a3545c324c81d5fcda1f89ec0511b227d7a",
+      "size": 32768,
+      "tags": [
+        "gb",
+        "homebrew",
+        "open-license"
+      ]
+    },
+    {
+      "id": "db-bit-bang",
+      "kind": "game",
+      "name": "Bit Bang",
+      "version": "1.0.0",
+      "publisher": "StudioGuma",
+      "description": "Bit Bang for GB \u2014 GPL-3.0-or-later. Source: Homebrew Hub database entry bit_bang.",
+      "platform": "gb",
+      "consoles": [
+        "ejs-gb-gambatte",
+        "ejs-gb-mgba"
+      ],
+      "license": "GPL-3.0-or-later",
+      "licenseFile": "licenses/db-bit-bang.license.json",
+      "licenseMetaSource": "https://raw.githubusercontent.com/gbdev/database/da546b35b9f732177a417701d527d3d9ce1df39d/entries/bit_bang/game.json",
+      "sourceUrl": "https://github.com/StudioGuma/bit_bang",
+      "url": "https://raw.githubusercontent.com/gbdev/database/da546b35b9f732177a417701d527d3d9ce1df39d/entries/bit_bang/bit_bang.gb",
+      "fileName": "bit_bang.gb",
+      "sha256": "2a4e25370cab3fa7b76a7ca630321b585be70aa4030ac776228c0641154c7735",
+      "size": 32768,
+      "tags": [
+        "gb",
+        "homebrew",
+        "open-license"
+      ]
+    },
+    {
+      "id": "db-tobutobugirldeluxe",
+      "kind": "game",
+      "name": "Tobu Tobu Girl Deluxe",
+      "version": "1.0.0",
+      "publisher": "Tangram Games",
+      "description": "Tobu Tobu Girl Deluxe for GBC \u2014 MIT. Source: Homebrew Hub database entry tobutobugirldeluxe.",
+      "platform": "gbc",
+      "consoles": [
+        "ejs-gbc-gambatte",
+        "ejs-gbc-mgba"
+      ],
+      "license": "MIT",
+      "licenseFile": "licenses/db-tobutobugirldeluxe.license.json",
+      "licenseMetaSource": "https://raw.githubusercontent.com/gbdev/database/da546b35b9f732177a417701d527d3d9ce1df39d/entries/tobutobugirldeluxe/game.json",
+      "sourceUrl": "https://github.com/SimonLarsen/tobutobugirl-dx",
+      "url": "https://raw.githubusercontent.com/gbdev/database/da546b35b9f732177a417701d527d3d9ce1df39d/entries/tobutobugirldeluxe/tobudx.gb",
+      "fileName": "tobudx.gb",
+      "sha256": "0a0e8018dbbc8d7f8cd99f05e7cdc7b4cc9e358ecfe9377ebfb2291a84c6e310",
+      "size": 262144,
+      "tags": [
+        "gbc",
+        "homebrew",
+        "open-license"
+      ]
+    },
+    {
+      "id": "db-gbhack",
+      "kind": "game",
+      "name": "GBHack",
+      "version": "1.0.0",
+      "publisher": "statico",
+      "description": "GBHack for GBC \u2014 MIT. Source: Homebrew Hub database entry gbhack.",
+      "platform": "gbc",
+      "consoles": [
+        "ejs-gbc-gambatte",
+        "ejs-gbc-mgba"
+      ],
+      "license": "MIT",
+      "licenseFile": "licenses/db-gbhack.license.json",
+      "licenseMetaSource": "https://raw.githubusercontent.com/gbdev/database/da546b35b9f732177a417701d527d3d9ce1df39d/entries/gbhack/game.json",
+      "sourceUrl": "https://github.com/statico/gbhack",
+      "url": "https://raw.githubusercontent.com/gbdev/database/da546b35b9f732177a417701d527d3d9ce1df39d/entries/gbhack/gbhack.gbc",
+      "fileName": "gbhack.gbc",
+      "sha256": "f93a27e8b6272771bbba96105a2754f27ffc3f8317d71c063bdbd60dd0d74527",
+      "size": 262144,
+      "tags": [
+        "gbc",
+        "homebrew",
+        "open-license"
+      ]
+    },
+    {
+      "id": "db-a-slime-travel",
+      "kind": "game",
+      "name": "A Slime Travel",
+      "version": "1.0.0",
+      "publisher": "Dribble Studios",
+      "description": "A Slime Travel for GBC \u2014 Zlib. Source: Homebrew Hub database entry a-slime-travel.",
+      "platform": "gbc",
+      "consoles": [
+        "ejs-gbc-gambatte",
+        "ejs-gbc-mgba"
+      ],
+      "license": "Zlib",
+      "licenseFile": "licenses/db-a-slime-travel.license.json",
+      "licenseMetaSource": "https://raw.githubusercontent.com/gbdev/database/da546b35b9f732177a417701d527d3d9ce1df39d/entries/a-slime-travel/game.json",
+      "sourceUrl": "https://raw.githubusercontent.com/gbdev/database/da546b35b9f732177a417701d527d3d9ce1df39d/entries/a-slime-travel/aslimetravel.gbc",
+      "url": "https://raw.githubusercontent.com/gbdev/database/da546b35b9f732177a417701d527d3d9ce1df39d/entries/a-slime-travel/aslimetravel.gbc",
+      "fileName": "aslimetravel.gbc",
+      "sha256": "a92919a1e0d78683f0a245de55d3fc1a0fc07df74a758084ab2e552cb3bc115c",
+      "size": 262144,
+      "tags": [
+        "gbc",
+        "homebrew",
+        "open-license"
+      ]
+    },
+    {
+      "id": "db-minicraft-gba",
+      "kind": "game",
+      "name": "Minicraft for GBA",
+      "version": "1.0.0",
+      "publisher": "Vulcalien",
+      "description": "Minicraft for GBA for GBA \u2014 GPL-3.0-or-later. Source: Homebrew Hub database entry minicraft-gba.",
+      "platform": "gba",
+      "consoles": [
+        "ejs-gba-mgba"
+      ],
+      "license": "GPL-3.0-or-later",
+      "licenseFile": "licenses/db-minicraft-gba.license.json",
+      "licenseMetaSource": "https://raw.githubusercontent.com/gbadev-org/games/fa2a53895c130c37d4a49533f8f28b559b0618a8/entries/minicraft-gba/game.json",
+      "sourceUrl": "https://github.com/Vulcalien/minicraft-gba",
+      "url": "https://raw.githubusercontent.com/gbadev-org/games/fa2a53895c130c37d4a49533f8f28b559b0618a8/entries/minicraft-gba/minicraft.gba",
+      "fileName": "minicraft.gba",
+      "sha256": "d0a62b6457b0d6fab383c417dca7ce9bcb9e239ced4c047e5fcbd1e010844caf",
+      "size": 131072,
+      "tags": [
+        "gba",
+        "homebrew",
+        "open-license"
+      ]
+    },
+    {
+      "id": "db-grimlight",
+      "kind": "game",
+      "name": "GRIMLIGHT: The Hollow Bell",
+      "version": "1.0.0",
+      "publisher": "retroromrunner",
+      "description": "GRIMLIGHT: The Hollow Bell for GBA \u2014 MIT. Source: Homebrew Hub database entry grimlight.",
+      "platform": "gba",
+      "consoles": [
+        "ejs-gba-mgba"
+      ],
+      "license": "MIT",
+      "licenseFile": "licenses/db-grimlight.license.json",
+      "licenseMetaSource": "https://raw.githubusercontent.com/gbadev-org/games/fa2a53895c130c37d4a49533f8f28b559b0618a8/entries/grimlight/game.json",
+      "sourceUrl": "https://github.com/retroromrunner/grimlight",
+      "url": "https://raw.githubusercontent.com/gbadev-org/games/fa2a53895c130c37d4a49533f8f28b559b0618a8/entries/grimlight/grimlight-v14.gba",
+      "fileName": "grimlight-v14.gba",
+      "sha256": "440759f57cde56652713421c1d537c9742363981fe5a3190960962a46f6f8132",
+      "size": 51716,
+      "tags": [
+        "gba",
+        "homebrew",
+        "open-license"
+      ]
+    },
+    {
+      "id": "db-meteorain-gba-jam-2021",
+      "kind": "game",
+      "name": "MeteoRain (GBA Jam 2021)",
+      "version": "1.0.0",
+      "publisher": "Dr. Ludos",
+      "description": "MeteoRain (GBA Jam 2021) for GBA \u2014 MIT. Source: Homebrew Hub database entry meteorain-gba-jam-2021.",
+      "platform": "gba",
+      "consoles": [
+        "ejs-gba-mgba"
+      ],
+      "license": "MIT",
+      "licenseFile": "licenses/db-meteorain-gba-jam-2021.license.json",
+      "licenseMetaSource": "https://raw.githubusercontent.com/gbadev-org/games/fa2a53895c130c37d4a49533f8f28b559b0618a8/entries/meteorain-gba-jam-2021/game.json",
+      "sourceUrl": "https://github.com/drludos/meteorain-gba",
+      "url": "https://raw.githubusercontent.com/gbadev-org/games/fa2a53895c130c37d4a49533f8f28b559b0618a8/entries/meteorain-gba-jam-2021/MeteoRain.gba",
+      "fileName": "MeteoRain.gba",
+      "sha256": "ce45d4624c385bf2aa4545aee8613cfff5f4b1f3879a0c704dfc5e349f64798d",
+      "size": 1710503,
+      "tags": [
+        "gba",
+        "homebrew",
+        "open-license"
+      ]
+    },
+    {
+      "id": "db-ucity-advance",
+      "kind": "game",
+      "name": "uCity Advance",
+      "version": "1.0.0",
+      "publisher": "AntonioND",
+      "description": "uCity Advance for GBA \u2014 GPL-3.0-or-later. Source: Homebrew Hub database entry ucity-advance.",
+      "platform": "gba",
+      "consoles": [
+        "ejs-gba-mgba"
+      ],
+      "license": "GPL-3.0-or-later",
+      "licenseFile": "licenses/db-ucity-advance.license.json",
+      "licenseMetaSource": "https://raw.githubusercontent.com/gbadev-org/games/fa2a53895c130c37d4a49533f8f28b559b0618a8/entries/ucity-advance/game.json",
+      "sourceUrl": "https://github.com/AntonioND/ucity-advance",
+      "url": "https://raw.githubusercontent.com/gbadev-org/games/fa2a53895c130c37d4a49533f8f28b559b0618a8/entries/ucity-advance/ucity-advance-v1.0.1.gba",
+      "fileName": "ucity-advance-v1.0.1.gba",
+      "sha256": "c94413b46c45af5d4ba050f69a53db0df7a4bd5f58b13e347f64f8eed03cff7a",
+      "size": 1925124,
+      "tags": [
+        "gba",
+        "homebrew",
+        "open-license"
+      ]
+    },
+    {
+      "id": "db-gbatris",
+      "kind": "game",
+      "name": "GBAtris",
+      "version": "1.0.0",
+      "publisher": "John Tsiombikas, Greig Stewart",
+      "description": "GBAtris for GBA \u2014 GPL-3.0-or-later. Source: Homebrew Hub database entry gbatris.",
+      "platform": "gba",
+      "consoles": [
+        "ejs-gba-mgba"
+      ],
+      "license": "GPL-3.0-or-later",
+      "licenseFile": "licenses/db-gbatris.license.json",
+      "licenseMetaSource": "https://raw.githubusercontent.com/gbadev-org/games/fa2a53895c130c37d4a49533f8f28b559b0618a8/entries/gbatris/game.json",
+      "sourceUrl": "https://github.com/jtsiomb/gbatris",
+      "url": "https://raw.githubusercontent.com/gbadev-org/games/fa2a53895c130c37d4a49533f8f28b559b0618a8/entries/gbatris/gbatris.gba",
+      "fileName": "gbatris.gba",
+      "sha256": "607ba9f6ad2a3b7af9863bc8ee979fe77c77619119c22e8ab04cfa4729255c67",
+      "size": 2343292,
+      "tags": [
+        "gba",
+        "homebrew",
+        "open-license"
+      ]
+    },
+    {
+      "id": "db-xniq",
+      "kind": "game",
+      "name": "xniq",
+      "version": "1.0.0",
+      "publisher": "exelotl, Rik, Pyro_Pyro",
+      "description": "xniq for GBA \u2014 MIT. Source: Homebrew Hub database entry xniq.",
+      "platform": "gba",
+      "consoles": [
+        "ejs-gba-mgba"
+      ],
+      "license": "MIT",
+      "licenseFile": "licenses/db-xniq.license.json",
+      "licenseMetaSource": "https://raw.githubusercontent.com/gbadev-org/games/fa2a53895c130c37d4a49533f8f28b559b0618a8/entries/xniq/game.json",
+      "sourceUrl": "https://git.sr.ht/~exelotl/xniq",
+      "url": "https://raw.githubusercontent.com/gbadev-org/games/fa2a53895c130c37d4a49533f8f28b559b0618a8/entries/xniq/xniq-alpha.gba",
+      "fileName": "xniq-alpha.gba",
+      "sha256": "49da35070ebfc3760a07354a0f90a68c16bd0590046cc99d8a7dfcd947563cc1",
+      "size": 1436448,
+      "tags": [
+        "gba",
+        "homebrew",
+        "open-license"
+      ]
+    },
+    {
+      "id": "galaxy-patrol",
+      "kind": "game",
+      "name": "NES Galaxy Patrol",
+      "version": "1.0.0",
+      "publisher": "rlannon",
+      "description": "NES Galaxy Patrol for NES \u2014 MIT. Canonical upstream release/source URL.",
+      "platform": "nes",
+      "consoles": [
+        "ejs-nes-fceumm",
+        "ejs-nes-nestopia"
+      ],
+      "license": "MIT",
+      "licenseFile": "licenses/galaxy-patrol-MIT.txt",
+      "licenseMetaSource": "https://github.com/rlannon/NES_GalaxyPatrol",
+      "sourceUrl": "https://github.com/rlannon/NES_GalaxyPatrol",
+      "url": "https://raw.githubusercontent.com/rlannon/NES_GalaxyPatrol/master/galaxypatrol.nes",
+      "fileName": "galaxypatrol.nes",
+      "sha256": "97c1757ffd6a5bc1a591809b2b0f8988741f61f6abd82889c148ecae8a2f471f",
+      "size": 49168,
+      "tags": [
+        "nes",
+        "homebrew",
+        "open-license"
+      ]
+    },
+    {
+      "id": "falling-nes",
+      "kind": "game",
+      "name": "Falling NES",
+      "version": "1.0.0",
+      "publisher": "xram64",
+      "description": "Falling NES for NES \u2014 MIT. Canonical upstream release/source URL.",
+      "platform": "nes",
+      "consoles": [
+        "ejs-nes-fceumm",
+        "ejs-nes-nestopia"
+      ],
+      "license": "MIT",
+      "licenseFile": "licenses/falling-nes-MIT.txt",
+      "licenseMetaSource": "https://github.com/xram64/falling-nes",
+      "sourceUrl": "https://github.com/xram64/falling-nes",
+      "url": "https://raw.githubusercontent.com/xram64/falling-nes/master/falling.nes",
+      "fileName": "falling.nes",
+      "sha256": "e22b947542c2d7e595bf84725b333be7af8189c5965b9c53e356a249c7d79943",
+      "size": 40976,
+      "tags": [
+        "nes",
+        "homebrew",
+        "open-license"
+      ]
+    },
+    {
+      "id": "stallar",
+      "kind": "game",
+      "name": "Stallar",
+      "version": "1.0.0",
+      "publisher": "wendelscardua",
+      "description": "Stallar for NES \u2014 MIT. Canonical upstream release/source URL.",
+      "platform": "nes",
+      "consoles": [
+        "ejs-nes-fceumm",
+        "ejs-nes-nestopia"
+      ],
+      "license": "MIT",
+      "licenseFile": "licenses/stallar-MIT.txt",
+      "licenseMetaSource": "https://github.com/wendelscardua/stallar",
+      "sourceUrl": "https://github.com/wendelscardua/stallar",
+      "url": "https://github.com/wendelscardua/stallar/releases/download/0.1.0/stallar.nes",
+      "fileName": "stallar.nes",
+      "sha256": "b5584e142db178fc356b70d635cb290f250a85569461b5915969617740c551f0",
+      "size": 73744,
+      "tags": [
+        "nes",
+        "homebrew",
+        "open-license"
+      ]
+    },
+    {
+      "id": "famidash",
+      "kind": "game",
+      "name": "Famidash Demo 5",
+      "version": "1.0.0",
+      "publisher": "tfdsoft",
+      "description": "Famidash Demo 5 for NES \u2014 MIT. Canonical upstream release/source URL.",
+      "platform": "nes",
+      "consoles": [
+        "ejs-nes-fceumm",
+        "ejs-nes-nestopia"
+      ],
+      "license": "MIT",
+      "licenseFile": "licenses/famidash-MIT.txt",
+      "licenseMetaSource": "https://github.com/tfdsoft/famidash",
+      "sourceUrl": "https://github.com/tfdsoft/famidash",
+      "url": "https://github.com/tfdsoft/famidash/releases/download/Demo5/famidash.nes",
+      "fileName": "famidash.nes",
+      "sha256": "128910cf18ed312d9623249e32751329cd2696f5f870bbd65cd7ca50cece859d",
+      "size": 786448,
+      "tags": [
+        "nes",
+        "homebrew",
+        "open-license"
+      ]
+    },
+    {
+      "id": "poachermon",
+      "kind": "game",
+      "name": "PoacherMon SNES",
+      "version": "1.0.0",
+      "publisher": "Eoin Jordan (snes-studio)",
+      "description": "PoacherMon SNES for SNES \u2014 MIT. Canonical upstream release/source URL.",
+      "platform": "snes",
+      "consoles": [
+        "ejs-snes-snes9x",
+        "ejs-snes-bsnes"
+      ],
+      "license": "MIT",
+      "licenseFile": "licenses/poachermon-MIT.txt",
+      "licenseMetaSource": "https://github.com/eoinjordan/snes-studio",
+      "sourceUrl": "https://github.com/eoinjordan/snes-studio",
+      "url": "https://raw.githubusercontent.com/eoinjordan/snes-studio/6582d92d990ab91bed24064a431c757c576b16f4/web/public/roms/poachermon.sfc",
+      "fileName": "poachermon.sfc",
+      "sha256": "67a4109d6aad21a59c3f9f267966e838fa04d24a7a04e2359f5052b3548dfa3c",
+      "size": 262144,
+      "tags": [
+        "snes",
+        "homebrew",
+        "open-license"
+      ]
+    },
+    {
+      "id": "roborun-nes",
+      "kind": "game",
+      "name": "RoboRun NES 1.1",
+      "version": "1.0.0",
+      "publisher": "heaven-hm",
+      "description": "RoboRun NES 1.1 for NES \u2014 GPL-3.0-or-later. Canonical upstream release/source URL.",
+      "platform": "nes",
+      "consoles": [
+        "ejs-nes-fceumm",
+        "ejs-nes-nestopia"
+      ],
+      "license": "GPL-3.0-or-later",
+      "licenseFile": "licenses/roborun-nes-GPL-3.0.txt",
+      "licenseMetaSource": "https://github.com/heaven-hm/roborun-nes",
+      "sourceUrl": "https://github.com/heaven-hm/roborun-nes",
+      "url": "https://raw.githubusercontent.com/heaven-hm/roborun-nes/master/build/RoboRun-NES_1.1.nes",
+      "fileName": "RoboRun-NES_1.1.nes",
+      "sha256": "16a3c5d52d8f4d71322e2e24530c66292c015f5969d38ace826a9231eb5ea516",
+      "size": 40976,
+      "tags": [
+        "nes",
+        "homebrew",
+        "open-license"
+      ]
+    },
+    {
+      "id": "tortimer",
+      "kind": "game",
+      "name": "Tortimer",
+      "version": "1.0.0",
+      "publisher": "celerizer",
+      "description": "Tortimer for N64 \u2014 MIT. Canonical upstream release/source URL.",
+      "platform": "n64",
+      "consoles": [
+        "gopher64-n64",
+        "ejs-n64-mupen",
+        "ejs-n64-parallel"
+      ],
+      "license": "MIT",
+      "licenseFile": "licenses/tortimer-MIT.txt",
+      "licenseMetaSource": "https://github.com/celerizer/Tortimer",
+      "sourceUrl": "https://github.com/celerizer/Tortimer",
+      "url": "https://github.com/celerizer/Tortimer/releases/download/r1/Tortimer.z64",
+      "fileName": "Tortimer.z64",
+      "sha256": "fee3ad2e7e3bed2e60f2722c5cb828e8831a800a8a09013dff548f17651ae241",
+      "size": 229376,
+      "tags": [
+        "n64",
+        "homebrew",
+        "open-license"
+      ]
+    },
+    {
+      "id": "pipes-2600",
+      "kind": "game",
+      "name": "Pipes 2600",
+      "version": "1.0.0",
+      "publisher": "albf",
+      "description": "Pipes 2600 for A2600 \u2014 MIT. Canonical upstream release/source URL.",
+      "platform": "a2600",
+      "consoles": [
+        "ejs-a2600-stella"
+      ],
+      "license": "MIT",
+      "licenseFile": "licenses/pipes-2600-MIT.txt",
+      "licenseMetaSource": "https://github.com/albf/pipes-2600",
+      "sourceUrl": "https://github.com/albf/pipes-2600",
+      "url": "https://raw.githubusercontent.com/albf/pipes-2600/master/pipe2600.bin",
+      "fileName": "pipe2600.bin",
+      "sha256": "5313fe8d2733d7d8e0ce5b53c4708552b8fb4daffe25fb5fb841cee350e7ff60",
+      "size": 8192,
+      "tags": [
+        "a2600",
+        "homebrew",
+        "open-license"
+      ]
+    },
+    {
+      "id": "atari-pong",
+      "kind": "game",
+      "name": "Atari Pong",
+      "version": "1.0.0",
+      "publisher": "miertink",
+      "description": "Atari Pong for A2600 \u2014 MIT. Canonical upstream release/source URL.",
+      "platform": "a2600",
+      "consoles": [
+        "ejs-a2600-stella"
+      ],
+      "license": "MIT",
+      "licenseFile": "licenses/atari-pong-MIT.txt",
+      "licenseMetaSource": "https://github.com/miertink/atari-pong",
+      "sourceUrl": "https://github.com/miertink/atari-pong",
+      "url": "https://github.com/miertink/atari-pong/releases/download/v1.0.0/pong-atari2600.bin",
+      "fileName": "pong-atari2600.bin",
+      "sha256": "1d0a3c775cdebcc161b7db10e6f6c0701126d11bd8ebb91fe9a7fdd17e571ea2",
+      "size": 4096,
+      "tags": [
+        "a2600",
+        "homebrew",
+        "open-license"
+      ]
+    },
+    {
+      "id": "cyloid",
+      "kind": "game",
+      "name": "Cyloid",
+      "version": "1.0.0",
+      "publisher": "keithadler",
+      "description": "Cyloid for A2600 \u2014 MIT. Canonical upstream release/source URL.",
+      "platform": "a2600",
+      "consoles": [
+        "ejs-a2600-stella"
+      ],
+      "license": "MIT",
+      "licenseFile": "licenses/cyloid-MIT.txt",
+      "licenseMetaSource": "https://github.com/keithadler/cyloid",
+      "sourceUrl": "https://github.com/keithadler/cyloid",
+      "url": "https://raw.githubusercontent.com/keithadler/cyloid/main/cyloid.rom",
+      "fileName": "cyloid.rom",
+      "sha256": "1f000378288dedd61cbb4970f53d66cbd82406bad5f48127db683d2c3954e12a",
+      "size": 4096,
+      "tags": [
+        "a2600",
+        "homebrew",
+        "open-license"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+Game Composer license notice
+
+Cyloid — MIT
+
+Author: keithadler
+Source: https://github.com/keithadler/cyloid
+The upstream repository states MIT; see the canonical source for the full text.
+
+ROM: https://raw.githubusercontent.com/keithadler/cyloid/main/cyloid.rom
+SHA-256: 1f000378288dedd61cbb4970f53d66cbd82406bad5f48127db683d2c3954e12a
+Size: 4096 bytes
+

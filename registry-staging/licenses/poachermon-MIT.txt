@@ -1,0 +1,12 @@
+Game Composer license notice
+
+PoacherMon SNES — MIT
+
+Author: Eoin Jordan (snes-studio)
+Source: https://github.com/eoinjordan/snes-studio
+The upstream repository states MIT; see the canonical source for the full text.
+
+ROM: https://raw.githubusercontent.com/eoinjordan/snes-studio/6582d92d990ab91bed24064a431c757c576b16f4/web/public/roms/poachermon.sfc
+SHA-256: 67a4109d6aad21a59c3f9f267966e838fa04d24a7a04e2359f5052b3548dfa3c
+Size: 262144 bytes
+

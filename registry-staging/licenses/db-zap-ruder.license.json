@@ -1,0 +1,37 @@
+{
+  "title": "Zap Ruder",
+  "slug": "zap-ruder",
+  "gameLicense": "Zlib",
+  "developer": "Damian Yerrick",
+  "repository": "https://github.com/pinobatch/zap-ruder",
+  "platform": "NES",
+  "typetag": "game",
+  "date": "2011-09-18",
+  "tags": [
+    "Open Source",
+    "Arcade"
+  ],
+  "play": {
+    "enable": false
+  },
+  "screenshots": [
+    "ruder-title.png",
+    "ruder-yonoff.png",
+    "ruder-axe.png",
+    "ruder-zapping.png"
+  ],
+  "files": [
+    {
+      "default": true,
+      "filename": "ruder.nes",
+      "playable": true
+    }
+  ],
+  "gameComposerLicenseNotice": {
+    "license": "Zlib",
+    "licenseMetadataUrl": "https://raw.githubusercontent.com/nesdev-org/homebrew-db/7410c2d3e7cebbea4b4c68fd151c76c4aa46791c/entries/zap-ruder/game.json",
+    "canonicalRomUrl": "https://raw.githubusercontent.com/nesdev-org/homebrew-db/7410c2d3e7cebbea4b4c68fd151c76c4aa46791c/entries/zap-ruder/ruder.nes",
+    "sha256": "dc007ccbeeb8aebe19e8ec08091c0a1140a22254804d7443dc82f3b955934d8b",
+    "size": 24592
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "developer": "Lemmy Hawkins",
+  "date": "2024-05-11",
+  "description": "A small action game. Smash zombies with your anchor and your cannon Bessie. Made with GBDK-2020.",
+  "files": [
+    {
+      "default": true,
+      "filename": "maxpirate.gb",
+      "playable": true
+    }
+  ],
+  "license": "MIT",
+  "platform": "GB",
+  "repository": "https://github.com/MWehrstedt/MaxPirate",
+  "screenshots": [
+    "cover.png",
+    "screen1.png",
+    "screen2.png"
+  ],
+  "slug": "maxpirate",
+  "tags": [
+    "Open Source",
+    "Action"
+  ],
+  "title": "Max Pirate",
+  "typetag": "game",
+  "gameComposerLicenseNotice": {
+    "license": "MIT",
+    "licenseMetadataUrl": "https://raw.githubusercontent.com/gbdev/database/da546b35b9f732177a417701d527d3d9ce1df39d/entries/maxpirate/game.json",
+    "canonicalRomUrl": "https://raw.githubusercontent.com/gbdev/database/da546b35b9f732177a417701d527d3d9ce1df39d/entries/maxpirate/maxpirate.gb",
+    "sha256": "ade748a976cc87d382cf538daf441a3545c324c81d5fcda1f89ec0511b227d7a",
+    "size": 32768
+  }
+}

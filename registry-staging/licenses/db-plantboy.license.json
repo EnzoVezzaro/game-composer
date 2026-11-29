@@ -1,0 +1,32 @@
+{
+  "date": "12-13-2015",
+  "developer": "exezin",
+  "files": [
+    {
+      "default": true,
+      "filename": "PlantBoy.gb",
+      "playable": true
+    }
+  ],
+  "license": "MIT",
+  "onlineplay": true,
+  "platform": "GB",
+  "repository": "https://github.com/exezin/PlantBoy",
+  "screenshots": [
+    "screenshot01.bmp"
+  ],
+  "slug": "plantboy",
+  "tags": [
+    "Open Source",
+    "Action"
+  ],
+  "title": "PlantBoy",
+  "typetag": "game",
+  "gameComposerLicenseNotice": {
+    "license": "MIT",
+    "licenseMetadataUrl": "https://raw.githubusercontent.com/gbdev/database/da546b35b9f732177a417701d527d3d9ce1df39d/entries/plantboy/game.json",
+    "canonicalRomUrl": "https://raw.githubusercontent.com/gbdev/database/da546b35b9f732177a417701d527d3d9ce1df39d/entries/plantboy/PlantBoy.gb",
+    "sha256": "4b62569dfa8eda20912166b66306ff71885282916e78d760e2a7e3ec4ab3aa01",
+    "size": 16384
+  }
+}

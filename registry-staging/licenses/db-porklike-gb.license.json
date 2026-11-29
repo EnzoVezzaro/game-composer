@@ -1,0 +1,34 @@
+{
+  "title": "Porklike GB",
+  "slug": "porklike-gb",
+  "developer": "binji",
+  "typetag": "game",
+  "tags": [
+    "gbcompo21",
+    "Open Source",
+    "gbcompo21-shortlist"
+  ],
+  "website": "https://binji.itch.io/porklikegb",
+  "date": "1633053600",
+  "screenshots": [
+    "1oZHTl.gif",
+    "Np31XD.gif",
+    "Px_bEh.png",
+    "dgt2ME.gif"
+  ],
+  "files": [
+    {
+      "playable": true,
+      "filename": "porklike.gb"
+    }
+  ],
+  "repository": "https://github.com/binji/porklike.gb",
+  "license": "MIT",
+  "gameComposerLicenseNotice": {
+    "license": "MIT",
+    "licenseMetadataUrl": "https://raw.githubusercontent.com/gbdev/database/da546b35b9f732177a417701d527d3d9ce1df39d/entries/porklike-gb/game.json",
+    "canonicalRomUrl": "https://raw.githubusercontent.com/gbdev/database/da546b35b9f732177a417701d527d3d9ce1df39d/entries/porklike-gb/porklike.gb",
+    "sha256": "d4ee86833a580c92aa789aef03407b90a6cc6eb27e70d3477c41c970d0cf3f11",
+    "size": 65536
+  }
+}

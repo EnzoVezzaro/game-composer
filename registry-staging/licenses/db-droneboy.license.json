@@ -1,0 +1,30 @@
+{
+  "developer": "purefunktion",
+  "files": [
+    {
+      "default": true,
+      "filename": "droneboy.gb",
+      "playable": true
+    }
+  ],
+  "license": "MIT",
+  "platform": "GB",
+  "repository": "https://github.com/purefunktion/Droneboy",
+  "screenshots": [
+    "1.png",
+    "2.png"
+  ],
+  "slug": "droneboy",
+  "tags": [
+    "Open Source"
+  ],
+  "title": "Droneboy",
+  "typetag": "tool",
+  "gameComposerLicenseNotice": {
+    "license": "MIT",
+    "licenseMetadataUrl": "https://raw.githubusercontent.com/gbdev/database/da546b35b9f732177a417701d527d3d9ce1df39d/entries/droneboy/game.json",
+    "canonicalRomUrl": "https://raw.githubusercontent.com/gbdev/database/da546b35b9f732177a417701d527d3d9ce1df39d/entries/droneboy/droneboy.gb",
+    "sha256": "5c7aeadb6ee836f6091975d5e57c0759705c4c3d5ead5d19cd6496f7c7e8134a",
+    "size": 32768
+  }
+}
