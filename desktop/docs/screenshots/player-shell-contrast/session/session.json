@@ -1,0 +1,10 @@
+{
+ "url": "http://127.0.0.1:51072/",
+ "status": "{\"pid\": 6, \"window\": \"6291471\", \"frames\": 594, \"launchedAt\": 1795942057, \"error\": null}",
+ "status2": "{\"pid\": 6, \"window\": \"6291471\", \"frames\": 599, \"launchedAt\": 1795942057, \"error\": null}",
+ "pauseHover": {
+  "text": "Pause",
+  "color": "rgb(31, 36, 48)",
+  "bg": "rgb(185, 230, 55)"
+ }
+}

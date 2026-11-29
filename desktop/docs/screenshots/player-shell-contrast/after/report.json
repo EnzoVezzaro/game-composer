@@ -1,0 +1,5728 @@
+{
+ "generatedAt": "2026-11-29T08:45:04.271Z",
+ "page": "templates/02-nes-local-homebrew/image/player.html",
+ "thresholds": {
+  "text": 4.5,
+  "boundary": 3,
+  "ring": 3
+ },
+ "results": [
+  {
+   "frame": "dark",
+   "control": "#toggle-controls",
+   "state": "normal",
+   "text": "#c7f144",
+   "fill": [
+    "#1e222b"
+   ],
+   "outside": [
+    "#000000"
+   ],
+   "textRatio": 12.2,
+   "boundary": 16.09,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#toggle-controls",
+   "state": "hover",
+   "text": "#1f2430",
+   "fill": [
+    "#c7f144"
+   ],
+   "outside": [
+    "#000000"
+   ],
+   "textRatio": 11.89,
+   "boundary": 16.09,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#toggle-controls",
+   "state": "focus-visible",
+   "text": "#1f2430",
+   "fill": [
+    "#c7f144"
+   ],
+   "outside": [
+    "#000000"
+   ],
+   "textRatio": 11.89,
+   "boundary": 16.09,
+   "haloSeparates": true,
+   "ring": 14.81,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#toggle-controls",
+   "state": "active",
+   "text": "#1f2430",
+   "fill": [
+    "#c7f144"
+   ],
+   "outside": [
+    "#000000"
+   ],
+   "textRatio": 11.89,
+   "boundary": 16.09,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#toggle-controls",
+   "state": "pressed",
+   "text": "#c7f144",
+   "fill": [
+    "#1e222b"
+   ],
+   "outside": [
+    "#000000"
+   ],
+   "textRatio": 12.2,
+   "boundary": 16.09,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#toggle-controls",
+   "state": "disabled",
+   "text": "#c7f144",
+   "fill": [
+    "#1e222b"
+   ],
+   "outside": [
+    "#000000"
+   ],
+   "textRatio": 12.2,
+   "boundary": 16.09,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#start",
+   "state": "normal",
+   "text": "#1f2430",
+   "fill": [
+    "#c7f144",
+    "#c7f144"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 11.89,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#start",
+   "state": "hover",
+   "text": "#1f2430",
+   "fill": [
+    "#b9e637",
+    "#b9e637"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.67,
+   "boundary": 16.83,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#start",
+   "state": "focus-visible",
+   "text": "#1f2430",
+   "fill": [
+    "#c7f144",
+    "#c7f144"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 11.89,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": 14.14,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#start",
+   "state": "active",
+   "text": "#1f2430",
+   "fill": [
+    "#b9e637",
+    "#b9e637"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.67,
+   "boundary": 16.83,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#start",
+   "state": "pressed",
+   "text": "#1f2430",
+   "fill": [
+    "#c7f144",
+    "#c7f144"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 11.89,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#start",
+   "state": "disabled",
+   "text": "#aab0bd",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 6.53,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#reset",
+   "state": "normal",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#reset",
+   "state": "hover",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#reset",
+   "state": "focus-visible",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": 14.14,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#reset",
+   "state": "active",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#reset",
+   "state": "pressed",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#reset",
+   "state": "disabled",
+   "text": "#aab0bd",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 6.53,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#save",
+   "state": "normal",
+   "text": "#aab0bd",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 6.53,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#save",
+   "state": "hover",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#save",
+   "state": "focus-visible",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": 14.14,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#save",
+   "state": "active",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#save",
+   "state": "pressed",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#save",
+   "state": "disabled",
+   "text": "#aab0bd",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 6.53,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#load",
+   "state": "normal",
+   "text": "#aab0bd",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 6.53,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#load",
+   "state": "hover",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#load",
+   "state": "focus-visible",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": 14.14,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#load",
+   "state": "active",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#load",
+   "state": "pressed",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#load",
+   "state": "disabled",
+   "text": "#aab0bd",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 6.53,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#mute",
+   "state": "normal",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#mute",
+   "state": "hover",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#mute",
+   "state": "focus-visible",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": 14.14,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#mute",
+   "state": "active",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#mute",
+   "state": "pressed",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#mute",
+   "state": "disabled",
+   "text": "#aab0bd",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 6.53,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#speed",
+   "state": "normal",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#speed",
+   "state": "hover",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#speed",
+   "state": "focus-visible",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": 14.14,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#speed",
+   "state": "active",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#speed",
+   "state": "pressed",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#speed",
+   "state": "disabled",
+   "text": "#aab0bd",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 6.53,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#fullscreen",
+   "state": "normal",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#fullscreen",
+   "state": "hover",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#fullscreen",
+   "state": "focus-visible",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": 14.14,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#fullscreen",
+   "state": "active",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#fullscreen",
+   "state": "pressed",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#fullscreen",
+   "state": "disabled",
+   "text": "#aab0bd",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 6.53,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#screenshot",
+   "state": "normal",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#screenshot",
+   "state": "hover",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#screenshot",
+   "state": "focus-visible",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": 14.14,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#screenshot",
+   "state": "active",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#screenshot",
+   "state": "pressed",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#screenshot",
+   "state": "disabled",
+   "text": "#aab0bd",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 6.53,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#help",
+   "state": "normal",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#help",
+   "state": "hover",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#help",
+   "state": "focus-visible",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": 14.14,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#help",
+   "state": "active",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#help",
+   "state": "pressed",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#help",
+   "state": "disabled",
+   "text": "#aab0bd",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 6.53,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#slot",
+   "state": "normal",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#slot",
+   "state": "hover",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#slot",
+   "state": "focus-visible",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": 14.14,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#slot",
+   "state": "active",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#slot",
+   "state": "pressed",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#slot",
+   "state": "disabled",
+   "text": "#aab0bd",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 6.53,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#virtual-pad button",
+   "state": "normal",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#virtual-pad button",
+   "state": "hover",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#virtual-pad button",
+   "state": "focus-visible",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": 14.14,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#virtual-pad button",
+   "state": "active",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#virtual-pad button",
+   "state": "pressed",
+   "text": "#1f2430",
+   "fill": [
+    "#c7f144",
+    "#c7f144"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 11.89,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "dark",
+   "control": "#virtual-pad button",
+   "state": "disabled",
+   "text": "#aab0bd",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 6.53,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#toggle-controls",
+   "state": "normal",
+   "text": "#1f2430",
+   "fill": [
+    "#c7f144"
+   ],
+   "outside": [
+    "#000000"
+   ],
+   "textRatio": 11.89,
+   "boundary": 16.09,
+   "haloSeparates": true,
+   "ring": 14.81,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#toggle-controls",
+   "state": "hover",
+   "text": "#1f2430",
+   "fill": [
+    "#c7f144"
+   ],
+   "outside": [
+    "#000000"
+   ],
+   "textRatio": 11.89,
+   "boundary": 16.09,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#toggle-controls",
+   "state": "focus-visible",
+   "text": "#1f2430",
+   "fill": [
+    "#c7f144"
+   ],
+   "outside": [
+    "#000000"
+   ],
+   "textRatio": 11.89,
+   "boundary": 16.09,
+   "haloSeparates": true,
+   "ring": 14.81,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#toggle-controls",
+   "state": "active",
+   "text": "#1f2430",
+   "fill": [
+    "#c7f144"
+   ],
+   "outside": [
+    "#000000"
+   ],
+   "textRatio": 11.89,
+   "boundary": 16.09,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#toggle-controls",
+   "state": "pressed",
+   "text": "#c7f144",
+   "fill": [
+    "#1e222b"
+   ],
+   "outside": [
+    "#000000"
+   ],
+   "textRatio": 12.2,
+   "boundary": 16.09,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#toggle-controls",
+   "state": "disabled",
+   "text": "#c7f144",
+   "fill": [
+    "#1e222b"
+   ],
+   "outside": [
+    "#000000"
+   ],
+   "textRatio": 12.2,
+   "boundary": 16.09,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#start",
+   "state": "normal",
+   "text": "#1f2430",
+   "fill": [
+    "#c7f144",
+    "#c7f144"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 11.89,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#start",
+   "state": "hover",
+   "text": "#1f2430",
+   "fill": [
+    "#b9e637",
+    "#b9e637"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.67,
+   "boundary": 16.83,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#start",
+   "state": "focus-visible",
+   "text": "#1f2430",
+   "fill": [
+    "#c7f144",
+    "#c7f144"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 11.89,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": 14.14,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#start",
+   "state": "active",
+   "text": "#1f2430",
+   "fill": [
+    "#b9e637",
+    "#b9e637"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.67,
+   "boundary": 16.83,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#start",
+   "state": "pressed",
+   "text": "#1f2430",
+   "fill": [
+    "#c7f144",
+    "#c7f144"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 11.89,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#start",
+   "state": "disabled",
+   "text": "#aab0bd",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 6.53,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#reset",
+   "state": "normal",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#reset",
+   "state": "hover",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#reset",
+   "state": "focus-visible",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": 14.14,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#reset",
+   "state": "active",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#reset",
+   "state": "pressed",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#reset",
+   "state": "disabled",
+   "text": "#aab0bd",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 6.53,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#save",
+   "state": "normal",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#save",
+   "state": "hover",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#save",
+   "state": "focus-visible",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": 14.14,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#save",
+   "state": "active",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#save",
+   "state": "pressed",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#save",
+   "state": "disabled",
+   "text": "#aab0bd",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 6.53,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#load",
+   "state": "normal",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#load",
+   "state": "hover",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#load",
+   "state": "focus-visible",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": 14.14,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#load",
+   "state": "active",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#load",
+   "state": "pressed",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#load",
+   "state": "disabled",
+   "text": "#aab0bd",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 6.53,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#mute",
+   "state": "normal",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#mute",
+   "state": "hover",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#mute",
+   "state": "focus-visible",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": 14.14,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#mute",
+   "state": "active",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#mute",
+   "state": "pressed",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#mute",
+   "state": "disabled",
+   "text": "#aab0bd",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 6.53,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#speed",
+   "state": "normal",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#speed",
+   "state": "hover",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#speed",
+   "state": "focus-visible",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": 14.14,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#speed",
+   "state": "active",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#speed",
+   "state": "pressed",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#speed",
+   "state": "disabled",
+   "text": "#aab0bd",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 6.53,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#fullscreen",
+   "state": "normal",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#fullscreen",
+   "state": "hover",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#fullscreen",
+   "state": "focus-visible",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": 14.14,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#fullscreen",
+   "state": "active",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#fullscreen",
+   "state": "pressed",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#fullscreen",
+   "state": "disabled",
+   "text": "#aab0bd",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 6.53,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#screenshot",
+   "state": "normal",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#screenshot",
+   "state": "hover",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#screenshot",
+   "state": "focus-visible",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": 14.14,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#screenshot",
+   "state": "active",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#screenshot",
+   "state": "pressed",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#screenshot",
+   "state": "disabled",
+   "text": "#aab0bd",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 6.53,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#help",
+   "state": "normal",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#help",
+   "state": "hover",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#help",
+   "state": "focus-visible",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": 14.14,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#help",
+   "state": "active",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#help",
+   "state": "pressed",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#help",
+   "state": "disabled",
+   "text": "#aab0bd",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 6.53,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#slot",
+   "state": "normal",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#slot",
+   "state": "hover",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#slot",
+   "state": "focus-visible",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": 14.14,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#slot",
+   "state": "active",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#slot",
+   "state": "pressed",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#slot",
+   "state": "disabled",
+   "text": "#aab0bd",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 6.53,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#virtual-pad button",
+   "state": "normal",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#virtual-pad button",
+   "state": "hover",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#virtual-pad button",
+   "state": "focus-visible",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": 14.14,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#virtual-pad button",
+   "state": "active",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#virtual-pad button",
+   "state": "pressed",
+   "text": "#1f2430",
+   "fill": [
+    "#c7f144",
+    "#c7f144"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 11.89,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "bright",
+   "control": "#virtual-pad button",
+   "state": "disabled",
+   "text": "#aab0bd",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 6.53,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#toggle-controls",
+   "state": "normal",
+   "text": "#1f2430",
+   "fill": [
+    "#c7f144"
+   ],
+   "outside": [
+    "#000000"
+   ],
+   "textRatio": 11.89,
+   "boundary": 16.09,
+   "haloSeparates": true,
+   "ring": 14.81,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#toggle-controls",
+   "state": "hover",
+   "text": "#1f2430",
+   "fill": [
+    "#c7f144"
+   ],
+   "outside": [
+    "#000000"
+   ],
+   "textRatio": 11.89,
+   "boundary": 16.09,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#toggle-controls",
+   "state": "focus-visible",
+   "text": "#1f2430",
+   "fill": [
+    "#c7f144"
+   ],
+   "outside": [
+    "#000000"
+   ],
+   "textRatio": 11.89,
+   "boundary": 16.09,
+   "haloSeparates": true,
+   "ring": 14.81,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#toggle-controls",
+   "state": "active",
+   "text": "#1f2430",
+   "fill": [
+    "#c7f144"
+   ],
+   "outside": [
+    "#000000"
+   ],
+   "textRatio": 11.89,
+   "boundary": 16.09,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#toggle-controls",
+   "state": "pressed",
+   "text": "#c7f144",
+   "fill": [
+    "#1e222b"
+   ],
+   "outside": [
+    "#000000"
+   ],
+   "textRatio": 12.2,
+   "boundary": 16.09,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#toggle-controls",
+   "state": "disabled",
+   "text": "#c7f144",
+   "fill": [
+    "#1e222b"
+   ],
+   "outside": [
+    "#000000"
+   ],
+   "textRatio": 12.2,
+   "boundary": 16.09,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#start",
+   "state": "normal",
+   "text": "#1f2430",
+   "fill": [
+    "#c7f144",
+    "#c7f144"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 11.89,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#start",
+   "state": "hover",
+   "text": "#1f2430",
+   "fill": [
+    "#b9e637",
+    "#b9e637"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.67,
+   "boundary": 16.83,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#start",
+   "state": "focus-visible",
+   "text": "#1f2430",
+   "fill": [
+    "#c7f144",
+    "#c7f144"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 11.89,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": 14.14,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#start",
+   "state": "active",
+   "text": "#1f2430",
+   "fill": [
+    "#b9e637",
+    "#b9e637"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.67,
+   "boundary": 16.83,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#start",
+   "state": "pressed",
+   "text": "#1f2430",
+   "fill": [
+    "#c7f144",
+    "#c7f144"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 11.89,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#start",
+   "state": "disabled",
+   "text": "#aab0bd",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 6.53,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#reset",
+   "state": "normal",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#reset",
+   "state": "hover",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#reset",
+   "state": "focus-visible",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": 14.14,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#reset",
+   "state": "active",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#reset",
+   "state": "pressed",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#reset",
+   "state": "disabled",
+   "text": "#aab0bd",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 6.53,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#save",
+   "state": "normal",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#save",
+   "state": "hover",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#save",
+   "state": "focus-visible",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": 14.14,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#save",
+   "state": "active",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#save",
+   "state": "pressed",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#save",
+   "state": "disabled",
+   "text": "#aab0bd",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 6.53,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#load",
+   "state": "normal",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#load",
+   "state": "hover",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#load",
+   "state": "focus-visible",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": 14.14,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#load",
+   "state": "active",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#load",
+   "state": "pressed",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#load",
+   "state": "disabled",
+   "text": "#aab0bd",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 6.53,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#mute",
+   "state": "normal",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#mute",
+   "state": "hover",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#mute",
+   "state": "focus-visible",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": 14.14,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#mute",
+   "state": "active",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#mute",
+   "state": "pressed",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#mute",
+   "state": "disabled",
+   "text": "#aab0bd",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 6.53,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#speed",
+   "state": "normal",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#speed",
+   "state": "hover",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#speed",
+   "state": "focus-visible",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": 14.14,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#speed",
+   "state": "active",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#speed",
+   "state": "pressed",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#speed",
+   "state": "disabled",
+   "text": "#aab0bd",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 6.53,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#fullscreen",
+   "state": "normal",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#fullscreen",
+   "state": "hover",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#fullscreen",
+   "state": "focus-visible",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": 14.14,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#fullscreen",
+   "state": "active",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#fullscreen",
+   "state": "pressed",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#fullscreen",
+   "state": "disabled",
+   "text": "#aab0bd",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 6.53,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#screenshot",
+   "state": "normal",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#screenshot",
+   "state": "hover",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#screenshot",
+   "state": "focus-visible",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": 14.14,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#screenshot",
+   "state": "active",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#screenshot",
+   "state": "pressed",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#screenshot",
+   "state": "disabled",
+   "text": "#aab0bd",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 6.53,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#help",
+   "state": "normal",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#help",
+   "state": "hover",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#help",
+   "state": "focus-visible",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": 14.14,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#help",
+   "state": "active",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#help",
+   "state": "pressed",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#help",
+   "state": "disabled",
+   "text": "#aab0bd",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 6.53,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#slot",
+   "state": "normal",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#slot",
+   "state": "hover",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#slot",
+   "state": "focus-visible",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": 14.14,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#slot",
+   "state": "active",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#slot",
+   "state": "pressed",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#slot",
+   "state": "disabled",
+   "text": "#aab0bd",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 6.53,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#virtual-pad button",
+   "state": "normal",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#virtual-pad button",
+   "state": "hover",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#virtual-pad button",
+   "state": "focus-visible",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": 14.14,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#virtual-pad button",
+   "state": "active",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#virtual-pad button",
+   "state": "pressed",
+   "text": "#1f2430",
+   "fill": [
+    "#c7f144",
+    "#c7f144"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 11.89,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "grey",
+   "control": "#virtual-pad button",
+   "state": "disabled",
+   "text": "#aab0bd",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 6.53,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#toggle-controls",
+   "state": "normal",
+   "text": "#1f2430",
+   "fill": [
+    "#c7f144"
+   ],
+   "outside": [
+    "#000000"
+   ],
+   "textRatio": 11.89,
+   "boundary": 16.09,
+   "haloSeparates": true,
+   "ring": 14.81,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#toggle-controls",
+   "state": "hover",
+   "text": "#1f2430",
+   "fill": [
+    "#c7f144"
+   ],
+   "outside": [
+    "#000000"
+   ],
+   "textRatio": 11.89,
+   "boundary": 16.09,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#toggle-controls",
+   "state": "focus-visible",
+   "text": "#1f2430",
+   "fill": [
+    "#c7f144"
+   ],
+   "outside": [
+    "#000000"
+   ],
+   "textRatio": 11.89,
+   "boundary": 16.09,
+   "haloSeparates": true,
+   "ring": 14.81,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#toggle-controls",
+   "state": "active",
+   "text": "#1f2430",
+   "fill": [
+    "#c7f144"
+   ],
+   "outside": [
+    "#000000"
+   ],
+   "textRatio": 11.89,
+   "boundary": 16.09,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#toggle-controls",
+   "state": "pressed",
+   "text": "#c7f144",
+   "fill": [
+    "#1e222b"
+   ],
+   "outside": [
+    "#000000"
+   ],
+   "textRatio": 12.2,
+   "boundary": 16.09,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#toggle-controls",
+   "state": "disabled",
+   "text": "#c7f144",
+   "fill": [
+    "#1e222b"
+   ],
+   "outside": [
+    "#000000"
+   ],
+   "textRatio": 12.2,
+   "boundary": 16.09,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#start",
+   "state": "normal",
+   "text": "#1f2430",
+   "fill": [
+    "#c7f144",
+    "#c7f144"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 11.89,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#start",
+   "state": "hover",
+   "text": "#1f2430",
+   "fill": [
+    "#b9e637",
+    "#b9e637"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.67,
+   "boundary": 16.83,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#start",
+   "state": "focus-visible",
+   "text": "#1f2430",
+   "fill": [
+    "#c7f144",
+    "#c7f144"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 11.89,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": 14.14,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#start",
+   "state": "active",
+   "text": "#1f2430",
+   "fill": [
+    "#b9e637",
+    "#b9e637"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.67,
+   "boundary": 16.83,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#start",
+   "state": "pressed",
+   "text": "#1f2430",
+   "fill": [
+    "#c7f144",
+    "#c7f144"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 11.89,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#start",
+   "state": "disabled",
+   "text": "#aab0bd",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 6.53,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#reset",
+   "state": "normal",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#reset",
+   "state": "hover",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#reset",
+   "state": "focus-visible",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": 14.14,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#reset",
+   "state": "active",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#reset",
+   "state": "pressed",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#reset",
+   "state": "disabled",
+   "text": "#aab0bd",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 6.53,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#save",
+   "state": "normal",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#save",
+   "state": "hover",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#save",
+   "state": "focus-visible",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": 14.14,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#save",
+   "state": "active",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#save",
+   "state": "pressed",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#save",
+   "state": "disabled",
+   "text": "#aab0bd",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 6.53,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#load",
+   "state": "normal",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#load",
+   "state": "hover",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#load",
+   "state": "focus-visible",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": 14.14,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#load",
+   "state": "active",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#load",
+   "state": "pressed",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#load",
+   "state": "disabled",
+   "text": "#aab0bd",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 6.53,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#mute",
+   "state": "normal",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#mute",
+   "state": "hover",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#mute",
+   "state": "focus-visible",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": 14.14,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#mute",
+   "state": "active",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#mute",
+   "state": "pressed",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#mute",
+   "state": "disabled",
+   "text": "#aab0bd",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 6.53,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#speed",
+   "state": "normal",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#speed",
+   "state": "hover",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#speed",
+   "state": "focus-visible",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": 14.14,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#speed",
+   "state": "active",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#speed",
+   "state": "pressed",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#speed",
+   "state": "disabled",
+   "text": "#aab0bd",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 6.53,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#fullscreen",
+   "state": "normal",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#fullscreen",
+   "state": "hover",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#fullscreen",
+   "state": "focus-visible",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": 14.14,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#fullscreen",
+   "state": "active",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#fullscreen",
+   "state": "pressed",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#fullscreen",
+   "state": "disabled",
+   "text": "#aab0bd",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 6.53,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#screenshot",
+   "state": "normal",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#screenshot",
+   "state": "hover",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#screenshot",
+   "state": "focus-visible",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": 14.14,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#screenshot",
+   "state": "active",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#screenshot",
+   "state": "pressed",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#screenshot",
+   "state": "disabled",
+   "text": "#aab0bd",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 6.53,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#help",
+   "state": "normal",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#help",
+   "state": "hover",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#help",
+   "state": "focus-visible",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": 14.14,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#help",
+   "state": "active",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#help",
+   "state": "pressed",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#help",
+   "state": "disabled",
+   "text": "#aab0bd",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 6.53,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#slot",
+   "state": "normal",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#slot",
+   "state": "hover",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#slot",
+   "state": "focus-visible",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": 14.14,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#slot",
+   "state": "active",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#slot",
+   "state": "pressed",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#slot",
+   "state": "disabled",
+   "text": "#aab0bd",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 6.53,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#virtual-pad button",
+   "state": "normal",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#virtual-pad button",
+   "state": "hover",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#virtual-pad button",
+   "state": "focus-visible",
+   "text": "#f4f5ef",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 12.95,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": 14.14,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#virtual-pad button",
+   "state": "active",
+   "text": "#c7f144",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 10.88,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#virtual-pad button",
+   "state": "pressed",
+   "text": "#1f2430",
+   "fill": [
+    "#c7f144",
+    "#c7f144"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 11.89,
+   "boundary": 14.14,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  },
+  {
+   "frame": "lime",
+   "control": "#virtual-pad button",
+   "state": "disabled",
+   "text": "#aab0bd",
+   "fill": [
+    "#262b35",
+    "#262b35"
+   ],
+   "outside": [
+    "#0b0e13",
+    "#10141b"
+   ],
+   "textRatio": 6.53,
+   "boundary": 5.96,
+   "haloSeparates": true,
+   "ring": null,
+   "opacity": 1,
+   "pass": true
+  }
+ ],
+ "failures": [],
+ "summary": {
+  "measured": 288,
+  "failing": 0
+ }
+}
