@@ -18,6 +18,18 @@
   if (!panel || typeof t !== 'function') return;
 
   const DESTINATIONS = ['project', 'sandboxes', 'registry', 'consoles', 'games', 'controllers', 'settings', 'wizard'];
+  // The owner's N64 case: gopher64 v1.2.4 (GPL-3.0) and the exact SM64 URL.
+  // Digests were computed from the downloaded bytes, not copied from a page.
+  const URL_PRESETS = Object.freeze({
+    n64: {
+      emulatorUrl: 'https://github.com/gopher64/gopher64/releases/download/v1.2.4/gopher64-linux-aarch64',
+      emulatorSha256: '738390197d834093246d1055b578399c7935a873b855edf5a4a442c57012144b',
+      gameUrl: 'https://github.com/jb1361/Super-Mario-64-AI/raw/development/Super%20Mario%2064%20(USA).z64',
+      gameSha256: '17ce077343c6133f8c9f2d6d6d9a4ab62c8cd2aa57c40aea1f490b4c8bb21d91',
+      title: 'Super Mario 64 (USA)', consoleId: 'gopher64-n64', controllerId: 'n64-pad', platform: 'n64',
+    },
+  });
+  studio.URL_PRESETS = URL_PRESETS;
   const state = {
     route: 'project',
     catalog: [],
@@ -110,8 +122,10 @@
       locale: settings?.language === 'es' ? 'es' : 'en',
       reducedMotion: Boolean(appearance.reducedMotion),
       density: appearance.density === 'compact' ? 'compact' : 'comfortable',
+      accent: ['lime', 'mint', 'blue', 'amber'].includes(appearance.accent) ? appearance.accent : 'lime',
     };
     doc.documentElement.dataset.theme = state.prefs.theme;
+    doc.documentElement.dataset.accent = state.prefs.accent;
     doc.documentElement.dataset.reducedMotion = String(state.prefs.reducedMotion);
     doc.documentElement.dataset.density = state.prefs.density;
     doc.documentElement.lang = state.prefs.locale;
@@ -270,7 +284,31 @@
   }
   const art = root.GCPixelArt || null;
   const KIND_FOR_ROUTE = { consoles: 'console', games: 'game', controllers: 'controller' };
-  const coverFor = (entry, routeKind) => (art ? art.dataUri(art.coverSvg(String(entry?.id || entry?.title || entry?.name || ''), KIND_FOR_ROUTE[routeKind] || entry?.kind || 'template')) : '');
+  const hardware = root.GCHardwareArt || null;
+  // Library/Discover cover band, in order: a game's own stored cover (loaded
+  // into state.covers by renderLibrary), the hardware catalog drawing for
+  // consoles and controllers, then the generated pixel scene.
+  const coverFor = (entry, routeKind) => {
+    const kind = KIND_FOR_ROUTE[routeKind] || entry?.kind || 'template';
+    if (kind === 'game' && state.covers?.[entry?.id]) return state.covers[entry.id];
+    if (art && hardware && kind === 'console') return art.dataUri(hardware.consoleSvg(entry));
+    if (art && hardware && kind === 'controller') return art.dataUri(hardware.controllerSvg(entry));
+    return art ? art.dataUri(art.coverSvg(String(entry?.id || entry?.title || entry?.name || ''), kind)) : '';
+  };
+  // Stored covers arrive as data URIs from the Python API (library.cover),
+  // which only reads files the library itself stored and hash-checked.
+  async function loadGameCovers(games) {
+    const wanted = (games || []).filter((game) => game?.coverPath && game?.id);
+    const covers = { ...(state.covers || {}) };
+    await Promise.all(wanted.map(async (game) => {
+      try {
+        const out = await request('library.cover', { id: game.id });
+        if (out?.dataUri) covers[game.id] = out.dataUri; else delete covers[game.id];
+      } catch { delete covers[game.id]; }
+    }));
+    for (const id of Object.keys(covers)) if (!wanted.some((game) => game.id === id)) delete covers[id];
+    state.covers = covers;
+  }
 
   async function renderDiscover(kind) {
     const epoch = state.epoch;
@@ -367,6 +405,7 @@
     try {
       state.library = await request('library.list');
     } catch (error) { showError(error, () => navigate(kind)); return; }
+    if (kind === 'games') await loadGameCovers(state.library?.games);
     const tabs = node('nav', { className: 'library-tabs', 'aria-label': t('nav.library') });
     for (const route of ['consoles', 'games', 'controllers']) {
       const item = node('button', { type: 'button', dataset: { route }, text: t(`nav.${route}`), onClick: () => navigate(route) });
@@ -407,6 +446,7 @@
     state.wizard = {
       stage: 0, source, name: '', description: '', document: null, manifestText: '',
       errors: [], validation: null, romPath: '', title: '', consoleId: '', controllerId: '', coverPath: '',
+      emulatorUrl: '', gameUrl: '', emulatorSha256: '', gameSha256: '', emulatorMeta: null, gameMeta: null,
       fieldPath: '', fieldValue: '', checked: false,
     };
     navigate('wizard');
@@ -466,14 +506,16 @@
       ['template', t('create.sourceTemplate'), t('create.fromTemplate')],
       ['library', t('create.sourceLibrary'), t('create.fromLibrary')],
       ['local', t('create.sourceLocal'), t('create.fromLocal')],
+      ['url', t('create.sourceUrl'), t('create.fromUrl')],
     ];
     for (const [type, title, detail] of options) {
       sources.append(node('button', {
-        type: 'button', className: 'source-option', 'aria-pressed': String(w.source.type === type),
+        type: 'button', className: 'source-option', dataset: { source: type }, 'aria-pressed': String(w.source.type === type),
         onClick: () => {
           if (type === 'template') navigate(`registry/detail/${encodeURIComponent(state.catalog[0]?.id || '')}`);
           else {
             w.source = { type };
+            if (type === 'url' && !w.emulatorUrl && !w.gameUrl) Object.assign(w, URL_PRESETS.n64);
             renderWizard();
           }
         },
@@ -489,7 +531,7 @@
         w.consoleOptions = found.consoles || [];
         w.controllerOptions = found.controllers || [];
         w.consoleId = w.consoleOptions[0]?.id || '';
-        w.controllerId = w.controllerOptions[0]?.id || '';
+        w.controllerId = await preferredController(w.controllerOptions, found.platform || '');
         await composeDraft();
         renderWizard();
       };
@@ -509,9 +551,44 @@
       form.append(node('label', { className: 'field' }, [node('span', { text: t('library.gameTitle') }), title]));
       form.append(picker('library.console', w.consoleOptions || [], w.consoleId, (value) => { w.consoleId = value; composeDraft().then(() => renderWizard()); }));
       form.append(picker('library.controllersNote', w.controllerOptions || [], w.controllerId, (value) => { w.controllerId = value; composeDraft().then(() => renderWizard()); }));
+    } else if (w.source.type === 'url') {
+      form.append(button(t('create.useN64Example'), () => { Object.assign(w, URL_PRESETS.n64); renderWizard(); }));
+      const urlField = (labelKey, key, metaKey, digestKey) => {
+        const input = node('input', { type: 'text', 'aria-label': t(labelKey), value: w[key] || '', placeholder: t(labelKey) });
+        input.addEventListener('input', () => {
+          w[key] = input.value;
+          if (metaKey) { w[metaKey] = null; w[digestKey] = ''; }
+        });
+        input.addEventListener('change', () => { composeDraft().then(() => renderWizard()); });
+        form.append(node('label', { className: 'field' }, [node('span', { text: t(labelKey) }), input]));
+      };
+      urlField('create.emulatorUrl', 'emulatorUrl', 'emulatorMeta', 'emulatorSha256');
+      urlField('create.gameUrl', 'gameUrl', 'gameMeta', 'gameSha256');
+      const digestField = (labelKey, key) => {
+        const input = node('input', { type: 'text', 'aria-label': t(labelKey), value: w[key] || '', placeholder: t(labelKey) });
+        input.addEventListener('input', () => { w[key] = input.value; });
+        input.addEventListener('change', () => { composeDraft().then(() => renderWizard()); });
+        form.append(node('label', { className: 'field' }, [node('span', { text: t(labelKey) }), input]));
+      };
+      digestField('create.emulatorSha256', 'emulatorSha256');
+      digestField('create.gameSha256', 'gameSha256');
+      const urlControllers = (state.catalog || []).filter((entry) => entry.kind === 'controller');
+      form.append(picker('create.pickConsole', (state.catalog || []).filter((entry) => entry.kind === 'console'), w.consoleId,
+        async (value) => {
+          w.consoleId = value;
+          const platform = (state.catalog || []).find((entry) => entry.kind === 'console' && entry.id === value)?.platform || '';
+          if (!w.controllerId && platform) {
+            const fits = urlControllers.filter((entry) => Object.prototype.hasOwnProperty.call(entry.defaultMapping || {}, platform));
+            w.controllerId = await preferredController(fits, platform);
+          }
+          composeDraft().then(() => renderWizard());
+        }));
+      form.append(picker('create.pickController', urlControllers, w.controllerId,
+        (value) => { w.controllerId = value; composeDraft().then(() => renderWizard()); }));
     } else if (w.source.type === 'library') {
       try {
         state.library = await request('library.list');
+        await controllerDefaults();
         form.append(librarySetPickers(w));
       } catch (error) { state.error = describe(error); }
     }
@@ -534,13 +611,15 @@
     if (registryGame && !choices.games.some((game) => game.id === registryGame.id)) {
       choices.games.push({ id: registryGame.id, name: registryGame.name, platform: registryGame.platform || '', consoleId: (registryGame.consoles || [])[0] || '' });
     }
-    if (w.source.id && !w.consoleId && !w.controllerId) Object.assign(w, view.defaultsForGame(w.source.id, choices, w));
+    const defaults = state.settings?.controllers?.defaults || {};
+    const rows = root.GCInputDefaults ? root.GCInputDefaults.groupPlatforms(state.catalog, state.library) : [];
+    if (w.source.id && !w.consoleId && !w.controllerId) Object.assign(w, view.defaultsForGame(w.source.id, choices, w, defaults, rows));
     const recompose = () => composeDraft().then(() => renderWizard());
     const holder = node('div', { className: 'library-set', dataset: { source: 'library' } });
     holder.append(node('p', { className: 'field' }, [node('span', { text: t('create.fromLibrary') })]));
     holder.append(picker('create.pickGame', choices.games, w.source.id || '', (value) => {
       w.source = { type: 'library', id: value, gameId: value };
-      Object.assign(w, view.defaultsForGame(value, choices, {}));
+      Object.assign(w, view.defaultsForGame(value, choices, {}, defaults, rows));
       recompose();
     }));
     holder.append(picker('create.pickConsole', choices.consoles, w.consoleId, (value) => { w.consoleId = value; recompose(); }));
@@ -561,10 +640,32 @@
     select.addEventListener('change', () => onChange(select.value));
     return node('label', { className: 'field' }, [node('span', { text: t(label) }), select]);
   }
+  async function composeUrlDraft(w) {
+    if (!w.emulatorUrl || !w.gameUrl) return;
+    for (const [urlKey, metaKey, digestKey, maxBytes] of [
+      ['emulatorUrl', 'emulatorMeta', 'emulatorSha256', 128 * 1024 ** 2],
+      ['gameUrl', 'gameMeta', 'gameSha256', 2 * 1024 ** 3],
+    ]) {
+      const meta = w[metaKey];
+      if (meta && meta.url === w[urlKey] && w[digestKey] === meta.sha256) continue;
+      const found = await request('library.inspectUrl', { url: w[urlKey], maxBytes });
+      w[metaKey] = found;
+      w[digestKey] = found.sha256;
+    }
+    const composed = await request('sandbox.composeFromUrls', {
+      name: w.name || 'new-sandbox', title: w.title || undefined,
+      emulatorUrl: w.emulatorUrl, gameUrl: w.gameUrl,
+      emulatorSha256: w.emulatorSha256, gameSha256: w.gameSha256,
+      consoleId: w.consoleId || undefined, controllerId: w.controllerId || undefined,
+    });
+    w.manifestText = composed.manifestText;
+  }
   async function composeDraft() {
     const w = state.wizard;
     try {
-      if (w.source.type === 'local') {
+      if (w.source.type === 'url') {
+        await composeUrlDraft(w);
+      } else if (w.source.type === 'local') {
         if (!w.romPath) return;
         const composed = await request('sandbox.compose', {
           name: w.name || 'new-sandbox', localPath: w.romPath, title: w.title,
@@ -649,6 +750,15 @@
     else if (w.source.type === 'local') {
       operation = 'sandbox.createLocal';
       Object.assign(payload, { romPath: w.romPath, title: w.title, consoleId: w.consoleId, controllerId: w.controllerId || undefined, coverPath: w.coverPath || undefined });
+    } else if (w.source.type === 'url') {
+      operation = 'sandbox.createFromUrls';
+      Object.assign(payload, {
+        emulatorUrl: w.emulatorUrl, gameUrl: w.gameUrl,
+        emulatorSha256: w.emulatorSha256 || undefined, gameSha256: w.gameSha256 || undefined,
+        emulatorSize: w.emulatorMeta?.size, gameSize: w.gameMeta?.size,
+        title: w.title || undefined, platform: 'n64',
+        consoleId: w.consoleId || undefined, controllerId: w.controllerId || undefined,
+      });
     } else {
       Object.assign(payload, { gameId: w.source.id, consoleId: w.consoleId, controllerId: w.controllerId || undefined });
     }
@@ -742,7 +852,8 @@
     const w = state.wizard;
     const facts = [
       [t('create.name'), w.name], [t('create.description'), w.description || '—'],
-      [t('create.source'), w.source.type === 'template' ? w.source.id : w.source.type === 'local' ? w.romPath : w.source.id],
+      [t('create.source'), w.source.type === 'template' ? w.source.id : w.source.type === 'local' ? w.romPath
+        : w.source.type === 'url' ? `${w.emulatorUrl} + ${w.gameUrl}` : w.source.id],
       ...(w.source.type === 'template' ? [] : [[t('create.pickConsole'), w.consoleId || '—'], [t('create.pickController'), w.controllerId || '—']]),
       [t('create.declared'), w.document ? t('create.services', { count: Object.keys(w.document.services || {}).length }) : '—'],
       [t('status.valid'), w.validation ? (w.validation.ok ? t('status.valid') : t('status.invalid')) : '—'],
@@ -855,19 +966,23 @@
   function registryStatusForSettings() {
     return state.registryInfo || { status: state.catalogLoaded ? 'online' : 'unknown', count: state.catalog.length };
   }
+  // Controllers & input: one row per platform in the registry + Library.
   function controllersForSettings() {
     if (state.registryInfo?.status === 'error' && !state.catalogLoaded) return { platforms: [], error: state.registryInfo.message || '' };
     if (!state.catalogLoaded) return null;
-    const consoles = state.catalog.filter((entry) => entry?.kind === 'console' && entry.platform);
-    const controllers = state.catalog.filter((entry) => entry?.kind === 'controller');
-    const byPlatform = new Map();
-    for (const entry of consoles) {
-      if (byPlatform.has(entry.platform)) continue;
-      const options = controllers.filter((pad) => pad.defaultMapping && Object.prototype.hasOwnProperty.call(pad.defaultMapping, entry.platform))
-        .map((pad) => ({ id: pad.id, name: pad.name || pad.id }));
-      byPlatform.set(entry.platform, { platform: entry.platform, consoleName: entry.name || entry.id, options });
-    }
-    return { platforms: [...byPlatform.values()] };
+    const input = root.GCInputDefaults;
+    return { platforms: input ? input.groupPlatforms(state.catalog, state.library || {}) : [] };
+  }
+  // The saved per-platform defaults Create preselects (Settings > Controllers & input).
+  async function controllerDefaults() {
+    if (!state.settings) { try { state.settings = await api.getSettings(); } catch { return {}; } }
+    return state.settings?.controllers?.defaults || {};
+  }
+  async function preferredController(options, platform) {
+    const input = root.GCInputDefaults;
+    if (!input) return options?.[0]?.id || '';
+    const rows = input.groupPlatforms(state.catalog || [], state.library || {});
+    return input.pickController(options, platform, await controllerDefaults(), rows);
   }
   function settingsStatus(host, text) {
     const status = host.querySelector('[data-save-status]');
@@ -886,7 +1001,12 @@
         state.settings = (await loadEffective(false)).settings;
       }
     } catch (error) { showError(error, () => renderSettings(group)); return; }
-    if (active === 'controllers' && !state.catalogLoaded && !state.registryInfo) refreshRegistryStatus().then(() => { if (!stale(epoch)) paintSettings(group, epoch, { keepFocus: true }); });
+    if (active === 'controllers' && ((!state.catalogLoaded && !state.registryInfo) || !state.library)) {
+      Promise.all([
+        state.catalogLoaded || state.registryInfo ? null : refreshRegistryStatus(),
+        state.library ? null : request('library.list').then((library) => { state.library = library; }).catch(() => {}),
+      ]).then(() => { if (!stale(epoch)) paintSettings(group, epoch, { keepFocus: true }); });
+    }
     paintSettings(group, epoch);
     if (pending) {
       pending.then((effective) => {
@@ -959,6 +1079,25 @@
       state.catalogLoaded = false;
       await refreshRegistryStatus();
     }));
+    form?.querySelector('[data-action="open-library-controllers"]')?.addEventListener('click', () => navigate('controllers'));
+    form?.querySelectorAll('[data-action="reset-controller"]').forEach((target) => target.addEventListener('click', async () => {
+      const platform = target.dataset.platform;
+      const defaults = { ...(settings.controllers?.defaults || {}) };
+      delete defaults[platform];
+      try {
+        state.settings = await api.saveSettings({ ...settings, controllers: { ...(settings.controllers || {}), defaults } });
+        if (stale(epoch)) return;
+        paintSettings(group, epoch, { keepFocus: true, status: t('settings.saved') });
+        panel.querySelector(`[name="controllers.defaults.${String(platform).replace(/[^a-zA-Z0-9_-]/g, '')}"]`)?.focus?.();
+      } catch (error) { state.error = describe(error); render(); }
+    }));
+    const inputTest = host.querySelector('[data-input-test]');
+    if (inputTest && root.GCInputTest) {
+      root.GCInputTest.mount(inputTest, {
+        rows: controllersForSettings()?.platforms || [], catalog: state.catalog, library: state.library || {},
+        defaults: settings.controllers?.defaults || {}, t, doc,
+      });
+    }
     form?.querySelector('[data-action="clear-cache"]')?.addEventListener('click', () => settingsStatus(host, t('settings.cacheUnavailable')));
     form?.querySelector('[data-action="open-folder"]')?.addEventListener('click', async () => {
       if (typeof api.openDataFolder !== 'function') { settingsStatus(host, settings.library?.dataFolder || t('settings.noFolder')); return; }

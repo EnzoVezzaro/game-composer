@@ -67,6 +67,8 @@
 }
 
 :root {
+  /* Owner feedback 2026-11-28: keep the pixel faces for all display type.
+     The reference screens guide layout, cards and colour — not the font. */
   --display: 'Kitty Pixel', 'Kitty Mono', monospace;
   --caps: 'Kitty Caps', 'Kitty Mono', monospace;
   --ui: 'Kitty UI', system-ui, -apple-system, sans-serif;
@@ -79,100 +81,104 @@
   --space-6: 32px;
   --space-7: 48px;
   --space-8: 64px;
-  --rail-width: 200px;
-  --hud-height: 58px;
-  --radius-s: 8px;
-  --radius: 12px;
-  --radius-l: 16px;
+  --rail-width: 212px;
+  --hud-height: 56px;
+  --radius-s: 10px;
+  --radius: 14px;
+  --radius-l: 20px;
   --pill: 999px;
   --content-max: 1180px;
 
-  /* Light — primary grade. */
+  /* Light — primary grade. Cream ground, white cards, one lime action. */
   color-scheme: light;
-  --ground: #f5f4ec;
-  --rail: #f0efe5;
-  --surface: #fcfbf6;
-  --raised: #ebeade;
-  --line: #d9d8ca;
-  --line-strong: #23251d;
-  --ink: #1a1b16;
-  --muted: #595b51;
-  --lime: #b8ec2c;
-  --lime-hover: #a8dc1e;
-  --lime-soft: #edf8cc;
-  --lime-line: #a4d936;
+  --ground: #f7f5ea;
+  --rail: #fbfaf3;
+  --surface: #ffffff;
+  --raised: #eeede1;
+  --line: #e1dfd1;
+  --line-strong: #1f2430;
+  /* Form-control boundary: 3:1+ on surface, ground, rail and raised (WCAG 1.4.11). */
+  --control-line: #7a808a;
+  --ink: #1f2430;
+  --muted: #616874;
+  --lime: #c7f144;
+  --lime-hover: #b9e637;
+  --lime-soft: #f1f9d8;
+  --lime-line: #a9d636;
   --lime-ink: #3f5600;
-  --on-lime: #1a1b16;
+  --on-lime: #1f2430;
   --focus: #3f5600;
   --ok: #2f6b12;
   --info: #175f75;
   --warn: #855400;
   --danger: #b3261e;
   --danger-soft: #fbe9e7;
-  --terminal-bg: #1d1b29;
-  --terminal-ink: #eef0e6;
-  --terminal-line: #3a3650;
-  --shadow: 0 1px 0 rgba(26, 27, 22, 0.04), 0 8px 24px rgba(26, 27, 22, 0.06);
+  --terminal-bg: #1f2430;
+  --terminal-ink: #f1f4ec;
+  --terminal-line: #3a4050;
+  --shadow: 0 2px 0 rgba(31, 36, 48, 0.03), 0 10px 26px rgba(31, 36, 48, 0.07);
   --status-color: var(--muted);
 }
 
 /* Dark — derived from the same roles; lime stays the one filled action. */
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --ground: #15161a;
-  --rail: #191a1f;
-  --surface: #1e2025;
-  --raised: #282a31;
-  --line: #363941;
-  --line-strong: #0b0c0e;
-  --ink: #f1f2ea;
-  --muted: #a9ad9f;
-  --lime: #b8ec2c;
-  --lime-hover: #a8dc1e;
-  --lime-soft: #28331a;
-  --lime-line: #86b02a;
-  --lime-ink: #b8ec2c;
-  --on-lime: #1a1b16;
-  --focus: #b8ec2c;
+  --ground: #12151b;
+  --rail: #171a21;
+  --surface: #1e222b;
+  --raised: #282d37;
+  --line: #343a46;
+  --line-strong: #0b0d11;
+  --control-line: #80879a;
+  --ink: #f4f5ef;
+  --muted: #aab0bd;
+  --lime: #c7f144;
+  --lime-hover: #b9e637;
+  --lime-soft: #293318;
+  --lime-line: #9ac536;
+  --lime-ink: #c7f144;
+  --on-lime: #1f2430;
+  --focus: #c7f144;
   --ok: #a8e06a;
   --info: #7fd1ea;
   --warn: #f4c867;
   --danger: #ff8a80;
   --danger-soft: #3a2020;
-  --terminal-bg: #111017;
-  --terminal-ink: #eef0e6;
-  --terminal-line: #34304a;
-  --shadow: 0 1px 0 rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
+  --terminal-bg: #0f1218;
+  --terminal-ink: #f1f4ec;
+  --terminal-line: #343a46;
+  --shadow: 0 2px 0 rgba(0, 0, 0, 0.3), 0 10px 26px rgba(0, 0, 0, 0.38);
   --status-color: var(--muted);
 }
 
 @media (prefers-color-scheme: dark) {
   :root[data-theme='system'] {
     color-scheme: dark;
-    --ground: #15161a;
-    --rail: #191a1f;
-    --surface: #1e2025;
-    --raised: #282a31;
-    --line: #363941;
-    --line-strong: #0b0c0e;
-    --ink: #f1f2ea;
-    --muted: #a9ad9f;
-    --lime: #b8ec2c;
-  --lime-hover: #a8dc1e;
-    --lime-soft: #28331a;
-    --lime-line: #86b02a;
-    --lime-ink: #b8ec2c;
-    --on-lime: #1a1b16;
-    --focus: #b8ec2c;
+    --ground: #12151b;
+    --rail: #171a21;
+    --surface: #1e222b;
+    --raised: #282d37;
+    --line: #343a46;
+    --line-strong: #0b0d11;
+    --control-line: #80879a;
+    --ink: #f4f5ef;
+    --muted: #aab0bd;
+    --lime: #c7f144;
+    --lime-hover: #b9e637;
+    --lime-soft: #293318;
+    --lime-line: #9ac536;
+    --lime-ink: #c7f144;
+    --on-lime: #1f2430;
+    --focus: #c7f144;
     --ok: #a8e06a;
     --info: #7fd1ea;
     --warn: #f4c867;
     --danger: #ff8a80;
     --danger-soft: #3a2020;
-    --terminal-bg: #111017;
-    --terminal-ink: #eef0e6;
-    --terminal-line: #34304a;
-    --shadow: 0 1px 0 rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
+    --terminal-bg: #0f1218;
+    --terminal-ink: #f1f4ec;
+    --terminal-line: #343a46;
+    --shadow: 0 2px 0 rgba(0, 0, 0, 0.3), 0 10px 26px rgba(0, 0, 0, 0.38);
     --status-color: var(--muted);
   }
 }
