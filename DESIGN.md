@@ -27,8 +27,9 @@ Side-by-side evidence: `desktop/docs/screenshots/redesign/v6-compare/studio-home
   - `assets/brand/logo/kitty-head.png` — head with headphones: kept in the brand set, not shown in the app (the top-bar mark was removed on 2026-11-28).
   - `assets/brand/logo/kitty-peek.png` — head and paws: onboarding card, Worlds empty state.
   - `assets/brand/logo/kitty-lockup.png` — full lockup (cat, KITTY, THE GAME COMPOSER): Settings › About.
-  - `assets/brand/png/icon-*.png`, `app-icon.icns` — logo cat on the logo's own ground
-    (`#100b18`); 16/32px use the head crop.
+  - `assets/brand/png/icon-*.png`, `app-icon.icns` — logo cat-on-console art on a rounded
+    `#100b18` tile (macOS grid) for 64px and up; 16/32/48px use a pixel-grid head of the same cat.
+    Built by `desktop/scripts/build-app-icon.py` (logo-design skill); see `docs/DESKTOP-ICON.md`.
 - The vector marks (`mark-*.svg`, `lockup-*.svg`, `app-icon.svg`) are pixel redraws kept only for
   SVG-only contexts; no view references them. Tray icons stay monochrome template silhouettes
   because macOS requires template images.

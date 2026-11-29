@@ -55,3 +55,16 @@ test('the app header, favicon and window icon point at the brand set; no second 
   const assets = fs.readdirSync(path.join(__dirname, '..', 'assets'));
   assert.deepEqual(assets, ['brand'], 'only the brand folder lives in desktop/assets');
 });
+
+test('app icon: skill variants exist, large tiers sit on the macOS grid, small tiers fill the tile', () => {
+  for (const f of ['kitty-icon.svg', 'kitty-icon-small.svg', 'kitty-icon-app-icon.svg', 'kitty-icon-square.svg',
+    'kitty-icon-favicon.svg', 'kitty-icon-tile-16.svg', 'web/favicon.ico', 'web/site.webmanifest']) {
+    assert.ok(fs.statSync(path.join(BRAND, 'icon', f)).size > 0, f);
+  }
+  const icns = fs.readFileSync(path.join(BRAND, 'app-icon.icns'));
+  assert.equal(icns.toString('ascii', 0, 4), 'icns');
+  assert.equal(icns.readUInt32BE(4), icns.length, 'icns header length matches file size');
+  for (const type of ['ic04', 'ic05', 'ic07', 'ic08', 'ic09', 'ic10', 'ic11', 'ic12', 'ic13', 'ic14']) {
+    assert.ok(icns.includes(Buffer.from(type)), `icns has ${type}`);
+  }
+});

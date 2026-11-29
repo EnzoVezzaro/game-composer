@@ -2,8 +2,7 @@
 
 **The logo is `kitty_logo.png`** (owner asset, 1080×1080): a tuxedo pixel cat with lime headphones
 on a console, with the KITTY / THE GAME COMPOSER wordmark. Every raster the app shows is cut from
-that file by `node scripts/build-brand-assets.cjs` (needs ImageMagick `magick` and macOS
-`iconutil`); nothing is redrawn and the colours are the logo's own.
+that file by `node scripts/build-brand-assets.cjs` (needs ImageMagick `magick`); nothing is redrawn and the colours are the logo's own. The one exception is the 16/32/48px app icon, a pixel-grid head of the same cat drawn on the logo palette because the logo art does not survive at that size.
 
 | File | Use |
 |---|---|
@@ -13,7 +12,8 @@ that file by `node scripts/build-brand-assets.cjs` (needs ImageMagick `magick` a
 | `logo/kitty-head.png` | Top-bar icon, 16/32px app icon source |
 | `logo/kitty-peek.png` | Onboarding tour card, Worlds empty state |
 | `logo/kitty-lockup.png` | Full lockup for Settings › About / splash |
-| `png/icon-{16,32,48,64,128,256,512,1024}.png`, `app-icon.icns` | App and window icons (logo cat on the logo ground `#100b18`) |
+| `png/icon-{16,32,48,64,128,256,512,1024}.png`, `app-icon.icns` | App, window and Dock icons: logo cat-on-console on a rounded `#100b18` tile (64px+), pixel-grid head at 16/32/48px. Built by `python3 scripts/build-app-icon.py --skill <logo-design>`; see `docs/DESKTOP-ICON.md` |
+| `icon/kitty-icon*.svg`, `icon/web/*` | Icon sources and logo-design skill variants (app-icon, square, favicon, small cut) plus the web/PWA icon set |
 | `pixel/*.svg`, `pixel/island.png` | Local pixel-art props (grass block, gamepad, bookshelf, crate) from `src/pixel-art.js` (`node scripts/build-pixel-art.cjs`) and the hero island still (`npx electron scripts/render-island-still.cjs`) |
 | `mark-*.svg`, `lockup-*.svg`, `app-icon.svg` | Vector pixel redraws of the same cat for SVG-only contexts; no view uses them |
 
