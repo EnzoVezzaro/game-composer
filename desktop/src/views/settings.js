@@ -244,12 +244,42 @@
     const active = groups.includes(group) ? group : 'appearance';
     const showReset = !['about', 'controllers'].includes(active);
     const sectionActions = active === 'about' ? actionButton(t, 'redetect-all', 'settings.recheckVersions', 'settings.recheckVersions') : '';
+    const navGroups = [
+      ['settings.nav.workspace', ['appearance', 'language']],
+      ['settings.nav.engine', ['runtime', 'registry']],
+      ['settings.nav.storage', ['library', 'controllers']],
+      ['settings.nav.behavior', ['sandboxes', 'menuBar']],
+      ['settings.nav.app', ['about']],
+    ];
     return `<div class="settings-layout">
-  <nav class="settings-groups" aria-label="${escape(t('settings.groups'))}">${groups.map(g => `<button type="button" data-group="${g}" aria-current="${g===active?'page':'false'}">${escape(t(`settings.${g}`))}</button>`).join('')}</nav>
-  <section class="settings-section" aria-busy="${detecting ? 'true' : 'false'}"><h2>${escape(t(`settings.${active}`))}</h2><form data-settings>
-    ${sections[active] ? sections[active]() : ''}
-    <div class="settings-actions">${showReset ? `<button type="reset" class="button small ghost" data-reset-group="${active}">${escape(t('settings.resetGroup'))}</button>` : ''}${sectionActions}<span role="status" data-save-status></span></div>
-  </form></section>
+  <nav class="settings-groups" aria-label="${escape(t('settings.groups'))}">
+    <div class="settings-nav-intro">
+      <span class="settings-nav-kicker">${escape(t('settings.groups'))}</span>
+      <p>${escape(t('settings.lede'))}</p>
+    </div>
+    ${navGroups.map(([label, items]) => `<div class="settings-nav-group">
+      <span class="settings-nav-group-label">${escape(t(label))}</span>
+      ${items.map(g => `<button type="button" class="settings-nav-item" data-group="${g}" aria-current="${g===active?'page':'false'}">
+        <span class="settings-nav-dot" aria-hidden="true"></span><span>${escape(t(`settings.${g}`))}</span><span class="settings-nav-arrow" aria-hidden="true">›</span>
+      </button>`).join('')}
+    </div>`).join('')}
+  </nav>
+  <section class="settings-section" aria-busy="${detecting ? 'true' : 'false'}">
+    <header class="settings-section-head">
+      <div>
+        <span class="settings-section-kicker">${escape(t('settings.groups'))} / ${escape(t(`settings.${active}`))}</span>
+        <h2>${escape(t(`settings.${active}`))}</h2>
+        <p>${escape(t('settings.lede'))}</p>
+      </div>
+    </header>
+    <form data-settings>
+      <div class="settings-form-content">${sections[active] ? sections[active]() : ''}</div>
+      <div class="settings-actions">
+        ${showReset ? `<button type="reset" class="button small ghost" data-reset-group="${active}">${escape(t('settings.resetGroup'))}</button>` : ''}
+        ${sectionActions}<span role="status" data-save-status></span>
+      </div>
+    </form>
+  </section>
 </div>`;
   }
 
