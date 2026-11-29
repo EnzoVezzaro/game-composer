@@ -1,0 +1,86 @@
+{
+  "tool": "cloudflared",
+  "protocol": "quic",
+  "startedAt": "2026-11-29T20:00:01.762Z",
+  "host": "this Mac",
+  "version": "cloudflared version 2026.10.5 (built 2026-10-27T13:05:40Z)",
+  "origin": "http://127.0.0.1:64088 (loopback only)",
+  "urlShape": "https://<4-random-words>.trycloudflare.com",
+  "timeToUrlMs": 5057,
+  "timeToRegisteredMs": 5665,
+  "timeToPublicDnsMs": 7841,
+  "timeToReachableMs": 8510,
+  "reachAttempts": 3,
+  "https": {
+    "code": 200,
+    "httpVersion": "2",
+    "connectS": 0.092866,
+    "tlsS": 0.150365,
+    "totalS": 0.498038,
+    "certVerifyOk": true
+  },
+  "httpsColdRequestMs": {
+    "min": 133.6,
+    "p50": 156.7,
+    "max": 253.1,
+    "note": "new TLS connection per request"
+  },
+  "wsOpenMs": 300.4,
+  "websocket": {
+    "supported": true,
+    "scheme": "wss",
+    "samples": 100,
+    "minMs": 29,
+    "p50Ms": 42.5,
+    "p95Ms": 130.3,
+    "maxMs": 200.6,
+    "note": "Mac -> Cloudflare edge -> back to this Mac's cloudflared -> origin. A phone away from home pays phone->edge instead of Mac->edge on the first leg."
+  },
+  "edgeColo": "ewr13",
+  "connections": 1,
+  "originSaw": [
+    {
+      "path": "/probe",
+      "host": "<tunnel-host>",
+      "origin": null,
+      "xff": true,
+      "cfConnectingIp": true,
+      "proto": "https",
+      "remote": "127.0.0.1"
+    },
+    {
+      "path": "/probe",
+      "host": "<tunnel-host>",
+      "origin": null,
+      "xff": true,
+      "cfConnectingIp": true,
+      "proto": "https",
+      "remote": "127.0.0.1"
+    },
+    {
+      "path": "/probe",
+      "host": "<tunnel-host>",
+      "origin": null,
+      "xff": true,
+      "cfConnectingIp": true,
+      "proto": "https",
+      "remote": "127.0.0.1"
+    },
+    {
+      "path": "/ws",
+      "upgrade": true,
+      "host": "<tunnel-host>",
+      "origin": null,
+      "remote": "127.0.0.1"
+    }
+  ],
+  "teardown": {
+    "exitMs": 43,
+    "exitCode": 0,
+    "signal": null,
+    "urlAfterStopHttp": 530,
+    "leftoverProcess": false
+  },
+  "outcome": "ok",
+  "finishedAt": "2026-11-29T20:00:22.247Z"
+}

@@ -104,8 +104,8 @@ test('every lifecycle request the UI sends through the real preload names a supp
 test('the preload exposes only the documented bridge functions', () => {
   const { api } = realBridge();
   assert.deepEqual(Object.keys(api).sort(), [
-    'cancelLifecycle', 'captureSandboxPreview', 'checkRuntime', 'closeProject', 'getEffectiveSettings', 'getManifestSchema', 'getSandboxPreview', 'getSettings', 'listSandboxes', 'listTemplates', 'onTrayNavigate', 'openDataFolder', 'openProject', 'openSandboxUrl',
-    'openTemplate', 'pickCover', 'pickManifest', 'pickRom', 'probeSandbox', 'registryRequest', 'resetSettingsGroup', 'restoreProject', 'runLifecycle', 'saveSettings', 'startPhoneController',
+    'cancelLifecycle', 'captureSandboxPreview', 'checkRuntime', 'closeProject', 'disconnectPhonePad', 'getEffectiveSettings', 'getManifestSchema', 'getSandboxPreview', 'getSettings', 'listSandboxes', 'listTemplates', 'onPhonePadRequest', 'onPhonePadStatus', 'onTrayNavigate', 'openDataFolder', 'openProject', 'openSandboxUrl',
+    'openTemplate', 'phonePadCapabilities', 'pickCover', 'pickManifest', 'pickRom', 'probeSandbox', 'registryRequest', 'resetSettingsGroup', 'restoreProject', 'runLifecycle', 'saveSettings', 'startPhoneController', 'startPhonePad', 'stopPhonePad',
   ]);
   assert.ok(Object.isFrozen(api));
 });

@@ -1,0 +1,13 @@
+2026-11-29, this Mac, home router (Charter / CUJO filter). Commands run by hand; hostnames redacted to <rand>.
+
+localhost.run  ssh -R 80:127.0.0.1:<port> nokey@localhost.run   -> URL https://<rand>.app.lhr.life (tunnel up)
+  curl http://<rand>.app.lhr.life/   -> 302 https://block.charter-prod.hosted.cujo.io/warn.html?url=...
+  curl https://<rand>.app.lhr.life/  -> TLS alert "protocol version" (filter intercepts SNI)
+
+Pinggy         ssh -p 443 -R 0:127.0.0.1:<port> a.pinggy.io     -> URL https://<rand>.run.pinggy-free.link (60 min free limit)
+  curl http://<rand>.run.pinggy-free.link/  -> 302 https://block.charter-prod.hosted.cujo.io/warn.html?url=...
+  curl https://<rand>.run.pinggy-free.link/ -> TLS alert "protocol version"
+
+trycloudflare.com: not filtered (HTTP/2 200, valid certificate). See cloudflared-*.json.
+Both ssh processes were killed; `pgrep -fl "localhost.run|pinggy"` -> none.
+The localhost.run.json / pinggy.json probe files show "public URL never answered" for the same reason.

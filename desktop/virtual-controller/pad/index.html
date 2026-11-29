@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#f7f5ea" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Kitty Pad" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Kitty Pad</title>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/icon.svg" />
+  <link rel="stylesheet" href="/pad.css" />
+</head>
+<body data-state="joining" data-profile="nes">
+  <header class="bar">
+    <span class="brand" aria-hidden="true">KITTY PAD</span>
+    <span class="status" id="status" role="status" aria-live="polite">Joining…</span>
+    <span class="latency" id="latency" data-level="none" aria-label="Round-trip latency">-- ms</span>
+    <button class="chip" type="button" id="reconnect" hidden>Reconnect</button>
+  </header>
+
+  <main class="pad" id="pad" aria-label="Game controller">
+    <div class="shoulder shoulder-l" data-button="L" role="button" aria-label="L">L</div>
+    <div class="shoulder shoulder-r" data-button="R" role="button" aria-label="R">R</div>
+
+    <div class="dpad" id="dpad" role="group" aria-label="Direction pad">
+      <span class="dir up" data-dir="UP" aria-label="Up"></span>
+      <span class="dir left" data-dir="LEFT" aria-label="Left"></span>
+      <span class="dir right" data-dir="RIGHT" aria-label="Right"></span>
+      <span class="dir down" data-dir="DOWN" aria-label="Down"></span>
+      <span class="hub" aria-hidden="true"></span>
+    </div>
+
+    <div class="meta" role="group" aria-label="Select and Start">
+      <div class="pill-btn" data-button="SELECT" role="button" aria-label="Select">SELECT</div>
+      <div class="pill-btn" data-button="START" role="button" aria-label="Start">START</div>
+    </div>
+
+    <div class="face" role="group" aria-label="Action buttons">
+      <div class="btn x" data-button="X" role="button" aria-label="X">X</div>
+      <div class="btn y" data-button="Y" role="button" aria-label="Y">Y</div>
+      <div class="btn b" data-button="B" role="button" aria-label="B">B</div>
+      <div class="btn a" data-button="A" role="button" aria-label="A">A</div>
+    </div>
+  </main>
+
+  <section class="notice" id="notice" hidden>
+    <h1 id="notice-title">Kitty Pad</h1>
+    <p id="notice-body"></p>
+  </section>
+  <script src="/pad.js"></script>
+</body>
+</html>

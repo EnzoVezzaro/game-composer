@@ -42,6 +42,27 @@ contextBridge.exposeInMainWorld('gameComposerDesktop', Object.freeze({
   getSandboxPreview: (configPath, service) => ipcRenderer.invoke('sandbox:preview', { configPath: String(configPath), service: String(service) }),
   captureSandboxPreview: (configPath, service, url) => ipcRenderer.invoke('sandbox:capturePreview', { configPath: String(configPath), service: String(service), url: String(url) }),
   startPhoneController: (url) => ipcRenderer.invoke('controller:start', { url: String(url) }),
+  // Remote phone pad (tunnel by default, LAN fallback). Starts only on a call
+  // from a user click; status updates arrive on pad:status.
+  phonePadCapabilities: () => ipcRenderer.invoke('pad:capabilities'),
+  startPhonePad: (url, options) => ipcRenderer.invoke('pad:start', {
+    url: String(url), platform: typeof options?.platform === 'string' ? options.platform : null,
+    mode: options?.mode === 'lan' || options?.mode === 'tunnel' ? options.mode : null,
+  }),
+  stopPhonePad: () => ipcRenderer.invoke('pad:stop'),
+  disconnectPhonePad: () => ipcRenderer.invoke('pad:disconnect'),
+  onPhonePadStatus: (callback) => {
+    if (typeof callback !== 'function') return () => {};
+    const listener = (_event, status) => callback(status);
+    ipcRenderer.on('pad:status', listener);
+    return () => ipcRenderer.removeListener('pad:status', listener);
+  },
+  onPhonePadRequest: (callback) => {
+    if (typeof callback !== 'function') return () => {};
+    const listener = (_event, request) => callback(request);
+    ipcRenderer.on('pad:open', listener);
+    return () => ipcRenderer.removeListener('pad:open', listener);
+  },
   onTrayNavigate: (callback) => {
     if (typeof callback !== 'function') return () => {};
     const listener = (_event, request) => callback(request);

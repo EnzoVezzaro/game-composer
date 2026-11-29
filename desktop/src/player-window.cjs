@@ -21,6 +21,9 @@ const PLATFORM_DISPLAY = Object.freeze({
 const DEFAULT_PLATFORM = 'nes';
 const PLAYER_WINDOW_TITLE = 'Kitty player';
 const PLAYER_ICON_PATH = path.join(__dirname, '..', 'assets', 'brand', 'png', 'icon-512.png');
+// One function only (window.kittyPlayerHost.openPhoneController): it asks the
+// Kitty window to show the phone-pad dialog. It never starts a link itself.
+const PLAYER_PRELOAD_PATH = path.join(__dirname, 'player-preload.cjs');
 
 function normalizePlatform(value) {
   const key = String(value ?? '').trim().toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -68,6 +71,9 @@ function playerWindowOptions(request = {}) {
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: true,
+      preload: PLAYER_PRELOAD_PATH,
+      // A phone may be driving this game while the Kitty window covers it.
+      backgroundThrottling: false,
     },
   };
 }
@@ -102,6 +108,7 @@ module.exports = {
   DEFAULT_PLATFORM,
   PLAYER_WINDOW_TITLE,
   PLAYER_ICON_PATH,
+  PLAYER_PRELOAD_PATH,
   normalizePlatform,
   displayForPlatform,
   playerWindowSize,

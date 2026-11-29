@@ -1,0 +1,24 @@
+{
+  "tool": "pinggy",
+  "protocol": "quic",
+  "startedAt": "2026-11-29T20:04:53.507Z",
+  "host": "this Mac",
+  "version": "ssh reverse tunnel (OpenSSH client)",
+  "origin": "http://127.0.0.1:64624 (loopback only)",
+  "urlShape": "https://<random>.run.pinggy-free.link",
+  "timeToUrlMs": 1484,
+  "timeToRegisteredMs": 1484,
+  "timeToPublicDnsMs": 1632,
+  "timeToReachableMs": 90681,
+  "reachAttempts": 81,
+  "https": null,
+  "outcome": "failed",
+  "error": "public URL never answered",
+  "logTail": "Warning: Permanently added '[a.pinggy.io]:443' (RSA) to the list of known hosts.\r\n** WARNING: connection is not using a post-quantum key exchange algorithm.\r\n** This session may be vulnerable to \"store now, decrypt later\" attacks.\r\n** The server may need to be upgraded. See <url>/pq.html\r\nLoad key \"/dev/null\": invalid format\r\nAllocated port 7 for remote forward to 127.0.0.1:64624\r\nYou are not authenticated.\nYour tunnel will expire in 60 minutes. Upgrade to Pinggy Pro to get unrestricted tunnels. <url>\n<url>\n<url>\n",
+  "teardown": {
+    "exitMs": 2,
+    "exitCode": 255,
+    "signal": null
+  },
+  "finishedAt": "2026-11-29T20:06:24.197Z"
+}

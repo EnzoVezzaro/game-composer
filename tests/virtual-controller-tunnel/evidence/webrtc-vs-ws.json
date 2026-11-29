@@ -1,0 +1,55 @@
+{
+  "startedAt": "2026-11-29T20:09:09.689Z",
+  "stun": "stun:stun.cloudflare.com:3478",
+  "turn": "none",
+  "modes": {
+    "all": {
+      "dataChannel": {
+        "ok": true,
+        "openMs": 146,
+        "rtt": {
+          "n": 60,
+          "min": 0.5,
+          "p50": 1.6,
+          "p95": 2.5,
+          "max": 2.9
+        },
+        "pair": {
+          "local": "host",
+          "remote": "host",
+          "rttMs": 1
+        }
+      },
+      "websocketViaTunnel": {
+        "ok": true,
+        "rtt": {
+          "n": 60,
+          "min": 30.1,
+          "p50": 43.6,
+          "p95": 133.1,
+          "max": 136.5
+        }
+      }
+    },
+    "srflx": {
+      "dataChannel": {
+        "ok": false,
+        "reason": "no DataChannel in 20 s",
+        "iceState": "disconnected"
+      },
+      "websocketViaTunnel": {
+        "ok": true,
+        "rtt": {
+          "n": 60,
+          "min": 30.7,
+          "p50": 47.8,
+          "p95": 144.2,
+          "max": 223.8
+        }
+      }
+    }
+  },
+  "tunnelReadyMs": 7204,
+  "outcome": "ok",
+  "tunnelStateAfter": "stopped"
+}

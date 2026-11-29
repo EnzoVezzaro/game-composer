@@ -84,6 +84,15 @@ function boot(overrides = {}) {
       // Settings > Menu bar applies at once: same key the app menu toggles.
       onSettingsChange: (saved) => applyMenuBar(Boolean(saved?.showInMenuBar)),
       previewStore: createPreviewStore({ directory: path.join(app.getPath('userData'), 'sandbox-previews'), BrowserWindow, isLoopbackUrl }),
+      // The overlay's Phone controller button: bring Kitty forward and show the
+      // phone-pad dialog for that game (the user starts the link there).
+      requestPhonePad: (request) => {
+        showWindow();
+        const contents = mainWindow?.webContents;
+        if (!contents) return;
+        if (contents.isLoadingMainFrame()) contents.once('did-finish-load', () => contents.send('pad:open', request));
+        else contents.send('pad:open', request);
+      },
       ...overrides,
     });
     const window = createWindow();

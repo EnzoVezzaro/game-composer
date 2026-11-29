@@ -1,0 +1,29 @@
+/* Phone-pad dialog (desktop/src/phone-pad.js). Reuses the confirm layer and
+   card from styles.css; only the QR, link row and badges are new. */
+.phone-pad { width: min(460px, 100%); justify-items: stretch; }
+.pad-head { display: flex; align-items: center; gap: 10px; }
+.pad-head h2 { flex: 1; }
+.pad-close { margin-left: auto; }
+.pad-badge {
+  font: 700 11px/1 var(--caps); letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 6px 9px; border-radius: var(--pill); border: 1.5px solid var(--line-strong);
+}
+.pad-badge[data-kind="public"] { background: var(--lime); color: var(--on-lime); }
+.pad-badge[data-kind="lan"] { background: var(--raised); color: var(--ink); }
+.pad-lede { color: var(--muted); }
+.pad-qr {
+  justify-self: center; width: 240px; height: 240px; image-rendering: pixelated;
+  border: 1.5px solid var(--line-strong); border-radius: var(--radius); background: #ffffff;
+}
+.pad-link-row { display: flex; gap: 8px; align-items: center; min-width: 0; }
+.pad-link {
+  flex: 1; min-width: 0; overflow-wrap: anywhere; font: 400 12px/1.35 var(--mono);
+  padding: 8px 10px; border-radius: var(--radius-s); background: var(--raised); color: var(--ink);
+  user-select: all;
+}
+.pad-state { font-weight: 600; color: var(--ink); }
+.pad-warn {
+  font-size: 13px; color: var(--ink); padding: 10px 12px;
+  border-left: 4px solid var(--lime-line); background: var(--lime-soft); border-radius: var(--radius-s);
+}
+.pad-actions { justify-content: flex-end; flex-wrap: wrap; }

@@ -16,6 +16,7 @@ physical hardware.
 | Gamepad API | Same 14 combinations, using a synthetic W3C standard-layout pad injected into `navigator.getGamepads()`; not a physical device | same reports; captured `shell` and EJS/WebSocket engine events |
 | On-screen pad | Same 14 combinations, real pointer events on the rendered `#virtual-pad` buttons | same reports, with screenshots |
 | Phone QR | NES stream engine, simulated phone browser on the LAN bridge; QR independently decoded, emulator input events 0 → 2, frame changed 17.2% (earlier proof, not re-run) | `tests/virtual-controller/evidence/report.md` and its PNG/JSON/log files |
+| Phone over tunnel | NES stream (Worlds action) and EmulatorJS snes9x (overlay button), Kitty Electron player window, a headless mobile Chromium on the public trycloudflare link; 19/19 and 27/27 edges reached `adapter.press`, p50 21–25 ms, frames changed | `tests/virtual-controller-tunnel/evidence/e2e-report.json`, [`VIRTUAL-CONTROLLER-TUNNEL.md`](VIRTUAL-CONTROLLER-TUNNEL.md) |
 | Desktop suite | 406/406 tests pass when local npm/Python dependencies are present. A bare suite in a dependency-free fresh worktree gives 389 pass / 12 fail / 5 skip (missing `yaml` and `jsonschema`) | `tests/controller-matrix/data/desktop-test*.log` |
 
 One real failure was found and fixed: the shared player shell mapped standard gamepad indices

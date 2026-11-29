@@ -35,6 +35,7 @@
       "package.json",
       "src/**/*",
       "assets/**/*",
+      "virtual-controller/**/*",
       "!**/node_modules/three/**/*"
     ],
     "extraResources": [
@@ -82,7 +83,9 @@
           "**/*.cjs",
           "**/*.html",
           "**/*.css",
-          "**/*.js"
+          "**/*.js",
+          "**/*.webmanifest",
+          "**/*.svg"
         ]
       },
       {

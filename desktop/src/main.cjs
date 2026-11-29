@@ -12,6 +12,7 @@ const runtimeFacts = require('./runtime-facts.cjs');
 const { listTemplates, resolveTemplate } = require('./templates.cjs');
 const { createControllerManager } = require('./virtual-controller.cjs');
 const { normalizePlatform } = require('./player-window.cjs');
+const { registerPhonePad } = require('./phone-pad-ipc.cjs');
 
 const LIFECYCLE_OPERATIONS = Object.freeze(['up', 'status', 'logs', 'stop', 'down']);
 const DEFAULT_TIMEOUT_MS = 30_000;
@@ -103,6 +104,8 @@ function createDesktopHandlers({
   appInfo = null,
   onSettingsChange = () => {},
   previewStore = null,
+  requestPhonePad = () => {},
+  remotePad = null,
 }) {
   if (!repositoryRoot) throw new TypeError('repositoryRoot is required.');
   // Every project open in this window, by manifest path. Sandboxes are not
@@ -116,6 +119,9 @@ function createDesktopHandlers({
   const settingsStore = userDataPath ? createSettingsStore(path.join(userDataPath, 'settings.json')) : null;
   const active = new Map();
   const controller = createControllerManager({ repositoryRoot, userDataPath });
+  const phonePad = registerPhonePad({
+    ipcMain, openPlayerWindow, isLoopbackUrl, normalizePlatform, requestPhonePad, remotePad, userDataPath,
+  });
 
   function loadSdk() {
     const url = sdkUrl || require('node:url').pathToFileURL(path.resolve(repositoryRoot, 'sdk/dist/index.js')).href;
@@ -376,7 +382,7 @@ function createDesktopHandlers({
     const value = request && typeof request === 'object' ? request.url : request;
     if (!isLoopbackUrl(value) || typeof openPlayerWindow !== 'function') return false;
     const platform = request && typeof request === 'object' ? request.platform : null;
-    await openPlayerWindow(String(value), { platform: normalizePlatform(platform) });
+    await phonePad.openTrackedPlayer(String(value), { platform: normalizePlatform(platform) });
     return true;
   });
 
@@ -505,8 +511,11 @@ function createDesktopHandlers({
 
   return {
     trayLifecycle,
-    controllerStop: () => controller.stop(),
+    controllerStop: () => { phonePad.stop('app-quit'); return controller.stop(); },
+    phonePad,
     abortAll() {
+      // The Kitty window owns the dialog that shows the public link.
+      phonePad.stop('window-closed');
       for (const controller of active.values()) controller.abort(new Error('The desktop window closed.'));
       active.clear();
     },

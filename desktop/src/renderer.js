@@ -6,6 +6,8 @@
 
   const doc = root.document;
   const desktop = root.gameComposerDesktop;
+  const phonePad = desktop && root.KittyPhonePad && typeof desktop.startPhonePad === 'function'
+    ? root.KittyPhonePad.create({ desktop, document: root.document }) : null;
   const { formatTime, describeError } = root.GCCore;
   const model = root.GCSandbox;
   const acts = root.GCWorldsActions;
@@ -725,6 +727,13 @@
     if (action === 'copy-url') { if (row.url) copyText(row.url, `${row.key}|copy`); return; }
     if (action === 'phone') {
       if (!row.url) return;
+      // Default: the phone-pad dialog (internet link through a quick tunnel,
+      // local network as the fallback). The item-187 LAN bridge stays as the
+      // last resort when the dialog module or its bridge is missing.
+      if (phonePad && typeof desktop.startPhonePad === 'function') {
+        phonePad.open({ url: row.url, platform: row.platform, autoStart: true });
+        return;
+      }
       (async () => {
         try {
           const session = await desktop.startPhoneController(row.url);

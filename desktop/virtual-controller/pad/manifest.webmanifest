@@ -1,0 +1,14 @@
+{
+  "name": "Kitty Pad",
+  "short_name": "Kitty Pad",
+  "description": "A phone controller for a game running in Kitty. Scan a new code from Kitty each time you play.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#f7f5ea",
+  "theme_color": "#f7f5ea",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

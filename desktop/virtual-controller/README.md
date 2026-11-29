@@ -1,3 +1,11 @@
+# Phone virtual controller
+
+**Default since the tunnel prototype:** the remote phone pad (`pad-*.cjs`, `tunnel.cjs`, `pad/`), driven by
+`desktop/src/remote-pad.cjs` and `desktop/src/phone-pad-ipc.cjs`. It works away from the LAN through a
+cloudflared quick tunnel, falls back to the LAN, and supports every engine. Design, measurements, security notes
+and evidence are in [`docs/VIRTUAL-CONTROLLER-TUNNEL.md`](../../docs/VIRTUAL-CONTROLLER-TUNNEL.md).
+The section below describes the original item-187 LAN bridge (`service.cjs`), which stays as the last resort.
+
 # Phone virtual controller (LAN)
 
 The player runs in a Kiri container. This bridge lets a phone on the **same

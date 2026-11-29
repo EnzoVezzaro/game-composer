@@ -1,0 +1,10 @@
+e2e: Kitty app pid 39134, isolated user data /var/folders/lt/lfbc4_451gg2pb0vvbz8lc4m0000gn/T/kitty-pad-e2e-ud-YsOCgr
+e2e: stream: throwaway sandbox 1 at http://127.0.0.1:61628/
+e2e: stream: QR ready in 6478 ms, decoded and matches link
+e2e: phone connected through upper-kingdom-ellen-index.trycloudflare.com in 889 ms
+e2e: stream: 19 presses reached the player; latency p50 21 ms; frame change 0.421966
+e2e: emulatorjs: throwaway sandbox 1 at http://127.0.0.1:61776/
+e2e: emulatorjs: QR ready in 7063 ms, decoded and matches link
+e2e: phone connected through dome-named-charming-parameters.trycloudflare.com in 1156 ms
+e2e: emulatorjs: 27 presses reached the player; latency p50 25 ms; frame change 0.952002
+e2e: passed; report tests/virtual-controller-tunnel/evidence/e2e-report.json
