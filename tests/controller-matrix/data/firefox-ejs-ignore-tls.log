@@ -1,0 +1,8 @@
+[firefox] ejs-snes http://127.0.0.1:61753/
+[firefox]   ejs-snes clicked Play
+[firefox]   ejs-snes ERROR page.waitForFunction: Timeout 120000ms exceeded.
+[firefox] ejs-snes: page.waitForFunction: Timeout 120000ms exceeded.
+    at startEngine (/Users/mac/orca/workspaces/game-composer/gc-controller-hy4/tests/controller-matrix/drive.cjs:142:16)
+    at async drive (/Users/mac/orca/workspaces/game-composer/gc-controller-hy4/tests/controller-matrix/drive.cjs:301:3)
+    at async main (/Users/mac/orca/workspaces/game-composer/gc-controller-hy4/tests/controller-matrix/run.cjs:112:24)
+[firefox] report /Users/mac/orca/workspaces/game-composer/gc-controller-hy4/tests/controller-matrix/evidence/firefox-ejs-ignore-tls-report.json

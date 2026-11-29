@@ -216,9 +216,12 @@ window.__GC_PLAYER_CONFIG__ = {
   ['start', 'reset', 'save', 'load', 'mute', 'fullscreen', 'screenshot', 'speed', 'help', 'phone-controller']
     .forEach(function (id) { buttons[id] = el(id); });
 
-  var BUTTON_NAMES = ['UP', 'DOWN', 'LEFT', 'RIGHT', 'A', 'B', 'X', 'Y', 'SELECT', 'START'];
+  var BUTTON_NAMES = ['UP', 'DOWN', 'LEFT', 'RIGHT', 'A', 'B', 'X', 'Y', 'L', 'R', 'SELECT', 'START'];
+  // W3C standard gamepad button indices. Older builds used 2/3 for SELECT/START
+  // (actually X/Y on a standard pad) and ignored X/Y/L/R entirely.
   var GAMEPAD_INDEX = {
-    A: 0, B: 1, SELECT: 2, START: 3, UP: 12, DOWN: 13, LEFT: 14, RIGHT: 15,
+    A: 0, B: 1, X: 2, Y: 3, L: 4, R: 5,
+    SELECT: 8, START: 9, UP: 12, DOWN: 13, LEFT: 14, RIGHT: 15,
   };
 
   function say(text) { if (status) status.textContent = String(text || ''); }
@@ -513,6 +516,7 @@ window.__GC_PLAYER_CONFIG__ = {
     };
     var EJS_CODES = {
       A: 'BUTTON_2', B: 'BUTTON_4', X: 'BUTTON_1', Y: 'BUTTON_3',
+      L: 'LEFT_TOP_SHOULDER', R: 'RIGHT_TOP_SHOULDER',
       SELECT: 'SELECT', START: 'START', UP: 'DPAD_UP', DOWN: 'DPAD_DOWN',
       LEFT: 'DPAD_LEFT', RIGHT: 'DPAD_RIGHT',
     };

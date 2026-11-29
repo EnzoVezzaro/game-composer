@@ -1,0 +1,22 @@
+[chrome] stream-nes http://127.0.0.1:60756/
+[chrome]   stream-nes clicked Play
+[chrome]   stream-nes engine stream running
+[chrome]   stream-nes keyboard: PASS
+[chrome]   stream-nes gamepad: FAIL
+[chrome]   stream-nes pad: PASS-LOG
+[chrome] jsnes-nes http://127.0.0.1:60827/
+[chrome]   jsnes-nes clicked Play
+[chrome]   jsnes-nes engine jsnes running
+[chrome]   jsnes-nes keyboard: FAIL
+[chrome]   jsnes-nes gamepad: FAIL
+[chrome]   jsnes-nes pad: FAIL
+[chrome] ejs-snes http://127.0.0.1:60828/
+[chrome]   ejs-snes clicked Play
+[chrome]   ejs-snes engine emulatorjs running
+[chrome]   ejs-snes keyboard: FAIL
+[chrome]   ejs-snes gamepad: FAIL
+[chrome]   ejs-snes pad: FAIL
+[chrome] stream-nes: keyboard=PASS d=0.000/0.149 gamepad=FAIL missing[START,SELECT] d=0.103/0.296 pad=PASS-LOG d=0.097/0.099
+[chrome] jsnes-nes: keyboard=FAIL missing[START,RIGHT,A,UP,DOWN,LEFT,B,SELECT] d=0.000/0.167 gamepad=FAIL missing[START,RIGHT,A,UP,DOWN,LEFT,B,SELECT] d=0.000/0.189 pad=FAIL missing[START,RIGHT,A,UP,DOWN,LEFT,B,SELECT] d=0.000/0.001
+[chrome] ejs-snes: keyboard=FAIL missing[A,B,X,Y,L,R] conflicts[{"button":"A","extra":[0,0]},{"button":"B","extra":[8,1]},{"button":"X","extra":[8]},{"button":"Y","extra":[9,9]},{"button":"R","extra":[10]}] d=0.006/0.021 gamepad=FAIL conflicts[{"button":"A","extra":[0]},{"button":"B","extra":[1]},{"button":"X","extra":[2]},{"button":"Y","extra":[3]}] d=0.001/0.001 pad=FAIL missing[A,B,X,Y] conflicts[{"button":"A","extra":[0]},{"button":"B","extra":[1]},{"button":"X","extra":[8]},{"button":"Y","extra":[9]}] d=0.001/0.004
+[chrome] report /Users/mac/orca/workspaces/game-composer/gc-controller-hy4/tests/controller-matrix/evidence/chrome-before-report.json

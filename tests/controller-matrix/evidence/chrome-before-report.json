@@ -1,0 +1,2595 @@
+{
+  "browser": {
+    "kind": "chrome",
+    "version": "158.0.8127.38"
+  },
+  "startedAt": "2026-11-29T14:21:43.897Z",
+  "targets": [
+    {
+      "id": "stream-nes",
+      "engine": "stream",
+      "platform": "nes",
+      "url": "http://127.0.0.1:60756/",
+      "config": {
+        "engine": "stream",
+        "platform": "nes",
+        "core": null,
+        "keys": [
+          [
+            "ArrowUp",
+            "UP"
+          ],
+          [
+            "ArrowDown",
+            "DOWN"
+          ],
+          [
+            "ArrowLeft",
+            "LEFT"
+          ],
+          [
+            "ArrowRight",
+            "RIGHT"
+          ],
+          [
+            "Enter",
+            "START"
+          ],
+          [
+            "ShiftLeft",
+            "SELECT"
+          ],
+          [
+            "KeyX",
+            "A"
+          ],
+          [
+            "KeyZ",
+            "B"
+          ]
+        ]
+      },
+      "results": [
+        {
+          "path": "keyboard",
+          "status": "PASS",
+          "missing": [],
+          "conflicts": [],
+          "idleDiff": 0,
+          "inputDiff": 0.14935438368055556,
+          "frameChanged": true,
+          "frames": {
+            "before": {
+              "file": "chrome-stream-nes-keyboard-before.png",
+              "sha256": "ba47e22cf809d6ee355594ff4f3d1840271c4f2546ba9b10762f799d071115f8"
+            },
+            "idle": {
+              "file": "chrome-stream-nes-keyboard-idle.png",
+              "sha256": "ba47e22cf809d6ee355594ff4f3d1840271c4f2546ba9b10762f799d071115f8"
+            },
+            "after": {
+              "file": "chrome-stream-nes-keyboard-after.png",
+              "sha256": "dd5be787efbe1391f73989687ea5ac933097f77c62866e41a7e5d33b774dd89c"
+            }
+          },
+          "presses": [
+            {
+              "button": "START",
+              "expected": {
+                "b": "START"
+              },
+              "reached": true,
+              "conflicting": [],
+              "entries": [
+                {
+                  "at": 3186,
+                  "engine": "stream",
+                  "t": "down",
+                  "b": "START",
+                  "url": "ws://127.0.0.1:60756/stream"
+                },
+                {
+                  "at": 3452,
+                  "engine": "stream",
+                  "t": "up",
+                  "b": "START",
+                  "url": "ws://127.0.0.1:60756/stream"
+                }
+              ]
+            },
+            {
+              "button": "RIGHT",
+              "expected": {
+                "b": "RIGHT"
+              },
+              "reached": true,
+              "conflicting": [],
+              "entries": [
+                {
+                  "at": 3619,
+                  "engine": "stream",
+                  "t": "down",
+                  "b": "RIGHT",
+                  "url": "ws://127.0.0.1:60756/stream"
+                },
+                {
+                  "at": 3886,
+                  "engine": "stream",
+                  "t": "up",
+                  "b": "RIGHT",
+                  "url": "ws://127.0.0.1:60756/stream"
+                }
+              ]
+            },
+            {
+              "button": "A",
+              "expected": {
+                "b": "A"
+              },
+              "reached": true,
+              "conflicting": [],
+              "entries": [
+                {
+                  "at": 4052,
+                  "engine": "stream",
+                  "t": "down",
+                  "b": "A",
+                  "url": "ws://127.0.0.1:60756/stream"
+                },
+                {
+                  "at": 4302,
+                  "engine": "stream",
+                  "t": "up",
+                  "b": "A",
+                  "url": "ws://127.0.0.1:60756/stream"
+                }
+              ]
+            },
+            {
+              "button": "UP",
+              "expected": {
+                "b": "UP"
+              },
+              "reached": true,
+              "conflicting": [],
+              "entries": [
+                {
+                  "at": 4470,
+                  "engine": "stream",
+                  "t": "down",
+                  "b": "UP",
+                  "url": "ws://127.0.0.1:60756/stream"
+                },
+                {
+                  "at": 4736,
+                  "engine": "stream",
+                  "t": "up",
+                  "b": "UP",
+                  "url": "ws://127.0.0.1:60756/stream"
+                }
+              ]
+            },
+            {
+              "button": "DOWN",
+              "expected": {
+                "b": "DOWN"
+              },
+              "reached": true,
+              "conflicting": [],
+              "entries": [
+                {
+                  "at": 4902,
+                  "engine": "stream",
+                  "t": "down",
+                  "b": "DOWN",
+                  "url": "ws://127.0.0.1:60756/stream"
+                },
+                {
+                  "at": 5152,
+                  "engine": "stream",
+                  "t": "up",
+                  "b": "DOWN",
+                  "url": "ws://127.0.0.1:60756/stream"
+                }
+              ]
+            },
+            {
+              "button": "LEFT",
+              "expected": {
+                "b": "LEFT"
+              },
+              "reached": true,
+              "conflicting": [],
+              "entries": [
+                {
+                  "at": 5319,
+                  "engine": "stream",
+                  "t": "down",
+                  "b": "LEFT",
+                  "url": "ws://127.0.0.1:60756/stream"
+                },
+                {
+                  "at": 5586,
+                  "engine": "stream",
+                  "t": "up",
+                  "b": "LEFT",
+                  "url": "ws://127.0.0.1:60756/stream"
+                }
+              ]
+            },
+            {
+              "button": "B",
+              "expected": {
+                "b": "B"
+              },
+              "reached": true,
+              "conflicting": [],
+              "entries": [
+                {
+                  "at": 5752,
+                  "engine": "stream",
+                  "t": "down",
+                  "b": "B",
+                  "url": "ws://127.0.0.1:60756/stream"
+                },
+                {
+                  "at": 6002,
+                  "engine": "stream",
+                  "t": "up",
+                  "b": "B",
+                  "url": "ws://127.0.0.1:60756/stream"
+                }
+              ]
+            },
+            {
+              "button": "SELECT",
+              "expected": {
+                "b": "SELECT"
+              },
+              "reached": true,
+              "conflicting": [],
+              "entries": [
+                {
+                  "at": 6169,
+                  "engine": "stream",
+                  "t": "down",
+                  "b": "SELECT",
+                  "url": "ws://127.0.0.1:60756/stream"
+                },
+                {
+                  "at": 6436,
+                  "engine": "stream",
+                  "t": "up",
+                  "b": "SELECT",
+                  "url": "ws://127.0.0.1:60756/stream"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "gamepad",
+          "status": "FAIL",
+          "missing": [
+            "START",
+            "SELECT"
+          ],
+          "conflicts": [],
+          "idleDiff": 0.10254448784722223,
+          "inputDiff": 0.29586046006944444,
+          "frameChanged": true,
+          "frames": {
+            "before": {
+              "file": "chrome-stream-nes-gamepad-before.png",
+              "sha256": "e2970f45c06260d31f72510b9ca509a7568b0cac3677a258957b8abc9eb6ef4f"
+            },
+            "idle": {
+              "file": "chrome-stream-nes-gamepad-idle.png",
+              "sha256": "f969e16da745e491f238f0aa58c65c2e80c3c57b91f1fea910c19fc8a2839f39"
+            },
+            "after": {
+              "file": "chrome-stream-nes-gamepad-after.png",
+              "sha256": "c98ae55b3e74d5a0c5fd46e82424794c16f3f25f4020d9a9f8acffd5d53d8795"
+            }
+          },
+          "presses": [
+            {
+              "button": "START",
+              "expected": {
+                "b": "START"
+              },
+              "reached": false,
+              "conflicting": [],
+              "entries": []
+            },
+            {
+              "button": "RIGHT",
+              "expected": {
+                "b": "RIGHT"
+              },
+              "reached": true,
+              "conflicting": [],
+              "entries": [
+                {
+                  "at": 9103,
+                  "engine": "stream",
+                  "t": "down",
+                  "b": "RIGHT",
+                  "url": "ws://127.0.0.1:60756/stream"
+                },
+                {
+                  "at": 9369,
+                  "engine": "stream",
+                  "t": "up",
+                  "b": "RIGHT",
+                  "url": "ws://127.0.0.1:60756/stream"
+                }
+              ]
+            },
+            {
+              "button": "A",
+              "expected": {
+                "b": "A"
+              },
+              "reached": true,
+              "conflicting": [],
+              "entries": [
+                {
+                  "at": 9536,
+                  "engine": "stream",
+                  "t": "down",
+                  "b": "A",
+                  "url": "ws://127.0.0.1:60756/stream"
+                },
+                {
+                  "at": 9802,
+                  "engine": "stream",
+                  "t": "up",
+                  "b": "A",
+                  "url": "ws://127.0.0.1:60756/stream"
+                }
+              ]
+            },
+            {
+              "button": "UP",
+              "expected": {
+                "b": "UP"
+              },
+              "reached": true,
+              "conflicting": [],
+              "entries": [
+                {
+                  "at": 9952,
+                  "engine": "stream",
+                  "t": "down",
+                  "b": "UP",
+                  "url": "ws://127.0.0.1:60756/stream"
+                },
+                {
+                  "at": 10219,
+                  "engine": "stream",
+                  "t": "up",
+                  "b": "UP",
+                  "url": "ws://127.0.0.1:60756/stream"
+                }
+              ]
+            },
+            {
+              "button": "DOWN",
+              "expected": {
+                "b": "DOWN"
+              },
+              "reached": true,
+              "conflicting": [],
+              "entries": [
+                {
+                  "at": 10386,
+                  "engine": "stream",
+                  "t": "down",
+                  "b": "DOWN",
+                  "url": "ws://127.0.0.1:60756/stream"
+                },
+                {
+                  "at": 10652,
+                  "engine": "stream",
+                  "t": "up",
+                  "b": "DOWN",
+                  "url": "ws://127.0.0.1:60756/stream"
+                }
+              ]
+            },
+            {
+              "button": "LEFT",
+              "expected": {
+                "b": "LEFT"
+              },
+              "reached": true,
+              "conflicting": [],
+              "entries": [
+                {
+                  "at": 10802,
+                  "engine": "stream",
+                  "t": "down",
+                  "b": "LEFT",
+                  "url": "ws://127.0.0.1:60756/stream"
+                },
+                {
+                  "at": 11069,
+                  "engine": "stream",
+                  "t": "up",
+                  "b": "LEFT",
+                  "url": "ws://127.0.0.1:60756/stream"
+                }
+              ]
+            },
+            {
+              "button": "B",
+              "expected": {
+                "b": "B"
+              },
+              "reached": true,
+              "conflicting": [],
+              "entries": [
+                {
+                  "at": 11236,
+                  "engine": "stream",
+                  "t": "down",
+                  "b": "B",
+                  "url": "ws://127.0.0.1:60756/stream"
+                },
+                {
+                  "at": 11502,
+                  "engine": "stream",
+                  "t": "up",
+                  "b": "B",
+                  "url": "ws://127.0.0.1:60756/stream"
+                }
+              ]
+            },
+            {
+              "button": "SELECT",
+              "expected": {
+                "b": "SELECT"
+              },
+              "reached": false,
+              "conflicting": [],
+              "entries": []
+            }
+          ],
+          "gamepadStatus": "Gamepad: connected",
+          "padId": "Kitty synthetic standard gamepad (navigator.getGamepads stub)"
+        },
+        {
+          "path": "pad",
+          "status": "PASS-LOG",
+          "missing": [],
+          "conflicts": [],
+          "idleDiff": 0.0971408420138889,
+          "inputDiff": 0.09865632233796297,
+          "frameChanged": false,
+          "frames": {
+            "before": {
+              "file": "chrome-stream-nes-pad-before.png",
+              "sha256": "c9c12f60b8ca6c94f58877b90f41edff2cc5e8ae5f98e9859d23a33126558635"
+            },
+            "idle": {
+              "file": "chrome-stream-nes-pad-idle.png",
+              "sha256": "992db88d89823413c91c4151f2a58c241176dc95b43e5248db2944999ec123d2"
+            },
+            "after": {
+              "file": "chrome-stream-nes-pad-after.png",
+              "sha256": "67fb2f667f37555c75c545d8327d7435ce19b136fcede206bdd72e4bdcd3ba7b"
+            }
+          },
+          "presses": [
+            {
+              "button": "START",
+              "expected": {
+                "b": "START"
+              },
+              "reached": true,
+              "conflicting": [],
+              "entries": [
+                {
+                  "at": 13702,
+                  "engine": "stream",
+                  "t": "down",
+                  "b": "START",
+                  "url": "ws://127.0.0.1:60756/stream"
+                },
+                {
+                  "at": 13986,
+                  "engine": "stream",
+                  "t": "up",
+                  "b": "START",
+                  "url": "ws://127.0.0.1:60756/stream"
+                }
+              ]
+            },
+            {
+              "button": "RIGHT",
+              "expected": {
+                "b": "RIGHT"
+              },
+              "reached": true,
+              "conflicting": [],
+              "entries": [
+                {
+                  "at": 14169,
+                  "engine": "stream",
+                  "t": "down",
+                  "b": "RIGHT",
+                  "url": "ws://127.0.0.1:60756/stream"
+                },
+                {
+                  "at": 14452,
+                  "engine": "stream",
+                  "t": "up",
+                  "b": "RIGHT",
+                  "url": "ws://127.0.0.1:60756/stream"
+                }
+              ]
+            },
+            {
+              "button": "A",
+              "expected": {
+                "b": "A"
+              },
+              "reached": true,
+              "conflicting": [],
+              "entries": [
+                {
+                  "at": 14636,
+                  "engine": "stream",
+                  "t": "down",
+                  "b": "A",
+                  "url": "ws://127.0.0.1:60756/stream"
+                },
+                {
+                  "at": 14903,
+                  "engine": "stream",
+                  "t": "up",
+                  "b": "A",
+                  "url": "ws://127.0.0.1:60756/stream"
+                }
+              ]
+            },
+            {
+              "button": "UP",
+              "expected": {
+                "b": "UP"
+              },
+              "reached": true,
+              "conflicting": [],
+              "entries": [
+                {
+                  "at": 15086,
+                  "engine": "stream",
+                  "t": "down",
+                  "b": "UP",
+                  "url": "ws://127.0.0.1:60756/stream"
+                },
+                {
+                  "at": 15369,
+                  "engine": "stream",
+                  "t": "up",
+                  "b": "UP",
+                  "url": "ws://127.0.0.1:60756/stream"
+                }
+              ]
+            },
+            {
+              "button": "DOWN",
+              "expected": {
+                "b": "DOWN"
+              },
+              "reached": true,
+              "conflicting": [],
+              "entries": [
+                {
+                  "at": 15552,
+                  "engine": "stream",
+                  "t": "down",
+                  "b": "DOWN",
+                  "url": "ws://127.0.0.1:60756/stream"
+                },
+                {
+                  "at": 15836,
+                  "engine": "stream",
+                  "t": "up",
+                  "b": "DOWN",
+                  "url": "ws://127.0.0.1:60756/stream"
+                }
+              ]
+            },
+            {
+              "button": "LEFT",
+              "expected": {
+                "b": "LEFT"
+              },
+              "reached": true,
+              "conflicting": [],
+              "entries": [
+                {
+                  "at": 16019,
+                  "engine": "stream",
+                  "t": "down",
+                  "b": "LEFT",
+                  "url": "ws://127.0.0.1:60756/stream"
+                },
+                {
+                  "at": 16319,
+                  "engine": "stream",
+                  "t": "up",
+                  "b": "LEFT",
+                  "url": "ws://127.0.0.1:60756/stream"
+                }
+              ]
+            },
+            {
+              "button": "B",
+              "expected": {
+                "b": "B"
+              },
+              "reached": true,
+              "conflicting": [],
+              "entries": [
+                {
+                  "at": 16502,
+                  "engine": "stream",
+                  "t": "down",
+                  "b": "B",
+                  "url": "ws://127.0.0.1:60756/stream"
+                },
+                {
+                  "at": 16802,
+                  "engine": "stream",
+                  "t": "up",
+                  "b": "B",
+                  "url": "ws://127.0.0.1:60756/stream"
+                }
+              ]
+            },
+            {
+              "button": "SELECT",
+              "expected": {
+                "b": "SELECT"
+              },
+              "reached": true,
+              "conflicting": [],
+              "entries": [
+                {
+                  "at": 16986,
+                  "engine": "stream",
+                  "t": "down",
+                  "b": "SELECT",
+                  "url": "ws://127.0.0.1:60756/stream"
+                },
+                {
+                  "at": 17252,
+                  "engine": "stream",
+                  "t": "up",
+                  "b": "SELECT",
+                  "url": "ws://127.0.0.1:60756/stream"
+                }
+              ]
+            }
+          ],
+          "onScreenButtons": [
+            "UP",
+            "LEFT",
+            "DOWN",
+            "RIGHT",
+            "SELECT",
+            "START",
+            "A",
+            "B",
+            "X",
+            "Y"
+          ],
+          "platformButtonsWithoutOnScreenControl": []
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "id": "jsnes-nes",
+      "engine": "jsnes",
+      "platform": "nes",
+      "url": "http://127.0.0.1:60827/",
+      "config": {
+        "engine": "jsnes",
+        "platform": "nes",
+        "core": null,
+        "keys": [
+          [
+            "ArrowUp",
+            "UP"
+          ],
+          [
+            "ArrowDown",
+            "DOWN"
+          ],
+          [
+            "ArrowLeft",
+            "LEFT"
+          ],
+          [
+            "ArrowRight",
+            "RIGHT"
+          ],
+          [
+            "Enter",
+            "START"
+          ],
+          [
+            "ShiftLeft",
+            "SELECT"
+          ],
+          [
+            "KeyX",
+            "A"
+          ],
+          [
+            "KeyZ",
+            "B"
+          ]
+        ]
+      },
+      "results": [
+        {
+          "path": "keyboard",
+          "status": "FAIL",
+          "missing": [
+            "START",
+            "RIGHT",
+            "A",
+            "UP",
+            "DOWN",
+            "LEFT",
+            "B",
+            "SELECT"
+          ],
+          "conflicts": [],
+          "idleDiff": 0,
+          "inputDiff": 0.16658528645833334,
+          "frameChanged": true,
+          "frames": {
+            "before": {
+              "file": "chrome-jsnes-nes-keyboard-before.png",
+              "sha256": "f83cb35e7f48d5a9075632beb0518be21411c0960a1bbda9da9753b5a1f25382"
+            },
+            "idle": {
+              "file": "chrome-jsnes-nes-keyboard-idle.png",
+              "sha256": "f83cb35e7f48d5a9075632beb0518be21411c0960a1bbda9da9753b5a1f25382"
+            },
+            "after": {
+              "file": "chrome-jsnes-nes-keyboard-after.png",
+              "sha256": "ba71bca6a71fede9dea669456b34165142e517ee9e0ca74673446602c65d89df"
+            }
+          },
+          "presses": [
+            {
+              "button": "START",
+              "expected": {
+                "index": 3
+              },
+              "reached": false,
+              "conflicting": [],
+              "entries": []
+            },
+            {
+              "button": "RIGHT",
+              "expected": {
+                "index": 7
+              },
+              "reached": false,
+              "conflicting": [],
+              "entries": []
+            },
+            {
+              "button": "A",
+              "expected": {
+                "index": 0
+              },
+              "reached": false,
+              "conflicting": [],
+              "entries": []
+            },
+            {
+              "button": "UP",
+              "expected": {
+                "index": 4
+              },
+              "reached": false,
+              "conflicting": [],
+              "entries": []
+            },
+            {
+              "button": "DOWN",
+              "expected": {
+                "index": 5
+              },
+              "reached": false,
+              "conflicting": [],
+              "entries": []
+            },
+            {
+              "button": "LEFT",
+              "expected": {
+                "index": 6
+              },
+              "reached": false,
+              "conflicting": [],
+              "entries": []
+            },
+            {
+              "button": "B",
+              "expected": {
+                "index": 1
+              },
+              "reached": false,
+              "conflicting": [],
+              "entries": []
+            },
+            {
+              "button": "SELECT",
+              "expected": {
+                "index": 2
+              },
+              "reached": false,
+              "conflicting": [],
+              "entries": []
+            }
+          ]
+        },
+        {
+          "path": "gamepad",
+          "status": "FAIL",
+          "missing": [
+            "START",
+            "RIGHT",
+            "A",
+            "UP",
+            "DOWN",
+            "LEFT",
+            "B",
+            "SELECT"
+          ],
+          "conflicts": [],
+          "idleDiff": 0,
+          "inputDiff": 0.18888888888888888,
+          "frameChanged": true,
+          "frames": {
+            "before": {
+              "file": "chrome-jsnes-nes-gamepad-before.png",
+              "sha256": "ba71bca6a71fede9dea669456b34165142e517ee9e0ca74673446602c65d89df"
+            },
+            "idle": {
+              "file": "chrome-jsnes-nes-gamepad-idle.png",
+              "sha256": "ba71bca6a71fede9dea669456b34165142e517ee9e0ca74673446602c65d89df"
+            },
+            "after": {
+              "file": "chrome-jsnes-nes-gamepad-after.png",
+              "sha256": "9969dc213de163eea8c8271974a8fcc4acdd6c5330abcbcfa2dbfc6cc9198359"
+            }
+          },
+          "presses": [
+            {
+              "button": "START",
+              "expected": {
+                "index": 3
+              },
+              "reached": false,
+              "conflicting": [],
+              "entries": []
+            },
+            {
+              "button": "RIGHT",
+              "expected": {
+                "index": 7
+              },
+              "reached": false,
+              "conflicting": [],
+              "entries": []
+            },
+            {
+              "button": "A",
+              "expected": {
+                "index": 0
+              },
+              "reached": false,
+              "conflicting": [],
+              "entries": []
+            },
+            {
+              "button": "UP",
+              "expected": {
+                "index": 4
+              },
+              "reached": false,
+              "conflicting": [],
+              "entries": []
+            },
+            {
+              "button": "DOWN",
+              "expected": {
+                "index": 5
+              },
+              "reached": false,
+              "conflicting": [],
+              "entries": []
+            },
+            {
+              "button": "LEFT",
+              "expected": {
+                "index": 6
+              },
+              "reached": false,
+              "conflicting": [],
+              "entries": []
+            },
+            {
+              "button": "B",
+              "expected": {
+                "index": 1
+              },
+              "reached": false,
+              "conflicting": [],
+              "entries": []
+            },
+            {
+              "button": "SELECT",
+              "expected": {
+                "index": 2
+              },
+              "reached": false,
+              "conflicting": [],
+              "entries": []
+            }
+          ],
+          "gamepadStatus": "Gamepad: connected",
+          "padId": "Kitty synthetic standard gamepad (navigator.getGamepads stub)"
+        },
+        {
+          "path": "pad",
+          "status": "FAIL",
+          "missing": [
+            "START",
+            "RIGHT",
+            "A",
+            "UP",
+            "DOWN",
+            "LEFT",
+            "B",
+            "SELECT"
+          ],
+          "conflicts": [],
+          "idleDiff": 0,
+          "inputDiff": 0.0008318865740740741,
+          "frameChanged": false,
+          "frames": {
+            "before": {
+              "file": "chrome-jsnes-nes-pad-before.png",
+              "sha256": "ba71bca6a71fede9dea669456b34165142e517ee9e0ca74673446602c65d89df"
+            },
+            "idle": {
+              "file": "chrome-jsnes-nes-pad-idle.png",
+              "sha256": "ba71bca6a71fede9dea669456b34165142e517ee9e0ca74673446602c65d89df"
+            },
+            "after": {
+              "file": "chrome-jsnes-nes-pad-after.png",
+              "sha256": "d79b06085f5e23ae4ec0e2314b8430a30747d4109fe91308638c2a4144fbbb2b"
+            }
+          },
+          "presses": [
+            {
+              "button": "START",
+              "expected": {
+                "index": 3
+              },
+              "reached": false,
+              "conflicting": [],
+              "entries": []
+            },
+            {
+              "button": "RIGHT",
+              "expected": {
+                "index": 7
+              },
+              "reached": false,
+              "conflicting": [],
+              "entries": []
+            },
+            {
+              "button": "A",
+              "expected": {
+                "index": 0
+              },
+              "reached": false,
+              "conflicting": [],
+              "entries": []
+            },
+            {
+              "button": "UP",
+              "expected": {
+                "index": 4
+              },
+              "reached": false,
+              "conflicting": [],
+              "entries": []
+            },
+            {
+              "button": "DOWN",
+              "expected": {
+                "index": 5
+              },
+              "reached": false,
+              "conflicting": [],
+              "entries": []
+            },
+            {
+              "button": "LEFT",
+              "expected": {
+                "index": 6
+              },
+              "reached": false,
+              "conflicting": [],
+              "entries": []
+            },
+            {
+              "button": "B",
+              "expected": {
+                "index": 1
+              },
+              "reached": false,
+              "conflicting": [],
+              "entries": []
+            },
+            {
+              "button": "SELECT",
+              "expected": {
+                "index": 2
+              },
+              "reached": false,
+              "conflicting": [],
+              "entries": []
+            }
+          ],
+          "onScreenButtons": [
+            "UP",
+            "LEFT",
+            "DOWN",
+            "RIGHT",
+            "SELECT",
+            "START",
+            "A",
+            "B",
+            "X",
+            "Y"
+          ],
+          "platformButtonsWithoutOnScreenControl": []
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "id": "ejs-snes",
+      "engine": "emulatorjs",
+      "platform": "snes",
+      "url": "http://127.0.0.1:60828/",
+      "config": {
+        "engine": "emulatorjs",
+        "platform": "snes",
+        "core": "snes9x",
+        "keys": [
+          [
+            "ArrowUp",
+            "UP"
+          ],
+          [
+            "ArrowDown",
+            "DOWN"
+          ],
+          [
+            "ArrowLeft",
+            "LEFT"
+          ],
+          [
+            "ArrowRight",
+            "RIGHT"
+          ],
+          [
+            "Enter",
+            "START"
+          ],
+          [
+            "ShiftLeft",
+            "SELECT"
+          ],
+          [
+            "KeyX",
+            "A"
+          ],
+          [
+            "KeyZ",
+            "B"
+          ],
+          [
+            "KeyY",
+            "X"
+          ],
+          [
+            "KeyA",
+            "Y"
+          ],
+          [
+            "KeyW",
+            "L"
+          ],
+          [
+            "KeyQ",
+            "R"
+          ]
+        ]
+      },
+      "results": [
+        {
+          "path": "keyboard",
+          "status": "FAIL",
+          "missing": [
+            "A",
+            "B",
+            "X",
+            "Y",
+            "L",
+            "R"
+          ],
+          "conflicts": [
+            {
+              "button": "A",
+              "extra": [
+                0,
+                0
+              ]
+            },
+            {
+              "button": "B",
+              "extra": [
+                8,
+                1
+              ]
+            },
+            {
+              "button": "X",
+              "extra": [
+                8
+              ]
+            },
+            {
+              "button": "Y",
+              "extra": [
+                9,
+                9
+              ]
+            },
+            {
+              "button": "R",
+              "extra": [
+                10
+              ]
+            }
+          ],
+          "idleDiff": 0.006136363636363636,
+          "inputDiff": 0.020618181818181817,
+          "frameChanged": true,
+          "frames": {
+            "before": {
+              "file": "chrome-ejs-snes-keyboard-before.png",
+              "sha256": "4621e5eea809b18b0d4d9ca93e0a616ea9bda348360dffadf68439f8175e105c"
+            },
+            "idle": {
+              "file": "chrome-ejs-snes-keyboard-idle.png",
+              "sha256": "ed02d344486f0766fa1261cd0842f765055d531a6f8d5ed28d190c895f890da9"
+            },
+            "after": {
+              "file": "chrome-ejs-snes-keyboard-after.png",
+              "sha256": "c9207a4d014669bc9968207527e6a4aa675c89bd963a29d32ae0e0deaf970529"
+            }
+          },
+          "presses": [
+            {
+              "button": "START",
+              "expected": {
+                "index": 3
+              },
+              "reached": true,
+              "conflicting": [],
+              "entries": [
+                {
+                  "at": 9407,
+                  "engine": "emulatorjs",
+                  "src": "ejs-native",
+                  "player": 0,
+                  "index": 3,
+                  "value": 1
+                },
+                {
+                  "at": 9417,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 3,
+                  "value": 1
+                },
+                {
+                  "at": 9685,
+                  "engine": "emulatorjs",
+                  "src": "ejs-native",
+                  "player": 0,
+                  "index": 3,
+                  "value": 0
+                },
+                {
+                  "at": 9700,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 3,
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "button": "RIGHT",
+              "expected": {
+                "index": 7
+              },
+              "reached": true,
+              "conflicting": [],
+              "entries": [
+                {
+                  "at": 9866,
+                  "engine": "emulatorjs",
+                  "src": "ejs-native",
+                  "player": 0,
+                  "index": 7,
+                  "value": 1
+                },
+                {
+                  "at": 9866,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 7,
+                  "value": 1
+                },
+                {
+                  "at": 10609,
+                  "engine": "emulatorjs",
+                  "src": "ejs-native",
+                  "player": 0,
+                  "index": 7,
+                  "value": 0
+                },
+                {
+                  "at": 10615,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 7,
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "button": "A",
+              "expected": {
+                "index": 8
+              },
+              "reached": false,
+              "conflicting": [
+                {
+                  "at": 11055,
+                  "engine": "emulatorjs",
+                  "src": "ejs-native",
+                  "player": 0,
+                  "index": 0,
+                  "value": 1
+                },
+                {
+                  "at": 11066,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 0,
+                  "value": 1
+                }
+              ],
+              "entries": [
+                {
+                  "at": 11055,
+                  "engine": "emulatorjs",
+                  "src": "ejs-native",
+                  "player": 0,
+                  "index": 0,
+                  "value": 1
+                },
+                {
+                  "at": 11066,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 0,
+                  "value": 1
+                },
+                {
+                  "at": 11322,
+                  "engine": "emulatorjs",
+                  "src": "ejs-native",
+                  "player": 0,
+                  "index": 0,
+                  "value": 0
+                },
+                {
+                  "at": 11333,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 0,
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "button": "UP",
+              "expected": {
+                "index": 4
+              },
+              "reached": true,
+              "conflicting": [],
+              "entries": [
+                {
+                  "at": 11488,
+                  "engine": "emulatorjs",
+                  "src": "ejs-native",
+                  "player": 0,
+                  "index": 4,
+                  "value": 1
+                },
+                {
+                  "at": 11500,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 4,
+                  "value": 1
+                },
+                {
+                  "at": 11751,
+                  "engine": "emulatorjs",
+                  "src": "ejs-native",
+                  "player": 0,
+                  "index": 4,
+                  "value": 0
+                },
+                {
+                  "at": 11766,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 4,
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "button": "DOWN",
+              "expected": {
+                "index": 5
+              },
+              "reached": true,
+              "conflicting": [],
+              "entries": [
+                {
+                  "at": 11914,
+                  "engine": "emulatorjs",
+                  "src": "ejs-native",
+                  "player": 0,
+                  "index": 5,
+                  "value": 1
+                },
+                {
+                  "at": 11916,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 5,
+                  "value": 1
+                },
+                {
+                  "at": 12177,
+                  "engine": "emulatorjs",
+                  "src": "ejs-native",
+                  "player": 0,
+                  "index": 5,
+                  "value": 0
+                },
+                {
+                  "at": 12183,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 5,
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "button": "LEFT",
+              "expected": {
+                "index": 6
+              },
+              "reached": true,
+              "conflicting": [],
+              "entries": [
+                {
+                  "at": 12341,
+                  "engine": "emulatorjs",
+                  "src": "ejs-native",
+                  "player": 0,
+                  "index": 6,
+                  "value": 1
+                },
+                {
+                  "at": 12351,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 6,
+                  "value": 1
+                },
+                {
+                  "at": 12608,
+                  "engine": "emulatorjs",
+                  "src": "ejs-native",
+                  "player": 0,
+                  "index": 6,
+                  "value": 0
+                },
+                {
+                  "at": 12617,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 6,
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "button": "B",
+              "expected": {
+                "index": 0
+              },
+              "reached": false,
+              "conflicting": [
+                {
+                  "at": 12775,
+                  "engine": "emulatorjs",
+                  "src": "ejs-native",
+                  "player": 0,
+                  "index": 8,
+                  "value": 1
+                },
+                {
+                  "at": 12782,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 1,
+                  "value": 1
+                }
+              ],
+              "entries": [
+                {
+                  "at": 12775,
+                  "engine": "emulatorjs",
+                  "src": "ejs-native",
+                  "player": 0,
+                  "index": 8,
+                  "value": 1
+                },
+                {
+                  "at": 12782,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 1,
+                  "value": 1
+                },
+                {
+                  "at": 13036,
+                  "engine": "emulatorjs",
+                  "src": "ejs-native",
+                  "player": 0,
+                  "index": 8,
+                  "value": 0
+                },
+                {
+                  "at": 13049,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 1,
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "button": "X",
+              "expected": {
+                "index": 9
+              },
+              "reached": false,
+              "conflicting": [
+                {
+                  "at": 13214,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 8,
+                  "value": 1
+                }
+              ],
+              "entries": [
+                {
+                  "at": 13214,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 8,
+                  "value": 1
+                },
+                {
+                  "at": 13483,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 8,
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "button": "Y",
+              "expected": {
+                "index": 1
+              },
+              "reached": false,
+              "conflicting": [
+                {
+                  "at": 13635,
+                  "engine": "emulatorjs",
+                  "src": "ejs-native",
+                  "player": 0,
+                  "index": 9,
+                  "value": 1
+                },
+                {
+                  "at": 13651,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 9,
+                  "value": 1
+                }
+              ],
+              "entries": [
+                {
+                  "at": 13635,
+                  "engine": "emulatorjs",
+                  "src": "ejs-native",
+                  "player": 0,
+                  "index": 9,
+                  "value": 1
+                },
+                {
+                  "at": 13651,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 9,
+                  "value": 1
+                },
+                {
+                  "at": 13897,
+                  "engine": "emulatorjs",
+                  "src": "ejs-native",
+                  "player": 0,
+                  "index": 9,
+                  "value": 0
+                },
+                {
+                  "at": 13899,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 9,
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "button": "L",
+              "expected": {
+                "index": 10
+              },
+              "reached": false,
+              "conflicting": [],
+              "entries": []
+            },
+            {
+              "button": "R",
+              "expected": {
+                "index": 11
+              },
+              "reached": false,
+              "conflicting": [
+                {
+                  "at": 14495,
+                  "engine": "emulatorjs",
+                  "src": "ejs-native",
+                  "player": 0,
+                  "index": 10,
+                  "value": 1
+                }
+              ],
+              "entries": [
+                {
+                  "at": 14495,
+                  "engine": "emulatorjs",
+                  "src": "ejs-native",
+                  "player": 0,
+                  "index": 10,
+                  "value": 1
+                },
+                {
+                  "at": 14757,
+                  "engine": "emulatorjs",
+                  "src": "ejs-native",
+                  "player": 0,
+                  "index": 10,
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "button": "SELECT",
+              "expected": {
+                "index": 2
+              },
+              "reached": true,
+              "conflicting": [],
+              "entries": [
+                {
+                  "at": 14931,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 2,
+                  "value": 1
+                },
+                {
+                  "at": 15200,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 2,
+                  "value": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "gamepad",
+          "status": "FAIL",
+          "missing": [],
+          "conflicts": [
+            {
+              "button": "A",
+              "extra": [
+                0
+              ]
+            },
+            {
+              "button": "B",
+              "extra": [
+                1
+              ]
+            },
+            {
+              "button": "X",
+              "extra": [
+                2
+              ]
+            },
+            {
+              "button": "Y",
+              "extra": [
+                3
+              ]
+            }
+          ],
+          "idleDiff": 0.0011212121212121212,
+          "inputDiff": 0.0011696969696969697,
+          "frameChanged": false,
+          "frames": {
+            "before": {
+              "file": "chrome-ejs-snes-gamepad-before.png",
+              "sha256": "063611693653afa2c8182b55b2cc463364dfee853d09c3d62b1fe03b922ddb2f"
+            },
+            "idle": {
+              "file": "chrome-ejs-snes-gamepad-idle.png",
+              "sha256": "9391b9f7a6f06305ca235365faaa458b96d3d2bcc46eb9a648ab76441dece227"
+            },
+            "after": {
+              "file": "chrome-ejs-snes-gamepad-after.png",
+              "sha256": "c82557cbbb2cb353debeb837a39a262f347fa0264cac27f6da1d97570912b692"
+            }
+          },
+          "presses": [
+            {
+              "button": "START",
+              "expected": {
+                "index": 3
+              },
+              "reached": true,
+              "conflicting": [],
+              "entries": [
+                {
+                  "at": 17547,
+                  "engine": "emulatorjs",
+                  "src": "ejs-native",
+                  "player": 0,
+                  "index": 3,
+                  "value": 1
+                },
+                {
+                  "at": 17808,
+                  "engine": "emulatorjs",
+                  "src": "ejs-native",
+                  "player": 0,
+                  "index": 3,
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "button": "RIGHT",
+              "expected": {
+                "index": 7
+              },
+              "reached": true,
+              "conflicting": [],
+              "entries": [
+                {
+                  "at": 17981,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 7,
+                  "value": 1
+                },
+                {
+                  "at": 17984,
+                  "engine": "emulatorjs",
+                  "src": "ejs-native",
+                  "player": 0,
+                  "index": 7,
+                  "value": 1
+                },
+                {
+                  "at": 18233,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 7,
+                  "value": 0
+                },
+                {
+                  "at": 18239,
+                  "engine": "emulatorjs",
+                  "src": "ejs-native",
+                  "player": 0,
+                  "index": 7,
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "button": "A",
+              "expected": {
+                "index": 8
+              },
+              "reached": true,
+              "conflicting": [
+                {
+                  "at": 18400,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 0,
+                  "value": 1
+                }
+              ],
+              "entries": [
+                {
+                  "at": 18400,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 0,
+                  "value": 1
+                },
+                {
+                  "at": 18405,
+                  "engine": "emulatorjs",
+                  "src": "ejs-native",
+                  "player": 0,
+                  "index": 8,
+                  "value": 1
+                },
+                {
+                  "at": 18662,
+                  "engine": "emulatorjs",
+                  "src": "ejs-native",
+                  "player": 0,
+                  "index": 8,
+                  "value": 0
+                },
+                {
+                  "at": 18665,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 0,
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "button": "UP",
+              "expected": {
+                "index": 4
+              },
+              "reached": true,
+              "conflicting": [],
+              "entries": [
+                {
+                  "at": 18829,
+                  "engine": "emulatorjs",
+                  "src": "ejs-native",
+                  "player": 0,
+                  "index": 4,
+                  "value": 1
+                },
+                {
+                  "at": 18831,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 4,
+                  "value": 1
+                },
+                {
+                  "at": 19093,
+                  "engine": "emulatorjs",
+                  "src": "ejs-native",
+                  "player": 0,
+                  "index": 4,
+                  "value": 0
+                },
+                {
+                  "at": 19098,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 4,
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "button": "DOWN",
+              "expected": {
+                "index": 5
+              },
+              "reached": true,
+              "conflicting": [],
+              "entries": [
+                {
+                  "at": 19259,
+                  "engine": "emulatorjs",
+                  "src": "ejs-native",
+                  "player": 0,
+                  "index": 5,
+                  "value": 1
+                },
+                {
+                  "at": 19266,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 5,
+                  "value": 1
+                },
+                {
+                  "at": 19518,
+                  "engine": "emulatorjs",
+                  "src": "ejs-native",
+                  "player": 0,
+                  "index": 5,
+                  "value": 0
+                },
+                {
+                  "at": 19534,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 5,
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "button": "LEFT",
+              "expected": {
+                "index": 6
+              },
+              "reached": true,
+              "conflicting": [],
+              "entries": [
+                {
+                  "at": 19692,
+                  "engine": "emulatorjs",
+                  "src": "ejs-native",
+                  "player": 0,
+                  "index": 6,
+                  "value": 1
+                },
+                {
+                  "at": 19700,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 6,
+                  "value": 1
+                },
+                {
+                  "at": 19949,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 6,
+                  "value": 0
+                },
+                {
+                  "at": 19955,
+                  "engine": "emulatorjs",
+                  "src": "ejs-native",
+                  "player": 0,
+                  "index": 6,
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "button": "B",
+              "expected": {
+                "index": 0
+              },
+              "reached": true,
+              "conflicting": [
+                {
+                  "at": 20116,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 1,
+                  "value": 1
+                }
+              ],
+              "entries": [
+                {
+                  "at": 20116,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 1,
+                  "value": 1
+                },
+                {
+                  "at": 20122,
+                  "engine": "emulatorjs",
+                  "src": "ejs-native",
+                  "player": 0,
+                  "index": 0,
+                  "value": 1
+                },
+                {
+                  "at": 20376,
+                  "engine": "emulatorjs",
+                  "src": "ejs-native",
+                  "player": 0,
+                  "index": 0,
+                  "value": 0
+                },
+                {
+                  "at": 20382,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 1,
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "button": "X",
+              "expected": {
+                "index": 9
+              },
+              "reached": true,
+              "conflicting": [
+                {
+                  "at": 20547,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 2,
+                  "value": 1
+                }
+              ],
+              "entries": [
+                {
+                  "at": 20540,
+                  "engine": "emulatorjs",
+                  "src": "ejs-native",
+                  "player": 0,
+                  "index": 9,
+                  "value": 1
+                },
+                {
+                  "at": 20547,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 2,
+                  "value": 1
+                },
+                {
+                  "at": 20807,
+                  "engine": "emulatorjs",
+                  "src": "ejs-native",
+                  "player": 0,
+                  "index": 9,
+                  "value": 0
+                },
+                {
+                  "at": 20816,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 2,
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "button": "Y",
+              "expected": {
+                "index": 1
+              },
+              "reached": true,
+              "conflicting": [
+                {
+                  "at": 21000,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 3,
+                  "value": 1
+                }
+              ],
+              "entries": [
+                {
+                  "at": 20984,
+                  "engine": "emulatorjs",
+                  "src": "ejs-native",
+                  "player": 0,
+                  "index": 1,
+                  "value": 1
+                },
+                {
+                  "at": 21000,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 3,
+                  "value": 1
+                },
+                {
+                  "at": 21250,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 3,
+                  "value": 0
+                },
+                {
+                  "at": 21255,
+                  "engine": "emulatorjs",
+                  "src": "ejs-native",
+                  "player": 0,
+                  "index": 1,
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "button": "L",
+              "expected": {
+                "index": 10
+              },
+              "reached": true,
+              "conflicting": [],
+              "entries": [
+                {
+                  "at": 21420,
+                  "engine": "emulatorjs",
+                  "src": "ejs-native",
+                  "player": 0,
+                  "index": 10,
+                  "value": 1
+                },
+                {
+                  "at": 21684,
+                  "engine": "emulatorjs",
+                  "src": "ejs-native",
+                  "player": 0,
+                  "index": 10,
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "button": "R",
+              "expected": {
+                "index": 11
+              },
+              "reached": true,
+              "conflicting": [],
+              "entries": [
+                {
+                  "at": 21839,
+                  "engine": "emulatorjs",
+                  "src": "ejs-native",
+                  "player": 0,
+                  "index": 11,
+                  "value": 1
+                },
+                {
+                  "at": 22105,
+                  "engine": "emulatorjs",
+                  "src": "ejs-native",
+                  "player": 0,
+                  "index": 11,
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "button": "SELECT",
+              "expected": {
+                "index": 2
+              },
+              "reached": true,
+              "conflicting": [],
+              "entries": [
+                {
+                  "at": 22271,
+                  "engine": "emulatorjs",
+                  "src": "ejs-native",
+                  "player": 0,
+                  "index": 2,
+                  "value": 1
+                },
+                {
+                  "at": 22527,
+                  "engine": "emulatorjs",
+                  "src": "ejs-native",
+                  "player": 0,
+                  "index": 2,
+                  "value": 0
+                }
+              ]
+            }
+          ],
+          "gamepadStatus": "Gamepad: connected",
+          "padId": "Kitty synthetic standard gamepad (navigator.getGamepads stub)"
+        },
+        {
+          "path": "pad",
+          "status": "FAIL",
+          "missing": [
+            "A",
+            "B",
+            "X",
+            "Y"
+          ],
+          "conflicts": [
+            {
+              "button": "A",
+              "extra": [
+                0
+              ]
+            },
+            {
+              "button": "B",
+              "extra": [
+                1
+              ]
+            },
+            {
+              "button": "X",
+              "extra": [
+                8
+              ]
+            },
+            {
+              "button": "Y",
+              "extra": [
+                9
+              ]
+            }
+          ],
+          "idleDiff": 0.0011353535353535353,
+          "inputDiff": 0.004013131313131313,
+          "frameChanged": true,
+          "frames": {
+            "before": {
+              "file": "chrome-ejs-snes-pad-before.png",
+              "sha256": "2f0d37e27411f929c8e9da68c586e3446c00644db1ef63c77eb39a5991d2b6b2"
+            },
+            "idle": {
+              "file": "chrome-ejs-snes-pad-idle.png",
+              "sha256": "23aec6fe7811ae6a1a2273cdd1ab3f6fdc6248bd97f829107a43c85a997b6fd3"
+            },
+            "after": {
+              "file": "chrome-ejs-snes-pad-after.png",
+              "sha256": "2d92f1874b1d63ac69511152c312a88bf3c4c8c585fa2e11b9abb46c06116d7f"
+            }
+          },
+          "presses": [
+            {
+              "button": "START",
+              "expected": {
+                "index": 3
+              },
+              "reached": true,
+              "conflicting": [],
+              "entries": [
+                {
+                  "at": 24497,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 3,
+                  "value": 1
+                },
+                {
+                  "at": 24782,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 3,
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "button": "RIGHT",
+              "expected": {
+                "index": 7
+              },
+              "reached": true,
+              "conflicting": [],
+              "entries": [
+                {
+                  "at": 24966,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 7,
+                  "value": 1
+                },
+                {
+                  "at": 25248,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 7,
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "button": "A",
+              "expected": {
+                "index": 8
+              },
+              "reached": false,
+              "conflicting": [
+                {
+                  "at": 25432,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 0,
+                  "value": 1
+                }
+              ],
+              "entries": [
+                {
+                  "at": 25432,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 0,
+                  "value": 1
+                },
+                {
+                  "at": 25713,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 0,
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "button": "UP",
+              "expected": {
+                "index": 4
+              },
+              "reached": true,
+              "conflicting": [],
+              "entries": [
+                {
+                  "at": 25897,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 4,
+                  "value": 1
+                },
+                {
+                  "at": 26180,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 4,
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "button": "DOWN",
+              "expected": {
+                "index": 5
+              },
+              "reached": true,
+              "conflicting": [],
+              "entries": [
+                {
+                  "at": 26364,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 5,
+                  "value": 1
+                },
+                {
+                  "at": 26631,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 5,
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "button": "LEFT",
+              "expected": {
+                "index": 6
+              },
+              "reached": true,
+              "conflicting": [],
+              "entries": [
+                {
+                  "at": 26815,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 6,
+                  "value": 1
+                },
+                {
+                  "at": 27080,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 6,
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "button": "B",
+              "expected": {
+                "index": 0
+              },
+              "reached": false,
+              "conflicting": [
+                {
+                  "at": 27266,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 1,
+                  "value": 1
+                }
+              ],
+              "entries": [
+                {
+                  "at": 27266,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 1,
+                  "value": 1
+                },
+                {
+                  "at": 27546,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 1,
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "button": "X",
+              "expected": {
+                "index": 9
+              },
+              "reached": false,
+              "conflicting": [
+                {
+                  "at": 27733,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 8,
+                  "value": 1
+                }
+              ],
+              "entries": [
+                {
+                  "at": 27733,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 8,
+                  "value": 1
+                },
+                {
+                  "at": 28014,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 8,
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "button": "Y",
+              "expected": {
+                "index": 1
+              },
+              "reached": false,
+              "conflicting": [
+                {
+                  "at": 28200,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 9,
+                  "value": 1
+                }
+              ],
+              "entries": [
+                {
+                  "at": 28200,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 9,
+                  "value": 1
+                },
+                {
+                  "at": 28482,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 9,
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "button": "SELECT",
+              "expected": {
+                "index": 2
+              },
+              "reached": true,
+              "conflicting": [],
+              "entries": [
+                {
+                  "at": 28665,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 2,
+                  "value": 1
+                },
+                {
+                  "at": 28948,
+                  "engine": "emulatorjs",
+                  "src": "kitty",
+                  "player": 0,
+                  "index": 2,
+                  "value": 0
+                }
+              ]
+            }
+          ],
+          "onScreenButtons": [
+            "UP",
+            "LEFT",
+            "DOWN",
+            "RIGHT",
+            "SELECT",
+            "START",
+            "A",
+            "B",
+            "X",
+            "Y"
+          ],
+          "platformButtonsWithoutOnScreenControl": [
+            "L",
+            "R"
+          ]
+        }
+      ],
+      "pageErrors": []
+    }
+  ],
+  "finishedAt": "2026-11-29T14:23:01.064Z"
+}

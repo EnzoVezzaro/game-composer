@@ -1,0 +1,22 @@
+[chromium] stream-nes http://127.0.0.1:61769/
+[chromium]   stream-nes clicked Play
+[chromium]   stream-nes engine stream running; shell input probe installed
+[chromium]   stream-nes keyboard: PASS
+[chromium]   stream-nes gamepad: PASS
+[chromium]   stream-nes pad: PASS
+[chromium] jsnes-nes http://127.0.0.1:61760/
+[chromium]   jsnes-nes clicked Play
+[chromium]   jsnes-nes engine jsnes running; shell input probe installed
+[chromium]   jsnes-nes keyboard: PASS
+[chromium]   jsnes-nes gamepad: PASS
+[chromium]   jsnes-nes pad: PASS
+[chromium] ejs-snes http://127.0.0.1:61753/
+[chromium]   ejs-snes clicked Play
+[chromium]   ejs-snes engine emulatorjs running; shell input probe installed
+[chromium]   ejs-snes keyboard: PASS
+[chromium]   ejs-snes gamepad: PASS
+[chromium]   ejs-snes pad: PASS
+[chromium] stream-nes: keyboard=PASS d=0.000/0.134 gamepad=PASS d=0.147/0.289 pad=PASS d=0.098/0.103
+[chromium] jsnes-nes: keyboard=PASS d=0.000/0.167 gamepad=PASS d=0.000/0.189 pad=PASS d=0.000/0.001
+[chromium] ejs-snes: keyboard=PASS d=0.005/0.023 gamepad=PASS d=0.001/0.004 pad=PASS d=0.001/0.004
+[chromium] report /Users/mac/orca/workspaces/game-composer/gc-controller-hy4/tests/controller-matrix/evidence/chromium-after-report.json

@@ -108,8 +108,8 @@
         },
         {
           "path": "consoles/ejs-nes-fceumm/image/player.html",
-          "size": 35915,
-          "sha256": "5c53722ce931b23da7e828b7ce50ab314e611157e18ed29de7e32734f87372b0"
+          "size": 36157,
+          "sha256": "d6285b9a89f140f3a9356af5d931c94f6ebb8579599efc933282369a365d36f7"
         }
       ],
       "verified": true
@@ -219,8 +219,8 @@
         },
         {
           "path": "consoles/ejs-nes-nestopia/image/player.html",
-          "size": 35931,
-          "sha256": "14242e9c518cad481eb03144f45d59ef33d6d0991659d652f7d017ac2de4f3df"
+          "size": 36173,
+          "sha256": "9578e2995412b17d6d287ad3e46fa2508cadaf383483da9f59c3b7fe657ca6f1"
         }
       ],
       "verified": true
@@ -330,8 +330,8 @@
         },
         {
           "path": "consoles/ejs-snes-snes9x/image/player.html",
-          "size": 36067,
-          "sha256": "c03b34c06a8ece4a1c52c7e8cafa034713c3d0b405116ff62daa844d4744b91e"
+          "size": 36309,
+          "sha256": "db9359d02c193ec06730717e41dd1b8e40ec2335a77a31fa282c3bcf89133130"
         }
       ],
       "verified": true
@@ -441,8 +441,8 @@
         },
         {
           "path": "consoles/ejs-gb-gambatte/image/player.html",
-          "size": 35891,
-          "sha256": "aaf8c6511f96be56cf23d42e1ac1032882166fcfb8a1b4c3b18bf2c17952631b"
+          "size": 36133,
+          "sha256": "b844331181d6ddbbf20aec44156576ffced03bca8b712120e3681129a3bcb44d"
         }
       ],
       "verified": true
@@ -552,8 +552,8 @@
         },
         {
           "path": "consoles/ejs-gb-mgba/image/player.html",
-          "size": 35883,
-          "sha256": "32df20858ab38eaf9b51d23186b91090d431cad615a85ef1b33471157cba2c5b"
+          "size": 36125,
+          "sha256": "4129b647d3cbeeea8324c922d202e85b487d215b3c84c50e1d0da8c6ba10d814"
         }
       ],
       "verified": true
@@ -663,8 +663,8 @@
         },
         {
           "path": "consoles/ejs-gbc-gambatte/image/player.html",
-          "size": 35924,
-          "sha256": "864ee581e92ef390850225f26cb716f38c3d411fbd109be9ec5f015d3473c757"
+          "size": 36166,
+          "sha256": "2d2c1d0bc94373f6cd13c596d297307d891307d1202eeb8619dce8ba8fcb2a66"
         }
       ],
       "verified": true
@@ -774,8 +774,8 @@
         },
         {
           "path": "consoles/ejs-gbc-mgba/image/player.html",
-          "size": 35916,
-          "sha256": "b069e6d50803b56a5d6db675c7c0f3798cc7be3e6254cd3df00166817d659dc4"
+          "size": 36158,
+          "sha256": "5dfabf9277bc2a19d10603697c0db41d93d45be905380d34e237945f55b6486d"
         }
       ],
       "verified": true
@@ -887,8 +887,8 @@
         },
         {
           "path": "consoles/ejs-gba-mgba/image/player.html",
-          "size": 35924,
-          "sha256": "5055c0eb0e2a34c6f1516f063879373cfa7c522702479679d14335983cbe8d99"
+          "size": 36166,
+          "sha256": "6b46ff9c59d8ca5fc56b632b2a3d63def45a6910fb4df62e4c059c25e31e9e9e"
         }
       ],
       "verified": true
@@ -1000,8 +1000,8 @@
         },
         {
           "path": "consoles/ejs-a2600-stella/image/player.html",
-          "size": 35930,
-          "sha256": "87dece581f34ed7044635fe5ac056d3bf6e9e9be3365f46b289c7c6a617b2728"
+          "size": 36172,
+          "sha256": "3a93312849cbaa065725ecf269bac664af268ff762de6456d6d7468640cdf196"
         }
       ],
       "verified": true
@@ -1113,8 +1113,8 @@
         },
         {
           "path": "consoles/ejs-sms-smsplus/image/player.html",
-          "size": 35949,
-          "sha256": "1be86e60fd26433a117329ef388e0f3b269a900ba5494e5e13815cd255d48325"
+          "size": 36191,
+          "sha256": "b3bad43dda3df3915c874bd8454998adff62bbe2ea877e2f8921714c51edac84"
         }
       ],
       "verified": true
@@ -1225,8 +1225,8 @@
         },
         {
           "path": "consoles/ejs-ngp-mednafen/image/player.html",
-          "size": 35926,
-          "sha256": "4c8efdbadbd047d729771f2495f3e55c30d2959cff275ab0eb1b52b25e356748"
+          "size": 36168,
+          "sha256": "f56526197ffa513368f842705a0a30171365cc6553b226eef51c8404269651bf"
         }
       ],
       "verified": true
@@ -1336,8 +1336,8 @@
         },
         {
           "path": "consoles/ejs-ws-mednafen/image/player.html",
-          "size": 35901,
-          "sha256": "c49fac6874ec6adcf39ad647368c9aed2627162806556a2afbbf0e2778af0785"
+          "size": 36143,
+          "sha256": "a3bc509b7e2a002bb215d6dfe05a6bf144561207495a52b6c0e1a68e3e5f5632"
         }
       ],
       "verified": true
@@ -1447,8 +1447,8 @@
         },
         {
           "path": "consoles/ejs-vb-beetle/image/player.html",
-          "size": 35906,
-          "sha256": "7ad7c35feb16829f6784711cc236741a9caa92ac439681a7ecf354ea6784fb53"
+          "size": 36148,
+          "sha256": "bf03ea16a46339b986986a70d8dc76da4f394e2f78e623dddc79db6c1f7ce939"
         }
       ],
       "verified": true

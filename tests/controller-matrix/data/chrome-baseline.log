@@ -1,0 +1,22 @@
+[chrome] stream-nes http://127.0.0.1:60756/
+[chrome]   stream-nes clicked Play
+[chrome]   stream-nes engine stream running; shell input probe installed
+[chrome]   stream-nes keyboard: PASS
+[chrome]   stream-nes gamepad: FAIL
+[chrome]   stream-nes pad: PASS
+[chrome] jsnes-nes http://127.0.0.1:60827/
+[chrome]   jsnes-nes clicked Play
+[chrome]   jsnes-nes engine jsnes running; shell input probe installed
+[chrome]   jsnes-nes keyboard: PASS
+[chrome]   jsnes-nes gamepad: FAIL
+[chrome]   jsnes-nes pad: PASS
+[chrome] ejs-snes http://127.0.0.1:60828/
+[chrome]   ejs-snes clicked Play
+[chrome]   ejs-snes engine emulatorjs running; shell input probe installed
+[chrome]   ejs-snes keyboard: PASS
+[chrome]   ejs-snes gamepad: FAIL
+[chrome]   ejs-snes pad: PASS
+[chrome] stream-nes: keyboard=PASS d=0.039/0.134 gamepad=FAIL missing[START,SELECT] d=0.000/0.189 pad=PASS d=0.000/0.148
+[chrome] jsnes-nes: keyboard=PASS d=0.000/0.167 gamepad=FAIL missing[START,SELECT] d=0.000/0.189 pad=PASS d=0.000/0.001
+[chrome] ejs-snes: keyboard=PASS d=0.008/0.017 gamepad=FAIL missing[START,X,Y,L,R,SELECT] conflicts[{"button":"X","extra":["SELECT"]},{"button":"Y","extra":["START"]}] d=0.004/0.004 pad=PASS d=0.004/0.005
+[chrome] report /Users/mac/orca/workspaces/game-composer/gc-controller-hy4/tests/controller-matrix/evidence/chrome-baseline-report.json

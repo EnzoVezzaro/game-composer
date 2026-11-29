@@ -1,0 +1,15 @@
+{
+  "browser": {
+    "kind": "firefox",
+    "version": "157.0"
+  },
+  "startedAt": "2026-11-29T14:38:35.514Z",
+  "targets": [
+    {
+      "id": "ejs-snes",
+      "engine": "emulatorjs",
+      "error": "page.waitForFunction: Timeout 120000ms exceeded.\n    at startEngine (/Users/mac/orca/workspaces/game-composer/gc-controller-hy4/tests/controller-matrix/drive.cjs:142:16)\n    at async drive (/Users/mac/orca/workspaces/game-composer/gc-controller-hy4/tests/controller-matrix/drive.cjs:301:3)\n    at async main (/Users/mac/orca/workspaces/game-composer/gc-controller-hy4/tests/controller-matrix/run.cjs:112:24)"
+    }
+  ],
+  "finishedAt": "2026-11-29T14:40:51.632Z"
+}

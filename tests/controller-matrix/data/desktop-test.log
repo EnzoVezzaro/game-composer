@@ -1,0 +1,2573 @@
+
+> game-composer-desktop-shell@0.2.0 test
+> node --test test/*.test.cjs
+
+TAP version 13
+# Subtest: desktop bridge describes a manifest through the shared Python API
+ok 1 - desktop bridge describes a manifest through the shared Python API # SKIP no usable Python for the bridge tests. Python at python3 is missing jsonschema. Run this once, then press Check again: cd "/Users/mac/orca/workspaces/game-composer/gc-controller-hy4" && uv venv && uv pip install -e .
+  ---
+  duration_ms: 385.711708
+  type: 'test'
+  ...
+# Subtest: desktop bridge rejects operations outside the lifecycle API
+ok 2 - desktop bridge rejects operations outside the lifecycle API # SKIP no usable Python for the bridge tests. Python at python3 is missing jsonschema. Run this once, then press Check again: cd "/Users/mac/orca/workspaces/game-composer/gc-controller-hy4" && uv venv && uv pip install -e .
+  ---
+  duration_ms: 0.127041
+  type: 'test'
+  ...
+# Subtest: desktop bridge surfaces manifest validation failures
+ok 3 - desktop bridge surfaces manifest validation failures # SKIP no usable Python for the bridge tests. Python at python3 is missing jsonschema. Run this once, then press Check again: cd "/Users/mac/orca/workspaces/game-composer/gc-controller-hy4" && uv venv && uv pip install -e .
+  ---
+  duration_ms: 0.06975
+  type: 'test'
+  ...
+# Subtest: desktop bridge passes service names through to the shared Python API
+ok 4 - desktop bridge passes service names through to the shared Python API # SKIP no usable Python for the bridge tests. Python at python3 is missing jsonschema. Run this once, then press Check again: cd "/Users/mac/orca/workspaces/game-composer/gc-controller-hy4" && uv venv && uv pip install -e .
+  ---
+  duration_ms: 3.261042
+  type: 'test'
+  ...
+# Subtest: AA token pairs hold: theme=light os=light accent=lime
+ok 5 - AA token pairs hold: theme=light os=light accent=lime
+  ---
+  duration_ms: 3.931291
+  type: 'test'
+  ...
+# Subtest: AA token pairs hold: theme=light os=light accent=mint
+ok 6 - AA token pairs hold: theme=light os=light accent=mint
+  ---
+  duration_ms: 2.372709
+  type: 'test'
+  ...
+# Subtest: AA token pairs hold: theme=light os=light accent=blue
+ok 7 - AA token pairs hold: theme=light os=light accent=blue
+  ---
+  duration_ms: 0.486958
+  type: 'test'
+  ...
+# Subtest: AA token pairs hold: theme=light os=light accent=amber
+ok 8 - AA token pairs hold: theme=light os=light accent=amber
+  ---
+  duration_ms: 0.569417
+  type: 'test'
+  ...
+# Subtest: AA token pairs hold: theme=light os=dark accent=lime
+ok 9 - AA token pairs hold: theme=light os=dark accent=lime
+  ---
+  duration_ms: 0.464417
+  type: 'test'
+  ...
+# Subtest: AA token pairs hold: theme=light os=dark accent=mint
+ok 10 - AA token pairs hold: theme=light os=dark accent=mint
+  ---
+  duration_ms: 0.46625
+  type: 'test'
+  ...
+# Subtest: AA token pairs hold: theme=light os=dark accent=blue
+ok 11 - AA token pairs hold: theme=light os=dark accent=blue
+  ---
+  duration_ms: 0.414625
+  type: 'test'
+  ...
+# Subtest: AA token pairs hold: theme=light os=dark accent=amber
+ok 12 - AA token pairs hold: theme=light os=dark accent=amber
+  ---
+  duration_ms: 2.183833
+  type: 'test'
+  ...
+# Subtest: AA token pairs hold: theme=dark os=light accent=lime
+ok 13 - AA token pairs hold: theme=dark os=light accent=lime
+  ---
+  duration_ms: 1.351084
+  type: 'test'
+  ...
+# Subtest: AA token pairs hold: theme=dark os=light accent=mint
+ok 14 - AA token pairs hold: theme=dark os=light accent=mint
+  ---
+  duration_ms: 1.111041
+  type: 'test'
+  ...
+# Subtest: AA token pairs hold: theme=dark os=light accent=blue
+ok 15 - AA token pairs hold: theme=dark os=light accent=blue
+  ---
+  duration_ms: 0.396709
+  type: 'test'
+  ...
+# Subtest: AA token pairs hold: theme=dark os=light accent=amber
+ok 16 - AA token pairs hold: theme=dark os=light accent=amber
+  ---
+  duration_ms: 0.226416
+  type: 'test'
+  ...
+# Subtest: AA token pairs hold: theme=dark os=dark accent=lime
+ok 17 - AA token pairs hold: theme=dark os=dark accent=lime
+  ---
+  duration_ms: 0.199333
+  type: 'test'
+  ...
+# Subtest: AA token pairs hold: theme=dark os=dark accent=mint
+ok 18 - AA token pairs hold: theme=dark os=dark accent=mint
+  ---
+  duration_ms: 0.189958
+  type: 'test'
+  ...
+# Subtest: AA token pairs hold: theme=dark os=dark accent=blue
+ok 19 - AA token pairs hold: theme=dark os=dark accent=blue
+  ---
+  duration_ms: 0.183709
+  type: 'test'
+  ...
+# Subtest: AA token pairs hold: theme=dark os=dark accent=amber
+ok 20 - AA token pairs hold: theme=dark os=dark accent=amber
+  ---
+  duration_ms: 3.706166
+  type: 'test'
+  ...
+# Subtest: AA token pairs hold: theme=system os=light accent=lime
+ok 21 - AA token pairs hold: theme=system os=light accent=lime
+  ---
+  duration_ms: 0.233791
+  type: 'test'
+  ...
+# Subtest: AA token pairs hold: theme=system os=light accent=mint
+ok 22 - AA token pairs hold: theme=system os=light accent=mint
+  ---
+  duration_ms: 1.36475
+  type: 'test'
+  ...
+# Subtest: AA token pairs hold: theme=system os=light accent=blue
+ok 23 - AA token pairs hold: theme=system os=light accent=blue
+  ---
+  duration_ms: 0.46575
+  type: 'test'
+  ...
+# Subtest: AA token pairs hold: theme=system os=light accent=amber
+ok 24 - AA token pairs hold: theme=system os=light accent=amber
+  ---
+  duration_ms: 0.223042
+  type: 'test'
+  ...
+# Subtest: AA token pairs hold: theme=system os=dark accent=lime
+ok 25 - AA token pairs hold: theme=system os=dark accent=lime
+  ---
+  duration_ms: 0.436167
+  type: 'test'
+  ...
+# Subtest: AA token pairs hold: theme=system os=dark accent=mint
+ok 26 - AA token pairs hold: theme=system os=dark accent=mint
+  ---
+  duration_ms: 0.20275
+  type: 'test'
+  ...
+# Subtest: AA token pairs hold: theme=system os=dark accent=blue
+ok 27 - AA token pairs hold: theme=system os=dark accent=blue
+  ---
+  duration_ms: 0.322542
+  type: 'test'
+  ...
+# Subtest: AA token pairs hold: theme=system os=dark accent=amber
+ok 28 - AA token pairs hold: theme=system os=dark accent=amber
+  ---
+  duration_ms: 0.266458
+  type: 'test'
+  ...
+# Subtest: system theme follows the OS exactly (no dark token leaks into a light OS)
+ok 29 - system theme follows the OS exactly (no dark token leaks into a light OS)
+  ---
+  duration_ms: 1.182167
+  type: 'test'
+  ...
+# Subtest: every theme-system rule that applies dark values sits inside a dark media query
+ok 30 - every theme-system rule that applies dark values sits inside a dark media query
+  ---
+  duration_ms: 3.143209
+  type: 'test'
+  ...
+# Subtest: selected text never uses the lime fill colour
+ok 31 - selected text never uses the lime fill colour
+  ---
+  duration_ms: 0.549375
+  type: 'test'
+  ...
+# Subtest: form controls draw their boundary with the 3:1 control token, not the hairline
+ok 32 - form controls draw their boundary with the 3:1 control token, not the hairline
+  ---
+  duration_ms: 0.637458
+  type: 'test'
+  ...
+# Subtest: no text is faded with opacity on the token colours that already sit at the AA line
+ok 33 - no text is faded with opacity on the token colours that already sit at the AA line
+  ---
+  duration_ms: 0.17175
+  type: 'test'
+  ...
+# Subtest: a template draft carries the sandbox name the person typed, without mutating the template
+ok 34 - a template draft carries the sandbox name the person typed, without mutating the template
+  ---
+  duration_ms: 2.388375
+  type: 'test'
+  ...
+# Subtest: the template source is only marked chosen once a template is picked
+ok 35 - the template source is only marked chosen once a template is picked
+  ---
+  duration_ms: 0.093958
+  type: 'test'
+  ...
+# Subtest: review rows name catalog entries instead of raw ids
+ok 36 - review rows name catalog entries instead of raw ids
+  ---
+  duration_ms: 0.356583
+  type: 'test'
+  ...
+# Subtest: shell wires the create-flow fixes
+ok 37 - shell wires the create-flow fixes
+  ---
+  duration_ms: 0.517333
+  type: 'test'
+  ...
+# Subtest: shell opens the project returned by sandbox.create before navigating to Worlds
+ok 38 - shell opens the project returned by sandbox.create before navigating to Worlds
+  ---
+  duration_ms: 2.845125
+  type: 'test'
+  ...
+# Subtest: a newly created sandbox joins opened projects and Worlds rows in the same session
+ok 39 - a newly created sandbox joins opened projects and Worlds rows in the same session
+  ---
+  duration_ms: 81.23125
+  type: 'test'
+  ...
+# Subtest: openCreatedProject accepts the raw create envelope and ignores empty results
+ok 40 - openCreatedProject accepts the raw create envelope and ignores empty results
+  ---
+  duration_ms: 12.087
+  type: 'test'
+  ...
+# Subtest: a created sandbox is registered with the main process via restoreProject
+ok 41 - a created sandbox is registered with the main process via restoreProject
+  ---
+  duration_ms: 34.281167
+  type: 'test'
+  ...
+# Subtest: owner direction keeps the pixel display and caps faces
+ok 42 - owner direction keeps the pixel display and caps faces
+  ---
+  duration_ms: 1.721
+  type: 'test'
+  ...
+# Subtest: cream ground, white cards and one lime action colour are tokens, not local literals
+ok 43 - cream ground, white cards and one lime action colour are tokens, not local literals
+  ---
+  duration_ms: 0.682125
+  type: 'test'
+  ...
+# Subtest: the rail keeps every destination and adds the owner SETTINGS group label
+ok 44 - the rail keeps every destination and adds the owner SETTINGS group label
+  ---
+  duration_ms: 0.541042
+  type: 'test'
+  ...
+# Subtest: cards, stepper and settings sub-navigation use the rounded card rhythm
+ok 45 - cards, stepper and settings sub-navigation use the rounded card rhythm
+  ---
+  duration_ms: 0.210375
+  type: 'test'
+  ...
+# Subtest: settings keeps all nine groups and adds glyphs
+ok 46 - settings keeps all nine groups and adds glyphs
+  ---
+  duration_ms: 0.235042
+  type: 'test'
+  ...
+# Subtest: studio hero island is brighter but keeps its tested voxel contract
+ok 47 - studio hero island is brighter but keeps its tested voxel contract
+  ---
+  duration_ms: 3.5995
+  type: 'test'
+  ...
+# Subtest: native player overlay is restyled without losing hide, play or checkpoint controls
+ok 48 - native player overlay is restyled without losing hide, play or checkpoint controls
+  ---
+  duration_ms: 8.531292
+  type: 'test'
+  ...
+# Subtest: design screenshots harness asserts real views and a feature checklist
+ok 49 - design screenshots harness asserts real views and a feature checklist
+  ---
+  duration_ms: 1.063209
+  type: 'test'
+  ...
+# Subtest: all supported lifecycle operations reach the Python API bridge and return typed results
+not ok 50 - all supported lifecycle operations reach the Python API bridge and return typed results
+  ---
+  duration_ms: 18.961875
+  type: 'test'
+  location: '/Users/mac/orca/workspaces/game-composer/gc-controller-hy4/desktop/test/desktop-functionality.test.cjs:15:1'
+  failureType: 'testCodeFailure'
+  error: "[ERR_MODULE_NOT_FOUND] Opening project failed: Cannot find package 'yaml' imported from /Users/mac/orca/workspaces/game-composer/gc-controller-hy4/sdk/dist/config.js"
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    actionableError (/Users/mac/orca/workspaces/game-composer/gc-controller-hy4/desktop/src/main.cjs:45:10)
+    /Users/mac/orca/workspaces/game-composer/gc-controller-hy4/desktop/src/main.cjs:311:13
+    async TestContext.<anonymous> (/Users/mac/orca/workspaces/game-composer/gc-controller-hy4/desktop/test/desktop-functionality.test.cjs:18:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: lifecycle validation and missing project return actionable errors
+ok 51 - lifecycle validation and missing project return actionable errors
+  ---
+  duration_ms: 0.453583
+  type: 'test'
+  ...
+# Subtest: bridge errors are surfaced with recovery guidance and operation detail
+not ok 52 - bridge errors are surfaced with recovery guidance and operation detail
+  ---
+  duration_ms: 0.246708
+  type: 'test'
+  location: '/Users/mac/orca/workspaces/game-composer/gc-controller-hy4/desktop/test/desktop-functionality.test.cjs:34:1'
+  failureType: 'testCodeFailure'
+  error: "[ERR_MODULE_NOT_FOUND] Opening project failed: Cannot find package 'yaml' imported from /Users/mac/orca/workspaces/game-composer/gc-controller-hy4/sdk/dist/config.js"
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    actionableError (/Users/mac/orca/workspaces/game-composer/gc-controller-hy4/desktop/src/main.cjs:45:10)
+    /Users/mac/orca/workspaces/game-composer/gc-controller-hy4/desktop/src/main.cjs:311:13
+    async TestContext.<anonymous> (/Users/mac/orca/workspaces/game-composer/gc-controller-hy4/desktop/test/desktop-functionality.test.cjs:36:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: invalid manifest is reported as an actionable project error
+ok 53 - invalid manifest is reported as an actionable project error
+  ---
+  duration_ms: 1.018083
+  type: 'test'
+  ...
+# Subtest: active operations are aborted when desktop lifecycle cleanup runs
+not ok 54 - active operations are aborted when desktop lifecycle cleanup runs
+  ---
+  duration_ms: 0.3035
+  type: 'test'
+  location: '/Users/mac/orca/workspaces/game-composer/gc-controller-hy4/desktop/test/desktop-functionality.test.cjs:45:1'
+  failureType: 'testCodeFailure'
+  error: "[ERR_MODULE_NOT_FOUND] Opening project failed: Cannot find package 'yaml' imported from /Users/mac/orca/workspaces/game-composer/gc-controller-hy4/sdk/dist/config.js"
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    actionableError (/Users/mac/orca/workspaces/game-composer/gc-controller-hy4/desktop/src/main.cjs:45:10)
+    /Users/mac/orca/workspaces/game-composer/gc-controller-hy4/desktop/src/main.cjs:311:13
+    async TestContext.<anonymous> (/Users/mac/orca/workspaces/game-composer/gc-controller-hy4/desktop/test/desktop-functionality.test.cjs:49:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: templates are listed and opened by id only, and per-sandbox actions pass service names
+not ok 55 - templates are listed and opened by id only, and per-sandbox actions pass service names
+  ---
+  duration_ms: 1.473084
+  type: 'test'
+  location: '/Users/mac/orca/workspaces/game-composer/gc-controller-hy4/desktop/test/desktop-functionality.test.cjs:58:1'
+  failureType: 'testCodeFailure'
+  error: "[ERR_MODULE_NOT_FOUND] Opening template failed: Cannot find package 'yaml' imported from /Users/mac/orca/workspaces/game-composer/gc-controller-hy4/sdk/dist/config.js"
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    actionableError (/Users/mac/orca/workspaces/game-composer/gc-controller-hy4/desktop/src/main.cjs:45:10)
+    /Users/mac/orca/workspaces/game-composer/gc-controller-hy4/desktop/src/main.cjs:298:13
+    async TestContext.<anonymous> (/Users/mac/orca/workspaces/game-composer/gc-controller-hy4/desktop/test/desktop-functionality.test.cjs:64:19)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a missing-deps interpreter blocks opening with the install message and code
+ok 56 - a missing-deps interpreter blocks opening with the install message and code
+  ---
+  duration_ms: 2.657625
+  type: 'test'
+  ...
+# Subtest: player URLs open and are probed only on loopback
+ok 57 - player URLs open and are probed only on loopback
+  ---
+  duration_ms: 1.584375
+  type: 'test'
+  ...
+# Subtest: lifecycle:cancel aborts the matching in-flight request with a cancelled message
+not ok 58 - lifecycle:cancel aborts the matching in-flight request with a cancelled message
+  ---
+  duration_ms: 0.642083
+  type: 'test'
+  location: '/Users/mac/orca/workspaces/game-composer/gc-controller-hy4/desktop/test/desktop-functionality.test.cjs:99:1'
+  failureType: 'testCodeFailure'
+  error: "[ERR_MODULE_NOT_FOUND] Opening project failed: Cannot find package 'yaml' imported from /Users/mac/orca/workspaces/game-composer/gc-controller-hy4/sdk/dist/config.js"
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    actionableError (/Users/mac/orca/workspaces/game-composer/gc-controller-hy4/desktop/src/main.cjs:45:10)
+    /Users/mac/orca/workspaces/game-composer/gc-controller-hy4/desktop/src/main.cjs:311:13
+    async TestContext.<anonymous> (/Users/mac/orca/workspaces/game-composer/gc-controller-hy4/desktop/test/desktop-functionality.test.cjs:104:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: several projects stay open; every request names its project and instance
+not ok 59 - several projects stay open; every request names its project and instance
+  ---
+  duration_ms: 1.310583
+  type: 'test'
+  location: '/Users/mac/orca/workspaces/game-composer/gc-controller-hy4/desktop/test/desktop-functionality.test.cjs:129:1'
+  failureType: 'testCodeFailure'
+  error: "[ERR_MODULE_NOT_FOUND] Opening project failed: Cannot find package 'yaml' imported from /Users/mac/orca/workspaces/game-composer/gc-controller-hy4/sdk/dist/config.js"
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    actionableError (/Users/mac/orca/workspaces/game-composer/gc-controller-hy4/desktop/src/main.cjs:45:10)
+    /Users/mac/orca/workspaces/game-composer/gc-controller-hy4/desktop/src/main.cjs:311:13
+    async TestContext.<anonymous> (/Users/mac/orca/workspaces/game-composer/gc-controller-hy4/desktop/test/desktop-functionality.test.cjs:132:13)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: up with newInstance forwards it and reports the allocated id
+not ok 60 - up with newInstance forwards it and reports the allocated id
+  ---
+  duration_ms: 0.784083
+  type: 'test'
+  location: '/Users/mac/orca/workspaces/game-composer/gc-controller-hy4/desktop/test/desktop-functionality.test.cjs:146:1'
+  failureType: 'testCodeFailure'
+  error: "[ERR_MODULE_NOT_FOUND] Opening project failed: Cannot find package 'yaml' imported from /Users/mac/orca/workspaces/game-composer/gc-controller-hy4/sdk/dist/config.js"
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    actionableError (/Users/mac/orca/workspaces/game-composer/gc-controller-hy4/desktop/src/main.cjs:45:10)
+    /Users/mac/orca/workspaces/game-composer/gc-controller-hy4/desktop/src/main.cjs:311:13
+    async TestContext.<anonymous> (/Users/mac/orca/workspaces/game-composer/gc-controller-hy4/desktop/test/desktop-functionality.test.cjs:149:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the same operation on the same service in two instances or projects never cancels the other
+not ok 61 - the same operation on the same service in two instances or projects never cancels the other
+  ---
+  duration_ms: 0.301917
+  type: 'test'
+  location: '/Users/mac/orca/workspaces/game-composer/gc-controller-hy4/desktop/test/desktop-functionality.test.cjs:156:1'
+  failureType: 'testCodeFailure'
+  error: "[ERR_MODULE_NOT_FOUND] Opening project failed: Cannot find package 'yaml' imported from /Users/mac/orca/workspaces/game-composer/gc-controller-hy4/sdk/dist/config.js"
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    actionableError (/Users/mac/orca/workspaces/game-composer/gc-controller-hy4/desktop/src/main.cjs:45:10)
+    /Users/mac/orca/workspaces/game-composer/gc-controller-hy4/desktop/src/main.cjs:311:13
+    async TestContext.<anonymous> (/Users/mac/orca/workspaces/game-composer/gc-controller-hy4/desktop/test/desktop-functionality.test.cjs:159:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: sandboxes:list reads Kiri, and only listed manifests can be restored
+not ok 62 - sandboxes:list reads Kiri, and only listed manifests can be restored
+  ---
+  duration_ms: 0.880416
+  type: 'test'
+  location: '/Users/mac/orca/workspaces/game-composer/gc-controller-hy4/desktop/test/desktop-functionality.test.cjs:176:1'
+  failureType: 'testCodeFailure'
+  error: "[ERR_MODULE_NOT_FOUND] Reopening project failed: Cannot find package 'yaml' imported from /Users/mac/orca/workspaces/game-composer/gc-controller-hy4/sdk/dist/config.js"
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    actionableError (/Users/mac/orca/workspaces/game-composer/gc-controller-hy4/desktop/src/main.cjs:45:10)
+    /Users/mac/orca/workspaces/game-composer/gc-controller-hy4/desktop/src/main.cjs:345:13
+    async TestContext.<anonymous> (/Users/mac/orca/workspaces/game-composer/gc-controller-hy4/desktop/test/desktop-functionality.test.cjs:187:19)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: tray lifecycle targets only the listed manifest instance and service
+not ok 63 - tray lifecycle targets only the listed manifest instance and service
+  ---
+  duration_ms: 4.272583
+  type: 'test'
+  location: '/Users/mac/orca/workspaces/game-composer/gc-controller-hy4/desktop/test/desktop-functionality.test.cjs:194:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot find package 'yaml' imported from /Users/mac/orca/workspaces/game-composer/gc-controller-hy4/sdk/dist/config.js"
+  code: 'ERR_MODULE_NOT_FOUND'
+  stack: |-
+    Object.getPackageJSONURL (node:internal/modules/package_json_reader:314:9)
+    packageResolve (node:internal/modules/esm/resolve:772:81)
+    moduleResolve (node:internal/modules/esm/resolve:859:18)
+    defaultResolve (node:internal/modules/esm/resolve:989:11)
+    #cachedDefaultResolve (node:internal/modules/esm/loader:747:20)
+    ModuleLoader.resolve (node:internal/modules/esm/loader:724:38)
+    ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:320:38)
+    ModuleJob._link (node:internal/modules/esm/module_job:182:49)
+  ...
+# Subtest: projectIdFor matches the Python runtime id for the same manifest
+ok 64 - projectIdFor matches the Python runtime id for the same manifest
+  ---
+  duration_ms: 415.138334
+  type: 'test'
+  ...
+# Subtest: each lifecycle request removes its window-destroyed listener when it settles
+not ok 65 - each lifecycle request removes its window-destroyed listener when it settles
+  ---
+  duration_ms: 0.533791
+  type: 'test'
+  location: '/Users/mac/orca/workspaces/game-composer/gc-controller-hy4/desktop/test/desktop-functionality.test.cjs:227:1'
+  failureType: 'testCodeFailure'
+  error: "[ERR_MODULE_NOT_FOUND] Opening project failed: Cannot find package 'yaml' imported from /Users/mac/orca/workspaces/game-composer/gc-controller-hy4/sdk/dist/config.js"
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    actionableError (/Users/mac/orca/workspaces/game-composer/gc-controller-hy4/desktop/src/main.cjs:45:10)
+    /Users/mac/orca/workspaces/game-composer/gc-controller-hy4/desktop/src/main.cjs:311:13
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (/Users/mac/orca/workspaces/game-composer/gc-controller-hy4/desktop/test/desktop-functionality.test.cjs:232:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: settings:effective returns stored overrides plus every detected fact
+ok 66 - settings:effective returns stored overrides plus every detected fact
+  ---
+  duration_ms: 2.597791
+  type: 'test'
+  ...
+# Subtest: settings:effective caches; force (Re-detect) re-runs Python, Kiri and folder probes and refreshes runtime:check
+ok 67 - settings:effective caches; force (Re-detect) re-runs Python, Kiri and folder probes and refreshes runtime:check
+  ---
+  duration_ms: 1.007208
+  type: 'test'
+  ...
+# Subtest: saved overrides reach detection: Python override goes to the locator, Kiri override to the Kiri probe
+ok 68 - saved overrides reach detection: Python override goes to the locator, Kiri override to the Kiri probe
+  ---
+  duration_ms: 2.2115
+  type: 'test'
+  ...
+# Subtest: a failing probe becomes an honest reason, never a thrown Settings view
+ok 69 - a failing probe becomes an honest reason, never a thrown Settings view
+  ---
+  duration_ms: 0.535
+  type: 'test'
+  ...
+# Subtest: settings:openDataFolder opens only the effective data folder via shell.openPath
+ok 70 - settings:openDataFolder opens only the effective data folder via shell.openPath
+  ---
+  duration_ms: 0.75525
+  type: 'test'
+  ...
+# Subtest: library empty tab does not claim the whole library is empty when another tab has entries
+ok 71 - library empty tab does not claim the whole library is empty when another tab has entries
+  ---
+  duration_ms: 2.692042
+  type: 'test'
+  ...
+# Subtest: Studio and Worlds status lines go through i18n with Spanish text
+ok 72 - Studio and Worlds status lines go through i18n with Spanish text
+  ---
+  duration_ms: 1.385917
+  type: 'test'
+  ...
+# Subtest: Review & Launch labels the validation row once, not "Manifest is valid: Manifest is valid"
+ok 73 - Review & Launch labels the validation row once, not "Manifest is valid: Manifest is valid"
+  ---
+  duration_ms: 0.311125
+  type: 'test'
+  ...
+# Subtest: Select shows a picked template through the read-only registry.preview only
+ok 74 - Select shows a picked template through the read-only registry.preview only
+  ---
+  duration_ms: 0.579292
+  type: 'test'
+  ...
+# Subtest: the owner logo stays the rail mark and sits on its own night ground in the light grade only
+ok 75 - the owner logo stays the rail mark and sits on its own night ground in the light grade only
+  ---
+  duration_ms: 0.453125
+  type: 'test'
+  ...
+# Subtest: Discover filtered-empty block spans the whole grid
+ok 76 - Discover filtered-empty block spans the whole grid
+  ---
+  duration_ms: 0.110375
+  type: 'test'
+  ...
+# Subtest: Library cards keep a full-width cover: the Worlds card-actions grid placement does not leak in
+ok 77 - Library cards keep a full-width cover: the Worlds card-actions grid placement does not leak in
+  ---
+  duration_ms: 0.1425
+  type: 'test'
+  ...
+# Subtest: bottom-bar Worlds count sits on the icon instead of wrapping under the label
+ok 78 - bottom-bar Worlds count sits on the icon instead of wrapping under the label
+  ---
+  duration_ms: 0.185666
+  type: 'test'
+  ...
+# Subtest: catalog covers every platform console and pad type
+ok 79 - catalog covers every platform console and pad type
+  ---
+  duration_ms: 1.471042
+  type: 'test'
+  ...
+# Subtest: consoles map by platform, unknown falls back to generic
+ok 80 - consoles map by platform, unknown falls back to generic
+  ---
+  duration_ms: 0.1815
+  type: 'test'
+  ...
+# Subtest: controllers map by base id, id or name; keyboards stay keyboards
+ok 81 - controllers map by base id, id or name; keyboards stay keyboards
+  ---
+  duration_ms: 0.245292
+  type: 'test'
+  ...
+# Subtest: expanded registry pads: generic, phone and handheld pads get their own drawing
+ok 82 - expanded registry pads: generic, phone and handheld pads get their own drawing
+  ---
+  duration_ms: 0.484709
+  type: 'test'
+  ...
+# Subtest: drawings are self-contained crisp SVGs at the cover aspect
+ok 83 - drawings are self-contained crisp SVGs at the cover aspect
+  ---
+  duration_ms: 0.305666
+  type: 'test'
+  ...
+# Subtest: shell prefers stored game covers, then hardware art, then the pixel scene
+ok 84 - shell prefers stored game covers, then hardware art, then the pixel scene
+  ---
+  duration_ms: 0.14325
+  type: 'test'
+  ...
+# Subtest: English and Spanish dictionaries have identical key sets
+ok 85 - English and Spanish dictionaries have identical key sets
+  ---
+  duration_ms: 4.088958
+  type: 'test'
+  ...
+# Subtest: every literal t(...) key used in desktop/src/**/*.js exists in both tables
+ok 86 - every literal t(...) key used in desktop/src/**/*.js exists in both tables
+  ---
+  duration_ms: 54.337417
+  type: 'test'
+  ...
+# Subtest: setLocale switches language; t interpolates params; falls back to key
+ok 87 - setLocale switches language; t interpolates params; falls back to key
+  ---
+  duration_ms: 0.663667
+  type: 'test'
+  ...
+# Subtest: Spanish is a complete translation (no English leftovers in structure)
+ok 88 - Spanish is a complete translation (no English leftovers in structure)
+  ---
+  duration_ms: 0.710625
+  type: 'test'
+  ...
+# Subtest: every literal tr(...) key in renderer.js exists in both tables and is translated
+ok 89 - every literal tr(...) key in renderer.js exists in both tables and is translated
+  ---
+  duration_ms: 2.329542
+  type: 'test'
+  ...
+# Subtest: groups by platform, not by core: every registry + Library platform once, clean names, known order
+ok 90 - groups by platform, not by core: every registry + Library platform once, clean names, known order
+  ---
+  duration_ms: 6.20775
+  type: 'test'
+  ...
+# Subtest: options: Library first, then dedicated registry pads, generic pads, and virtual pads last
+ok 91 - options: Library first, then dedicated registry pads, generic pads, and virtual pads last
+  ---
+  duration_ms: 1.359709
+  type: 'test'
+  ...
+# Subtest: resolveDefault: saved and available wins; stale or missing falls back to the suggestion
+ok 92 - resolveDefault: saved and available wins; stale or missing falls back to the suggestion
+  ---
+  duration_ms: 0.219375
+  type: 'test'
+  ...
+# Subtest: Create preselection (local ROM / URL): the Settings default when offered, else the suggestion, else the first option
+ok 93 - Create preselection (local ROM / URL): the Settings default when offered, else the suggestion, else the first option
+  ---
+  duration_ms: 0.491167
+  type: 'test'
+  ...
+# Subtest: Create preselection (Library set): defaultsForGame uses the platform default from Settings
+ok 94 - Create preselection (Library set): defaultsForGame uses the platform default from Settings
+  ---
+  duration_ms: 0.792417
+  type: 'test'
+  ...
+# Subtest: shell wires the default into every Create path and Settings actions
+ok 95 - shell wires the default into every Create path and Settings actions
+  ---
+  duration_ms: 0.524292
+  type: 'test'
+  ...
+# Subtest: Test input: standard gamepad buttons, keyboard labels and the mapping table
+ok 96 - Test input: standard gamepad buttons, keyboard labels and the mapping table
+  ---
+  duration_ms: 1.04125
+  type: 'test'
+  ...
+# Subtest: Test input panel: lights the pressed control, reports gamepads, stops once removed
+ok 97 - Test input panel: lights the pressed control, reports gamepads, stops once removed
+  ---
+  duration_ms: 3.12025
+  type: 'test'
+  ...
+# Subtest: snapshot reads real sandbox state, stats and engine info from Kiri
+ok 98 - snapshot reads real sandbox state, stats and engine info from Kiri
+  ---
+  duration_ms: 26.188167
+  type: 'test'
+  ...
+# Subtest: stopped and errored sandboxes never report running-only fields
+ok 99 - stopped and errored sandboxes never report running-only fields
+  ---
+  duration_ms: 1.138875
+  type: 'test'
+  ...
+# Subtest: a container without a name label is named by its container name
+ok 100 - a container without a name label is named by its container name
+  ---
+  duration_ms: 1.18275
+  type: 'test'
+  ...
+# Subtest: missing stats become null (shown as n/a), never invented
+ok 101 - missing stats become null (shown as n/a), never invented
+  ---
+  duration_ms: 0.845083
+  type: 'test'
+  ...
+# Subtest: an unreachable engine reports no sandboxes and records the error with time
+ok 102 - an unreachable engine reports no sandboxes and records the error with time
+  ---
+  duration_ms: 1.262
+  type: 'test'
+  ...
+# Subtest: a missing Kiri binary is reported as unreachable, not as an exception
+ok 103 - a missing Kiri binary is reported as unreachable, not as an exception
+  ---
+  duration_ms: 0.416875
+  type: 'test'
+  ...
+# Subtest: stop, down and logs touch only the one container id they are given
+ok 104 - stop, down and logs touch only the one container id they are given
+  ---
+  duration_ms: 0.719417
+  type: 'test'
+  ...
+# Subtest: classify maps Kiri states; SIGTERM/SIGKILL exits are a normal stop
+ok 105 - classify maps Kiri states; SIGTERM/SIGKILL exits are a normal stop
+  ---
+  duration_ms: 0.358667
+  type: 'test'
+  ...
+# Subtest: parsers handle Kiri ps/stats strings
+ok 106 - parsers handle Kiri ps/stats strings
+  ---
+  duration_ms: 0.971958
+  type: 'test'
+  ...
+# Subtest: host sampler reports CPU from deltas and real memory
+ok 107 - host sampler reports CPU from deltas and real memory
+  ---
+  duration_ms: 0.9055
+  type: 'test'
+  ...
+# Subtest: locateKiri honours GAMECOMPOSER_KIRI, then PATH, then known install paths
+ok 108 - locateKiri honours GAMECOMPOSER_KIRI, then PATH, then known install paths
+  ---
+  duration_ms: 6.654167
+  type: 'test'
+  ...
+# Subtest: runKiri passes a timeout and wraps CLI failures
+ok 109 - runKiri passes a timeout and wraps CLI failures
+  ---
+  duration_ms: 0.879458
+  type: 'test'
+  ...
+# Subtest: route kinds match the Python library sections
+ok 110 - route kinds match the Python library sections
+  ---
+  duration_ms: 4.781625
+  type: 'test'
+  ...
+# Subtest: Add console saves a configuration from the registry console list with schema settings
+ok 111 - Add console saves a configuration from the registry console list with schema settings
+  ---
+  duration_ms: 9.875708
+  type: 'test'
+  ...
+# Subtest: Add console refuses invalid settings before any request
+ok 112 - Add console refuses invalid settings before any request
+  ---
+  duration_ms: 1.06625
+  type: 'test'
+  ...
+# Subtest: Python errors are shown in the form and nothing navigates away
+ok 113 - Python errors are shown in the form and nothing navigates away
+  ---
+  duration_ms: 1.198167
+  type: 'test'
+  ...
+# Subtest: Edit console sends library.updateItem for the saved configuration
+ok 114 - Edit console sends library.updateItem for the saved configuration
+  ---
+  duration_ms: 1.741167
+  type: 'test'
+  ...
+# Subtest: Add controller saves type, gamepads and the per-button mapping
+ok 115 - Add controller saves type, gamepads and the per-button mapping
+  ---
+  duration_ms: 4.581459
+  type: 'test'
+  ...
+# Subtest: Add game picks a file from this computer, detects the console, then hashes it via Python
+ok 116 - Add game picks a file from this computer, detects the console, then hashes it via Python
+  ---
+  duration_ms: 4.205667
+  type: 'test'
+  ...
+# Subtest: Add game without a file asks for one and sends nothing
+ok 117 - Add game without a file asks for one and sends nothing
+  ---
+  duration_ms: 0.963167
+  type: 'test'
+  ...
+# Subtest: Edit game renames it with the Python field name (name, not title)
+ok 118 - Edit game renames it with the Python field name (name, not title)
+  ---
+  duration_ms: 1.27575
+  type: 'test'
+  ...
+# Subtest: Remove asks once more, then removes with the singular kind and re-renders
+ok 119 - Remove asks once more, then removes with the singular kind and re-renders
+  ---
+  duration_ms: 2.526584
+  type: 'test'
+  ...
+# Subtest: Add buttons in the grid open the matching form
+ok 120 - Add buttons in the grid open the matching form
+  ---
+  duration_ms: 3.400458
+  type: 'test'
+  ...
+# Subtest: an unknown id returns to the tab instead of opening an empty edit form
+ok 121 - an unknown id returns to the tab instead of opening an empty edit form
+  ---
+  duration_ms: 0.253584
+  type: 'test'
+  ...
+# Subtest: Spanish copy is used for the forms
+ok 122 - Spanish copy is used for the forms
+  ---
+  duration_ms: 0.372
+  type: 'test'
+  ...
+# Subtest: Remove confirm step is announced through the accessible name too
+ok 123 - Remove confirm step is announced through the accessible name too
+  ---
+  duration_ms: 0.683
+  type: 'test'
+  ...
+# Subtest: every brand SVG is an accessible, self-contained svg document
+ok 124 - every brand SVG is an accessible, self-contained svg document
+  ---
+  duration_ms: 16.2345
+  type: 'test'
+  ...
+# Subtest: marks use the Kitty palette and wordmark
+ok 125 - marks use the Kitty palette and wordmark
+  ---
+  duration_ms: 1.482792
+  type: 'test'
+  ...
+# Subtest: the PNG icon set covers 16 to 1024 px with the right pixel sizes
+ok 126 - the PNG icon set covers 16 to 1024 px with the right pixel sizes
+  ---
+  duration_ms: 8.5405
+  type: 'test'
+  ...
+# Subtest: the app header, favicon and window icon point at the brand set; no second logo remains
+ok 127 - the app header, favicon and window icon point at the brand set; no second logo remains
+  ---
+  duration_ms: 1.941542
+  type: 'test'
+  ...
+# Subtest: app icon: skill variants exist, large tiers sit on the macOS grid, small tiers fill the tile
+ok 128 - app icon: skill variants exist, large tiers sit on the macOS grid, small tiers fill the tile
+  ---
+  duration_ms: 1.632708
+  type: 'test'
+  ...
+# Subtest: transition tokens are short, named by purpose, and immediate for errors
+ok 129 - transition tokens are short, named by purpose, and immediate for errors
+  ---
+  duration_ms: 1.140208
+  type: 'test'
+  ...
+# Subtest: scene loop runs only for visible, active, non-reduced stages
+ok 130 - scene loop runs only for visible, active, non-reduced stages
+  ---
+  duration_ms: 0.103833
+  type: 'test'
+  ...
+# Subtest: cssVariables mirrors the policy and contains no entrance choreography
+ok 131 - cssVariables mirrors the policy and contains no entrance choreography
+  ---
+  duration_ms: 0.155042
+  type: 'test'
+  ...
+# Subtest: opus-pages stylesheet loads last, after views.css
+ok 132 - opus-pages stylesheet loads last, after views.css
+  ---
+  duration_ms: 2.561125
+  type: 'test'
+  ...
+# Subtest: library cards no longer inherit the Worlds card-head action column
+ok 133 - library cards no longer inherit the Worlds card-head action column
+  ---
+  duration_ms: 0.516792
+  type: 'test'
+  ...
+# Subtest: create source picker keeps all four sources and tags each for its glyph
+ok 134 - create source picker keeps all four sources and tags each for its glyph
+  ---
+  duration_ms: 0.291667
+  type: 'test'
+  ...
+# Subtest: empty states are friendly cards with the mascot, same text element
+ok 135 - empty states are friendly cards with the mascot, same text element
+  ---
+  duration_ms: 0.255708
+  type: 'test'
+  ...
+# Subtest: voxel stage lift applies in light only; dark keeps the original grade
+ok 136 - voxel stage lift applies in light only; dark keeps the original grade
+  ---
+  duration_ms: 0.141625
+  type: 'test'
+  ...
+# Subtest: rail keeps the transparent full-Kitty logo at its declared size
+ok 137 - rail keeps the transparent full-Kitty logo at its declared size
+  ---
+  duration_ms: 0.116583
+  type: 'test'
+  ...
+# Subtest: every asset referenced by opus-pages.css exists
+ok 138 - every asset referenced by opus-pages.css exists
+  ---
+  duration_ms: 0.616792
+  type: 'test'
+  ...
+# Subtest: settings decoration is removed (owner feedback)
+ok 139 - settings decoration is removed (owner feedback)
+  ---
+  duration_ms: 1.45
+  type: 'test'
+  ...
+# Subtest: light themes use a logo variant with a readable tagline; dark keeps the original
+ok 140 - light themes use a logo variant with a readable tagline; dark keeps the original
+  ---
+  duration_ms: 1.002167
+  type: 'test'
+  ...
+# Subtest: every player page embeds the identical shared CSS and JS shell
+ok 141 - every player page embeds the identical shared CSS and JS shell
+  ---
+  duration_ms: 43.710541
+  type: 'test'
+  ...
+# Subtest: registry generator reuses the shell template, not a second player implementation
+ok 142 - registry generator reuses the shell template, not a second player implementation
+  ---
+  duration_ms: 3.339833
+  type: 'test'
+  ...
+# Subtest: overlay commands reach the adapter: save, load, pause, reset, speed and mute
+ok 143 - overlay commands reach the adapter: save, load, pause, reset, speed and mute
+  ---
+  duration_ms: 5.68725
+  type: 'test'
+  ...
+# Subtest: virtual gamepad buttons send press and release without the keyboard
+ok 144 - virtual gamepad buttons send press and release without the keyboard
+  ---
+  duration_ms: 0.934833
+  type: 'test'
+  ...
+# Subtest: gamepad connection status, EN/ES labels and inactivity auto-hide
+ok 145 - gamepad connection status, EN/ES labels and inactivity auto-hide
+  ---
+  duration_ms: 1.210833
+  type: 'test'
+  ...
+# Subtest: overlay surfaces are opaque so the game frame never shows through text
+ok 146 - overlay surfaces are opaque so the game frame never shows through text
+  ---
+  duration_ms: 1.859958
+  type: 'test'
+  ...
+# Subtest: text pairs pass 4.5:1 in every state
+ok 147 - text pairs pass 4.5:1 in every state
+  ---
+  duration_ms: 0.538416
+  type: 'test'
+  ...
+# Subtest: boundaries and focus rings pass 3:1
+ok 148 - boundaries and focus rings pass 3:1
+  ---
+  duration_ms: 0.196334
+  type: 'test'
+  ...
+# Subtest: Play/Pause keeps ink text on its lime fill when hovered or pressed
+ok 149 - Play/Pause keeps ink text on its lime fill when hovered or pressed
+  ---
+  duration_ms: 0.110583
+  type: 'test'
+  ...
+# Subtest: disabled controls stay legible instead of fading with opacity
+ok 150 - disabled controls stay legible instead of fading with opacity
+  ---
+  duration_ms: 0.152417
+  type: 'test'
+  ...
+# Subtest: native player window uses the game-sized content area, Kitty title and brand icon
+ok 151 - native player window uses the game-sized content area, Kitty title and brand icon
+  ---
+  duration_ms: 1.113583
+  type: 'test'
+  ...
+# Subtest: window sizing uses an integer multiple of each console resolution that fits the work area
+ok 152 - window sizing uses an integer multiple of each console resolution that fits the work area
+  ---
+  duration_ms: 3.863709
+  type: 'test'
+  ...
+# Subtest: manifest console platform reaches the native player window through sandbox:openUrl
+ok 153 - manifest console platform reaches the native player window through sandbox:openUrl
+  ---
+  duration_ms: 1.098208
+  type: 'test'
+  ...
+# Subtest: sandbox:openUrl opens a fresh native window for loopback URLs only, never a browser
+ok 154 - sandbox:openUrl opens a fresh native window for loopback URLs only, never a browser
+  ---
+  duration_ms: 0.187083
+  type: 'test'
+  ...
+# Subtest: tray and app share the same native player opener
+ok 155 - tray and app share the same native player opener
+  ---
+  duration_ms: 0.584542
+  type: 'test'
+  ...
+# Subtest: player command buttons live in a hideable overlay with a visible restore hint
+ok 156 - player command buttons live in a hideable overlay with a visible restore hint
+  ---
+  duration_ms: 0.314833
+  type: 'test'
+  ...
+# Subtest: overlay toggle hides only the controls; game input and stream keep running
+ok 157 - overlay toggle hides only the controls; game input and stream keep running
+  ---
+  duration_ms: 2.344959
+  type: 'test'
+  ...
+# Subtest: every lifecycle request the UI sends through the real preload names a supported operation
+not ok 158 - every lifecycle request the UI sends through the real preload names a supported operation
+  ---
+  duration_ms: 71.482083
+  type: 'test'
+  location: '/Users/mac/orca/workspaces/game-composer/gc-controller-hy4/desktop/test/preload-contract.test.cjs:65:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of null (reading 'click')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (/Users/mac/orca/workspaces/game-composer/gc-controller-hy4/desktop/test/preload-contract.test.cjs:77:88)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: the preload exposes only the documented bridge functions
+ok 159 - the preload exposes only the documented bridge functions
+  ---
+  duration_ms: 3.965625
+  type: 'test'
+  ...
+# Subtest: tray navigation subscription uses the dedicated IPC channel and can be removed
+ok 160 - tray navigation subscription uses the dedicated IPC channel and can be removed
+  ---
+  duration_ms: 0.712125
+  type: 'test'
+  ...
+# Subtest: registry:request payloads are shape- and size-checked, and storage paths never come from the page
+ok 161 - registry:request payloads are shape- and size-checked, and storage paths never come from the page
+  ---
+  duration_ms: 1.645791
+  type: 'test'
+  ...
+# Subtest: Settings Re-detect: getEffectiveSettings sends only a boolean force, and refreshRuntimeChips updates both top-bar chips
+ok 162 - Settings Re-detect: getEffectiveSettings sends only a boolean force, and refreshRuntimeChips updates both top-bar chips
+  ---
+  duration_ms: 250.022542
+  type: 'test'
+  ...
+# Subtest: PRODUCT_NAME is a single non-empty string constant
+ok 163 - PRODUCT_NAME is a single non-empty string constant
+  ---
+  duration_ms: 1.646167
+  type: 'test'
+  ...
+# Subtest: no other file hard-codes the product name
+ok 164 - no other file hard-codes the product name
+  ---
+  duration_ms: 15.216875
+  type: 'test'
+  ...
+# Subtest: bridge returns stdout from a successful lifecycle operation
+ok 165 - bridge returns stdout from a successful lifecycle operation
+  ---
+  duration_ms: 2.517875
+  type: 'test'
+  ...
+# Subtest: bridge reports lifecycle exit code and Python error detail
+ok 166 - bridge reports lifecycle exit code and Python error detail
+  ---
+  duration_ms: 5.807916
+  type: 'test'
+  ...
+# Subtest: bridge identifies executable startup failures
+ok 167 - bridge identifies executable startup failures
+  ---
+  duration_ms: 0.291083
+  type: 'test'
+  ...
+# Subtest: bridge identifies caller cancellation separately from lifecycle failure
+ok 168 - bridge identifies caller cancellation separately from lifecycle failure
+  ---
+  duration_ms: 0.4765
+  type: 'test'
+  ...
+# Subtest: bridge kills and rejects requests that exceed the bounded timeout
+ok 169 - bridge kills and rejects requests that exceed the bounded timeout
+  ---
+  duration_ms: 6.230208
+  type: 'test'
+  ...
+# Subtest: bridge rejects timeout settings above its hard maximum
+ok 170 - bridge rejects timeout settings above its hard maximum
+  ---
+  duration_ms: 0.154958
+  type: 'test'
+  ...
+# Subtest: bridge maps Python ModuleNotFoundError to PYTHON_API_MODULE_UNAVAILABLE
+ok 171 - bridge maps Python ModuleNotFoundError to PYTHON_API_MODULE_UNAVAILABLE
+  ---
+  duration_ms: 1.038792
+  type: 'test'
+  ...
+# Subtest: bridge maps Python FileNotFoundError to PYTHON_API_CONFIG_NOT_FOUND
+ok 172 - bridge maps Python FileNotFoundError to PYTHON_API_CONFIG_NOT_FOUND
+  ---
+  duration_ms: 0.328875
+  type: 'test'
+  ...
+# Subtest: bridge maps Python PermissionError to PYTHON_API_PERMISSION_DENIED
+ok 173 - bridge maps Python PermissionError to PYTHON_API_PERMISSION_DENIED
+  ---
+  duration_ms: 0.562417
+  type: 'test'
+  ...
+# Subtest: bridge maps Python ValueError to PYTHON_API_INVALID_REQUEST
+ok 174 - bridge maps Python ValueError to PYTHON_API_INVALID_REQUEST
+  ---
+  duration_ms: 2.69825
+  type: 'test'
+  ...
+# Subtest: bridge maps Python RuntimeError to PYTHON_API_OPERATION_FAILED
+ok 175 - bridge maps Python RuntimeError to PYTHON_API_OPERATION_FAILED
+  ---
+  duration_ms: 0.439084
+  type: 'test'
+  ...
+# Subtest: bridge maps Python RuntimeError_ to PYTHON_API_OPERATION_FAILED
+ok 176 - bridge maps Python RuntimeError_ to PYTHON_API_OPERATION_FAILED
+  ---
+  duration_ms: 0.407333
+  type: 'test'
+  ...
+# Subtest: bridge keeps the generic lifecycle code for unparseable or non-1 exits
+ok 177 - bridge keeps the generic lifecycle code for unparseable or non-1 exits
+  ---
+  duration_ms: 1.206375
+  type: 'test'
+  ...
+# Subtest: bridge reports signal termination distinctly
+ok 178 - bridge reports signal termination distinctly
+  ---
+  duration_ms: 0.2765
+  type: 'test'
+  ...
+# Subtest: parsePythonError takes the last exception line and strips module prefixes
+ok 179 - parsePythonError takes the last exception line and strips module prefixes
+  ---
+  duration_ms: 0.276584
+  type: 'test'
+  ...
+# Subtest: timeout sends SIGTERM then escalates to SIGKILL after the grace period
+ok 180 - timeout sends SIGTERM then escalates to SIGKILL after the grace period
+  ---
+  duration_ms: 31.558584
+  type: 'test'
+  ...
+# Subtest: no SIGKILL escalation once the child closes after SIGTERM
+ok 181 - no SIGKILL escalation once the child closes after SIGTERM
+  ---
+  duration_ms: 55.269667
+  type: 'test'
+  ...
+# Subtest: per-request timeout may shorten but never exceed the transport bound
+ok 182 - per-request timeout may shorten but never exceed the transport bound
+  ---
+  duration_ms: 8.374459
+  type: 'test'
+  ...
+# Subtest: bridge bounds captured output and stops the child
+ok 183 - bridge bounds captured output and stops the child
+  ---
+  duration_ms: 0.866667
+  type: 'test'
+  ...
+# Subtest: bridge reports async spawn errors with the executable name
+ok 184 - bridge reports async spawn errors with the executable name
+  ---
+  duration_ms: 2.407916
+  type: 'test'
+  ...
+# Subtest: bridge rejects missing operation and invalid transport options
+ok 185 - bridge rejects missing operation and invalid transport options
+  ---
+  duration_ms: 0.33375
+  type: 'test'
+  ...
+# Subtest: bridge passes instance options as one JSON argument before the service names
+ok 186 - bridge passes instance options as one JSON argument before the service names
+  ---
+  duration_ms: 6.018459
+  type: 'test'
+  ...
+# Subtest: candidates: GAMECOMPOSER_PYTHON, then repo .venv, then python3 and python
+ok 187 - candidates: GAMECOMPOSER_PYTHON, then repo .venv, then python3 and python
+  ---
+  duration_ms: 6.804416
+  type: 'test'
+  ...
+# Subtest: the repository .venv wins over system python3 when it has every module
+ok 188 - the repository .venv wins over system python3 when it has every module
+  ---
+  duration_ms: 0.498666
+  type: 'test'
+  ...
+# Subtest: a missing .venv is skipped without probing it
+ok 189 - a missing .venv is skipped without probing it
+  ---
+  duration_ms: 2.011417
+  type: 'test'
+  ...
+# Subtest: GAMECOMPOSER_PYTHON is used first when it is complete
+ok 190 - GAMECOMPOSER_PYTHON is used first when it is complete
+  ---
+  duration_ms: 0.171083
+  type: 'test'
+  ...
+# Subtest: missing deps produce one message with the exact install command (uv available)
+ok 191 - missing deps produce one message with the exact install command (uv available)
+  ---
+  duration_ms: 0.7775
+  type: 'test'
+  ...
+# Subtest: without uv the install command uses venv + pip
+ok 192 - without uv the install command uses venv + pip
+  ---
+  duration_ms: 0.086167
+  type: 'test'
+  ...
+# Subtest: module names map to package names in the message
+ok 193 - module names map to package names in the message
+  ---
+  duration_ms: 0.430042
+  type: 'test'
+  ...
+# Subtest: no interpreter at all is reported as no-python with the install command
+ok 194 - no interpreter at all is reported as no-python with the install command
+  ---
+  duration_ms: 0.221625
+  type: 'test'
+  ...
+# Subtest: real discovery finds an interpreter that can import the package from this repository
+ok 195 - real discovery finds an interpreter that can import the package from this repository # SKIP no usable Python on this machine. Python at python3 is missing jsonschema. Run this once, then press Check again: cd "/Users/mac/orca/workspaces/game-composer/gc-controller-hy4" && uv venv && uv pip install -e .
+  ---
+  duration_ms: 364.148167
+  type: 'test'
+  ...
+# Subtest: requires repositoryRoot; rejects empty operation
+ok 196 - requires repositoryRoot; rejects empty operation
+  ---
+  duration_ms: 2.89725
+  type: 'test'
+  ...
+# Subtest: invokes request_json(operation, payload-json) in repo with PYTHONPATH; parses envelope
+ok 197 - invokes request_json(operation, payload-json) in repo with PYTHONPATH; parses envelope
+  ---
+  duration_ms: 3.729292
+  type: 'test'
+  ...
+# Subtest: non-zero exit rejects with stderr; invalid JSON rejects
+ok 198 - non-zero exit rejects with stderr; invalid JSON rejects
+  ---
+  duration_ms: 3.569708
+  type: 'test'
+  ...
+# Subtest: parseKiriVersion reads the Kiri server component, tolerates junk
+ok 199 - parseKiriVersion reads the Kiri server component, tolerates junk
+  ---
+  duration_ms: 3.353542
+  type: 'test'
+  ...
+# Subtest: candidate order mirrors gamecomposer/runtime.py _kiri()
+ok 200 - candidate order mirrors gamecomposer/runtime.py _kiri()
+  ---
+  duration_ms: 0.406291
+  type: 'test'
+  ...
+# Subtest: locateKiri: found on ~/.kiri/bin with version and default socket
+ok 201 - locateKiri: found on ~/.kiri/bin with version and default socket
+  ---
+  duration_ms: 0.808917
+  type: 'test'
+  ...
+# Subtest: locateKiri: DOCKER_HOST socket, override path, missing and silent daemon
+ok 202 - locateKiri: DOCKER_HOST socket, override path, missing and silent daemon
+  ---
+  duration_ms: 0.939375
+  type: 'test'
+  ...
+# Subtest: pythonFacts parses the probe and reports failures
+ok 203 - pythonFacts parses the probe and reports failures
+  ---
+  duration_ms: 1.286209
+  type: 'test'
+  ...
+# Subtest: rows come from manifest services, in order, with resources and ports
+ok 204 - rows come from manifest services, in order, with resources and ports
+  ---
+  duration_ms: 3.4525
+  type: 'test'
+  ...
+# Subtest: a project with no containers shows one placeholder instance, not created
+ok 205 - a project with no containers shows one placeholder instance, not created
+  ---
+  duration_ms: 0.697875
+  type: 'test'
+  ...
+# Subtest: the Kiri listing makes one group per instance, across projects, with its own URL
+ok 206 - the Kiri listing makes one group per instance, across projects, with its own URL
+  ---
+  duration_ms: 0.935375
+  type: 'test'
+  ...
+# Subtest: records for projects not open here are kept as read-only others
+ok 207 - records for projects not open here are kept as read-only others
+  ---
+  duration_ms: 0.49375
+  type: 'test'
+  ...
+# Subtest: a listing matches a project by manifest label even when the id differs (symlinked path)
+ok 208 - a listing matches a project by manifest label even when the id differs (symlinked path)
+  ---
+  duration_ms: 1.12575
+  type: 'test'
+  ...
+# Subtest: a refresh keeps logs, pending and last action per row and does not leak to other instances
+ok 209 - a refresh keeps logs, pending and last action per row and does not leak to other instances
+  ---
+  duration_ms: 36.151875
+  type: 'test'
+  ...
+# Subtest: an instance removed in Kiri disappears from the list; the others stay
+ok 210 - an instance removed in Kiri disappears from the list; the others stay
+  ---
+  duration_ms: 0.310667
+  type: 'test'
+  ...
+# Subtest: while up is in flight a row that is not running yet stays starting
+ok 211 - while up is in flight a row that is not running yet stays starting
+  ---
+  duration_ms: 1.493958
+  type: 'test'
+  ...
+# Subtest: a failed up/stop/down is an error; a failed status is unknown, never running
+ok 212 - a failed up/stop/down is an error; a failed status is unknown, never running
+  ---
+  duration_ms: 1.276792
+  type: 'test'
+  ...
+# Subtest: stop and down mark stopped and clear the URL; down notes data is kept
+ok 213 - stop and down mark stopped and clear the URL; down notes data is kept
+  ---
+  duration_ms: 1.189
+  type: 'test'
+  ...
+# Subtest: logs are split per sandbox, capped, and quiet refreshes do not touch last action
+ok 214 - logs are split per sandbox, capped, and quiet refreshes do not touch last action
+  ---
+  duration_ms: 0.73525
+  type: 'test'
+  ...
+# Subtest: health applies only to running rows; unknown events and keys are ignored; state is not mutated
+ok 215 - health applies only to running rows; unknown events and keys are ignored; state is not mutated
+  ---
+  duration_ms: 0.309333
+  type: 'test'
+  ...
+# Subtest: isBusy and groupFor are scoped to the given rows
+ok 216 - isBusy and groupFor are scoped to the given rows
+  ---
+  duration_ms: 0.246666
+  type: 'test'
+  ...
+# Subtest: instance ids sort numerically, then by name
+ok 217 - instance ids sort numerically, then by name
+  ---
+  duration_ms: 0.433125
+  type: 'test'
+  ...
+# Subtest: runtime states map onto the five statuses
+ok 218 - runtime states map onto the five statuses
+  ---
+  duration_ms: 0.248125
+  type: 'test'
+  ...
+# Subtest: status output parsing keeps the URL only when it is an http(s) URL
+ok 219 - status output parsing keeps the URL only when it is an http(s) URL
+  ---
+  duration_ms: 0.413625
+  type: 'test'
+  ...
+# Subtest: first boot captures once in a hidden muted sandboxed window and saves a PNG
+ok 220 - first boot captures once in a hidden muted sandboxed window and saves a PNG
+  ---
+  duration_ms: 20.673834
+  type: 'test'
+  ...
+# Subtest: non-loopback URLs are refused and open no window
+ok 221 - non-loopback URLs are refused and open no window
+  ---
+  duration_ms: 1.344833
+  type: 'test'
+  ...
+# Subtest: concurrent first-boot requests share one capture; failures fall back to null
+ok 222 - concurrent first-boot requests share one capture; failures fall back to null
+  ---
+  duration_ms: 7.308125
+  type: 'test'
+  ...
+# Subtest: IPC, preload and renderer are wired; pixel cover stays the fallback
+ok 223 - IPC, preload and renderer are wired; pixel cover stays the fallback
+  ---
+  duration_ms: 1.978666
+  type: 'test'
+  ...
+# Subtest: blank frames are retried, then nothing is saved; attempts are capped per session
+ok 224 - blank frames are retried, then nothing is saved; attempts are capped per session
+  ---
+  duration_ms: 27.046416
+  type: 'test'
+  ...
+# Subtest: every property path in specs/game-compose.schema.json has a field
+ok 225 - every property path in specs/game-compose.schema.json has a field
+  ---
+  duration_ms: 3.296625
+  type: 'test'
+  ...
+# Subtest: walks $defs.service and $defs.source oneOf branches; enums, required, defaults
+ok 226 - walks $defs.service and $defs.source oneOf branches; enums, required, defaults
+  ---
+  duration_ms: 0.415833
+  type: 'test'
+  ...
+# Subtest: sha256 on local path sources appears as a field (not only URL sources)
+ok 227 - sha256 on local path sources appears as a field (not only URL sources)
+  ---
+  duration_ms: 0.162542
+  type: 'test'
+  ...
+# Subtest: immutable getAt/setAt round-trip and input parsing
+ok 228 - immutable getAt/setAt round-trip and input parsing
+  ---
+  duration_ms: 0.149875
+  type: 'test'
+  ...
+# Subtest: render escapes values, marks required, groups advanced, localizes labels
+ok 229 - render escapes values, marks required, groups advanced, localizes labels
+  ---
+  duration_ms: 2.153666
+  type: 'test'
+  ...
+# Subtest: defaults: versioned, full shape, item-175 showInMenuBar key
+ok 230 - defaults: versioned, full shape, item-175 showInMenuBar key
+  ---
+  duration_ms: 1.733459
+  type: 'test'
+  ...
+# Subtest: load returns defaults when missing or corrupt; never throws
+ok 231 - load returns defaults when missing or corrupt; never throws
+  ---
+  duration_ms: 9.655
+  type: 'test'
+  ...
+# Subtest: save persists one versioned JSON; atomic temp rename; loads back
+ok 232 - save persists one versioned JSON; atomic temp rename; loads back
+  ---
+  duration_ms: 5.070291
+  type: 'test'
+  ...
+# Subtest: save rejects invalid input; validation coerces + clamps
+ok 233 - save rejects invalid input; validation coerces + clamps
+  ---
+  duration_ms: 0.689125
+  type: 'test'
+  ...
+# Subtest: migration v0 -> v1; item-175 menuBar.showInMenuBar lifted; unknown keys dropped
+ok 234 - migration v0 -> v1; item-175 menuBar.showInMenuBar lifted; unknown keys dropped
+  ---
+  duration_ms: 6.172708
+  type: 'test'
+  ...
+# Subtest: reset per group; menuBar + showInMenuBar reset; unknown group rejected
+ok 235 - reset per group; menuBar + showInMenuBar reset; unknown group rejected
+  ---
+  duration_ms: 2.354209
+  type: 'test'
+  ...
+# Subtest: prototype pollution keys are ignored
+ok 236 - prototype pollution keys are ignored
+  ---
+  duration_ms: 0.125667
+  type: 'test'
+  ...
+# Subtest: the routed shell keeps every destination id and adds the subroutes
+ok 237 - the routed shell keeps every destination id and adds the subroutes
+  ---
+  duration_ms: 2.273167
+  type: 'test'
+  ...
+# Subtest: creation flow is exactly Select / Configure / Review & Launch
+ok 238 - creation flow is exactly Select / Configure / Review & Launch
+  ---
+  duration_ms: 0.807958
+  type: 'test'
+  ...
+# Subtest: voxel input is real Kiri state only: five states, no metrics, error maps to failed
+ok 239 - voxel input is real Kiri state only: five states, no metrics, error maps to failed
+  ---
+  duration_ms: 0.249375
+  type: 'test'
+  ...
+# Subtest: operational detail labels declared resources and refuses invented uptime
+ok 240 - operational detail labels declared resources and refuses invented uptime
+  ---
+  duration_ms: 0.104042
+  type: 'test'
+  ...
+# Subtest: shell exposes one navigation entry point and never simulates an assistant
+ok 241 - shell exposes one navigation entry point and never simulates an assistant
+  ---
+  duration_ms: 0.674167
+  type: 'test'
+  ...
+# Subtest: CSP stays strict and every script/style/font/3D asset is local
+ok 242 - CSP stays strict and every script/style/font/3D asset is local
+  ---
+  duration_ms: 2.168041
+  type: 'test'
+  ...
+# Subtest: motion tokens are applied from the testable module and reduced motion is honoured
+ok 243 - motion tokens are applied from the testable module and reduced motion is honoured
+  ---
+  duration_ms: 0.64
+  type: 'test'
+  ...
+# Subtest: new copy is translated in both locales
+ok 244 - new copy is translated in both locales
+  ---
+  duration_ms: 1.782333
+  type: 'test'
+  ...
+# Subtest: library tabs carry a primary Add action and Create can pick a saved console + game + controller
+ok 245 - library tabs carry a primary Add action and Create can pick a saved console + game + controller
+  ---
+  duration_ms: 1.111416
+  type: 'test'
+  ...
+# Subtest: settings navigation clicks are scoped to the rail so preference controls keep their paint epoch
+ok 246 - settings navigation clicks are scoped to the rail so preference controls keep their paint epoch
+  ---
+  duration_ms: 0.825833
+  type: 'test'
+  ...
+# Subtest: allowlist is exactly the two sponsor URLs
+ok 247 - allowlist is exactly the two sponsor URLs
+  ---
+  duration_ms: 1.748208
+  type: 'test'
+  ...
+# Subtest: window-open handler opens sponsor URLs externally and always denies
+ok 248 - window-open handler opens sponsor URLs externally and always denies
+  ---
+  duration_ms: 0.362125
+  type: 'test'
+  ...
+# Subtest: a failing openExternal never throws out of the handler
+ok 249 - a failing openExternal never throws out of the handler
+  ---
+  duration_ms: 60.712458
+  type: 'test'
+  ...
+# Subtest: app wires the handler and still blocks in-window navigation
+ok 250 - app wires the handler and still blocks in-window navigation
+  ---
+  duration_ms: 0.208916
+  type: 'test'
+  ...
+# Subtest: rail has both anchors above Settings, safe rel, localized labels, nothing removed
+ok 251 - rail has both anchors above Settings, safe rel, localized labels, nothing removed
+  ---
+  duration_ms: 0.271917
+  type: 'test'
+  ...
+# Subtest: repository links: exactly repo, issues and releases join the allowlist; look-alikes stay denied
+ok 252 - repository links: exactly repo, issues and releases join the allowlist; look-alikes stay denied
+  ---
+  duration_ms: 0.253125
+  type: 'test'
+  ...
+# Subtest: Help menu opens the repository links through the same allowlist, never an in-app window
+ok 253 - Help menu opens the repository links through the same allowlist, never an in-app window
+  ---
+  duration_ms: 0.186916
+  type: 'test'
+  ...
+# Subtest: tour has five steps pointing at real destinations and a padded counter
+ok 254 - tour has five steps pointing at real destinations and a padded counter
+  ---
+  duration_ms: 3.477208
+  type: 'test'
+  ...
+# Subtest: tour: next walks every step, last Next finishes and persists "done"
+ok 255 - tour: next walks every step, last Next finishes and persists "done"
+  ---
+  duration_ms: 0.398833
+  type: 'test'
+  ...
+# Subtest: tour: skip closes and persists, back never goes below 0, restart reopens and clears
+ok 256 - tour: skip closes and persists, back never goes below 0, restart reopens and clears
+  ---
+  duration_ms: 0.117625
+  type: 'test'
+  ...
+# Subtest: tour survives storage that throws (private window, blocked site data)
+ok 257 - tour survives storage that throws (private window, blocked site data)
+  ---
+  duration_ms: 0.56075
+  type: 'test'
+  ...
+# Subtest: tour copy exists in English and Spanish for every step
+ok 258 - tour copy exists in English and Spanish for every step
+  ---
+  duration_ms: 0.206834
+  type: 'test'
+  ...
+# Subtest: runtime chip follows the Python check result only
+ok 259 - runtime chip follows the Python check result only
+  ---
+  duration_ms: 0.17575
+  type: 'test'
+  ...
+# Subtest: registry chip shows the Python registry state: online, offline (cached), unavailable
+ok 260 - registry chip shows the Python registry state: online, offline (cached), unavailable
+  ---
+  duration_ms: 0.113584
+  type: 'test'
+  ...
+# Subtest: projects chip counts open projects; nothing is hardcoded
+ok 261 - projects chip counts open projects; nothing is hardcoded
+  ---
+  duration_ms: 0.420625
+  type: 'test'
+  ...
+# Subtest: chips and Kiri HUD localize through t
+ok 262 - chips and Kiri HUD localize through t
+  ---
+  duration_ms: 1.016375
+  type: 'test'
+  ...
+# Subtest: Kiri HUD: unknown before a listing, ready after one, unavailable after a failure
+ok 263 - Kiri HUD: unknown before a listing, ready after one, unavailable after a failure
+  ---
+  duration_ms: 0.365042
+  type: 'test'
+  ...
+# Subtest: relative time is computed from real timestamps
+ok 264 - relative time is computed from real timestamps
+  ---
+  duration_ms: 32.51475
+  type: 'test'
+  ...
+# Subtest: Studio home renders chips, Kiri HUD and a recent row from renderer state
+ok 265 - Studio home renders chips, Kiri HUD and a recent row from renderer state
+  ---
+  duration_ms: 64.429292
+  type: 'test'
+  ...
+# Subtest: Kiri HUD reports a failed listing as unavailable, not as ready
+ok 266 - Kiri HUD reports a failed listing as unavailable, not as ready
+  ---
+  duration_ms: 22.785542
+  type: 'test'
+  ...
+# Subtest: pixel sprites are rectangular, local and use the brand palette
+ok 267 - pixel sprites are rectangular, local and use the brand palette
+  ---
+  duration_ms: 1.639958
+  type: 'test'
+  ...
+# Subtest: covers are deterministic per id and never fetch anything
+ok 268 - covers are deterministic per id and never fetch anything
+  ---
+  duration_ms: 1.760458
+  type: 'test'
+  ...
+# Subtest: island voxels are deterministic and include computer screen, cat, ladders and clouds
+ok 269 - island voxels are deterministic and include computer screen, cat, ladders and clouds
+  ---
+  duration_ms: 4.640292
+  type: 'test'
+  ...
+# Subtest: island falls back to a still without Three.js and never throws
+ok 270 - island falls back to a still without Three.js and never throws
+  ---
+  duration_ms: 0.37075
+  type: 'test'
+  ...
+# Subtest: the cat in every view is the owner logo (kitty_logo.png crops), never a redrawn mascot
+ok 271 - the cat in every view is the owner logo (kitty_logo.png crops), never a redrawn mascot
+  ---
+  duration_ms: 4.918208
+  type: 'test'
+  ...
+# Subtest: renderer view switches go through the shell so the routed panel is hidden
+ok 272 - renderer view switches go through the shell so the routed panel is hidden
+  ---
+  duration_ms: 2.681
+  type: 'test'
+  ...
+# Subtest: the real catalogue lists all 10 templates with name, description and an existing manifest
+ok 273 - the real catalogue lists all 10 templates with name, description and an existing manifest
+  ---
+  duration_ms: 5.919083
+  type: 'test'
+  ...
+# Subtest: parser ignores header, separator and malformed rows and strips backticks
+ok 274 - parser ignores header, separator and malformed rows and strips backticks
+  ---
+  duration_ms: 1.833666
+  type: 'test'
+  ...
+# Subtest: titles are readable
+ok 275 - titles are readable
+  ---
+  duration_ms: 0.098625
+  type: 'test'
+  ...
+# Subtest: only listed template ids resolve; paths and unknown ids are refused
+ok 276 - only listed template ids resolve; paths and unknown ids are refused
+  ---
+  duration_ms: 7.398542
+  type: 'test'
+  ...
+# Subtest: rows whose manifest is missing are dropped and an unreadable catalogue says where it looked
+ok 277 - rows whose manifest is missing are dropped and an unreadable catalogue says where it looked
+  ---
+  duration_ms: 0.5185
+  type: 'test'
+  ...
+# Subtest: menu template snapshot for two running, one stopped and one failed sandbox
+ok 278 - menu template snapshot for two running, one stopped and one failed sandbox
+  ---
+  duration_ms: 26.319083
+  type: 'test'
+  ...
+# Subtest: instance numbers distinguish duplicate sandboxes
+ok 279 - instance numbers distinguish duplicate sandboxes
+  ---
+  duration_ms: 11.730583
+  type: 'test'
+  ...
+# Subtest: menu items call the action for exactly that sandbox
+ok 280 - menu items call the action for exactly that sandbox
+  ---
+  duration_ms: 1.244916
+  type: 'test'
+  ...
+# Subtest: unreachable engine: warning badge and n/a, no fake sandboxes
+ok 281 - unreachable engine: warning badge and n/a, no fake sandboxes
+  ---
+  duration_ms: 1.447834
+  type: 'test'
+  ...
+# Subtest: badge shows running count, warns on errors, stays empty when idle
+ok 282 - badge shows running count, warns on errors, stays empty when idle
+  ---
+  duration_ms: 4.649667
+  type: 'test'
+  ...
+# Subtest: host memory on macOS is labelled as including file cache
+ok 283 - host memory on macOS is labelled as including file cache
+  ---
+  duration_ms: 1.156542
+  type: 'test'
+  ...
+# Subtest: formatters say n/a for missing values
+ok 284 - formatters say n/a for missing values
+  ---
+  duration_ms: 0.104334
+  type: 'test'
+  ...
+# Subtest: controller sets template icon, badge and tooltip from a real refresh
+ok 285 - controller sets template icon, badge and tooltip from a real refresh
+  ---
+  duration_ms: 6.601625
+  type: 'test'
+  ...
+# Subtest: refresh timer runs while active, speeds up while the menu is open, and is cleared on stop
+ok 286 - refresh timer runs while active, speeds up while the menu is open, and is cleared on stop
+  ---
+  duration_ms: 13.265125
+  type: 'test'
+  ...
+# Subtest: a refresh that finishes after stop does not touch the destroyed tray
+ok 287 - a refresh that finishes after stop does not touch the destroyed tray
+  ---
+  duration_ms: 1.527291
+  type: 'test'
+  ...
+# Subtest: concurrent refreshes share one Kiri round trip
+ok 288 - concurrent refreshes share one Kiri round trip
+  ---
+  duration_ms: 0.454041
+  type: 'test'
+  ...
+# Subtest: Stop from the menu calls the stop action for that sandbox only, then refreshes
+ok 289 - Stop from the menu calls the stop action for that sandbox only, then refreshes
+  ---
+  duration_ms: 1.21575
+  type: 'test'
+  ...
+# Subtest: a failing menu action is surfaced in Recent errors instead of thrown
+ok 290 - a failing menu action is surfaced in Recent errors instead of thrown
+  ---
+  duration_ms: 1.7545
+  type: 'test'
+  ...
+# Subtest: linux attaches the menu to the tray instead of popping it up
+ok 291 - linux attaches the menu to the tray instead of popping it up
+  ---
+  duration_ms: 0.50275
+  type: 'test'
+  ...
+# Subtest: setEnabled toggles the tray on and off
+ok 292 - setEnabled toggles the tray on and off
+  ---
+  duration_ms: 0.871416
+  type: 'test'
+  ...
+# Subtest: tray icons are monochrome macOS template images at 1x and 2x
+ok 293 - tray icons are monochrome macOS template images at 1x and 2x
+  ---
+  duration_ms: 4.509542
+  type: 'test'
+  ...
+# Subtest: settings persist "Show in menu bar" and reject bad values
+ok 294 - settings persist "Show in menu bar" and reject bad values
+  ---
+  duration_ms: 3.405959
+  type: 'test'
+  ...
+# Subtest: the tray toggle keeps the Settings groups that share settings.json
+ok 295 - the tray toggle keeps the Settings groups that share settings.json
+  ---
+  duration_ms: 4.004083
+  type: 'test'
+  ...
+# Subtest: every button has a type and an accessible name
+ok 296 - every button has a type and an accessible name
+  ---
+  duration_ms: 2.118917
+  type: 'test'
+  ...
+# Subtest: markup has landmarks, skip link, live regions and alerts
+ok 297 - markup has landmarks, skip link, live regions and alerts
+  ---
+  duration_ms: 0.443667
+  type: 'test'
+  ...
+# Subtest: every id the renderer looks up exists exactly once in the markup
+ok 298 - every id the renderer looks up exists exactly once in the markup
+  ---
+  duration_ms: 1.180958
+  type: 'test'
+  ...
+# Subtest: brand mark is wired into the header and the favicon
+ok 299 - brand mark is wired into the header and the favicon
+  ---
+  duration_ms: 0.3615
+  type: 'test'
+  ...
+# Subtest: markup has no inline scripts or handlers and keeps the CSP; renderer never writes HTML
+ok 300 - markup has no inline scripts or handlers and keeps the CSP; renderer never writes HTML
+  ---
+  duration_ms: 0.735334
+  type: 'test'
+  ...
+# Subtest: styles: visible focus, responsive card layout at narrow widths, reduced motion
+ok 301 - styles: visible focus, responsive card layout at narrow widths, reduced motion
+  ---
+  duration_ms: 0.515333
+  type: 'test'
+  ...
+# Subtest: formatTime and cleanMessage
+ok 302 - formatTime and cleanMessage
+  ---
+  duration_ms: 1.345667
+  type: 'test'
+  ...
+# Subtest: describeError turns the Kiri-missing runtime error into a title and next step
+ok 303 - describeError turns the Kiri-missing runtime error into a title and next step
+  ---
+  duration_ms: 0.443666
+  type: 'test'
+  ...
+# Subtest: describeError hints: missing container, missing deps, unknown code fallback
+ok 304 - describeError hints: missing container, missing deps, unknown code fallback
+  ---
+  duration_ms: 3.337541
+  type: 'test'
+  ...
+# Subtest: template list renders every template with title and description, and opens the chosen one
+ok 305 - template list renders every template with title and description, and opens the chosen one
+  ---
+  duration_ms: 55.1105
+  type: 'test'
+  ...
+# Subtest: sandbox list renders one row per service with real status, resources and summary counts
+ok 306 - sandbox list renders one row per service with real status, resources and summary counts
+  ---
+  duration_ms: 17.444375
+  type: 'test'
+  ...
+# Subtest: several projects stay open together, grouped by project, each instance with its own URL
+ok 307 - several projects stay open together, grouped by project, each instance with its own URL
+  ---
+  duration_ms: 70.49675
+  type: 'test'
+  ...
+# Subtest: New instance asks for a fresh instance of that project only
+ok 308 - New instance asks for a fresh instance of that project only
+  ---
+  duration_ms: 30.386334
+  type: 'test'
+  ...
+# Subtest: row and instance actions carry their project and instance, so Down on \#2 never touches \#1
+ok 309 - row and instance actions carry their project and instance, so Down on \#2 never touches \#1
+  ---
+  duration_ms: 66.04175
+  type: 'test'
+  ...
+# Subtest: toolbar Up all sends one request per instance of every open project
+ok 310 - toolbar Up all sends one request per instance of every open project
+  ---
+  duration_ms: 51.1545
+  type: 'test'
+  ...
+# Subtest: after a restart the app reopens every project that still has sandboxes in Kiri
+ok 311 - after a restart the app reopens every project that still has sandboxes in Kiri
+  ---
+  duration_ms: 24.755167
+  type: 'test'
+  ...
+# Subtest: Close hides a project here without stopping its sandboxes
+ok 312 - Close hides a project here without stopping its sandboxes
+  ---
+  duration_ms: 28.631625
+  type: 'test'
+  ...
+# Subtest: a failed row Up shows the Kiri error, marks only that row as error, and Up stays usable
+ok 313 - a failed row Up shows the Kiri error, marks only that row as error, and Up stays usable
+  ---
+  duration_ms: 28.847208
+  type: 'test'
+  ...
+# Subtest: running status with a URL shows the link and probes health
+ok 314 - running status with a URL shows the link and probes health
+  ---
+  duration_ms: 14.243333
+  type: 'test'
+  ...
+# Subtest: missing Python deps show one banner with the exact command and block opening projects
+ok 315 - missing Python deps show one banner with the exact command and block opening projects
+  ---
+  duration_ms: 6.074167
+  type: 'test'
+  ...
+# Subtest: without the desktop bridge the window says so and disables opening
+ok 316 - without the desktop bridge the window says so and disables opening
+  ---
+  duration_ms: 5.200958
+  type: 'test'
+  ...
+# Subtest: sandboxes view without a project shows the empty state
+ok 317 - sandboxes view without a project shows the empty state
+  ---
+  duration_ms: 22.586542
+  type: 'test'
+  ...
+# Subtest: a pending row action turns into Cancel, which cancels that exact request
+ok 318 - a pending row action turns into Cancel, which cancels that exact request
+  ---
+  duration_ms: 64.681209
+  type: 'test'
+  ...
+# Subtest: Retry re-runs the failed action for the same sandbox and instance
+ok 319 - Retry re-runs the failed action for the same sandbox and instance
+  ---
+  duration_ms: 62.217125
+  type: 'test'
+  ...
+# Subtest: renders games with escaped titles, favorite toggle, edit
+ok 320 - renders games with escaped titles, favorite toggle, edit
+  ---
+  duration_ms: 2.40075
+  type: 'test'
+  ...
+# Subtest: empty kind shows localized empty state
+ok 321 - empty kind shows localized empty state
+  ---
+  duration_ms: 0.2365
+  type: 'test'
+  ...
+# Subtest: consoles/controllers render name + platform; no game-only controls
+ok 322 - consoles/controllers render name + platform; no game-only controls
+  ---
+  duration_ms: 0.087125
+  type: 'test'
+  ...
+# Subtest: add-local-game form accepts ANY file, requires title + console, optional cover
+ok 323 - add-local-game form accepts ANY file, requires title + console, optional cover
+  ---
+  duration_ms: 0.168167
+  type: 'test'
+  ...
+# Subtest: every empty tab offers its own primary Add action
+ok 324 - every empty tab offers its own primary Add action
+  ---
+  duration_ms: 0.64325
+  type: 'test'
+  ...
+# Subtest: saved configurations can be edited and removed; registry items only removed
+ok 325 - saved configurations can be edited and removed; registry items only removed
+  ---
+  duration_ms: 0.614083
+  type: 'test'
+  ...
+# Subtest: controller summary lists platforms, pads and remaps
+ok 326 - controller summary lists platforms, pads and remaps
+  ---
+  duration_ms: 0.879792
+  type: 'test'
+  ...
+# Subtest: console form starts from the registry manifest, saved settings win; payload drops blanks
+ok 327 - console form starts from the registry manifest, saved settings win; payload drops blanks
+  ---
+  duration_ms: 2.508583
+  type: 'test'
+  ...
+# Subtest: console/controller/game validators mirror the Python rules
+ok 328 - console/controller/game validators mirror the Python rules
+  ---
+  duration_ms: 0.916834
+  type: 'test'
+  ...
+# Subtest: controller form rows use the controller buttons, saved mapping, and its own targets
+ok 329 - controller form rows use the controller buttons, saved mapping, and its own targets
+  ---
+  duration_ms: 0.941916
+  type: 'test'
+  ...
+# Subtest: Create lists saved items first, then registry entries, without duplicates
+ok 330 - Create lists saved items first, then registry entries, without duplicates
+  ---
+  duration_ms: 0.745458
+  type: 'test'
+  ...
+# Subtest: a game card names its saved console instead of the raw id
+ok 331 - a game card names its saved console instead of the raw id
+  ---
+  duration_ms: 0.817166
+  type: 'test'
+  ...
+# Subtest: an empty tab in a non-empty library does not claim the whole library is empty
+ok 332 - an empty tab in a non-empty library does not claim the whole library is empty
+  ---
+  duration_ms: 0.202125
+  type: 'test'
+  ...
+# Subtest: filter: kind chip, console, and case-insensitive query
+ok 333 - filter: kind chip, console, and case-insensitive query
+  ---
+  duration_ms: 2.6285
+  type: 'test'
+  ...
+# Subtest: cards show kind, name, publisher, version, license, verified badge; escape user strings
+ok 334 - cards show kind, name, publisher, version, license, verified badge; escape user strings
+  ---
+  duration_ms: 0.684625
+  type: 'test'
+  ...
+# Subtest: empty registry is localized; nothing rendered for unknown data
+ok 335 - empty registry is localized; nothing rendered for unknown data
+  ---
+  duration_ms: 0.595958
+  type: 'test'
+  ...
+# Subtest: detail page: description, version, license, source link, add + use actions
+ok 336 - detail page: description, version, license, source link, add + use actions
+  ---
+  duration_ms: 0.240667
+  type: 'test'
+  ...
+# Subtest: detail escapes malicious fields and a bad source URL
+ok 337 - detail escapes malicious fields and a bad source URL
+  ---
+  duration_ms: 0.251792
+  type: 'test'
+  ...
+# Subtest: kinds cover the four marketplace kinds
+ok 338 - kinds cover the four marketplace kinds
+  ---
+  duration_ms: 1.115584
+  type: 'test'
+  ...
+# Subtest: template detail offers Use but no Add to library
+ok 339 - template detail offers Use but no Add to library
+  ---
+  duration_ms: 0.158792
+  type: 'test'
+  ...
+# Subtest: detail without a source URL renders no dead "\#" link
+ok 340 - detail without a source URL renders no dead "\#" link
+  ---
+  duration_ms: 0.063917
+  type: 'test'
+  ...
+# Subtest: console filter options are readable: platforms first, then named consoles
+ok 341 - console filter options are readable: platforms first, then named consoles
+  ---
+  duration_ms: 14.297792
+  type: 'test'
+  ...
+# Subtest: platform filter spans consoles, games, templates and controller mappings
+ok 342 - platform filter spans consoles, games, templates and controller mappings
+  ---
+  duration_ms: 1.413458
+  type: 'test'
+  ...
+# Subtest: all nine groups rendered; gear targets; reset per group
+ok 343 - all nine groups rendered; gear targets; reset per group
+  ---
+  duration_ms: 3.729542
+  type: 'test'
+  ...
+# Subtest: appearance: theme light/dark/system, accent, density, reduced motion
+ok 344 - appearance: theme light/dark/system, accent, density, reduced motion
+  ---
+  duration_ms: 0.355125
+  type: 'test'
+  ...
+# Subtest: accent picker: four named choices, checked state follows the saved value, and CSS applies it
+ok 345 - accent picker: four named choices, checked state follows the saved value, and CSS applies it
+  ---
+  duration_ms: 2.221458
+  type: 'test'
+  ...
+# Subtest: language English + Spanish
+ok 346 - language English + Spanish
+  ---
+  duration_ms: 0.184042
+  type: 'test'
+  ...
+# Subtest: runtime: kiri path/socket + version, python + re-detect, defaults, port range
+ok 347 - runtime: kiri path/socket + version, python + re-detect, defaults, port range
+  ---
+  duration_ms: 4.903666
+  type: 'test'
+  ...
+# Subtest: registry: url, pinned version, cache + clear, offline
+ok 348 - registry: url, pinned version, cache + clear, offline
+  ---
+  duration_ms: 0.298125
+  type: 'test'
+  ...
+# Subtest: library data folder + open in finder
+ok 349 - library data folder + open in finder
+  ---
+  duration_ms: 0.525958
+  type: 'test'
+  ...
+# Subtest: sandboxes: restart policy, confirm down, keep data
+ok 350 - sandboxes: restart policy, confirm down, keep data
+  ---
+  duration_ms: 0.514041
+  type: 'test'
+  ...
+# Subtest: controllers & input: without the catalog yet it says detecting, never a raw id field
+ok 351 - controllers & input: without the catalog yet it says detecting, never a raw id field
+  ---
+  duration_ms: 0.73725
+  type: 'test'
+  ...
+# Subtest: menu bar exposes only the item-175 showInMenuBar key
+ok 352 - menu bar exposes only the item-175 showInMenuBar key
+  ---
+  duration_ms: 0.570958
+  type: 'test'
+  ...
+# Subtest: about shows product name + versions + licenses; single product-name constant
+ok 353 - about shows product name + versions + licenses; single product-name constant
+  ---
+  duration_ms: 0.518542
+  type: 'test'
+  ...
+# Subtest: escapes configured values; no hard-coded copy (localized)
+ok 354 - escapes configured values; no hard-coded copy (localized)
+  ---
+  duration_ms: 0.245875
+  type: 'test'
+  ...
+# Subtest: runtime: detected Kiri path, version, socket and Python fill the fields, marked auto-detected
+ok 355 - runtime: detected Kiri path, version, socket and Python fill the fields, marked auto-detected
+  ---
+  duration_ms: 0.380959
+  type: 'test'
+  ...
+# Subtest: runtime: an override is shown as the user setting with the detected value beside it
+ok 356 - runtime: an override is shown as the user setting with the detected value beside it
+  ---
+  duration_ms: 0.457875
+  type: 'test'
+  ...
+# Subtest: runtime: nothing detected says why; still detecting says so (never blank)
+ok 357 - runtime: nothing detected says why; still detecting says so (never blank)
+  ---
+  duration_ms: 0.326292
+  type: 'test'
+  ...
+# Subtest: runtime: two Re-detect buttons are v6 buttons with distinct accessible names next to their fields
+ok 358 - runtime: two Re-detect buttons are v6 buttons with distinct accessible names next to their fields
+  ---
+  duration_ms: 0.863125
+  type: 'test'
+  ...
+# Subtest: no browser-default controls in any section: buttons use .button, checkboxes are switches
+ok 359 - no browser-default controls in any section: buttons use .button, checkboxes are switches
+  ---
+  duration_ms: 4.48175
+  type: 'test'
+  ...
+# Subtest: registry: status, effective index URL, pinned commit and cache folder
+ok 360 - registry: status, effective index URL, pinned commit and cache folder
+  ---
+  duration_ms: 1.090667
+  type: 'test'
+  ...
+# Subtest: library: detected data folder fills the field; Open in Finder is labelled
+ok 361 - library: detected data folder fills the field; Open in Finder is labelled
+  ---
+  duration_ms: 0.142666
+  type: 'test'
+  ...
+# Subtest: appearance, language, sandboxes, menu bar show defaults marked as default
+ok 362 - appearance, language, sandboxes, menu bar show defaults marked as default
+  ---
+  duration_ms: 0.416666
+  type: 'test'
+  ...
+# Subtest: controllers & input: one row per platform with a clean name, the suggested pad and where it comes from
+ok 363 - controllers & input: one row per platform with a clean name, the suggested pad and where it comes from
+  ---
+  duration_ms: 0.863083
+  type: 'test'
+  ...
+# Subtest: controllers & input: a saved choice is marked, can be reset, and a stale one falls back to the suggestion
+ok 364 - controllers & input: a saved choice is marked, can be reset, and a stale one falls back to the suggestion
+  ---
+  duration_ms: 0.495834
+  type: 'test'
+  ...
+# Subtest: about: updates channel and real versions (app, build, Electron, Python, Kiri)
+ok 365 - about: updates channel and real versions (app, build, Electron, Python, Kiri)
+  ---
+  duration_ms: 0.273416
+  type: 'test'
+  ...
+# Subtest: about: repository, issues and releases links open in the browser through the allowlist
+ok 366 - about: repository, issues and releases links open in the browser through the allowlist
+  ---
+  duration_ms: 2.71175
+  type: 'test'
+  ...
+# Subtest: steps are Source -> Name+description -> Configure -> Manifest -> Review & Create
+ok 367 - steps are Source -> Name+description -> Configure -> Manifest -> Review & Create
+  ---
+  duration_ms: 3.125166
+  type: 'test'
+  ...
+# Subtest: reducer: NEXT/BACK/GOTO clamped; SET merges; VALIDATION; CANCEL/RESET clear
+ok 368 - reducer: NEXT/BACK/GOTO clamped; SET merges; VALIDATION; CANCEL/RESET clear
+  ---
+  duration_ms: 0.311
+  type: 'test'
+  ...
+# Subtest: render: persistent stepper, one primary action, back disabled on first step
+ok 369 - render: persistent stepper, one primary action, back disabled on first step
+  ---
+  duration_ms: 0.620417
+  type: 'test'
+  ...
+# Subtest: render escapes error paths/messages and step content
+ok 370 - render escapes error paths/messages and step content
+  ---
+  duration_ms: 0.11325
+  type: 'test'
+  ...
+# Subtest: phone buttons map to the canonical NES wire names used by emulator-host
+ok 371 - phone buttons map to the canonical NES wire names used by emulator-host
+  ---
+  duration_ms: 1.565667
+  type: 'test'
+  ...
+# Subtest: only down/up with a known button cross the bridge
+ok 372 - only down/up with a known button cross the bridge
+  ---
+  duration_ms: 0.207417
+  type: 'test'
+  ...
+# Subtest: QR invite is byte-mode level M and decodes back to the exact URL
+ok 373 - QR invite is byte-mode level M and decodes back to the exact URL
+  ---
+  duration_ms: 30.130042
+  type: 'test'
+  ...
+# Subtest: LAN guards reject public endpoints and addresses
+ok 374 - LAN guards reject public endpoints and addresses
+  ---
+  duration_ms: 1.505208
+  type: 'test'
+  ...
+# Subtest: WebSocket frames round-trip between masked clients and unmasked servers
+ok 375 - WebSocket frames round-trip between masked clients and unmasked servers
+  ---
+  duration_ms: 1.14375
+  type: 'test'
+  ...
+# Subtest: real LAN service: invite, controller page, QR, input forwarding and release on disconnect
+ok 376 - real LAN service: invite, controller page, QR, input forwarding and release on disconnect
+  ---
+  duration_ms: 352.832541
+  type: 'test'
+  ...
+# Subtest: normalizeSandboxState keeps only real state fields and counts statuses
+ok 377 - normalizeSandboxState keeps only real state fields and counts statuses
+  ---
+  duration_ms: 2.907458
+  type: 'test'
+  ...
+# Subtest: voxelLayout is deterministic and centres any count
+ok 378 - voxelLayout is deterministic and centres any count
+  ---
+  duration_ms: 0.316125
+  type: 'test'
+  ...
+# Subtest: voxelShape and stateVisual never encode metrics
+ok 379 - voxelShape and stateVisual never encode metrics
+  ---
+  duration_ms: 0.308875
+  type: 'test'
+  ...
+# Subtest: missing Three.js or canvas yields a safe static handle
+ok 380 - missing Three.js or canvas yields a safe static handle
+  ---
+  duration_ms: 0.671916
+  type: 'test'
+  ...
+# Subtest: real handle renders only when visible, stops on reduced motion, and disposes
+ok 381 - real handle renders only when visible, stops on reduced motion, and disposes
+  ---
+  duration_ms: 1.148208
+  type: 'test'
+  ...
+# Subtest: pads carry the darkened state colour so the core cube reads against pad and ground
+ok 382 - pads carry the darkened state colour so the core cube reads against pad and ground
+  ---
+  duration_ms: 0.319125
+  type: 'test'
+  ...
+# Subtest: the selection plate follows the theme ink, never the running lime
+ok 383 - the selection plate follows the theme ink, never the running lime
+  ---
+  duration_ms: 0.813875
+  type: 'test'
+  ...
+# Subtest: English and Spanish dictionaries have identical key sets and locale interpolation works
+ok 384 - English and Spanish dictionaries have identical key sets and locale interpolation works
+  ---
+  duration_ms: 3.650917
+  type: 'test'
+  ...
+# Subtest: schema form walks every schema property path and preserves immutable updates
+ok 385 - schema form walks every schema property path and preserves immutable updates
+  ---
+  duration_ms: 1.368083
+  type: 'test'
+  ...
+# Subtest: navigation has back stack and breadcrumbs
+ok 386 - navigation has back stack and breadcrumbs
+  ---
+  duration_ms: 0.127875
+  type: 'test'
+  ...
+# Subtest: wizard reducer moves through all steps without creating on cancel/reset
+ok 387 - wizard reducer moves through all steps without creating on cancel/reset
+  ---
+  duration_ms: 0.196959
+  type: 'test'
+  ...
+# Subtest: settings store loads defaults, saves, migrates v0, and resets groups
+ok 388 - settings store loads defaults, saves, migrates v0, and resets groups
+  ---
+  duration_ms: 8.475041
+  type: 'test'
+  ...
+# Subtest: settings renders all preference groups, keeps the menu-bar key, and escapes configured paths
+ok 389 - settings renders all preference groups, keeps the menu-bar key, and escapes configured paths
+  ---
+  duration_ms: 3.356625
+  type: 'test'
+  ...
+# Subtest: HTML helpers and registry renderer escape user-provided values
+ok 390 - HTML helpers and registry renderer escape user-provided values
+  ---
+  duration_ms: 4.768583
+  type: 'test'
+  ...
+# Subtest: primary action follows the real state
+ok 391 - primary action follows the real state
+  ---
+  duration_ms: 1.644792
+  type: 'test'
+  ...
+# Subtest: running rows never offer Start; stopped rows never offer Stop; no container means no Down or Logs
+ok 392 - running rows never offer Start; stopped rows never offer Stop; no container means no Down or Logs
+  ---
+  duration_ms: 1.596917
+  type: 'test'
+  ...
+# Subtest: instance actions: Start all only when something is not running; stop/down only when there is something to act on
+ok 393 - instance actions: Start all only when something is not running; stop/down only when there is something to act on
+  ---
+  duration_ms: 0.255042
+  type: 'test'
+  ...
+# Subtest: aggregate status: the worst state wins
+ok 394 - aggregate status: the worst state wins
+  ---
+  duration_ms: 0.170292
+  type: 'test'
+  ...
+# Subtest: destructive operations need confirmation and the copy names the target and consequence
+ok 395 - destructive operations need confirmation and the copy names the target and consequence
+  ---
+  duration_ms: 0.291083
+  type: 'test'
+  ...
+# Subtest: shortPath keeps the last two segments; filter matches status
+ok 396 - shortPath keeps the last two segments; filter matches status
+  ---
+  duration_ms: 0.371833
+  type: 'test'
+  ...
+# Subtest: every Worlds copy key exists in English and Spanish
+ok 397 - every Worlds copy key exists in English and Spanish
+  ---
+  duration_ms: 1.830667
+  type: 'test'
+  ...
+# Subtest: ::selection has its own readable colour, distinct from the lime fill
+ok 398 - ::selection has its own readable colour, distinct from the lime fill
+  ---
+  duration_ms: 0.408375
+  type: 'test'
+  ...
+# Subtest: a running service shows Open player as primary and no Start; a stopped one shows Start
+ok 399 - a running service shows Open player as primary and no Start; a stopped one shows Start
+  ---
+  duration_ms: 47.310833
+  type: 'test'
+  ...
+# Subtest: Stop asks first; Cancel sends nothing, Confirm sends exactly that request
+ok 400 - Stop asks first; Cancel sends nothing, Confirm sends exactly that request
+  ---
+  duration_ms: 89.234959
+  type: 'test'
+  ...
+# Subtest: Stop all and Remove all confirm with the service count before running
+ok 401 - Stop all and Remove all confirm with the service count before running
+  ---
+  duration_ms: 29.511458
+  type: 'test'
+  ...
+# Subtest: count chips filter the list and show which filter is on
+ok 402 - count chips filter the list and show which filter is on
+  ---
+  duration_ms: 14.330083
+  type: 'test'
+  ...
+# Subtest: while a call runs the row is busy, only Cancel (or a disabled label) is offered, then the Kiri result shows
+ok 403 - while a call runs the row is busy, only Cancel (or a disabled label) is offered, then the Kiri result shows
+  ---
+  duration_ms: 14.218792
+  type: 'test'
+  ...
+# Subtest: the Kiri line reports the real read time and Refresh re-reads the listing
+ok 404 - the Kiri line reports the real read time and Refresh re-reads the listing
+  ---
+  duration_ms: 23.0485
+  type: 'test'
+  ...
+# Subtest: project card shows a short path with the full path as tooltip, and Close confirms
+ok 405 - project card shows a short path with the full path as tooltip, and Close confirms
+  ---
+  duration_ms: 13.2555
+  type: 'test'
+  ...
+# Subtest: detail panel offers the same state-aware actions as the selected row
+ok 406 - detail panel offers the same state-aware actions as the selected row
+  ---
+  duration_ms: 8.675959
+  type: 'test'
+  ...
+1..406
+# tests 406
+# suites 0
+# pass 389
+# fail 12
+# cancelled 0
+# skipped 5
+# todo 0
+# duration_ms 4721.387916

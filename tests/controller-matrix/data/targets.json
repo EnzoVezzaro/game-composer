@@ -1,0 +1,26 @@
+[
+  {
+    "id": "stream-nes",
+    "engine": "stream",
+    "platform": "nes",
+    "url": "http://127.0.0.1:61769/",
+    "manifest": "templates/02-nes-local-homebrew/gamecomposer.yml",
+    "container": "gc-239b28431a2b-nes"
+  },
+  {
+    "id": "jsnes-nes",
+    "engine": "jsnes",
+    "platform": "nes",
+    "url": "http://127.0.0.1:61760/",
+    "manifest": "templates/05-nes-no-network/gamecomposer.yml",
+    "container": "gc-d3ec1a530a6d-nes"
+  },
+  {
+    "id": "ejs-snes",
+    "engine": "emulatorjs",
+    "platform": "snes",
+    "url": "http://127.0.0.1:61753/",
+    "manifest": "examples/snes/gamecomposer.yml",
+    "container": "gc-9fb783f6f145-snes"
+  }
+]

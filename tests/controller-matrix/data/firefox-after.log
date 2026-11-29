@@ -1,0 +1,22 @@
+[firefox] stream-nes http://127.0.0.1:61769/
+[firefox]   stream-nes clicked Play
+[firefox]   stream-nes engine stream running; shell input probe installed
+[firefox]   stream-nes keyboard: PASS
+[firefox]   stream-nes gamepad: PASS
+[firefox]   stream-nes pad: PASS
+[firefox] jsnes-nes http://127.0.0.1:61760/
+[firefox]   jsnes-nes clicked Play
+[firefox]   jsnes-nes engine jsnes running; shell input probe installed
+[firefox]   jsnes-nes keyboard: PASS
+[firefox]   jsnes-nes gamepad: PASS
+[firefox]   jsnes-nes pad: PASS
+[firefox] ejs-snes http://127.0.0.1:61753/
+[firefox]   ejs-snes clicked Play
+[firefox]   ejs-snes ERROR page.waitForFunction: Timeout 120000ms exceeded.
+[firefox] stream-nes: keyboard=PASS d=0.000/0.147 gamepad=PASS d=0.100/0.286 pad=PASS d=0.095/0.096
+[firefox] jsnes-nes: keyboard=PASS d=0.000/0.167 gamepad=PASS d=0.000/0.186 pad=PASS d=0.000/0.001
+[firefox] ejs-snes: page.waitForFunction: Timeout 120000ms exceeded.
+    at startEngine (/Users/mac/orca/workspaces/game-composer/gc-controller-hy4/tests/controller-matrix/drive.cjs:142:16)
+    at async drive (/Users/mac/orca/workspaces/game-composer/gc-controller-hy4/tests/controller-matrix/drive.cjs:301:3)
+    at async main (/Users/mac/orca/workspaces/game-composer/gc-controller-hy4/tests/controller-matrix/run.cjs:101:24)
+[firefox] report /Users/mac/orca/workspaces/game-composer/gc-controller-hy4/tests/controller-matrix/evidence/firefox-after-report.json

@@ -1,0 +1,1839 @@
+{
+  "browser": {
+    "kind": "firefox",
+    "version": "157.0"
+  },
+  "startedAt": "2026-11-29T14:31:08.715Z",
+  "targets": [
+    {
+      "id": "stream-nes",
+      "engine": "stream",
+      "platform": "nes",
+      "url": "http://127.0.0.1:61769/",
+      "config": {
+        "engine": "stream",
+        "platform": "nes",
+        "core": null,
+        "keys": [
+          [
+            "ArrowUp",
+            "UP"
+          ],
+          [
+            "ArrowDown",
+            "DOWN"
+          ],
+          [
+            "ArrowLeft",
+            "LEFT"
+          ],
+          [
+            "ArrowRight",
+            "RIGHT"
+          ],
+          [
+            "Enter",
+            "START"
+          ],
+          [
+            "ShiftLeft",
+            "SELECT"
+          ],
+          [
+            "KeyX",
+            "A"
+          ],
+          [
+            "KeyZ",
+            "B"
+          ]
+        ]
+      },
+      "results": [
+        {
+          "path": "keyboard",
+          "status": "PASS",
+          "missing": [],
+          "conflicts": [],
+          "engineMisses": [],
+          "nativeExtras": [],
+          "idleDiff": 0,
+          "inputDiff": 0.14701063368055556,
+          "frameChanged": true,
+          "frames": {
+            "before": {
+              "file": "firefox-stream-nes-keyboard-before.png",
+              "sha256": "9188e0e0673bb5e00a03621f3cefb886869e23d0549517bbd347fb5e612260c4"
+            },
+            "idle": {
+              "file": "firefox-stream-nes-keyboard-idle.png",
+              "sha256": "9188e0e0673bb5e00a03621f3cefb886869e23d0549517bbd347fb5e612260c4"
+            },
+            "after": {
+              "file": "firefox-stream-nes-keyboard-after.png",
+              "sha256": "9c9e1f298ae2d71cf376176b20f4274c912c2cf879412e099838ac7344cca99a"
+            }
+          },
+          "presses": [
+            {
+              "button": "START",
+              "expected": {
+                "shell": "START",
+                "b": "START"
+              },
+              "reached": true,
+              "conflicting": [],
+              "engineHit": true,
+              "nativeExtras": [],
+              "entries": [
+                {
+                  "at": 3279,
+                  "engine": "shell",
+                  "t": "down",
+                  "b": "START"
+                },
+                {
+                  "at": 3279,
+                  "engine": "stream",
+                  "t": "down",
+                  "b": "START",
+                  "url": "ws://127.0.0.1:61769/stream"
+                },
+                {
+                  "at": 3529,
+                  "engine": "shell",
+                  "t": "up",
+                  "b": "START"
+                },
+                {
+                  "at": 3529,
+                  "engine": "stream",
+                  "t": "up",
+                  "b": "START",
+                  "url": "ws://127.0.0.1:61769/stream"
+                }
+              ]
+            },
+            {
+              "button": "RIGHT",
+              "expected": {
+                "shell": "RIGHT",
+                "b": "RIGHT"
+              },
+              "reached": true,
+              "conflicting": [],
+              "engineHit": true,
+              "nativeExtras": [],
+              "entries": [
+                {
+                  "at": 3695,
+                  "engine": "shell",
+                  "t": "down",
+                  "b": "RIGHT"
+                },
+                {
+                  "at": 3695,
+                  "engine": "stream",
+                  "t": "down",
+                  "b": "RIGHT",
+                  "url": "ws://127.0.0.1:61769/stream"
+                },
+                {
+                  "at": 3962,
+                  "engine": "shell",
+                  "t": "up",
+                  "b": "RIGHT"
+                },
+                {
+                  "at": 3962,
+                  "engine": "stream",
+                  "t": "up",
+                  "b": "RIGHT",
+                  "url": "ws://127.0.0.1:61769/stream"
+                }
+              ]
+            },
+            {
+              "button": "A",
+              "expected": {
+                "shell": "A",
+                "b": "A"
+              },
+              "reached": true,
+              "conflicting": [],
+              "engineHit": true,
+              "nativeExtras": [],
+              "entries": [
+                {
+                  "at": 4128,
+                  "engine": "shell",
+                  "t": "down",
+                  "b": "A"
+                },
+                {
+                  "at": 4128,
+                  "engine": "stream",
+                  "t": "down",
+                  "b": "A",
+                  "url": "ws://127.0.0.1:61769/stream"
+                },
+                {
+                  "at": 4395,
+                  "engine": "shell",
+                  "t": "up",
+                  "b": "A"
+                },
+                {
+                  "at": 4395,
+                  "engine": "stream",
+                  "t": "up",
+                  "b": "A",
+                  "url": "ws://127.0.0.1:61769/stream"
+                }
+              ]
+            },
+            {
+              "button": "UP",
+              "expected": {
+                "shell": "UP",
+                "b": "UP"
+              },
+              "reached": true,
+              "conflicting": [],
+              "engineHit": true,
+              "nativeExtras": [],
+              "entries": [
+                {
+                  "at": 4561,
+                  "engine": "shell",
+                  "t": "down",
+                  "b": "UP"
+                },
+                {
+                  "at": 4561,
+                  "engine": "stream",
+                  "t": "down",
+                  "b": "UP",
+                  "url": "ws://127.0.0.1:61769/stream"
+                },
+                {
+                  "at": 4811,
+                  "engine": "shell",
+                  "t": "up",
+                  "b": "UP"
+                },
+                {
+                  "at": 4811,
+                  "engine": "stream",
+                  "t": "up",
+                  "b": "UP",
+                  "url": "ws://127.0.0.1:61769/stream"
+                }
+              ]
+            },
+            {
+              "button": "DOWN",
+              "expected": {
+                "shell": "DOWN",
+                "b": "DOWN"
+              },
+              "reached": true,
+              "conflicting": [],
+              "engineHit": true,
+              "nativeExtras": [],
+              "entries": [
+                {
+                  "at": 4997,
+                  "engine": "shell",
+                  "t": "down",
+                  "b": "DOWN"
+                },
+                {
+                  "at": 4997,
+                  "engine": "stream",
+                  "t": "down",
+                  "b": "DOWN",
+                  "url": "ws://127.0.0.1:61769/stream"
+                },
+                {
+                  "at": 5261,
+                  "engine": "shell",
+                  "t": "up",
+                  "b": "DOWN"
+                },
+                {
+                  "at": 5261,
+                  "engine": "stream",
+                  "t": "up",
+                  "b": "DOWN",
+                  "url": "ws://127.0.0.1:61769/stream"
+                }
+              ]
+            },
+            {
+              "button": "LEFT",
+              "expected": {
+                "shell": "LEFT",
+                "b": "LEFT"
+              },
+              "reached": true,
+              "conflicting": [],
+              "engineHit": true,
+              "nativeExtras": [],
+              "entries": [
+                {
+                  "at": 5429,
+                  "engine": "shell",
+                  "t": "down",
+                  "b": "LEFT"
+                },
+                {
+                  "at": 5429,
+                  "engine": "stream",
+                  "t": "down",
+                  "b": "LEFT",
+                  "url": "ws://127.0.0.1:61769/stream"
+                },
+                {
+                  "at": 5679,
+                  "engine": "shell",
+                  "t": "up",
+                  "b": "LEFT"
+                },
+                {
+                  "at": 5679,
+                  "engine": "stream",
+                  "t": "up",
+                  "b": "LEFT",
+                  "url": "ws://127.0.0.1:61769/stream"
+                }
+              ]
+            },
+            {
+              "button": "B",
+              "expected": {
+                "shell": "B",
+                "b": "B"
+              },
+              "reached": true,
+              "conflicting": [],
+              "engineHit": true,
+              "nativeExtras": [],
+              "entries": [
+                {
+                  "at": 5845,
+                  "engine": "shell",
+                  "t": "down",
+                  "b": "B"
+                },
+                {
+                  "at": 5846,
+                  "engine": "stream",
+                  "t": "down",
+                  "b": "B",
+                  "url": "ws://127.0.0.1:61769/stream"
+                },
+                {
+                  "at": 6111,
+                  "engine": "shell",
+                  "t": "up",
+                  "b": "B"
+                },
+                {
+                  "at": 6111,
+                  "engine": "stream",
+                  "t": "up",
+                  "b": "B",
+                  "url": "ws://127.0.0.1:61769/stream"
+                }
+              ]
+            },
+            {
+              "button": "SELECT",
+              "expected": {
+                "shell": "SELECT",
+                "b": "SELECT"
+              },
+              "reached": true,
+              "conflicting": [],
+              "engineHit": true,
+              "nativeExtras": [],
+              "entries": [
+                {
+                  "at": 6295,
+                  "engine": "shell",
+                  "t": "down",
+                  "b": "SELECT"
+                },
+                {
+                  "at": 6296,
+                  "engine": "stream",
+                  "t": "down",
+                  "b": "SELECT",
+                  "url": "ws://127.0.0.1:61769/stream"
+                },
+                {
+                  "at": 6545,
+                  "engine": "shell",
+                  "t": "up",
+                  "b": "SELECT"
+                },
+                {
+                  "at": 6545,
+                  "engine": "stream",
+                  "t": "up",
+                  "b": "SELECT",
+                  "url": "ws://127.0.0.1:61769/stream"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "gamepad",
+          "status": "PASS",
+          "missing": [],
+          "conflicts": [],
+          "engineMisses": [],
+          "nativeExtras": [],
+          "idleDiff": 0.09970703125,
+          "inputDiff": 0.2861056857638889,
+          "frameChanged": true,
+          "frames": {
+            "before": {
+              "file": "firefox-stream-nes-gamepad-before.png",
+              "sha256": "e2e91018da18d6d4a904d206ec5e6e319f4dfb0cfef032145809c130a9265c3b"
+            },
+            "idle": {
+              "file": "firefox-stream-nes-gamepad-idle.png",
+              "sha256": "e4fc2b5fcbcf524bba56d5e7f640c2533f4b370d27ddb04fc67ae43a9fd2df15"
+            },
+            "after": {
+              "file": "firefox-stream-nes-gamepad-after.png",
+              "sha256": "757ee7461e1427392ca22ce4971004ffaecf85c034d4b3f447044388d1cd25b1"
+            }
+          },
+          "presses": [
+            {
+              "button": "START",
+              "expected": {
+                "shell": "START",
+                "b": "START"
+              },
+              "reached": true,
+              "conflicting": [],
+              "engineHit": true,
+              "nativeExtras": [],
+              "entries": [
+                {
+                  "at": 9178,
+                  "engine": "shell",
+                  "t": "down",
+                  "b": "START"
+                },
+                {
+                  "at": 9178,
+                  "engine": "stream",
+                  "t": "down",
+                  "b": "START",
+                  "url": "ws://127.0.0.1:61769/stream"
+                },
+                {
+                  "at": 9429,
+                  "engine": "shell",
+                  "t": "up",
+                  "b": "START"
+                },
+                {
+                  "at": 9429,
+                  "engine": "stream",
+                  "t": "up",
+                  "b": "START",
+                  "url": "ws://127.0.0.1:61769/stream"
+                }
+              ]
+            },
+            {
+              "button": "RIGHT",
+              "expected": {
+                "shell": "RIGHT",
+                "b": "RIGHT"
+              },
+              "reached": true,
+              "conflicting": [],
+              "engineHit": true,
+              "nativeExtras": [],
+              "entries": [
+                {
+                  "at": 9595,
+                  "engine": "shell",
+                  "t": "down",
+                  "b": "RIGHT"
+                },
+                {
+                  "at": 9595,
+                  "engine": "stream",
+                  "t": "down",
+                  "b": "RIGHT",
+                  "url": "ws://127.0.0.1:61769/stream"
+                },
+                {
+                  "at": 9863,
+                  "engine": "shell",
+                  "t": "up",
+                  "b": "RIGHT"
+                },
+                {
+                  "at": 9863,
+                  "engine": "stream",
+                  "t": "up",
+                  "b": "RIGHT",
+                  "url": "ws://127.0.0.1:61769/stream"
+                }
+              ]
+            },
+            {
+              "button": "A",
+              "expected": {
+                "shell": "A",
+                "b": "A"
+              },
+              "reached": true,
+              "conflicting": [],
+              "engineHit": true,
+              "nativeExtras": [],
+              "entries": [
+                {
+                  "at": 10031,
+                  "engine": "shell",
+                  "t": "down",
+                  "b": "A"
+                },
+                {
+                  "at": 10031,
+                  "engine": "stream",
+                  "t": "down",
+                  "b": "A",
+                  "url": "ws://127.0.0.1:61769/stream"
+                },
+                {
+                  "at": 10295,
+                  "engine": "shell",
+                  "t": "up",
+                  "b": "A"
+                },
+                {
+                  "at": 10295,
+                  "engine": "stream",
+                  "t": "up",
+                  "b": "A",
+                  "url": "ws://127.0.0.1:61769/stream"
+                }
+              ]
+            },
+            {
+              "button": "UP",
+              "expected": {
+                "shell": "UP",
+                "b": "UP"
+              },
+              "reached": true,
+              "conflicting": [],
+              "engineHit": true,
+              "nativeExtras": [],
+              "entries": [
+                {
+                  "at": 10462,
+                  "engine": "shell",
+                  "t": "down",
+                  "b": "UP"
+                },
+                {
+                  "at": 10462,
+                  "engine": "stream",
+                  "t": "down",
+                  "b": "UP",
+                  "url": "ws://127.0.0.1:61769/stream"
+                },
+                {
+                  "at": 10729,
+                  "engine": "shell",
+                  "t": "up",
+                  "b": "UP"
+                },
+                {
+                  "at": 10729,
+                  "engine": "stream",
+                  "t": "up",
+                  "b": "UP",
+                  "url": "ws://127.0.0.1:61769/stream"
+                }
+              ]
+            },
+            {
+              "button": "DOWN",
+              "expected": {
+                "shell": "DOWN",
+                "b": "DOWN"
+              },
+              "reached": true,
+              "conflicting": [],
+              "engineHit": true,
+              "nativeExtras": [],
+              "entries": [
+                {
+                  "at": 10895,
+                  "engine": "shell",
+                  "t": "down",
+                  "b": "DOWN"
+                },
+                {
+                  "at": 10895,
+                  "engine": "stream",
+                  "t": "down",
+                  "b": "DOWN",
+                  "url": "ws://127.0.0.1:61769/stream"
+                },
+                {
+                  "at": 11161,
+                  "engine": "shell",
+                  "t": "up",
+                  "b": "DOWN"
+                },
+                {
+                  "at": 11161,
+                  "engine": "stream",
+                  "t": "up",
+                  "b": "DOWN",
+                  "url": "ws://127.0.0.1:61769/stream"
+                }
+              ]
+            },
+            {
+              "button": "LEFT",
+              "expected": {
+                "shell": "LEFT",
+                "b": "LEFT"
+              },
+              "reached": true,
+              "conflicting": [],
+              "engineHit": true,
+              "nativeExtras": [],
+              "entries": [
+                {
+                  "at": 11345,
+                  "engine": "shell",
+                  "t": "down",
+                  "b": "LEFT"
+                },
+                {
+                  "at": 11345,
+                  "engine": "stream",
+                  "t": "down",
+                  "b": "LEFT",
+                  "url": "ws://127.0.0.1:61769/stream"
+                },
+                {
+                  "at": 11595,
+                  "engine": "shell",
+                  "t": "up",
+                  "b": "LEFT"
+                },
+                {
+                  "at": 11595,
+                  "engine": "stream",
+                  "t": "up",
+                  "b": "LEFT",
+                  "url": "ws://127.0.0.1:61769/stream"
+                }
+              ]
+            },
+            {
+              "button": "B",
+              "expected": {
+                "shell": "B",
+                "b": "B"
+              },
+              "reached": true,
+              "conflicting": [],
+              "engineHit": true,
+              "nativeExtras": [],
+              "entries": [
+                {
+                  "at": 11762,
+                  "engine": "shell",
+                  "t": "down",
+                  "b": "B"
+                },
+                {
+                  "at": 11762,
+                  "engine": "stream",
+                  "t": "down",
+                  "b": "B",
+                  "url": "ws://127.0.0.1:61769/stream"
+                },
+                {
+                  "at": 12029,
+                  "engine": "shell",
+                  "t": "up",
+                  "b": "B"
+                },
+                {
+                  "at": 12029,
+                  "engine": "stream",
+                  "t": "up",
+                  "b": "B",
+                  "url": "ws://127.0.0.1:61769/stream"
+                }
+              ]
+            },
+            {
+              "button": "SELECT",
+              "expected": {
+                "shell": "SELECT",
+                "b": "SELECT"
+              },
+              "reached": true,
+              "conflicting": [],
+              "engineHit": true,
+              "nativeExtras": [],
+              "entries": [
+                {
+                  "at": 12196,
+                  "engine": "shell",
+                  "t": "down",
+                  "b": "SELECT"
+                },
+                {
+                  "at": 12196,
+                  "engine": "stream",
+                  "t": "down",
+                  "b": "SELECT",
+                  "url": "ws://127.0.0.1:61769/stream"
+                },
+                {
+                  "at": 12462,
+                  "engine": "shell",
+                  "t": "up",
+                  "b": "SELECT"
+                },
+                {
+                  "at": 12462,
+                  "engine": "stream",
+                  "t": "up",
+                  "b": "SELECT",
+                  "url": "ws://127.0.0.1:61769/stream"
+                }
+              ]
+            }
+          ],
+          "gamepadStatus": "Gamepad: connected",
+          "padId": "Kitty synthetic standard gamepad (navigator.getGamepads stub)"
+        },
+        {
+          "path": "pad",
+          "status": "PASS",
+          "missing": [],
+          "conflicts": [],
+          "engineMisses": [],
+          "nativeExtras": [],
+          "idleDiff": 0.09535047743055555,
+          "inputDiff": 0.09582248263888889,
+          "frameChanged": false,
+          "frames": {
+            "before": {
+              "file": "firefox-stream-nes-pad-before.png",
+              "sha256": "e001a5a66ca652adea7940d8f599fa642e013d57f7f1f74612915fa107e84c03"
+            },
+            "idle": {
+              "file": "firefox-stream-nes-pad-idle.png",
+              "sha256": "c1a550dd2765e76c05c7a00258ec60bbf375be58b56a2132b816fe04478bd374"
+            },
+            "after": {
+              "file": "firefox-stream-nes-pad-after.png",
+              "sha256": "973029028f0891330cc97dc51c3845e86411d57fb224996a125b9feb35c057b2"
+            }
+          },
+          "presses": [
+            {
+              "button": "START",
+              "expected": {
+                "shell": "START",
+                "b": "START"
+              },
+              "reached": true,
+              "conflicting": [],
+              "engineHit": true,
+              "nativeExtras": [],
+              "entries": [
+                {
+                  "at": 14211,
+                  "engine": "shell",
+                  "t": "down",
+                  "b": "START"
+                },
+                {
+                  "at": 14211,
+                  "engine": "stream",
+                  "t": "down",
+                  "b": "START",
+                  "url": "ws://127.0.0.1:61769/stream"
+                },
+                {
+                  "at": 14512,
+                  "engine": "shell",
+                  "t": "up",
+                  "b": "START"
+                },
+                {
+                  "at": 14512,
+                  "engine": "stream",
+                  "t": "up",
+                  "b": "START",
+                  "url": "ws://127.0.0.1:61769/stream"
+                }
+              ]
+            },
+            {
+              "button": "RIGHT",
+              "expected": {
+                "shell": "RIGHT",
+                "b": "RIGHT"
+              },
+              "reached": true,
+              "conflicting": [],
+              "engineHit": true,
+              "nativeExtras": [],
+              "entries": [
+                {
+                  "at": 14712,
+                  "engine": "shell",
+                  "t": "down",
+                  "b": "RIGHT"
+                },
+                {
+                  "at": 14712,
+                  "engine": "stream",
+                  "t": "down",
+                  "b": "RIGHT",
+                  "url": "ws://127.0.0.1:61769/stream"
+                },
+                {
+                  "at": 14994,
+                  "engine": "shell",
+                  "t": "up",
+                  "b": "RIGHT"
+                },
+                {
+                  "at": 14994,
+                  "engine": "stream",
+                  "t": "up",
+                  "b": "RIGHT",
+                  "url": "ws://127.0.0.1:61769/stream"
+                }
+              ]
+            },
+            {
+              "button": "A",
+              "expected": {
+                "shell": "A",
+                "b": "A"
+              },
+              "reached": true,
+              "conflicting": [],
+              "engineHit": true,
+              "nativeExtras": [],
+              "entries": [
+                {
+                  "at": 15195,
+                  "engine": "shell",
+                  "t": "down",
+                  "b": "A"
+                },
+                {
+                  "at": 15195,
+                  "engine": "stream",
+                  "t": "down",
+                  "b": "A",
+                  "url": "ws://127.0.0.1:61769/stream"
+                },
+                {
+                  "at": 15477,
+                  "engine": "shell",
+                  "t": "up",
+                  "b": "A"
+                },
+                {
+                  "at": 15477,
+                  "engine": "stream",
+                  "t": "up",
+                  "b": "A",
+                  "url": "ws://127.0.0.1:61769/stream"
+                }
+              ]
+            },
+            {
+              "button": "UP",
+              "expected": {
+                "shell": "UP",
+                "b": "UP"
+              },
+              "reached": true,
+              "conflicting": [],
+              "engineHit": true,
+              "nativeExtras": [],
+              "entries": [
+                {
+                  "at": 15696,
+                  "engine": "shell",
+                  "t": "down",
+                  "b": "UP"
+                },
+                {
+                  "at": 15696,
+                  "engine": "stream",
+                  "t": "down",
+                  "b": "UP",
+                  "url": "ws://127.0.0.1:61769/stream"
+                },
+                {
+                  "at": 15978,
+                  "engine": "shell",
+                  "t": "up",
+                  "b": "UP"
+                },
+                {
+                  "at": 15978,
+                  "engine": "stream",
+                  "t": "up",
+                  "b": "UP",
+                  "url": "ws://127.0.0.1:61769/stream"
+                }
+              ]
+            },
+            {
+              "button": "DOWN",
+              "expected": {
+                "shell": "DOWN",
+                "b": "DOWN"
+              },
+              "reached": true,
+              "conflicting": [],
+              "engineHit": true,
+              "nativeExtras": [],
+              "entries": [
+                {
+                  "at": 16179,
+                  "engine": "shell",
+                  "t": "down",
+                  "b": "DOWN"
+                },
+                {
+                  "at": 16179,
+                  "engine": "stream",
+                  "t": "down",
+                  "b": "DOWN",
+                  "url": "ws://127.0.0.1:61769/stream"
+                },
+                {
+                  "at": 16529,
+                  "engine": "shell",
+                  "t": "up",
+                  "b": "DOWN"
+                },
+                {
+                  "at": 16529,
+                  "engine": "stream",
+                  "t": "up",
+                  "b": "DOWN",
+                  "url": "ws://127.0.0.1:61769/stream"
+                }
+              ]
+            },
+            {
+              "button": "LEFT",
+              "expected": {
+                "shell": "LEFT",
+                "b": "LEFT"
+              },
+              "reached": true,
+              "conflicting": [],
+              "engineHit": true,
+              "nativeExtras": [],
+              "entries": [
+                {
+                  "at": 16729,
+                  "engine": "shell",
+                  "t": "down",
+                  "b": "LEFT"
+                },
+                {
+                  "at": 16729,
+                  "engine": "stream",
+                  "t": "down",
+                  "b": "LEFT",
+                  "url": "ws://127.0.0.1:61769/stream"
+                },
+                {
+                  "at": 17012,
+                  "engine": "shell",
+                  "t": "up",
+                  "b": "LEFT"
+                },
+                {
+                  "at": 17012,
+                  "engine": "stream",
+                  "t": "up",
+                  "b": "LEFT",
+                  "url": "ws://127.0.0.1:61769/stream"
+                }
+              ]
+            },
+            {
+              "button": "B",
+              "expected": {
+                "shell": "B",
+                "b": "B"
+              },
+              "reached": true,
+              "conflicting": [],
+              "engineHit": true,
+              "nativeExtras": [],
+              "entries": [
+                {
+                  "at": 17196,
+                  "engine": "shell",
+                  "t": "down",
+                  "b": "B"
+                },
+                {
+                  "at": 17196,
+                  "engine": "stream",
+                  "t": "down",
+                  "b": "B",
+                  "url": "ws://127.0.0.1:61769/stream"
+                },
+                {
+                  "at": 17478,
+                  "engine": "shell",
+                  "t": "up",
+                  "b": "B"
+                },
+                {
+                  "at": 17478,
+                  "engine": "stream",
+                  "t": "up",
+                  "b": "B",
+                  "url": "ws://127.0.0.1:61769/stream"
+                }
+              ]
+            },
+            {
+              "button": "SELECT",
+              "expected": {
+                "shell": "SELECT",
+                "b": "SELECT"
+              },
+              "reached": true,
+              "conflicting": [],
+              "engineHit": true,
+              "nativeExtras": [],
+              "entries": [
+                {
+                  "at": 17681,
+                  "engine": "shell",
+                  "t": "down",
+                  "b": "SELECT"
+                },
+                {
+                  "at": 17681,
+                  "engine": "stream",
+                  "t": "down",
+                  "b": "SELECT",
+                  "url": "ws://127.0.0.1:61769/stream"
+                },
+                {
+                  "at": 17978,
+                  "engine": "shell",
+                  "t": "up",
+                  "b": "SELECT"
+                },
+                {
+                  "at": 17978,
+                  "engine": "stream",
+                  "t": "up",
+                  "b": "SELECT",
+                  "url": "ws://127.0.0.1:61769/stream"
+                }
+              ]
+            }
+          ],
+          "onScreenButtons": [
+            "UP",
+            "LEFT",
+            "DOWN",
+            "RIGHT",
+            "SELECT",
+            "START",
+            "A",
+            "B",
+            "X",
+            "Y"
+          ],
+          "platformButtonsWithoutOnScreenControl": []
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "id": "jsnes-nes",
+      "engine": "jsnes",
+      "platform": "nes",
+      "url": "http://127.0.0.1:61760/",
+      "config": {
+        "engine": "jsnes",
+        "platform": "nes",
+        "core": null,
+        "keys": [
+          [
+            "ArrowUp",
+            "UP"
+          ],
+          [
+            "ArrowDown",
+            "DOWN"
+          ],
+          [
+            "ArrowLeft",
+            "LEFT"
+          ],
+          [
+            "ArrowRight",
+            "RIGHT"
+          ],
+          [
+            "Enter",
+            "START"
+          ],
+          [
+            "ShiftLeft",
+            "SELECT"
+          ],
+          [
+            "KeyX",
+            "A"
+          ],
+          [
+            "KeyZ",
+            "B"
+          ]
+        ]
+      },
+      "results": [
+        {
+          "path": "keyboard",
+          "status": "PASS",
+          "missing": [],
+          "conflicts": [],
+          "engineMisses": [],
+          "nativeExtras": [],
+          "idleDiff": 0,
+          "inputDiff": 0.16658528645833334,
+          "frameChanged": true,
+          "frames": {
+            "before": {
+              "file": "firefox-jsnes-nes-keyboard-before.png",
+              "sha256": "c116849c35f8bd6988e77bcb7b4db934613e2de3ef3cc91ae77ab4d1af38acbd"
+            },
+            "idle": {
+              "file": "firefox-jsnes-nes-keyboard-idle.png",
+              "sha256": "c116849c35f8bd6988e77bcb7b4db934613e2de3ef3cc91ae77ab4d1af38acbd"
+            },
+            "after": {
+              "file": "firefox-jsnes-nes-keyboard-after.png",
+              "sha256": "495d60af413c81a0a7321289fb3ac1414dd6d669576ded292d44b6a63fc76a64"
+            }
+          },
+          "presses": [
+            {
+              "button": "START",
+              "expected": {
+                "shell": "START",
+                "index": 3
+              },
+              "reached": true,
+              "conflicting": [],
+              "engineHit": null,
+              "nativeExtras": [],
+              "entries": [
+                {
+                  "at": 3731,
+                  "engine": "shell",
+                  "t": "down",
+                  "b": "START"
+                },
+                {
+                  "at": 3998,
+                  "engine": "shell",
+                  "t": "up",
+                  "b": "START"
+                }
+              ]
+            },
+            {
+              "button": "RIGHT",
+              "expected": {
+                "shell": "RIGHT",
+                "index": 7
+              },
+              "reached": true,
+              "conflicting": [],
+              "engineHit": null,
+              "nativeExtras": [],
+              "entries": [
+                {
+                  "at": 4164,
+                  "engine": "shell",
+                  "t": "down",
+                  "b": "RIGHT"
+                },
+                {
+                  "at": 4431,
+                  "engine": "shell",
+                  "t": "up",
+                  "b": "RIGHT"
+                }
+              ]
+            },
+            {
+              "button": "A",
+              "expected": {
+                "shell": "A",
+                "index": 0
+              },
+              "reached": true,
+              "conflicting": [],
+              "engineHit": null,
+              "nativeExtras": [],
+              "entries": [
+                {
+                  "at": 4679,
+                  "engine": "shell",
+                  "t": "down",
+                  "b": "A"
+                },
+                {
+                  "at": 4948,
+                  "engine": "shell",
+                  "t": "up",
+                  "b": "A"
+                }
+              ]
+            },
+            {
+              "button": "UP",
+              "expected": {
+                "shell": "UP",
+                "index": 4
+              },
+              "reached": true,
+              "conflicting": [],
+              "engineHit": null,
+              "nativeExtras": [],
+              "entries": [
+                {
+                  "at": 5133,
+                  "engine": "shell",
+                  "t": "down",
+                  "b": "UP"
+                },
+                {
+                  "at": 5398,
+                  "engine": "shell",
+                  "t": "up",
+                  "b": "UP"
+                }
+              ]
+            },
+            {
+              "button": "DOWN",
+              "expected": {
+                "shell": "DOWN",
+                "index": 5
+              },
+              "reached": true,
+              "conflicting": [],
+              "engineHit": null,
+              "nativeExtras": [],
+              "entries": [
+                {
+                  "at": 5566,
+                  "engine": "shell",
+                  "t": "down",
+                  "b": "DOWN"
+                },
+                {
+                  "at": 5831,
+                  "engine": "shell",
+                  "t": "up",
+                  "b": "DOWN"
+                }
+              ]
+            },
+            {
+              "button": "LEFT",
+              "expected": {
+                "shell": "LEFT",
+                "index": 6
+              },
+              "reached": true,
+              "conflicting": [],
+              "engineHit": null,
+              "nativeExtras": [],
+              "entries": [
+                {
+                  "at": 5997,
+                  "engine": "shell",
+                  "t": "down",
+                  "b": "LEFT"
+                },
+                {
+                  "at": 6264,
+                  "engine": "shell",
+                  "t": "up",
+                  "b": "LEFT"
+                }
+              ]
+            },
+            {
+              "button": "B",
+              "expected": {
+                "shell": "B",
+                "index": 1
+              },
+              "reached": true,
+              "conflicting": [],
+              "engineHit": null,
+              "nativeExtras": [],
+              "entries": [
+                {
+                  "at": 6431,
+                  "engine": "shell",
+                  "t": "down",
+                  "b": "B"
+                },
+                {
+                  "at": 6698,
+                  "engine": "shell",
+                  "t": "up",
+                  "b": "B"
+                }
+              ]
+            },
+            {
+              "button": "SELECT",
+              "expected": {
+                "shell": "SELECT",
+                "index": 2
+              },
+              "reached": true,
+              "conflicting": [],
+              "engineHit": null,
+              "nativeExtras": [],
+              "entries": [
+                {
+                  "at": 6864,
+                  "engine": "shell",
+                  "t": "down",
+                  "b": "SELECT"
+                },
+                {
+                  "at": 7130,
+                  "engine": "shell",
+                  "t": "up",
+                  "b": "SELECT"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "gamepad",
+          "status": "PASS",
+          "missing": [],
+          "conflicts": [],
+          "engineMisses": [],
+          "nativeExtras": [],
+          "idleDiff": 0,
+          "inputDiff": 0.18611111111111112,
+          "frameChanged": true,
+          "frames": {
+            "before": {
+              "file": "firefox-jsnes-nes-gamepad-before.png",
+              "sha256": "495d60af413c81a0a7321289fb3ac1414dd6d669576ded292d44b6a63fc76a64"
+            },
+            "idle": {
+              "file": "firefox-jsnes-nes-gamepad-idle.png",
+              "sha256": "495d60af413c81a0a7321289fb3ac1414dd6d669576ded292d44b6a63fc76a64"
+            },
+            "after": {
+              "file": "firefox-jsnes-nes-gamepad-after.png",
+              "sha256": "920ac38057c1cd2421265c737f37c0f1a5f029b5c715bea4f7474301511b0111"
+            }
+          },
+          "presses": [
+            {
+              "button": "START",
+              "expected": {
+                "shell": "START",
+                "index": 3
+              },
+              "reached": true,
+              "conflicting": [],
+              "engineHit": null,
+              "nativeExtras": [],
+              "entries": [
+                {
+                  "at": 9347,
+                  "engine": "shell",
+                  "t": "down",
+                  "b": "START"
+                },
+                {
+                  "at": 9614,
+                  "engine": "shell",
+                  "t": "up",
+                  "b": "START"
+                }
+              ]
+            },
+            {
+              "button": "RIGHT",
+              "expected": {
+                "shell": "RIGHT",
+                "index": 7
+              },
+              "reached": true,
+              "conflicting": [],
+              "engineHit": null,
+              "nativeExtras": [],
+              "entries": [
+                {
+                  "at": 9780,
+                  "engine": "shell",
+                  "t": "down",
+                  "b": "RIGHT"
+                },
+                {
+                  "at": 10047,
+                  "engine": "shell",
+                  "t": "up",
+                  "b": "RIGHT"
+                }
+              ]
+            },
+            {
+              "button": "A",
+              "expected": {
+                "shell": "A",
+                "index": 0
+              },
+              "reached": true,
+              "conflicting": [],
+              "engineHit": null,
+              "nativeExtras": [],
+              "entries": [
+                {
+                  "at": 10214,
+                  "engine": "shell",
+                  "t": "down",
+                  "b": "A"
+                },
+                {
+                  "at": 10481,
+                  "engine": "shell",
+                  "t": "up",
+                  "b": "A"
+                }
+              ]
+            },
+            {
+              "button": "UP",
+              "expected": {
+                "shell": "UP",
+                "index": 4
+              },
+              "reached": true,
+              "conflicting": [],
+              "engineHit": null,
+              "nativeExtras": [],
+              "entries": [
+                {
+                  "at": 10647,
+                  "engine": "shell",
+                  "t": "down",
+                  "b": "UP"
+                },
+                {
+                  "at": 10897,
+                  "engine": "shell",
+                  "t": "up",
+                  "b": "UP"
+                }
+              ]
+            },
+            {
+              "button": "DOWN",
+              "expected": {
+                "shell": "DOWN",
+                "index": 5
+              },
+              "reached": true,
+              "conflicting": [],
+              "engineHit": null,
+              "nativeExtras": [],
+              "entries": [
+                {
+                  "at": 11064,
+                  "engine": "shell",
+                  "t": "down",
+                  "b": "DOWN"
+                },
+                {
+                  "at": 11331,
+                  "engine": "shell",
+                  "t": "up",
+                  "b": "DOWN"
+                }
+              ]
+            },
+            {
+              "button": "LEFT",
+              "expected": {
+                "shell": "LEFT",
+                "index": 6
+              },
+              "reached": true,
+              "conflicting": [],
+              "engineHit": null,
+              "nativeExtras": [],
+              "entries": [
+                {
+                  "at": 11498,
+                  "engine": "shell",
+                  "t": "down",
+                  "b": "LEFT"
+                },
+                {
+                  "at": 11765,
+                  "engine": "shell",
+                  "t": "up",
+                  "b": "LEFT"
+                }
+              ]
+            },
+            {
+              "button": "B",
+              "expected": {
+                "shell": "B",
+                "index": 1
+              },
+              "reached": true,
+              "conflicting": [],
+              "engineHit": null,
+              "nativeExtras": [],
+              "entries": [
+                {
+                  "at": 11932,
+                  "engine": "shell",
+                  "t": "down",
+                  "b": "B"
+                },
+                {
+                  "at": 12197,
+                  "engine": "shell",
+                  "t": "up",
+                  "b": "B"
+                }
+              ]
+            },
+            {
+              "button": "SELECT",
+              "expected": {
+                "shell": "SELECT",
+                "index": 2
+              },
+              "reached": true,
+              "conflicting": [],
+              "engineHit": null,
+              "nativeExtras": [],
+              "entries": [
+                {
+                  "at": 12364,
+                  "engine": "shell",
+                  "t": "down",
+                  "b": "SELECT"
+                },
+                {
+                  "at": 12631,
+                  "engine": "shell",
+                  "t": "up",
+                  "b": "SELECT"
+                }
+              ]
+            }
+          ],
+          "gamepadStatus": "Gamepad: connected",
+          "padId": "Kitty synthetic standard gamepad (navigator.getGamepads stub)"
+        },
+        {
+          "path": "pad",
+          "status": "PASS",
+          "missing": [],
+          "conflicts": [],
+          "engineMisses": [],
+          "nativeExtras": [],
+          "idleDiff": 0,
+          "inputDiff": 0.0008246527777777778,
+          "frameChanged": false,
+          "frames": {
+            "before": {
+              "file": "firefox-jsnes-nes-pad-before.png",
+              "sha256": "495d60af413c81a0a7321289fb3ac1414dd6d669576ded292d44b6a63fc76a64"
+            },
+            "idle": {
+              "file": "firefox-jsnes-nes-pad-idle.png",
+              "sha256": "495d60af413c81a0a7321289fb3ac1414dd6d669576ded292d44b6a63fc76a64"
+            },
+            "after": {
+              "file": "firefox-jsnes-nes-pad-after.png",
+              "sha256": "2eddfdb3c4ddb6f16719d2aee9902242c56e6159d5e99386eba2bc4c034ffc09"
+            }
+          },
+          "presses": [
+            {
+              "button": "START",
+              "expected": {
+                "shell": "START",
+                "index": 3
+              },
+              "reached": true,
+              "conflicting": [],
+              "engineHit": null,
+              "nativeExtras": [],
+              "entries": [
+                {
+                  "at": 14314,
+                  "engine": "shell",
+                  "t": "down",
+                  "b": "START"
+                },
+                {
+                  "at": 14598,
+                  "engine": "shell",
+                  "t": "up",
+                  "b": "START"
+                }
+              ]
+            },
+            {
+              "button": "RIGHT",
+              "expected": {
+                "shell": "RIGHT",
+                "index": 7
+              },
+              "reached": true,
+              "conflicting": [],
+              "engineHit": null,
+              "nativeExtras": [],
+              "entries": [
+                {
+                  "at": 14797,
+                  "engine": "shell",
+                  "t": "down",
+                  "b": "RIGHT"
+                },
+                {
+                  "at": 15100,
+                  "engine": "shell",
+                  "t": "up",
+                  "b": "RIGHT"
+                }
+              ]
+            },
+            {
+              "button": "A",
+              "expected": {
+                "shell": "A",
+                "index": 0
+              },
+              "reached": true,
+              "conflicting": [],
+              "engineHit": null,
+              "nativeExtras": [],
+              "entries": [
+                {
+                  "at": 15285,
+                  "engine": "shell",
+                  "t": "down",
+                  "b": "A"
+                },
+                {
+                  "at": 15565,
+                  "engine": "shell",
+                  "t": "up",
+                  "b": "A"
+                }
+              ]
+            },
+            {
+              "button": "UP",
+              "expected": {
+                "shell": "UP",
+                "index": 4
+              },
+              "reached": true,
+              "conflicting": [],
+              "engineHit": null,
+              "nativeExtras": [],
+              "entries": [
+                {
+                  "at": 15748,
+                  "engine": "shell",
+                  "t": "down",
+                  "b": "UP"
+                },
+                {
+                  "at": 16032,
+                  "engine": "shell",
+                  "t": "up",
+                  "b": "UP"
+                }
+              ]
+            },
+            {
+              "button": "DOWN",
+              "expected": {
+                "shell": "DOWN",
+                "index": 5
+              },
+              "reached": true,
+              "conflicting": [],
+              "engineHit": null,
+              "nativeExtras": [],
+              "entries": [
+                {
+                  "at": 16231,
+                  "engine": "shell",
+                  "t": "down",
+                  "b": "DOWN"
+                },
+                {
+                  "at": 16514,
+                  "engine": "shell",
+                  "t": "up",
+                  "b": "DOWN"
+                }
+              ]
+            },
+            {
+              "button": "LEFT",
+              "expected": {
+                "shell": "LEFT",
+                "index": 6
+              },
+              "reached": true,
+              "conflicting": [],
+              "engineHit": null,
+              "nativeExtras": [],
+              "entries": [
+                {
+                  "at": 16697,
+                  "engine": "shell",
+                  "t": "down",
+                  "b": "LEFT"
+                },
+                {
+                  "at": 16981,
+                  "engine": "shell",
+                  "t": "up",
+                  "b": "LEFT"
+                }
+              ]
+            },
+            {
+              "button": "B",
+              "expected": {
+                "shell": "B",
+                "index": 1
+              },
+              "reached": true,
+              "conflicting": [],
+              "engineHit": null,
+              "nativeExtras": [],
+              "entries": [
+                {
+                  "at": 17165,
+                  "engine": "shell",
+                  "t": "down",
+                  "b": "B"
+                },
+                {
+                  "at": 17447,
+                  "engine": "shell",
+                  "t": "up",
+                  "b": "B"
+                }
+              ]
+            },
+            {
+              "button": "SELECT",
+              "expected": {
+                "shell": "SELECT",
+                "index": 2
+              },
+              "reached": true,
+              "conflicting": [],
+              "engineHit": null,
+              "nativeExtras": [],
+              "entries": [
+                {
+                  "at": 17631,
+                  "engine": "shell",
+                  "t": "down",
+                  "b": "SELECT"
+                },
+                {
+                  "at": 17914,
+                  "engine": "shell",
+                  "t": "up",
+                  "b": "SELECT"
+                }
+              ]
+            }
+          ],
+          "onScreenButtons": [
+            "UP",
+            "LEFT",
+            "DOWN",
+            "RIGHT",
+            "SELECT",
+            "START",
+            "A",
+            "B",
+            "X",
+            "Y"
+          ],
+          "platformButtonsWithoutOnScreenControl": []
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "id": "ejs-snes",
+      "engine": "emulatorjs",
+      "error": "page.waitForFunction: Timeout 120000ms exceeded.\n    at startEngine (/Users/mac/orca/workspaces/game-composer/gc-controller-hy4/tests/controller-matrix/drive.cjs:142:16)\n    at async drive (/Users/mac/orca/workspaces/game-composer/gc-controller-hy4/tests/controller-matrix/drive.cjs:301:3)\n    at async main (/Users/mac/orca/workspaces/game-composer/gc-controller-hy4/tests/controller-matrix/run.cjs:101:24)"
+    }
+  ],
+  "finishedAt": "2026-11-29T14:34:02.739Z"
+}

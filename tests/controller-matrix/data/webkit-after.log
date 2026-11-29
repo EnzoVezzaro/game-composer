@@ -1,0 +1,22 @@
+[webkit] stream-nes http://127.0.0.1:61769/
+[webkit]   stream-nes clicked Play
+[webkit]   stream-nes engine stream running; shell input probe installed
+[webkit]   stream-nes keyboard: PASS
+[webkit]   stream-nes gamepad: PASS
+[webkit]   stream-nes pad: PASS
+[webkit] jsnes-nes http://127.0.0.1:61760/
+[webkit]   jsnes-nes clicked Play
+[webkit]   jsnes-nes engine jsnes running; shell input probe installed
+[webkit]   jsnes-nes keyboard: PASS
+[webkit]   jsnes-nes gamepad: PASS
+[webkit]   jsnes-nes pad: PASS
+[webkit] ejs-snes http://127.0.0.1:61753/
+[webkit]   ejs-snes clicked Play
+[webkit]   ejs-snes engine emulatorjs running; shell input probe installed
+[webkit]   ejs-snes keyboard: PASS
+[webkit]   ejs-snes gamepad: PASS
+[webkit]   ejs-snes pad: PASS
+[webkit] stream-nes: keyboard=PASS d=0.000/0.090 gamepad=PASS d=0.088/0.326 pad=PASS d=0.088/0.081
+[webkit] jsnes-nes: keyboard=PASS d=0.000/0.167 gamepad=PASS d=0.000/0.186 pad=PASS d=0.000/0.001
+[webkit] ejs-snes: keyboard=PASS d=0.005/0.024 gamepad=PASS d=0.002/0.005 pad=PASS d=0.003/0.002
+[webkit] report /Users/mac/orca/workspaces/game-composer/gc-controller-hy4/tests/controller-matrix/evidence/webkit-after-report.json

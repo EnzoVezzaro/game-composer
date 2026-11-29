@@ -1,0 +1,23 @@
+[electron] Kitty app pid 79248 on CDP 9473, user data /var/folders/lt/lfbc4_451gg2pb0vvbz8lc4m0000gn/T/gc-ctlmx-ud-AHj9Ll
+[electron] stream-nes http://127.0.0.1:61769/
+[electron]   stream-nes clicked Play
+[electron]   stream-nes engine stream running; shell input probe installed
+[electron]   stream-nes keyboard: PASS
+[electron]   stream-nes gamepad: PASS
+[electron]   stream-nes pad: PASS
+[electron] jsnes-nes http://127.0.0.1:61760/
+[electron]   jsnes-nes clicked Play
+[electron]   jsnes-nes engine jsnes running; shell input probe installed
+[electron]   jsnes-nes keyboard: PASS
+[electron]   jsnes-nes gamepad: PASS
+[electron]   jsnes-nes pad: PASS
+[electron] ejs-snes http://127.0.0.1:61753/
+[electron]   ejs-snes clicked Play
+[electron]   ejs-snes engine emulatorjs running; shell input probe installed
+[electron]   ejs-snes keyboard: PASS
+[electron]   ejs-snes gamepad: PASS
+[electron]   ejs-snes pad: PASS
+[electron] stream-nes: keyboard=PASS d=0.000/0.121 gamepad=PASS d=0.079/0.478 pad=PASS d=0.072/0.114
+[electron] jsnes-nes: keyboard=PASS d=0.000/0.157 gamepad=PASS d=0.000/0.403 pad=PASS d=0.000/0.001
+[electron] ejs-snes: keyboard=PASS d=0.003/0.018 gamepad=PASS d=0.001/0.005 pad=PASS d=0.001/0.007
+[electron] report /Users/mac/orca/workspaces/game-composer/gc-controller-hy4/tests/controller-matrix/evidence/electron-after-report.json

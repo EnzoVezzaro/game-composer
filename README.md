@@ -249,6 +249,7 @@ Windows and SteamOS hosts are out of scope for now. The longer plan, with its ga
 | [Registry](docs/REGISTRY.md) | Registry format, library, sandbox creation |
 | [Instances](docs/instances.md) | Instance identity and `ls --json` records |
 | [Templates](templates/README.md) | The 10 starter manifests |
+| [Controller verification matrix](docs/CONTROLLER-MATRIX.md) | Exactly which controller paths, engines and browsers are verified, and what is not |
 | [Desktop app](desktop/README.md) · [SDK](sdk/README.md) | Package-level notes |
 | [Changelog](CHANGELOG.md) | Release history |
 
