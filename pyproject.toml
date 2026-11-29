@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "kitty-game-composer"
-version = "0.2.0"
+version = "0.2.1"
 description = "Kitty, the game composer: declare a retro game session in one gamecomposer.yml and run it on the local Kiri runtime"
 readme = { file = "docs/pypi/README.md", content-type = "text/markdown" }
 license = "MIT"

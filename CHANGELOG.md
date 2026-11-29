@@ -8,6 +8,8 @@ All notable changes to Kitty are recorded here. The format follows [Keep a Chang
 
 ### Changed
 
+- The Python CLI `kitty-game-composer` and the npm launcher `@kitty-game-composer/cli` are both versioned 0.2.1, matching the desktop release.
+
 - The desktop app reads the public registry from the pinned `2026.11.29` commit (`ecdb90a4`) with its SHA-256, instead of the original `v1.0.0` pin. Discover loads the catalog at runtime with 83 entries after local N64 entries are added.
 - The macOS arm64 build is versioned 0.2.1 and carries the current registry pin.
 
