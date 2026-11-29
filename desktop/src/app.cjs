@@ -6,6 +6,7 @@ const { createDesktopHandlers, isLoopbackUrl } = require('./main.cjs');
 const { createInsight } = require('./insight.cjs');
 const { createTrayController } = require('./tray.cjs');
 const { createSettingsStore } = require('./settings.cjs');
+const { createPlayerWindowOpener } = require('./player-window.cjs');
 const { PRODUCT_NAME } = require('./product.js');
 
 const repositoryRoot = path.resolve(__dirname, '../..');
@@ -69,8 +70,9 @@ function boot(overrides = {}) {
       const icon = nativeImage.createFromPath(ICON_PATH);
       if (!icon.isEmpty()) app.dock.setIcon(icon);
     }
+    const openPlayerWindow = createPlayerWindowOpener(BrowserWindow);
     handlers = createDesktopHandlers({
-      ipcMain, dialog, shell, repositoryRoot, userDataPath: app.getPath('userData'),
+      ipcMain, dialog, shell, openPlayerWindow, repositoryRoot, userDataPath: app.getPath('userData'),
       // Unpackaged runs (electron . / scripts) report Electron's own version from
       // app.getVersion(); main.cjs reads desktop/package.json instead.
       appInfo: { name: PRODUCT_NAME, version: app.isPackaged ? app.getVersion() : '', electron: process.versions.electron, chrome: process.versions.chrome, packaged: app.isPackaged },
@@ -115,7 +117,7 @@ function boot(overrides = {}) {
         actions: {
           openApp: () => showWindow(),
           newSandbox: () => showWindow({ kind: 'newSandbox' }),
-          openPlayer: async (url) => { if (isLoopbackUrl(url)) await shell.openExternal(url); },
+          openPlayer: async (url) => { if (isLoopbackUrl(url)) await openPlayerWindow(url); },
           showInApp: (sandbox) => showWindow({ kind: 'sandbox', manifest: sandbox.manifest, instance: sandbox.instance, service: sandbox.service }),
           showLogs: (sandbox) => showWindow({ kind: 'logs', manifest: sandbox.manifest, instance: sandbox.instance, service: sandbox.service }),
           stop: (sandbox) => handlers.trayLifecycle({ operation: 'stop', configPath: sandbox.manifest, instance: sandbox.instance || '1', service: sandbox.service }),

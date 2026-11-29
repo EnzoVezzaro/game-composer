@@ -1,0 +1,336 @@
+{
+  "startedAt": "2026-11-29T01:25:20.240Z",
+  "container": "gc-132d25cc84be-nes",
+  "projectId": "132d25cc84be",
+  "electron": "/Users/mac/orca/workspaces/game-composer/gc-player-window/desktop/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron",
+  "checks": [
+    {
+      "name": "sandbox is running from this worktree",
+      "ok": true,
+      "detail": {
+        "container": "gc-132d25cc84be-nes",
+        "state": "running"
+      }
+    },
+    {
+      "name": "Open player creates a native Kitty player window",
+      "ok": true,
+      "detail": [
+        {
+          "title": "Kitty player",
+          "content": [
+            1024,
+            779
+          ],
+          "outer": [
+            1024,
+            811
+          ],
+          "url": "http://127.0.0.1:50784/"
+        },
+        {
+          "title": "Kitty",
+          "content": [
+            1280,
+            768
+          ],
+          "outer": [
+            1280,
+            800
+          ],
+          "url": "file:///Users/mac/orca/workspaces/game-composer/gc-player-window/desktop/src/index.html"
+        }
+      ]
+    },
+    {
+      "name": "requested game-view window is 1024x960 with brand icon",
+      "ok": true,
+      "detail": {
+        "width": 1024,
+        "height": 960,
+        "useContentSize": true,
+        "title": "Kitty player",
+        "icon": "/Users/mac/orca/workspaces/game-composer/gc-player-window/desktop/assets/brand/png/icon-512.png",
+        "backgroundColor": "#000000",
+        "autoHideMenuBar": true,
+        "webPreferences": {
+          "contextIsolation": true,
+          "nodeIntegration": false,
+          "sandbox": true
+        }
+      }
+    },
+    {
+      "name": "native window title stays Kitty player after page load",
+      "ok": true,
+      "detail": "Kitty player"
+    },
+    {
+      "name": "native window uses the game width and all available height",
+      "ok": true,
+      "detail": {
+        "requested": [
+          1024,
+          960
+        ],
+        "workArea": {
+          "width": 1440,
+          "height": 811
+        },
+        "actual": [
+          1024,
+          779
+        ]
+      }
+    },
+    {
+      "name": "native window loads the loopback player URL",
+      "ok": true,
+      "detail": "http://127.0.0.1:50784/"
+    },
+    {
+      "name": "only one dedicated player window",
+      "ok": true,
+      "detail": [
+        "Kitty player",
+        "Kitty"
+      ]
+    },
+    {
+      "name": "256x240 canvas fills the available native game view at its native aspect ratio",
+      "ok": true,
+      "detail": {
+        "display": {
+          "width": 830.9296875,
+          "height": 778.9921875,
+          "inner": [
+            1024,
+            779
+          ],
+          "canvas": [
+            256,
+            240
+          ]
+        },
+        "native": {
+          "title": "Kitty player",
+          "content": [
+            1024,
+            779
+          ],
+          "outer": [
+            1024,
+            811
+          ],
+          "url": "http://127.0.0.1:50784/"
+        }
+      }
+    },
+    {
+      "name": "stream and audio are running with overlay visible",
+      "ok": true,
+      "detail": {
+        "videoCount": 4,
+        "audioMsgCount": 5,
+        "audioContextStates": [
+          {
+            "state": "running",
+            "sampleRate": 44100,
+            "currentTime": 0.20317460317460317
+          }
+        ]
+      }
+    },
+    {
+      "name": "overlay visibly shows Play, Save and Load",
+      "ok": true,
+      "detail": {
+        "start": true,
+        "save": true,
+        "load": true,
+        "controlsHidden": false
+      }
+    },
+    {
+      "name": "H hides the overlay and keeps a restore hint",
+      "ok": true,
+      "detail": {
+        "toggle": "Show controls (H)",
+        "expanded": "false",
+        "hintVisible": true,
+        "startVisible": false
+      }
+    },
+    {
+      "name": "video frames keep arriving while controls are hidden",
+      "ok": true,
+      "detail": {
+        "beforeHide": {
+          "video": 14,
+          "audio": 14
+        },
+        "afterHide": {
+          "video": 123,
+          "audio": 123,
+          "socketClosedAt": null,
+          "audioStates": [
+            "running"
+          ]
+        }
+      }
+    },
+    {
+      "name": "audio keeps arriving while controls are hidden",
+      "ok": true,
+      "detail": {
+        "beforeHide": {
+          "video": 14,
+          "audio": 14
+        },
+        "afterHide": {
+          "video": 123,
+          "audio": 123,
+          "socketClosedAt": null,
+          "audioStates": [
+            "running"
+          ]
+        }
+      }
+    },
+    {
+      "name": "stream socket and AudioContext stay open while hidden",
+      "ok": true,
+      "detail": {
+        "video": 123,
+        "audio": 123,
+        "socketClosedAt": null,
+        "audioStates": [
+          "running"
+        ]
+      }
+    },
+    {
+      "name": "toggle restores Play, Save and Load",
+      "ok": true,
+      "detail": {
+        "start": true,
+        "save": true,
+        "load": true,
+        "hintVisible": false,
+        "toggle": "Hide controls (H)"
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "a-native-player-window",
+      "file": "tests/e2e-player-window/artifacts/a-native-player-window.png",
+      "bytes": 40934,
+      "sha256": "a2e1ad98e628624651466dc24e704575e5ecfc97f3e1560f5e50a91f8ee489f1",
+      "at": "2026-11-29T01:25:34.645Z"
+    },
+    {
+      "name": "b-overlay-visible",
+      "file": "tests/e2e-player-window/artifacts/b-overlay-visible.png",
+      "bytes": 64156,
+      "sha256": "748a8c684347d041aa78d1499aca4178b22e1101f25a107a52743a3ec4fd2ec1",
+      "at": "2026-11-29T01:25:35.476Z"
+    },
+    {
+      "name": "c-overlay-hidden-game-running",
+      "file": "tests/e2e-player-window/artifacts/c-overlay-hidden-game-running.png",
+      "bytes": 49558,
+      "sha256": "ef3ed18f1fc3cb986d8d77e643424f4de0196d54073e040a8c20c2d18f5aebf8",
+      "at": "2026-11-29T01:25:37.405Z"
+    },
+    {
+      "name": "d-overlay-shown-again",
+      "file": "tests/e2e-player-window/artifacts/d-overlay-shown-again.png",
+      "bytes": 62976,
+      "sha256": "2c7b6accfb90ba383cac3dc9d0e8b812f2f8d4182960dea0adabd684ac3f76cc",
+      "at": "2026-11-29T01:25:37.533Z"
+    }
+  ],
+  "steps": [
+    {
+      "step": "opened 02-nes-local-homebrew template",
+      "at": "2026-11-29T01:25:26.393Z"
+    },
+    {
+      "step": "Start nes (throwaway sandbox)",
+      "at": "2026-11-29T01:25:26.445Z"
+    },
+    {
+      "step": "clicked Open player; native window appeared",
+      "at": "2026-11-29T01:25:34.340Z"
+    },
+    {
+      "step": "Down nes (throwaway)",
+      "at": "2026-11-29T01:25:37.557Z"
+    }
+  ],
+  "app": {
+    "name": "game-composer-desktop-shell",
+    "electron": "38.8.6",
+    "chrome": "140.0.7339.249"
+  },
+  "sandboxUrl": "127.0.0.1:50784/",
+  "windows": [
+    {
+      "title": "Kitty player",
+      "content": [
+        1024,
+        779
+      ],
+      "outer": [
+        1024,
+        811
+      ],
+      "url": "http://127.0.0.1:50784/"
+    },
+    {
+      "title": "Kitty",
+      "content": [
+        1280,
+        768
+      ],
+      "outer": [
+        1280,
+        800
+      ],
+      "url": "file:///Users/mac/orca/workspaces/game-composer/gc-player-window/desktop/src/index.html"
+    }
+  ],
+  "workArea": {
+    "width": 1440,
+    "height": 811
+  },
+  "sizeClamp": {
+    "requested": [
+      1024,
+      960
+    ],
+    "workArea": {
+      "width": 1440,
+      "height": 811
+    },
+    "actual": [
+      1024,
+      779
+    ]
+  },
+  "canvasDisplay": {
+    "width": 830.9296875,
+    "height": 778.9921875,
+    "inner": [
+      1024,
+      779
+    ],
+    "canvas": [
+      256,
+      240
+    ]
+  },
+  "endedAt": "2026-11-29T01:25:37.533Z",
+  "containerRemoved": true
+}

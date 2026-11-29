@@ -1,6 +1,37 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>VOID LANCER · Game Composer</title>
-<style>body{background:#171b23;color:#fafafa;font:18px system-ui;max-width:40rem;margin:5vh auto;padding:1rem}button{font:inherit;padding:.6rem 1.3rem}#screen{display:block;width:100%;max-width:512px;aspect-ratio:256/240;margin:1rem 0;background:#000;image-rendering:pixelated}</style>
-<h1>VOID LANCER</h1><p>Press Enter or Start to begin. Use Up/Down to move; press X or gamepad A to serve. Z is B, Shift is Select. The game runs inside the container; this page only shows its picture and sound and sends your buttons.</p><button id="start">Play</button><button id="save" disabled>Save</button> <button id="load" disabled>Load save</button><canvas id="screen" width="256" height="240"></canvas><output id="status" aria-live="polite"></output>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>VOID LANCER · Kitty player</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+body{color:#fafafa;font:16px system-ui,-apple-system,sans-serif}
+#stage{position:fixed;inset:0;display:grid;place-items:center;background:#000}
+/* Native player: 256x240 game pixels at 4x fill a 1024x960 content window. */
+#screen{display:block;width:min(100vw,calc(100vh * 256 / 240));height:auto;aspect-ratio:256/240;image-rendering:pixelated;background:#000;outline:none}
+#toggle-controls,#hidden-hint{position:absolute;right:1rem;z-index:3}
+#toggle-controls{top:1rem;padding:.55rem .9rem;border:1px solid #b8f03a;border-radius:999px;background:#101411ee;color:#b8f03a;cursor:pointer;font-size:.9rem}
+#toggle-controls:hover,#toggle-controls:focus-visible{background:#b8f03a;color:#101411}
+#hidden-hint{top:3.7rem;display:none;padding:.45rem .75rem;border-radius:.5rem;background:#101411dd;color:#fafafa;font-size:.85rem}
+body[data-controls="hidden"] #hidden-hint{display:block}
+#controls{position:absolute;inset:auto 0 0 0;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:center;padding:1rem;background:linear-gradient(0deg,#000000f2,#000000bb 60%,transparent);border-top:1px solid #ffffff22}
+#controls[hidden]{display:none}
+#controls button{font:inherit;padding:.6rem 1.3rem;border-radius:.4rem;border:1px solid #fafafa;background:#171b23;color:#fafafa;cursor:pointer}
+#controls button:hover:not(:disabled){border-color:#b8f03a;color:#b8f03a}
+#controls button:disabled{opacity:.45;cursor:not-allowed}
+#controls output{font-size:.9rem;min-width:16rem;text-align:center;color:#b8f03a}
+#controls .hint{flex-basis:100%;text-align:center;font-size:.8rem;color:#cdcdd3}
+</style>
+<div id="stage">
+  <canvas id="screen" width="256" height="240" tabindex="0" aria-label="VOID LANCER game picture"></canvas>
+  <button id="toggle-controls" type="button" aria-controls="controls" aria-expanded="true">Hide controls (H)</button>
+  <p id="hidden-hint">Controls hidden — press H or click “Show controls” to bring them back.</p>
+  <div id="controls" role="group" aria-label="Game commands">
+    <button id="start" type="button">Play</button>
+    <button id="save" type="button" disabled>Save</button>
+    <button id="load" type="button" disabled>Load save</button>
+    <output id="status" aria-live="polite"></output>
+    <p class="hint">Enter Start · ↑/↓ Move · X A · Z B · Shift Select · H hide controls</p>
+  </div>
+</div>
 <script>
 (() => {
   const status = document.querySelector('#status');
@@ -8,6 +39,9 @@
   const ctx = canvas.getContext('2d');
   const image = ctx.createImageData(256, 240);
   const startButton = document.querySelector('#start');
+  const controls = document.querySelector('#controls');
+  const toggleButton = document.querySelector('#toggle-controls');
+  const hiddenHint = document.querySelector('#hidden-hint');
   const actionButtons = ['save', 'load'].map(id => document.getElementById(id));
   const KEYS = { ArrowUp: 'UP', ArrowDown: 'DOWN', ArrowLeft: 'LEFT', ArrowRight: 'RIGHT', Enter: 'START',
     ShiftLeft: 'SELECT', ShiftRight: 'SELECT', KeyX: 'A', KeyZ: 'B', KeyY: 'B' };
@@ -17,6 +51,24 @@
 
   const say = text => { status.textContent = text; };
   const send = msg => { if (socket && socket.readyState === WebSocket.OPEN) socket.send(JSON.stringify(msg)); };
+
+  // <overlay-toggle>
+  // Only the control strip is hidden: the canvas, animation loop, stream socket
+  // and AudioContext keep running so hiding controls never interrupts the game.
+  function setControlsHidden(hidden) {
+    controls.hidden = Boolean(hidden);
+    document.body.dataset.controls = controls.hidden ? 'hidden' : 'visible';
+    toggleButton.textContent = controls.hidden ? 'Show controls (H)' : 'Hide controls (H)';
+    toggleButton.setAttribute('aria-expanded', String(!controls.hidden));
+    hiddenHint.setAttribute('aria-hidden', String(!controls.hidden));
+  }
+  function toggleControls() {
+    setControlsHidden(!controls.hidden);
+    if (document.activeElement === toggleButton) toggleButton.blur();
+  }
+  // </overlay-toggle>
+  toggleButton.addEventListener('click', toggleControls);
+  setControlsHidden(false);
 
   function draw() {
     if (pendingFrame) { image.data.set(pendingFrame); ctx.putImageData(image, 0, 0); pendingFrame = null; }
@@ -76,7 +128,15 @@
     requestAnimationFrame(loop);
   }
 
-  addEventListener('keydown', e => { const b = KEYS[e.code]; if (b && socket) { keys.add(b); e.preventDefault(); } });
+  addEventListener('keydown', e => {
+    if (e.code === 'KeyH' && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      e.preventDefault();
+      toggleControls();
+      return;
+    }
+    const b = KEYS[e.code];
+    if (b && socket) { keys.add(b); e.preventDefault(); }
+  });
   addEventListener('keyup', e => { const b = KEYS[e.code]; if (b) { keys.delete(b); e.preventDefault(); } });
   addEventListener('blur', () => keys.clear());
 
