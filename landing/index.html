@@ -3,16 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kitty: game sandbox app for creators and developers</title>
-<meta name="description" content="Kitty reads a gamecomposer.yml manifest, verifies pinned assets and launches game sessions through the local Kiri runtime.">
+<title>Kitty: retro games in a local sandbox</title>
+<meta name="description" content="Kitty is an open-source desktop app that sets up a retro game from one manifest file, runs it in a local Kiri sandbox and opens it in a native player window.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Kitty: game sandbox app for creators and developers">
-<meta property="og:description" content="Preview a template, validate its manifest and launch the session through Kiri.">
+<meta property="og:title" content="Kitty: retro games in a local sandbox">
+<meta property="og:description" content="Set up a game from one gamecomposer.yml file. Kiri runs it on your machine, and you play in Kitty's own window or from your phone.">
 <meta property="og:image" content="share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kitty's Studio home screen with the pixel-art cat logo and quick-start cards">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/brand/mark-small.svg" type="image/svg+xml">
 <meta name="theme-color" content="#f5f7f0">
-<!-- <link rel="canonical" href="https://github.com/EnzoVezzaro/game-composer"> -->
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
 
@@ -23,9 +25,7 @@
 <link rel="stylesheet" href="assets/ui/cards.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
 <link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
-<link rel="stylesheet" href="assets/layout/layout.css">
 <link rel="stylesheet" href="assets/icons/icon.css">
-<link rel="stylesheet" href="assets/layout/demo.css">
 <style>
 :root {
   --p-bg: #f5f7f0; --p-surface: #fbfbf6; --p-ink: #0b1a25; --p-muted: #576162;
@@ -41,12 +41,6 @@
 }
 </style>
 <link rel="stylesheet" href="assets/ui/base.css">
-<link rel="stylesheet" href="assets/ui/window/fragment.css">
-<link rel="stylesheet" href="assets/ui/code/fragment.css">
-<link rel="stylesheet" href="assets/ui/files/fragment.css">
-<link rel="stylesheet" href="assets/ui/checklist/fragment.css">
-<link rel="stylesheet" href="assets/ui/terminal-run/fragment.css">
-<link rel="stylesheet" href="assets/ui/notify/fragment.css">
 
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="assets/backgrounds/backgrounds.js"></script>
@@ -56,107 +50,73 @@
 <link rel="modulepreload" href="assets/moments/line-carries-colour/moment.js">
 
 <style>
-/* drawn product UI stays a lit screen on the warm page */
-.ui { --fx-bg: #ffffff; --fx-surface: #f3f3f0; --fx-ink: #16181a; --fx-muted: #5c625c; --fx-accent: #1f3b2b; --fx-accent-ink: #ffffff; }
-
 /* the owner's pixel-art mark, on its own dark tile */
 .brand-mark { display: block; border-radius: var(--r-md); background: #100b18; }
 
-/* the hero's lit art: one soft light, no shader */
-.hero__art { background:
-  radial-gradient(72% 62% at 16% 10%, color-mix(in oklab, var(--ground-surface) 82%, white), transparent 72%),
-  radial-gradient(58% 54% at 92% 100%, color-mix(in oklab, var(--ground-bg) 74%, var(--ground-accent)), transparent 74%),
-  var(--ground-bg); }
-.hero__art > .ly-piece--note { left: var(--s-6); bottom: var(--s-6); width: 300px; z-index: 2; }
-.hero__proof { font-size: var(--t-small); color: var(--muted); }
-.hero__art .d-row { grid-template-columns: 36px minmax(0, 1fr) 64px; }
-.hero__art .d-main { padding-right: var(--ly-cut-room); }
-@media (max-width: 1023px) {
-  .hero__art .d-side, .hero__art .d-btn { display: none; }
-  .hero__art .d-win__body { grid-template-columns: minmax(0, 1fr); }
-  .hero__art > .ly-piece--note { left: var(--s-4); bottom: var(--s-4); width: 270px; }
-}
+/* real app screenshots: one framed picture, no drawn mock around it */
+.shot { margin: 0; min-width: 0; }
+.shot__frame { display: block; overflow: hidden; border: 1px solid color-mix(in oklab, var(--p-ink) 14%, transparent); border-radius: 14px; background: #fff; box-shadow: 0 1px 2px rgb(11 26 37 / 6%), 0 18px 48px -18px rgb(11 26 37 / 28%); }
+.shot__frame img { display: block; width: 100%; height: auto; }
+.shot--dark .shot__frame { background: #0f1218; }
+.shot figcaption { margin-top: var(--s-3); font-size: var(--t-small); color: var(--muted); max-width: 70ch; }
+.shot-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--card-gap); margin-top: var(--s-7); }
+@media (max-width: 1023px) { .shot-pair { grid-template-columns: minmax(0, 1fr); } }
 
-/* the catalog's one app window: list beside the open manifest, no box behind it */
-.app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
-.app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
-.app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
-.app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
-.app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
-@media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
-@media (max-width: 1023px) {
-  .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
-  .app > .app__pane--list { max-height: 252px; }
-  .app > .app__pane--list::after { display: none; }
-  .app .ui-win__side { display: none; }
-  .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
-  .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
-}
-@media (max-width: 639px) {
-  .app.ui { grid-template-rows: minmax(0, 1fr); }
-  .app > .app__pane--list { display: none; }
-  .app > .app__pane + .app__pane { border-top: 0; }
-}
+.hero { padding-top: clamp(40px, 7vw, 96px); }
+.hero__text { max-width: 46rem; }
+.hero__lead { font-size: var(--t-lead); margin-top: var(--s-5); max-width: 40rem; }
+.hero__proof { font-size: var(--t-small); color: var(--muted); margin-top: var(--s-4); }
+.hero .btn-row { margin-top: var(--s-6); }
+.hero .shot { margin-top: clamp(32px, 5vw, 64px); }
 
-#wizard .wizard__prep { display: none; }
-#wizard .panel { --p-h: 320px; }
-#wizard .stage > .at-rise { --ax: 20px; --ay: 24px; }
-#wizard .ui-files, #wizard .ui-term, #wizard .ui-notify { min-width: 0; }
-#wizard .ui-files__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-#wizard .ui-term__cwd, #wizard .ui-term__path, #wizard .ui-note__body, #wizard .ui-note__title time, #wizard .ui-term__sum, #wizard .ui-term__dim { display: none; }
-@media (min-width: 640px) and (max-width: 1023px) { #wizard { --h: 1; } #wizard .grid > .card { grid-column: auto / span 6; } #wizard .panel { --p-h: 130px; } }
-@media (min-width: 800px) and (max-width: 850px) { #wizard .panel { --p-h: 210px; } }
-@media (min-width: 768px) and (max-width: 780px) { #sandboxes { --padt: 40px; } #evidence { --padt: 280px; } }
-@media (max-width: 639px) { #wizard { --h: 2; } #wizard .card:nth-child(4) { display: none; } #wizard .panel { --p-h: 170px; } #wizard .stage > .at-rise { --ay-sm: 18px; } #wizard .wizard__prep { display: grid; margin-top: var(--s-6); } #questions { --h: 1; } #questions .section-head img { width: 64px; height: 64px; } #contact { --padt: 48px; --padb: 8px; } #contact .close__word { font-size: 44px; } #contact .closing__links { gap: var(--s-3); } #contact .footer__legal { padding-top: 0; } #contact .closing__links > .grid > div:nth-child(n+3) { display: none; } #contact .closing__cta .t-lead { display: none; } #contact .closing__cta { padding-bottom: var(--s-2); } #contact .close__word { display: none; } #sandboxes { --padb: 24px; } #sandboxes .ui-win__crumb { display: none; } }
-@media (max-width: 1279px) { #sandboxes .ui-win__crumb { display: none; } }
+.split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 64px); align-items: start; }
+.split--flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.split--flip > .split__text { order: 2; }
+.split__text > * + * { margin-top: var(--s-4); }
+@media (max-width: 1023px) { .split, .split--flip { grid-template-columns: minmax(0, 1fr); } .split--flip > .split__text { order: 0; } }
+
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--card-gap); margin-top: var(--s-6); list-style: none; padding: 0; }
+.steps li { padding-top: var(--s-4); border-top: 2px solid var(--p-ink); }
+.steps h3 { margin: var(--s-2) 0; font-size: var(--t-lead); }
+@media (max-width: 1023px) { .steps { grid-template-columns: minmax(0, 1fr); } }
+
+.facts { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s-3); }
+.facts li { padding-left: 1.4em; position: relative; }
+.facts li::before { content: ""; position: absolute; left: 0; top: .55em; width: .55em; height: .55em; background: var(--p-accent); outline: 1.5px solid var(--p-ink); }
+
+.code { margin: 0; padding: var(--s-5); border-radius: 12px; background: var(--p-inv-bg); color: var(--p-inv-ink); font: 400 14px/1.7 var(--font-mono); overflow-x: auto; }
+.code b { color: var(--p-accent); font-weight: 400; user-select: none; }
 
 /* the name stands, it is not cropped by its own line box */
 .close__word { line-height: 1.06; padding-top: 0.04em; font-size: clamp(64px, 13vw, 188px); }
 #contact .closing__links > .grid > div { grid-column: auto / span 3; }
 @media (min-width: 640px) and (max-width: 1023px) { #contact .closing__links > .grid > div { grid-column: auto / span 6; } }
-@media (max-width: 639px) { #contact { --padt: 44px; --padb: 52px; } #contact .close__word { font-size: 56px; } #contact .closing__links > .grid > div { grid-column: auto / span 6; } #sandboxes { --padt: 92px; } }
+@media (max-width: 639px) {
+  #contact { --padt: 44px; --padb: 52px; }
+  #contact .close__word { display: none; }
+  #contact .closing__links > .grid > div { grid-column: auto / span 6; }
+  .code { font-size: 12.5px; padding: var(--s-4); }
+}
 
 /* the moment's cover begins where the ground changes, not at the section's box edge */
-#evidence { border-top: clamp(8px, 1.2vw, 18px) solid var(--p-bg); }
-#sandboxes .frame--split { background: var(--p-accent); }
-@media (max-width: 1279px) { .hero__art .d-btn, .hero__art .d-tabs span:nth-of-type(3) { display: none; } }
-#sandboxes .ui-win__age { display: none; }
-@media (max-width: 1023px) { #sandboxes .at-over { display: none; } }
-@media (max-width: 639px) { #catalog .ui-code__chip { display: none; } #catalog .ui-code { min-width: 0; } }
-@media (min-width: 640px) { #questions .faq > .faq__item { padding-block: var(--s-7); } }
+#limits { border-top: clamp(8px, 1.2vw, 18px) solid var(--p-bg); }
+@media (min-width: 640px) { #questions .faq > .faq__item { padding-block: var(--s-6); } }
 </style>
 </head>
 <body>
-<!-- type: software
-     deal: hero collage; palette aligned to the owner's kitti_screen.png (warm off-white #f5f7f0 ground, chartreuse #d1f760 accent, deep navy #0b1a25 ink); type Silkscreen pixel display + Host Grotesk text + JetBrains Mono; nav-centre; footer-statement; close-word; surface-pairs; buttons arrow; the owner's pixel-art Kitty logo (kitty_logo.png, main @ 3dd7b98) is the primary mark in the hero and footer on its dark tile; grounds: lit art in the hero only.
-     moment: line-carries-colour in Evidence; hero entrance: the name arrives first, then what to do; hover: every link answers. -->
+<!-- Screenshots: every picture under assets/screenshots/ is a capture of the real Kitty app.
+     Source path and SHA-256 for each file are recorded in landing/CREDITS.md. -->
 
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
-    <a class="skip-link" href="#top">Skip to content</a>
-    <a class="nav__logo" href="#top"><img src="assets/brand/lockup-dark.svg" alt="Kitty" width="130" height="34"></a>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="nav__logo" href="#top"><img src="assets/brand/lockup-dark.svg" alt="Kitty home" width="130" height="34"></a>
     <nav class="nav__links" aria-label="Main">
-      <div class="nav__item">
-        <a class="nav__link" href="#catalog">Preview <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <div class="nav__menu">
-          <div class="wrap grid">
-            <div class="menu-col span-3">
-              <p class="t-label">Start</p>
-              <a href="#catalog">Preview<span>Open a manifest before you create</span></a>
-              <a href="#wizard">Create wizard<span>Choose a local ROM or a URL</span></a>
-            </div>
-            <div class="menu-col span-3">
-              <p class="t-label">Run</p>
-              <a href="#sandboxes">Sandboxes overview<span>Status, ports and actions</span></a>
-              <a href="#evidence">Evidence<span>Scoped claims and limits</span></a>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="nav__item"><a class="nav__link" href="#wizard">Wizard</a></div>
-      <div class="nav__item"><a class="nav__link" href="#sandboxes">Sandboxes</a></div>
-      <div class="nav__item"><a class="nav__link" href="#evidence">Evidence</a></div>
-      <div class="nav__item"><a class="nav__link" href="#questions">Questions</a></div>
+      <div class="nav__item"><a class="nav__link" href="#discover">Discover</a></div>
+      <div class="nav__item"><a class="nav__link" href="#create">Create</a></div>
+      <div class="nav__item"><a class="nav__link" href="#worlds">Worlds</a></div>
+      <div class="nav__item"><a class="nav__link" href="#player">Player</a></div>
+      <div class="nav__item"><a class="nav__link" href="#questions">FAQ</a></div>
     </nav>
     <div class="nav__actions">
       <a class="btn btn--primary" href="https://github.com/EnzoVezzaro/game-composer">Get Kitty<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
@@ -167,285 +127,216 @@
   </div>
 </header>
 
-<main id="top">
-  <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
+<main id="main">
+  <section class="hero" id="top" data-enter aria-labelledby="hero-h">
     <div class="wrap">
-      <div class="hero-text grid hero__grid">
-        <div class="hero__text span-5">
-          <h1 id="hero-h">Game sandbox app for creators and developers</h1>
-          <p class="hero__lead">Kitty reads a gamecomposer.yml manifest, verifies its pinned assets and launches the session through the local Kiri runtime. Preview a template before you create it.</p>
-          <div class="btn-row">
-            <a class="btn btn--primary" href="https://github.com/EnzoVezzaro/game-composer">Get Kitty<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-            <a class="btn btn--secondary" href="../README.md">Read the docs</a>
-          </div>
-          <p class="hero__proof">10 runnable templates in the catalog.</p>
+      <div class="hero__text">
+        <p class="t-label">Open-source desktop app</p>
+        <h1 id="hero-h">Retro games in a sandbox on your own machine</h1>
+        <p class="hero__lead">Kitty sets up a game from one <code>gamecomposer.yml</code> file that names the console, emulator, game, controls and save folders. Kiri runs it in a Linux sandbox on your computer, and you play in Kitty's own player window.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="https://github.com/EnzoVezzaro/game-composer">Get Kitty on GitHub<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--secondary" href="#discover">See the app</a>
         </div>
-        <div class="hero__art span-6 start-7" role="img" aria-label="Kitty's Sandboxes view with two running sessions and a status card">
-          <div class="ly-piece ly-piece--main d-win" aria-hidden="true">
-            <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><img class="brand-mark" src="assets/brand/kitty_logo.png" alt="Kitty, the game composer" width="18" height="18"><span>Kitty / Sandboxes</span></div>
-            <div class="d-win__body">
-              <div class="d-side">
-                <span><i></i>Project</span><span class="is-on"><i></i>Sandboxes</span><span><i></i>Registry</span><span><i></i>Consoles</span><span><i></i>Games</span><span><i></i>Controllers</span>
-                <span class="d-side__label">This project</span><span><i></i>2 instances</span>
-              </div>
-              <div class="d-main">
-                <div class="d-main__head"><h4>Sandboxes</h4><span class="d-btn">New instance</span></div>
-                <div class="d-tabs"><span class="is-on">Running 2</span><span>Unknown 0</span><span>Stopped 0</span></div>
-                <div class="d-rows">
-                  <div class="d-row"><span class="d-thumb" style="background:#d9ccb7"><img src="assets/brand/mark-small.svg" alt="" width="36" height="36"></span><div><b>NES · Table tennis</b><small>Instance 1</small></div><span class="num">Running</span></div>
-                  <div class="d-row"><span class="d-thumb" style="background:#c6d3df"><img src="assets/brand/mark-small.svg" alt="" width="36" height="36"></span><div><b>SNES · Rooftop run</b><small>Instance 1</small></div><span class="num">Running</span></div>
-                  <div class="d-row"><span class="d-thumb" style="background:#cdd6c6"></span><div><b>Console duo</b><small>Two services</small></div><span class="num">Unknown</span></div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="ly-piece ly-piece--note d-card" aria-hidden="true" data-ly-steps="700">
-            <div class="d-card__row"><h5>Kiri status</h5><span class="d-chip" data-step data-step-at="4">Running</span></div>
-            <div class="d-note__line" data-step><i>✓</i><span><b>2 sandboxes</b> running</span></div>
-            <div class="d-note__line" data-step><i>✓</i><span><b>Player</b> on loopback</span></div>
-            <div class="d-note__line" data-step><i>✓</i><span>Status read from Kiri</span></div>
-          </div>
+        <p class="hero__proof">MIT licensed. Ten templates included. Homebrew games only: no commercial ROMs, BIOS or firmware.</p>
+      </div>
+      <figure class="shot">
+        <span class="shot__frame">
+          <img src="assets/screenshots/studio-home-1600.webp"
+               srcset="assets/screenshots/studio-home-800.webp 800w, assets/screenshots/studio-home-1600.webp 1600w"
+               sizes="(min-width: 1360px) 1280px, calc(100vw - 32px)"
+               width="1600" height="731" fetchpriority="high"
+               alt="Kitty's Studio home screen. A sidebar with the pixel-art Kitty cat logo lists Studio, Worlds, Discover, Library and Settings. The main area shows an Open file button, Runtime ready and Registry online status chips, and three quick-start cards: Create a sandbox, Discover a template and Open your worlds.">
+        </span>
+        <figcaption>Studio home: open a project, start from a template or jump to your running worlds.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="discover" aria-labelledby="discover-h">
+    <div class="wrap">
+      <div class="split">
+        <div class="split__text">
+          <h2 id="discover-h">Browse first, start later</h2>
+          <p class="t-lead">Discover puts templates, consoles, games and controllers in one catalog. Previews are read-only, so nothing starts until you press Create.</p>
+          <p class="t-body">Each template card shows its author, version and licence, and whether its checksum is verified.</p>
         </div>
+        <figure class="shot">
+          <span class="shot__frame">
+            <img src="assets/screenshots/discover-1600.webp"
+                 srcset="assets/screenshots/discover-800.webp 800w, assets/screenshots/discover-1600.webp 1600w"
+                 sizes="(min-width: 1024px) 58vw, calc(100vw - 32px)"
+                 width="1600" height="971" loading="lazy" decoding="async"
+                 alt="Kitty's Discover screen. Filter chips read 10 Templates, 3 Consoles, 3 Games and 4 Controllers above a search field. Template cards for NES URL homebrew, NES local homebrew and NES keyboard first each show MIT licence, a Verified checksum tag and a Preview button.">
+          </span>
+          <figcaption>Discover: search and filter the catalog, then preview a template.</figcaption>
+        </figure>
+      </div>
+      <div class="split split--flip" style="margin-top: clamp(48px, 7vw, 96px)">
+        <div class="split__text">
+          <h3 class="t-lead" style="font-weight:600">Your own library, kept on this computer</h3>
+          <p class="t-body">Add the consoles, games and controllers you use, edit them or remove them. Kitty stores the library in a local SQLite catalog, and a game you add keeps the cover you gave it.</p>
+        </div>
+        <figure class="shot">
+          <span class="shot__frame">
+            <img src="assets/screenshots/library-consoles-1600.webp"
+                 srcset="assets/screenshots/library-consoles-800.webp 800w, assets/screenshots/library-consoles-1600.webp 1600w"
+                 sizes="(min-width: 1024px) 58vw, calc(100vw - 32px)"
+                 width="1600" height="971" loading="lazy" decoding="async"
+                 alt="Kitty's Local library screen on the Consoles tab. Cards with pixel drawings of console hardware list NES custom port, NES low power, N64 fast, SNES low power, N64 two cores, NES high memory and SNES bridged, each with its emulator, CPU and memory settings and Edit and Remove buttons.">
+          </span>
+          <figcaption>Library: consoles with their emulator, CPU and memory settings.</figcaption>
+        </figure>
       </div>
     </div>
   </section>
 
-  <section class="section" id="catalog" aria-labelledby="catalog-h">
+  <section class="section" id="create" aria-labelledby="create-h">
     <div class="wrap">
-      <div class="grid">
-        <div class="section-head span-5">
-          <h2 id="catalog-h">Preview every sandbox before you create it</h2>
-        </div>
-        <div class="span-6 start-7">
-          <p class="t-lead">Search the catalog by template, console, game or controller. Open a manifest read-only, then bring your own ROM or use a pinned URL.</p>
-          <a class="link" href="#wizard">See the wizard</a>
-        </div>
-      </div>
-      <div class="ui app fill" role="img" aria-label="Kitty's template list beside an open gamecomposer.yml manifest" data-ui-pause-host data-visual>
-        <div class="app__pane app__pane--list">
-          <div class="ui ui-panel ui-win" data-ui="window" data-open="Open" data-work="Working" data-done="Reviewed">
-            <div class="ui-win__bar">
-              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="ui-win__crumb"><img src="assets/brand/mark-small.svg" alt="" width="16" height="16">Kitty <i>/</i> <b>Catalog</b></span>
-              <span class="ui-spacer"></span>
-              <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Search</span><span class="ui-kbd">/</span></span>
-            </div>
-            <div class="ui-win__body">
-              <nav class="ui-win__side" aria-hidden="true">
-                <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 9h3l1 1.5h3l1-1.5h3"/><path d="M2.5 9 4 3.5h8L13.5 9v3.5h-11z"/></svg>Templates<em>10</em></span>
-                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="6" r="2.5"/><path d="M3.5 13.5c.6-2.3 2.4-3.5 4.5-3.5s3.9 1.2 4.5 3.5"/></svg>Games</span>
-                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg>Consoles</span>
-                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>Controllers</span>
-                <span class="ui-win__label">Kinds</span>
-                <span class="ui-win__nav"><span class="ui-win__hash">#</span>NES</span>
-                <span class="ui-win__nav"><span class="ui-win__hash">#</span>SNES</span>
-              </nav>
-              <div class="ui-win__main">
-                <div class="ui-win__cols" aria-hidden="true"><span>Template</span><span>Kind</span><span>Licence</span><span>State</span></div>
-                <ul class="ui-win__rows">
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">01</span><span class="ui-win__who">NES URL homebrew</span><span class="ui-win__sub">template · Game Composer · 1.0.0</span><span class="ui-win__st" data-st>MIT</span><span class="ui-win__age">Open</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">02</span><span class="ui-win__who">NES local homebrew</span><span class="ui-win__sub">template · Game Composer · 1.0.0</span><span class="ui-win__st" data-st>MIT</span><span class="ui-win__age">Open</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">03</span><span class="ui-win__who">NES keyboard first</span><span class="ui-win__sub">template · Game Composer · 1.0.0</span><span class="ui-win__st" data-st>MIT</span><span class="ui-win__age">Open</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">04</span><span class="ui-win__who">NES resource boost</span><span class="ui-win__sub">template · Game Composer · 1.0.0</span><span class="ui-win__st" data-st>MIT</span><span class="ui-win__age">Open</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">05</span><span class="ui-win__who">NES no network</span><span class="ui-win__sub">template · Game Composer · 1.0.0</span><span class="ui-win__st" data-st>MIT</span><span class="ui-win__age">Open</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">06</span><span class="ui-win__who">SNES URL homebrew</span><span class="ui-win__sub">template · Game Composer · 1.0.0</span><span class="ui-win__st" data-st>MIT</span><span class="ui-win__age">Open</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">07</span><span class="ui-win__who">SNES local homebrew</span><span class="ui-win__sub">template · Game Composer · 1.0.0</span><span class="ui-win__st" data-st>MIT</span><span class="ui-win__age">Open</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">08</span><span class="ui-win__who">SNES six button</span><span class="ui-win__sub">template · Game Composer · 1.0.0</span><span class="ui-win__st" data-st>MIT</span><span class="ui-win__age">Open</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">09</span><span class="ui-win__who">SNES audio off</span><span class="ui-win__sub">template · Game Composer · 1.0.0</span><span class="ui-win__st" data-st>MIT</span><span class="ui-win__age">Open</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">10</span><span class="ui-win__who">Console duo</span><span class="ui-win__sub">template · Game Composer · 1.0.0</span><span class="ui-win__st" data-st>MIT</span><span class="ui-win__age">Open</span></li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="app__pane app__pane--open">
-          <div class="ui ui-panel ui-code" data-ui="code">
-            <div class="ui-code__tabs">
-              <span class="ui-code__tab is-on"><i class="ui-code__lang">YML</i>gamecomposer.yml</span>
-              <span class="ui-code__tab"><i class="ui-code__lang">YML</i>preview</span>
-              <span class="ui-spacer"></span>
-              <span class="ui-chip ui-chip--plain ui-code__chip" data-code-chip>Read only</span>
-            </div>
-            <pre class="ui-code__pre"><code><span class="ui-code__ln" data-n="1"><span class="k">apiVersion:</span> gamecomposer.dev/v0.2</span>
-<span class="ui-code__ln" data-n="2"><span class="k">name:</span> color-arcade</span>
-<span class="ui-code__ln" data-n="3"><span class="k">runtime:</span></span>
-<span class="ui-code__ln" data-n="4">  <span class="k">engine:</span> kiri</span>
-<span class="ui-code__ln" data-n="5"><span class="k">services:</span></span>
-<span class="ui-code__ln" data-n="6">  <span class="k">nes:</span></span>
-<span class="ui-code__ln" data-n="7">    <span class="k">console:</span></span>
-<span class="ui-code__ln" data-n="8">      <span class="k">platform:</span> nes</span>
-<span class="ui-code__ln" data-n="9">    <span class="k">environment:</span></span>
-<span class="ui-code__ln is-mark" data-n="10">      <span class="k">os:</span> linux</span>
-<span class="ui-code__ln" data-n="11">    <span class="k">emulator:</span></span>
-<span class="ui-code__ln" data-n="12">      <span class="k">source:</span></span>
-<span class="ui-code__ln" data-n="13">        <span class="k">path:</span> ./examples/nes/image</span>
-<span class="ui-code__ln" data-n="14">    <span class="k">game:</span></span>
-<span class="ui-code__ln" data-n="15">      <span class="k">title:</span> 8-Bit Table Tennis</span>
-<span class="ui-code__ln" data-n="16">    <span class="k">controls:</span></span>
-<span class="ui-code__ln" data-n="17">      <span class="k">gamepads:</span> 1</span>
-<span class="ui-code__ln" data-n="18">    <span class="k">storage:</span></span>
-<span class="ui-code__ln" data-n="19">      <span class="k">saves:</span> ./data/saves</span></code></pre>
-            <div class="ui-code__hint" data-code-hint><span class="ui-dot"></span><span data-code-text>Schema v0.2 · SHA-256 pinned</span></div>
-          </div>
-        </div>
+      <div class="section-head"><h2 id="create-h">From a ROM to a running sandbox in three steps</h2></div>
+      <ol class="steps">
+        <li><span class="step-num">1</span><h3>Select</h3><p>Start from a template, a set from your library, a local ROM, or an emulator URL plus a game URL. One click fills in an N64 example that uses gopher64.</p></li>
+        <li><span class="step-num">2</span><h3>Configure</h3><p>Name the sandbox and check its settings before anything is written.</p></li>
+        <li><span class="step-num">3</span><h3>Review and launch</h3><p>Read the full manifest. Only Create writes the project and asks Kiri to start it. Back and Cancel leave nothing behind.</p></li>
+      </ol>
+      <div class="shot-pair">
+        <figure class="shot">
+          <span class="shot__frame">
+            <img src="assets/screenshots/create-url-n64-1600.webp"
+                 srcset="assets/screenshots/create-url-n64-800.webp 800w, assets/screenshots/create-url-n64-1600.webp 1600w"
+                 sizes="(min-width: 1024px) 45vw, calc(100vw - 32px)"
+                 width="1600" height="971" loading="lazy" decoding="async"
+                 alt="Step 1 of Kitty's Create a sandbox wizard. Four source tiles: Registry template, Library set, Local ROM and URL sources, with URL sources selected. Below, a Fill N64 / gopher64 example button and Emulator URL and Game URL fields filled with GitHub download links.">
+          </span>
+          <figcaption>Select: URL sources with the N64 example filled in.</figcaption>
+        </figure>
+        <figure class="shot">
+          <span class="shot__frame">
+            <img src="assets/screenshots/create-review-1600.webp"
+                 srcset="assets/screenshots/create-review-800.webp 800w, assets/screenshots/create-review-1600.webp 1600w"
+                 sizes="(min-width: 1024px) 45vw, calc(100vw - 32px)"
+                 width="1600" height="971" loading="lazy" decoding="async"
+                 alt="Step 3 of the Create wizard, Review and Launch. A summary lists the sandbox name, source 01-nes-url-homebrew, 1 service declared and Manifest is valid. Beside it, the generated gamecomposer.yml manifest. Cancel, Back and Create buttons sit at the bottom.">
+          </span>
+          <figcaption>Review and launch: the manifest Kitty will write, before Kiri starts anything.</figcaption>
+        </figure>
       </div>
     </div>
   </section>
 
-  <section class="section" id="wizard" aria-labelledby="wizard-h">
+  <section class="section" id="worlds" aria-labelledby="worlds-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="wizard-h">Create a sandbox</h2></div>
-      <div class="grid">
-        <article class="card card--row span-3">
-          <span class="step-num">1</span>
-          <h3>Choose a source</h3>
-          <p>Select a local ROM file or a pinned URL, then name the game.</p>
-          <div class="panel panel--flush" role="img" aria-label="A local NES ROM selected in Kitty's create wizard">
-            <div class="stage"><div class="at-rise fit" style="--fit-max:300px" data-ui-loop>
-              <div class="ui ui-files" data-ui="files" data-reading="Reading {n} of {total}">
-                <div class="ui-files__status"><span class="ui-dot"></span><span data-files-status>1 ROM selected</span></div>
-                <ul class="ui-files__grid">
-                  <li class="ui-file is-done">
-                    <span class="ui-file__icon"><svg class="ui-file__glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.25 2.75h8L18.75 7.25v14H6.25z"/><path d="M14 2.75v4.75h4.75M9 12.5h6.5M9 15.5h6.5"/></svg></span>
-                    <span class="ui-file__name">table_tennis_v1.0.nes</span>
-                    <span class="ui-file__kind">NES ROM</span>
-                    <span class="ui-file__bar"><i></i></span>
-                    <span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                  </li>
-                  <li class="ui-file is-done">
-                    <span class="ui-file__icon"><svg class="ui-file__glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.25 2.75h8L18.75 7.25v14H6.25z"/><path d="M14 2.75v4.75h4.75M9 12.5h6.5M9 15.5h6.5M9 18.5h4"/></svg></span>
-                    <span class="ui-file__name">gamecomposer.yml</span>
-                    <span class="ui-file__kind">Manifest</span>
-                    <span class="ui-file__bar"><i></i></span>
-                    <span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                  </li>
-                  <li class="ui-file">
-                    <span class="ui-file__icon"><svg class="ui-file__glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.25 2.75h8L18.75 7.25v14H6.25z"/><path d="M14 2.75v4.75h4.75M9 12.5h6.5"/></svg></span>
-                    <span class="ui-file__name">Cover image</span>
-                    <span class="ui-file__kind">Optional</span>
-                    <span class="ui-file__bar"><i></i></span>
-                    <span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                  </li>
-                </ul>
-              </div>
-            </div></div>
-          </div>
-        </article>
-        <article class="card card--row span-3">
-          <span class="step-num">2</span>
-          <h3>Check the manifest</h3>
-          <p>The manifest declares the emulator, controls, resources, storage, network and player output.</p>
-          <div class="panel panel--flush" role="img" aria-label="Manifest checks for schema, digests and save paths">
-            <div class="stage"><div class="at-rise fit" style="--fit-max:280px">
-              <div class="ui ui-panel ui-checks" data-ui="checklist">
-                <div class="ui-checks__head"><div class="ui-title">Manifest checks</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>3 of 5</div></div>
-                <div class="ui-checks__bar"><i data-checks-bar style="--k:0.6"></i></div>
-                <ul class="ui-checks__list">
-                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Schema v0.2</span></li>
-                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">SHA-256 pinned</span></li>
-                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Save paths inside project</span></li>
-                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Linux guest</span></li>
-                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Loopback player</span></li>
-                </ul>
-              </div>
-            </div></div>
-          </div>
-        </article>
-        <article class="card card--row span-3">
-          <span class="step-num">3</span>
-          <h3>Review and create</h3>
-          <p>Review the parsed manifest before Kitty builds the image on Kiri.</p>
-          <div class="panel panel--flush" role="img" aria-label="gamecompose config returning a normalized manifest without starting a process">
-            <div class="stage"><div class="at-rise fit" style="--fit-max:420px">
-              <div class="ui ui-panel ui-term" data-ui="terminal-run">
-                <div class="ui-term__head"><span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ui-term__title">CLI</span><span class="ui-meta">zsh</span><span class="ui-spacer"></span><span class="ui-chip ui-chip--plain ui-term__branch">main</span></div>
-                <div class="ui-term__screen" data-term-screen><div class="ui-term__track" data-term-track>
-                  <div class="ui-term__ln ui-term__cmd"><span class="ui-term__cwd">~/game-composer</span><span class="ui-term__sig">$</span><span class="ui-term__typed" data-term-cmd>config</span></div>
-                  <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">nes/gamecomposer.yml</span><span class="ui-term__n">valid</span></div>
-                  <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">snes/gamecomposer.yml</span><span class="ui-term__n">valid</span></div>
-                  <div class="ui-term__ln ui-term__sum" data-term-out><span class="ui-term__key">Schema</span><span class="ui-term__val">schema v0.2</span></div>
-                  <div class="ui-term__ln ui-term__done" data-term-out data-term-done><span class="ui-term__ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.3 2.4 2.4 4.6-5"/></svg></span><b>Ready</b><span class="ui-term__dim">no process started</span></div>
-                </div></div>
-              </div>
-            </div></div>
-          </div>
-        </article>
-        <article class="card card--row span-3">
-          <span class="step-num">4</span>
-          <h3>Open the player</h3>
-          <p>Kitty starts the service on Kiri and opens its loopback player URL in the browser.</p>
-          <div class="panel panel--flush" role="img" aria-label="A notification: the manifest is parsed and the player is ready">
-            <div class="stage"><div class="at-rise fit" style="--fit-max:240px">
-              <div class="ui ui-notify" data-ui="notify">
-                <ul class="ui-notify__list" data-notify-list>
-                  <li class="ui-note"><span class="ui-note__ico"><img src="assets/brand/mark-small.svg" alt="" width="18" height="18"></span><span class="ui-note__text"><span class="ui-note__title">Manifest parsed<time>now</time></span><span class="ui-note__body">Ready</span></span></li>
-                  <li class="ui-note"><span class="ui-note__ico"><img src="assets/brand/mark-small.svg" alt="" width="18" height="18"></span><span class="ui-note__text"><span class="ui-note__title">Player ready<time>now</time></span><span class="ui-note__body">Loopback</span></span></li>
-                </ul>
-              </div>
-            </div></div>
-          </div>
-        </article>
-      </div>
-      <ul class="rows wizard__prep">
-        <li><span class="rows__name">Python</span><p>3.10 or newer.</p><span class="rows__value">Required</span></li>
-        <li><span class="rows__name">Kiri CLI</span><p>Installed, running and available on PATH.</p><span class="rows__value">Required</span></li>
-        <li><span class="rows__name">Project file</span><p>gamecomposer.yml, or another manifest with --file.</p><span class="rows__value">Default</span></li>
-      </ul>
-      <p class="t-small"><a class="link" href="../README.md">Read the docs</a></p>
-    </div>
-  </section>
-
-  <section class="section" id="sandboxes" aria-labelledby="sandboxes-h">
-    <div class="wrap">
-      <div class="grid grid--top">
-        <div class="section-head span-5">
-          <h2 id="sandboxes-h">One overview for every sandbox</h2>
-          <p class="t-lead">Each row shows status, CPU and memory, its loopback URL and the last action. Up, Stop, Logs and Down target one service and instance.</p>
-          <p class="t-body">A macOS menu bar item shows the snapshot without opening the app.</p>
-          <a class="link" href="#evidence">See the evidence</a>
+      <div class="split">
+        <div class="split__text">
+          <h2 id="worlds-h">Every running game in one place</h2>
+          <p class="t-lead">Worlds reads live state from Kiri: what's running, starting, stopped or failing, each sandbox's local address and health, and the CPU and memory it declared.</p>
+          <ul class="facts">
+            <li>Open the player, read logs, restart or stop from each row.</li>
+            <li>Start a second copy of the same game with New instance. Each copy gets its own containers, save folders and port.</li>
+            <li>Closing Kitty doesn't stop your sandboxes. They're back in the list the next time you open it.</li>
+          </ul>
         </div>
-        <div class="frame frame--split span-6 start-7">
-          <div class="stage stage--fade-br">
-            <div class="at-rise fit" style="--ax:24px;--ay:24px;--fit-max:560px">
-              <div class="ui ui-panel ui-win" data-ui="window" data-open="Open" data-work="Starting" data-done="Running">
-                <div class="ui-win__bar"><span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ui-win__crumb"><img src="assets/brand/mark-small.svg" alt="" width="16" height="16">Kitty <i>/</i> <b>Sandboxes</b></span><span class="ui-spacer"></span><span class="ui-chip ui-chip--plain">2 projects · 2 instances</span></div>
-                <div class="ui-win__body">
-                  <div class="ui-win__main">
-                    <div class="ui-win__cols" aria-hidden="true"><span>Sandbox</span><span>Status</span><span>Resources</span><span>Action</span></div>
-                    <ul class="ui-win__rows">
-                      <li class="ui-win__row" data-row><span class="ui-win__who">NES · 8-Bit Table Tennis</span><span class="ui-win__st is-done" data-st>Running</span><span class="ui-win__sub">1 cpu</span><span class="ui-win__age">Up</span></li>
-                      <li class="ui-win__row" data-row><span class="ui-win__who">SNES · Kit's Rooftop Run</span><span class="ui-win__st is-done" data-st>Running</span><span class="ui-win__sub">1 cpu</span><span class="ui-win__age">Up</span></li>
-                      <li class="ui-win__row" data-row><span class="ui-win__who">Console duo · nes</span><span class="ui-win__st" data-st>Unknown</span><span class="ui-win__sub">1 cpu</span><span class="ui-win__age">—</span></li>
-                      <li class="ui-win__row" data-row><span class="ui-win__who">Console duo · snes</span><span class="ui-win__st" data-st>Unknown</span><span class="ui-win__sub">1 cpu</span><span class="ui-win__age">—</span></li>
-                      <li class="ui-win__row" data-row><span class="ui-win__who">NES local homebrew</span><span class="ui-win__st" data-st>Stopped</span><span class="ui-win__sub">1 cpu</span><span class="ui-win__age">—</span></li>
-                      <li class="ui-win__row" data-row><span class="ui-win__who">SNES six button</span><span class="ui-win__st" data-st>Stopped</span><span class="ui-win__sub">2 pads</span><span class="ui-win__age">—</span></li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="at-over" style="--bx:24px;--by:-40px">
-              <div class="ui ui-notify" data-ui="notify">
-                <ul class="ui-notify__list" data-notify-list>
-                  <li class="ui-note"><span class="ui-note__ico"><img src="assets/brand/mark-small.svg" alt="" width="18" height="18"></span><span class="ui-note__text"><span class="ui-note__title">Menu bar status<time>now</time></span><span class="ui-note__body">2 running · snapshot from Kiri</span></span></li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
+        <figure class="shot">
+          <span class="shot__frame">
+            <img src="assets/screenshots/worlds-1600.webp"
+                 srcset="assets/screenshots/worlds-800.webp 800w, assets/screenshots/worlds-1600.webp 1600w"
+                 sizes="(min-width: 1024px) 58vw, calc(100vw - 32px)"
+                 width="1600" height="971" loading="lazy" decoding="async"
+                 alt="Kitty's Worlds screen. A voxel stage shows five running sandboxes. An NES row running 8-Bit Table Tennis at 127.0.0.1 with 1 CPU and 256MiB has Open player and Logs buttons and an open menu with Restart, Copy address, Phone controller, Stop and Remove containers. A side panel lists operational detail: Kiri state, declared CPUs and memory, container port, player URL and health probe.">
+          </span>
+          <figcaption>Worlds: five sandboxes running, with the row menu open on Phone controller.</figcaption>
+        </figure>
       </div>
     </div>
   </section>
 
-  <section class="section ground-inverse" id="evidence" aria-labelledby="evidence-h" data-moment="line-carries-colour" data-moment-opts='{"from":"base"}'>
+  <section class="section" id="player" aria-labelledby="player-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="evidence-h">Sandbox evidence</h2></div>
-      <p class="t-lead">Two NES sessions tied a held key to a repeatable display change on the host-local player. That is narrow input-correlated evidence, not playability.</p>
+      <div class="split">
+        <div class="split__text">
+          <h2 id="player-h">A proper window for the game</h2>
+          <p class="t-lead">Open player launches a native Kitty player window. The emulator runs inside the sandbox and streams the picture and sound to the window, and your key presses go back the same way.</p>
+          <p class="t-body">Play, Save and Load sit on an overlay. Press H to hide it and the game keeps running underneath.</p>
+        </div>
+        <div>
+          <h3 class="t-lead" style="font-weight:600">Use your phone as the controller</h3>
+          <p class="t-body" style="margin-top:var(--s-3)">Pick Phone controller and Kitty shows a QR code. Scan it with a phone on the same local network and you get a D-pad with A, B, Start and Select. No account, tunnel or cloud relay, and one guest at a time.</p>
+        </div>
+      </div>
+      <div class="shot-pair">
+        <figure class="shot shot--dark">
+          <span class="shot__frame">
+            <img src="assets/screenshots/player-overlay-visible-1600.webp"
+                 srcset="assets/screenshots/player-overlay-visible-800.webp 800w, assets/screenshots/player-overlay-visible-1600.webp 1600w"
+                 sizes="(min-width: 1024px) 45vw, calc(100vw - 32px)"
+                 width="1600" height="1217" loading="lazy" decoding="async"
+                 alt="The Kitty player window running VOID LANCER, an NES space shooter with orange enemy ships on a black starfield. A Hide controls (H) button sits top right, and the bottom overlay shows Play, Save and Load save buttons with the key map: Enter Start, arrows Move, X A, Z B, Shift Select, H hide controls.">
+          </span>
+          <figcaption>Controls showing.</figcaption>
+        </figure>
+        <figure class="shot shot--dark">
+          <span class="shot__frame">
+            <img src="assets/screenshots/player-overlay-hidden-1600.webp"
+                 srcset="assets/screenshots/player-overlay-hidden-800.webp 800w, assets/screenshots/player-overlay-hidden-1600.webp 1600w"
+                 sizes="(min-width: 1024px) 45vw, calc(100vw - 32px)"
+                 width="1600" height="1217" loading="lazy" decoding="async"
+                 alt="The same VOID LANCER game a moment later with the overlay hidden. The player's ship is at the bottom of the screen, and a note under the Show controls (H) button explains how to bring the controls back.">
+          </span>
+          <figcaption>Controls hidden with H. VOID LANCER is an MIT-licensed NES homebrew that ships with Kitty.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="settings" aria-labelledby="settings-h">
+    <div class="wrap">
+      <div class="split split--flip">
+        <div class="split__text">
+          <h2 id="settings-h">Finds Kiri and Python for you</h2>
+          <p class="t-lead">Settings detects the Kiri executable, its version and socket, and the Python interpreter. Override any of them if your setup differs.</p>
+          <p class="t-body">Other sections cover appearance, language (English and Spanish), the registry, your library, sandbox defaults, controllers, the macOS menu bar item and updates.</p>
+        </div>
+        <figure class="shot">
+          <span class="shot__frame">
+            <img src="assets/screenshots/settings-runtime-1600.webp"
+                 srcset="assets/screenshots/settings-runtime-800.webp 800w, assets/screenshots/settings-runtime-1600.webp 1600w"
+                 sizes="(min-width: 1024px) 58vw, calc(100vw - 32px)"
+                 width="1600" height="971" loading="lazy" decoding="async"
+                 alt="Kitty's Settings screen on the Runtime section. The Kiri executable path, detected Kiri version 0.2.2 and Kiri socket are each tagged Auto-detected, with Re-detect buttons, followed by the detected Python executable and version 3.12.9.">
+          </span>
+          <figcaption>Settings, Runtime section: every value tagged with where it came from.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="limits" aria-labelledby="limits-h" data-moment="line-carries-colour" data-moment-opts='{"from":"base"}'>
+    <div class="wrap">
+      <div class="section-head"><h2 id="limits-h">Know the limits</h2></div>
+      <p class="t-lead">Kitty is early software. Here is what it does not do today.</p>
       <ul class="rows">
-        <li><span class="rows__name">Two Kiri runs</span><p>CLI config, up, status and down passed. The served page, emulator, ROM and licence came back byte-exact over HTTP.</p><span class="rows__value">Recorded</span></li>
-        <li><span class="rows__name">Host-local player</span><p>Two fresh browser sessions reached the same display change while a key was held. Audio, gamepad, saves and game availability are not claimed.</p><span class="rows__value">Narrow</span></li>
-        <li><span class="rows__name">Open homebrew</span><p>Kit's Rooftop Run ships under MIT with CC0 game assets. No commercial ROMs, BIOS, firmware or credentials are bundled.</p><span class="rows__value">MIT / CC0</span></li>
+        <li><span class="rows__name">Linux guests</span><p>Sandboxes run Linux containers. Linux is the target host, and macOS works as a development host with Kiri in its VM. Windows and SteamOS hosts are out of scope.</p><span class="rows__value">Host</span></li>
+        <li><span class="rows__name">Local play</span><p>Player links bind to 127.0.0.1. Kitty does not stream games over the internet, and the phone controller works only on your local network.</p><span class="rows__value">Network</span></li>
+        <li><span class="rows__name">Your own games</span><p>Kitty ships homebrew under open licences. It does not include commercial ROMs, BIOS files or console firmware, so bring files you have the right to use.</p><span class="rows__value">Content</span></li>
+        <li><span class="rows__name">Gamepads</span><p>Keyboard controls work in the NES player. Gamepad behaviour depends on the emulator, browser engine and device, so test yours.</p><span class="rows__value">Input</span></li>
       </ul>
+    </div>
+  </section>
+
+  <section class="section" id="start" aria-labelledby="start-h">
+    <div class="wrap">
+      <div class="split">
+        <div class="split__text">
+          <h2 id="start-h">Run it from source</h2>
+          <p class="t-lead">There's no installer yet. You need Python 3.10 or newer, Node.js with npm, and the Kiri CLI installed and on your PATH.</p>
+          <p class="t-body">Run these from the repository root. The app finds a working Python on its own and tells you the exact install command if one is missing.</p>
+        </div>
+        <pre class="code" aria-label="Commands to install and start the Kitty desktop app"><code><b>$ </b>python3 -m venv .venv
+<b>$ </b>.venv/bin/python -m pip install -e .
+<b>$ </b>npm --prefix sdk ci &amp;&amp; npm --prefix sdk run build
+<b>$ </b>npm --prefix desktop ci
+<b>$ </b>npm --prefix desktop start</code></pre>
+      </div>
     </div>
   </section>
 
@@ -454,14 +345,14 @@
       <div class="grid">
         <div class="section-head span-5">
           <h2 id="questions-h">Questions</h2>
-          <p class="t-lead">The four things people ask before they open a manifest.</p>
           <img src="assets/brand/app-icon.svg" alt="" width="96" height="96">
         </div>
         <div class="faq span-6 start-7">
-          <div class="faq__item"><h3>Does Kitty need Docker?</h3><p>No. Kitty calls the Kiri CLI; there is no Docker daemon or Compose file to install.</p></div>
-          <div class="faq__item"><h3>Which hosts does Kitty support?</h3><p>Linux is the target host and the only guest OS in scope. macOS is the development host. Windows and SteamOS are out of scope.</p></div>
-          <div class="faq__item"><h3>Can Kitty use a local ROM?</h3><p>Yes. The wizard checks a local ROM against the manifest's SHA-256 before launch.</p></div>
-          <div class="faq__item"><h3>Does Kitty stream to other players?</h3><p>No. Player links bind to loopback; remote streaming is not implemented.</p></div>
+          <div class="faq__item"><h3>Do I need Docker?</h3><p>No. Kitty calls the Kiri CLI directly. You don't install a Docker daemon, write a Compose file or manage images; Kiri builds and runs the containers.</p></div>
+          <div class="faq__item"><h3>Can I use my own ROM?</h3><p>Yes. Pick a local ROM file in Create, or point a URL source at it. Manifests can pin each file by SHA-256, and Kitty refuses to launch when a pinned file doesn't match.</p></div>
+          <div class="faq__item"><h3>Which consoles work?</h3><p>The templates cover NES and SNES. The Create wizard can also set up an N64 sandbox from URL sources, with a gopher64 example ready to fill in.</p></div>
+          <div class="faq__item"><h3>Where do my saves go?</h3><p>Into the save folders the manifest declares inside your project. Removing a sandbox's containers keeps those folders.</p></div>
+          <div class="faq__item"><h3>What does it cost?</h3><p>Kitty is open source under the MIT licence. Third-party code and games bundled with it keep their own licences.</p></div>
         </div>
       </div>
     </div>
@@ -472,25 +363,25 @@
   <div class="wrap">
     <div class="closing__cta close--word">
       <div class="section-head--split">
-        <div><h2 id="close-h">Get Kitty</h2><p class="t-lead">Open source under MIT. Third-party code and assets keep their own licences.</p></div>
-        <a class="btn btn--primary" href="https://github.com/EnzoVezzaro/game-composer">Get Kitty<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        <div><h2 id="close-h">Get Kitty</h2><p class="t-lead">The code, docs and issue tracker are on GitHub.</p></div>
+        <a class="btn btn--primary" href="https://github.com/EnzoVezzaro/game-composer">Get Kitty on GitHub<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
       <p class="close__word" aria-hidden="true">Kitty</p>
     </div>
     <div class="closing__links">
       <div class="grid">
         <div class="span-3 stack-4">
-          <img class="brand-mark" src="assets/brand/kitty_logo.png" alt="Kitty, the game composer" width="72" height="72">
+          <img class="brand-mark" src="assets/brand/kitty_logo.png" alt="Kitty, the game composer" width="72" height="72" loading="lazy">
           <p class="t-label">Product</p>
-          <ul><li><a href="#catalog">Preview</a></li><li><a href="#wizard">Create</a></li></ul>
-        </div>
-        <div class="span-3 stack-4">
-          <p class="t-label">Run</p>
-          <ul><li><a href="#sandboxes">Overview</a></li><li><a href="#evidence">Evidence</a></li></ul>
+          <ul><li><a href="#discover">Discover</a></li><li><a href="#create">Create</a></li><li><a href="#worlds">Worlds</a></li><li><a href="#player">Player</a></li></ul>
         </div>
         <div class="span-3 stack-4">
           <p class="t-label">Help</p>
-          <ul><li><a href="#questions">Questions</a></li><li><a href="../README.md">Read the docs</a></li></ul>
+          <ul><li><a href="#start">Run from source</a></li><li><a href="#questions">FAQ</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer#readme">README</a></li></ul>
+        </div>
+        <div class="span-3 stack-4">
+          <p class="t-label">Support</p>
+          <ul><li><a href="https://ko-fi.com/enzojuniorvezzaro" rel="noopener">Ko-fi</a></li><li><a href="https://github.com/sponsors/EnzoVezzaro" rel="noopener">GitHub Sponsors</a></li></ul>
         </div>
         <div class="span-3 stack-4">
           <p class="t-label">Source</p>
@@ -498,7 +389,7 @@
         </div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 Kitty &nbsp; MIT</span>
+        <span>&copy; 2026 Kitty &nbsp; MIT licence</span>
       </div>
     </div>
   </div>
@@ -506,7 +397,5 @@
 
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
-<script type="module" src="assets/layout/layout.js"></script>
-<script type="module" src="assets/diagrams/mount.js"></script>
 </body>
 </html>
