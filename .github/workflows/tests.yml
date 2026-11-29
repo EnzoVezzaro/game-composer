@@ -53,9 +53,46 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      # The desktop bridge imports the SDK, which needs its own dependencies (yaml) and a fresh dist/.
+      - run: npm ci
+        working-directory: sdk
+      - run: npm run build
+        working-directory: sdk
       - run: npm ci
         working-directory: desktop
       - run: npm run check
         working-directory: desktop
       - run: npm test
         working-directory: desktop
+
+  cli-npm:
+    name: npm CLI launcher (node:test, pack)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm test
+        working-directory: cli-npm
+      - run: npm pack --dry-run
+        working-directory: cli-npm
+
+  python-package:
+    name: Python package (build, twine check, wheel smoke test)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install build twine
+      - run: python -m build
+      - run: python -m twine check --strict dist/*
+      - run: |
+          python -m venv /tmp/kitty-venv
+          /tmp/kitty-venv/bin/pip install dist/*.whl
+          /tmp/kitty-venv/bin/kitty --version
+          /tmp/kitty-venv/bin/kitty --help
+          /tmp/kitty-venv/bin/kitty --file gamecomposer.yml config > /dev/null
+          PATH=/tmp/kitty-venv/bin:$PATH node cli-npm/bin/kitty.js --version
