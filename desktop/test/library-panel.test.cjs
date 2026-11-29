@@ -212,3 +212,16 @@ test('Spanish copy is used for the forms', async () => {
     assert.equal(h.find('h1').textContent, 'Añadir mando');
   } finally { i18n.setLocale('en'); }
 });
+
+// QA sweep 2026-11-29: the confirm step changed only the visible text; screen
+// readers still heard "Remove <name>" and never learned a second click removes it.
+test('Remove confirm step is announced through the accessible name too', async () => {
+  const h = harness();
+  const grid = h.node('div');
+  const remove = h.node('button', { dataset: { action: 'remove', id: 'controller-1', name: 'QA Pad' }, text: 'Remove', 'aria-label': 'Remove QA Pad' });
+  grid.append(remove);
+  h.panel.bind(grid, 'controllers', async () => {});
+  await remove.click();
+  assert.equal(remove.getAttribute('aria-label'), 'Click again to remove QA Pad');
+  assert.equal(view.render({ controllers: [{ id: 'p', name: 'QA Pad', source: 'config' }] }, 'controllers', i18n.t).includes('data-name="QA Pad"'), true);
+});
