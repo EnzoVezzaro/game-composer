@@ -333,8 +333,9 @@
     for (const value of ['', ...kinds]) kindSelect.append(node('option', { value, text: value ? t(`kind.${value}`) : t('kind.all') }));
     const consoleSelect = node('select', { 'aria-label': t('discover.console') });
     consoleSelect.append(node('option', { value: '', text: t('kind.all') }));
-    for (const value of [...new Set(state.catalog.flatMap((item) => item.consoles || item.platform ? [item.platform, ...(item.consoles || [])] : []).filter(Boolean))].sort()) {
-      consoleSelect.append(node('option', { value, text: value }));
+    const platformName = root.GCInputDefaults?.platformName || ((id) => String(id).toUpperCase());
+    for (const option of root.GCRegistryView.consoleOptions(state.catalog, (id) => platformName(id), t)) {
+      consoleSelect.append(node('option', { value: option.value, text: option.text }));
     }
     const grid = node('div', { className: 'catalog-grid' });
     const paint = () => {
@@ -639,7 +640,7 @@
   }
   function picker(label, options, selected, onChange) {
     const select = node('select', { 'aria-label': t(label) });
-    select.append(node('option', { value: '', text: t(label) }));
+    select.append(node('option', { value: '', text: t('field.choose') }));
     for (const item of options) select.append(node('option', { value: item.id, text: item.name || item.id }));
     select.value = selected || '';
     select.addEventListener('change', () => onChange(select.value));

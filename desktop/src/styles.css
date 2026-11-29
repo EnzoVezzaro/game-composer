@@ -674,6 +674,9 @@ code, pre, .mono { font-family: var(--mono); }
   .rail { grid-row: 3; flex-direction: row; align-items: center; padding: 6px 8px; border-right: 0; border-top: 1px solid var(--line); overflow-x: auto; }
   .rail-brand, .rail-group-label, .rail-spacer { display: none; }
   .rail-button { flex-direction: column; gap: 4px; min-height: 52px; padding: 6px 10px; font-size: 12px; width: auto; flex: 1; }
+  /* The Worlds count is a corner badge here, so the label row stays one line. */
+  .rail-button { position: relative; }
+  .rail-count { position: absolute; top: 2px; left: calc(50% + 8px); margin: 0; min-width: 18px; height: 18px; padding: 0 5px; font-size: 11px; }
   .rail-button[aria-current="page"]::before { display: none; }
   .settings-button { border-top: 0; margin: 0; padding-top: 6px; }
   .view { padding: 20px 16px 48px; }

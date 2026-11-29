@@ -73,3 +73,17 @@ test('detail without a source URL renders no dead "#" link', () => {
   assert.ok(!html.includes('href="#"'));
   assert.ok(!html.includes(t('registry.source')));
 });
+
+// QA sweep 2026-11-29: the "Compatible console" filter listed raw ids and mixed
+// platforms ("n64") with emulator cores ("gopher64-n64") in one alphabetical list.
+test('console filter options are readable: platforms first, then named consoles', () => {
+  const catalog = [
+    { kind: 'console', id: 'gopher64-n64', name: 'gopher64 (N64, aarch64)', platform: 'n64' },
+    { kind: 'console', id: 'jsnes-nes', name: 'JSNES (NES)', platform: 'nes' },
+    { kind: 'game', id: 'tortimer', name: 'Tortimer', platform: 'n64', consoles: ['gopher64-n64'] },
+  ];
+  const names = { n64: 'Nintendo 64', nes: 'NES' };
+  const options = registry.consoleOptions(catalog, (id) => names[id] || id.toUpperCase(), t);
+  assert.deepEqual(options.map((o) => o.value), ['nes', 'n64', 'gopher64-n64', 'jsnes-nes']);
+  assert.deepEqual(options.map((o) => o.text), ['NES · any console', 'Nintendo 64 · any console', 'gopher64 (N64, aarch64)', 'JSNES (NES)']);
+});

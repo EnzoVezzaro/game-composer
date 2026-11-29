@@ -24,7 +24,7 @@
     const field = (labelKey, control, hint) => node('label', { className: 'field' }, [
       node('span', { text: t(labelKey) }), control, hint ? node('small', { text: hint }) : null,
     ]);
-    function select(labelKey, options, selected, { placeholder = labelKey, required = true } = {}) {
+    function select(labelKey, options, selected, { placeholder = 'field.choose', required = true } = {}) {
       const item = node('select', { 'aria-label': t(labelKey), required });
       item.append(node('option', { value: '', text: t(placeholder) }));
       for (const option of options) item.append(node('option', { value: option.id, text: option.name || option.id }));

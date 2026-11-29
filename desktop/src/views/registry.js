@@ -12,6 +12,19 @@
       (!q || `${e.name || ''} ${e.publisher || ''} ${e.description || ''}`.toLowerCase().includes(q)));
   }
 
+  // Options for the "Compatible console" filter: each platform (any console),
+  // then every console entry by its catalog name. Values stay the ids `filter` matches.
+  function consoleOptions(entries, platformName = (id) => String(id).toUpperCase(), t = k => k) {
+    const list = entries || [];
+    const platforms = [...new Set(list.flatMap((e) => [e.platform]).filter(Boolean))]
+      .map((id) => ({ value: id, text: `${platformName(id)} · ${t('discover.anyConsole')}` }))
+      .sort((a, b) => a.text.localeCompare(b.text));
+    const consoles = list.filter((e) => e.kind === 'console' && e.id)
+      .map((e) => ({ value: e.id, text: String(e.name || e.id) }))
+      .sort((a, b) => a.text.localeCompare(b.text));
+    return [...platforms, ...consoles];
+  }
+
   // kind filter chips + console filter + search input (labels localized)
   function chips(activeKind = '', activeConsole = '', consoles = [], t = k => k) {
     const kinds = ['', ...KINDS].map(k =>
@@ -54,5 +67,5 @@
 </article>`;
   }
 
-  return { KINDS, filter, chips, cards, detail };
+  return { KINDS, filter, consoleOptions, chips, cards, detail };
 });
