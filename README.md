@@ -2,6 +2,8 @@
 
 # Kitty
 
+**Repository:** [github.com/EnzoVezzaro/game-composer](https://github.com/EnzoVezzaro/game-composer) · **Releases:** [download and changelog](https://github.com/EnzoVezzaro/game-composer/releases) · **Issues:** [report a problem](https://github.com/EnzoVezzaro/game-composer/issues)
+
 Kitty describes a game session in `gamecomposer.yml` and launches it through the local Kiri runtime. A manifest declares the guest environment, emulator, game asset, controls, resources, storage, network, and player output. Kitty invokes the Kiri CLI, not the Docker CLI: there is no user-managed Docker daemon, Compose file, or image to install. Kiri is a Docker-API-compatible container runtime, so the adapter builds and runs container images — through Kiri, not through Docker.
 
 ## Current status

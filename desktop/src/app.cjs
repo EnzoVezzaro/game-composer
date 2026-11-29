@@ -8,7 +8,7 @@ const { createTrayController } = require('./tray.cjs');
 const { createSettingsStore } = require('./settings.cjs');
 const { createPlayerWindowOpener } = require('./player-window.cjs');
 const { PRODUCT_NAME } = require('./product.js');
-const { createWindowOpenHandler } = require('./sponsor-links.cjs');
+const { createWindowOpenHandler, openAllowed, REPO_URLS } = require('./sponsor-links.cjs');
 const { createPreviewStore } = require('./sandbox-preview.cjs');
 
 const repositoryRoot = path.resolve(__dirname, '../..');
@@ -112,6 +112,12 @@ function boot(overrides = {}) {
         toggle(),
         { type: 'separator' },
         { label: `Quit ${PRODUCT_NAME}`, role: 'quit' },
+      ] },
+      // Help: repository links open in the default browser (allowlist in sponsor-links.cjs).
+      { label: 'Help', role: 'help', submenu: [
+        { label: `${PRODUCT_NAME} on GitHub`, click: () => openAllowed((url) => shell.openExternal(url), REPO_URLS.repo) },
+        { label: 'Report an Issue', click: () => openAllowed((url) => shell.openExternal(url), REPO_URLS.issues) },
+        { label: 'Releases', click: () => openAllowed((url) => shell.openExternal(url), REPO_URLS.releases) },
       ] },
     ];
     function buildMenu() { Menu.setApplicationMenu(Menu.buildFromTemplate(menuTemplate())); }

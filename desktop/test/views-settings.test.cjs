@@ -59,10 +59,12 @@ test('sandboxes: restart policy, confirm down, keep data', () => {
   assert.ok(html.includes('name="sandboxes.keepData"'));
 });
 
-test('controllers default per console', () => {
+test('controllers & input: without the catalog yet it says detecting, never a raw id field', () => {
   const s = base(); s.controllers = { defaults: { nes: 'nes-pad' } };
   const html = settingsView.render(s, i18n.t, 'controllers');
-  assert.ok(html.includes('name="controllers.defaults.nes"') && html.includes('nes-pad'));
+  assert.ok(html.includes('data-source="detecting"'));
+  assert.doesNotMatch(html, /<input[^>]*name="controllers\.defaults/);
+  assert.ok(html.includes('data-action="open-library-controllers"'));
 });
 
 test('menu bar exposes only the item-175 showInMenuBar key', () => {
@@ -95,7 +97,7 @@ const DETECTED = {
   library: { dataFolder: '/Users/u/Library/Application Support/Game Composer' },
   app: { version: '0.1.0', revision: '1ab358e', electron: '38.1.0', chrome: '140.0', node: '22.0.0', platform: 'darwin arm64' },
 };
-const ctx = (extra = {}) => ({ detected: DETECTED, registryStatus: { status: 'online', count: 12 }, controllers: { platforms: [{ platform: 'nes', consoleName: 'JSNES (NES)', options: [{ id: 'nes-pad', name: 'NES-style pad' }] }] }, ...extra });
+const ctx = (extra = {}) => ({ detected: DETECTED, registryStatus: { status: 'online', count: 12 }, controllers: { platforms: [{ platform: 'nes', name: 'NES', consoles: [{ id: 'jsnes-nes', name: 'JSNES (NES)', source: 'registry' }], options: [{ id: 'nes-pad', name: 'NES-style pad', source: 'registry' }], suggested: 'nes-pad' }] }, ...extra });
 const valueOf = (html, name) => (new RegExp(`name="${name.replace('.', '\\.')}"[^>]*value="([^"]*)"`).exec(html) || [])[1];
 const sourceAfter = (html, name) => (new RegExp(`data-setting="${name.replace('.', '\\.')}"[\\s\\S]*?data-source="([a-z]+)"`).exec(html) || [])[1];
 
@@ -182,13 +184,42 @@ test('appearance, language, sandboxes, menu bar show defaults marked as default'
   assert.equal(sourceAfter(settingsView.render(s, i18n.t, 'language', ctx()), 'language'), 'override');
 });
 
-test('controllers: each registry console gets its effective default controller', () => {
+test('controllers & input: one row per platform with a clean name, the suggested pad and where it comes from', () => {
   const html = settingsView.render(base(), i18n.t, 'controllers', ctx());
+  assert.match(html, /<h2>Controllers &amp; input<\/h2>/);
   assert.match(html, /name="controllers\.defaults\.nes"/);
-  assert.match(html, /<option value="nes-pad" selected>NES-style pad<\/option>/);
-  assert.equal(sourceAfter(html, 'controllers.defaults.nes'), 'detected');
+  assert.match(html, /<option value="nes-pad" selected>NES-style pad · Registry<\/option>/);
+  assert.match(html, /<label for="setting-controllers-defaults-nes"><span class="input-platform-icon" aria-hidden="true"><svg[\s\S]*?<\/span><span>NES<\/span><\/label>/);
+  assert.equal(sourceAfter(html, 'controllers.defaults.nes'), 'default');
+  assert.ok(html.includes('Suggested · Registry'));
+  assert.ok(html.includes('Consoles: JSNES (NES)'));
+  assert.ok(html.includes('Used when you create a world'));
+  assert.match(html, /data-action="reset-controller" data-platform="nes" aria-label="Reset NES to the suggested controller" disabled/);
+  assert.ok(html.includes('data-input-test') && html.includes('id="setting-input-test-platform"'));
+  assert.ok(html.includes('data-input-phone'));
+  assert.ok(html.includes('data-reset-group="controllers"'));
   const offline = settingsView.render(base(), i18n.t, 'controllers', ctx({ controllers: { platforms: [], error: 'offline' } }));
   assert.ok(offline.includes('The registry could not be read: offline'));
+});
+
+test('controllers & input: a saved choice is marked, can be reset, and a stale one falls back to the suggestion', () => {
+  const platforms = [{ platform: 'nes', name: 'NES', consoles: [], suggested: 'nes-pad', options: [
+    { id: 'controller-abc', name: 'My pad', source: 'library' }, { id: 'nes-pad', name: 'NES-style pad', source: 'registry' }] }];
+  const s = base(); s.controllers = { defaults: { nes: 'controller-abc' } };
+  const html = settingsView.render(s, i18n.t, 'controllers', ctx({ controllers: { platforms } }));
+  assert.match(html, /<optgroup label="Your Library"><option value="controller-abc" selected>My pad · Library<\/option><\/optgroup><optgroup label="Registry">/);
+  assert.equal(sourceAfter(html, 'controllers.defaults.nes'), 'override');
+  assert.ok(html.includes('Your choice · Library'));
+  assert.doesNotMatch(html, /data-platform="nes" aria-label="[^"]*" disabled/);
+  s.controllers.defaults.nes = 'gone-pad';
+  const stale = settingsView.render(s, i18n.t, 'controllers', ctx({ controllers: { platforms } }));
+  assert.ok(stale.includes('gone-pad is no longer available'));
+  assert.match(stale, /<option value="nes-pad" selected>/);
+  i18n.setLocale('es');
+  try {
+    const es = settingsView.render(s, i18n.t, 'controllers', ctx({ controllers: { platforms } }));
+    assert.ok(es.includes('Mandos y entrada') && es.includes('Volver al sugerido') && es.includes('Probar entrada'));
+  } finally { i18n.setLocale('en'); }
 });
 
 test('about: updates channel and real versions (app, build, Electron, Python, Kiri)', () => {
@@ -197,4 +228,14 @@ test('about: updates channel and real versions (app, build, Electron, Python, Ki
   assert.ok(html.includes('Update with git pull'));
   assert.ok(html.includes('MIT licensed'));
   assert.match(html, /data-action="redetect-all"/);
+});
+
+test('about: repository, issues and releases links open in the browser through the allowlist', () => {
+  const { EXTERNAL_URLS } = require('../src/sponsor-links.cjs');
+  const html = settingsView.render(base(), i18n.t, 'about', ctx());
+  for (const [key, url] of Object.entries(settingsView.REPO_LINKS)) {
+    assert.ok(EXTERNAL_URLS.includes(url), url);
+    assert.match(html, new RegExp(`<a class="settings-link" href="${url.replace(/[/.]/g, '\\$&')}" target="_blank" rel="noreferrer noopener" data-external-link="${key}" aria-label="[^"]+\\(opens in browser\\)">`));
+  }
+  assert.ok(html.indexOf('See new releases on GitHub') > html.indexOf('Update channel'));
 });

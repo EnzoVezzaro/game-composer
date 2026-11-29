@@ -96,6 +96,97 @@
     return t('settings.why.probeFailed', { detail: part.detail || '' });
   }
 
+  // ---------- controllers & input ----------
+
+  // Library holds the controller profiles; this section holds one default per
+  // platform, which Create preselects (input-defaults.js pickController).
+  const INPUT = (root && root.GCInputDefaults) || (typeof require === 'function' ? require('../input-defaults.js') : null);
+  const HARDWARE = (root && root.GCHardwareArt) || (typeof require === 'function' ? require('../hardware-art.js') : null);
+
+  function platformIcon(platform) {
+    if (!HARDWARE) return '';
+    return `<span class="input-platform-icon" aria-hidden="true">${HARDWARE.consoleSvg({ platform })}</span>`;
+  }
+
+  function controllerOption(option, selected, t) {
+    const from = option.source === 'library' ? t('settings.input.fromLibrary') : t('settings.input.fromRegistry');
+    return `<option value="${escape(option.id)}"${selected ? ' selected' : ''}>${escape(option.name)} · ${escape(from)}</option>`;
+  }
+
+  function platformRow(t, row, defaults) {
+    const name = `controllers.defaults.${row.platform}`;
+    const options = row.options || [];
+    row = { ...row, options };
+    const eff = INPUT.resolveDefault(row, defaults);
+    const chosen = row.options.find((option) => option.id === eff.id);
+    const groupOf = (source) => row.options.filter((option) => option.source === source);
+    const optgroup = (source, labelKey) => {
+      const items = groupOf(source);
+      return items.length ? `<optgroup label="${escape(t(labelKey))}">${items.map((option) => controllerOption(option, option.id === eff.id, t)).join('')}</optgroup>` : '';
+    };
+    const control = row.options.length
+      ? `<select id="${idFor(name)}" name="${escape(name)}">${optgroup('library', 'settings.input.libraryGroup')}${optgroup('registry', 'settings.input.registryGroup')}</select>`
+      : `<output data-value="${escape(name)}">—</output>`;
+    const isSaved = eff.source === 'saved';
+    const reset = `<button type="button" class="button small ghost" data-action="reset-controller" data-platform="${escape(row.platform)}" aria-label="${escape(t('settings.input.resetFor', { platform: row.name }))}"${isSaved || eff.stale ? '' : ' disabled'}>${escape(t('settings.input.reset'))}</button>`;
+    const from = chosen ? (chosen.source === 'library' ? t('settings.input.fromLibrary') : t('settings.input.fromRegistry')) : '';
+    const source = !row.options.length ? 'missing' : isSaved ? 'override' : 'default';
+    const text = !row.options.length ? t('settings.input.noController')
+      : `${t(isSaved ? 'settings.input.yourChoice' : 'settings.input.suggested')} · ${from}`;
+    const stale = eff.stale ? ` · ${t('settings.input.stale', { id: eff.stale })}` : '';
+    const consoles = (row.consoles || []).length ? `<small class="settings-note input-consoles">${escape(t('settings.input.consoles', { list: row.consoles.map((item) => item.name).join(', ') }))}</small>` : '';
+    return `<div class="settings-row input-platform" data-setting="${escape(name)}" data-platform="${escape(row.platform)}">` +
+      `<label for="${idFor(name)}">${platformIcon(row.platform)}<span>${escape(row.name)}</span></label>` +
+      `<div class="settings-control"><div class="settings-inline">${control}${reset}</div>` +
+      `<small class="settings-source" data-source="${source}">${escape(text + stale)}</small>${consoles}</div></div>`;
+  }
+
+  function testPanel(t, rows, defaults) {
+    const usable = rows.filter((row) => (row.options || []).length);
+    if (!usable.length) return '';
+    const options = usable.map((row, index) => {
+      const eff = INPUT.resolveDefault(row, defaults);
+      const pad = row.options.find((option) => option.id === eff.id);
+      return `<option value="${escape(row.platform)}"${index === 0 ? ' selected' : ''}>${escape(`${row.name} · ${pad ? pad.name : ''}`)}</option>`;
+    }).join('');
+    return heading(t('settings.input.testHeading')) +
+      `<div class="input-test" data-input-test>` +
+      `<p class="settings-note">${escape(t('settings.input.testLede'))}</p>` +
+      `<div class="settings-row"><label for="setting-input-test-platform">${escape(t('settings.input.testProfile'))}</label>` +
+      `<div class="settings-control"><div class="settings-inline"><select id="setting-input-test-platform" data-input-test-platform>${options}</select></div></div></div>` +
+      `<div class="settings-row settings-fact"><span class="settings-label">${escape(t('settings.input.gamepads'))}</span>` +
+      `<div class="settings-control"><output data-input-gamepads>${escape(t('settings.input.noGamepad'))}</output></div></div>` +
+      `<div class="settings-row settings-fact"><span class="settings-label">${escape(t('settings.input.lastPress'))}</span>` +
+      `<div class="settings-control"><output data-input-last aria-live="polite">${escape(t('settings.input.pressSomething'))}</output></div></div>` +
+      `<table class="input-map" data-input-map><caption>${escape(t('settings.input.mapCaption'))}</caption>` +
+      `<thead><tr><th scope="col">${escape(t('settings.input.colControl'))}</th><th scope="col">${escape(t('settings.input.colGamepad'))}</th><th scope="col">${escape(t('settings.input.colKeyboard'))}</th></tr></thead><tbody></tbody></table>` +
+      `</div>`;
+  }
+
+  function controllersSection(t, stored, info) {
+    const defaults = stored?.defaults || {};
+    const lede = `<p class="settings-note">${escape(t('settings.input.lede'))}</p>` +
+      `<p class="settings-note input-library-link">${escape(t('settings.input.libraryNote'))} ` +
+      `<button type="button" class="button small" data-action="open-library-controllers">${escape(t('settings.input.openLibrary'))}</button></p>`;
+    const rows = Array.isArray(info?.platforms) ? info.platforms : [];
+    if (!rows.length || !INPUT) {
+      const why = info?.error ? t('settings.why.registryUnavailable', { detail: info.error }) : info ? t('settings.input.noPlatforms') : t('settings.src.detecting');
+      return lede + `<p class="settings-note" data-source="${info ? 'missing' : 'detecting'}">${escape(why)}</p>`;
+    }
+    const phone = heading(t('settings.input.phoneHeading')) + `<p class="settings-note" data-input-phone>${escape(t('settings.input.phoneCopy'))}</p>`;
+    return lede + heading(t('settings.input.defaultsHeading')) + rows.map((row) => platformRow(t, row, defaults)).join('') +
+      testPanel(t, rows, defaults) + phone;
+  }
+
+  // Repository links (item 3): plain anchors; the main window's open handler
+  // hands only the allowlisted URLs (external-links.cjs) to the system browser.
+  const REPO_URL = 'https://github.com/EnzoVezzaro/game-composer';
+  const REPO_LINKS = Object.freeze({ repo: REPO_URL, issues: `${REPO_URL}/issues`, releases: `${REPO_URL}/releases` });
+  function externalLink(t, key, labelKey) {
+    const label = t(labelKey);
+    return `<a class="settings-link" href="${escape(REPO_LINKS[key])}" target="_blank" rel="noreferrer noopener" data-external-link="${escape(key)}" aria-label="${escape(t('settings.links.opensBrowser', { label }))}">${escape(label)}</a>`;
+  }
+
   // ---------- sections ----------
 
   function render(settings, t = key => key, group = 'appearance', context = {}) {
@@ -193,31 +284,7 @@
         toggle(t, t('settings.confirmDown'), 'sandboxes.confirmDown', stored(sandboxes.confirmDown !== false, D.sandboxes?.confirmDown !== false)) +
         toggle(t, t('settings.keepData'), 'sandboxes.keepData', stored(sandboxes.keepData !== false, D.sandboxes?.keepData !== false)),
 
-      controllers: () => {
-        const saved = controllers.defaults || {};
-        const platforms = Array.isArray(ctx.controllers?.platforms) ? ctx.controllers.platforms : [];
-        const seen = new Set();
-        const rows = platforms.map((entry) => {
-          seen.add(entry.platform);
-          const options = (entry.options || []).map(option => [option.id, option.name || option.id]);
-          const fallback = options[0]?.[0] || '';
-          const value = saved[entry.platform];
-          const eff = value
-            ? { value, source: value === fallback ? 'default' : 'override', detail: '' }
-            : fallback ? { value: fallback, source: 'detected', detail: t('settings.src.registryDefault') } : { value: '', source: 'missing', detail: t('settings.why.noController') };
-          if (value && !options.some(([id]) => id === value)) options.push([value, value]);
-          const label = entry.consoleName ? `${entry.consoleName} (${entry.platform})` : entry.platform;
-          return options.length ? select(t, label, `controllers.defaults.${entry.platform}`, eff, options) : fact(t, label, `controller-${entry.platform}`, '', eff);
-        });
-        for (const [key, value] of Object.entries(saved)) {
-          if (seen.has(key)) continue;
-          rows.push(input(t, key, `controllers.defaults.${key}`, { value, source: 'override', detail: '' }));
-        }
-        const lede = `<p class="settings-note">${escape(t('settings.controllerDefaults'))}</p>`;
-        if (rows.length) return lede + rows.join('');
-        const why = ctx.controllers?.error ? t('settings.why.registryUnavailable', { detail: ctx.controllers.error }) : ctx.controllers ? t('settings.noControllers') : t('settings.src.detecting');
-        return lede + `<p class="settings-note" data-source="${ctx.controllers ? 'missing' : 'detecting'}">${escape(why)}</p>`;
-      },
+      controllers: () => controllersSection(t, controllers, ctx.controllers),
 
       menuBar: () => toggle(t, t('settings.showInMenuBar'), 'showInMenuBar', stored(s.showInMenuBar !== undefined ? Boolean(s.showInMenuBar) : Boolean(D.showInMenuBar), Boolean(D.showInMenuBar))),
 
@@ -239,6 +306,10 @@
           `<p class="settings-note">${escape(t('settings.aboutCopy', { product: PRODUCT_NAME }))}</p>` +
           heading(t('settings.updates')) +
           fact(t, t('settings.updateState'), 'updates', t(app.packaged ? 'settings.updatesPackaged' : 'settings.updatesCheckout'), null) +
+          `<p class="settings-note settings-links">${externalLink(t, 'releases', 'settings.links.releasesUpdates')}</p>` +
+          heading(t('settings.links.heading')) +
+          `<p class="settings-note">${escape(t('settings.links.copy'))}</p>` +
+          `<ul class="settings-links" data-repo-links>${['repo', 'issues', 'releases'].map((key) => `<li>${externalLink(t, key, `settings.links.${key}`)}</li>`).join('')}</ul>` +
           heading(t('settings.versions')) +
           rows.map(([label, key, value, eff]) => fact(t, label, key, value, eff)).join('') +
           heading(t('settings.licenses')) +
@@ -247,7 +318,7 @@
     };
 
     const active = groups.includes(group) ? group : 'appearance';
-    const showReset = !['about', 'controllers'].includes(active);
+    const showReset = active !== 'about';
     const sectionActions = active === 'about' ? actionButton(t, 'redetect-all', 'settings.recheckVersions', 'settings.recheckVersions') : '';
     return `<div class="settings-layout">
   <nav class="settings-groups" aria-label="${escape(t('settings.groups'))}">${groups.map(g => `<button type="button" data-group="${g}" aria-current="${g===active?'page':'false'}"><span class="icon ${GROUP_ICONS[g] || 'icon-gear'}" aria-hidden="true"></span>${escape(t(`settings.${g}`))}</button>`).join('')}</nav>
@@ -259,5 +330,5 @@
 </div>`;
   }
 
-  return { groups, render, PRODUCT_NAME, idFor };
+  return { groups, render, PRODUCT_NAME, idFor, REPO_LINKS };
 });

@@ -194,3 +194,23 @@ input.switch:focus-visible { outline: 2px solid var(--focus); outline-offset: 2p
   .settings-inline { flex-wrap: wrap; }
   .stepper { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Settings > Controllers & input (platform defaults, Test input) and About links. Existing tokens only. */
+.input-platform > label { display: flex; align-items: center; gap: 10px; }
+.input-platform-icon { flex: none; display: block; width: 48px; height: 24px; border: 1px solid var(--line); border-radius: var(--radius-s); overflow: hidden; }
+.input-platform-icon svg { display: block; width: 100%; height: 100%; }
+.input-consoles { padding: 0; font-size: 12px; }
+.input-library-link { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.input-test { display: grid; gap: 4px; }
+.input-map { width: 100%; margin-top: 8px; border-collapse: collapse; font: 400 14px/1.4 var(--ui); }
+.input-map caption { padding-bottom: 6px; text-align: left; color: var(--muted); font-size: 12px; }
+.input-map th, .input-map td { padding: 6px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+.input-map thead th { color: var(--muted); font: 600 12px/1.2 var(--ui); letter-spacing: 0.06em; text-transform: uppercase; }
+.input-map tbody th { font: 600 14px/1.4 var(--mono); }
+.input-map td { font-family: var(--mono); }
+.input-map tr.is-pressed th, .input-map tr.is-pressed td { background: var(--lime-soft); color: var(--ink); }
+.input-map tr.is-pressed th { box-shadow: inset 3px 0 0 var(--lime); }
+.settings-links { display: flex; flex-wrap: wrap; gap: 8px 18px; padding: 8px 0; list-style: none; margin: 0; }
+.settings-link { color: var(--info); font: 500 14px/1.4 var(--ui); text-decoration: underline; text-underline-offset: 2px; }
+.settings-link:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 2px; }
+@media (prefers-reduced-motion: no-preference) { .input-map tr th, .input-map tr td { transition: background-color 80ms linear; } }
