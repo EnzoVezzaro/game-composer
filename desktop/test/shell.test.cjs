@@ -113,3 +113,14 @@ test('library tabs carry a primary Add action and Create can pick a saved consol
   // Nothing is created before Create: the library set only recomposes the read-only preview.
   assert.ok(/const recompose = \(\) => composeDraft\(\)/.test(shell));
 });
+
+test('settings navigation clicks are scoped to the rail so preference controls keep their paint epoch', () => {
+  // Both the rail buttons and the content section carry data-group. A bare
+  // [data-group] listener made every click inside the form navigate again,
+  // leaving the accent picker's change handler stale so its checked card did
+  // not follow the saved value.
+  assert.ok(shell.includes("host.querySelectorAll('.settings-groups [data-group]')"));
+  assert.doesNotMatch(shell, /host\.querySelectorAll\('\[data-group\]'\)/);
+  assert.ok(shell.includes('doc.documentElement.dataset.accent = state.prefs.accent'));
+  assert.ok(shell.includes("['lime', 'mint', 'blue', 'amber'].includes(appearance.accent)"));
+});

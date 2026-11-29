@@ -1021,7 +1021,10 @@
     const settings = state.settings;
     const context = { detected: state.detected, registryStatus: registryStatusForSettings(), controllers: controllersForSettings() };
     const host = html(root.GCSettingsView.render(settings, t, group, context));
-    host.querySelectorAll('[data-group]').forEach((item) => item.addEventListener('click', () => navigate(`settings/${item.dataset.group}`)));
+    // Only the rail buttons navigate. The content section also carries
+    // data-group (it records the active group), so a bare [data-group] query
+    // would repaint the page on every click inside a preference control.
+    host.querySelectorAll('.settings-groups [data-group]').forEach((item) => item.addEventListener('click', () => navigate(`settings/${item.dataset.group}`)));
     const form = host.querySelector('[data-settings]');
     form?.addEventListener('change', async (event) => {
       const input = event.target;

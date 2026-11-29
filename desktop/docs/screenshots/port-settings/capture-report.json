@@ -1,0 +1,353 @@
+{
+  "profile": "/private/var/folders/lt/lfbc4_451gg2pb0vvbz8lc4m0000gn/T/gc-port-qa-final2",
+  "accents": {
+    "light-lime": {
+      "dataAccent": "lime",
+      "selected": "lime",
+      "lime": "#c7f144",
+      "focus": "#3f5600",
+      "limeSoft": "#f1f9d8",
+      "cardBorder": "rgb(63, 86, 0)",
+      "markBackground": "rgb(199, 241, 68)"
+    },
+    "light-mint": {
+      "dataAccent": "mint",
+      "selected": "mint",
+      "lime": "#76dfb9",
+      "focus": "#176c51",
+      "limeSoft": "#e5f8f0",
+      "cardBorder": "rgb(23, 108, 81)",
+      "markBackground": "rgb(118, 223, 185)"
+    },
+    "light-blue": {
+      "dataAccent": "blue",
+      "selected": "blue",
+      "lime": "#8cc8f5",
+      "focus": "#175b8e",
+      "limeSoft": "#e7f3fc",
+      "cardBorder": "rgb(23, 91, 142)",
+      "markBackground": "rgb(140, 200, 245)"
+    },
+    "light-amber": {
+      "dataAccent": "amber",
+      "selected": "amber",
+      "lime": "#f2c66f",
+      "focus": "#815400",
+      "limeSoft": "#fff4dc",
+      "cardBorder": "rgb(129, 84, 0)",
+      "markBackground": "rgb(242, 198, 111)"
+    },
+    "dark-lime": {
+      "dataAccent": "lime",
+      "selected": "lime",
+      "lime": "#c7f144",
+      "focus": "#c7f144",
+      "limeSoft": "#293318",
+      "cardBorder": "rgb(199, 241, 68)",
+      "markBackground": "rgb(199, 241, 68)"
+    },
+    "dark-mint": {
+      "dataAccent": "mint",
+      "selected": "mint",
+      "lime": "#76dfb9",
+      "focus": "#76dfb9",
+      "limeSoft": "#20382f",
+      "cardBorder": "rgb(118, 223, 185)",
+      "markBackground": "rgb(118, 223, 185)"
+    },
+    "dark-blue": {
+      "dataAccent": "blue",
+      "selected": "blue",
+      "lime": "#75bff2",
+      "focus": "#75bff2",
+      "limeSoft": "#20364b",
+      "cardBorder": "rgb(117, 191, 242)",
+      "markBackground": "rgb(117, 191, 242)"
+    },
+    "dark-amber": {
+      "dataAccent": "amber",
+      "selected": "amber",
+      "lime": "#edc36b",
+      "focus": "#edc36b",
+      "limeSoft": "#3a3020",
+      "cardBorder": "rgb(237, 195, 107)",
+      "markBackground": "rgb(237, 195, 107)"
+    }
+  },
+  "nav": {
+    "light": {
+      "locale": "en",
+      "groupCount": 9,
+      "groupHeadings": [
+        "PERSONALIZE",
+        "RUNTIME",
+        "DATA",
+        "APP"
+      ],
+      "subtitles": [
+        {
+          "text": "Theme, color and motion",
+          "visible": true,
+          "color": "rgb(97, 104, 116)"
+        },
+        {
+          "text": "App language",
+          "visible": true,
+          "color": "rgb(97, 104, 116)"
+        },
+        {
+          "text": "Kiri and Python",
+          "visible": true,
+          "color": "rgb(97, 104, 116)"
+        },
+        {
+          "text": "Launch and data defaults",
+          "visible": true,
+          "color": "rgb(97, 104, 116)"
+        },
+        {
+          "text": "Default input profiles",
+          "visible": true,
+          "color": "rgb(97, 104, 116)"
+        },
+        {
+          "text": "Catalog source and cache",
+          "visible": true,
+          "color": "rgb(97, 104, 116)"
+        },
+        {
+          "text": "Local asset storage",
+          "visible": true,
+          "color": "rgb(97, 104, 116)"
+        },
+        {
+          "text": "macOS menu bar",
+          "visible": true,
+          "color": "rgb(97, 104, 116)"
+        },
+        {
+          "text": "Versions and licenses",
+          "visible": true,
+          "color": "rgb(97, 104, 116)"
+        }
+      ],
+      "active": "appearance",
+      "activeMark": "rgb(242, 198, 111)"
+    },
+    "dark": {
+      "locale": "en",
+      "groupCount": 9,
+      "groupHeadings": [
+        "PERSONALIZE",
+        "RUNTIME",
+        "DATA",
+        "APP"
+      ],
+      "subtitles": [
+        {
+          "text": "Theme, color and motion",
+          "visible": true,
+          "color": "rgb(170, 176, 189)"
+        },
+        {
+          "text": "App language",
+          "visible": true,
+          "color": "rgb(170, 176, 189)"
+        },
+        {
+          "text": "Kiri and Python",
+          "visible": true,
+          "color": "rgb(170, 176, 189)"
+        },
+        {
+          "text": "Launch and data defaults",
+          "visible": true,
+          "color": "rgb(170, 176, 189)"
+        },
+        {
+          "text": "Default input profiles",
+          "visible": true,
+          "color": "rgb(170, 176, 189)"
+        },
+        {
+          "text": "Catalog source and cache",
+          "visible": true,
+          "color": "rgb(170, 176, 189)"
+        },
+        {
+          "text": "Local asset storage",
+          "visible": true,
+          "color": "rgb(170, 176, 189)"
+        },
+        {
+          "text": "macOS menu bar",
+          "visible": true,
+          "color": "rgb(170, 176, 189)"
+        },
+        {
+          "text": "Versions and licenses",
+          "visible": true,
+          "color": "rgb(170, 176, 189)"
+        }
+      ],
+      "active": "appearance",
+      "activeMark": "rgb(237, 195, 107)"
+    },
+    "esLight": {
+      "locale": "es",
+      "groupCount": 9,
+      "groupHeadings": [
+        "PERSONALIZAR",
+        "ENTORNO",
+        "DATOS",
+        "APLICACIÓN"
+      ],
+      "subtitles": [
+        {
+          "text": "Tema, color y movimiento",
+          "visible": true,
+          "color": "rgb(97, 104, 116)"
+        },
+        {
+          "text": "Idioma de la aplicación",
+          "visible": true,
+          "color": "rgb(97, 104, 116)"
+        },
+        {
+          "text": "Kiri y Python",
+          "visible": true,
+          "color": "rgb(97, 104, 116)"
+        },
+        {
+          "text": "Inicio y datos predeterminados",
+          "visible": true,
+          "color": "rgb(97, 104, 116)"
+        },
+        {
+          "text": "Perfiles de entrada",
+          "visible": true,
+          "color": "rgb(97, 104, 116)"
+        },
+        {
+          "text": "Origen y caché del catálogo",
+          "visible": true,
+          "color": "rgb(97, 104, 116)"
+        },
+        {
+          "text": "Almacenamiento local",
+          "visible": true,
+          "color": "rgb(97, 104, 116)"
+        },
+        {
+          "text": "Barra de menú de macOS",
+          "visible": true,
+          "color": "rgb(97, 104, 116)"
+        },
+        {
+          "text": "Versiones y licencias",
+          "visible": true,
+          "color": "rgb(97, 104, 116)"
+        }
+      ],
+      "active": "appearance",
+      "activeMark": "rgb(242, 198, 111)"
+    },
+    "esDark": {
+      "locale": "es",
+      "groupCount": 9,
+      "groupHeadings": [
+        "PERSONALIZAR",
+        "ENTORNO",
+        "DATOS",
+        "APLICACIÓN"
+      ],
+      "subtitles": [
+        {
+          "text": "Tema, color y movimiento",
+          "visible": true,
+          "color": "rgb(170, 176, 189)"
+        },
+        {
+          "text": "Idioma de la aplicación",
+          "visible": true,
+          "color": "rgb(170, 176, 189)"
+        },
+        {
+          "text": "Kiri y Python",
+          "visible": true,
+          "color": "rgb(170, 176, 189)"
+        },
+        {
+          "text": "Inicio y datos predeterminados",
+          "visible": true,
+          "color": "rgb(170, 176, 189)"
+        },
+        {
+          "text": "Perfiles de entrada",
+          "visible": true,
+          "color": "rgb(170, 176, 189)"
+        },
+        {
+          "text": "Origen y caché del catálogo",
+          "visible": true,
+          "color": "rgb(170, 176, 189)"
+        },
+        {
+          "text": "Almacenamiento local",
+          "visible": true,
+          "color": "rgb(170, 176, 189)"
+        },
+        {
+          "text": "Barra de menú de macOS",
+          "visible": true,
+          "color": "rgb(170, 176, 189)"
+        },
+        {
+          "text": "Versiones y licencias",
+          "visible": true,
+          "color": "rgb(170, 176, 189)"
+        }
+      ],
+      "active": "appearance",
+      "activeMark": "rgb(237, 195, 107)"
+    }
+  },
+  "controllers": {
+    "light": {
+      "rows": 11,
+      "testPanel": true,
+      "openLibrary": true,
+      "phone": true,
+      "reset": 11
+    },
+    "dark": {
+      "rows": 11,
+      "testPanel": true,
+      "openLibrary": true,
+      "phone": true
+    }
+  },
+  "links": [
+    {
+      "key": "repo",
+      "href": "https://github.com/EnzoVezzaro/game-composer",
+      "label": "Source code on GitHub",
+      "target": "_blank",
+      "aria": "Source code on GitHub (opens in browser)"
+    },
+    {
+      "key": "issues",
+      "href": "https://github.com/EnzoVezzaro/game-composer/issues",
+      "label": "Report an issue",
+      "target": "_blank",
+      "aria": "Report an issue (opens in browser)"
+    },
+    {
+      "key": "releases",
+      "href": "https://github.com/EnzoVezzaro/game-composer/releases",
+      "label": "Releases",
+      "target": "_blank",
+      "aria": "Releases (opens in browser)"
+    }
+  ]
+}

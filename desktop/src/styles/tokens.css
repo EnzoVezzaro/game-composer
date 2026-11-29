@@ -182,3 +182,26 @@
     --status-color: var(--muted);
   }
 }
+
+/* Accent is a saved preference (preserve/wip-settings-20261128). Each grade
+   overrides only the accent roles; control-line, ink, muted and the status
+   colours stay where item 195 put them. Light grade (also system on a light OS). */
+:root[data-accent='lime'] { --lime:#c7f144; --lime-hover:#b9e637; --lime-soft:#f1f9d8; --lime-line:#a9d636; --lime-ink:#3f5600; --on-lime:#1f2430; --focus:#3f5600; }
+:root[data-accent='mint'] { --lime:#76dfb9; --lime-hover:#5fcda6; --lime-soft:#e5f8f0; --lime-line:#45a987; --lime-ink:#176c51; --on-lime:#12352a; --focus:#176c51; }
+:root[data-accent='blue'] { --lime:#8cc8f5; --lime-hover:#70b6ea; --lime-soft:#e7f3fc; --lime-line:#4e91c4; --lime-ink:#175b8e; --on-lime:#102d44; --focus:#175b8e; }
+:root[data-accent='amber'] { --lime:#f2c66f; --lime-hover:#e8b94f; --lime-soft:#fff4dc; --lime-line:#bd8828; --lime-ink:#815400; --on-lime:#3b2a08; --focus:#815400; }
+
+/* Explicit dark grade. The second attribute keeps these ahead of the light
+   accent rules even when the OS reports a light colour scheme. */
+:root[data-theme='dark'][data-accent='lime'] { --lime:#c7f144; --lime-hover:#b9e637; --lime-soft:#293318; --lime-line:#9ac536; --lime-ink:#c7f144; --on-lime:#1f2430; --focus:#c7f144; }
+:root[data-theme='dark'][data-accent='mint'] { --lime:#76dfb9; --lime-hover:#5fcda6; --lime-soft:#20382f; --lime-line:#57b994; --lime-ink:#76dfb9; --on-lime:#12352a; --focus:#76dfb9; }
+:root[data-theme='dark'][data-accent='blue'] { --lime:#75bff2; --lime-hover:#5aaee8; --lime-soft:#20364b; --lime-line:#579acb; --lime-ink:#75bff2; --on-lime:#102d44; --focus:#75bff2; }
+:root[data-theme='dark'][data-accent='amber'] { --lime:#edc36b; --lime-hover:#e0b34f; --lime-soft:#3a3020; --lime-line:#bb954c; --lime-ink:#edc36b; --on-lime:#3b2a08; --focus:#edc36b; }
+
+/* System follows the OS; these dark values live under the dark media query. */
+@media (prefers-color-scheme: dark) {
+  :root[data-theme='system'][data-accent='lime'] { --lime:#c7f144; --lime-hover:#b9e637; --lime-soft:#293318; --lime-line:#9ac536; --lime-ink:#c7f144; --on-lime:#1f2430; --focus:#c7f144; }
+  :root[data-theme='system'][data-accent='mint'] { --lime:#76dfb9; --lime-hover:#5fcda6; --lime-soft:#20382f; --lime-line:#57b994; --lime-ink:#76dfb9; --on-lime:#12352a; --focus:#76dfb9; }
+  :root[data-theme='system'][data-accent='blue'] { --lime:#75bff2; --lime-hover:#5aaee8; --lime-soft:#20364b; --lime-line:#579acb; --lime-ink:#75bff2; --on-lime:#102d44; --focus:#75bff2; }
+  :root[data-theme='system'][data-accent='amber'] { --lime:#edc36b; --lime-hover:#e0b34f; --lime-soft:#3a3020; --lime-line:#bb954c; --lime-ink:#edc36b; --on-lime:#3b2a08; --focus:#edc36b; }
+}
