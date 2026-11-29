@@ -32,5 +32,5 @@ jobs:
         working-directory: cli-npm
       - run: npm test
         working-directory: cli-npm
-      - run: npm publish --access public --provenance
+      - run: npm publish --access public
         working-directory: cli-npm
