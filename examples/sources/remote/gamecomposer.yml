@@ -1,0 +1,77 @@
+# All-remote: every kind is a pinned URL or a digest-pinned image.
+# Each file is downloaded once, checked against its sha256 and cached under
+# .gamecomposer/cache/<sha256>/. A mismatch stops 'kitty up' before any start.
+# Saves stay local: writable state cannot be pinned to a URL.
+apiVersion: gamecomposer.dev/v0.2
+name: sources-all-remote
+template:                                 # template: pinned registry manifest URL
+  url: https://raw.githubusercontent.com/EnzoVezzaro/game-composer-registry/ecdb90a49a0a7e5115421c53731a61543dde1f9a/templates/01-nes-url-homebrew/gamecomposer.yml
+  sha256: 113a0cfdff147735dde49d2c5fbd5373fb6096d5e634440d7e9c810005a1c7c0
+  maxBytes: 65536
+runtime:
+  engine: kiri
+services:
+  nes:
+    console:
+      platform: nes
+      model: NES-compatible
+    environment:                          # runtime: prebuilt image, digest-pinned
+      os: linux
+      distribution: alpine
+      image: python:3.12-alpine@sha256:c5ba3deef00c7758561a0f03c26f44f10589263d40e732b8748e0d1f38f6dd89
+      command: ["/usr/bin/env"]
+      args: []
+      workingDir: /gamecomposer
+      env: {}
+    emulator:                             # emulator core: pinned URL
+      source:
+        url: https://unpkg.com/jsnes@2.1.0/dist/jsnes.min.js
+        sha256: 84946f0dae4bcf3b2dfebe84ad3bfeb1dbcb413bd9b1a69e1f45910a95fd7b41
+        maxBytes: 1048576
+      executable: /usr/local/bin/python
+      args: ["/opt/player/serve.py", "{game}"]
+    game:                                 # game ROM: pinned URL
+      title: 8-Bit Table Tennis
+      platform: nes
+      source:
+        url: https://github.com/mike42/8bit-table-tennis/releases/download/v1.0/table_tennis_v1.0.nes
+        sha256: 05122457672f95fcf2ee518c3f37e506617725c2d031100b1b1c8b7785068ea3
+        maxBytes: 1048576
+    controls:
+      gamepads: 1
+      mapping: {a: south, b: east, start: start, select: back, dpad: dpad}
+      profile:                            # controller layout: pinned URL
+        url: https://raw.githubusercontent.com/EnzoVezzaro/game-composer-registry/ecdb90a49a0a7e5115421c53731a61543dde1f9a/controllers/nes-pad/layout.svg
+        sha256: 885a38d58325f754d0a641b854f189f51fbfc9a2ae383eadc204a2daaf7226c6
+        maxBytes: 65536
+    storage:
+      saves: ./data/saves
+      writable: ./data/user
+      mounts:                             # player files: pinned URLs, read-only
+        - source:
+            url: https://raw.githubusercontent.com/EnzoVezzaro/game-composer-registry/ecdb90a49a0a7e5115421c53731a61543dde1f9a/consoles/jsnes-nes/image/serve.py
+            sha256: d55d85bdc5cba07e72cd7216a76b6da69ed42275dd6aecac1635e2a516bd048c
+            maxBytes: 65536
+          target: /opt/player/serve.py
+        - source:
+            url: https://raw.githubusercontent.com/EnzoVezzaro/game-composer-registry/ecdb90a49a0a7e5115421c53731a61543dde1f9a/consoles/jsnes-nes/image/player.html
+            sha256: 757dd3e2d16ea03fff7e31a71dacd11dbcbcddbfce5108997e9b72abe543ee97
+            maxBytes: 65536
+          target: /opt/player/player.html
+        - source:
+            url: https://raw.githubusercontent.com/EnzoVezzaro/game-composer-registry/ecdb90a49a0a7e5115421c53731a61543dde1f9a/consoles/jsnes-nes/image/JSNES-LICENSE
+            sha256: 530136cec696ac1fcdeb792a77472cb273f9f814ad0ed795dccdc95db7423e0a
+            maxBytes: 65536
+          target: /opt/player/JSNES-LICENSE
+    resources:
+      cpus: 1
+      memory: 256MiB
+    network:
+      mode: bridge
+    outputs:
+      video: browser-local
+      audio: browser-local
+      port: 8080
+    lifecycle:
+      restart: never
+      stopGraceSeconds: 3

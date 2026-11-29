@@ -1,0 +1,16 @@
+# The template this example was made from (a local template folder).
+apiVersion: gamecomposer.dev/v0.2
+name: local-template
+runtime: {engine: kiri}
+services:
+  nes:
+    console: {platform: nes}
+    environment: {os: linux, build: ./image, command: [/usr/bin/env], args: [], workingDir: /gamecomposer, env: {}}
+    emulator: {source: {path: ./image/jsnes.min.js}, executable: /usr/local/bin/python, args: [/opt/player/serve.py, "{game}"]}
+    game: {title: Green, platform: nes, source: {path: ./games/green.nes}}
+    controls: {gamepads: 1, mapping: {a: south}}
+    resources: {cpus: 1, memory: 256MiB}
+    storage: {saves: ./data/saves, writable: ./data/user}
+    network: {mode: bridge}
+    outputs: {video: browser-local, audio: browser-local, port: 8080}
+    lifecycle: {restart: never, stopGraceSeconds: 3}

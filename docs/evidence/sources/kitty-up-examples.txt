@@ -1,0 +1,72 @@
+# kitty up evidence for examples/sources (2026-11-29). Containers: gc-ce00c43faaa2-nes = mixed, gc-573d8d7f60b7-nes = remote, gc-0db93f4593cb-nes = local. All three were removed with kitty down afterwards.
+### mixed: kitty up
+nes: running http://127.0.0.1:54276/
+### remote: kitty up
+nes: running http://127.0.0.1:54314/
+### local: kitty up
+nes: running http://127.0.0.1:54322/
+### guest gc-0db93f4593cb-nes
+/gamecomposer/controller:
+total 4
+-rw-r--r--    1 root     root           326 Nov 29 20:27 nes-pad.json
+
+/gamecomposer/emulator:
+total 124
+-rw-r--r--    1 root     root        125207 Nov 29 20:27 jsnes.min.js
+
+/gamecomposer/game:
+total 28
+-rw-r--r--    1 root     root         24592 Nov 29 20:27 green.nes
+
+/opt/extras:
+total 4
+-rw-r--r--    1 root     root            72 Nov 29 20:27 README.txt
+
+/opt/player:
+total 52
+-rw-r--r--    1 root     root         10758 Nov 29 14:13 JSNES-LICENSE
+-rw-r--r--    1 root     root         35007 Nov 29 14:28 player.html
+-rw-r--r--    1 root     root          2152 Nov 29 14:13 serve.py
+GAMECOMPOSER_CONTROLLER_PROFILE=/gamecomposer/controller/nes-pad.json
+### guest gc-573d8d7f60b7-nes
+/gamecomposer/controller:
+total 4
+-rw-r--r--    1 root     root          1132 Nov 29 20:27 layout.svg
+
+/gamecomposer/emulator:
+total 136
+-rw-r--r--    1 root     root        135545 Nov 29 20:27 jsnes.min.js
+
+/gamecomposer/game:
+total 44
+-rw-r--r--    1 root     root         40976 Nov 29 20:27 table_tennis_v1.0.nes
+
+/opt/player:
+total 20
+-rw-r--r--    1 root     root         10758 Nov 29 20:27 JSNES-LICENSE
+-rw-r--r--    1 root     root          3544 Nov 29 20:27 player.html
+-rw-r--r--    1 root     root          2152 Nov 29 20:27 serve.py
+GAMECOMPOSER_CONTROLLER_PROFILE=/gamecomposer/controller/layout.svg
+### guest gc-ce00c43faaa2-nes
+/gamecomposer/controller:
+total 4
+-rw-r--r--    1 root     root          1132 Nov 29 20:26 layout.svg
+
+/gamecomposer/emulator:
+total 136
+-rw-r--r--    1 root     root        135545 Nov 29 20:26 jsnes.min.js
+
+/gamecomposer/game:
+total 28
+-rw-r--r--    1 root     root         24592 Nov 29 20:26 green.nes
+
+/opt/extras:
+total 12
+-rw-r--r--    1 root     root         10758 Nov 29 20:26 JSNES-LICENSE
+
+/opt/player:
+total 52
+-rw-r--r--    1 root     root         10758 Nov 29 14:13 JSNES-LICENSE
+-rw-r--r--    1 root     root         35007 Nov 29 14:28 player.html
+-rw-r--r--    1 root     root          2152 Nov 29 14:13 serve.py
+GAMECOMPOSER_CONTROLLER_PROFILE=/gamecomposer/controller/layout.svg

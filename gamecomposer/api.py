@@ -3,7 +3,7 @@ import json
 from urllib.request import urlopen
 from pathlib import Path
 
-from .core import load, order
+from .core import load, order, resolved_sources
 
 LIFECYCLE_ACTIONS = frozenset({"up", "ps", "status", "logs", "stop", "down", "instances"})
 
@@ -23,7 +23,11 @@ def execute(path, action="config", names=(), instance=None, new_instance=False):
     if action == "config":
         project = load(path)
         selected = order(project, names or None)
-        return json.dumps({**project, "services": {s: project["services"][s] for s in selected}}, indent=2)
+        services = {s: project["services"][s] for s in selected}
+        # "x-resolved" is not part of the manifest: it shows where each path
+        # resolves on this machine and where each URL is cached once verified.
+        resolved = resolved_sources({**project, "services": services}, path.parent)
+        return json.dumps({**project, "services": services, "x-resolved": resolved}, indent=2)
     if action not in LIFECYCLE_ACTIONS:
         raise ValueError(f"Unknown action: {action}")
     from .runtime import invoke

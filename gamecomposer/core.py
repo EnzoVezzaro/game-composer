@@ -5,7 +5,7 @@ import json
 import hashlib
 import re
 from pathlib import Path, PurePosixPath
-from urllib.parse import urlparse
+from urllib.parse import unquote, urlparse
 from typing import Iterable, Iterator
 
 
@@ -27,28 +27,66 @@ _FIX_HINT = (
 _COMPONENTS = ("emulator", "game")
 
 
-def iter_url_sources(document: dict) -> Iterator[tuple[str, dict]]:
-    """Yield ``(manifest_path, source)`` for every reachable URL source."""
-    services = document.get("services") if isinstance(document, dict) else None
+def _service_sources(name: str, service: dict) -> Iterator[tuple[str, dict]]:
+    """Every file source one service declares, with its manifest path."""
+    for component in _COMPONENTS:
+        holder = service.get(component)
+        if isinstance(holder, dict) and isinstance(holder.get("source"), dict):
+            yield f"services.{name}.{component}.source", holder["source"]
+    controls = service.get("controls")
+    if isinstance(controls, dict) and isinstance(controls.get("profile"), dict):
+        yield f"services.{name}.controls.profile", controls["profile"]
+    storage = service.get("storage")
+    mounts = storage.get("mounts") if isinstance(storage, dict) else None
+    if isinstance(mounts, list):
+        for index, mount in enumerate(mounts):
+            if isinstance(mount, dict) and isinstance(mount.get("source"), dict):
+                yield f"services.{name}.storage.mounts[{index}].source", mount["source"]
+
+
+def iter_sources(document: dict) -> Iterator[tuple[str, dict]]:
+    """Yield ``(manifest_path, source)`` for every path or URL source.
+
+    Covers emulator, game, controller profile and mount sources of each
+    service, plus the top-level ``template`` when it is a path or a URL.
+    """
+    if not isinstance(document, dict):
+        return
+    services = document.get("services")
     if isinstance(services, dict):
         for name, service in services.items():
-            if not isinstance(service, dict):
-                continue
-            for component in _COMPONENTS:
-                holder = service.get(component)
-                if not isinstance(holder, dict):
-                    continue
-                source = holder.get("source")
-                if isinstance(source, dict) and "url" in source:
-                    yield f"services.{name}.{component}.source", source
-    if isinstance(document, dict):
-        for component in _COMPONENTS:
-            holder = document.get(component)
-            if not isinstance(holder, dict):
-                continue
-            source = holder.get("source")
-            if isinstance(source, dict) and "url" in source:
-                yield f"{component}.source", source
+            if isinstance(service, dict):
+                yield from _service_sources(name, service)
+    for component in _COMPONENTS:
+        holder = document.get(component)
+        if isinstance(holder, dict) and isinstance(holder.get("source"), dict):
+            yield f"{component}.source", holder["source"]
+    template = document.get("template")
+    if isinstance(template, dict) and ("url" in template or "path" in template):
+        yield "template", template
+
+
+def iter_url_sources(document: dict) -> Iterator[tuple[str, dict]]:
+    """Yield ``(manifest_path, source)`` for every reachable URL source."""
+    for label, source in iter_sources(document):
+        if "url" in source:
+            yield label, source
+
+
+def url_problem(url) -> str | None:
+    """Why ``url`` is not an acceptable pinned source URL, or None."""
+    if not isinstance(url, str) or not url:
+        return "'url' must be a non-empty string"
+    parsed = urlparse(url)
+    if parsed.scheme != "https":
+        scheme = parsed.scheme or "none"
+        return ("must be an HTTPS URL without embedded credentials "
+                f"(scheme {scheme!r} is not allowed; file://, http:// and other schemes are rejected)")
+    if not parsed.hostname:
+        return "must be an HTTPS URL without embedded credentials (no host)"
+    if parsed.username is not None or parsed.password is not None:
+        return "must be an HTTPS URL without embedded credentials (remove user:password@)"
+    return None
 
 
 def _problem(path: str, detail: str) -> str:
@@ -65,14 +103,9 @@ def preflight_url_sources(document: dict) -> None:
         raise ManifestError("manifest root must be a mapping")
     problems: list[str] = []
     for path, source in iter_url_sources(document):
-        url = source.get("url")
-        if not isinstance(url, str) or not url:
-            problems.append(_problem(path, "'url' must be a non-empty string"))
-        else:
-            parsed = urlparse(url)
-            if (parsed.scheme != "https" or not parsed.hostname
-                    or parsed.username is not None or parsed.password is not None):
-                problems.append(_problem(path, "'url' must be an HTTPS URL without embedded credentials"))
+        problem = url_problem(source.get("url"))
+        if problem:
+            problems.append(_problem(path, "'url' " + problem))
         digest = source.get("sha256")
         if not isinstance(digest, str) or not _SHA256_RE.fullmatch(digest):
             problems.append(_problem(path + ".sha256", "missing or malformed (expected exactly 64 hex characters)"))
@@ -107,10 +140,10 @@ def preflight_path_sources(document: dict, root: str | Path) -> None:
             problems.append(_problem(label + ".sha256", "expected exactly 64 hex characters"))
             continue
         value = source.get("path")
-        if not isinstance(value, str) or not value.startswith("./"):
-            problems.append(_problem(label + ".path", "'path' must be a './' project-relative string"))
+        if not isinstance(value, str) or not (value.startswith("./") or value.startswith("/")):
+            problems.append(_problem(label + ".path", "'path' must be a './' project-relative or an absolute path"))
             continue
-        target = root_path / value[2:]
+        target = Path(value) if value.startswith("/") else root_path / value[2:]
         if not target.is_file():
             problems.append(_problem(label + ".path", f"local file is missing: {value!r}"))
             continue
@@ -123,18 +156,9 @@ def preflight_path_sources(document: dict, root: str | Path) -> None:
 
 def _iter_path_sources(document: dict) -> Iterator[tuple[str, dict]]:
     """Yield ``(manifest_path, source)`` for every local path source."""
-    services = document.get("services")
-    if isinstance(services, dict):
-        for name, service in services.items():
-            if not isinstance(service, dict):
-                continue
-            for component in _COMPONENTS:
-                holder = service.get(component)
-                if not isinstance(holder, dict):
-                    continue
-                source = holder.get("source")
-                if isinstance(source, dict) and "path" in source:
-                    yield f"services.{name}.{component}.source", source
+    for label, source in iter_sources(document):
+        if "path" in source and label != "template":
+            yield label, source
 
 
 def preflight(document: dict, root: str | Path | None = None) -> None:
@@ -171,9 +195,35 @@ def _yaml_load(text: str):
         raise ManifestError(f"invalid YAML: {exc}") from exc
 
 
-def _resolve_project_path(root: Path, value: str, label: str, *, must_exist: bool, directory: bool | None = False) -> str:
+def _check_exists(resolved: Path, value: str, label: str, directory: bool | None) -> None:
+    if not resolved.exists():
+        raise ManifestError(f"{label} does not exist: {value!r} (resolved to {resolved})")
+    if directory is True and not resolved.is_dir():
+        raise ManifestError(f"{label} is missing or is not a directory: {value!r} (resolved to {resolved})")
+    if directory is False and not resolved.is_file():
+        raise ManifestError(f"{label} is missing or is not a file: {value!r} (resolved to {resolved})")
+
+
+def _resolve_project_path(root: Path, value: str, label: str, *, must_exist: bool, directory: bool | None = False,
+                          allow_absolute: bool = False) -> str:
+    """Validate a './' path (or, when allowed, an absolute one); return it normalized.
+
+    A './' path is resolved against ``root`` (the manifest folder) and must
+    stay inside it, symlinks included. An absolute path may point anywhere on
+    this machine but must not contain '.' or '..' segments.
+    """
+    if not isinstance(value, str) or "\0" in value:
+        raise ManifestError(f"{label} must be a path string")
+    if allow_absolute and value.startswith("/"):
+        absolute = PurePosixPath(value)
+        if any(part in {".", ".."} for part in value.split("/")[1:]) or value.endswith("/") and value != "/":
+            raise ManifestError(f"{label} contains an unsafe path: {value!r}")
+        if must_exist:
+            _check_exists(Path(value), value, label, directory)
+        return absolute.as_posix()
     if not value.startswith("./"):
-        raise ManifestError(f"{label} must start with './'")
+        expected = "'./' (project-relative) or '/' (absolute)" if allow_absolute else "'./'"
+        raise ManifestError(f"{label} must start with {expected}: {value!r}")
     relative = PurePosixPath(value[2:])
     if relative.is_absolute() or any(part in {"", ".", ".."} for part in relative.parts):
         raise ManifestError(f"{label} contains an unsafe path: {value!r}")
@@ -183,34 +233,48 @@ def _resolve_project_path(root: Path, value: str, label: str, *, must_exist: boo
         resolved.relative_to(root)
     except ValueError as exc:
         raise ManifestError(f"{label} escapes the manifest directory: {value!r}") from exc
-    if must_exist and (not resolved.exists() or (directory is True and not resolved.is_dir()) or (directory is False and not resolved.is_file())):
-        expected = "directory" if directory is True else "file"
-        raise ManifestError(f"{label} is missing or is not a {expected}: {value!r}")
+    if must_exist:
+        _check_exists(resolved, value, label, directory)
     return "./" + relative.as_posix()
 
 
-def _normalize_source(source: dict, root: Path, label: str, *, directory: bool = False) -> None:
+def resolve_local_path(root: Path, value: str) -> Path:
+    """Absolute host path of an already-validated './' or absolute path."""
+    return Path(value) if value.startswith("/") else Path(root).resolve() / value[2:]
+
+
+def _normalize_source(source: dict, root: Path, label: str, *, directory: bool | None = None) -> None:
     if "path" in source:
         source["path"] = _resolve_project_path(
             root, source["path"], f"{label}.path", must_exist=True,
-            directory=directory if label.endswith("environment.build") else None,
+            directory=directory, allow_absolute=True,
         )
         if source.get("sha256"):
-            target = root / source["path"][2:]
+            target = resolve_local_path(root, source["path"])
             if not target.is_file():
-                raise ManifestError(f"{label}.path is missing or is not a file: {source['path']!r}")
+                raise ManifestError(f"{label}.sha256 pins a file, but {source['path']!r} is not a file")
             try:
-                actual = hashlib.sha256(target.read_bytes()).hexdigest()
+                actual = file_sha256(target)
             except OSError as exc:
                 raise ManifestError(f"{label}.path cannot be read for sha256 verification: {exc}") from exc
             if actual.lower() != source["sha256"].lower():
-                raise ManifestError(f"{label}.sha256 does not match the local file")
+                raise ManifestError(
+                    f"{label}.sha256 does not match the local file {source['path']!r}: "
+                    f"expected {source['sha256'].lower()}, got {actual}")
         return
-    parsed = urlparse(source["url"])
-    if parsed.scheme != "https" or not parsed.netloc or parsed.username or parsed.password:
-        raise ManifestError(f"{label}.url must be an HTTPS URL without embedded credentials")
+    problem = url_problem(source.get("url"))
+    if problem:
+        raise ManifestError(f"{label}.url {problem}")
     if not source.get("sha256"):
         raise ManifestError(f"{label}.sha256 is required for URL sources")
+
+
+def file_sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with open(path, "rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 
 def _normalize_paths(document: dict, root: Path) -> None:
@@ -219,15 +283,64 @@ def _normalize_paths(document: dict, root: Path) -> None:
             _normalize_source(service["emulator"]["source"], root, f"services.{name}.emulator.source")
         if "source" in service["game"]:
             _normalize_source(service["game"]["source"], root, f"services.{name}.game.source")
+        profile = service["controls"].get("profile")
+        if isinstance(profile, dict):
+            _normalize_source(profile, root, f"services.{name}.controls.profile", directory=False)
         if service["environment"].get("build"):
             build_path = service["environment"]["build"]
             service["environment"]["build"] = _resolve_project_path(
-                root, build_path, f"services.{name}.environment.build", must_exist=True, directory=True
+                root, build_path, f"services.{name}.environment.build", must_exist=True, directory=True,
+                allow_absolute=True,
             )
         for field in ("saves", "writable"):
             service["storage"][field] = _resolve_project_path(
                 root, service["storage"][field], f"services.{name}.storage.{field}", must_exist=False
             )
+        for index, mount in enumerate(service["storage"].get("mounts") or []):
+            _normalize_source(mount["source"], root, f"services.{name}.storage.mounts[{index}].source")
+    template = document.get("template")
+    if isinstance(template, dict) and "path" in template:
+        template["path"] = _resolve_project_path(
+            root, template["path"], "template.path", must_exist=True, directory=True, allow_absolute=True)
+    elif isinstance(template, dict) and "url" in template:
+        _normalize_source(template, root, "template")
+
+
+def resolved_sources(document: dict, root: Path) -> dict:
+    """Where every source of a loaded manifest resolves on this machine.
+
+    ``{label: {"form": "path", "path": <absolute>}}`` for local sources and
+    ``{label: {"form": "url", "url", "sha256", "cache": <absolute>}}`` for URL
+    sources (the content-addressed file ``kitty up`` downloads and verifies).
+    Runtime images are listed as ``{"form": "image", "image", "digest"}`` and
+    local build contexts as ``{"form": "path", "path"}``. Reads nothing.
+    """
+    root = Path(root).resolve()
+    cache = root / ".gamecomposer" / "cache"
+    result: dict[str, dict] = {}
+    for label, source in iter_sources(document):
+        if "path" in source:
+            result[label] = {"form": "path", "path": str(resolve_local_path(root, source["path"]))}
+        else:
+            name = PurePosixPath(unquote(urlparse(source["url"]).path)).name or "asset"
+            result[label] = {"form": "url", "url": source["url"], "sha256": source["sha256"].lower(),
+                             "cache": str(cache / source["sha256"].lower() / name)}
+    for name, service in (document.get("services") or {}).items():
+        environment = service.get("environment") or {}
+        if environment.get("build"):
+            result[f"services.{name}.environment.build"] = {
+                "form": "path", "path": str(resolve_local_path(root, environment["build"]))}
+        elif environment.get("image"):
+            image, _, digest = environment["image"].partition("@")
+            result[f"services.{name}.environment.image"] = {"form": "image", "image": image, "digest": digest or None}
+        for field in ("saves", "writable"):
+            value = (service.get("storage") or {}).get(field)
+            if isinstance(value, str):
+                result[f"services.{name}.storage.{field}"] = {"form": "path", "path": str(resolve_local_path(root, value))}
+    template = document.get("template")
+    if isinstance(template, dict) and "id" in template:
+        result["template"] = {"form": "registry", "id": template["id"]}
+    return result
 
 
 def order(document: dict, names: Iterable[str] | None = None) -> list[str]:
@@ -320,21 +433,10 @@ def validate_document(document) -> dict:
             for error in errors
         )
         raise ManifestError(f"manifest validation failed: {details}")
-    for name, service in document["services"].items():
-        for component in ("emulator", "game"):
-            source = service[component]["source"]
-            if "url" not in source:
-                continue
-            parsed = urlparse(source["url"])
-            if (
-                parsed.scheme != "https"
-                or not parsed.hostname
-                or parsed.username is not None
-                or parsed.password is not None
-            ):
-                raise ManifestError(
-                    f"services.{name}.{component}.source.url must be a valid HTTPS URL without embedded credentials"
-                )
+    for label, source in iter_url_sources(document):
+        problem = url_problem(source.get("url"))
+        if problem:
+            raise ManifestError(f"{label}.url {problem}")
     order(document)  # verifies dependency references and rejects cycles
     return document
 

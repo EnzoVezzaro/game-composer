@@ -6,41 +6,86 @@
   "$comment": "AUTHORITY: this is the implemented, authoritative structural schema. It replaces the superseded proposals in specs/game-compose-v0.1.md and the old version:1 single-service form. R7 (validator gap): field-level validation is enforced in gamecomposer/core.py via jsonschema.Draft202012Validator against this file (package copy is a symlink); the TypeScript SDK (sdk/src/config.ts) is schema-agnostic and has no identified validator owner, so R7 is only partially closed. Validation was executed in item 169 #5a with jsonschema 4.26.0 (see tests/schema/test_manifest_schema.py); directly executed NES/Kiri gate evidence is recorded by the item 168 harness, not by this file. R3 (manifest-to-descriptor ownership): this schema does NOT define the player launch descriptor, sessionId minting, or the status-enum reconciliation; those are unowned/UNKNOWN and are documented in docs/GAMECOMPOSER-SPEC.md section 6. No playability claim is made: there is no launch/input/display E2E pass record. Item 169 #5a records the owner decision that this file is the authoritative schema and that the additive v0.2 schema changes (the optional 'project' metadata block) are backward compatible: valid legacy manifests keep resolving identically, and unsupported or incompatible options fail at preflight with an actionable error.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["apiVersion", "name", "runtime", "services"],
+  "required": [
+    "apiVersion",
+    "name",
+    "runtime",
+    "services"
+  ],
   "properties": {
-    "apiVersion": { "const": "gamecomposer.dev/v0.2", "$comment": "Only v0.2 is accepted. The v0.1 value 'gamecompose.dev/v0.1' from specs/game-compose-v0.1.md is superseded." },
-    "name": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._ -]*$" },
+    "apiVersion": {
+      "const": "gamecomposer.dev/v0.2",
+      "$comment": "Only v0.2 is accepted. The v0.1 value 'gamecompose.dev/v0.1' from specs/game-compose-v0.1.md is superseded."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._ -]*$"
+    },
     "project": {
       "$comment": "Additive, descriptive metadata introduced by item 169 #5a. Optional for every legacy manifest; no runtime component reads these fields, so their presence or absence never changes how a manifest resolves at runtime. gamecomposer.config.migrate() materializes this block deterministically.",
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
-        "description": { "type": "string", "maxLength": 2000 },
-        "author": { "type": "string", "maxLength": 120 },
-        "version": { "type": "string", "maxLength": 60 },
-        "license": { "type": "string", "maxLength": 120 }
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "author": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "version": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "license": {
+          "type": "string",
+          "maxLength": 120
+        }
       }
+    },
+    "template": {
+      "$ref": "#/$defs/templateSource"
     },
     "runtime": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["engine"],
-      "properties": { "engine": { "const": "kiri" } }
+      "required": [
+        "engine"
+      ],
+      "properties": {
+        "engine": {
+          "const": "kiri"
+        }
+      }
     },
     "services": {
       "type": "object",
       "minProperties": 1,
       "maxProperties": 64,
-      "propertyNames": { "pattern": "^[a-z][a-z0-9_-]{0,62}$" },
-      "additionalProperties": { "$ref": "#/$defs/service" }
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9_-]{0,62}$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/service"
+      }
     }
   },
   "$defs": {
     "argv": {
       "type": "array",
       "maxItems": 128,
-      "items": { "type": "string", "maxLength": 4096 }
+      "items": {
+        "type": "string",
+        "maxLength": 4096
+      }
     },
     "projectPath": {
       "type": "string",
@@ -49,25 +94,43 @@
       "pattern": "^\\.\\/(?!\\.\\.?($|/))[^\\u0000]+$"
     },
     "source": {
-      "$comment": "Exactly one of local path or HTTPS URL with sha256. The URL digest may inform a player descriptor's bundle.checksum, but that transform is unowned/UNKNOWN (R3); see docs/GAMECOMPOSER-SPEC.md section 6.",
+      "$comment": "Exactly one of a local path (project-relative or absolute; optional sha256 pin) or an HTTPS URL with a required sha256 pin. URL sources are downloaded once, verified and cached content-addressed under .gamecomposer/cache/<sha256>/. Local files are hashed, never uploaded. The URL digest may inform a player descriptor's bundle.checksum, but that transform is unowned/UNKNOWN (R3); see docs/GAMECOMPOSER-SPEC.md section 6.",
       "oneOf": [
         {
           "type": "object",
           "additionalProperties": false,
-          "required": ["path"],
+          "required": [
+            "path"
+          ],
           "properties": {
-            "path": { "$ref": "#/$defs/projectPath" },
-            "sha256": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" }
+            "path": {
+              "$ref": "#/$defs/localPath"
+            },
+            "sha256": {
+              "$ref": "#/$defs/sha256"
+            }
           }
         },
         {
           "type": "object",
           "additionalProperties": false,
-          "required": ["url", "sha256"],
+          "required": [
+            "url",
+            "sha256"
+          ],
           "properties": {
-            "url": { "type": "string", "format": "uri", "maxLength": 2048, "pattern": "^https://" },
-            "sha256": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" },
-            "maxBytes": { "type": "integer", "minimum": 1, "maximum": 8589934592, "default": 2147483648 }
+            "url": {
+              "$ref": "#/$defs/httpsUrl"
+            },
+            "sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "maxBytes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8589934592,
+              "default": 2147483648
+            }
           }
         }
       ]
@@ -75,124 +138,413 @@
     "service": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["console", "environment", "emulator", "game", "controls", "resources", "storage", "network", "outputs", "lifecycle"],
+      "required": [
+        "console",
+        "environment",
+        "emulator",
+        "game",
+        "controls",
+        "resources",
+        "storage",
+        "network",
+        "outputs",
+        "lifecycle"
+      ],
       "properties": {
         "depends_on": {
           "type": "array",
           "maxItems": 64,
           "uniqueItems": true,
-          "items": { "type": "string", "pattern": "^[a-z][a-z0-9_-]{0,62}$" }
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,62}$"
+          }
         },
         "console": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["platform"],
+          "required": [
+            "platform"
+          ],
           "properties": {
-            "platform": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9._+-]+$" },
-            "model": { "type": "string", "maxLength": 100 }
+            "platform": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "pattern": "^[a-zA-Z0-9._+-]+$"
+            },
+            "model": {
+              "type": "string",
+              "maxLength": 100
+            }
           }
         },
         "environment": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["os", "command", "args", "workingDir", "env"],
+          "required": [
+            "os",
+            "command",
+            "args",
+            "workingDir",
+            "env"
+          ],
           "properties": {
-            "os": { "enum": ["linux", "windows", "macos", "steamos"] },
-            "distribution": { "type": "string", "maxLength": 100 },
-            "image": { "type": "string", "minLength": 1, "maxLength": 512, "pattern": "^[^\\s]+$" },
-            "build": { "$ref": "#/$defs/projectPath" },
-            "command": { "$ref": "#/$defs/argv", "minItems": 1 },
-            "args": { "$ref": "#/$defs/argv" },
-            "workingDir": { "type": "string", "pattern": "^/[^\\u0000]*$", "maxLength": 512 },
+            "os": {
+              "enum": [
+                "linux",
+                "windows",
+                "macos",
+                "steamos"
+              ]
+            },
+            "distribution": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "image": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^[^\\s@]+(@sha256:[a-fA-F0-9]{64})?$",
+              "$comment": "Remote runtime: a prebuilt OCI image reference, optionally pinned by digest (name[:tag]@sha256:<64 hex>)."
+            },
+            "build": {
+              "$ref": "#/$defs/localPath",
+              "$comment": "Local runtime: a build context folder with a Dockerfile, './' project-relative or absolute."
+            },
+            "command": {
+              "$ref": "#/$defs/argv",
+              "minItems": 1
+            },
+            "args": {
+              "$ref": "#/$defs/argv"
+            },
+            "workingDir": {
+              "type": "string",
+              "pattern": "^/[^\\u0000]*$",
+              "maxLength": 512
+            },
             "env": {
               "type": "object",
-              "propertyNames": { "pattern": "^[A-Z_][A-Z0-9_]{0,127}$" },
-              "additionalProperties": { "type": "string", "maxLength": 4096 }
+              "propertyNames": {
+                "pattern": "^[A-Z_][A-Z0-9_]{0,127}$"
+              },
+              "additionalProperties": {
+                "type": "string",
+                "maxLength": 4096
+              }
             }
           },
           "oneOf": [
-            { "required": ["image"], "not": { "required": ["build"] } },
-            { "required": ["build"], "not": { "required": ["image"] } }
+            {
+              "required": [
+                "image"
+              ],
+              "not": {
+                "required": [
+                  "build"
+                ]
+              }
+            },
+            {
+              "required": [
+                "build"
+              ],
+              "not": {
+                "required": [
+                  "image"
+                ]
+              }
+            }
           ]
         },
         "emulator": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["source", "executable", "args"],
+          "required": [
+            "source",
+            "executable",
+            "args"
+          ],
           "properties": {
-            "source": { "$ref": "#/$defs/source" },
-            "executable": { "type": "string", "minLength": 1, "maxLength": 512 },
-            "args": { "$ref": "#/$defs/argv" }
+            "source": {
+              "$ref": "#/$defs/source"
+            },
+            "executable": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "args": {
+              "$ref": "#/$defs/argv"
+            }
           }
         },
         "game": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["title", "source"],
+          "required": [
+            "title",
+            "source"
+          ],
           "properties": {
-            "title": { "type": "string", "minLength": 1, "maxLength": 160 },
-            "platform": { "type": "string", "minLength": 1, "maxLength": 64 },
-            "source": { "$ref": "#/$defs/source" }
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "platform": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "source": {
+              "$ref": "#/$defs/source"
+            }
           }
         },
         "controls": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["gamepads", "mapping"],
+          "required": [
+            "gamepads",
+            "mapping"
+          ],
           "properties": {
-            "gamepads": { "type": "integer", "minimum": 0, "maximum": 8 },
+            "gamepads": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 8
+            },
             "mapping": {
               "type": "object",
               "maxProperties": 64,
-              "additionalProperties": { "type": "string", "minLength": 1, "maxLength": 32, "pattern": "^[a-zA-Z0-9._-]+$" }
+              "additionalProperties": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 32,
+                "pattern": "^[a-zA-Z0-9._-]+$"
+              }
+            },
+            "profile": {
+              "$ref": "#/$defs/source",
+              "$comment": "Optional controller profile or layout file (JSON or SVG), local or pinned URL. Mounted read-only at /gamecomposer/controller/<file>; GAMECOMPOSER_CONTROLLER_PROFILE names it."
             }
           }
         },
         "resources": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["cpus", "memory"],
+          "required": [
+            "cpus",
+            "memory"
+          ],
           "properties": {
-            "cpus": { "type": "number", "exclusiveMinimum": 0, "maximum": 256 },
-            "memory": { "type": "string", "pattern": "^[1-9][0-9]*(Ki|Mi|Gi|Ti|K|M|G|T)?B?$" }
+            "cpus": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 256
+            },
+            "memory": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]*(Ki|Mi|Gi|Ti|K|M|G|T)?B?$"
+            }
           }
         },
         "storage": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["saves", "writable"],
+          "required": [
+            "saves",
+            "writable"
+          ],
           "properties": {
-            "saves": { "$ref": "#/$defs/projectPath" },
-            "writable": { "$ref": "#/$defs/projectPath" }
-          }
+            "saves": {
+              "$ref": "#/$defs/projectPath"
+            },
+            "writable": {
+              "$ref": "#/$defs/projectPath"
+            },
+            "mounts": {
+              "type": "array",
+              "maxItems": 32,
+              "items": {
+                "$ref": "#/$defs/mount"
+              }
+            }
+          },
+          "$comment": "saves and writable are writable host folders, so they are './' project-relative only (no URL form: writable state cannot be pinned). Pinned read-only content (save seeds, BIOS-free assets, extra player files) goes in mounts, in either form."
         },
         "network": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["mode"],
+          "required": [
+            "mode"
+          ],
           "properties": {
-            "mode": { "enum": ["none", "bridge"] }
+            "mode": {
+              "enum": [
+                "none",
+                "bridge"
+              ]
+            }
           }
         },
         "outputs": {
           "type": "object",
           "$comment": "browser-local is browser-executed emulation on a loopback-served page. sandbox-stream is emulator-executes-inside-Kiri streaming frames/PCM over loopback. The v0.1 'web-stream'/remote-streaming output is not represented here; native remote streaming is not implemented. No playability claim.",
           "additionalProperties": false,
-          "required": ["video", "audio"],
+          "required": [
+            "video",
+            "audio"
+          ],
           "properties": {
-            "video": { "enum": ["browser-local", "sandbox-stream", "none"] },
-            "audio": { "enum": ["browser-local", "sandbox-stream", "none"] },
-            "port": { "type": "integer", "minimum": 1, "maximum": 65535 }
+            "video": {
+              "enum": [
+                "browser-local",
+                "sandbox-stream",
+                "none"
+              ]
+            },
+            "audio": {
+              "enum": [
+                "browser-local",
+                "sandbox-stream",
+                "none"
+              ]
+            },
+            "port": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 65535
+            }
           }
         },
         "lifecycle": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["restart", "stopGraceSeconds"],
+          "required": [
+            "restart",
+            "stopGraceSeconds"
+          ],
           "properties": {
-            "restart": { "enum": ["never", "on-failure"] },
-            "stopGraceSeconds": { "type": "integer", "minimum": 0, "maximum": 3600 }
+            "restart": {
+              "enum": [
+                "never",
+                "on-failure"
+              ]
+            },
+            "stopGraceSeconds": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3600
+            }
           }
+        }
+      }
+    },
+    "absolutePath": {
+      "$comment": "An absolute host path (Linux/macOS). No '.' or '..' segments. Absolute paths are machine-specific: kitty export does not copy them, so prefer './' paths for portable projects.",
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 1024,
+      "pattern": "^/(?!(.*/)?\\.\\.?(/|$))[^\\u0000]+$"
+    },
+    "localPath": {
+      "$comment": "A './' project-relative path (resolved against the manifest's folder) or an absolute host path.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/projectPath"
+        },
+        {
+          "$ref": "#/$defs/absolutePath"
+        }
+      ]
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "httpsUrl": {
+      "type": "string",
+      "format": "uri",
+      "maxLength": 2048,
+      "pattern": "^https://"
+    },
+    "templateSource": {
+      "$comment": "Provenance of the template this manifest came from: a registry id, a pinned HTTPS URL of a template manifest, or a local template folder. kitty config validates it; kitty up verifies it (a URL is fetched into the content-addressed cache and checked against sha256, a folder must still exist). It never changes the services.",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,62}$"
+            },
+            "version": {
+              "type": "string",
+              "maxLength": 60
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path"
+          ],
+          "properties": {
+            "path": {
+              "$ref": "#/$defs/localPath"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "url",
+            "sha256"
+          ],
+          "properties": {
+            "url": {
+              "$ref": "#/$defs/httpsUrl"
+            },
+            "sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "maxBytes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8589934592,
+              "default": 2147483648
+            }
+          }
+        }
+      ]
+    },
+    "mount": {
+      "$comment": "An extra read-only file or folder mounted into the guest. A URL mount is a single pinned file; a path mount may be a file or a folder. Targets under /gamecomposer/{game,emulator,saves,user,controller} are reserved.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "target"
+      ],
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "target": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 512,
+          "pattern": "^/(?!gamecomposer/(game|emulator|saves|user|controller)(/|$))(?!(.*/)?\\.\\.?(/|$))[^\\u0000,]+$"
         }
       }
     }

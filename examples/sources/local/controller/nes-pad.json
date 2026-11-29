@@ -1,0 +1,9 @@
+{
+  "kind": "controller",
+  "id": "my-nes-pad",
+  "name": "My NES pad",
+  "gamepads": 1,
+  "buttons": ["a", "b", "start", "select", "dpad"],
+  "targets": ["south", "east", "west", "north", "start", "back", "dpad"],
+  "defaultMapping": {"nes": {"a": "south", "b": "east", "start": "start", "select": "back", "dpad": "dpad"}}
+}

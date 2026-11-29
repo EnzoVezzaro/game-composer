@@ -170,9 +170,21 @@ def _safe_project_path(root: Path, value: str) -> Path:
     return resolved
 
 
+def _local_source_path(root: Path, value: str) -> Path:
+    """A source path: './' stays inside the project; '/' is an absolute host path."""
+    if value.startswith("/"):
+        if any(part in {".", ".."} for part in value.split("/")[1:]):
+            raise ValueError(f"absolute source path contains '.' or '..': {value}")
+        resolved = Path(value)
+        if not resolved.exists():
+            raise ValueError(f"local source does not exist: {value}")
+        return resolved
+    return _safe_project_path(root, value)
+
+
 def _source_path(root: Path, source: dict, cache_root: Path) -> Path:
     if "path" in source:
-        return _safe_project_path(root, source["path"])
+        return _local_source_path(root, source["path"])
 
     url = source["url"]
     digest = source["sha256"].lower()
@@ -467,7 +479,7 @@ def _build_context_digest(context: Path) -> str:
 def _build_if_needed(base: tuple[str, ...], root: Path, project_id: str, name: str, environment: dict) -> str:
     if not environment.get("build"):
         return environment["image"]
-    context = _safe_project_path(root, environment["build"])
+    context = _local_source_path(root, environment["build"])
     dockerfile = context / "Dockerfile"
     if not dockerfile.is_file():
         raise RuntimeError_(f"environment build directory has no Dockerfile: {context}")
@@ -577,8 +589,14 @@ def _run_service(
                *(replace(arg) for arg in emulator.get("args", []))]
     if not command or any(not isinstance(arg, str) or "\0" in arg for arg in command):
         raise ValueError(f"service '{name}' has an invalid process argument vector")
+    profile_mounts, profile_target = ([], "")
+    if isinstance(service["controls"].get("profile"), dict):
+        profile_mounts, profile_target = _source_mount(root, service["controls"]["profile"], cache, "/gamecomposer/controller")
+    extra_mounts: list[str] = []
+    for mount in service["storage"].get("mounts") or []:
+        extra_mounts.extend(_mount(_source_path(root, mount["source"], cache), mount["target"], True))
     if emulator_target != "/gamecomposer/emulator" and "path" in emulator["source"]:
-        emulator_host_path = _safe_project_path(root, emulator["source"]["path"])
+        emulator_host_path = _local_source_path(root, emulator["source"]["path"])
         if emulator_host_path.is_file() and emulator["executable"] == emulator_target and not os.access(emulator_host_path, os.X_OK):
             raise ValueError(f"local emulator file is not executable: {emulator_host_path}")
 
@@ -609,6 +627,7 @@ def _run_service(
         "GAMECOMPOSER_EMULATOR_SOURCE": emulator_target,
         "GAMECOMPOSER_SAVE_DIR": "/gamecomposer/saves",
         "GAMECOMPOSER_USER_DIR": "/gamecomposer/user",
+        **({"GAMECOMPOSER_CONTROLLER_PROFILE": profile_target} if profile_target else {}),
     }
     for key, value in sorted(env_values.items()):
         if not re.fullmatch(r"[A-Z_][A-Z0-9_]*", key) or not isinstance(value, str) or "\0" in value:
@@ -616,6 +635,8 @@ def _run_service(
         args.extend(["--env", f"{key}={value}"])
     args.extend(emulator_mounts)
     args.extend(game_mounts)
+    args.extend(profile_mounts)
+    args.extend(extra_mounts)
     args.extend(_mount(saves, "/gamecomposer/saves"))
     args.extend(_mount(writable, "/gamecomposer/user"))
     args.extend([image, *command])
@@ -656,6 +677,21 @@ def _exact(project: dict, requested: Iterable[str]) -> list[str]:
     return sorted(requested, key=rank.__getitem__)
 
 
+def _verify_template(project: dict, root: Path, cache: Path) -> None:
+    """Check the declared template source before starting anything.
+
+    A URL template is fetched once into the content-addressed cache and must
+    match its sha256; a local template folder must still exist.
+    """
+    template = project.get("template")
+    if not isinstance(template, dict):
+        return
+    if "url" in template:
+        _source_path(root, template, cache)
+    elif "path" in template and not _local_source_path(root, template["path"]).is_dir():
+        raise ValueError(f"template folder is missing: {template['path']}")
+
+
 def list_all() -> list[dict]:
     """Every Game Composer instance container Kiri knows about, any project."""
     return _instances.list_instances(_run, _kiri())
@@ -687,6 +723,7 @@ def invoke(path, action, names=(), instance=None, new_instance=False) -> str:
     identity = {"manifest": str(manifest_path), "name": str(project.get("name") or "")}
 
     if action == "up":
+        _verify_template(project, manifest_path.parent, cache)
         selected = _selected(project, names)
         lines = [f"instance: {instance}"] if new_instance else []
         lines += [

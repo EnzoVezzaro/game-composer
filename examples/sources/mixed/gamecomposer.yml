@@ -1,0 +1,62 @@
+# Mixed: local runtime, game and saves; remote emulator, controller layout
+# and an extra mount; the template is a registry id.
+apiVersion: gamecomposer.dev/v0.2
+name: sources-mixed
+template:
+  id: 02-nes-local-homebrew               # template: registry id
+runtime:
+  engine: kiri
+services:
+  nes:
+    console:
+      platform: nes
+      model: NES-compatible
+    environment:                          # runtime: local build context
+      os: linux
+      distribution: alpine
+      build: ./image
+      command: ["/usr/bin/env"]
+      args: []
+      workingDir: /gamecomposer
+      env: {}
+    emulator:                             # emulator core: pinned URL
+      source:
+        url: https://unpkg.com/jsnes@2.1.0/dist/jsnes.min.js
+        sha256: 84946f0dae4bcf3b2dfebe84ad3bfeb1dbcb413bd9b1a69e1f45910a95fd7b41
+        maxBytes: 1048576
+      executable: /usr/local/bin/python
+      args: ["/opt/player/serve.py", "{game}"]
+    game:                                 # game ROM: local file, hash-pinned
+      title: Green
+      platform: nes
+      source:
+        path: ./games/green.nes
+        sha256: ee19775092b9b94f4fd9db7d62a755f1d5522bbb2ce2c28e163c0009a4834b33
+    controls:
+      gamepads: 1
+      mapping: {a: south, b: east, start: start, select: back, dpad: dpad}
+      profile:                            # controller layout: pinned URL
+        url: https://raw.githubusercontent.com/EnzoVezzaro/game-composer-registry/ecdb90a49a0a7e5115421c53731a61543dde1f9a/controllers/nes-pad/layout.svg
+        sha256: 885a38d58325f754d0a641b854f189f51fbfc9a2ae383eadc204a2daaf7226c6
+        maxBytes: 65536
+    storage:
+      saves: ./data/saves
+      writable: ./data/user
+      mounts:                             # extra read-only mount: pinned URL
+        - source:
+            url: https://raw.githubusercontent.com/EnzoVezzaro/game-composer-registry/ecdb90a49a0a7e5115421c53731a61543dde1f9a/consoles/jsnes-nes/image/JSNES-LICENSE
+            sha256: 530136cec696ac1fcdeb792a77472cb273f9f814ad0ed795dccdc95db7423e0a
+            maxBytes: 65536
+          target: /opt/extras/JSNES-LICENSE
+    resources:
+      cpus: 1
+      memory: 256MiB
+    network:
+      mode: bridge
+    outputs:
+      video: browser-local
+      audio: browser-local
+      port: 8080
+    lifecycle:
+      restart: never
+      stopGraceSeconds: 3
