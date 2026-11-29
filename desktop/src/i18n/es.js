@@ -195,6 +195,7 @@
   'action.more':"Más información",
   'rail.studio':"Estudio",
   'rail.find':"Buscar",
+  'rail.settings':"Ajustes",
   'rail.label':"Principal",
   'home.title':"Inicio del estudio",
   'home.lede':"Abre tu trabajo, busca una plantilla o declara un nuevo sandbox. Nada arranca hasta que pulses Crear.",

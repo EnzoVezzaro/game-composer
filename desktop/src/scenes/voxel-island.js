@@ -17,12 +17,12 @@
     stone: ['#6f6a7d', '#5d586b', '#7d7889'],
     trunk: '#6e4a2c',
     leaf: ['#3f8a2a', '#4f9e31', '#5fb238'],
-    case: '#4b4562',
-    caseDark: '#332d47',
-    bezel: '#262139',
-    screen: '#2d6a9a',
-    screenLit: '#3f86bf',
-    lime: '#b8ec2c', // kitty_logo.png lime
+    case: '#e6ebee',
+    caseDark: '#b9c3cc',
+    bezel: '#2f3542',
+    screen: '#79c4ea',
+    screenLit: '#a6ddf5',
+    lime: '#c7f144', // owner reference lime accent
     catFur: '#3d3654',
     catWhite: '#f6f1e7',
     catPink: '#f08db0',

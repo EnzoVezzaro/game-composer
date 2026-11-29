@@ -17,3 +17,4 @@ Source: `https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=So
 Latin subset URLs from `fonts.gstatic.com`, downloaded into this directory. Licence texts come from
 `google/fonts` (`ofl/<family>/OFL.txt`). Pixelify Sans and Silkscreen (latin subsets, Google Fonts, downloaded 2026-11-28) are the v6 display
 and caps faces; Archivo was removed. Licence texts from `google/fonts` `ofl/pixelifysans` and `ofl/silkscreen`.
+The design-3refs visual pass keeps these pixel faces for display and caps at the owner's request.

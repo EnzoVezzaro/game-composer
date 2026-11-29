@@ -195,6 +195,7 @@
   'action.more':"Learn more",
   'rail.studio':"Studio",
   'rail.find':"Find",
+  'rail.settings':"Settings",
   'rail.label':"Main",
   'home.title':"Studio home",
   'home.lede':"Open work, find a template, or declare a new sandbox. Nothing starts until you press Create.",
