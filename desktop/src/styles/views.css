@@ -21,13 +21,14 @@
 input[type="text"], input[type="search"], input[type="number"], input:not([type]), select, textarea {
   min-height: 42px;
   padding: 8px 12px;
-  border: 1.5px solid var(--line);
+  border: 1.5px solid var(--control-line);
   border-radius: var(--radius);
   background: var(--surface);
   color: var(--ink);
 }
+::placeholder { color: var(--muted); opacity: 1; }
 textarea { min-height: 90px; resize: vertical; line-height: 1.5; }
-input:hover, select:hover, textarea:hover { border-color: var(--muted); }
+input:hover, select:hover, textarea:hover { border-color: var(--ink); }
 input:focus-visible, select:focus-visible, textarea:focus-visible { border-color: var(--focus); }
 input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--lime-ink); }
 input[aria-invalid="true"] { border-color: var(--danger); }
@@ -81,7 +82,7 @@ input[aria-invalid="true"] { border-color: var(--danger); }
 .library-grid h2 { font: 600 16px/1.3 var(--ui); }
 .library-grid p { color: var(--muted); font: 400 13px/1.4 var(--mono); }
 .library-grid article .icon-button { position: absolute; top: 8px; right: 8px; margin: 0; background: rgba(255, 255, 255, 0.92); color: #1a1b16; font-size: 16px; }
-.library-grid article .icon-button[aria-pressed="true"] { color: #c2410c; }
+.library-grid article .icon-button[aria-pressed="true"] { color: #9a3412; }
 .library-grid section[data-empty] { grid-column: 1 / -1; }
 .rom-drop { display: grid; place-items: center; min-height: 92px; margin: 12px 0; padding: 16px; border: 2px dashed var(--lime-line); border-radius: var(--radius); background: var(--lime-soft); color: var(--ink); text-align: center; font: 500 14px/1.4 var(--ui); cursor: pointer; }
 .rom-drop.is-dragging { border-style: solid; border-color: var(--line-strong); }
@@ -128,6 +129,7 @@ input[aria-invalid="true"] { border-color: var(--danger); }
 .schema-fields .advanced summary { cursor: pointer; font: 700 13px/1.2 var(--caps); text-transform: uppercase; letter-spacing: 0.04em; }
 .new-schema-field { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 8px; margin-top: 14px; }
 .editor textarea.terminal, .create-form textarea.terminal { width: 100%; min-height: 420px; max-height: none; resize: vertical; }
+textarea.terminal { border-color: var(--control-line); }
 .validation-panel { margin: 12px 0; padding: 10px 14px; border-radius: var(--radius-s); background: var(--raised); font: 400 13px/1.5 var(--mono); }
 .validation-panel[data-state="success"] { background: var(--lime-soft); color: var(--ok); }
 .validation-panel[data-state="error"] { background: var(--danger-soft); color: var(--danger); }
@@ -167,9 +169,10 @@ input[aria-invalid="true"] { border-color: var(--danger); }
 .settings-note { padding: 8px 0; color: var(--muted); font-size: 14px; }
 .settings-about-name { padding-top: 4px; font-size: 16px; }
 /* v6 switch: replaces the browser checkbox in Settings. */
-input.switch { appearance: none; -webkit-appearance: none; position: relative; flex: none; width: 44px; height: 26px; margin: 8px 0; border: 1.5px solid var(--line-strong); border-radius: 999px; background: var(--raised); cursor: pointer; transition: background-color var(--motion-feedback) var(--ease-ui); }
-input.switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 17px; height: 17px; border-radius: 50%; background: var(--surface); border: 1.5px solid var(--line-strong); transition: transform var(--motion-feedback) var(--ease-ui); }
-input.switch:checked { background: var(--lime); }
+input.switch { appearance: none; -webkit-appearance: none; position: relative; flex: none; width: 44px; height: 26px; margin: 8px 0; border: 1.5px solid var(--control-line); border-radius: 999px; background: var(--raised); cursor: pointer; transition: background-color var(--motion-feedback) var(--ease-ui); }
+input.switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 17px; height: 17px; border-radius: 50%; background: var(--surface); border: 1.5px solid var(--control-line); transition: transform var(--motion-feedback) var(--ease-ui); }
+input.switch:checked { background: var(--lime); border-color: var(--line-strong); }
+input.switch:checked::after { border-color: var(--line-strong); }
 input.switch:checked::after { transform: translateX(18px); }
 input.switch:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .settings-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
