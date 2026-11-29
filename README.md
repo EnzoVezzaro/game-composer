@@ -87,9 +87,32 @@ Also in v0.2.0: light and dark themes with four accents (0 axe colour-contrast v
 
 ## ⚡ Quickstart
 
-There is no installer yet. Run from source.
+**You need:** a Linux host (or macOS as a dev host, with Kiri in its VM), Python 3.10+, and the [Kiri](docs/architecture.md) CLI running and on `PATH` as `kiri`. The desktop app also needs Node.js 18+.
 
-**You need:** a Linux host (or macOS as a dev host, with Kiri in its VM), Python 3.10+, Node.js 18+ for the desktop app, and the [Kiri](docs/architecture.md) CLI running and on `PATH` as `kiri`.
+### CLI
+
+The `kitty` command is packaged for two channels under one name. These packages are not on PyPI or npm yet; until they are, use the from-source steps below.
+
+```sh
+pipx install kitty-game-composer      # PyPI: the Python CLI itself
+npx @kitty-game-composer/cli --help   # npm: a thin launcher that finds and runs the Python CLI
+```
+
+The npm package does not install Python or the CLI for you. If it cannot find `kitty-game-composer`, it prints the `pipx` command and exits. Details in [cli-npm/README.md](cli-npm/README.md).
+
+```sh
+kitty config                                   # validate gamecomposer.yml, print normalized JSON
+kitty up                                       # check digests, build the guest on Kiri, open the player
+kitty --file examples/snes/gamecomposer.yml up # the SNES homebrew example
+kitty ps && kitty logs nes
+kitty down                                     # remove containers, keep saves
+```
+
+`gamecompose` and `game-compose` still work as aliases for `kitty`.
+
+### From source (CLI and desktop app)
+
+There is no desktop installer yet.
 
 ```sh
 git clone https://github.com/EnzoVezzaro/game-composer.git
@@ -105,18 +128,7 @@ npm --prefix desktop ci
 npm --prefix desktop start
 ```
 
-The desktop app finds Python on its own: `GAMECOMPOSER_PYTHON`, then the repo `.venv`, then `python3` on `PATH`.
-
-Prefer the terminal? The CLI is `gamecompose`:
-
-```sh
-source .venv/bin/activate
-gamecompose config                                   # validate gamecomposer.yml, print normalized JSON
-gamecompose up                                       # check digests, build the guest on Kiri, open the player
-gamecompose --file examples/snes/gamecomposer.yml up # the SNES homebrew example
-gamecompose ps && gamecompose logs nes
-gamecompose down                                     # remove containers, keep saves
-```
+The desktop app finds Python on its own: `GAMECOMPOSER_PYTHON`, then the repo `.venv`, then `python3` on `PATH`. After `source .venv/bin/activate`, the `kitty` command above is on your `PATH`.
 
 `up --new` starts a second copy of the same manifest and `-i ID` addresses it. `ls --json` lists every Kiri-managed instance. Exit codes: `0` ok, `1` runtime error, `2` bad input or manifest. Full CLI reference: [docs/user-guide.md](docs/user-guide.md).
 

@@ -1,7 +1,9 @@
 import argparse
+import os
 import sys
 import time
 import webbrowser
+from importlib import metadata
 from urllib.parse import urlsplit
 from .api import execute
 
@@ -110,8 +112,27 @@ def _format_listing(listing: str) -> str:
     return "\n".join("  ".join(str(cell).ljust(widths[i]) for i, cell in enumerate(row)).rstrip() for row in table)
 
 
+def _prog() -> str:
+    """Name usage after the command that ran: kitty, gamecompose or game-compose."""
+    name = os.path.basename(sys.argv[0] or "")
+    if name.endswith(".exe"):
+        name = name[:-4]
+    return name if name in ("kitty", "gamecompose", "game-compose") else "kitty"
+
+
+def _version() -> str:
+    try:
+        return metadata.version("kitty-game-composer")
+    except metadata.PackageNotFoundError:
+        return "unknown"
+
+
 def main():
-    parser = argparse.ArgumentParser(prog="gamecompose")
+    parser = argparse.ArgumentParser(
+        prog=_prog(),
+        description="Kitty, the game composer: validate and run gamecomposer.yml sessions on Kiri.",
+    )
+    parser.add_argument("--version", action="version", version=f"%(prog)s {_version()}")
     parser.add_argument("--file", "-f", default="gamecomposer.yml")
     parser.add_argument("--no-open", action="store_true", help="do not open the local player after up")
     parser.add_argument(

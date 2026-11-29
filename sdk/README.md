@@ -10,6 +10,8 @@ npm install @kitty-game-composer/sdk
 
 Requires Node.js 18+ (ES modules).
 
+This package is the library contract only and has no command. The `kitty` command line tool is the Python package `kitty-game-composer`, with an optional npm launcher, `@kitty-game-composer/cli`. See the [CLI section of the main README](https://github.com/EnzoVezzaro/game-composer#cli).
+
 ## Usage
 
 Parse a `gamecomposer.yml` manifest:

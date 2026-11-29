@@ -94,6 +94,10 @@ The Kitty SDK gives your own scripts and tools typed calls for manifests and san
 
 $ npm i @kitty-game-composer/sdk
 
+$ pipx install kitty-game-composer
+
+The kitty command line tool is packaged as kitty-game-composer for pipx, with an npm launcher, @kitty-game-composer/cli. Neither is published yet; the README has the current steps. Both names link to https://github.com/EnzoVezzaro/game-composer#cli.
+
 The desktop app is separate. It needs Python 3.10 or newer, Node.js with npm, and the Kiri CLI on your PATH.
 
 Prefer running the desktop app from source? The collapsed note points at the desktop README and keeps the five commands from the repository root.

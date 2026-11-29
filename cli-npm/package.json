@@ -1,0 +1,37 @@
+{
+  "name": "@kitty-game-composer/cli",
+  "version": "0.2.0",
+  "description": "npm launcher for the Kitty game composer CLI (the Python package kitty-game-composer)",
+  "license": "MIT",
+  "author": "EnzoVezzaro",
+  "homepage": "https://github.com/EnzoVezzaro/game-composer/tree/main/cli-npm#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/EnzoVezzaro/game-composer.git",
+    "directory": "cli-npm"
+  },
+  "bugs": {
+    "url": "https://github.com/EnzoVezzaro/game-composer/issues"
+  },
+  "keywords": [
+    "kitty",
+    "game-composer",
+    "cli",
+    "launcher",
+    "emulation",
+    "homebrew"
+  ],
+  "bin": {
+    "kitty": "bin/kitty.js"
+  },
+  "files": ["bin", "lib", "README.md", "LICENSE"],
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}

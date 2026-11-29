@@ -296,10 +296,12 @@
         <div class="split__text">
           <h2 id="start-h">Install the SDK from npm</h2>
           <p class="t-lead">The Kitty SDK gives your own scripts and tools typed calls for manifests and sandbox lifecycle. It's on npm as <a href="https://www.npmjs.com/package/@kitty-game-composer/sdk"><code>@kitty-game-composer/sdk</code></a> under the MIT licence. This is the whole install.</p>
+          <p class="t-body">The <code>kitty</code> command line tool is packaged as <a href="https://github.com/EnzoVezzaro/game-composer#cli"><code>kitty-game-composer</code></a> for pipx, with an npm launcher, <code>@kitty-game-composer/cli</code>. Neither is published yet; the <a href="https://github.com/EnzoVezzaro/game-composer#cli">README</a> has the current steps.</p>
           <p class="t-body">The desktop app is separate. It needs Python 3.10 or newer, Node.js with npm, and the Kiri CLI on your PATH.</p>
         </div>
         <div class="install">
           <pre class="code code--npm" aria-label="Command to install the Kitty SDK from npm"><code><b>$ </b>npm i @kitty-game-composer/sdk</code></pre>
+          <pre class="code" aria-label="Command to install the Kitty CLI with pipx, once it is published"><code><b>$ </b>pipx install kitty-game-composer</code></pre>
           <details class="source-run">
             <summary>Prefer running the desktop app from source?</summary>
             <p>Run these from the repository root. The app finds a working Python on its own and tells you the exact install command if one is missing. The <a href="https://github.com/EnzoVezzaro/game-composer/tree/main/desktop#readme">desktop README</a> has the details.</p>

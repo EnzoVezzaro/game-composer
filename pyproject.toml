@@ -1,16 +1,44 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "game-composer"
+name = "kitty-game-composer"
 version = "0.2.0"
-description = "Declare and launch Kiri-backed game environments"
+description = "Kitty, the game composer: declare a retro game session in one gamecomposer.yml and run it on the local Kiri runtime"
+readme = { file = "docs/pypi/README.md", content-type = "text/markdown" }
 license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Enzo Vezzaro" }]
 requires-python = ">=3.10"
 dependencies = ["PyYAML>=6,<7", "jsonschema>=4.18,<5"]
+keywords = ["kitty", "game-composer", "emulation", "homebrew", "retro-games", "sandbox", "kiri", "cli", "manifest"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: End Users/Desktop",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Games/Entertainment",
+    "Topic :: System :: Emulators",
+]
+
+[project.urls]
+Homepage = "https://github.com/EnzoVezzaro/game-composer"
+Documentation = "https://github.com/EnzoVezzaro/game-composer/blob/main/docs/user-guide.md"
+Changelog = "https://github.com/EnzoVezzaro/game-composer/blob/main/CHANGELOG.md"
+Issues = "https://github.com/EnzoVezzaro/game-composer/issues"
+"npm SDK" = "https://www.npmjs.com/package/@kitty-game-composer/sdk"
 
 [project.scripts]
+kitty = "gamecomposer.cli:main"
 gamecompose = "gamecomposer.cli:main"
 game-compose = "gamecomposer.cli:main"
 gamecomposer-desktop = "gamecomposer.desktop:main"
@@ -18,6 +46,7 @@ game-compose-desktop = "gamecomposer.desktop:main"
 
 [tool.setuptools]
 packages = ["gamecomposer", "gamecomposer.input"]
+include-package-data = false
 
 [tool.setuptools.package-data]
 gamecomposer = ["*.json"]
