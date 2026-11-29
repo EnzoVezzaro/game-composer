@@ -4,14 +4,14 @@ Thanks for helping. This page covers setup, the tests to run before a pull reque
 
 ## Ground rules
 
-- **Homebrew and open-licensed content only.** Do not add, link, mirror or describe how to obtain commercial ROMs, BIOS files, proprietary keys or console firmware. That includes test fixtures, screenshots and issue comments. Pull requests that do will be closed. New consoles must use a BIOS-free core.
+- **Only contribute content you may redistribute.** Kitty does not bundle or link commercial ROMs, BIOS files or firmware; you can load any game file from your own computer, and the registry lists only games whose licence allows redistribution. Do not add, link, mirror or describe how to obtain commercial ROMs, proprietary keys or console firmware. That includes test fixtures, screenshots and issue comments. Pull requests that do will be closed. New consoles must use a BIOS-free core.
 - Every remote asset is pinned by HTTPS URL and SHA-256. A game is only re-hosted when its licence clearly allows redistribution; otherwise link the upstream release by URL and digest.
 - Linux is the target host and macOS the development host. Windows and SteamOS hosts are out of scope for now, so please open an issue before starting work there.
 - Be kind. This project follows the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Setup
 
-You need Python 3.10+, Node.js 18+ (CI uses 22) and, to actually launch games, the Kiri CLI on `PATH` as `kiri`. The unit tests do not need Kiri.
+You need Python 3.10+, Node.js 18+ (CI uses 22) and, to actually launch games, the Kiri CLI on `PATH` as `kiri`. The unit tests do not need Kiri. For the published desktop, CLI and SDK channels, see [docs/INSTALL.md](docs/INSTALL.md).
 
 ```sh
 git clone https://github.com/EnzoVezzaro/game-composer.git
@@ -43,7 +43,7 @@ Run the suite for every area you touched. CI runs them on `ubuntu-latest` ([.git
 
 UI changes: attach before/after screenshots at desktop width, and check both light and dark themes. Colour contrast is measured, not eyeballed; see [docs/CONTRAST-AUDIT.md](docs/CONTRAST-AUDIT.md).
 
-Runtime changes: say whether you ran a real `gamecompose up` on Kiri, on which host, and what you observed. If you did not, say so. "Not run" is a fine answer; a guess is not.
+Runtime changes: say whether you ran a real `kitty up` on Kiri, on which host, and what you observed. If you did not, say so. "Not run" is a fine answer; a guess is not.
 
 ## Building the CLI packages
 

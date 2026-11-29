@@ -209,7 +209,7 @@ V3–V7 are enforced in Python by `gamecomposer/core.py` using this schema. The 
 
 | Surface | Operation mapping | Status |
 | --- | --- | --- |
-| CLI | `gamecompose [--file PATH] [--no-open] <action> [SERVICE ...]`, actions `config`, `up`, `ps`, `status`, `logs`, `stop`, `down`. `game-compose` is an installed alias. | `EVIDENCED` (`gamecomposer/cli.py`, `pyproject.toml` scripts) |
+| CLI | `kitty [--file PATH] [--no-open] <action> [SERVICE ...]`, actions `config`, `up`, `ps`, `status`, `logs`, `stop`, `down`. Install channels are in [INSTALL.md](INSTALL.md). | `EVIDENCED` (`gamecomposer/cli.py`, `pyproject.toml` scripts) |
 | Python SDK | `gamecomposer.sdk.load_manifest(path)`, `run_project(path, action, services)`, `RuntimeAdapter` protocol (`name`, `capabilities()`, `invoke()`). | `EVIDENCED` (`gamecomposer/sdk.py`) |
 | TypeScript SDK | `GameComposerClient.up/down/status()` → `LifecycleTransport.invoke({operation, projectDirectory?, configPath?, signal?})`; `parseConfig` for YAML parsing. | `EVIDENCED` (`sdk/src/lifecycle.ts`, `sdk/src/config.ts`) |
 
@@ -273,7 +273,7 @@ Separately, two state vocabularies are unreconciled: this document's minimum dis
 This section records the reconciliation performed for item 159; no non-owned artifact was edited.
 
 - **Implemented manifest + runtime (`gamecomposer.yml`, `examples/*`, `gamecomposer/*.py`):** the shipped manifests use `apiVersion: gamecomposer.dev/v0.2` with `services`, matching the authoritative schema. `core.py` performs schema validation, path normalization, and dependency ordering; `runtime.py` implements the Kiri lifecycle. No E2E pass record accompanies them. Aligned here; no change made.
-- **CLI / SDK:** `gamecompose` (alias `game-compose`) actions and exit codes are implemented in Python; the TypeScript SDK is a transport-agnostic scaffold. The superseded `specs/interfaces-v0.1.md` described `--json`, host HTTP APIs, and diagnostic codes that do not exist — reconciled in that file.
+- **CLI / SDK:** `kitty` actions and exit codes are implemented in Python; the TypeScript SDK is a transport-agnostic scaffold. Install channels are in [INSTALL.md](INSTALL.md). The superseded `specs/interfaces-v0.1.md` described `--json`, host HTTP APIs, and diagnostic codes that do not exist — reconciled in that file.
 - **`specs/game-compose-v0.1.md`:** superseded v0.1 draft (`gamecompose.dev/v0.1`, `auto`/`docker`/`podman`, `web-stream`, `license`, `systemAssets`). Marked superseded there; the v0.2 schema is authoritative.
 - **`README.md` / `docs/user-guide.md`:** now describe the v0.2 manifest and the implemented CLI; they defer schema authority here. No conflict found.
 - **`docs/PLATFORM-MATRIX.md`:** supplies Kiri/OS evidence and the no-playability boundary; its "Docker-API-compatible" wording is a fact about Kiri, not a user-facing Docker dependency. Consistent with §2.

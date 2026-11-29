@@ -1,13 +1,13 @@
-# Game Composer user guide
+# Kitty user guide
 
-This guide explains how to write an implemented `gamecomposer.yml` manifest and drive its lifecycle with the `gamecompose` CLI. It describes the code at commit `321e188`. The `config` command was executed against both bundled examples to confirm the manifest format and flag surface; no `up` / end-to-end play session was run for this guide, so **playability is not claimed**. The authoritative schema is `specs/game-compose.schema.json`; where this guide disagrees with it, the schema wins.
+This guide explains how to write an implemented `gamecomposer.yml` manifest and drive its lifecycle with the `kitty` CLI. Download and install options are in [INSTALL.md](INSTALL.md). It describes the code at commit `321e188`. The `config` command was executed against both bundled examples to confirm the manifest format and flag surface; no `up` / end-to-end play session was run for this guide, so **playability is not claimed**. The authoritative schema is `specs/game-compose.schema.json`; where this guide disagrees with it, the schema wins.
 
 ## 1. Before you start
 
 | Item | What to expect |
 | --- | --- |
 | Manifest file | `apiVersion: gamecomposer.dev/v0.2` in `gamecomposer.yml` by default. Use `--file`/`-f` to pick another path. |
-| CLI | `pip install -e .` installs `gamecompose` (alias `game-compose`) via `pyproject.toml`; requires Python 3.10+, PyYAML, and jsonschema. `gamecompose --help` shows the exact flags. |
+| CLI | `pip install -e .` (from source) installs the `kitty` command via `pyproject.toml`; requires Python 3.10+, PyYAML, and jsonschema. `kitty --help` shows the exact flags. See [INSTALL.md](INSTALL.md) for the packaged channels. |
 | Kiri runtime | Must be installed and started. The adapter finds `kiri` on `PATH` or in the standard install locations; `kiri version` and `kiri ps` prove the engine is up. It calls the Kiri CLI, never the Docker CLI. |
 | Guest OS | Only Linux container environments launch. `windows`, `macos`, and `steamos` are accepted by the schema but rejected by preflight before launch. |
 | Sources | Either a project-relative `path` or an HTTPS `url` with `sha256`. URL assets are downloaded and verified on `up`; `config` never downloads. |
@@ -113,17 +113,17 @@ All service fields below are required unless marked optional. Unknown fields are
 
 ### Config, resources, controls, storage, and outputs
 
-- `config` here means the manifest's `environment`/`emulator`/`game` settings, not the `gamecompose config` command.
+- `config` here means the manifest's `environment`/`emulator`/`game` settings, not the `kitty config` command.
 - `resources` and `network` become Kiri `run` flags; `storage` becomes two bind mounts plus the `GAMECOMPOSER_SAVE_DIR` / `GAMECOMPOSER_USER_DIR` guest variables.
 - A `browser-local` output publishes `127.0.0.1::<port>` only. The browser does the rendering and input; the container serves the pinned page, loader, and ROM.
 - See `specs/game-compose.schema.json` for exact types and limits, and [PLATFORM-MATRIX.md](PLATFORM-MATRIX.md) for the host/Kiri boundary.
 
-## 3. Lifecycle with `gamecompose`
+## 3. Lifecycle with `kitty`
 
 ```text
-gamecompose [--file MANIFEST] [--no-open] config [SERVICE ...]
-gamecompose [--file MANIFEST] [--no-open] up [SERVICE ...]
-gamecompose [--file MANIFEST] ps|status|logs|stop|down [SERVICE ...]
+kitty [--file MANIFEST] [--no-open] config [SERVICE ...]
+kitty [--file MANIFEST] [--no-open] up [SERVICE ...]
+kitty [--file MANIFEST] ps|status|logs|stop|down [SERVICE ...]
 ```
 
 Run from the directory containing `gamecomposer.yml`, or pass `--file PATH` (short form `-f`). Service names are manifest keys; when you select one, its `depends_on` ancestors are included automatically.
@@ -131,8 +131,8 @@ Run from the directory containing `gamecomposer.yml`, or pass `--file PATH` (sho
 ### `config` — inspect without launching
 
 ```sh
-gamecompose config
-gamecompose --file examples/snes/gamecomposer.yml config nes
+kitty config
+kitty --file examples/snes/gamecomposer.yml config nes
 ```
 
 Parses YAML or JSON, validates against the JSON Schema, checks dependency references and cycles, resolves project paths, and prints the normalized manifest as JSON. It starts no Kiri process and downloads no asset. With service names, only those services (plus dependencies) appear in the output.
@@ -140,8 +140,8 @@ Parses YAML or JSON, validates against the JSON Schema, checks dependency refere
 ### `up` — start services
 
 ```sh
-gamecompose up
-gamecompose --no-open up nes
+kitty up
+kitty --no-open up nes
 ```
 
 Validates the manifest, resolves assets, builds the guest image if `environment.build` is set, creates the save/user directories, starts the Kiri containers in dependency order, and prints a line per service with its state and (for browser outputs) the loopback player URL. Re-running `up` on an unchanged, already-running service is idempotent. If the manifest changed since the container was created, `up` asks you to run `down` first. A started container whose player URL cannot be published is an error, and the last 2000 characters of its logs are printed. `--no-open` leaves the URL in the terminal instead of opening a browser.
@@ -149,8 +149,8 @@ Validates the manifest, resolves assets, builds the guest image if `environment.
 ### `ps` / `status` — observe
 
 ```sh
-gamecompose ps
-gamecompose status nes
+kitty ps
+kitty status nes
 ```
 
 Reports `absent`, `running`, or the observed container state per selected service, with the player URL when running. `ps` and `status` are aliases.
@@ -158,7 +158,7 @@ Reports `absent`, `running`, or the observed container state per selected servic
 ### `logs` — read service output
 
 ```sh
-gamecompose logs nes
+kitty logs nes
 ```
 
 Prints each selected service's Kiri logs under a `--- <service> ---` heading.
@@ -166,8 +166,8 @@ Prints each selected service's Kiri logs under a `--- <service> ---` heading.
 ### `stop` / `down` — tear down
 
 ```sh
-gamecompose stop nes
-gamecompose down
+kitty stop nes
+kitty down
 ```
 
 `stop` halts selected services in reverse dependency order but keeps the containers. It refuses to stop a service while an active dependent remains, so prerequisite ordering cannot be broken. `down` additionally removes the managed containers. Both preserve the declared saves and user-data directories for a later `up`. Containers are labelled `gamecomposer.managed=true` with the project id, service, and config fingerprint so commands only touch their own manifest's services.
@@ -181,8 +181,8 @@ gamecompose down
 ### NES — pinned JSNES loader and homebrew ROM
 
 ```sh
-gamecompose --file examples/nes/gamecomposer.yml config
-gamecompose --file examples/nes/gamecomposer.yml up
+kitty --file examples/nes/gamecomposer.yml config
+kitty --file examples/nes/gamecomposer.yml up
 ```
 
 The [NES manifest](../examples/nes/gamecomposer.yml) builds its guest from `examples/nes/image` and serves a browser-local JSNES player. Both the loader and the 8-Bit Table Tennis ROM are HTTPS URLs with SHA-256 digests.
@@ -190,8 +190,8 @@ The [NES manifest](../examples/nes/gamecomposer.yml) builds its guest from `exam
 ### SNES — EmulatorJS and Kit’s Rooftop Run
 
 ```sh
-gamecompose --file examples/snes/gamecomposer.yml config
-gamecompose --file examples/snes/gamecomposer.yml up
+kitty --file examples/snes/gamecomposer.yml config
+kitty --file examples/snes/gamecomposer.yml up
 ```
 
 The [SNES example](../examples/snes/README.md) pins EmulatorJS 4.2.3 and a homebrew ROM. Its page loads the core and WebAssembly from `cdn.emulatorjs.org`, so the host browser needs internet access even though the assets served by the container are local. See that example's README for attribution and license provenance.
@@ -202,7 +202,7 @@ Both examples are included and `config` was verified for each; neither is eviden
 
 | Symptom | What to check |
 | --- | --- |
-| `gamecompose` not found | Install the project (`python -m pip install -e .`); the console scripts are declared in `pyproject.toml`. |
+| `kitty` not found | Install a packaged channel from [INSTALL.md](INSTALL.md) or the project (`python -m pip install -e .`); the console scripts are declared in `pyproject.toml`. |
 | `manifest validation failed: ...` | Check `apiVersion`, all required service fields, unknown keys, and that service ids match the required pattern. The message names the failing field path. |
 | `... must start with './'` / `escapes the manifest directory` | Local paths must be `./`-relative and cannot use `..` or absolute paths. |
 | `... is missing or is not a file/directory` | `environment.build` must be a directory with a `Dockerfile`; emulator/game paths must be existing files. |
@@ -218,7 +218,7 @@ Both examples are included and `config` was verified for each; neither is eviden
 
 ## 6. Verification status and limits
 
-- Implemented and exercised for this guide: the CLI flag surface (`gamecompose --help`) and `config` on `examples/nes/gamecomposer.yml` and `examples/snes/gamecomposer.yml`, both returning normalized JSON without starting a process.
+- Implemented and exercised for this guide: the CLI flag surface (`kitty --help`) and `config` on `examples/nes/gamecomposer.yml` and `examples/snes/gamecomposer.yml`, both returning normalized JSON without starting a process.
 - Not exercised here: `up`, Kiri launches, asset downloads, browser rendering, audio, controller input, and saves. No playability claim is made.
 - The implemented lifecycle is in `gamecomposer/cli.py`, `gamecomposer/api.py`, `gamecomposer/core.py`, and `gamecomposer/runtime.py`. Review findings R2 and R5 are resolved with these artifacts in [REVIEW-NOTES.md](REVIEW-NOTES.md).
 - Normative details live in `specs/game-compose.schema.json`, `docs/GAMECOMPOSER-SPEC.md` (contract), `docs/PLATFORM-MATRIX.md` (OS/Kiri), and `docs/PLAYER-UX.md` (player target).

@@ -1,6 +1,6 @@
 # Sandbox instances
 
-A project is a resolved `gamecomposer.yml` manifest. An instance is one independent run of that project; each service in the instance has one Kiri container. The stable identity is `(project, instance, service, manifest, template)`. Keep this identity and the `gamecompose ls --json` record shape stable for desktop, SDK, and downstream tooling.
+A project is a resolved `gamecomposer.yml` manifest. An instance is one independent run of that project; each service in the instance has one Kiri container. The stable identity is `(project, instance, service, manifest, template)`. Keep this identity and the `kitty ls --json` record shape stable for desktop, SDK, and downstream tooling.
 
 ## Identity and container names
 
@@ -20,11 +20,11 @@ The runtime requests a loopback-only published port with `--publish 127.0.0.1::<
 ## CLI
 
 ```sh
-gamecompose --file gamecomposer.yml up nes       # default instance 1
-gamecompose --file gamecomposer.yml --new up nes # allocate another instance
-gamecompose --file gamecomposer.yml -i 2 down    # remove only instance 2
-gamecompose ls                                   # all managed containers
-gamecompose ls --json                            # stable JSON records
+kitty --file gamecomposer.yml up nes       # default instance 1
+kitty --file gamecomposer.yml --new up nes # allocate another instance
+kitty --file gamecomposer.yml -i 2 down    # remove only instance 2
+kitty ls                                   # all managed containers
+kitty ls --json                            # stable JSON records
 ```
 
 Only `up` includes transitive `depends_on` services. `status`, `logs`, `stop`, and `down` target exactly the selected services and instance. `ls` is global and reads current container state from Kiri, so the result survives CLI and desktop restarts.
@@ -53,4 +53,4 @@ One object is returned per managed container:
 | `image` | string | Image reference |
 | `created` | string or `null` | Kiri creation timestamp |
 
-The SDK equivalent is `InstanceRecord` in `sdk/src/lifecycle.ts`; Python's `gamecomposer.instances.record` produces the same shape. The runtime list function `gamecomposer.instances.list_instances` and `gamecompose ls` are backed by Kiri, not process-local state.
+The SDK equivalent is `InstanceRecord` in `sdk/src/lifecycle.ts`; Python's `gamecomposer.instances.record` produces the same shape. The runtime list function `gamecomposer.instances.list_instances` and `kitty ls` are backed by Kiri, not process-local state.

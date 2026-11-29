@@ -1,4 +1,6 @@
-# Game Composer architecture
+# Kitty architecture
+
+Install channels are in [INSTALL.md](INSTALL.md).
 
 **Status:** the CLI, manifest validator, and Kiri runtime adapter are implemented at commit `321e188`. The TypeScript SDK, Electron desktop shell, and browser/web surfaces are scaffolds or proposed. Sections below label the implemented boundaries as **Implemented** and the rest as **Proposed**.
 
@@ -40,7 +42,7 @@ Known Kiri evidence must be stated narrowly: Kiri documents beta USB passthrough
 
 The emulator image contains the emulator software and its dependencies. In the implemented v0.2 contract a source is either a project-relative `./path` supplied by the operator or an HTTPS `url` with a required SHA-256; on explicit `up` the adapter downloads and verifies URL sources into `.gamecomposer/cache/<sha256>/<filename>` and mounts them read-only. `config` never downloads. All local paths are canonicalized and confined to the project root, and only the declared `storage.saves` / `storage.writable` directories are created and preserved on shutdown. This is stronger than the v0.1 "no URL fetch" rule while keeping asset fetch off the read/validation path.
 
-Do not package, redistribute, or imply the right to distribute commercial ROMs, BIOS, console keys, or proprietary firmware. The `license` field is descriptive provenance supplied by the operator, not a legal determination.
+Kitty does not bundle or link commercial ROMs, BIOS files or firmware; you can load any game file from your own computer, and the registry lists only games whose licence allows redistribution. Do not package, redistribute, or imply the right to distribute commercial ROMs, console keys, or proprietary firmware. The `license` field is descriptive provenance supplied by the operator, not a legal determination.
 
 ### Controls and local outputs
 

@@ -15,7 +15,17 @@ Every file listed in the index carries a size and SHA-256, and the client reject
 
 Hosting rule for that repo only: a game binary is stored there only when its upstream license clearly allows
 redistribution (8-Bit Table Tennis, MIT). Pocket Bugs (MIT) is linked by pinned upstream URL and SHA-256
-instead of being re-hosted. Covers and icons are generated placeholders.
+instead of being re-hosted. Covers and icons are generated placeholders. Kitty itself does not bundle or link
+commercial ROMs, BIOS files or firmware; you can load any game file from your own computer.
+
+## Contributing to the registry
+
+The registry is its own repo, not the app repo. To add or change a **game, console or controller**, open an
+issue or pull request at [EnzoVezzaro/game-composer-registry](https://github.com/EnzoVezzaro/game-composer-registry).
+Include the licence and a pinned HTTPS URL with SHA-256 for every asset, and only re-host a binary when its
+licence allows redistribution. New entries need a real Kiri session as evidence before they move out of the
+local [registry-staging/](../registry-staging) area; the format and the evidence bar are in
+[REGISTRY-EXPANSION.md](REGISTRY-EXPANSION.md). App and CLI install channels are in [INSTALL.md](INSTALL.md).
 
 ## Python modules
 

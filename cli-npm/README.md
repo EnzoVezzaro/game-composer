@@ -1,8 +1,10 @@
 # @kitty-game-composer/cli
 
-A small npm launcher for the [Kitty](https://github.com/EnzoVezzaro/game-composer) game composer CLI. The CLI itself is the Python package [`kitty-game-composer`](https://pypi.org/project/kitty-game-composer/); this package finds it and runs it, so `kitty` works the same from npm or from pipx.
+A small npm launcher for the [Kitty](https://github.com/EnzoVezzaro/game-composer) game composer CLI. The CLI itself is the Python package [`kitty-game-composer`](https://pypi.org/project/kitty-game-composer/); this package finds it and runs it, so `kitty` works the same from npm or from pipx. See [Get Kitty](../docs/INSTALL.md) for every install channel.
 
 ## Install
+
+> **Neither package is published yet** as of this writing: `kitty-game-composer` returns 404 on PyPI and `@kitty-game-composer/cli` returns 404 on npm. Until they land, install from source using [Get Kitty](../docs/INSTALL.md).
 
 Install the Python CLI first:
 

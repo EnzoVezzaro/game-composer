@@ -69,7 +69,7 @@
       <div class="nav__item"><a class="nav__link" href="#questions">FAQ</a></div>
     </nav>
     <div class="nav__actions">
-      <a class="btn btn--primary" href="https://github.com/EnzoVezzaro/game-composer">Get Kitty<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      <a class="btn btn--primary" href="#start">Get Kitty<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -85,10 +85,10 @@
           <h1 id="hero-h">Retro games in a sandbox on your own machine</h1>
           <p class="hero__lead">Kitty is an open-source desktop app. It sets up a game from one <code>gamecomposer.yml</code> file that names the console, emulator, game, controls and save folders. Kiri runs it in a Linux sandbox on your computer, and you play in Kitty's own player window.</p>
           <div class="btn-row">
-            <a class="btn btn--primary" href="https://github.com/EnzoVezzaro/game-composer">Get Kitty on GitHub<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+            <a class="btn btn--primary" href="#start">Get Kitty on GitHub<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
             <a class="btn btn--secondary" href="#discover">See the app</a>
           </div>
-          <p class="hero__proof">MIT licensed. One player window for every console, with keyboard, gamepad and on-screen controls. Ships homebrew only: no commercial ROMs, BIOS or firmware.</p>
+          <p class="hero__proof">MIT licensed. One player window for every console, with keyboard, gamepad and on-screen controls. Bring any game file from your computer; Kitty bundles no commercial ROMs, BIOS or firmware.</p>
         </div>
         <div class="hero__stage">
           <img class="hero__logo" src="assets/brand/logo/kitty-lockup-alpha.webp" width="800" height="642" fetchpriority="high"
@@ -284,7 +284,7 @@
       <ul class="rows">
         <li><span class="rows__name">Linux guests</span><p>Sandboxes run Linux containers. Linux is the target host, and macOS works as a development host with Kiri in its VM. Windows and SteamOS hosts are out of scope.</p><span class="rows__value">Host</span></li>
         <li><span class="rows__name">Local play</span><p>Player links bind to 127.0.0.1. Kitty does not stream games over the internet, and the phone controller works only on your local network.</p><span class="rows__value">Network</span></li>
-        <li><span class="rows__name">Your own games</span><p>Kitty ships homebrew under open licences. It does not include commercial ROMs, BIOS files or console firmware, so bring files you have the right to use.</p><span class="rows__value">Content</span></li>
+        <li><span class="rows__name">Your own games</span><p>Bring any game file from your computer; Kitty hashes it locally and never uploads it. Kitty does not bundle commercial ROMs, BIOS files or firmware, and the registry lists only games whose licence allows redistribution.</p><span class="rows__value">Content</span></li>
         <li><span class="rows__name">Gamepads</span><p>Keyboard and the on-screen pad work in every player, and the overlay shows whether a gamepad is connected. How a gamepad maps still depends on the emulator, browser engine and device, so test yours. The phone controller works with the streamed NES player only.</p><span class="rows__value">Input</span></li>
       </ul>
     </div>
@@ -294,9 +294,15 @@
     <div class="wrap">
       <div class="split">
         <div class="split__text">
-          <h2 id="start-h">Install the SDK from npm</h2>
-          <p class="t-lead">The Kitty SDK gives your own scripts and tools typed calls for manifests and sandbox lifecycle. It's on npm as <a href="https://www.npmjs.com/package/@kitty-game-composer/sdk"><code>@kitty-game-composer/sdk</code></a> under the MIT licence. This is the whole install.</p>
-          <p class="t-body">The <code>kitty</code> command line tool is packaged as <a href="https://github.com/EnzoVezzaro/game-composer#cli"><code>kitty-game-composer</code></a> for pipx, with an npm launcher, <code>@kitty-game-composer/cli</code>. Neither is published yet; the <a href="https://github.com/EnzoVezzaro/game-composer#cli">README</a> has the current steps.</p>
+          <h2 id="start-h">Get Kitty</h2>
+          <p class="t-lead">The desktop app ships as release assets, the <code>kitty</code> CLI as a Python package and a small npm launcher, and the SDK on npm. Everything is MIT licensed.</p>
+          <ul class="facts">
+            <li><strong>Desktop:</strong> <a href="https://github.com/EnzoVezzaro/game-composer/releases/download/v0.2.0/Kitty-0.2.0-arm64.dmg">Kitty-0.2.0-arm64.dmg</a> (macOS arm64), <a href="https://github.com/EnzoVezzaro/game-composer/releases/download/v0.2.0/Kitty-0.2.0-x86_64.AppImage">Kitty-0.2.0-x86_64.AppImage</a> and <a href="https://github.com/EnzoVezzaro/game-composer/releases/download/v0.2.0/kitty_0.2.0_amd64.deb">kitty_0.2.0_amd64.deb</a> (Linux) — coming with v0.2.0 assets.</li>
+            <li><strong>CLI:</strong> <code>pipx install kitty-game-composer</code> and <code>npx @kitty-game-composer/cli --help</code>. Neither package is published yet (404 today).</li>
+            <li><strong>SDK:</strong> <a href="https://www.npmjs.com/package/@kitty-game-composer/sdk"><code>@kitty-game-composer/sdk</code></a> is published; <code>npm i @kitty-game-composer/sdk</code> is the whole install.</li>
+            <li><strong>Registry:</strong> templates, consoles, games and controllers live in <a href="https://github.com/EnzoVezzaro/game-composer-registry">their own repo</a>; open a PR there to contribute one.</li>
+          </ul>
+          <p class="t-body">Full steps, including running from source, are in the <a href="https://github.com/EnzoVezzaro/game-composer/blob/main/docs/INSTALL.md">Get Kitty / install guide</a>. <a href="https://github.com/EnzoVezzaro/game-composer/releases">Releases</a> · <a href="https://github.com/EnzoVezzaro/game-composer/blob/main/CHANGELOG.md">Changelog</a> · <a href="https://github.com/EnzoVezzaro/game-composer/issues">Issues</a>.</p>
           <p class="t-body">The desktop app is separate. It needs Python 3.10 or newer, Node.js with npm, and the Kiri CLI on your PATH.</p>
         </div>
         <div class="install">
@@ -338,14 +344,14 @@
       <div class="site-foot__cta">
         <h2 id="close-h">Get Kitty</h2>
         <p class="t-lead">The code, docs and issue tracker are on GitHub.</p>
-        <a class="btn btn--primary" href="https://github.com/EnzoVezzaro/game-composer">Get Kitty on GitHub<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        <a class="btn btn--primary" href="#start">Get Kitty on GitHub<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
     </div>
     <nav class="site-foot__links" aria-label="Footer">
       <div><p class="site-foot__label">Product</p><ul><li><a href="#discover">Discover</a></li><li><a href="#create">Create</a></li><li><a href="#worlds">Worlds</a></li><li><a href="#player">Player</a></li></ul></div>
-      <div><p class="site-foot__label">Help</p><ul><li><a href="#start">Install</a></li><li><a href="#questions">FAQ</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer#readme">README</a></li></ul></div>
+      <div><p class="site-foot__label">Help</p><ul><li><a href="#start">Install</a></li><li><a href="#questions">FAQ</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer#readme">README</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/blob/main/docs/user-guide.md">User guide</a></li></ul></div>
       <div><p class="site-foot__label">Support</p><ul><li><a href="https://ko-fi.com/enzojuniorvezzaro" rel="noopener">Ko-fi</a></li><li><a href="https://github.com/sponsors/EnzoVezzaro" rel="noopener">GitHub Sponsors</a></li></ul></div>
-      <div><p class="site-foot__label">Source</p><ul><li><a href="https://github.com/EnzoVezzaro/game-composer">GitHub</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/releases">Releases</a></li><li><a href="https://www.npmjs.com/package/@kitty-game-composer/sdk">npm</a></li></ul></div>
+      <div><p class="site-foot__label">Source</p><ul><li><a href="https://github.com/EnzoVezzaro/game-composer">GitHub</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer-registry">Registry</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/releases">Releases</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/blob/main/CHANGELOG.md">Changelog</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/issues">Issues</a></li><li><a href="https://www.npmjs.com/package/@kitty-game-composer/sdk">npm</a></li></ul></div>
     </nav>
     <p class="site-foot__legal">&copy; 2026 Kitty. MIT licence.</p>
   </div>

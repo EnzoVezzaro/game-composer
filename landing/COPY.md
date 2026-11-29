@@ -8,8 +8,10 @@
 - Runtime scope: Linux target host and only guest OS in scope; macOS is the development host with Kiri in its VM. Windows and SteamOS hosts out of scope.
 - Evidence, scoped: two real Kiri NES runs passed CLI lifecycle and byte-exact HTTP delivery; two fresh host-local browser sessions tied a held key to a repeatable display change. Narrow input-correlated evidence, not playability.
 - SNES: Kit's Rooftop Run, MIT licensed code and CC0 game assets; 8-Bit Table Tennis from mike42. No commercial ROMs, BIOS or firmware bundled.
+- Users can load any game file from their own computer; the registry lists only games whose licence allows redistribution.
 - Limits to admit: no native remote streaming, no public game catalog, no cross-host scheduling; player links bind to loopback. Playability, gamepad behaviour, audio and saves are not claimed.
-- Main action: Get Kitty, to https://github.com/EnzoVezzaro/game-composer. Docs link: ../README.md.
+- Install channels: desktop releases (arm64 dmg, x86_64 AppImage, amd64 deb — coming with v0.2.0 assets), Python CLI `kitty` via pipx, npm launcher, SDK on npm (published), and the registry in its own repo. CLI packages are not published yet.
+- Main action: Get Kitty, to the `#start` install section on the page and the guide at https://github.com/EnzoVezzaro/game-composer/blob/main/docs/INSTALL.md. Docs link: ../README.md.
 - Own material: the owner's kitty_logo.png and its crops in desktop/assets/brand; real app screenshots listed in landing/CREDITS.md.
 
 Voice: technical-dry with proof (copy-registers.md 2). Pairs: exact, not cold; sure, not loud; dry only where a limit is stated. Person: "you" for what the buyer gets, the product as subject in feature lines. Sentences: mostly 8 to 16 words, one longer one where it explains a mechanism. Humour: none. House words: manifest, sandbox, Kiri, template, ROM, loopback. Never: virtue words about ourselves, a pun on the name, a strip of invented figures.
@@ -86,7 +88,21 @@ Open homebrew
 
 Kit's Rooftop Run ships under MIT with CC0 game assets. No commercial ROMs, BIOS, firmware or credentials are bundled.
 
-## Start
+## Get Kitty / Start
+
+Get Kitty
+
+The desktop app ships as release assets, the kitty CLI as a Python package and a small npm launcher, and the SDK on npm. Everything is MIT licensed.
+
+Desktop: Kitty-0.2.0-arm64.dmg (macOS arm64), Kitty-0.2.0-x86_64.AppImage and kitty_0.2.0_amd64.deb (Linux) — coming with v0.2.0 assets.
+
+CLI: pipx install kitty-game-composer and npx @kitty-game-composer/cli --help. Neither package is published yet (404 today).
+
+SDK: @kitty-game-composer/sdk is published on npm. npm i @kitty-game-composer/sdk is the whole install.
+
+Registry: templates, consoles, games and controllers live in their own repo; open a PR there to contribute one.
+
+Full steps, including running from source, are in the install guide. Releases, Changelog and Issues link alongside.
 
 Install the SDK from npm
 
@@ -96,7 +112,7 @@ $ npm i @kitty-game-composer/sdk
 
 $ pipx install kitty-game-composer
 
-The kitty command line tool is packaged as kitty-game-composer for pipx, with an npm launcher, @kitty-game-composer/cli. Neither is published yet; the README has the current steps. Both names link to https://github.com/EnzoVezzaro/game-composer#cli.
+The kitty command line tool is packaged as kitty-game-composer for pipx, with an npm launcher, @kitty-game-composer/cli. Neither is published yet; the install guide at https://github.com/EnzoVezzaro/game-composer/blob/main/docs/INSTALL.md has the current steps.
 
 The desktop app is separate. It needs Python 3.10 or newer, Node.js with npm, and the Kiri CLI on your PATH.
 
@@ -148,7 +164,7 @@ Read the docs
 
 Repository
 
-Source: GitHub, Releases and npm (https://www.npmjs.com/package/@kitty-game-composer/sdk)
+Source: GitHub, Registry, Releases, Changelog, Issues and npm (https://www.npmjs.com/package/@kitty-game-composer/sdk). Get Kitty buttons point to the `#start` install section, not to the private app repo.
 
 Kitty
 
