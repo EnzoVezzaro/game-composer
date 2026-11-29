@@ -116,3 +116,28 @@ test('openCreatedProject accepts the raw create envelope and ignores empty resul
   assert.equal(snap.projects[0].projectId, 'gc-create-visible');
   assert.ok(snap.instances.some((instance) => instance.service === 'nes'));
 });
+
+// QA sweep 2026-11-29: the main process keeps its own open-project map. A
+// created sandbox that only the renderer knew about failed every status poll,
+// Logs, Stop and Down with "That project is not open in this window".
+test('a created sandbox is registered with the main process via restoreProject', async () => {
+  const desktop = bridge();
+  const restored = [];
+  desktop.restoreProject = async (configPath) => {
+    restored.push({ configPath, listedFirst: desktop.calls.includes('ls') });
+    return { configPath, projectId: 'new-project-id', config: { ...NEW_CONFIG, name: 'qa-sweep-tpl' }, origin: { kind: 'file' } };
+  };
+  const { window } = loadRenderer(desktop);
+  await settle();
+  desktop.kiri.push(record(NEW_PATH, 'new-project-id', 'nes'));
+  desktop.calls.length = 0;
+  restored.length = 0;
+  const snap = await window.GCStudio.openCreatedProject({
+    id: 'qa-sweep-tpl', manifestPath: NEW_PATH, config: { ...NEW_CONFIG, name: 'nes-url-homebrew' },
+    origin: { kind: 'created', id: 'qa-sweep-tpl' },
+  });
+  assert.deepEqual(restored.map((item) => item.configPath), [NEW_PATH]);
+  assert.equal(restored[0].listedFirst, true, 'the Kiri listing is refreshed first so main knows the manifest');
+  const project = snap.projects.find((item) => item.configPath === NEW_PATH);
+  assert.equal(project.name, 'qa-sweep-tpl', 'the name comes from the written manifest, not the template draft');
+});

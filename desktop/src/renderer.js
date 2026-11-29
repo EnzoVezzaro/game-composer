@@ -1171,12 +1171,22 @@
       if (!project || typeof project !== 'object') return null;
       const configPath = project.configPath || project.manifestPath;
       if (typeof configPath !== 'string' || !configPath) return null;
-      const opened = {
+      const origin = project.origin || { kind: 'created', id: project.id || configPath };
+      let opened = {
         ...project,
         configPath,
         projectId: project.projectId || project.id || '',
-        origin: project.origin || { kind: 'created', id: project.id || configPath },
+        origin,
       };
+      // The main process keeps its own open-project map; without it every
+      // status poll, Logs, Stop and Down fail with "not open in this window".
+      // Listing first lets main accept the new manifest, then restore loads
+      // the manifest as written (with the sandbox's real name).
+      try {
+        await desktop.listSandboxes();
+        const restored = await desktop.restoreProject(configPath);
+        if (restored && typeof restored === 'object') opened = { ...opened, ...restored, configPath, origin };
+      } catch { /* the renderer copy still shows the rows; main-side actions report their own error */ }
       await openProject(() => opened, opened.projectId || opened.id || 'file');
       await refresh({ quiet: true });
       return snapshot();
