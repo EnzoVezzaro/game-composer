@@ -58,3 +58,21 @@ test('detail escapes malicious fields and a bad source URL', () => {
 test('kinds cover the four marketplace kinds', () => {
   assert.deepEqual(registry.KINDS, ['template', 'console', 'game', 'controller']);
 });
+
+test('platform filter spans consoles, games, templates and controller mappings', () => {
+  const all = [
+    { kind: 'console', id: 'ejs-gba-mgba', name: 'GBA (mGBA)', platform: 'gba', core: 'gba', model: 'Game Boy Advance' },
+    { kind: 'game', id: 'db-xniq', name: 'xniq', platform: 'gba', consoles: ['ejs-gba-mgba'], tags: ['homebrew'] },
+    { kind: 'template', id: '10-console-duo', name: 'Duo', consoles: ['nes', 'snes'] },
+    { kind: 'controller', id: 'gba-pad', name: 'GBA pad', defaultMapping: { gba: {} } },
+    { kind: 'controller', id: 'xbox-pad', name: 'Xbox', defaultMapping: { gba: {}, nes: {}, md: {} } },
+  ];
+  assert.deepEqual(registry.platformsOf(all[3]), ['gba']);
+  assert.deepEqual(registry.platformsOf(all[2]), ['nes', 'snes']);
+  // Controllers do not add platforms nobody can run (md has no console).
+  assert.deepEqual(registry.platforms(all), ['gba', 'nes', 'snes']);
+  assert.deepEqual(registry.filter(all, { platform: 'GBA' }).map((e) => e.id), ['ejs-gba-mgba', 'db-xniq', 'gba-pad', 'xbox-pad']);
+  assert.deepEqual(registry.filter(all, { platform: 'nes', kind: 'controller' }).map((e) => e.id), ['xbox-pad']);
+  assert.deepEqual(registry.filter(all, { query: 'game boy advance' }).map((e) => e.id), ['ejs-gba-mgba']);
+  assert.deepEqual(registry.filter(all, { query: 'homebrew' }).map((e) => e.id), ['db-xniq']);
+});

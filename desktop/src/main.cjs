@@ -235,7 +235,7 @@ function createDesktopHandlers({
   });
   ipcMain.handle('manifest:schema', async () => JSON.parse(fs.readFileSync(path.join(repositoryRoot, 'specs/game-compose.schema.json'), 'utf8')));
   ipcMain.handle('file:pickRom', async () => {
-    const result = await dialog.showOpenDialog({ properties: ['openFile'], filters: [{ name: 'Game ROM', extensions: ['nes','fds','sfc','smc','gb','gbc','gba','md','gen','sms','gg','n64','z64','v64','nds','iso','cue','chd','pce','a26','zip','7z'] }, { name: 'All files', extensions: ['*'] }] });
+    const result = await dialog.showOpenDialog({ properties: ['openFile'], filters: [{ name: 'Game ROM', extensions: ['nes','fds','sfc','smc','gb','gbc','gba','md','gen','sms','gg','n64','z64','v64','nds','iso','cue','chd','pce','a26','ngp','ngc','ws','wsc','vb','zip','7z'] }, { name: 'All files', extensions: ['*'] }] });
     return result.canceled ? null : result.filePaths[0] || null;
   });
   ipcMain.handle('file:pickManifest', async () => {

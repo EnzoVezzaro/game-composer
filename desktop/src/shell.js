@@ -331,14 +331,17 @@
     const search = node('input', { type: 'search', 'aria-label': t('discover.search'), placeholder: t('discover.search'), dataset: { navKey: 'search' } });
     const kindSelect = node('select', { 'aria-label': t('discover.kind') });
     for (const value of ['', ...kinds]) kindSelect.append(node('option', { value, text: value ? t(`kind.${value}`) : t('kind.all') }));
-    const consoleSelect = node('select', { 'aria-label': t('discover.console') });
-    consoleSelect.append(node('option', { value: '', text: t('kind.all') }));
-    for (const value of [...new Set(state.catalog.flatMap((item) => item.consoles || item.platform ? [item.platform, ...(item.consoles || [])] : []).filter(Boolean))].sort()) {
-      consoleSelect.append(node('option', { value, text: value }));
+    const consoleSelect = node('select', { 'aria-label': t('discover.platform'), dataset: { filter: 'platform' } });
+    consoleSelect.append(node('option', { value: '', text: t('discover.allPlatforms') }));
+    const platformName = (id) => root.GCInputDefaults?.platformName(id) || id.toUpperCase();
+    const order = Object.keys(root.GCInputDefaults?.PLATFORM_NAMES || {});
+    const rank = (id) => (order.indexOf(id) === -1 ? order.length : order.indexOf(id));
+    for (const value of root.GCRegistryView.platforms(state.catalog).sort((a, b) => rank(a) - rank(b) || a.localeCompare(b))) {
+      consoleSelect.append(node('option', { value, text: platformName(value) }));
     }
     const grid = node('div', { className: 'catalog-grid' });
     const paint = () => {
-      const entries = root.GCRegistryView.filter(state.catalog, { kind: kindSelect.value, consoleId: consoleSelect.value, query: search.value });
+      const entries = root.GCRegistryView.filter(state.catalog, { kind: kindSelect.value, platform: consoleSelect.value, query: search.value });
       grid.innerHTML = root.GCRegistryView.cards(entries, t, coverFor);
       grid.querySelectorAll('[data-action="detail"]').forEach((item) => item.addEventListener('click', () => {
         const entry = state.catalog.find((candidate) => candidate.id === item.dataset.id);

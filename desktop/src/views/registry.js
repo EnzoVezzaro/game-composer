@@ -4,12 +4,34 @@
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const KINDS = ['template', 'console', 'game', 'controller'];
 
-  function filter(entries, { kind = '', consoleId = '', query = '' } = {}) {
+  // Platforms an entry covers: `platform` (consoles, games), `consoles` on a
+  // template (those are platform ids), every `defaultMapping` key on a
+  // controller. Same rule as the Python `entry_platforms` and the SDK.
+  function platformsOf(e) {
+    const found = new Set();
+    if (e && typeof e.platform === 'string' && e.platform) found.add(e.platform.toLowerCase());
+    if (e?.kind === 'template') for (const c of e.consoles || []) found.add(String(c).toLowerCase());
+    if (e?.defaultMapping && typeof e.defaultMapping === 'object') for (const k of Object.keys(e.defaultMapping)) found.add(k.toLowerCase());
+    return [...found].sort();
+  }
+
+  // Platforms that have at least one console, game or template (controllers
+  // map many platforms nobody can run yet, so they do not add options).
+  function platforms(entries) {
+    const found = new Set();
+    for (const e of entries || []) if (e && e.kind !== 'controller') for (const p of platformsOf(e)) found.add(p);
+    return [...found].sort();
+  }
+
+  function filter(entries, { kind = '', consoleId = '', platform = '', query = '' } = {}) {
     const q = String(query || '').toLowerCase();
+    const want = String(platform || '').toLowerCase();
     return (entries || []).filter(e =>
       (!kind || e.kind === kind) &&
       (!consoleId || (e.consoles || []).includes(consoleId) || (e.platform || '') === consoleId) &&
-      (!q || `${e.name || ''} ${e.publisher || ''} ${e.description || ''}`.toLowerCase().includes(q)));
+      (!want || platformsOf(e).includes(want)) &&
+      (!q || [e.id, e.name, e.publisher, e.description, e.model, e.core, ...platformsOf(e), ...(e.tags || [])]
+        .map(v => String(v ?? '')).join(' ').toLowerCase().includes(q)));
   }
 
   // kind filter chips + console filter + search input (labels localized)
@@ -54,5 +76,5 @@
 </article>`;
   }
 
-  return { KINDS, filter, chips, cards, detail };
+  return { KINDS, platformsOf, platforms, filter, chips, cards, detail };
 });

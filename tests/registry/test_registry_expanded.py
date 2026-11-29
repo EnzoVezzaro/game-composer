@@ -189,3 +189,30 @@ def test_main_cli_routes_registry(monkeypatch, capsys, tmp_path):
     monkeypatch.setenv("GAMECOMPOSER_CACHE_DIR", str(tmp_path / "cache"))
     assert cli.main(["registry", "ls", "--kind", "game", "--json"]) == 0
     assert json.loads(capsys.readouterr().out)["count"] == 4
+
+
+# ------------------------------------------------------------------ local ROM detection
+
+@pytest.mark.parametrize("suffix,platform,console", [
+    (".a26", "a2600", "ejs-a2600-stella"),
+    (".gba", "gba", "ejs-gba-mgba"),
+    (".nes", "nes", "ejs-nes-fceumm"),
+])
+def test_local_rom_extension_uses_registry_platform_ids(tmp_path, suffix, platform, console):
+    from gamecomposer import api
+    rom = tmp_path / f"mine{suffix}"
+    rom.write_bytes(b"homebrew")
+    payload = {"registryUrl": make_registry(tmp_path).index_url, "cacheDir": str(tmp_path / "cache"),
+               "dataDir": str(tmp_path / "data"), "path": str(rom)}
+    detected = api.request("library.detectLocalGame", payload)
+    assert detected["ok"], detected
+    assert detected["data"]["platform"] == platform
+    assert console in [c["id"] for c in detected["data"]["consoles"]]
+    assert all(c.get("platform") == platform for c in detected["data"]["consoles"])
+    assert {"xbox-pad"} <= {c["id"] for c in detected["data"]["controllers"]}
+
+
+def test_extension_map_matches_platform_ids_used_by_the_registry():
+    from gamecomposer.api import LOCAL_GAME_PLATFORMS
+    used = {"nes", "snes", "gb", "gbc", "gba", "n64", "sms", "a2600", "ngp", "ws", "vb", "gg", "md", "pce"}
+    assert used <= set(LOCAL_GAME_PLATFORMS.values()) | {"psx", "nds"}
