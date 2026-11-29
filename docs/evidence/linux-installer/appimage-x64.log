@@ -1,0 +1,39 @@
+[153:1129/150411.254005:ERROR:dbus/bus.cc:408] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+[153:1129/150412.272854:ERROR:dbus/bus.cc:408] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+[153:1129/150412.274048:ERROR:dbus/bus.cc:408] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+[153:1129/150412.327487:ERROR:dbus/bus.cc:408] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[153:1129/150413.209202:ERROR:dbus/bus.cc:408] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[176:1129/150413.339619:ERROR:components/viz/service/main/viz_main_impl.cc:189] Exiting GPU process due to errors during initialization
+[153:1129/150413.412151:ERROR:dbus/bus.cc:408] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[153:1129/150413.424211:ERROR:dbus/bus.cc:408] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[153:1129/150413.455630:WARNING:device/bluetooth/dbus/bluez_dbus_manager.cc:228] Floss manager service not available, cannot set Floss enable/disable.
+[153:1129/150413.457955:ERROR:dbus/object_proxy.cc:573] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[153:1129/150413.459726:ERROR:dbus/bus.cc:408] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[153:1129/150413.459805:ERROR:dbus/bus.cc:408] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[153:1129/150413.459875:ERROR:dbus/object_proxy.cc:573] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[153:1129/150413.462066:ERROR:dbus/bus.cc:408] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[153:1129/150413.462257:ERROR:dbus/bus.cc:408] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[153:1129/150413.587404:ERROR:dbus/object_proxy.cc:573] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[211:1129/150414.850128:ERROR:components/viz/service/main/viz_main_impl.cc:189] Exiting GPU process due to errors during initialization
+[229:1129/150415.541092:ERROR:components/viz/service/main/viz_main_impl.cc:189] Exiting GPU process due to errors during initialization
+[245:1129/150415.845866:WARNING:ui/gfx/linux/gpu_memory_buffer_support_x11.cc:49] dri3 extension not supported.
+[245:1129/150415.852547:WARNING:sandbox/policy/linux/sandbox_linux.cc:414] InitializeSandbox() called with multiple threads in process gpu-process.
+[153:1129/150416.730302:INFO:CONSOLE:1] "Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation", source: file:///tmp/kitty-appimage/resources/app.asar/src/assets/vendor/three.min.js (1)
+[245:1129/150417.138731:ERROR:gpu/command_buffer/service/gles2_cmd_decoder_passthrough.cc:1100] [GroupMarkerNotSet(crbug.com/242999)!:A0F0270034310000]Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader (about:flags#enable-unsafe-swiftshader) flag to opt in to lower security guarantees for trusted content.
+[245:1129/150417.497461:ERROR:gpu/command_buffer/service/gles2_cmd_decoder_passthrough.cc:1100] [GroupMarkerNotSet(crbug.com/242999)!:A020280034310000]Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader (about:flags#enable-unsafe-swiftshader) flag to opt in to lower security guarantees for trusted content.
+[245:1129/150417.740998:ERROR:gpu/command_buffer/service/gl_utils.cc:391] [.WebGL-0x2ebc00ae8700]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[153:1129/150417.894704:INFO:CONSOLE:0] "[GroupMarkerNotSet(crbug.com/242999)!:A0F0270034310000]Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader (about:flags#enable-unsafe-swiftshader) flag to opt in to lower security guarantees for trusted content.", source: file:///tmp/kitty-appimage/resources/app.asar/src/index.html (0)
+[153:1129/150417.917186:INFO:CONSOLE:0] "[GroupMarkerNotSet(crbug.com/242999)!:A020280034310000]Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader (about:flags#enable-unsafe-swiftshader) flag to opt in to lower security guarantees for trusted content.", source: file:///tmp/kitty-appimage/resources/app.asar/src/index.html (0)
+[153:1129/150417.917975:INFO:CONSOLE:0] "[.WebGL-0x2ebc00ae8700]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels", source: file:///tmp/kitty-appimage/resources/app.asar/src/index.html (0)
+[245:1129/150417.946476:ERROR:gpu/command_buffer/service/gl_utils.cc:391] [.WebGL-0x2ebc00ae8700]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[153:1129/150418.119462:INFO:CONSOLE:0] "[.WebGL-0x2ebc00ae8700]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels", source: file:///tmp/kitty-appimage/resources/app.asar/src/index.html (0)
+[245:1129/150418.124434:ERROR:gpu/command_buffer/service/gl_utils.cc:391] [.WebGL-0x2ebc00ae8700]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+Error occurred in handler for 'sandboxes:list': Error: [PYTHON_API_OPERATION_FAILED] Listing sandboxes failed: Python API operation "ls" exited with code 1: RuntimeError_: Kiri CLI is required. Install and start Kiri, then ensure kiri is on PATH.
+    at actionableError (/tmp/kitty-appimage/resources/app.asar/src/main.cjs:45:10)
+    at /tmp/kitty-appimage/resources/app.asar/src/main.cjs:332:13
+    at async Session.<anonymous> (node:electron/js2c/browser_init:2:107287)
+[153:1129/150418.187950:INFO:CONSOLE:0] "[.WebGL-0x2ebc00ae8700]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels", source: file:///tmp/kitty-appimage/resources/app.asar/src/index.html (0)
+[245:1129/150418.216504:ERROR:gpu/command_buffer/service/gl_utils.cc:391] [.WebGL-0x2ebc00ae8700]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+[153:1129/150418.278347:INFO:CONSOLE:0] "[.WebGL-0x2ebc00ae8700]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)", source: file:///tmp/kitty-appimage/resources/app.asar/src/index.html (0)
+ALIVE
+WINDOW_KITTY_SEEN

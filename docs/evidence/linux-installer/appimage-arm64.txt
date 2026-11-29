@@ -1,0 +1,1 @@
+=== AppImage: Kitty-0.2.0-arm64.AppImage ===

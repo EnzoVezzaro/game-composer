@@ -1,0 +1,44 @@
+appId: com.kitty.gamecomposer
+productName: Kitty
+electronVersion: "38.8.6"
+copyright: Copyright © 2026 Enzo Vezzaro (MIT)
+icon: assets/brand/png/icon-512.png
+directories:
+  app: /build/app
+  output: /build/out
+  buildResources: /build/app
+asar: true
+files:
+  - src/**/*
+  - assets/**/*
+  - package.json
+extraResources:
+  - from: /build/payload/gamecomposer
+    to: gamecomposer
+  - from: /build/payload/sdk
+    to: sdk
+  - from: /build/payload/templates
+    to: templates
+  - from: /build/payload/specs
+    to: specs
+  - from: /build/payload/desktop-virtual-controller
+    to: desktop/virtual-controller
+linux:
+  icon: assets/brand/png/icon-512.png
+  syncDesktopName: true
+  category: Game
+  synopsis: Declarative retro game sessions in local Linux sandboxes
+  description: >-
+    Kitty turns one gamecomposer.yml into a sandboxed retro game session driven
+    by the local Kiri runtime, with its own player window.
+  maintainer: Enzo Vezzaro <enzo@game-composer.local>
+  target:
+    - AppImage
+    - deb
+appImage:
+  artifactName: Kitty-${version}-${arch}.AppImage
+deb:
+  packageName: kitty
+  artifactName: kitty_${version}_${arch}.deb
+  depends:
+    - python3

@@ -1,0 +1,2 @@
+e54103e4b93c2faf33b5bcb70b547fd05c93ca01767f2ff0f11d4ae6f0b12416  /pkg/Kitty-0.2.0-arm64.AppImage
+429a442bf8fb96c38cfd2041e3c84aafcd8c1a965e27c9769e6c25de45b3e3ea  /pkg/kitty_0.2.0_arm64.deb
