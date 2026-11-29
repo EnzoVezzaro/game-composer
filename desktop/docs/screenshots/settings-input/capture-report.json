@@ -1,0 +1,112 @@
+{
+  "userData": "/var/folders/lt/lfbc4_451gg2pb0vvbz8lc4m0000gn/T/gc-settings-input-qa-maoEQJ",
+  "library": "/var/folders/lt/lfbc4_451gg2pb0vvbz8lc4m0000gn/T/gc-settings-input-qa-maoEQJ/library-data",
+  "addController": {
+    "ok": true,
+    "data": {
+      "id": "controller-9a74f8c8",
+      "source": "config",
+      "provenance": "config",
+      "name": "Couch Game Boy pad",
+      "baseId": "gb-pad",
+      "platforms": [
+        "gb",
+        "gbc"
+      ],
+      "gamepads": 1,
+      "mapping": {},
+      "favorite": false,
+      "addedAt": 1795929254,
+      "updatedAt": 1795929254
+    }
+  },
+  "addGame": {
+    "ok": true,
+    "data": {
+      "id": "db-flooder",
+      "source": "registry",
+      "provenance": "registry",
+      "name": "Flooder",
+      "addedAt": 1795929254,
+      "favorite": true,
+      "registryVersion": "1.0.0",
+      "license": "MIT",
+      "platform": "gb",
+      "consoleId": "ejs-gb-gambatte",
+      "fileName": "flooder.gb",
+      "sha256": "fc5b3c68dc9a8685eabe3dc69f937a0e703a236821b3d710bc60c797a85957e4",
+      "size": 32768,
+      "notes": "",
+      "lastPlayedAt": null
+    }
+  },
+  "savedDefaults": {
+    "defaults": {
+      "gb": "xbox-pad"
+    }
+  },
+  "light-rows": [
+    "NES NES-style pad · Registry SNES-style pad · Registry Keyboard only · Registry Xbox-style gamepad · Registry PlayStation-style gamepad · Registry Phone virtual pad (QR) · Registry Reset to suggested Suggested · Registry Consoles: JSNES (NES), NES / Famicom (EmulatorJS fceumm), NES / Famicom (EmulatorJS nestopia)",
+    "SNES SNES-style pad · Registry Keyboard only · Registry Xbox-style gamepad · Registry PlayStation-style gamepad · Registry Phone virtual pad (QR) · Registry Reset to suggested Suggested · Registry Consoles: EmulatorJS (SNES), SNES (EmulatorJS snes9x)",
+    "Nintendo 64 N64-style pad · Registry Xbox-style gamepad · Registry PlayStation-style gamepad · Registry Phone virtual pad (QR) · Registry Reset to suggested Suggested · Registry Consoles: gopher64 (N64, aarch64)",
+    "Game Boy Couch Game Boy pad · Library Game Boy pad · Registry Xbox-style gamepad · Registry PlayStation-style gamepad · Registry Phone virtual pad (QR) · Registry Reset to suggested Your choice · Registry Consoles: Game Boy (EmulatorJS gambatte), Game Boy (EmulatorJS mGBA)",
+    "Game Boy Color Couch Game Boy pad · Library Game Boy Color pad · Registry Game Boy pad · Registry Xbox-style gamepad · Registry PlayStation-style gamepad · Registry Phone virtual pad (QR) · Registry Reset to suggested Suggested · Library Consoles: Game Boy Color (EmulatorJS gambatte), Game Boy Color (EmulatorJS mGBA)",
+    "Game Boy Advance Game Boy Advance pad · Registry Xbox-style gamepad · Registry PlayStation-style gamepad · Registry Phone virtual pad (QR) · Registry Reset to suggested Suggested · Registry Consoles: Game Boy Advance (EmulatorJS mGBA)",
+    "Virtual Boy Virtual Boy pad · Registry Xbox-style gamepad · Registry PlayStation-style gamepad · Registry Reset to suggested Suggested · Registry Consoles: Virtual Boy (EmulatorJS Beetle VB)",
+    "Atari 2600 Atari 2600 joystick · Registry Xbox-style gamepad · Registry PlayStation-style gamepad · Registry Phone virtual pad (QR) · Registry Reset to suggested Suggested · Registry Consoles: Atari 2600 (EmulatorJS Stella 2014)",
+    "Master System Master System pad · Registry Xbox-style gamepad · Registry PlayStation-style gamepad · Registry Reset to suggested Suggested · Registry Consoles: Sega Master System (EmulatorJS smsplus)",
+    "Neo Geo Pocket Neo Geo Pocket pad · Registry Xbox-style gamepad · Registry PlayStation-style gamepad · Registry Reset to suggested Suggested · Registry Consoles: Neo Geo Pocket (EmulatorJS Mednafen)",
+    "WonderSwan WonderSwan pad · Registry Xbox-style gamepad · Registry PlayStation-style gamepad · Registry Reset to suggested Suggested · Registry Consoles: WonderSwan (EmulatorJS Mednafen)"
+  ],
+  "light-test": {
+    "last": "Keyboard x → a",
+    "pressed": [
+      "a south X"
+    ],
+    "pads": "No gamepad detected. Connect one and press any button."
+  },
+  "light-links": [
+    "https://github.com/EnzoVezzaro/game-composer/releases See new releases on GitHub",
+    "https://github.com/EnzoVezzaro/game-composer Source code on GitHub",
+    "https://github.com/EnzoVezzaro/game-composer/issues Report an issue",
+    "https://github.com/EnzoVezzaro/game-composer/releases Releases"
+  ],
+  "light-create": [
+    "Game = db-flooder (Flooder)",
+    "Console = ejs-gb-gambatte (Game Boy (EmulatorJS gambatte))",
+    "Controller = xbox-pad (Xbox-style gamepad)"
+  ],
+  "light-create-visible": true,
+  "dark-rows": [
+    "NES NES-style pad · Registry SNES-style pad · Registry Keyboard only · Registry Xbox-style gamepad · Registry PlayStation-style gamepad · Registry Phone virtual pad (QR) · Registry Reset to suggested Suggested · Registry Consoles: JSNES (NES), NES / Famicom (EmulatorJS fceumm), NES / Famicom (EmulatorJS nestopia)",
+    "SNES SNES-style pad · Registry Keyboard only · Registry Xbox-style gamepad · Registry PlayStation-style gamepad · Registry Phone virtual pad (QR) · Registry Reset to suggested Suggested · Registry Consoles: EmulatorJS (SNES), SNES (EmulatorJS snes9x)",
+    "Nintendo 64 N64-style pad · Registry Xbox-style gamepad · Registry PlayStation-style gamepad · Registry Phone virtual pad (QR) · Registry Reset to suggested Suggested · Registry Consoles: gopher64 (N64, aarch64)",
+    "Game Boy Couch Game Boy pad · Library Game Boy pad · Registry Xbox-style gamepad · Registry PlayStation-style gamepad · Registry Phone virtual pad (QR) · Registry Reset to suggested Your choice · Registry Consoles: Game Boy (EmulatorJS gambatte), Game Boy (EmulatorJS mGBA)",
+    "Game Boy Color Couch Game Boy pad · Library Game Boy Color pad · Registry Game Boy pad · Registry Xbox-style gamepad · Registry PlayStation-style gamepad · Registry Phone virtual pad (QR) · Registry Reset to suggested Suggested · Library Consoles: Game Boy Color (EmulatorJS gambatte), Game Boy Color (EmulatorJS mGBA)",
+    "Game Boy Advance Game Boy Advance pad · Registry Xbox-style gamepad · Registry PlayStation-style gamepad · Registry Phone virtual pad (QR) · Registry Reset to suggested Suggested · Registry Consoles: Game Boy Advance (EmulatorJS mGBA)",
+    "Virtual Boy Virtual Boy pad · Registry Xbox-style gamepad · Registry PlayStation-style gamepad · Registry Reset to suggested Suggested · Registry Consoles: Virtual Boy (EmulatorJS Beetle VB)",
+    "Atari 2600 Atari 2600 joystick · Registry Xbox-style gamepad · Registry PlayStation-style gamepad · Registry Phone virtual pad (QR) · Registry Reset to suggested Suggested · Registry Consoles: Atari 2600 (EmulatorJS Stella 2014)",
+    "Master System Master System pad · Registry Xbox-style gamepad · Registry PlayStation-style gamepad · Registry Reset to suggested Suggested · Registry Consoles: Sega Master System (EmulatorJS smsplus)",
+    "Neo Geo Pocket Neo Geo Pocket pad · Registry Xbox-style gamepad · Registry PlayStation-style gamepad · Registry Reset to suggested Suggested · Registry Consoles: Neo Geo Pocket (EmulatorJS Mednafen)",
+    "WonderSwan WonderSwan pad · Registry Xbox-style gamepad · Registry PlayStation-style gamepad · Registry Reset to suggested Suggested · Registry Consoles: WonderSwan (EmulatorJS Mednafen)"
+  ],
+  "dark-test": {
+    "last": "Keyboard x → a",
+    "pressed": [
+      "a south X"
+    ],
+    "pads": "No gamepad detected. Connect one and press any button."
+  },
+  "dark-links": [
+    "https://github.com/EnzoVezzaro/game-composer/releases See new releases on GitHub",
+    "https://github.com/EnzoVezzaro/game-composer Source code on GitHub",
+    "https://github.com/EnzoVezzaro/game-composer/issues Report an issue",
+    "https://github.com/EnzoVezzaro/game-composer/releases Releases"
+  ],
+  "dark-create": [
+    "Game = db-flooder (Flooder)",
+    "Console = ejs-gb-gambatte (Game Boy (EmulatorJS gambatte))",
+    "Controller = xbox-pad (Xbox-style gamepad)"
+  ],
+  "dark-create-visible": true
+}

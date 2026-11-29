@@ -531,7 +531,7 @@
         w.consoleOptions = found.consoles || [];
         w.controllerOptions = found.controllers || [];
         w.consoleId = w.consoleOptions[0]?.id || '';
-        w.controllerId = w.controllerOptions[0]?.id || '';
+        w.controllerId = await preferredController(w.controllerOptions, found.platform || '');
         await composeDraft();
         renderWizard();
       };
@@ -572,13 +572,23 @@
       };
       digestField('create.emulatorSha256', 'emulatorSha256');
       digestField('create.gameSha256', 'gameSha256');
+      const urlControllers = (state.catalog || []).filter((entry) => entry.kind === 'controller');
       form.append(picker('create.pickConsole', (state.catalog || []).filter((entry) => entry.kind === 'console'), w.consoleId,
-        (value) => { w.consoleId = value; composeDraft().then(() => renderWizard()); }));
-      form.append(picker('create.pickController', (state.catalog || []).filter((entry) => entry.kind === 'controller'), w.controllerId,
+        async (value) => {
+          w.consoleId = value;
+          const platform = (state.catalog || []).find((entry) => entry.kind === 'console' && entry.id === value)?.platform || '';
+          if (!w.controllerId && platform) {
+            const fits = urlControllers.filter((entry) => Object.prototype.hasOwnProperty.call(entry.defaultMapping || {}, platform));
+            w.controllerId = await preferredController(fits, platform);
+          }
+          composeDraft().then(() => renderWizard());
+        }));
+      form.append(picker('create.pickController', urlControllers, w.controllerId,
         (value) => { w.controllerId = value; composeDraft().then(() => renderWizard()); }));
     } else if (w.source.type === 'library') {
       try {
         state.library = await request('library.list');
+        await controllerDefaults();
         form.append(librarySetPickers(w));
       } catch (error) { state.error = describe(error); }
     }
@@ -601,13 +611,15 @@
     if (registryGame && !choices.games.some((game) => game.id === registryGame.id)) {
       choices.games.push({ id: registryGame.id, name: registryGame.name, platform: registryGame.platform || '', consoleId: (registryGame.consoles || [])[0] || '' });
     }
-    if (w.source.id && !w.consoleId && !w.controllerId) Object.assign(w, view.defaultsForGame(w.source.id, choices, w));
+    const defaults = state.settings?.controllers?.defaults || {};
+    const rows = root.GCInputDefaults ? root.GCInputDefaults.groupPlatforms(state.catalog, state.library) : [];
+    if (w.source.id && !w.consoleId && !w.controllerId) Object.assign(w, view.defaultsForGame(w.source.id, choices, w, defaults, rows));
     const recompose = () => composeDraft().then(() => renderWizard());
     const holder = node('div', { className: 'library-set', dataset: { source: 'library' } });
     holder.append(node('p', { className: 'field' }, [node('span', { text: t('create.fromLibrary') })]));
     holder.append(picker('create.pickGame', choices.games, w.source.id || '', (value) => {
       w.source = { type: 'library', id: value, gameId: value };
-      Object.assign(w, view.defaultsForGame(value, choices, {}));
+      Object.assign(w, view.defaultsForGame(value, choices, {}, defaults, rows));
       recompose();
     }));
     holder.append(picker('create.pickConsole', choices.consoles, w.consoleId, (value) => { w.consoleId = value; recompose(); }));
@@ -954,19 +966,23 @@
   function registryStatusForSettings() {
     return state.registryInfo || { status: state.catalogLoaded ? 'online' : 'unknown', count: state.catalog.length };
   }
+  // Controllers & input: one row per platform in the registry + Library.
   function controllersForSettings() {
     if (state.registryInfo?.status === 'error' && !state.catalogLoaded) return { platforms: [], error: state.registryInfo.message || '' };
     if (!state.catalogLoaded) return null;
-    const consoles = state.catalog.filter((entry) => entry?.kind === 'console' && entry.platform);
-    const controllers = state.catalog.filter((entry) => entry?.kind === 'controller');
-    const byPlatform = new Map();
-    for (const entry of consoles) {
-      if (byPlatform.has(entry.platform)) continue;
-      const options = controllers.filter((pad) => pad.defaultMapping && Object.prototype.hasOwnProperty.call(pad.defaultMapping, entry.platform))
-        .map((pad) => ({ id: pad.id, name: pad.name || pad.id }));
-      byPlatform.set(entry.platform, { platform: entry.platform, consoleName: entry.name || entry.id, options });
-    }
-    return { platforms: [...byPlatform.values()] };
+    const input = root.GCInputDefaults;
+    return { platforms: input ? input.groupPlatforms(state.catalog, state.library || {}) : [] };
+  }
+  // The saved per-platform defaults Create preselects (Settings > Controllers & input).
+  async function controllerDefaults() {
+    if (!state.settings) { try { state.settings = await api.getSettings(); } catch { return {}; } }
+    return state.settings?.controllers?.defaults || {};
+  }
+  async function preferredController(options, platform) {
+    const input = root.GCInputDefaults;
+    if (!input) return options?.[0]?.id || '';
+    const rows = input.groupPlatforms(state.catalog || [], state.library || {});
+    return input.pickController(options, platform, await controllerDefaults(), rows);
   }
   function settingsStatus(host, text) {
     const status = host.querySelector('[data-save-status]');
@@ -985,7 +1001,12 @@
         state.settings = (await loadEffective(false)).settings;
       }
     } catch (error) { showError(error, () => renderSettings(group)); return; }
-    if (active === 'controllers' && !state.catalogLoaded && !state.registryInfo) refreshRegistryStatus().then(() => { if (!stale(epoch)) paintSettings(group, epoch, { keepFocus: true }); });
+    if (active === 'controllers' && ((!state.catalogLoaded && !state.registryInfo) || !state.library)) {
+      Promise.all([
+        state.catalogLoaded || state.registryInfo ? null : refreshRegistryStatus(),
+        state.library ? null : request('library.list').then((library) => { state.library = library; }).catch(() => {}),
+      ]).then(() => { if (!stale(epoch)) paintSettings(group, epoch, { keepFocus: true }); });
+    }
     paintSettings(group, epoch);
     if (pending) {
       pending.then((effective) => {
@@ -1058,6 +1079,25 @@
       state.catalogLoaded = false;
       await refreshRegistryStatus();
     }));
+    form?.querySelector('[data-action="open-library-controllers"]')?.addEventListener('click', () => navigate('controllers'));
+    form?.querySelectorAll('[data-action="reset-controller"]').forEach((target) => target.addEventListener('click', async () => {
+      const platform = target.dataset.platform;
+      const defaults = { ...(settings.controllers?.defaults || {}) };
+      delete defaults[platform];
+      try {
+        state.settings = await api.saveSettings({ ...settings, controllers: { ...(settings.controllers || {}), defaults } });
+        if (stale(epoch)) return;
+        paintSettings(group, epoch, { keepFocus: true, status: t('settings.saved') });
+        panel.querySelector(`[name="controllers.defaults.${String(platform).replace(/[^a-zA-Z0-9_-]/g, '')}"]`)?.focus?.();
+      } catch (error) { state.error = describe(error); render(); }
+    }));
+    const inputTest = host.querySelector('[data-input-test]');
+    if (inputTest && root.GCInputTest) {
+      root.GCInputTest.mount(inputTest, {
+        rows: controllersForSettings()?.platforms || [], catalog: state.catalog, library: state.library || {},
+        defaults: settings.controllers?.defaults || {}, t, doc,
+      });
+    }
     form?.querySelector('[data-action="clear-cache"]')?.addEventListener('click', () => settingsStatus(host, t('settings.cacheUnavailable')));
     form?.querySelector('[data-action="open-folder"]')?.addEventListener('click', async () => {
       if (typeof api.openDataFolder !== 'function') { settingsStatus(host, settings.library?.dataFolder || t('settings.noFolder')); return; }

@@ -53,3 +53,35 @@ test('rail has both anchors above Settings, safe rel, localized labels, nothing 
   // Sponsor anchors are not rail buttons, so route highlighting never touches them.
   assert.doesNotMatch(html, /class="rail-button[^"]*" id="rail-(kofi|sponsor)"/);
 });
+
+test('repository links: exactly repo, issues and releases join the allowlist; look-alikes stay denied', () => {
+  const { REPO_URLS, EXTERNAL_URLS, isExternalUrl, openAllowed } = require('../src/sponsor-links.cjs');
+  assert.deepEqual({ ...REPO_URLS }, {
+    repo: 'https://github.com/EnzoVezzaro/game-composer',
+    issues: 'https://github.com/EnzoVezzaro/game-composer/issues',
+    releases: 'https://github.com/EnzoVezzaro/game-composer/releases',
+  });
+  assert.deepEqual([...EXTERNAL_URLS], [...SPONSOR_URLS, ...Object.values(REPO_URLS)]);
+  for (const bad of ['https://github.com/EnzoVezzaro/game-composer/', 'https://github.com/EnzoVezzaro/game-composer/pulls',
+    'http://github.com/EnzoVezzaro/game-composer', 'https://github.com/EnzoVezzaro/game-composer-registry', 'https://github.com.evil/EnzoVezzaro/game-composer',
+    'https://github.com/EnzoVezzaro/game-composer/releases?x=1', 'file:///etc/passwd', 'javascript:alert(1)']) {
+    assert.equal(isExternalUrl(bad), false, bad);
+  }
+  const opened = [];
+  const handler = createWindowOpenHandler((url) => { opened.push(url); return Promise.resolve(); });
+  for (const url of Object.values(REPO_URLS)) assert.deepEqual(handler({ url }), { action: 'deny' });
+  assert.deepEqual(handler({ url: 'https://github.com/EnzoVezzaro/other' }), { action: 'deny' });
+  assert.deepEqual(opened, Object.values(REPO_URLS));
+  assert.equal(openAllowed((url) => opened.push(url), 'https://example.com/'), false);
+  assert.equal(openAllowed(() => { throw new Error('no browser'); }, REPO_URLS.repo), false);
+  assert.equal(openAllowed(null, REPO_URLS.repo), false);
+});
+
+test('Help menu opens the repository links through the same allowlist, never an in-app window', () => {
+  assert.match(app, /const \{ createWindowOpenHandler, openAllowed, REPO_URLS \} = require\('\.\/sponsor-links\.cjs'\);/);
+  assert.match(app, /\{ label: 'Help', role: 'help', submenu: \[/);
+  for (const key of ['repo', 'issues', 'releases']) {
+    assert.match(app, new RegExp(`click: \\(\\) => openAllowed\\(\\(url\\) => shell\\.openExternal\\(url\\), REPO_URLS\\.${key}\\)`));
+  }
+  assert.doesNotMatch(app, /new BrowserWindow\([^)]*github/);
+});

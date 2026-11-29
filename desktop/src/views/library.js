@@ -153,8 +153,10 @@
       const seen = new Set();
       return [...saved, ...extra].filter((entry) => entry && entry.id && !seen.has(entry.id) && seen.add(entry.id));
     };
+    // A Library item saved straight from the registry has no platforms list: use its registry entry's mapping.
+    const base = (entry) => (catalog || []).find((item) => item && item.kind === 'controller' && item.id === (entry.baseId || entry.id));
     const label = (entry, mine) => ({ id: entry.id, name: mine ? `${entry.name || entry.id} · ${mine}` : (entry.name || entry.id),
-      platform: entry.platform || '', platforms: entry.platforms || Object.keys(entry.defaultMapping || {}), saved: Boolean(mine) });
+      platform: entry.platform || '', platforms: entry.platforms || Object.keys(entry.defaultMapping || base(entry)?.defaultMapping || {}), saved: Boolean(mine) });
     return {
       games: (library?.games || []).map((game) => ({ id: game.id, name: game.title || game.name || game.id, platform: game.platform || '', consoleId: game.consoleId || '' })),
       consoles: merge((library?.consoles || []).map((entry) => label(entry, 'library')), registry('console').map((entry) => label(entry, ''))),
@@ -162,8 +164,10 @@
     };
   }
 
-  // Defaults when a game is picked: its own console, then the first saved controller for its platform.
-  function defaultsForGame(gameId, choices, current = {}) {
+  // Defaults when a game is picked: its own console, then the platform's
+  // default controller from Settings > Controllers & input (`defaults`, with
+  // the suggestion `rows` from input-defaults.js), else the first compatible one.
+  function defaultsForGame(gameId, choices, current = {}, defaults = {}, rows = []) {
     const game = byId(choices.games, gameId);
     if (!game) return { consoleId: current.consoleId || '', controllerId: current.controllerId || '' };
     const consoleOk = (id) => { const entry = byId(choices.consoles, id); return entry && (!game.platform || !entry.platform || entry.platform === game.platform); };
@@ -171,8 +175,13 @@
     const consoleId = consoleOk(current.consoleId) ? current.consoleId
       : consoleOk(game.consoleId) ? game.consoleId
         : (choices.consoles.find((entry) => consoleOk(entry.id))?.id || '');
+    const fits = choices.controllers.filter((entry) => controllerOk(entry.id));
+    const want = game.platform && defaults && Object.prototype.hasOwnProperty.call(defaults, game.platform) ? defaults[game.platform] : '';
+    const suggested = (rows || []).find((row) => row.platform === game.platform)?.suggested || '';
     const controllerId = controllerOk(current.controllerId) ? current.controllerId
-      : (choices.controllers.find((entry) => controllerOk(entry.id))?.id || '');
+      : controllerOk(want) ? want
+        : controllerOk(suggested) ? suggested
+          : (fits[0]?.id || '');
     return { consoleId, controllerId };
   }
 
