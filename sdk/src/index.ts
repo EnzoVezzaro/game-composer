@@ -1,11 +1,14 @@
-export { ConfigParseError, ConfigSourceValidationError, parseConfig } from "./config.js";
+export { ConfigParseError, ConfigSourceValidationError, localPathProblem, manifestSources, parseConfig } from "./config.js";
 export type { ConfigSourceValidationCode } from "./config.js";
 export type {
   GameComposerConfig,
   GameComposerManifest,
   GameComposerService,
+  FileSource,
   GameSource,
   HttpsSource,
+  MountSource,
+  TemplateSource,
   ParseConfigOptions,
   ProjectPathSource,
 } from "./config.js";
@@ -24,6 +27,9 @@ export type {
   GameEntry,
   GameRom,
   LibraryGame,
+  LibrarySourceItem,
+  LibrarySourceRequest,
+  TemplateSourcePlan,
   ManifestProblem,
   RegistryAsset,
   RegistryCatalog,

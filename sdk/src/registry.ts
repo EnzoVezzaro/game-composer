@@ -113,7 +113,8 @@ export interface ManifestProblem {
 
 export interface LibraryGame {
   readonly id: string;
-  readonly source: "registry" | "local";
+  readonly source: "registry" | "local" | "url" | "upload";
+  readonly url?: string;
   readonly name: string;
   readonly platform: string;
   readonly consoleId: string | null;
@@ -128,6 +129,46 @@ export interface LibraryGame {
   readonly originalPath?: string;
 }
 
+/** `library.addSource`: exactly one of `url` (with its required `sha256` pin) or an absolute `path`. */
+export type LibrarySourceRequest =
+  & { readonly kind: "console" | "game" | "controller"; readonly name?: string; readonly maxBytes?: number }
+  & ({ readonly url: string; readonly sha256: string; readonly path?: never } | { readonly path: string; readonly url?: never; readonly sha256?: never })
+  & { /** console: the registry console that supplies runtime and player. */ readonly baseId?: string; /** game: the console it runs on. */ readonly consoleId?: string };
+
+/** A console or controller added from a URL or a path. */
+export interface LibrarySourceItem {
+  readonly id: string;
+  readonly source: "url" | "local";
+  readonly provenance: "url" | "file" | "folder";
+  readonly name: string;
+  readonly sha256: string;
+  readonly size?: number;
+  readonly url?: string;
+  readonly originalPath?: string;
+  readonly storedPath?: string;
+  readonly fileName?: string;
+  /** Consoles: replaces the base console's emulator core, or its build context. */
+  readonly role?: "emulator" | "build";
+  readonly baseId?: string;
+  readonly platform?: string;
+  readonly buildPath?: string;
+  /** Controllers: the profile's buttons and mapping. */
+  readonly gamepads?: number;
+  readonly buttons?: readonly string[];
+  readonly targets?: readonly string[];
+  readonly defaultMapping?: Readonly<Record<string, Readonly<Record<string, string>>>>;
+  readonly platforms?: readonly string[];
+}
+
+/** `sandbox.planTemplateSource`: a template from a pinned URL or a local folder. */
+export interface TemplateSourcePlan {
+  readonly ok: boolean;
+  readonly manifestText: string;
+  readonly errors: readonly ManifestProblem[];
+  readonly missingFiles: readonly { readonly field: string; readonly path: string }[];
+  readonly template: { readonly url: string; readonly sha256: string; readonly maxBytes?: number } | { readonly path: string };
+}
+
 export interface SandboxProject {
   readonly id: string;
   readonly name: string;
@@ -138,7 +179,8 @@ export interface SandboxProject {
   readonly lastAction?: string;
   readonly source:
     | { readonly kind: "template"; readonly templateId: string; readonly templateVersion?: string | null }
-    | { readonly kind: "parts"; readonly consoleId: string; readonly gameId: string; readonly controllerId: string };
+    | { readonly kind: "parts"; readonly consoleId: string; readonly gameId: string; readonly controllerId: string }
+    | { readonly kind: "template-source"; readonly url?: string; readonly sha256?: string; readonly path?: string };
 }
 
 export type RegistryOperation =
@@ -146,7 +188,8 @@ export type RegistryOperation =
   | "library.list" | "library.add" | "library.addLocalGame" | "library.addLocalFolder" | "library.updateGame"
   | "library.remove" | "library.favorite"
   | "manifest.validate" | "sandbox.checkName" | "sandbox.planTemplate" | "sandbox.compose"
-  | "sandbox.create" | "sandbox.list" | "sandbox.get" | "sandbox.readManifest" | "sandbox.saveManifest";
+  | "sandbox.create" | "sandbox.list" | "sandbox.get" | "sandbox.readManifest" | "sandbox.saveManifest"
+  | "library.addSource" | "sandbox.planTemplateSource" | "sandbox.createFromTemplateSource";
 
 export type RegistryResponse<T> =
   | { readonly ok: true; readonly data: T }
