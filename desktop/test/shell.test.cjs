@@ -37,6 +37,16 @@ test('creation flow is exactly Select / Configure / Review & Launch', () => {
   assert.ok(shell.includes('manifest.dump') && shell.includes('manifest.parse'));
 });
 
+test('wizard keeps template discovery inside the flow and previews the selected template', () => {
+  assert.ok(shell.includes("const templates = state.catalog.filter((entry) => entry.kind === 'template')"));
+  assert.ok(shell.includes("request('registry.preview', { kind: 'template', id: w.source.id })"));
+  assert.ok(shell.includes("request('manifest.parse', { text: w.manifestText })"));
+  assert.ok(shell.includes("primary.disabled = w.stage === 0 ? !(hasName && hasSource)"));
+  assert.ok(shell.includes("const registryGames = state.catalog.filter((entry) => entry.kind === 'game')"));
+  assert.doesNotMatch(shell, /navigate\(`registry\/detail\/\$\{encodeURIComponent\(state\.catalog\[0\]/);
+  assert.ok(html.includes('./styles/ux-refresh.css'), 'the routed screens load the updated design layer');
+});
+
 test('voxel input is real Kiri state only: five states, no metrics, error maps to failed', () => {
   assert.equal(routes.voxelStatus('error'), 'failed');
   assert.equal(routes.voxelStatus('weird'), 'unknown');
