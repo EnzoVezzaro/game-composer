@@ -53,6 +53,21 @@
 /* the owner's pixel-art mark, on its own dark tile */
 .brand-mark { display: block; border-radius: var(--r-md); background: #100b18; }
 
+/* Screenshots make sections taller than one screen. The kit's system.css fixes
+   main > section to 100vh only at >=1280px, so real captures spill into the next
+   section there. Let sections grow to their content at every width, as the kit
+   already does below 1280px. */
+@media (min-width: 1280px) {
+  main > :is(section, .section), footer.closing {
+    height: auto;
+    min-height: calc(var(--h, 1) * 100vh);
+    min-height: calc(var(--h, 1) * 100svh);
+  }
+  main > :is(section, .section) > :is(.wrap, .container), footer.closing > .wrap {
+    height: auto;
+  }
+}
+
 /* real app screenshots: one framed picture, no drawn mock around it */
 .shot { margin: 0; min-width: 0; }
 .shot__frame { display: block; overflow: hidden; border: 1px solid color-mix(in oklab, var(--p-ink) 14%, transparent); border-radius: 14px; background: #fff; box-shadow: 0 1px 2px rgb(11 26 37 / 6%), 0 18px 48px -18px rgb(11 26 37 / 28%); }
