@@ -4,6 +4,8 @@
 
 Electron app for opening a `gamecomposer.yml` project (one of the showcase templates or your own file) and managing its sandboxes through the Kitty SDK and the shared Python API.
 
+Release downloads and the other install channels are in [Get Kitty](../docs/INSTALL.md). The v0.2.0 desktop assets are coming with the tag; until then, run from source below.
+
 ## Development setup
 
 From the repository root:
@@ -25,7 +27,7 @@ The app finds its Python interpreter on its own, in this order: `GAMECOMPOSER_PY
 
 ## Multiple sandbox instances
 
-Each project can have several independent instances. Use **New instance** to start another copy of the same manifest; each instance receives its own Kiri containers, save/user-data directories, and host port. Sandboxes are rebuilt from Kiri's labels when the app opens, so closing the app does not stop them. A row's Up, Stop, Logs, and Down actions target that row's service and instance; the toolbar actions target the displayed instances. The matching CLI commands are `gamecompose --new up` and `gamecompose -i ID down`; `gamecompose ls --json` lists all Kiri-managed instances. See [../docs/instances.md](../docs/instances.md) for the identity and listing contract.
+Each project can have several independent instances. Use **New instance** to start another copy of the same manifest; each instance receives its own Kiri containers, save/user-data directories, and host port. Sandboxes are rebuilt from Kiri's labels when the app opens, so closing the app does not stop them. A row's Up, Stop, Logs, and Down actions target that row's service and instance; the toolbar actions target the displayed instances. The matching CLI commands are `kitty --new up` and `kitty -i ID down`; `kitty ls --json` lists all Kiri-managed instances. See [../docs/instances.md](../docs/instances.md) for the identity and listing contract.
 
 ## Checks
 

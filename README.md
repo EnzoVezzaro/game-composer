@@ -8,18 +8,19 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-a77bff?style=flat-square&labelColor=100b18" alt="MIT license" /></a>
   <img src="https://img.shields.io/badge/host-Linux-43e0c2?style=flat-square&labelColor=100b18" alt="Target host: Linux" />
   <img src="https://img.shields.io/badge/dev-macOS-43e0c2?style=flat-square&labelColor=100b18" alt="Development host: macOS" />
-  <img src="https://img.shields.io/badge/games-homebrew%20only-ff8fb8?style=flat-square&labelColor=100b18" alt="Homebrew games only" />
+  <img src="https://img.shields.io/badge/games-bring%20your%20own-43e0c2?style=flat-square&labelColor=100b18" alt="Bring your own games" />
 </p>
 
 <p align="center">
-  <img src="docs/readme/strip.svg" alt="Terminal line: gamecompose up, then manifest ok, sha-256 ok, kiri sandbox up, player on 127.0.0.1" width="100%" />
+  <img src="docs/readme/strip.svg" alt="Terminal line: kitty up, then manifest ok, sha-256 ok, kiri sandbox up, player on 127.0.0.1" width="100%" />
 </p>
 
 **Kitty is a desktop game composer.** You describe a retro game session in one `gamecomposer.yml` (emulator, game, controls, resources, saves) and Kitty runs it in a Linux sandbox through the local [Kiri](docs/architecture.md) runtime, then opens it in its own player window.
 
-Every asset is pinned by URL and SHA-256, the player listens on `127.0.0.1` only, and the catalog ships open-licensed homebrew. No commercial ROMs, BIOS files or firmware are bundled or linked.
+Every asset is pinned by URL and SHA-256, and the player listens on `127.0.0.1` only. Kitty does not bundle or link commercial ROMs, BIOS files or firmware; you can load any game file from your own computer. The registry lists only games whose licence allows redistribution.
 
 <p align="center">
+  <a href="#-get-kitty">Get Kitty</a> ·
   <a href="#-feature-tour">Feature tour</a> ·
   <a href="#-quickstart">Quickstart</a> ·
   <a href="#-sdk">SDK</a> ·
@@ -85,20 +86,28 @@ All screenshots are captures of the v0.2.0 desktop app on macOS, light theme wit
 
 Also in v0.2.0: light and dark themes with four accents (0 axe colour-contrast violations across all 16 combinations, see [the audit](docs/CONTRAST-AUDIT.md)), EN/ES copy, an onboarding tour, and a phone controller you pair by QR code on the same local network.
 
+## ⬇️ Get Kitty
+
+| Channel | Install / download | Status |
+| --- | --- | --- |
+| Desktop — macOS arm64 | [Kitty-0.2.0-arm64.dmg](https://github.com/EnzoVezzaro/game-composer/releases/download/v0.2.0/Kitty-0.2.0-arm64.dmg) | coming with v0.2.0 assets |
+| Desktop — Linux x86_64 | [Kitty-0.2.0-x86_64.AppImage](https://github.com/EnzoVezzaro/game-composer/releases/download/v0.2.0/Kitty-0.2.0-x86_64.AppImage) | coming with v0.2.0 assets |
+| Desktop — Linux amd64 | [kitty_0.2.0_amd64.deb](https://github.com/EnzoVezzaro/game-composer/releases/download/v0.2.0/kitty_0.2.0_amd64.deb) | coming with v0.2.0 assets |
+| CLI — Python | `pipx install kitty-game-composer` ([PyPI](https://pypi.org/project/kitty-game-composer/)) | not published yet (404 today) |
+| CLI — npm launcher | `npx @kitty-game-composer/cli --help` | not published yet (404 today) |
+| SDK — TypeScript | [`@kitty-game-composer/sdk`](https://www.npmjs.com/package/@kitty-game-composer/sdk) on npm | published |
+
+The [registry](https://github.com/EnzoVezzaro/game-composer-registry) is its own repo for templates, consoles, games and controllers; open an issue or pull request there to contribute, as described in [docs/REGISTRY.md](docs/REGISTRY.md). Full detail, including the from-source steps, is in [docs/INSTALL.md](docs/INSTALL.md).
+
+[Releases](https://github.com/EnzoVezzaro/game-composer/releases) · [Changelog](CHANGELOG.md) · [Issues](https://github.com/EnzoVezzaro/game-composer/issues)
+
 ## ⚡ Quickstart
 
 **You need:** a Linux host (or macOS as a dev host, with Kiri in its VM), Python 3.10+, and the [Kiri](docs/architecture.md) CLI running and on `PATH` as `kiri`. The desktop app also needs Node.js 18+.
 
 ### CLI
 
-The `kitty` command is packaged for two channels under one name. These packages are not on PyPI or npm yet; until they are, use the from-source steps below.
-
-```sh
-pipx install kitty-game-composer      # PyPI: the Python CLI itself
-npx @kitty-game-composer/cli --help   # npm: a thin launcher that finds and runs the Python CLI
-```
-
-The npm package does not install Python or the CLI for you. If it cannot find `kitty-game-composer`, it prints the `pipx` command and exits. Details in [cli-npm/README.md](cli-npm/README.md).
+Install the `kitty` command from [Get Kitty](#-get-kitty) above or from source below. The npm launcher only finds and runs the Python CLI; it does not install Python or the CLI for you. If it cannot find `kitty-game-composer`, it prints the `pipx` command and exits. Details in [cli-npm/README.md](cli-npm/README.md).
 
 ```sh
 kitty config                                   # validate gamecomposer.yml, print normalized JSON
@@ -112,7 +121,7 @@ kitty down                                     # remove containers, keep saves
 
 ### From source (CLI and desktop app)
 
-There is no desktop installer yet.
+The desktop builds are listed in [Get Kitty](#-get-kitty); until the v0.2.0 assets land, run from source:
 
 ```sh
 git clone https://github.com/EnzoVezzaro/game-composer.git
@@ -228,6 +237,7 @@ Windows and SteamOS hosts are out of scope for now. The longer plan, with its ga
 
 | Doc | What it covers |
 | --- | --- |
+| [Get Kitty / install](docs/INSTALL.md) | Desktop downloads, CLI, SDK, registry and project links |
 | [User guide](docs/user-guide.md) | Setup, manifests, lifecycle, troubleshooting |
 | [Architecture](docs/architecture.md) | Runtime boundaries and Kiri support |
 | [Manifest spec](docs/GAMECOMPOSER-SPEC.md) · [schema](specs/game-compose.schema.json) | The `gamecomposer.yml` contract |
@@ -242,7 +252,7 @@ Windows and SteamOS hosts are out of scope for now. The longer plan, with its ga
 
 Issues and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) for setup, the three test suites and commit style, and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Found a vulnerability? Report it privately as described in [SECURITY.md](SECURITY.md).
 
-The one hard rule: **homebrew and open-licensed content only.** Pull requests that add, link or describe how to get commercial ROMs, BIOS files or firmware will be closed.
+The one hard rule: **only contribute content you may redistribute.** Kitty does not bundle or link commercial ROMs, BIOS files or firmware; you can load any game file from your own computer, and the registry lists only games whose licence allows redistribution. Pull requests that add, link or describe how to get commercial ROMs, BIOS files or firmware will be closed.
 
 ## 💚 Support
 

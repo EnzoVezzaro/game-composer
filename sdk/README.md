@@ -4,13 +4,15 @@ Typed TypeScript contract for [Game Composer](https://github.com/EnzoVezzaro/gam
 
 ## Install
 
+This package is published on npm as [@kitty-game-composer/sdk](https://www.npmjs.com/package/@kitty-game-composer/sdk):
+
 ```sh
 npm install @kitty-game-composer/sdk
 ```
 
 Requires Node.js 18+ (ES modules).
 
-This package is the library contract only and has no command. The `kitty` command line tool is the Python package `kitty-game-composer`, with an optional npm launcher, `@kitty-game-composer/cli`. See the [CLI section of the main README](https://github.com/EnzoVezzaro/game-composer#cli).
+This package is the library contract only and has no command. The `kitty` command line tool is the Python package `kitty-game-composer`, with an optional npm launcher, `@kitty-game-composer/cli`. Both channels are listed in [Get Kitty](../docs/INSTALL.md).
 
 ## Usage
 
