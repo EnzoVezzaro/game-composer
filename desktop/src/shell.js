@@ -860,8 +860,8 @@
       node('div', { className: 'review-confirmation' }, [
         node('span', { className: 'icon icon-check', 'aria-hidden': 'true' }),
         node('div', {}, [
-          node('strong', { text: t('create.launchNote') }),
-          node('p', { text: t('create.reviewTitle') }),
+          node('strong', { text: t('status.valid') }),
+          node('p', { text: t('create.launchNote') }),
         ]),
       ]),
     ]);
