@@ -13,7 +13,7 @@ index 456ed77..cf32b8f 100644
      "electron": "^38.0.0"
 +  },
 +  "dependencies": {
-+    "@game-composer/sdk": "file:../sdk"
++    "@kitty-game-composer/sdk": "file:../sdk"
    }
  }
 diff --git a/desktop/src/contract-adapter.cjs b/desktop/src/contract-adapter.cjs
@@ -116,7 +116,7 @@ index 1bb0c79..ad4d00d 100644
 +let adapter;
 +
 +async function initializeAdapter() {
-+  const { createGameComposerClient, parseConfig } = await import('@game-composer/sdk');
++  const { createGameComposerClient, parseConfig } = await import('@kitty-game-composer/sdk');
 +  const client = createGameComposerClient({
 +    async invoke({ operation, projectDirectory, configPath, signal }) {
 +      const manifest = configPath || path.join(projectDirectory || process.cwd(), 'gamecomposer.yml');
@@ -141,7 +141,7 @@ index 1bb0c79..ad4d00d 100644
 +  ipcMain.handle('gamecomposer:open-project', async () => {
 +    const result = await dialog.showOpenDialog({ properties: ['openDirectory'] });
 +    if (result.canceled || !result.filePaths[0]) return null;
-+    const { createGameComposerClient, parseConfig } = await import('@game-composer/sdk');
++    const { createGameComposerClient, parseConfig } = await import('@kitty-game-composer/sdk');
 +    const projectDirectory = result.filePaths[0];
 +    const client = createGameComposerClient({
 +      async invoke({ operation, projectDirectory, configPath, signal }) {
