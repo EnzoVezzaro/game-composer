@@ -1,0 +1,262 @@
+{
+ "390": {
+  "scrollW": 390,
+  "clientW": 390,
+  "imgs": [],
+  "nImgs": 11,
+  "sections": [
+   {
+    "id": "top",
+    "h": 1016,
+    "gapBelowContent": 24
+   },
+   {
+    "id": "discover",
+    "h": 1217,
+    "gapBelowContent": 48
+   },
+   {
+    "id": "create",
+    "h": 1405,
+    "gapBelowContent": 48
+   },
+   {
+    "id": "worlds",
+    "h": 869,
+    "gapBelowContent": 48
+   },
+   {
+    "id": "player",
+    "h": 2044,
+    "gapBelowContent": 48
+   },
+   {
+    "id": "settings",
+    "h": 812,
+    "gapBelowContent": 48
+   },
+   {
+    "id": "limits",
+    "h": 1073,
+    "gapBelowContent": 48
+   },
+   {
+    "id": "start",
+    "h": 589,
+    "gapBelowContent": 48
+   },
+   {
+    "id": "questions",
+    "h": 1144,
+    "gapBelowContent": 48
+   },
+   {
+    "id": "contact",
+    "h": 829,
+    "gapBelowContent": 52
+   }
+  ],
+  "favicon": [
+   "http://127.0.0.1:8765/assets/brand/png/icon-32.png",
+   "http://127.0.0.1:8765/assets/brand/png/icon-16.png",
+   "http://127.0.0.1:8765/assets/brand/png/icon-256.png"
+  ],
+  "errors": [],
+  "failed": []
+ },
+ "768": {
+  "scrollW": 768,
+  "clientW": 768,
+  "imgs": [],
+  "nImgs": 11,
+  "sections": [
+   {
+    "id": "top",
+    "h": 1032,
+    "gapBelowContent": 64
+   },
+   {
+    "id": "discover",
+    "h": 1461,
+    "gapBelowContent": 72
+   },
+   {
+    "id": "create",
+    "h": 1720,
+    "gapBelowContent": 72
+   },
+   {
+    "id": "worlds",
+    "h": 989,
+    "gapBelowContent": 72
+   },
+   {
+    "id": "player",
+    "h": 2343,
+    "gapBelowContent": 72
+   },
+   {
+    "id": "settings",
+    "h": 931,
+    "gapBelowContent": 72
+   },
+   {
+    "id": "limits",
+    "h": 820,
+    "gapBelowContent": 72
+   },
+   {
+    "id": "start",
+    "h": 565,
+    "gapBelowContent": 72
+   },
+   {
+    "id": "questions",
+    "h": 1014,
+    "gapBelowContent": 72
+   },
+   {
+    "id": "contact",
+    "h": 957,
+    "gapBelowContent": 72
+   }
+  ],
+  "favicon": [
+   "http://127.0.0.1:8765/assets/brand/png/icon-32.png",
+   "http://127.0.0.1:8765/assets/brand/png/icon-16.png",
+   "http://127.0.0.1:8765/assets/brand/png/icon-256.png"
+  ],
+  "errors": [],
+  "failed": []
+ },
+ "1024": {
+  "scrollW": 1024,
+  "clientW": 1024,
+  "imgs": [],
+  "nImgs": 11,
+  "sections": [
+   {
+    "id": "top",
+    "h": 1197,
+    "gapBelowContent": 64
+   },
+   {
+    "id": "discover",
+    "h": 951,
+    "gapBelowContent": 72
+   },
+   {
+    "id": "create",
+    "h": 935,
+    "gapBelowContent": 72
+   },
+   {
+    "id": "worlds",
+    "h": 785,
+    "gapBelowContent": 72
+   },
+   {
+    "id": "player",
+    "h": 1452,
+    "gapBelowContent": 72
+   },
+   {
+    "id": "settings",
+    "h": 653,
+    "gapBelowContent": 72
+   },
+   {
+    "id": "limits",
+    "h": 831,
+    "gapBelowContent": 72
+   },
+   {
+    "id": "start",
+    "h": 533,
+    "gapBelowContent": 72
+   },
+   {
+    "id": "questions",
+    "h": 962,
+    "gapBelowContent": 72
+   },
+   {
+    "id": "contact",
+    "h": 863,
+    "gapBelowContent": 72
+   }
+  ],
+  "favicon": [
+   "http://127.0.0.1:8765/assets/brand/png/icon-32.png",
+   "http://127.0.0.1:8765/assets/brand/png/icon-16.png",
+   "http://127.0.0.1:8765/assets/brand/png/icon-256.png"
+  ],
+  "errors": [],
+  "failed": []
+ },
+ "1440": {
+  "scrollW": 1440,
+  "clientW": 1440,
+  "imgs": [],
+  "nImgs": 11,
+  "sections": [
+   {
+    "id": "top",
+    "h": 1517,
+    "gapBelowContent": 64
+   },
+   {
+    "id": "discover",
+    "h": 1222,
+    "gapBelowContent": 72
+   },
+   {
+    "id": "create",
+    "h": 1006,
+    "gapBelowContent": 72
+   },
+   {
+    "id": "worlds",
+    "h": 659,
+    "gapBelowContent": 72
+   },
+   {
+    "id": "player",
+    "h": 1395,
+    "gapBelowContent": 72
+   },
+   {
+    "id": "settings",
+    "h": 659,
+    "gapBelowContent": 72
+   },
+   {
+    "id": "limits",
+    "h": 844,
+    "gapBelowContent": 72
+   },
+   {
+    "id": "start",
+    "h": 469,
+    "gapBelowContent": 72
+   },
+   {
+    "id": "questions",
+    "h": 845,
+    "gapBelowContent": 72
+   },
+   {
+    "id": "contact",
+    "h": 931,
+    "gapBelowContent": 72
+   }
+  ],
+  "favicon": [
+   "http://127.0.0.1:8765/assets/brand/png/icon-32.png",
+   "http://127.0.0.1:8765/assets/brand/png/icon-16.png",
+   "http://127.0.0.1:8765/assets/brand/png/icon-256.png"
+  ],
+  "errors": [],
+  "failed": []
+ }
+}

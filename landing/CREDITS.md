@@ -2,40 +2,55 @@
 
 Every picture in `landing/assets/screenshots/` is a capture of the real Kitty app.
 The WebP files are resized/cropped converts of the committed source PNGs listed below;
-nothing in them is drawn or generated. The two `source/live-player-overlay-*.png` files
-are direct captures of the live player window and have no duplicate elsewhere in the repo.
-The SHA-256 values below are of the files committed in this landing build.
+nothing in them is drawn, retouched or generated. The SHA-256 values are of the files
+committed in this landing build.
 
 | Landing file | Pixels | SHA-256 | Source capture |
 | --- | --- | --- | --- |
-| `landing/assets/screenshots/studio-home-800.webp` | 800x366 | `5f00b11d468178b6fd2b204edeedfc24f187784902419186070e61e1d4944e62` | `desktop/docs/screenshots/opus-pages/after/light-1280/01-studio-home.png` |
-| `landing/assets/screenshots/studio-home-1600.webp` | 1600x731 | `694f5cf7731f2f66d04a38e8ce819f3fcd9f3aa5a706eaeb03b5f6aa05808f24` | `desktop/docs/screenshots/opus-pages/after/light-1280/01-studio-home.png` |
-| `landing/assets/screenshots/discover-800.webp` | 800x486 | `5abe7a6dd23a9b0212133b42b1977f1664f731ce42a47db93984ad63eccbaed9` | `desktop/docs/screenshots/opus-pages/after/light-1280/03-discover.png` |
-| `landing/assets/screenshots/discover-1600.webp` | 1600x971 | `57e7597842d6cf7458ac1ff14837c174d8bda9a6cdd4aec0ba13589c2c808c3b` | `desktop/docs/screenshots/opus-pages/after/light-1280/03-discover.png` |
-| `landing/assets/screenshots/library-consoles-800.webp` | 800x486 | `8671651218af3f2978f46b2d9deb002b65cfed84c17ff4ffe4d3ad7ce6b32b3b` | `desktop/docs/screenshots/opus-pages/after/light-1280/05-library-consoles.png` |
-| `landing/assets/screenshots/library-consoles-1600.webp` | 1600x971 | `28a14de1a7d2184445bd30a09e70a9434c22f26bd8ba6c6ea7269d6370c600e0` | `desktop/docs/screenshots/opus-pages/after/light-1280/05-library-consoles.png` |
-| `landing/assets/screenshots/create-url-n64-800.webp` | 800x486 | `72ebc1f9d1d01532e30e2743bac92d9c55847171a5ea49854c1376f6172559c5` | `desktop/docs/screenshots/opus-pages/after/light-1280/08b-create-url-n64.png` |
-| `landing/assets/screenshots/create-url-n64-1600.webp` | 1600x971 | `09ebc9e0ea5ba656560565d9b19e44f2f612c0086966e56b2c69d6473e00f841` | `desktop/docs/screenshots/opus-pages/after/light-1280/08b-create-url-n64.png` |
-| `landing/assets/screenshots/create-review-800.webp` | 800x486 | `0575f804123dd182f011414f1daec64bb38c2d0858762e278cbb5211b0b0826c` | `desktop/docs/screenshots/opus-pages/after/light-1280/10-create-review.png` |
-| `landing/assets/screenshots/create-review-1600.webp` | 1600x971 | `5427d4cfce7290560fbdb450e18128b0ad66bf67f8c7afab07478d6f4e05b578` | `desktop/docs/screenshots/opus-pages/after/light-1280/10-create-review.png` |
-| `landing/assets/screenshots/worlds-800.webp` | 800x486 | `910d1b743234b46c27e46a4a01a70b28fc26b95b033f661028f51ab94c93080e` | `desktop/docs/screenshots/opus-pages/after/light-1280/02b-worlds-phone-menu.png` |
-| `landing/assets/screenshots/worlds-1600.webp` | 1600x971 | `1320e10d02924479a24c7e1ce456a57d03da7e4be8ed97795a9f4e0bbdd390c2` | `desktop/docs/screenshots/opus-pages/after/light-1280/02b-worlds-phone-menu.png` |
-| `landing/assets/screenshots/settings-runtime-800.webp` | 800x486 | `e522e670bc66262d38752542dc3787bacdd556273a5142d3e1f67fcf31b1c5e3` | `desktop/docs/screenshots/opus-pages/after/light-1280/12-settings-03-runtime.png` |
-| `landing/assets/screenshots/settings-runtime-1600.webp` | 1600x971 | `a3307385d608d4aad9f61080b7c8e2d1fcfcfb2e42a0689d69d9bcda23e28358` | `desktop/docs/screenshots/opus-pages/after/light-1280/12-settings-03-runtime.png` |
-| `landing/assets/screenshots/player-overlay-visible-800.webp` | 800x609 | `fa8e2651a58df06d4f8112abf45717e507070b62fb0d55b69433c433228bd96b` | `landing/assets/screenshots/source/live-player-overlay-visible.png` |
-| `landing/assets/screenshots/player-overlay-visible-1600.webp` | 1600x1217 | `e8f718d3a2c2eff9a402e0b68fbe85037b2790edf2f94bd879671543eec71094` | `landing/assets/screenshots/source/live-player-overlay-visible.png` |
-| `landing/assets/screenshots/player-overlay-hidden-800.webp` | 800x609 | `c63223e994bf1f8fdeb4ebd67d1dfb7e744e8027aa4838be30877088fcb79683` | `landing/assets/screenshots/source/live-player-overlay-hidden.png` |
-| `landing/assets/screenshots/player-overlay-hidden-1600.webp` | 1600x1217 | `04d05908c9cd42567d2608635002978fd16682292a41c11fff01366b7c7c097e` | `landing/assets/screenshots/source/live-player-overlay-hidden.png` |
-| `landing/assets/screenshots/source/live-player-overlay-hidden.png` | 2048x1558 | `edfaa4f1b7485583e9e21365a57249e91738313ae0dcb3f371541d13d6c8ad2c` | direct live-app capture |
-| `landing/assets/screenshots/source/live-player-overlay-visible.png` | 2048x1558 | `7f76900275e2174bafcff093fba5db624497fab3c7c2b1295c967dc16d9a7b12` | direct live-app capture |
+| `landing/assets/screenshots/studio-home-800.webp` | 800x366 | `d8f35f256916c6cb435f352039f86d7fcb1a0bd9d9860c87ec4ad12b67d826a4` | `desktop/docs/screenshots/landing/app/light-1280/01-studio-home.png` |
+| `landing/assets/screenshots/studio-home-1600.webp` | 1600x731 | `69238f303744a060452c01b3a6ac77f8b3d13477d2dab8d21cc799a7d7ce55f7` | `desktop/docs/screenshots/landing/app/light-1280/01-studio-home.png` |
+| `landing/assets/screenshots/discover-800.webp` | 800x486 | `b53d0a5c3705c26b63204b68affa15129f1f106d22ce157c399df0eca979f194` | `desktop/docs/screenshots/landing/app/light-1280/03-discover.png` |
+| `landing/assets/screenshots/discover-1600.webp` | 1600x971 | `b44caed80f514138e7415e39e646d9d1142c1fa0a4b5a06cf9275361003480a1` | `desktop/docs/screenshots/landing/app/light-1280/03-discover.png` |
+| `landing/assets/screenshots/library-consoles-800.webp` | 800x486 | `7f0c7b51879ced3c119991955290e18e549215c118bdc9c60b8a7bb5170fa5ca` | `desktop/docs/screenshots/landing/app/light-1280/05-library-consoles.png` |
+| `landing/assets/screenshots/library-consoles-1600.webp` | 1600x971 | `e96ec90557d928f42e26ff3d329bd62de66064e17890a2454c25df343ad26b76` | `desktop/docs/screenshots/landing/app/light-1280/05-library-consoles.png` |
+| `landing/assets/screenshots/create-select-800.webp` | 800x486 | `e55c59f5be0c5e86302cc1acfebf9d238282d52bab26988aaba1e5c92f32855d` | `desktop/docs/screenshots/landing/app/light-1280/08-create-select.png` |
+| `landing/assets/screenshots/create-select-1600.webp` | 1600x971 | `75deadfe7589c45b418decfe017a54c8a32a777b9f08cb0988e6cb4e6e3333ff` | `desktop/docs/screenshots/landing/app/light-1280/08-create-select.png` |
+| `landing/assets/screenshots/create-review-800.webp` | 800x486 | `b7947fc7ef774ab048a756570005ad46d64d5aeec25a4d36354448da151ae17f` | `desktop/docs/screenshots/landing/app/light-1280/10-create-review.png` |
+| `landing/assets/screenshots/create-review-1600.webp` | 1600x971 | `4a42393e6666b781e3fc01b63c491ab8a0fd18afedfd3826fc2827fbec83e7f6` | `desktop/docs/screenshots/landing/app/light-1280/10-create-review.png` |
+| `landing/assets/screenshots/worlds-800.webp` | 800x486 | `31b66a0aafaf2009b9a566df77301040a3babbaaf91b9bd7e62031cd297d4402` | `desktop/docs/screenshots/landing/app/light-1280/02c-worlds-test-selected.png` |
+| `landing/assets/screenshots/worlds-1600.webp` | 1600x971 | `bb094be52850bf8e3fc6bba07efa1b44f5458820ba6c810b3974c4ff10774ea1` | `desktop/docs/screenshots/landing/app/light-1280/02c-worlds-test-selected.png` |
+| `landing/assets/screenshots/settings-runtime-800.webp` | 800x486 | `1ae08da0902da3cb642644fb6dc1be5564e0307adf556f5c02f99b4d67e5352c` | `desktop/docs/screenshots/landing/app/light-1280/12-settings-03-runtime.png` |
+| `landing/assets/screenshots/settings-runtime-1600.webp` | 1600x971 | `cb0ffc4355335d8b60a6ec2d77fbe554c9ebb447cf638cf310940399382f9346` | `desktop/docs/screenshots/landing/app/light-1280/12-settings-03-runtime.png` |
+| `landing/assets/screenshots/player-overlay-shown-800.webp` | 800x750 | `17d81244a259cd126fb1108456b05418ad8f80a0474dbc053b0fffd9535318fb` | `desktop/docs/screenshots/player-overlay/nes-stream-a-overlay-shown.png` |
+| `landing/assets/screenshots/player-overlay-shown-1600.webp` | 1600x1500 | `38a17c204634bf25638b1d9e36dc8a2f79bb4edf241d591c1f7b49d171d59ef9` | `desktop/docs/screenshots/player-overlay/nes-stream-a-overlay-shown.png` |
+| `landing/assets/screenshots/player-overlay-hidden-800.webp` | 800x720 | `6bb1db5e5317140199356079dab2fc18ac0bc127cbac6624cff30c425baf5fca` | `desktop/docs/screenshots/player-overlay/gb-ejs-b-overlay-hidden-running.png` |
+| `landing/assets/screenshots/player-overlay-hidden-1600.webp` | 1600x1440 | `aaf87c30ec9d166c12bcba47f200fdf4a28b12d5c411789c14f0bde895987068` | `desktop/docs/screenshots/player-overlay/gb-ejs-b-overlay-hidden-running.png` |
+
+## How the app captures were made (2026-11-29)
+
+- The seven app screens were recaptured from this worktree after items 195 (contrast fix)
+  and 197 (accent picker, grouped Settings nav with subtitles), with the repo's own harness:
+  `desktop/docs/screenshots/landing/capture-driver.cjs` running
+  `app-capture-steps.cjs` (a copy of `opus-pages/capture-steps.cjs`) and `worlds-steps.cjs`.
+  The app ran through `scripts/qa-launch.cjs`, which blocks `up`, `stop` and `down`, with a
+  throwaway Electron profile (`GC_QA_USER_DATA`) and throwaway copies of the data and cache
+  folders (`GAMECOMPOSER_DATA_DIR`, `GAMECOMPOSER_CACHE_DIR`). The owner's settings, running app
+  and sandboxes were only read (Kiri status), never changed. `gc174-acceptance` was not touched.
+- Worlds is captured with the `test` sandbox selected. `gc174-acceptance` still runs a player
+  image built before item 194, so its live preview shows the old player page.
+- The player pair comes from item 194's real-session evidence in
+  `desktop/docs/screenshots/player-overlay/` (see its README): the streamed NES player
+  (VOID LANCER) with the overlay showing, and the EmulatorJS Game Boy player (Flooder) with
+  the overlay hidden.
 
 ## Social card
 
-- `landing/share.jpg` (1200x630, SHA-256 `c9ec2cc375931556ca3248a9a6836e3add1c6312ae62c7e3aeeef942c8e78d25`) is the Studio home WebP above, scaled to fit a 1200x630 canvas in the page ink colour. It is a conversion of a real capture, not a generated image.
+- `landing/share.jpg` (1200x630, SHA-256 `10acf945fc8a2abbbeb4c7a9ba912d6c5416bc436e26f220128923ba4064fda9`) is the Studio home WebP above,
+  scaled to fit a 1200x630 canvas in the page ink colour. It is a conversion of a real capture, not a generated image.
 
-## Notes on the captures
+## Notes on the crops
 
-- `studio-home` is a top crop of the source PNG, rescaled to 1600x731.
-- The other app screens are centre/aspect crops of their source PNGs, rescaled to 1600x971.
-- The player pair is cropped to 1600x1217 from the live 2048x1558 captures.
+- `studio-home` is a top crop (2560x1169) of the 2560x1558 source, rescaled to 1600x731.
+- The other app screens are scaled to 1600 wide and top-cropped to 1600x971.
+- The player frames are scaled to 1600 wide with no crop (1600x1500 and 1600x1440).
 - The 800w variants are half-width versions of the same captures, used by `srcset` in `index.html`.

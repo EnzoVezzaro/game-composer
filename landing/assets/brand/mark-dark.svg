@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Kitty"><title>Kitty</title>
-  <path d="M12 35 15 8l13 10h8L49 8l3 27c-2 7-8 11-20 11S14 42 12 35Z" fill="#F28C45"/>
-  <path d="m19 15 2 11 7-8Zm26 0-2 11-7-8Z" fill="#FFE1C4"/>
-  <path d="M15 35q5-6 11 0 6-6 12 0 6-6 11 0-1 9-17 9T15 35Z" fill="#FFF4E8"/>
-  <circle cx="25" cy="29" r="2" fill="#16201A"/><circle cx="39" cy="29" r="2" fill="#16201A"/>
-  <path d="M30 34h4l-2 2Z" fill="#16201A"/>
-  <rect x="8" y="42" width="48" height="16" rx="4" fill="#B0F078"/>
-  <path d="M18 48h3v3h3v3h-3v3h-3v-3h-3v-3h3Z" fill="#1F3B2B"/><circle cx="41" cy="51" r="2" fill="#1F3B2B"/><circle cx="47" cy="54" r="2" fill="#1F3B2B"/>
-</svg>

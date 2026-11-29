@@ -13,7 +13,9 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Kitty's Studio home screen with the pixel-art cat logo and quick-start cards">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/brand/mark-small.svg" type="image/svg+xml">
+<link rel="icon" href="assets/brand/png/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/brand/png/icon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="assets/brand/png/icon-256.png">
 <meta name="theme-color" content="#f5f7f0">
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
@@ -53,20 +55,19 @@
 /* the owner's pixel-art mark, on its own dark tile */
 .brand-mark { display: block; border-radius: var(--r-md); background: #100b18; }
 
-/* Screenshots make sections taller than one screen. The kit's system.css fixes
-   main > section to 100vh only at >=1280px, so real captures spill into the next
-   section there. Let sections grow to their content at every width, as the kit
-   already does below 1280px. */
-@media (min-width: 1280px) {
-  main > :is(section, .section), footer.closing {
-    height: auto;
-    min-height: calc(var(--h, 1) * 100vh);
-    min-height: calc(var(--h, 1) * 100svh);
-  }
-  main > :is(section, .section) > :is(.wrap, .container), footer.closing > .wrap {
-    height: auto;
-  }
+/* The kit sizes every section to one or two screens (system.css). This page is
+   screenshot-led, so sections size to their content at every width instead and
+   keep the kit's --padt / --padb rhythm. A screen-tall minimum left 300-400px of
+   empty ground under short sections. */
+main > :is(section, .section), footer.closing {
+  --h: 0; --hm: 0;   /* the kit's tablet and phone minimums are calc(var(--h) * 100vh) */
+  height: auto;
+  min-height: 0;
 }
+main > :is(section, .section) > :is(.wrap, .container), footer.closing > .wrap {
+  height: auto;
+}
+.nav__logo img.nav__mark { height: 30px; width: auto; }
 
 /* real app screenshots: one framed picture, no drawn mock around it */
 .shot { margin: 0; min-width: 0; }
@@ -74,7 +75,7 @@
 .shot__frame img { display: block; width: 100%; height: auto; }
 .shot--dark .shot__frame { background: #0f1218; }
 .shot figcaption { margin-top: var(--s-3); font-size: var(--t-small); color: var(--muted); max-width: 70ch; }
-.shot-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--card-gap); margin-top: var(--s-7); }
+.shot-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--card-gap); margin-top: var(--s-7); align-items: start; }
 @media (max-width: 1023px) { .shot-pair { grid-template-columns: minmax(0, 1fr); } }
 
 .hero { padding-top: clamp(40px, 7vw, 96px); }
@@ -115,7 +116,13 @@
 
 /* the moment's cover begins where the ground changes, not at the section's box edge */
 #limits { border-top: clamp(8px, 1.2vw, 18px) solid var(--p-bg); }
-@media (min-width: 640px) { #questions .faq > .faq__item { padding-block: var(--s-6); } }
+/* FAQ: heading on top, questions in two columns on wide screens (no empty left column) */
+@media (min-width: 1024px) {
+  #questions .faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(32px, 5vw, 80px); }
+  #questions .faq > .faq__item, #questions .faq > .faq__item:first-child { padding-block: var(--s-5); }
+}
+.keys { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s-2); font-size: var(--t-small); }
+.keys kbd { display: inline-block; min-width: 1.9em; padding: 1px 6px; margin-right: 4px; border: 1px solid color-mix(in oklab, var(--p-ink) 30%, transparent); border-bottom-width: 2px; border-radius: 6px; background: var(--p-surface); font: 500 12px/1.5 var(--font-mono); text-align: center; color: var(--p-ink); }
 </style>
 </head>
 <body>
@@ -125,7 +132,7 @@
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#main">Skip to content</a>
-    <a class="nav__logo" href="#top"><img src="assets/brand/lockup-dark.svg" alt="Kitty home" width="130" height="34"></a>
+    <a class="nav__logo" href="#top" aria-label="Kitty home"><img class="nav__mark" src="assets/brand/logo/kitty-head.png" alt="" width="40" height="30">Kitty</a>
     <nav class="nav__links" aria-label="Main">
       <div class="nav__item"><a class="nav__link" href="#discover">Discover</a></div>
       <div class="nav__item"><a class="nav__link" href="#create">Create</a></div>
@@ -153,7 +160,7 @@
           <a class="btn btn--primary" href="https://github.com/EnzoVezzaro/game-composer">Get Kitty on GitHub<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
           <a class="btn btn--secondary" href="#discover">See the app</a>
         </div>
-        <p class="hero__proof">MIT licensed. Ten example templates in the repo. Homebrew games only: no commercial ROMs, BIOS or firmware.</p>
+        <p class="hero__proof">MIT licensed. One player window for every console, with keyboard, gamepad and on-screen controls. Ships homebrew only: no commercial ROMs, BIOS or firmware.</p>
       </div>
       <figure class="shot">
         <span class="shot__frame">
@@ -182,7 +189,7 @@
                  srcset="assets/screenshots/discover-800.webp 800w, assets/screenshots/discover-1600.webp 1600w"
                  sizes="(min-width: 1024px) 58vw, calc(100vw - 32px)"
                  width="1600" height="971" loading="lazy" decoding="async"
-                 alt="Kitty's Discover screen. Filter chips read 18 Templates, 3 Consoles, 3 Games and 4 Controllers above a search field. Template cards for NES URL homebrew, NES local homebrew and NES keyboard first each show MIT licence, a Verified checksum tag and a Preview button.">
+                 alt="Kitty's Discover screen. Filter chips read 10 Templates, 16 Consoles, 43 Games and 15 Controllers above a search field. Template cards for NES URL homebrew, NES local homebrew and NES keyboard first each show MIT licence, a Verified checksum tag and a Preview button.">
           </span>
           <figcaption>Discover: search and filter the catalog, then preview a template.</figcaption>
         </figure>
@@ -198,7 +205,7 @@
                  srcset="assets/screenshots/library-consoles-800.webp 800w, assets/screenshots/library-consoles-1600.webp 1600w"
                  sizes="(min-width: 1024px) 58vw, calc(100vw - 32px)"
                  width="1600" height="971" loading="lazy" decoding="async"
-                 alt="Kitty's Local library screen on the Consoles tab. Cards with pixel drawings of console hardware list NES custom port, NES low power, N64 fast, SNES low power, N64 two cores, NES high memory and SNES bridged, each with its emulator, CPU and memory settings and Edit and Remove buttons.">
+                 alt="Kitty's Local library screen on the Consoles tab. Cards with pixel drawings of console hardware list NES custom port, NES low power, N64 fast, SNES low power, N64 two cores, NES high memory, SNES bridged and EmulatorJS (SNES), each with its emulator, CPU and memory settings and Edit and Remove buttons.">
           </span>
           <figcaption>Library: consoles with their emulator, CPU and memory settings.</figcaption>
         </figure>
@@ -217,13 +224,13 @@
       <div class="shot-pair">
         <figure class="shot">
           <span class="shot__frame">
-            <img src="assets/screenshots/create-url-n64-1600.webp"
-                 srcset="assets/screenshots/create-url-n64-800.webp 800w, assets/screenshots/create-url-n64-1600.webp 1600w"
+            <img src="assets/screenshots/create-select-1600.webp"
+                 srcset="assets/screenshots/create-select-800.webp 800w, assets/screenshots/create-select-1600.webp 1600w"
                  sizes="(min-width: 1024px) 45vw, calc(100vw - 32px)"
                  width="1600" height="971" loading="lazy" decoding="async"
-                 alt="Step 1 of Kitty's Create a sandbox wizard. Four source tiles: Registry template, Library set, Local ROM and URL sources, with URL sources selected. Below, a Fill N64 / gopher64 example button and Emulator URL and Game URL fields filled with GitHub download links.">
+                 alt="Step 1 of Kitty's Create a sandbox wizard. Four source tiles: Registry template, Library set, Local ROM and URL sources, with Registry template selected. Below, Sandbox name and Description fields, and beside them a read-only preview note: Create writes the project and asks Kiri to start it. Back and Cancel create nothing.">
           </span>
-          <figcaption>Select: URL sources with the N64 example filled in.</figcaption>
+          <figcaption>Select: pick a template, a library set, a local ROM or URL sources.</figcaption>
         </figure>
         <figure class="shot">
           <span class="shot__frame">
@@ -246,7 +253,7 @@
           <h2 id="worlds-h">Every running game in one place</h2>
           <p class="t-lead">Worlds reads live state from Kiri: what's running, starting, stopped or failing, each sandbox's local address and health, and the CPU and memory it declared.</p>
           <ul class="facts">
-            <li>Open the player, read logs, restart or stop from each row.</li>
+            <li>Open the player, read logs, restart, copy the address, invite a phone controller or stop from each row.</li>
             <li>Start a second copy of the same game with New instance. Each copy gets its own containers, save folders and port.</li>
             <li>Closing Kitty doesn't stop your sandboxes. They're back in the list the next time you open it.</li>
           </ul>
@@ -257,9 +264,9 @@
                  srcset="assets/screenshots/worlds-800.webp 800w, assets/screenshots/worlds-1600.webp 1600w"
                  sizes="(min-width: 1024px) 58vw, calc(100vw - 32px)"
                  width="1600" height="971" loading="lazy" decoding="async"
-                 alt="Kitty's Worlds screen. A voxel stage shows five running sandboxes. An NES row running 8-Bit Table Tennis at 127.0.0.1 with 1 CPU and 256MiB has Open player and Logs buttons and an open menu with Restart, Copy address, Phone controller, Stop and Remove containers. A side panel lists operational detail: Kiri state, declared CPUs and memory, container port, player URL and health probe.">
+                 alt="Kitty's Worlds screen. A live voxel stage and counters show two sandboxes, both running. The gc174-acceptance project has an NES service running 8-Bit Table Tennis at 127.0.0.1 with 1 CPU and 256MiB, health responding, and Open player and Logs buttons. A second project, test, sits below it. The side panel shows the selected service, snes #1, with a live preview of Pocket Bugs, an Open player button, Logs and its local address.">
           </span>
-          <figcaption>Worlds: five sandboxes running, with the row menu open on Phone controller.</figcaption>
+          <figcaption>Worlds: two sandboxes running, with the selected one's live preview in the side panel.</figcaption>
         </figure>
       </div>
     </div>
@@ -269,35 +276,49 @@
     <div class="wrap">
       <div class="split">
         <div class="split__text">
-          <h2 id="player-h">A proper window for the game</h2>
-          <p class="t-lead">Open player launches a native Kitty player window. The emulator runs inside the sandbox and streams the picture and sound to the window, and your key presses go back the same way.</p>
-          <p class="t-body">Play, Save and Load sit on an overlay. Press H to hide it and the game keeps running underneath.</p>
+          <h2 id="player-h">One player window for every console</h2>
+          <p class="t-lead">Open player launches a native Kitty window sized to a whole multiple of the console's picture, so NES, SNES and Game Boy games stay sharp. Every template uses the same player controls.</p>
+          <p class="t-body">The controls sit on an overlay over the game. They hide on their own after a few seconds of play, and hiding them never stops the game.</p>
+          <ul class="facts">
+            <li>Pause and resume, fullscreen, and an on-screen key list.</li>
+            <li>Reset, save and load in numbered slots, a screenshot, mute and volume, and 1×, 2× or 4× speed, where the emulator supports them. The N64 player has pause and fullscreen only for now.</li>
+            <li>An on-screen D-pad with A, B, X, Y, Select and Start for mouse or touch, and a line that shows whether a gamepad is connected.</li>
+          </ul>
         </div>
-        <div>
+        <div class="split__text">
+          <h3 class="t-lead" style="font-weight:600">Keyboard</h3>
+          <ul class="keys" aria-label="Player keyboard shortcuts">
+            <li><kbd>H</kbd> or <kbd>F1</kbd> show or hide the controls</li>
+            <li><kbd>P</kbd> pause or resume</li>
+            <li><kbd>Enter</kbd> Start <span class="muted">(also starts the game)</span></li>
+            <li><kbd>←</kbd> <kbd>↑</kbd> <kbd>→</kbd> <kbd>↓</kbd> D-pad</li>
+            <li><kbd>X</kbd> A &nbsp; <kbd>Z</kbd> B &nbsp; <kbd>Left Shift</kbd> Select</li>
+            <li>SNES adds <kbd>Y</kbd> X &nbsp; <kbd>A</kbd> Y &nbsp; <kbd>W</kbd> L &nbsp; <kbd>Q</kbd> R</li>
+          </ul>
           <h3 class="t-lead" style="font-weight:600">Use your phone as the controller</h3>
-          <p class="t-body" style="margin-top:var(--s-3)">Pick Phone controller and Kitty shows a QR code. Scan it with a phone on the same local network and you get a D-pad with A, B, Start and Select. No account, tunnel or cloud relay, and one guest at a time.</p>
+          <p class="t-body">Pick Phone controller and Kitty shows a QR code. Scan it with a phone on the same local network and you get a D-pad with A, B, Start and Select. No account, tunnel or cloud relay, and one guest at a time. It works with the streamed NES player today.</p>
         </div>
       </div>
       <div class="shot-pair">
         <figure class="shot shot--dark">
           <span class="shot__frame">
-            <img src="assets/screenshots/player-overlay-visible-1600.webp"
-                 srcset="assets/screenshots/player-overlay-visible-800.webp 800w, assets/screenshots/player-overlay-visible-1600.webp 1600w"
+            <img src="assets/screenshots/player-overlay-shown-1600.webp"
+                 srcset="assets/screenshots/player-overlay-shown-800.webp 800w, assets/screenshots/player-overlay-shown-1600.webp 1600w"
                  sizes="(min-width: 1024px) 45vw, calc(100vw - 32px)"
-                 width="1600" height="1217" loading="lazy" decoding="async"
-                 alt="The Kitty player window running VOID LANCER, an NES space shooter with orange enemy ships on a black starfield. A Hide controls (H) button sits top right, and the bottom overlay shows Play, Save and Load save buttons with the key map: Enter Start, arrows Move, X A, Z B, Shift Select and H hide controls.">
+                 width="1600" height="1500" loading="lazy" decoding="async"
+                 alt="The Kitty player window running VOID LANCER, an NES homebrew shooter, on its title screen. A Hide controls (H) button sits top right. The overlay along the bottom has Pause, Phone controller, Reset, a save slot picker set to 1, Save, Load save, Mute and a volume slider, then Fullscreen, Screenshot, 1× speed and Controls. Below them an on-screen D-pad, Select and Start, and X, Y, A and B buttons, with Gamepad: none and the status Playing, emulator running.">
           </span>
-          <figcaption>Controls showing.</figcaption>
+          <figcaption>Controls showing on the streamed NES player, with the Phone controller button.</figcaption>
         </figure>
-        <figure class="shot shot--dark">
+        <figure class="shot">
           <span class="shot__frame">
             <img src="assets/screenshots/player-overlay-hidden-1600.webp"
                  srcset="assets/screenshots/player-overlay-hidden-800.webp 800w, assets/screenshots/player-overlay-hidden-1600.webp 1600w"
                  sizes="(min-width: 1024px) 45vw, calc(100vw - 32px)"
-                 width="1600" height="1217" loading="lazy" decoding="async"
-                 alt="The same VOID LANCER game a moment later with the overlay hidden. The player's ship is at the bottom of the screen, and a note under the Show controls (H) button explains how to bring the controls back.">
+                 width="1600" height="1440" loading="lazy" decoding="async"
+                 alt="The Kitty player window running Flooder, a Game Boy homebrew puzzle game, on its title screen with a grid of coloured squares and Press Start. The overlay is hidden. Only a Show controls (H) button and a note remain: Controls hidden, press H or click Show controls to bring them back.">
           </span>
-          <figcaption>Controls hidden with H. VOID LANCER is an MIT-licensed NES homebrew that ships with Kitty.</figcaption>
+          <figcaption>Controls hidden on a Game Boy game. VOID LANCER and Flooder are open-licensed homebrew.</figcaption>
         </figure>
       </div>
     </div>
@@ -309,7 +330,7 @@
         <div class="split__text">
           <h2 id="settings-h">Finds Kiri and Python for you</h2>
           <p class="t-lead">Settings detects the Kiri executable, its version and socket, and the Python interpreter. Override any of them if your setup differs.</p>
-          <p class="t-body">Other sections cover appearance, language (English and Spanish), the registry, your library, sandbox defaults, controllers, the macOS menu bar item and updates.</p>
+          <p class="t-body">The other sections are grouped under Personalize, Runtime, Data and App: appearance with a choice of four accent colours, language (English and Spanish), sandbox defaults, controllers and input, the registry, your library, the macOS menu bar item, and updates and about.</p>
         </div>
         <figure class="shot">
           <span class="shot__frame">
@@ -317,7 +338,7 @@
                  srcset="assets/screenshots/settings-runtime-800.webp 800w, assets/screenshots/settings-runtime-1600.webp 1600w"
                  sizes="(min-width: 1024px) 58vw, calc(100vw - 32px)"
                  width="1600" height="971" loading="lazy" decoding="async"
-                 alt="Kitty's Settings screen on the Runtime section. The Kiri executable path, detected Kiri version 0.2.2 and Kiri socket are each tagged Auto-detected, with Re-detect buttons, followed by the detected Python executable and version 3.12.9.">
+                 alt="Kitty's Settings screen on the Runtime section. A grouped navigation lists Personalize (Appearance, Language), Runtime (Runtime, Sandboxes, Controllers and input), Data (Registry, Library) and App (Menu bar), each with a short subtitle. The Runtime panel shows the Kiri executable path with a Re-detect button, the detected Kiri version 0.2.2 and the Kiri socket, each tagged Auto-detected.">
           </span>
           <figcaption>Settings, Runtime section: every value tagged with where it came from.</figcaption>
         </figure>
@@ -333,7 +354,7 @@
         <li><span class="rows__name">Linux guests</span><p>Sandboxes run Linux containers. Linux is the target host, and macOS works as a development host with Kiri in its VM. Windows and SteamOS hosts are out of scope.</p><span class="rows__value">Host</span></li>
         <li><span class="rows__name">Local play</span><p>Player links bind to 127.0.0.1. Kitty does not stream games over the internet, and the phone controller works only on your local network.</p><span class="rows__value">Network</span></li>
         <li><span class="rows__name">Your own games</span><p>Kitty ships homebrew under open licences. It does not include commercial ROMs, BIOS files or console firmware, so bring files you have the right to use.</p><span class="rows__value">Content</span></li>
-        <li><span class="rows__name">Gamepads</span><p>Keyboard controls work in the NES player. Gamepad behaviour depends on the emulator, browser engine and device, so test yours.</p><span class="rows__value">Input</span></li>
+        <li><span class="rows__name">Gamepads</span><p>Keyboard and the on-screen pad work in every player, and the overlay shows whether a gamepad is connected. How a gamepad maps still depends on the emulator, browser engine and device, so test yours. The phone controller works with the streamed NES player only.</p><span class="rows__value">Input</span></li>
       </ul>
     </div>
   </section>
@@ -357,19 +378,14 @@
 
   <section class="section" id="questions" aria-labelledby="questions-h">
     <div class="wrap">
-      <div class="grid">
-        <div class="section-head span-5">
-          <h2 id="questions-h">Questions</h2>
-          <img src="assets/brand/app-icon.svg" alt="" width="96" height="96">
-        </div>
-        <div class="faq span-6 start-7">
+      <div class="section-head"><h2 id="questions-h">Questions</h2></div>
+        <div class="faq">
           <div class="faq__item"><h3>Do I need Docker?</h3><p>No. Kitty calls the Kiri CLI directly. You don't install a Docker daemon, write a Compose file or manage images; Kiri builds and runs the containers.</p></div>
           <div class="faq__item"><h3>Can I use my own ROM?</h3><p>Yes. Pick a local ROM file in Create, or point a URL source at it. Manifests can pin each file by SHA-256, and Kitty refuses to launch when a pinned file doesn't match.</p></div>
-          <div class="faq__item"><h3>Which consoles work?</h3><p>The templates cover NES and SNES. The Create wizard can also set up an N64 sandbox from URL sources, with a gopher64 example ready to fill in.</p></div>
+          <div class="faq__item"><h3>Which consoles work?</h3><p>The ten templates and the public registry cover NES and SNES, and the Create wizard can set up an N64 sandbox from URL sources. The app's catalog also lists a staging set that is not in the public registry yet: EmulatorJS consoles for NES, SNES, Game Boy, Game Boy Color, Game Boy Advance, Atari 2600, Master System, Neo Geo Pocket, WonderSwan and Virtual Boy, 40 open-licensed homebrew games and 11 controllers. Each of those passed a real sandbox session.</p></div>
           <div class="faq__item"><h3>Where do my saves go?</h3><p>Into the save folders the manifest declares inside your project. Removing a sandbox's containers keeps those folders.</p></div>
           <div class="faq__item"><h3>What does it cost?</h3><p>Kitty is open source under the MIT licence. Third-party code and games bundled with it keep their own licences.</p></div>
         </div>
-      </div>
     </div>
   </section>
 </main>
@@ -400,7 +416,7 @@
         </div>
         <div class="span-3 stack-4">
           <p class="t-label">Source</p>
-          <ul><li><a href="https://github.com/EnzoVezzaro/game-composer">GitHub</a></li></ul>
+          <ul><li><a href="https://github.com/EnzoVezzaro/game-composer">GitHub</a></li><li><a href="https://github.com/EnzoVezzaro/game-composer/releases">Releases</a></li></ul>
         </div>
       </div>
       <div class="footer__legal">

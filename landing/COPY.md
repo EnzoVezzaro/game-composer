@@ -10,7 +10,7 @@
 - SNES: Kit's Rooftop Run, MIT licensed code and CC0 game assets; 8-Bit Table Tennis from mike42. No commercial ROMs, BIOS or firmware bundled.
 - Limits to admit: no native remote streaming, no public game catalog, no cross-host scheduling; player links bind to loopback. Playability, gamepad behaviour, audio and saves are not claimed.
 - Main action: Get Kitty, to https://github.com/EnzoVezzaro/game-composer. Docs link: ../README.md.
-- Own material: cat-and-crate brand SVGs in desktop/assets/brand; real app screenshots in desktop/docs/screenshots/174.
+- Own material: the owner's kitty_logo.png and its crops in desktop/assets/brand; real app screenshots listed in landing/CREDITS.md.
 
 Voice: technical-dry with proof (copy-registers.md 2). Pairs: exact, not cold; sure, not loud; dry only where a limit is stated. Person: "you" for what the buyer gets, the product as subject in feature lines. Sentences: mostly 8 to 16 words, one longer one where it explains a mechanism. Humour: none. House words: manifest, sandbox, Kiri, template, ROM, loopback. Never: virtue words about ourselves, a pun on the name, a strip of invented figures.
 
