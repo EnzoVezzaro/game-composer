@@ -1,0 +1,17 @@
+
+DevTools listening on ws://127.0.0.1:9239/devtools/browser/9a508b7f-8c49-4bd4-bddf-b37715c07258
+Error occurred in handler for 'project:restore': Error: The project manifest is invalid. Correct the reported manifest issue and open the project again. Details: The manifest no longer exists: /Users/mac/orca/workspaces/game-composer/gc-registry-expand/tests/registry-expansion/.data/sandboxes/diag-gg2/gamecomposer.yml
+    at actionableError (/private/var/folders/lt/lfbc4_451gg2pb0vvbz8lc4m0000gn/T/opencode/gc-dmg-refresh-021-verify/install/Kitty.app/Contents/Resources/app.asar/src/main.cjs:43:12)
+    at /private/var/folders/lt/lfbc4_451gg2pb0vvbz8lc4m0000gn/T/opencode/gc-dmg-refresh-021-verify/install/Kitty.app/Contents/Resources/app.asar/src/main.cjs:345:13
+    at Session.<anonymous> (node:electron/js2c/browser_init:2:107303)
+    at Session.emit (node:events:519:28)
+Error occurred in handler for 'project:restore': Error: The project manifest is invalid. Correct the reported manifest issue and open the project again. Details: The manifest no longer exists: /Users/mac/orca/workspaces/game-composer/gc-registry-expand/tests/registry-expansion/.data/sandboxes/diag-md2/gamecomposer.yml
+    at actionableError (/private/var/folders/lt/lfbc4_451gg2pb0vvbz8lc4m0000gn/T/opencode/gc-dmg-refresh-021-verify/install/Kitty.app/Contents/Resources/app.asar/src/main.cjs:43:12)
+    at /private/var/folders/lt/lfbc4_451gg2pb0vvbz8lc4m0000gn/T/opencode/gc-dmg-refresh-021-verify/install/Kitty.app/Contents/Resources/app.asar/src/main.cjs:345:13
+    at Session.<anonymous> (node:electron/js2c/browser_init:2:107303)
+    at Session.emit (node:events:519:28)
+Error occurred in handler for 'project:restore': Error: The project manifest is invalid. Correct the reported manifest issue and open the project again. Details: The manifest no longer exists: /private/tmp/claude-501/-Users-mac-orca-workspaces-game-composer-gc-controller-matrix/e198fb66-2538-436a-adc5-5652c197efd4/scratchpad/base/library/sandboxes/gc-ctlmx-ejs-snes/gamecomposer.yml
+    at actionableError (/private/var/folders/lt/lfbc4_451gg2pb0vvbz8lc4m0000gn/T/opencode/gc-dmg-refresh-021-verify/install/Kitty.app/Contents/Resources/app.asar/src/main.cjs:43:12)
+    at /private/var/folders/lt/lfbc4_451gg2pb0vvbz8lc4m0000gn/T/opencode/gc-dmg-refresh-021-verify/install/Kitty.app/Contents/Resources/app.asar/src/main.cjs:345:13
+    at Session.<anonymous> (node:electron/js2c/browser_init:2:107303)
+    at Session.emit (node:events:519:28)

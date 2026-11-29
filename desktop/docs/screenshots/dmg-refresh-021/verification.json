@@ -1,0 +1,93 @@
+{
+  "startedAt": "2026-11-29T17:12:47.257Z",
+  "outcome": "passed",
+  "steps": [
+    {
+      "at": "2026-11-29T17:12:47.258Z",
+      "message": "launching /private/var/folders/lt/lfbc4_451gg2pb0vvbz8lc4m0000gn/T/opencode/gc-dmg-refresh-021-verify/install/Kitty.app/Contents/MacOS/Kitty with isolated profile and CDP port 9239"
+    },
+    {
+      "at": "2026-11-29T17:12:50.551Z",
+      "message": "CDP endpoint is up"
+    },
+    {
+      "at": "2026-11-29T17:12:52.775Z",
+      "message": "home ready: Runtime readyRegistry onlineNo projects open"
+    },
+    {
+      "at": "2026-11-29T17:12:53.290Z",
+      "message": "Discover loaded: 83 entries, kinds 10/16/42/15"
+    },
+    {
+      "at": "2026-11-29T17:12:53.670Z",
+      "message": "platform nes -> 28"
+    },
+    {
+      "at": "2026-11-29T17:12:54.038Z",
+      "message": "kind game + platform nes -> 13"
+    },
+    {
+      "at": "2026-11-29T17:12:54.934Z",
+      "message": "search \"NES keyboard first\" -> 1"
+    },
+    {
+      "at": "2026-11-29T17:12:56.290Z",
+      "message": "detail NES URL homebrew: manifest 1353 chars"
+    },
+    {
+      "at": "2026-11-29T17:12:56.291Z",
+      "message": "all assertions passed"
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "shots/studio-home-ready.png",
+      "bytes": 394734,
+      "sha256": "c5f5dc5fe494c0dc50587c69237297143d48c3c1f92499a9101dade90efddbc2"
+    },
+    {
+      "file": "shots/discover-all.png",
+      "bytes": 244837,
+      "sha256": "b15b18e5dbdeb181bdc1b0ff834ed1deb549c0761d2f79b887d5f8597a8bd4bb"
+    },
+    {
+      "file": "shots/platform-nes.png",
+      "bytes": 244047,
+      "sha256": "e86fa0f4ae008ddb78d473b9d3928f892be3f1a5622d1b4467313e2c312e430d"
+    },
+    {
+      "file": "shots/kind-game-nes.png",
+      "bytes": 247506,
+      "sha256": "822c93db5b37fc9a9f95e2dcfa35b6eb20a80fc80e1a02cd8c815cf27678593c"
+    },
+    {
+      "file": "shots/search-filter.png",
+      "bytes": 212584,
+      "sha256": "3450ab868678d7eb0c647db8c0ec5f5482503efcb383318948e9896a1e6de9cf"
+    },
+    {
+      "file": "shots/detail-preview.png",
+      "bytes": 274506,
+      "sha256": "3acb1adf6c47f8a9921704c8f4b3a4e7f8004f0d78aa9f8d2d69d0cde81036c2"
+    }
+  ],
+  "checks": {
+    "title": "Kitty",
+    "registryChip": "Runtime readyRegistry onlineNo projects open",
+    "runtimeChip": "Python 3.14.7 · Kitty Python environment",
+    "totalEntries": 83,
+    "kindCounts": [
+      "10",
+      "16",
+      "42",
+      "15"
+    ],
+    "platformNes": 28,
+    "kindGamePlatformNes": 13,
+    "searchTerm": "NES keyboard first",
+    "searchCount": 1,
+    "detailManifestChars": 1353,
+    "detailName": "NES URL homebrew"
+  },
+  "finishedAt": "2026-11-29T17:12:56.894Z"
+}

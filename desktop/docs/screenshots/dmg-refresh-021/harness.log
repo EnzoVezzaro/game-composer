@@ -1,0 +1,9 @@
+verify: launching /private/var/folders/lt/lfbc4_451gg2pb0vvbz8lc4m0000gn/T/opencode/gc-dmg-refresh-021-verify/install/Kitty.app/Contents/MacOS/Kitty with isolated profile and CDP port 9239
+verify: CDP endpoint is up
+verify: home ready: Runtime readyRegistry onlineNo projects open
+verify: Discover loaded: 83 entries, kinds 10/16/42/15
+verify: platform nes -> 28
+verify: kind game + platform nes -> 13
+verify: search "NES keyboard first" -> 1
+verify: detail NES URL homebrew: manifest 1353 chars
+verify: all assertions passed
