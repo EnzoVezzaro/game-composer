@@ -4,7 +4,7 @@
 
 - What it is: Kitty describes a game session in `gamecomposer.yml` and launches it through the local Kiri runtime. It calls `kiri`, never `docker`.
 - Who it is for: creators publishing sandboxes and developers debugging them, equally.
-- What exists: remote template catalog (10 templates); preview-before-create wizard; local ROM selection; manifest validation; live all-sandboxes overview; macOS menu bar status item.
+- What exists: remote template catalog (18 templates in the current app capture); 10 example templates in `templates/`; preview-before-create wizard; local ROM selection; manifest validation; live all-sandboxes overview; macOS menu bar status item.
 - Runtime scope: Linux target host and only guest OS in scope; macOS is the development host with Kiri in its VM. Windows and SteamOS hosts out of scope.
 - Evidence, scoped: two real Kiri NES runs passed CLI lifecycle and byte-exact HTTP delivery; two fresh host-local browser sessions tied a held key to a repeatable display change. Narrow input-correlated evidence, not playability.
 - SNES: Kit's Rooftop Run, MIT licensed code and CC0 game assets; 8-Bit Table Tennis from mike42. No commercial ROMs, BIOS or firmware bundled.
@@ -38,7 +38,7 @@ Get Kitty
 
 Read the docs
 
-Ten runnable templates in the catalog.
+Ten example templates in the repository.
 
 ## Catalog
 
