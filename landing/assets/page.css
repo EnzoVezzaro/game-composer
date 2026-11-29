@@ -115,9 +115,10 @@ main > :is(section, .section) > :is(.wrap, .container) { height: auto; }
 .source-run a { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 639px) { .code { font-size: 12.5px; padding: var(--s-4); } .code--npm { font-size: 13.5px; } }
 
-/* ---------------------------------------------------------------- FAQ: two independent columns, no stretched rows */
+/* ---------------------------------------------------------------- FAQ: two balanced columns, no stretched rows.
+   Source order puts the long consoles answer at the top of the right column so both end together. */
 @media (min-width: 1024px) {
-  #questions .faq--cols { display: block; columns: 2; column-gap: clamp(32px, 5vw, 80px); }
+  #questions .faq--cols { display: block; columns: 2; column-fill: balance; column-gap: clamp(32px, 5vw, 80px); }
   #questions .faq--cols > .faq__item { break-inside: avoid; padding-block: var(--s-5); }
   #questions .faq--cols > .faq__item:first-child { padding-top: var(--s-5); }
 }

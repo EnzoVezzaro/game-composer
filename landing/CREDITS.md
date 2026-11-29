@@ -21,10 +21,10 @@ committed in this landing build.
 | `landing/assets/screenshots/worlds-1600.webp` | 1600x971 | `bb094be52850bf8e3fc6bba07efa1b44f5458820ba6c810b3974c4ff10774ea1` | `desktop/docs/screenshots/landing/app/light-1280/02c-worlds-test-selected.png` |
 | `landing/assets/screenshots/settings-runtime-800.webp` | 800x486 | `1ae08da0902da3cb642644fb6dc1be5564e0307adf556f5c02f99b4d67e5352c` | `desktop/docs/screenshots/landing/app/light-1280/12-settings-03-runtime.png` |
 | `landing/assets/screenshots/settings-runtime-1600.webp` | 1600x971 | `cb0ffc4355335d8b60a6ec2d77fbe554c9ebb447cf638cf310940399382f9346` | `desktop/docs/screenshots/landing/app/light-1280/12-settings-03-runtime.png` |
-| `landing/assets/screenshots/player-overlay-shown-800.webp` | 800x750 | `17d81244a259cd126fb1108456b05418ad8f80a0474dbc053b0fffd9535318fb` | `desktop/docs/screenshots/player-overlay/nes-stream-a-overlay-shown.png` |
-| `landing/assets/screenshots/player-overlay-shown-1600.webp` | 1600x1500 | `38a17c204634bf25638b1d9e36dc8a2f79bb4edf241d591c1f7b49d171d59ef9` | `desktop/docs/screenshots/player-overlay/nes-stream-a-overlay-shown.png` |
-| `landing/assets/screenshots/player-overlay-hidden-800.webp` | 800x720 | `6bb1db5e5317140199356079dab2fc18ac0bc127cbac6624cff30c425baf5fca` | `desktop/docs/screenshots/player-overlay/gb-ejs-b-overlay-hidden-running.png` |
-| `landing/assets/screenshots/player-overlay-hidden-1600.webp` | 1600x1440 | `aaf87c30ec9d166c12bcba47f200fdf4a28b12d5c411789c14f0bde895987068` | `desktop/docs/screenshots/player-overlay/gb-ejs-b-overlay-hidden-running.png` |
+| `landing/assets/screenshots/player-overlay-shown-800.webp` | 800x750 | `f588747d7bbb7ee6d56300886eaffb0687dd0b55d109960ca878747d153b118b` | `landing/docs/screenshots/pass3/player/nes-stream-a-overlay-shown.png` |
+| `landing/assets/screenshots/player-overlay-shown-1600.webp` | 1600x1500 | `0912a2e079a1bf5b42632163415750d62dc6d6d698d824fe956750c3c9dd0636` | `landing/docs/screenshots/pass3/player/nes-stream-a-overlay-shown.png` |
+| `landing/assets/screenshots/player-overlay-hidden-800.webp` | 800x720 | `2e79458a901cd9077978922b0f4f0d09c731bd4bc090e72dc70a9ff5cdc19e64` | `landing/docs/screenshots/pass3/player/gb-ejs-b-overlay-hidden-running.png` |
+| `landing/assets/screenshots/player-overlay-hidden-1600.webp` | 1600x1440 | `249d0f8d6262b56999a9abd45b08eab0f368208f3cb32ab1870f1e7bb3ebff33` | `landing/docs/screenshots/pass3/player/gb-ejs-b-overlay-hidden-running.png` |
 
 ## How the app captures were made (2026-11-29)
 
@@ -38,10 +38,14 @@ committed in this landing build.
   and sandboxes were only read (Kiri status), never changed. `gc174-acceptance` was not touched.
 - Worlds is captured with the `test` sandbox selected. `gc174-acceptance` still runs a player
   image built before item 194, so its live preview shows the old player page.
-- The player pair comes from item 194's real-session evidence in
-  `desktop/docs/screenshots/player-overlay/` (see its README): the streamed NES player
-  (VOID LANCER) with the overlay showing, and the EmulatorJS Game Boy player (Flooder) with
-  the overlay hidden.
+- The player pair was recaptured on 2026-11-29 with the current player shell
+  (`templates/_shared/player-shell/` after the contrast fix in 7e50ef4), using
+  `desktop/docs/screenshots/player-overlay/capture.cjs` on two disposable sandboxes:
+  `gc-p3-shot-nes` (a copy of `templates/02-nes-local-homebrew`, streamed NES player,
+  VOID LANCER, overlay showing) and `gc-p3-shot-gb` (`ejs-gb-gambatte` + `db-flooder` +
+  `gb-pad`, EmulatorJS Game Boy player, Flooder, overlay hidden). Both passed 7/7 capture
+  checks and were taken down afterwards; `gc174-acceptance` and every other running sandbox
+  were left alone. Source PNGs and check records are in `landing/docs/screenshots/pass3/player/`.
 
 ## Social card
 

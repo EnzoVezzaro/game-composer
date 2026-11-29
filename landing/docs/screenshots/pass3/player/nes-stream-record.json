@@ -1,0 +1,142 @@
+{
+  "at": "2026-11-29T13:09:39.028Z",
+  "url": "http://127.0.0.1:62772/",
+  "platform": "nes",
+  "screenshots": [
+    {
+      "name": "a-overlay-shown",
+      "file": "desktop/docs/screenshots/player-overlay/pass3-tmp/nes-stream-a-overlay-shown.png",
+      "sha256": "0f6724b98750e7780d9e0595f0f84d05e1b3017c8fd66dbd3bf8ea2306412807",
+      "bytes": 82656
+    },
+    {
+      "name": "b-overlay-hidden-running",
+      "file": "desktop/docs/screenshots/player-overlay/pass3-tmp/nes-stream-b-overlay-hidden-running.png",
+      "sha256": "1e90c3ee28d01c61e3307db2f850b025c758282704a4e72771595e8f08c3cf82",
+      "bytes": 39903
+    },
+    {
+      "name": "c-overlay-actions",
+      "file": "desktop/docs/screenshots/player-overlay/pass3-tmp/nes-stream-c-overlay-actions.png",
+      "sha256": "d2db74582140d51311fd32b939ecb180e0579d76a4370f522677667409e16e98",
+      "bytes": 82945
+    },
+    {
+      "name": "d-virtual-pad-input",
+      "file": "desktop/docs/screenshots/player-overlay/pass3-tmp/nes-stream-d-virtual-pad-input.png",
+      "sha256": "be427dc85594a2f2a424fbc18c423d93f15604fc96be7b5667338ce4b113d5e3",
+      "bytes": 83216
+    }
+  ],
+  "checks": [
+    {
+      "name": "single native Kitty player window",
+      "ok": true,
+      "detail": [
+        {
+          "title": "Kitty player",
+          "content": [
+            768,
+            720
+          ],
+          "fullscreenable": true,
+          "resizable": true
+        }
+      ]
+    },
+    {
+      "name": "native window is resizable and fullscreenable",
+      "ok": true,
+      "detail": {
+        "title": "Kitty player",
+        "content": [
+          768,
+          720
+        ],
+        "fullscreenable": true,
+        "resizable": true
+      }
+    },
+    {
+      "name": "game picture fills the native player window",
+      "ok": true,
+      "detail": {
+        "inner": [
+          768,
+          720
+        ],
+        "canvas": [
+          256,
+          240
+        ],
+        "display": [
+          768,
+          720
+        ],
+        "overlay": true,
+        "toggle": true
+      }
+    },
+    {
+      "name": "overlay visible with Play/Pause, Save and Load",
+      "ok": true
+    },
+    {
+      "name": "overlay hidden via H while the canvas stays mounted",
+      "ok": true
+    },
+    {
+      "name": "save and load actions report a result",
+      "ok": true,
+      "detail": {
+        "save": "Saved · slot 1",
+        "load": "Restored · slot 1"
+      }
+    },
+    {
+      "name": "virtual gamepad input changes the rendered frame",
+      "ok": true,
+      "detail": {
+        "before": "d2db74582140d51311fd32b939ecb180e0579d76a4370f522677667409e16e98",
+        "after": "8b05d3b9b5619812ede729442c70aa3b42e05111148156fca1cf4de1ba492819",
+        "changed": true
+      }
+    }
+  ],
+  "native": [
+    {
+      "title": "Kitty player",
+      "content": [
+        768,
+        720
+      ],
+      "fullscreenable": true,
+      "resizable": true
+    }
+  ],
+  "geometry": {
+    "inner": [
+      768,
+      720
+    ],
+    "canvas": [
+      256,
+      240
+    ],
+    "display": [
+      768,
+      720
+    ],
+    "overlay": true,
+    "toggle": true
+  },
+  "saveStatus": "Saved · slot 1",
+  "loadStatus": "Restored · slot 1",
+  "pauseLabel": "Play",
+  "frameChange": {
+    "before": "d2db74582140d51311fd32b939ecb180e0579d76a4370f522677667409e16e98",
+    "after": "8b05d3b9b5619812ede729442c70aa3b42e05111148156fca1cf4de1ba492819",
+    "changed": true
+  },
+  "outcome": "passed"
+}
