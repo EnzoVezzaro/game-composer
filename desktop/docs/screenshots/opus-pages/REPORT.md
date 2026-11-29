@@ -76,6 +76,35 @@ Frames: `after/settings-roundtrip/change-*.png`, `relaunch-*.png` and `after-res
 - **Consoles and controllers:** `hardware-art.js` is a catalog of original pixel drawings, chosen by platform and pad type. Discover's console and controller entries use the same art. Five new unit tests cover it.
 - **Not done yet, waiting on an owner decision:** for games with **no** cover, an image from the web or a frame from the game. Both are listed under "Open decisions" below.
 
+## Rail logo tagline (owner request)
+
+The tagline "THE GAME COMPOSER" is drawn near-white in the transparent logo, so it was almost unreadable on the cream rail. Light themes (including System when the OS is light) now show `assets/brand/kitty-logo-light.png`, a copy of the logo where only the tagline rows are recoloured: the letters are navy ink and "GAME" and the rules are a deeper green. Dark themes keep the original file unchanged. Real-app check: the visible image is `kitty-logo-light.png` in light and system, and `kitty-logo-transparent.png` in dark. Frames: `after/logo/rail-light.png` and `after/logo/rail-dark.png`.
+
+## Sandbox preview screenshots (owner request)
+
+- **What:** the first time a sandbox's player answers its health probe, `desktop/src/sandbox-preview.cjs` opens a **hidden, muted, sandboxed** window (no preload, `window.open` denied, navigation blocked) on that **loopback** URL.
+- **Booting the game:** it presses the page's own Play/start button (`#start` or EmulatorJS's `.ejs_start_button`, each at most once) and waits for the game to boot.
+- **Saving:** it crops to the game canvas and saves a 480px PNG under `userData/sandbox-previews/`. Later loads reuse that first-boot image.
+- **Where it shows:** Studio "Active sandboxes" rows, Studio recent-project rows, and the top of the Worlds inspector. The pixel art stays as the fallback.
+- **Guards:**
+  - non-loopback URLs are refused;
+  - concurrent requests share one capture;
+  - a frame that hasn't been drawn yet (flat or neutral two-colour) is retried and then dropped, never saved;
+  - at most 3 attempts per sandbox per session;
+  - any failure falls back to the pixel art.
+- **Network:** EmulatorJS pages fetch their core from their CDN when started, exactly as they do when a person presses Play.
+- **Real-app check:** isolated profile, real Kiri status. Two sandboxes were running at check time. Two first-boot PNGs were saved (`after/sandbox-preview/first-boot-*.png`): the NES title screen, and the SNES game's boot logo. Five preview images appeared in the DOM, and the Worlds inspector showed the preview (`after/sandbox-preview/worlds-inspector.png`, `studio-active-sandboxes.png`). Harness change: `scripts/capture.cjs` now runs its steps only in the first (main) window, so a hidden preview window can no longer hijack a capture run.
+- **Tests:** `test/sandbox-preview.test.cjs` has 5 tests covering:
+  - the window options and mute;
+  - pressing only Play;
+  - cropping to the canvas;
+  - capturing once;
+  - refusing non-loopback URLs;
+  - sharing concurrent captures;
+  - blank retry and the attempt cap;
+  - the IPC, preload and renderer wiring.
+  The preload contract test now lists the two new bridge functions (`getSandboxPreview`, `captureSandboxPreview`).
+
 ## Sponsor links (coordinator addition)
 
 - Two real anchors with `target="_blank" rel="noreferrer noopener"`, an `aria-label` and a `title`:
@@ -90,7 +119,7 @@ Frames: `after/settings-roundtrip/change-*.png`, `relaunch-*.png` and `after-res
 
 ## Tests and checks
 
-- `node --test desktop/test/*.test.cjs`, run with `GAMECOMPOSER_PYTHON` set to the repo venv so the bridge tests run instead of skipping: **321 tests, 321 pass, 0 fail, 0 skipped**. That is the 303-test baseline plus 8 new `opus-pages` guards, 5 new `sponsor-links` tests and 5 new `hardware-art` tests.
+- `node --test desktop/test/*.test.cjs`, run with `GAMECOMPOSER_PYTHON` set to the repo venv so the bridge tests run instead of skipping: **327 tests, 327 pass, 0 fail, 0 skipped**. That is the 303-test baseline plus 24 new tests: `opus-pages` guards (logo variant included), 5 `sponsor-links`, 5 `hardware-art` and 5 `sandbox-preview` tests.
 - Python registry suite (`tests/registry`, run with pytest via `uv`): **67 pass**, including 5 new cover tests.
 - One existing assertion changed: `design-3refs.test.cjs` now asserts that the Settings decoration is *absent*, because the owner asked for it to be removed.
 - `npm --prefix desktop run check`: **clean**.
@@ -111,122 +140,128 @@ Paths are relative to `desktop/docs/screenshots/opus-pages/`. All frames are 2×
 
 | Path | SHA-256 |
 | --- | --- |
-| `after/dark-1024/01-studio-home.png` | `a60a9dc6b5825dc09e7b3f9546623d88f19bb6880217811afbf589f4c42efc47` |
-| `after/dark-1024/02-worlds.png` | `26a1e1bee2e2821a2b6e6dd0430774afa084bc4ffd23b0c4e82480faa50d2263` |
-| `after/dark-1024/02b-worlds-phone-menu.png` | `3791d3a9401d17d032ca442ecba67ea78220aae2966ce267053f779e302897e2` |
-| `after/dark-1024/03-discover.png` | `c4f4582cda2aa799e843a6856bc1844e76fd5db07fa251e6f7ee08e48da8c325` |
-| `after/dark-1280/01-studio-home.png` | `aa3202d350823ee5d7c7df17970b04d2a6426a984782978cf45c82133beb8ffa` |
-| `after/dark-1280/02-worlds.png` | `295b8076e81b36c3d05927456419311c537be1c24352394efd5639dd062c29b1` |
-| `after/dark-1280/02b-worlds-phone-menu.png` | `4312337ff091784acbe9c393b2e8ebc28f87e225e0ad63eb6a6d3f8958686911` |
+| `after/dark-1024/01-studio-home.png` | `19ae59e66be42c4aff68fb1eb3ee8e17e6954ce58d5696c6aa338b990891a9b1` |
+| `after/dark-1024/02-worlds.png` | `3a2af81ce354a4852902f79135183a91f7813f4abf8859a48b78736cd5f45dab` |
+| `after/dark-1024/02b-worlds-phone-menu.png` | `ba7fbcaf91ee30a65d5066e65c2980c936fbbe353e82b0dedf2fd81cf29eed5c` |
+| `after/dark-1024/03-discover.png` | `1beedb1e4cf90c2aaccd97f53cda3881e8e8234a6f1cca2e3d9a43d395da8699` |
+| `after/dark-1280/01-studio-home.png` | `f7c4ab2519a2675ba5c5e02cb5e171816e26f09bdf3a6004c2761945c25f0c72` |
+| `after/dark-1280/02-worlds.png` | `b56ab44596569864b880d2db75231f08d17d66dbb70c6ba577eb6ba64c326599` |
+| `after/dark-1280/02b-worlds-phone-menu.png` | `6336c606cc1fc0c9d375a1fd7cbe16070a959c312739bc89fbdf38545b75c95c` |
 | `after/dark-1280/03-discover.png` | `c34f25f86e125a92d5fe184fe9344dd9bcd4cddd1a246197377f4e8c894e666f` |
 | `after/dark-1280/04-discover-detail.png` | `02870d52b64eac8b2b44d5e36c52755acc61a6a79c7254d4d5022bef1b4a4809` |
 | `after/dark-1280/05-library-consoles.png` | `dd7c8bf4ec2071884c975a519a38aed6f0272a883df2a435804c43c7ba9a6550` |
 | `after/dark-1280/06-library-games.png` | `0f91cdd8b83a01ebdab63b8cc259cfb6a156ca2e0463543a32a86d8a97d6f460` |
-| `after/dark-1280/07-library-controllers.png` | `d7a242a6b725a08d06f6b4f28e7239cff4f29cc4b325c34fb5f2acf49af0e753` |
-| `after/dark-1280/08-create-select.png` | `a72614a29dc5cfbf7e0041da1badee34c2e81fdd160e37967332a0a6a52f4130` |
-| `after/dark-1280/08b-create-url-n64.png` | `ccc6ab7317ff3c2e7fa8cf7882859397582d7e035f3bfa76f8b9725a9a411665` |
-| `after/dark-1280/08c-create-library-source.png` | `68e822e80b542930b825780a2d66bf84bb3023444c96a1e525c63661be48328e` |
-| `after/dark-1280/09-create-configure.png` | `0c212c681bafb7579380fd397ba898cc962baae68e596126d26ff74d9d2d9491` |
-| `after/dark-1280/10-create-review.png` | `bef054c6b251116734ede07e1e1b62d2f42cac6ba65fc951ff896807e6b6c225` |
-| `after/dark-1280/11-manifest-editor.png` | `043ba31a0a0036fef588b834f88f8d776f4cc7476a6d854b6b74eb962873b6ea` |
-| `after/dark-1280/12-settings-01-appearance.png` | `95242150fded0ee0275846e5da5b6d45c79fe0602e2d1cd30bfde951bb9c3e32` |
-| `after/dark-1280/12-settings-02-language.png` | `6d3c8d7dacfd1ddb9779244452e4768f4d902a79ae6d319e0a63f6265a637e6d` |
-| `after/dark-1280/12-settings-03-runtime.png` | `dbdd8b8318341243a893ebc73ad1c94adeef961d49105307d876aece49b18c5a` |
-| `after/dark-1280/12-settings-04-registry.png` | `2002357373893167363dcff1d2b4635f61e5cf7d5adc7a9cb3b6a1dca7ca56db` |
-| `after/dark-1280/12-settings-05-library.png` | `cd060c3c739a929fb496635b776649c6b2d8fdb460b1cde2d949424b9c3502f0` |
-| `after/dark-1280/12-settings-06-sandboxes.png` | `2c44b2d3f15ebe52cd2da42d69e970bc4d4f6471b08501230921fc5dc88b9844` |
-| `after/dark-1280/12-settings-07-controllers.png` | `6a038669d81d79beb7d0fff94c6e138ae931f13339648d4487c49490cb530d08` |
-| `after/dark-1280/12-settings-08-menuBar.png` | `db6c8bc3e6b001960ab1fbce8625b7639a2d511d923fb631c7d3a0a1c865e082` |
-| `after/dark-1280/12-settings-09-about.png` | `a9655073ebb3294334b1fb742634c1e3d7e716dc8f945c6733e1ae65f8f154aa` |
-| `after/dark-1280/15-discover-empty-filter.png` | `14a2f03ce571cd248a4ca598fb28c46b7427d2e421633388971b7874ec376faf` |
-| `after/dark-1280/15b-discover-filter-consoles.png` | `d5acc2f92a99aa637d0059db35bd77c7a52c29b85b185d61aacd9e0fa1b231d1` |
-| `after/dark-1280/16-tour-step-3.png` | `df0ad451a7224b273f17075b17db136b3ca5d78beb9053dc8e195df40865ca07` |
-| `after/dark-1280/16a-tour-step-1.png` | `08eb4f0c04c463fd0184d07d00b1f8c5c2732818919bd47e44a0b01f40aeacb6` |
-| `after/dark-1280/17-studio-lower.png` | `c6ba232a4afb7ed0b6e270925e0a7477dd8ba68694f981a1fcfa887cda8fbddf` |
-| `after/es-1280/01-studio-home.png` | `39f31f0e385803d1cbe136fcde20720c79b8cf4a9e062b26487487d62a3cb08a` |
-| `after/es-1280/02-worlds.png` | `96093fb51c64145c96210a14dbf2a6b3f51217c9e5a3ad87de54e88e43b3eb35` |
-| `after/es-1280/03-discover.png` | `a4671356657a6065fd19add1f875481fdcf950fd275df0ba88525269182d090f` |
-| `after/light-1024/01-studio-home.png` | `26016242fcd7b7246db233b79e9169f5ec00f6635872450879bd55b462d6b848` |
-| `after/light-1024/02-worlds.png` | `14d65421fadf936736e83f8749c570f93fc992cf1fac03dd277b11aa4d8b9743` |
-| `after/light-1024/02b-worlds-phone-menu.png` | `e992be66ac67f1dbbe7ff91878f5559457af171b56e942d7ce0970bf0144ab9c` |
-| `after/light-1024/03-discover.png` | `36c3f5a6b101820965a1c4b4d21bc33c99fe4e4d10463410704b4c7312e61fc6` |
-| `after/light-1024/04-discover-detail.png` | `3726bb3ecc366747a452df66fd0cbf966854f001c69e0e9ed5e8860ae7b9004e` |
-| `after/light-1024/05-library-consoles.png` | `7503fab799a59d5078038549f0592037bbd0b7a20983e2edd61607c6045dd904` |
-| `after/light-1024/06-library-games.png` | `e73acdc3ba99d8b44a6a107c1f81130f10ba00fe963a27aaf49fb084f30a0b84` |
-| `after/light-1024/07-library-controllers.png` | `4178dc4a7f6a45c9a4697c8f8fb15fdc3a2f10b71bbe1b85cfcf746059a05eda` |
-| `after/light-1024/08-create-select.png` | `b3d85efd018b91acbf8b398909c0b5f2598f18bf5458eb30fee98380ab1d14b4` |
-| `after/light-1024/08b-create-url-n64.png` | `fcb0f012bf58b6372c8f53a6175e4e0cabaa58389120289b70b2c5c149a5ae94` |
-| `after/light-1024/08c-create-library-source.png` | `d395d6b1ed3d27fe1c87abcf6a5efe38a59292fce73be5a79f3a4131fc3c33e3` |
-| `after/light-1024/09-create-configure.png` | `e9739c13357b85c4ab6c47c306c7b40e8f13a3f8d0676dbc6146af2a6ffa02de` |
-| `after/light-1024/10-create-review.png` | `5136655a0750b642780d20d609b1e1bd513942a89b11b114e1d92e778106199b` |
-| `after/light-1024/11-manifest-editor.png` | `a3efb9a607442c75788f553926c9237b3f381cda6f49f1f6342af36bfea1b705` |
-| `after/light-1024/12-settings-01-appearance.png` | `dede3329226c269ff0b480602db1f8ca728ee4bece2ed3ce500dcb52b8346656` |
-| `after/light-1024/12-settings-02-language.png` | `f9cb0f26c58742a5e2de73813ec9e3fe6b79b67a90b8eec48e465b4b8c020127` |
-| `after/light-1024/12-settings-03-runtime.png` | `59477e6e43598fa00277946546387d821be013d160ba7928639491837ae60400` |
-| `after/light-1024/12-settings-04-registry.png` | `872e5cb15c1ee2466958265cfa96b060547e6459181f81f1c0716fde46dcd971` |
-| `after/light-1024/12-settings-05-library.png` | `3c8355c27de64123796b061718eb61bf31fb0496df9aabd6fc0890733ecb0377` |
-| `after/light-1024/12-settings-06-sandboxes.png` | `a77269a9b9bb298e97effbffd04903ee34f7e8ba72036d2d94b75ffc2af5679e` |
-| `after/light-1024/12-settings-07-controllers.png` | `19b05cc9dc1ab7e994a9ab8c28f0b9c56475b2098a7f8822f40830b394b554aa` |
-| `after/light-1024/12-settings-08-menuBar.png` | `38bbf1a32a9b2cb058bc19079650803bdc4d75bf8000c564e7a290e940c330fb` |
-| `after/light-1024/12-settings-09-about.png` | `3bde75b8bd62288d66a9ea5f1c3a664e8e5aac8a3d1b7b9f3be7f7f18aeff934` |
-| `after/light-1024/15-discover-empty-filter.png` | `79ca9f746c7ae3ac41b6f9538bbba30e3bb01da1644d06a159949b3d5b1d3ece` |
-| `after/light-1024/15b-discover-filter-consoles.png` | `fb356c15285e83c92cea85b7f1bdf1f189cc8e54af978d26389a2de44d0a10ae` |
-| `after/light-1024/16-tour-step-3.png` | `4adc0bda86ed48fe9ca96e410d15c9addd0670c0a0d8698e65d09255105be5a2` |
-| `after/light-1024/16a-tour-step-1.png` | `9ba5aae85c6cea29162d59156c97712f6ad53e5d2679144f59bd1fe4bd993ee3` |
-| `after/light-1024/17-studio-lower.png` | `8156816c0c2324e89f0cf5c4a85028d02498ec3150a1e4ce9fd4cdeee67e5076` |
-| `after/light-1280/01-studio-home.png` | `03954eae08c35b3b2aff3dc9b3101cb91d1b0537a8655e6ed8848817a1280fd4` |
-| `after/light-1280/02-worlds.png` | `d34b5e7051ec2ea7fc6c07350ab1e2f512946a292a9cc0e2f9be35cd278e6f0a` |
-| `after/light-1280/02b-worlds-phone-menu.png` | `bd08f344b1b05ff23b77ece94e54dad5ef315ed0eaf25b28b71dae6328f9ea96` |
-| `after/light-1280/03-discover.png` | `da9e604bc484ebaceb1a5b05a41202c42e8c3cfdfb0da2cfd23aebbaad6029a4` |
-| `after/light-1280/04-discover-detail.png` | `1b84bd1819dddb1213068e5d394c12551ffe332dcbb9b980255ddd43102570b3` |
-| `after/light-1280/05-library-consoles.png` | `f29b895bd49cffe976e11ce844673943a2dad189f8dcb45f86c91503a0fe6dbe` |
-| `after/light-1280/06-library-games.png` | `04daa5d564b524077e811710ed35a03da4543240597a9a04d57f64a4b6a59ad2` |
-| `after/light-1280/07-library-controllers.png` | `85190d5af8d1d79202362d66298aa437111e778ccaa572e42157055487270b13` |
-| `after/light-1280/08-create-select.png` | `183744f74eea55be2dda82dc80038445336b146f5eadbe5fec15171dd0b7fadf` |
-| `after/light-1280/08b-create-url-n64.png` | `9fee372942632f8a385f92b1c7f39d23f28cefd075de7f46eac68f27eaa06ce8` |
-| `after/light-1280/08c-create-library-source.png` | `300528911deaaa13e47dc44322ea44ad752228fad099b611d89cf35f467aab79` |
-| `after/light-1280/09-create-configure.png` | `8edad27454338f55d74bbd75926e302d463047f34f60dd6ec818f2aa8271bfc1` |
-| `after/light-1280/10-create-review.png` | `4d2e29436b9f7e976b4c4339b9e8aec1bf2b39f22e72a7eeec9fa1300a9b49bd` |
-| `after/light-1280/11-manifest-editor.png` | `2aa8b4dbf02d791f50159995d8b5c2af35f29f9e170d788c90ea66fc08ab455d` |
-| `after/light-1280/12-settings-01-appearance.png` | `4e8dcd144457fb66ee87479c5e0917ec3b2732ef7aad742aa2fb2b499c1fdc13` |
-| `after/light-1280/12-settings-02-language.png` | `e8e7e854c46acc7f563d202ba1f1832679e03c240ed337b1a143b94d8de715c5` |
-| `after/light-1280/12-settings-03-runtime.png` | `a6039de3359eab8bd3956a649dffb35641264b5ee712327d28cf880b97341226` |
-| `after/light-1280/12-settings-04-registry.png` | `eaa2d8839c436cf648d077ad8c4753f2c39f705c2019e48249297bacb31072ea` |
-| `after/light-1280/12-settings-05-library.png` | `9e17cbf85dac464ccd15f86f732a1498613246556ce03eccd0f23cc13b192731` |
-| `after/light-1280/12-settings-06-sandboxes.png` | `eca93661e0bb9669a82d8e788bb74d5fa038dd51b24e1cbf80a3b7fd6fa32ce1` |
-| `after/light-1280/12-settings-07-controllers.png` | `71dabc335792fa96942ce74b94390495136d4b18d7a4514c0576c009b6dd1bc9` |
-| `after/light-1280/12-settings-08-menuBar.png` | `01c03c1f06dce43666d6682e45a1ce162926e1e42110fd42950b9b163f58d8e8` |
-| `after/light-1280/12-settings-09-about.png` | `d4b869e92430444bf8560726e86c76cf7d9c827abf38c6703eddfd6a1b543ea3` |
-| `after/light-1280/15-discover-empty-filter.png` | `f3d8b18139eeed503e7315f3a8c9a3371a9b25feceb7008246573b9456bad048` |
-| `after/light-1280/15b-discover-filter-consoles.png` | `f3e46f188d57ebb0e9e6500471ea1a40392d5d26aa40ab69a4a15061e4629228` |
-| `after/light-1280/16-tour-step-3.png` | `c8c6dd77003e5d6fe72b39eb17e86e60ad95b01ecd00036b005be0fc53f1982d` |
-| `after/light-1280/16a-tour-step-1.png` | `2922ca62547cc6097647ad05250362b79936919e73a04d43d9baac4e4c0c83da` |
-| `after/light-1280/17-studio-lower.png` | `ece5403166adcfb0fa91edca34293957682bafa066a6d24de854a5563b47d54b` |
+| `after/dark-1280/07-library-controllers.png` | `f55a888fd8e4ae0e934448c9d9cda29bb967c113459cfb6272ee9ac29a38bbdd` |
+| `after/dark-1280/08-create-select.png` | `7e970a8f0dbda8165467765a3768cb8d506d511b1fcf86de6d884042775dd428` |
+| `after/dark-1280/08b-create-url-n64.png` | `ad363e5986118440e0e00ad41ec8f88bf57543a7fb327239ed5f3d54a8859046` |
+| `after/dark-1280/08c-create-library-source.png` | `e9d5c5f847207780850e32c071c2ca695231ce681d7eea8f058812f870e5f847` |
+| `after/dark-1280/09-create-configure.png` | `2fc3d0b993d550ea9f9913f920bbf7f69b94bdd611746d05078348af8cd4515e` |
+| `after/dark-1280/10-create-review.png` | `6a6bc40394bc7fa11cdce31c81da827b0ff79394b58fdac0eec0142f506ff8dd` |
+| `after/dark-1280/11-manifest-editor.png` | `6310d1e15ba888c4e1cf44ed1422d08cb75e30cd32b5d7fbbdcfaf67dcc540e4` |
+| `after/dark-1280/12-settings-01-appearance.png` | `527d8a7b84ee717a38317c950d4023f80dbb72782220f17922a7cecdeb7464ae` |
+| `after/dark-1280/12-settings-02-language.png` | `722564fe306cb80cd3aea0de55bb083a4026140b85c5f26e35ccd170b936c352` |
+| `after/dark-1280/12-settings-03-runtime.png` | `57926eb36ba34e02e6f31886a7df34cdbd7b7016bb3d0defae07cd9a971ef46a` |
+| `after/dark-1280/12-settings-04-registry.png` | `5dcc674d0cac026018bbd6d3bb598584353006e8560dd349cf1ada05af74ebbc` |
+| `after/dark-1280/12-settings-05-library.png` | `0ecffe2bc09ee5797cc963bf8e5388673dad59cd8d2dfc6f6ca173a8e38b8ae2` |
+| `after/dark-1280/12-settings-06-sandboxes.png` | `5b0d6cce5a9ba5110c3ef3195c7f3690a169389c6ae16da21de72c51d44b6376` |
+| `after/dark-1280/12-settings-07-controllers.png` | `bbd10e8dd12b73a3f768e4251e9b819441550ecb0e7f54b298afd2b815d25ca6` |
+| `after/dark-1280/12-settings-08-menuBar.png` | `6a41d7d5df4de5f0c88b7f04b7ec550c3399c60d3c54835280548fac3f4047af` |
+| `after/dark-1280/12-settings-09-about.png` | `db4b31d5b7d56bd5f51e66c979ec8bc0c6fb8ec55f0a8be282b52b0ba95add4d` |
+| `after/dark-1280/15-discover-empty-filter.png` | `72f30dd382262fd48c24208d7379e9dce8d4c678b818f3656a3cba45f1d9d628` |
+| `after/dark-1280/15b-discover-filter-consoles.png` | `de8ba4ae8abb6090301e4512dc8d13ed75c085a68e0047758d96da543068e928` |
+| `after/dark-1280/16-tour-step-3.png` | `1f4be093e98090822f5b8ff92d5a8e18459b26afbad1486ebe9bd099daff5c90` |
+| `after/dark-1280/16a-tour-step-1.png` | `489fefe0ad81806bcf3b461759a6a3b481d0dccd0bb5a86639cb9af7e559f7d1` |
+| `after/dark-1280/17-studio-lower.png` | `da403aa747f110f9ee5676b8e403656fecb40c411c5110c5276e01979b183f64` |
+| `after/es-1280/01-studio-home.png` | `e8bd83fb13913f7c3bae12142edfaa6b55275dcac2999325902e35e3f60ba7e3` |
+| `after/es-1280/02-worlds.png` | `6d563f39eccadb91086b5d3fb100fc3323ccde22003e414f7cabcf7fd73e7971` |
+| `after/es-1280/03-discover.png` | `de5a0f668b15e036cb02af45bf678acf7a7a62ef898111356c508463daa2f423` |
+| `after/light-1024/01-studio-home.png` | `a00c662d91acd5a220099dc84efb649909e8bd0a975995906859719fa88c0ace` |
+| `after/light-1024/02-worlds.png` | `95e13e3b33b63b7df239be7d699ff7e8e3a74655ea59cafea61c8f3833987742` |
+| `after/light-1024/02b-worlds-phone-menu.png` | `27f625924121475f3bfcbae260c549ea022453bc7f0270bcf348df9d4556db67` |
+| `after/light-1024/03-discover.png` | `d5c23cce0092d7b57570b3e9f63471493ed0cda62657fe43de9061f521a79863` |
+| `after/light-1024/04-discover-detail.png` | `b69c3b6aaf327750042c58115fc348970d183a74ebde28ce1adffe244dff1bf0` |
+| `after/light-1024/05-library-consoles.png` | `1037069e289981b0eb4e010a79a4bf91f0f8bce15248c40ae5ee948a9a48e5ab` |
+| `after/light-1024/06-library-games.png` | `7eff026a01da3bf2d3852f0f5318ce52645417c096bf008a3342724ba8cdf0d6` |
+| `after/light-1024/07-library-controllers.png` | `ec9c2adbe8904da0b6d47f7921dee650e4c25759b2850e5b3430c149328cf98c` |
+| `after/light-1024/08-create-select.png` | `df0408a0a226fd07063dc7d9928d241e97c5ef76ea5b335dd245ac7e9f36f35d` |
+| `after/light-1024/08b-create-url-n64.png` | `cbea0aa6110ea21da200edc9be3631ccc56e6f11a36588e63f6e445872fbf1fc` |
+| `after/light-1024/08c-create-library-source.png` | `f9ea9730a10b56af686d6b4b256447d390c26be45943f572737702c57d678b64` |
+| `after/light-1024/09-create-configure.png` | `e0c6027d067a860087ad12bd63789ec844c27c2a25939376182e54dfc422fa13` |
+| `after/light-1024/10-create-review.png` | `05189cf206bbe24c4fffc5505417e423b595cb70b034cdbd1c0d39c8c93e5751` |
+| `after/light-1024/11-manifest-editor.png` | `429d5c5f1224d09cf12fabbfaff0ff999e5c9dabb03eb6b594a26eb7f120365a` |
+| `after/light-1024/12-settings-01-appearance.png` | `fe78a6d1b96eb0f81bb6b6407eaad8b8e918369b71c05941c95e2025707e5ba8` |
+| `after/light-1024/12-settings-02-language.png` | `802f2409f6c481edd9747c63b4637bb8d99fa4512d031e85f05695b41cd3c01f` |
+| `after/light-1024/12-settings-03-runtime.png` | `0494221b11d2680ed50e1686ce6a774e9cd52de5f769b539a279b580a5c91f02` |
+| `after/light-1024/12-settings-04-registry.png` | `c38b1a783548fae431ecf0fafcddf910d25400713c61664131068cb50a09d1f8` |
+| `after/light-1024/12-settings-05-library.png` | `cd62dc696617bdf6251fa94b6aa9e2b6adc711a72109f8e84c3d10a26c79e8ce` |
+| `after/light-1024/12-settings-06-sandboxes.png` | `a1e58f3b79eca9370f4a49dbceb6905a77e044b2c9fbd9cbddf7e77e9e66a513` |
+| `after/light-1024/12-settings-07-controllers.png` | `7d5d57ef1ffe7002d158616d183204dcd7de7ca8043ab3ad2032a66af1a22a5c` |
+| `after/light-1024/12-settings-08-menuBar.png` | `19424e504494e5e6c5247e7e4f5800f9f35760529496c32d336fa714cbd372fb` |
+| `after/light-1024/12-settings-09-about.png` | `7ffbe774ecfdde031c84f953a577c4b996bc58b515a054b47d4457fd12a15d83` |
+| `after/light-1024/15-discover-empty-filter.png` | `33bbaf3f3c9635af78813a4fca699ac14ea5b0af6ea1fc93524c96cc93983ee5` |
+| `after/light-1024/15b-discover-filter-consoles.png` | `11524815cd9af65cd33d2c0c989bbad5d0fac582e80b73aba8fc05c13d1cb96a` |
+| `after/light-1024/16-tour-step-3.png` | `0b47229bed0ecc792f4365f9fb76307983d79451f58fbde971f216abbe637485` |
+| `after/light-1024/16a-tour-step-1.png` | `08bb0ceccf5d916056b969877fea464cacdfcbee4fc2439bbd7004345f4862e3` |
+| `after/light-1024/17-studio-lower.png` | `b58471e357d48f219679eab2651d1e72022387930facd0466eba35ffea44aab8` |
+| `after/light-1280/01-studio-home.png` | `051b8f0be976c98221f998cb66e085842315d46d5a32d5a77987dcc4387ba911` |
+| `after/light-1280/02-worlds.png` | `1c8c4aab4bdf06be46016f35aec5e276c02a756aae549444151bea9c52bbffc4` |
+| `after/light-1280/02b-worlds-phone-menu.png` | `2f93b8a5c2813964f030c83d6e1ccb838b91fea8b41c5f105a361731d83d3fe8` |
+| `after/light-1280/03-discover.png` | `d470a31354e709df25236fdb94a439aaf8b9427541dd1d71dfda7e9cb9b84caa` |
+| `after/light-1280/04-discover-detail.png` | `6cc76563feee6daea0191c66f02b11a5c569aa4d6896c8a1c51bf1a3f3b8aa37` |
+| `after/light-1280/05-library-consoles.png` | `6e866a34930529547a7d2d7b0657510f00fd072915113cd494d701a43f501ebf` |
+| `after/light-1280/06-library-games.png` | `22a08c98e65bea5d71b211d6048fc83cba0767e206c139a38cdee3fdb09ab8de` |
+| `after/light-1280/07-library-controllers.png` | `806cf9bb58d558d7b8001238457b3f7ebc8063a59d77aaa100e0d7182dc0db45` |
+| `after/light-1280/08-create-select.png` | `a8a8585adffaa56bb68933c535943fe050b8a6e981044be2edcfb2e1c803f930` |
+| `after/light-1280/08b-create-url-n64.png` | `5078e56c7f055065de1cdb2919af937d718bc4cd70b03ad1953366588e507af3` |
+| `after/light-1280/08c-create-library-source.png` | `e2547b412705800b97842fb869ec78fea6b896b8f48e8ac9caa196a4139fbbfb` |
+| `after/light-1280/09-create-configure.png` | `3efb0b7dd0f7507200c97999706577ff24feb18c987d393a9322c557ad443b6b` |
+| `after/light-1280/10-create-review.png` | `29fcdead5a8427d17cf153fa40817418323cd8bf10eda1100fc6eb7fb90e8851` |
+| `after/light-1280/11-manifest-editor.png` | `280c5b506ab8f2af127825aec590650ac676050b6366cf9d058cadd91184f5d6` |
+| `after/light-1280/12-settings-01-appearance.png` | `f72169ebe0dd94c368a7a47b4c2300540ce8ab7c7c9bc09ff09e5defcb8a7823` |
+| `after/light-1280/12-settings-02-language.png` | `4e213568d2c13efe0863c6321cf3919d837777ed3b3d333ee615c1d5ae604375` |
+| `after/light-1280/12-settings-03-runtime.png` | `ad70a64fee84559b1239df1c93e75c3e4b507a2682d8189a903c0f9a4eafb1f6` |
+| `after/light-1280/12-settings-04-registry.png` | `31bee9657a8655ad81b0865892c77056d299050a8d566b87f91766d7a91c18a9` |
+| `after/light-1280/12-settings-05-library.png` | `c31c00ff823d8d33a931e62400cbe97fe444072f34f1ac9c487d3f35c75a3fb3` |
+| `after/light-1280/12-settings-06-sandboxes.png` | `7538a3290e08cca879a38b777f4ddccac9e89b358b35635bb4a9814fa7540c4c` |
+| `after/light-1280/12-settings-07-controllers.png` | `5cc0a11c6bbccc05faa1806630da2a791927bc5061eb36054bbe30f3dbf1ed84` |
+| `after/light-1280/12-settings-08-menuBar.png` | `6a17868e2f6a6b83bd7eedb6282072b7e182c68b14a50a23d23228dbdf757a0e` |
+| `after/light-1280/12-settings-09-about.png` | `b69f72164f3993aef08c2462ae87e8a641878ce2436b264b487662ae81406942` |
+| `after/light-1280/15-discover-empty-filter.png` | `192dc1221e3ae8f203e37a3f36db365b13324a4c4ed5fc801ca453048450f1a5` |
+| `after/light-1280/15b-discover-filter-consoles.png` | `c6cd1d910c122d95cbd2a926c8b55ed48656060536bb2b22040def619ab5bb88` |
+| `after/light-1280/16-tour-step-3.png` | `350a444103d99b39e1c54ed528ab74913e2a79373e4db113cbc1ef44188692b9` |
+| `after/light-1280/16a-tour-step-1.png` | `ae5e67f1d2c1b73988dbe0506ff8508b2d1a7507c479d70fbeb975fd6434f0df` |
+| `after/light-1280/17-studio-lower.png` | `bca9fb263ed772c5c3a9323c66dc6a96462a16ce2ae2401386ceb270e9b252b3` |
+| `after/logo/rail-dark.png` | `b2edc23b921de5e98a9d205431aa53af99d7aa4841b7f5a441c1027f5e10b088` |
+| `after/logo/rail-light.png` | `4877195979e3c44440eb71c0ea2949d292ddac75bfa3f8209c6aadfc008bfceb` |
 | `after/player/player-overlay-hidden.png` | `4003f827eaec3f241884ce15ef1e2639b23bfcbe0fa6e880d7199843a0e6db61` |
 | `after/player/player-overlay-visible.png` | `d405a71a3e58c9c18620c22c44e3ba09c095dc081bbe28e6bfdf323a94ec9a60` |
-| `after/reduced-motion/01-studio-home.png` | `3fa0332434e5bdaa49fea4f8b09e6c29089dff24a296522d75f63ef60fa6db4c` |
-| `after/reduced-motion/02-worlds.png` | `f0d46c09cf615bd9659811950f3204c5f97e61c9933a3a2dbe81760406a9795f` |
-| `after/reduced-motion/02b-worlds-phone-menu.png` | `780bfb7e253a99f0924b52bffe36912c71bd0ef6ed3ed569a243d709a87b6316` |
-| `after/reduced-motion/03-discover.png` | `da9e604bc484ebaceb1a5b05a41202c42e8c3cfdfb0da2cfd23aebbaad6029a4` |
-| `after/settings-roundtrip/after-reset-appearance.png` | `ccffe87af90a5d44dc375fc81fbae20cb77a9e34c1517689a26f419e5c53a40b` |
-| `after/settings-roundtrip/change-about.png` | `7efca7864a0b27ce0f66b9975a46c2edc6884917649330391989482908885934` |
-| `after/settings-roundtrip/change-appearance.png` | `a68d16d5064e534d6d977afb42e256da30eecdf024ee94aae66516e18adc5813` |
-| `after/settings-roundtrip/change-controllers.png` | `635f9493e046fe8e7164b1ae513c7851b772d7d63e590fd019e3680ca8c589ee` |
-| `after/settings-roundtrip/change-language.png` | `ed78ca604cdea648d53d2e7a94f37650f649d287cc25cd618bd03835846d72b0` |
-| `after/settings-roundtrip/change-library.png` | `ce31c87d009947304f58a05440e922f408d2404eca7fe43adb061c8eeb5add2b` |
-| `after/settings-roundtrip/change-menuBar.png` | `6fb4f7cfabb298b203b2c2c64b237c7b18f9bd938b445aba66c86ca6a01317ce` |
-| `after/settings-roundtrip/change-registry.png` | `3c52631dc765ad66066d26dd4370f2525262a8fa4b7c55f162bbf5d231a09de3` |
-| `after/settings-roundtrip/change-runtime.png` | `ec0464f66498a4b7058138b9ef145399a9ca022ff3b87fd8c6a3d538fc25a0f0` |
-| `after/settings-roundtrip/change-sandboxes.png` | `a5cf712996e229664baf262b6cce481e737c50dfe9bf371c7b4e967571a763e5` |
-| `after/settings-roundtrip/relaunch-about.png` | `7efca7864a0b27ce0f66b9975a46c2edc6884917649330391989482908885934` |
-| `after/settings-roundtrip/relaunch-appearance.png` | `a788fa48b6ddb4f0c6ad7078a332bd058177723039efc8062edf1852c0179c64` |
-| `after/settings-roundtrip/relaunch-controllers.png` | `b7628e204521e04a53068a165a1a07b8c2b48a6fa5a4ee421ffd5bc700df79e6` |
-| `after/settings-roundtrip/relaunch-language.png` | `7b26cfefaabb20ce0763577c4dfdb7ffda2b9e59e8a9ef5a1bb766ec62fdcecc` |
-| `after/settings-roundtrip/relaunch-library.png` | `ce31c87d009947304f58a05440e922f408d2404eca7fe43adb061c8eeb5add2b` |
-| `after/settings-roundtrip/relaunch-menuBar.png` | `f0288a6704930fe3693384aceb479e67e925bfec58ba88440ad24a6408bd1dff` |
-| `after/settings-roundtrip/relaunch-registry.png` | `3c52631dc765ad66066d26dd4370f2525262a8fa4b7c55f162bbf5d231a09de3` |
-| `after/settings-roundtrip/relaunch-runtime.png` | `ec0464f66498a4b7058138b9ef145399a9ca022ff3b87fd8c6a3d538fc25a0f0` |
-| `after/settings-roundtrip/relaunch-sandboxes.png` | `3afe2c6fcb5397b644ed7c18f8a65c7436860d1585b87c1a186a6868733c4eda` |
+| `after/reduced-motion/01-studio-home.png` | `d494d2571760ba46dfc43241814d9e9b2799fb3bb074c2631aa7dea7512df083` |
+| `after/reduced-motion/02-worlds.png` | `d34950a3920fc3c81163fcd3056dfa03cb7e673dc139ef9f20bdc0198f9631ce` |
+| `after/reduced-motion/02b-worlds-phone-menu.png` | `7ebf122ff36366f8e2d3a3d0f3c017332435208820a910ae13ec80d36dce3303` |
+| `after/reduced-motion/03-discover.png` | `6391b366f462ec430ae643384fe7fdee3ec1ee848212e84b9e3fd1c36dec5921` |
+| `after/sandbox-preview/first-boot-1.png` | `f4df0c836dff836c3e54a10f5b355e7efa797e07d1f5cc74b6337a6b3c3f64fe` |
+| `after/sandbox-preview/first-boot-2.png` | `82c82fdcec6ebab75c06e663b98d4a897c8e60fe8c703c05cdebde0ecb2ffab6` |
+| `after/sandbox-preview/studio-active-sandboxes.png` | `1a7d0847e21c157a1fbdeab4b1e3ed54e8ab1385b346e7afb80ab6b0e2780314` |
+| `after/sandbox-preview/worlds-inspector.png` | `df6b53dc3e44ca56b0e858c16b400ea029e24901a8f9c07cea8a090fba606e43` |
+| `after/settings-roundtrip/after-reset-appearance.png` | `e9a97e9ff46243f3a4348cac21bdf05e07596cad5f69a3b46e9f272cb5c1fee6` |
+| `after/settings-roundtrip/change-about.png` | `c99f25ba10c3262f719d9608df31a55f07a44e931957f676fb7c2f1279f88b82` |
+| `after/settings-roundtrip/change-appearance.png` | `2fe25ccc009727c8085a2c204de973b3144bc4974e5ab9d316b7362ce53c7b75` |
+| `after/settings-roundtrip/change-controllers.png` | `86300a16abfc715e2bae2b93869f4790fa60160594edd9c6c4fbbc351764a80b` |
+| `after/settings-roundtrip/change-language.png` | `9c7cc2e8a9081f14215cf3aca9f1710a805507b3530400d071d38202a5a94b1a` |
+| `after/settings-roundtrip/change-library.png` | `3b2c5ea254af9d44d569e56fa8431924f4537251d1df39ace3eacbc6ea75f216` |
+| `after/settings-roundtrip/change-menuBar.png` | `2ee476991b1084da6bc56695f3cabc6ad4aba9b6141cef492644c6565d25fdb9` |
+| `after/settings-roundtrip/change-registry.png` | `d668e409500591ea6e971ae614a8399c2f0bbed0651b96c941622ad7f0f225b3` |
+| `after/settings-roundtrip/change-runtime.png` | `88760510371c35a5f925789b0b79c7106261c7c327f4eed34d16357364a75980` |
+| `after/settings-roundtrip/change-sandboxes.png` | `0c530c0be933ac1bd4eb5669db5b29c80d2d602136dd41f9026dcc8c76187757` |
+| `after/settings-roundtrip/relaunch-about.png` | `15be6825aff0fbf03ac5cea0970e83c61de985e365d6d08d395573adc9d6770e` |
+| `after/settings-roundtrip/relaunch-appearance.png` | `141d7ba35b7c59f4635c9413dd2ad943c31687869edfb44f1e013d45ad552651` |
+| `after/settings-roundtrip/relaunch-controllers.png` | `bd7d375e896b2c76ed34a1afc209e5d311f5b6bf7db6f370b4bcb798988c4338` |
+| `after/settings-roundtrip/relaunch-language.png` | `bc3a12ee045ceb17eda7658d7bb0975bd6befbd0a62464437ace10838e49bd52` |
+| `after/settings-roundtrip/relaunch-library.png` | `449715093acb039e07ac03a4ba24218530db4bf983342af6eadf56d92c9e9c8c` |
+| `after/settings-roundtrip/relaunch-menuBar.png` | `8fb1a382bcc8cc29d152b66f15890d5ef94bbb18d5d820ea03b39064d3dc4ba9` |
+| `after/settings-roundtrip/relaunch-registry.png` | `aafa66e48082e025a0de3701911e314cc85001816b73e790e56861c7ec4333bd` |
+| `after/settings-roundtrip/relaunch-runtime.png` | `bce557cf44dcde1119c191b1ecac60c194121d350b2326b0012f81d50cfcece3` |
+| `after/settings-roundtrip/relaunch-sandboxes.png` | `3bfc73c721ff9434b62b44c41c0b0cbea98c74fe8d936c2f02776b23e327cb75` |
 | `before/dark-1280/01-studio-home.png` | `c6815bf8fc4026e43ed2da0c16ddd187ec92c6bf11c39100beb65a3c6ed128e2` |
 | `before/dark-1280/02-worlds.png` | `a80f9f7873c6e4a76fb9b00a64ee184c6e886a75e2e4e4bd991861a3e078736d` |
 | `before/dark-1280/02b-worlds-phone-menu.png` | `6a8d7db2e40aac0924fb43351e37237069598c6c0d7d0dcf70631d8b833fe9d2` |
