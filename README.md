@@ -1,61 +1,166 @@
-<p><img src="desktop/assets/brand/lockup-light.svg" alt="Kitty" width="304" /></p>
+<p align="center">
+  <img src="docs/readme/hero.png" alt="Kitty, the game composer: a pixel tuxedo cat with lime headphones on a console, over voxel cubes and a row of grass blocks" width="100%" />
+</p>
 
-# Kitty
+<p align="center">
+  <a href="https://github.com/EnzoVezzaro/game-composer/releases/tag/v0.2.0"><img src="https://img.shields.io/badge/release-v0.2.0-b6f03c?style=flat-square&labelColor=100b18" alt="Release v0.2.0" /></a>
+  <a href="https://www.npmjs.com/package/@kitty-game-composer/sdk"><img src="https://img.shields.io/npm/v/@kitty-game-composer/sdk?style=flat-square&label=npm%20sdk&color=57b8ff&labelColor=100b18" alt="npm version of @kitty-game-composer/sdk" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-a77bff?style=flat-square&labelColor=100b18" alt="MIT license" /></a>
+  <img src="https://img.shields.io/badge/host-Linux-43e0c2?style=flat-square&labelColor=100b18" alt="Target host: Linux" />
+  <img src="https://img.shields.io/badge/dev-macOS-43e0c2?style=flat-square&labelColor=100b18" alt="Development host: macOS" />
+  <img src="https://img.shields.io/badge/games-homebrew%20only-ff8fb8?style=flat-square&labelColor=100b18" alt="Homebrew games only" />
+</p>
 
-**Repository:** [github.com/EnzoVezzaro/game-composer](https://github.com/EnzoVezzaro/game-composer) · **Releases:** [download and changelog](https://github.com/EnzoVezzaro/game-composer/releases) · **Issues:** [report a problem](https://github.com/EnzoVezzaro/game-composer/issues)
+<p align="center">
+  <img src="docs/readme/strip.svg" alt="Terminal line: gamecompose up, then manifest ok, sha-256 ok, kiri sandbox up, player on 127.0.0.1" width="100%" />
+</p>
 
-Kitty describes a game session in `gamecomposer.yml` and launches it through the local Kiri runtime. A manifest declares the guest environment, emulator, game asset, controls, resources, storage, network, and player output. Kitty invokes the Kiri CLI, not the Docker CLI: there is no user-managed Docker daemon, Compose file, or image to install. Kiri is a Docker-API-compatible container runtime, so the adapter builds and runs container images — through Kiri, not through Docker.
+**Kitty is a desktop game composer.** You describe a retro game session in one `gamecomposer.yml` (emulator, game, controls, resources, saves) and Kitty runs it in a Linux sandbox through the local [Kiri](docs/architecture.md) runtime, then opens it in its own player window.
 
-## Current status
+Every asset is pinned by URL and SHA-256, the player listens on `127.0.0.1` only, and the catalog ships open-licensed homebrew. No commercial ROMs, BIOS files or firmware are bundled or linked.
 
-- **Working:** Python CLI manifest validation, SHA-256 checked URL downloads, Kiri lifecycle (`config`, `up`, `ps`/`status`, `logs`, `stop`, `down`), a browser-based NES example, and a TypeScript SDK scaffold.
-- **Prototype:** Electron desktop app (`desktop/`): template picker, manifest validation and a sandboxes view wired to the Python runtime through the SDK. A real running sandbox has not been verified from the app yet.
-- **Not implemented:** native streaming from a remote host, public game catalog, cross-host scheduling, or a guest OS other than Linux containers.
-- **Platforms:** Linux is the target host and the only guest OS in scope. macOS is the current development host, with Kiri running through its VM. Windows and SteamOS hosts are out of scope for now. The manifest schema also recognizes Windows, macOS, and SteamOS guest values, but the Kiri adapter rejects them before launch.
+<p align="center">
+  <a href="#-feature-tour">Feature tour</a> ·
+  <a href="#-quickstart">Quickstart</a> ·
+  <a href="#-sdk">SDK</a> ·
+  <a href="#-how-it-works">How it works</a> ·
+  <a href="#-consoles">Consoles</a> ·
+  <a href="#-roadmap">Roadmap</a> ·
+  <a href="#-contributing">Contributing</a>
+</p>
 
-## Quick start
+---
 
-Requirements: Linux target host (or macOS development host), Python 3.10+, and an installed, running Kiri CLI available as `kiri` on `PATH`.
+## 🎮 Feature tour
+
+All screenshots are captures of the v0.2.0 desktop app on macOS, light theme with the lime accent.
+
+<p align="center">
+  <img src="landing/assets/screenshots/studio-home-1600.webp" alt="Kitty Studio home: a voxel island, Open file button, runtime and registry status chips, and quick-start cards for Create, Discover and Worlds" width="100%" />
+  <br /><sub><b>Studio.</b> Home base. Runtime and registry status, open projects, and a Three.js voxel island that stays still under reduced motion.</sub>
+</p>
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="landing/assets/screenshots/discover-1600.webp" alt="Discover view listing registry templates, consoles, games and controllers" />
+      <br /><sub><b>Discover.</b> Browse the registry: templates, consoles, games and controllers, each with its licence and size before anything downloads.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <img src="landing/assets/screenshots/library-consoles-1600.webp" alt="Library view with the Consoles tab open" />
+      <br /><sub><b>Library.</b> Your consoles, games and controllers. Games can be any file from your disk; Kitty hashes it locally and never uploads it.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="landing/assets/screenshots/create-select-1600.webp" alt="Create flow, select stage: choosing a console, game and controller" />
+      <br /><sub><b>Create.</b> Three stages: pick a console, game and controller, configure, then review the generated manifest before launch.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <img src="landing/assets/screenshots/create-review-1600.webp" alt="Create flow, review stage showing the generated gamecomposer.yml" />
+      <br /><sub><b>Review.</b> The exact <code>gamecomposer.yml</code> that will run, validated by the Python core. Nothing starts until you press Create.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="landing/assets/screenshots/worlds-1600.webp" alt="Worlds view with one card per project and live sandbox state" />
+      <br /><sub><b>Worlds.</b> One card per project. Actions follow each sandbox's live state from Kiri, and destructive ones ask first.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <img src="landing/assets/screenshots/settings-runtime-1600.webp" alt="Settings, runtime section showing detected Python and Kiri values" />
+      <br /><sub><b>Settings.</b> Shows the values Kitty actually uses, detected or yours, with Re-detect. Controllers get a live input test.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="landing/assets/screenshots/player-overlay-shown-1600.webp" alt="Kitty player with the overlay open: pause, save slots, volume, speed, keymap and on-screen pad" />
+      <br /><sub><b>Player, overlay on.</b> Pause and reset, save slots, volume, fullscreen, screenshot, speed, keymap, on-screen pad and gamepad status.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <img src="landing/assets/screenshots/player-overlay-hidden-1600.webp" alt="Kitty player with the overlay hidden, the game filling the window" />
+      <br /><sub><b>Player, overlay off.</b> Press <kbd>H</kbd>. The game fills a window sized to a whole multiple of the console's native resolution.</sub>
+    </td>
+  </tr>
+</table>
+
+Also in v0.2.0: light and dark themes with four accents (0 axe colour-contrast violations across all 16 combinations, see [the audit](docs/CONTRAST-AUDIT.md)), EN/ES copy, an onboarding tour, and a phone controller you pair by QR code on the same local network.
+
+## ⚡ Quickstart
+
+There is no installer yet. Run from source.
+
+**You need:** a Linux host (or macOS as a dev host, with Kiri in its VM), Python 3.10+, Node.js 18+ for the desktop app, and the [Kiri](docs/architecture.md) CLI running and on `PATH` as `kiri`.
 
 ```sh
+git clone https://github.com/EnzoVezzaro/game-composer.git
+cd game-composer
+
+# Python core + CLI
 python3 -m venv .venv
+.venv/bin/python -m pip install -e .
+
+# Desktop app
+npm --prefix sdk ci && npm --prefix sdk run build
+npm --prefix desktop ci
+npm --prefix desktop start
+```
+
+The desktop app finds Python on its own: `GAMECOMPOSER_PYTHON`, then the repo `.venv`, then `python3` on `PATH`.
+
+Prefer the terminal? The CLI is `gamecompose`:
+
+```sh
 source .venv/bin/activate
-python -m pip install -e .
-gamecompose config
-gamecompose up
+gamecompose config                                   # validate gamecomposer.yml, print normalized JSON
+gamecompose up                                       # check digests, build the guest on Kiri, open the player
+gamecompose --file examples/snes/gamecomposer.yml up # the SNES homebrew example
+gamecompose ps && gamecompose logs nes
+gamecompose down                                     # remove containers, keep saves
 ```
 
-`up` validates both remote assets against the manifest's SHA-256 values, builds the Kiri guest image, starts the service, and opens its loopback player URL. Use `gamecompose --no-open up` to keep the URL in the terminal. The default project is `gamecomposer.yml`.
+`up --new` starts a second copy of the same manifest and `-i ID` addresses it. `ls --json` lists every Kiri-managed instance. Exit codes: `0` ok, `1` runtime error, `2` bad input or manifest. Full CLI reference: [docs/user-guide.md](docs/user-guide.md).
 
-To launch the SNES homebrew example instead:
+## 📦 SDK
+
+The TypeScript contract for manifests and lifecycle calls is on npm as [`@kitty-game-composer/sdk`](https://www.npmjs.com/package/@kitty-game-composer/sdk) (MIT, Node.js 18+, ES modules).
 
 ```sh
-gamecompose --file examples/snes/gamecomposer.yml up
+npm install @kitty-game-composer/sdk
 ```
 
-The SNES example uses EmulatorJS 4.2.3 and the open-source *Kit’s Rooftop Run* ROM. The manifest pins exact URLs and digests. See [the SNES example notes](examples/snes/README.md) for attribution and external CDN requirements.
+```js
+import { parseConfig, createGameComposerClient } from '@kitty-game-composer/sdk';
 
-Stop or remove runtime sessions with:
+const source = await (await import('node:fs/promises')).readFile('gamecomposer.yml', 'utf8');
+const config = parseConfig(source, { sourceName: 'gamecomposer.yml' });
 
-```sh
-gamecompose ps
-gamecompose logs nes
-gamecompose down
+const client = createGameComposerClient({
+  async invoke({ operation, projectDirectory, configPath, signal }) {
+    // Delegate to your CLI, API, or runtime adapter.
+    return runtime.invoke({ operation, projectDirectory, configPath, signal });
+  },
+});
+
+await client.up({ projectDirectory: process.cwd(), services: ['nes'], instance: '1' });
 ```
 
-For the SNES project, pass `--file examples/snes/gamecomposer.yml` to each command.
+The SDK is transport-agnostic: you bring the adapter. Details in [sdk/README.md](sdk/README.md).
 
-### Desktop player window
+## 🧩 How it works
 
-"Open player" in the desktop app (sandboxes view or menu bar) opens a dedicated native Electron window titled **Kitty player**; it never hands the loopback URL to the system browser. The window is sized to the game view: the NES canvas is 256×240 pixels and is drawn at 4× in the native window, so its content area is **1024×960** (`useContentSize: true`, preserving the 256:240 aspect ratio). The choice is declared in `desktop/src/player-window.cjs` and shared by the IPC and tray paths.
+<p align="center">
+  <img src="docs/readme/pipeline.svg" alt="Pipeline: gamecomposer.yml, then the Python validator (JSON Schema, paths, SHA-256 per asset), then the Kiri runtime (Linux sandbox, no Docker daemon), then the Kitty player on 127.0.0.1" width="100%" />
+</p>
 
-The player's Play / Save / Load commands sit in a translucent overlay over the game. Toggle it with the on-screen **Hide controls (H) / Show controls (H)** button or the **H** key; when hidden, a persistent hint explains how to bring it back. Hiding the overlay only hides its DOM — the canvas, frame loop, WebSocket stream and audio keep running.
+1. **Manifest.** The desktop app, the CLI and the SDK all work from one `gamecomposer.yml` (`apiVersion: gamecomposer.dev/v0.2`).
+2. **Validation.** The Python core checks it against [the JSON Schema](specs/game-compose.schema.json), resolves paths inside the project, and downloads each URL source to a content-addressed cache. A digest mismatch stops the launch.
+3. **Kiri.** Kitty calls the Kiri CLI with an argument vector (never a shell string, never `docker`). Kiri builds and runs the Linux guest; assets mount read-only and only declared save folders are writable.
+4. **Player.** The guest serves its player on loopback and Kitty opens it in a native window. Nothing is streamed over the internet.
 
-## Manifest
-
-`gamecomposer.yml` is the default project. `apiVersion: gamecomposer.dev/v0.2` supports a local project-relative `path` or HTTPS `url` plus a required SHA-256 for each emulator/game source. This example is intentionally explicit:
+A manifest, trimmed:
 
 ```yaml
+apiVersion: gamecomposer.dev/v0.2
 services:
   nes:
     environment:
@@ -73,49 +178,66 @@ services:
         sha256: 05122457672f95fcf2ee518c3f37e506617725c2d031100b1b1c8b7785068ea3
 ```
 
-The real manifest includes the complete runtime and player settings. URL sources are downloaded to a content-addressed project cache, checked against their declared digest, and mounted read-only. A mismatch aborts launch.
+The full file is [gamecomposer.yml](gamecomposer.yml); the format is specified in [docs/GAMECOMPOSER-SPEC.md](docs/GAMECOMPOSER-SPEC.md).
 
-## CLI
+## 🕹️ Consoles
 
-The CLI is implemented in `gamecomposer/cli.py` and installed as `gamecompose` (alias `game-compose`) by `pyproject.toml`. `--file`/`-f` selects the manifest (default `gamecomposer.yml`), `--no-open` prevents `up` from opening the player URL in a browser, and `--instance`/`-i` selects an instance (default `1`). `--new` allocates a fresh instance for `up`; `ls [--json]` lists all managed containers from Kiri. `gamecompose --help` prints this same surface.
+Two tiers, and the difference matters.
 
-```text
-gamecompose [--file MANIFEST] [--no-open] [--instance ID] config [SERVICE ...]
-gamecompose [--file MANIFEST] [--no-open] [--instance ID] [--new] up [SERVICE ...]
-gamecompose [--file MANIFEST] [--instance ID] ps|status|logs|stop|down [SERVICE ...]
-gamecompose [--json] ls
-```
+**Public registry** ([`game-composer-registry`](https://github.com/EnzoVezzaro/game-composer-registry), pinned at `v1.0.0`):
 
-`config` parses, validates against `specs/game-compose.schema.json`, resolves project-relative paths, and prints normalized JSON without starting a process. `up` starts requested services on Kiri; selected services include transitive `depends_on` entries. Use `--new up` to start a separate copy, then `-i ID` to address that copy. `ps`/`status`, `logs`, `stop`, and `down` act on exactly the named services of the selected instance; they do not pull in `depends_on`. `stop` refuses a request that would strand an active dependent; `down` removes the selected managed containers but keeps declared save and user-data directories. `ls` reads every managed instance from Kiri, and `ls --json` emits the stable record schema documented in [docs/instances.md](docs/instances.md). Exit codes are 0 on success, 1 for runtime/OS failures, and 2 for invalid input or manifest errors.
+| Console | Emulator | Licence | Homebrew game |
+| --- | --- | --- | --- |
+| NES | JSNES 2.1.0 | Apache-2.0 | *8-Bit Table Tennis* (MIT) |
+| SNES | EmulatorJS 4.2.3 / snes9x | GPL-3.0 | *Pocket Bugs* (MIT) |
 
-## Components and docs
+Plus 10 templates and 3 controllers (NES pad, SNES pad, keyboard).
 
-- [Architecture](docs/architecture.md) — runtime boundaries and current Kiri support.
-- [User guide](docs/user-guide.md) — setup, manifests, lifecycle, and troubleshooting.
-- [Manifest specification](docs/GAMECOMPOSER-SPEC.md) and [JSON Schema](specs/game-compose.schema.json).
-- [Interfaces](specs/interfaces-v0.1.md) — CLI, SDK, desktop, and browser boundaries; see status notes for implemented vs planned APIs.
-- [Platform matrix](docs/PLATFORM-MATRIX.md), [player UX](docs/PLAYER-UX.md), [landscape](docs/research/project-landscape.md), and [review notes](docs/REVIEW-NOTES.md).
-- [E2E strategy](tests/e2e-strategy/STRATEGY.md) and [evidence template](tests/e2e-strategy/REPORT_TEMPLATE.md).
-- [Desktop shell](desktop/README.md) — prototype status and remaining integration seam.
-- [Roadmap](docs/roadmap.md) and [acceptance](docs/acceptance.md).
+**Local example:** N64 through gopher64 1.2.4 (GPL-3.0) with *Tortimer* (MIT homebrew). Its image lives in [examples/n64](examples/n64) and the app adds it to the catalog locally; it is not in the public registry.
 
-## Runtime and safety boundaries
+**Staged, not public yet** ([registry-staging/](registry-staging)): 13 EmulatorJS console cores for NES, SNES, Game Boy, Game Boy Color, GBA, Atari 2600, Master System, Neo Geo Pocket, WonderSwan and Virtual Boy, with 40 open-licensed homebrew games and 11 controllers. Each one passed a real Kiri session and every game is pinned by URL and SHA-256. The app merges them into its local catalog; they reach the public registry only after owner review. Evidence: [docs/REGISTRY-EXPANSION.md](docs/REGISTRY-EXPANSION.md).
 
-- Kitty calls the Kiri CLI through an argument vector (`gamecomposer/runtime.py`); it never invokes `docker` or brings up a Docker daemon. Kiri builds and runs the container images, so images exist as an implementation detail, not a user-managed dependency.
-- Kiri runs Linux containers. Windows, macOS, and SteamOS guest requests are accepted by the schema but rejected before launch by the current adapter.
-- This repository does not bundle commercial ROMs, BIOS files, proprietary keys, or console firmware. Example game sources are homebrew and identified with their licenses.
-- URL sources must use HTTPS and include SHA-256. Asset sizes can be bounded with `maxBytes`. Save paths must remain inside the project directory.
-- Local player links bind to loopback. The example uses the operator's browser to render the game; it is not remote/Internet game streaming.
-- The declared controller map is descriptive. Keyboard controls work in the NES player; actual gamepad behavior must be verified per browser/device. SNES gamepad mapping is supplied by EmulatorJS and the web browser.
+Only BIOS-free cores are eligible. Kitty has no legal BIOS distribution path, so consoles that need one are out.
 
-## TypeScript SDK and desktop app
+## 🗺️ Roadmap
 
-The `sdk/` package contains TypeScript manifest/configuration and lifecycle types with a unit-test scaffold. It does not yet share a running host service with the Python CLI. The Electron `desktop/` shell is likewise a scaffold: it displays an unverified contract and disables lifecycle actions until an adapter is connected. Neither is presented as a fully integrated production surface.
+- [x] Manifest schema, Python validation, SHA-256 checked URL sources
+- [x] Kiri lifecycle: `config`, `up`, `ps`, `logs`, `stop`, `down`, multiple instances
+- [x] Desktop app: Studio, Discover, Library, Create, Worlds, Settings, shared player
+- [x] SDK on npm
+- [ ] Publish the staged consoles, games and controllers to the public registry
+- [ ] Installer / packaged builds for Linux
+- [ ] Wider controller verification per browser and device
+- [ ] Remote streaming (not started; today the player is loopback only)
 
-## Verification
+Windows and SteamOS hosts are out of scope for now. The longer plan, with its gates, is in [docs/roadmap.md](docs/roadmap.md).
 
-See `docs/acceptance.md` for evidence expectations. At commit `321e188` the `config` command was executed against both `examples/nes/gamecomposer.yml` and `examples/snes/gamecomposer.yml` and returned normalized JSON without starting a Kiri process — this is the real artifact behind the "Working" status above and the resolution of review finding R5 in [review notes](docs/REVIEW-NOTES.md). No `up` / E2E launch was recorded for this documentation pass. A successful Kiri start plus HTTP 200 for the player, emulator asset, and ROM would prove asset/runtime delivery; it does not prove controller compatibility, audible output, or low-latency remote streaming, which require separate checks on the target host and browser.
+## 📚 Docs
+
+| Doc | What it covers |
+| --- | --- |
+| [User guide](docs/user-guide.md) | Setup, manifests, lifecycle, troubleshooting |
+| [Architecture](docs/architecture.md) | Runtime boundaries and Kiri support |
+| [Manifest spec](docs/GAMECOMPOSER-SPEC.md) · [schema](specs/game-compose.schema.json) | The `gamecomposer.yml` contract |
+| [Interfaces](specs/interfaces-v0.1.md) | CLI, SDK, desktop and browser boundaries |
+| [Registry](docs/REGISTRY.md) | Registry format, library, sandbox creation |
+| [Instances](docs/instances.md) | Instance identity and `ls --json` records |
+| [Templates](templates/README.md) | The 10 starter manifests |
+| [Desktop app](desktop/README.md) · [SDK](sdk/README.md) | Package-level notes |
+| [Changelog](CHANGELOG.md) | Release history |
+
+## 🛠️ Contributing
+
+Issues and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) for setup, the three test suites and commit style, and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Found a vulnerability? Report it privately as described in [SECURITY.md](SECURITY.md).
+
+The one hard rule: **homebrew and open-licensed content only.** Pull requests that add, link or describe how to get commercial ROMs, BIOS files or firmware will be closed.
+
+## 💚 Support
+
+If Kitty is useful to you, you can support its development on [Ko-fi](https://ko-fi.com/enzojuniorvezzaro) or through [GitHub Sponsors](https://github.com/sponsors/EnzoVezzaro).
 
 ## License
 
-The root project is licensed under MIT. Third-party code and assets retain their own licenses; the example-specific notices are in the corresponding folders.
+[MIT](LICENSE) © 2026 Enzo Vezzaro. Emulators, games and other third-party assets keep their own licences; notices sit next to each example and in [registry-staging/licenses](registry-staging/licenses).
+
+<p align="center"><img src="desktop/assets/brand/logo/kitty-head.png" alt="" width="48" /></p>
