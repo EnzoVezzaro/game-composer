@@ -619,6 +619,26 @@
       await renderWizard();
     } catch (error) { state.error = describe(error); renderWizard(); }
   }
+  // A successful create writes and starts the sandbox, but the renderer keeps
+  // its own opened-project list: refreshing Kiri alone leaves the new sandbox
+  // under "Other sandboxes". Open the project the create API returned so its
+  // Worlds rows appear in this session, without an app restart.
+  async function openCreatedSandbox(created, wizard) {
+    if (!created || typeof studio.openCreatedProject !== 'function') return;
+    const configPath = created.manifestPath || created.configPath;
+    if (typeof configPath !== 'string' || !configPath) return;
+    let config = wizard.document;
+    if (!config && wizard.manifestText) {
+      try { config = (await request('manifest.parse', { text: wizard.manifestText })).document; } catch { /* Kiri records still supply the rows */ }
+    }
+    await studio.openCreatedProject({
+      ...created,
+      configPath,
+      projectId: created.projectId || created.id,
+      config: config || {},
+      origin: { kind: 'created', id: created.id || configPath },
+    });
+  }
   async function createSandbox() {
     const w = state.wizard;
     const payload = {
@@ -632,7 +652,8 @@
     } else {
       Object.assign(payload, { gameId: w.source.id, consoleId: w.consoleId, controllerId: w.controllerId || undefined });
     }
-    await request(operation, payload);
+    const created = await request(operation, payload);
+    try { await openCreatedSandbox(created, w); } catch { /* the sandbox exists; a UI-open failure must not hide success */ }
     state.wizard = null;
     setNotice(t('create.created'));
     navigate('sandboxes', { keepNotice: true });

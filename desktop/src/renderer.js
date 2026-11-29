@@ -1117,6 +1117,23 @@
     selectRow: (key) => setState({ selected: key }),
     openTemplate: (id) => openProject(() => desktop?.openTemplate(id), id),
     openProjectFile: () => openProject(() => desktop?.openProject(), null),
+    // Create writes a sandbox on disk in this session; add the returned
+    // project to the opened list at once so Worlds builds its rows from it
+    // instead of leaving the new sandbox under "Other sandboxes" until restart.
+    openCreatedProject: async (project) => {
+      if (!project || typeof project !== 'object') return null;
+      const configPath = project.configPath || project.manifestPath;
+      if (typeof configPath !== 'string' || !configPath) return null;
+      const opened = {
+        ...project,
+        configPath,
+        projectId: project.projectId || project.id || '',
+        origin: project.origin || { kind: 'created', id: project.id || configPath },
+      };
+      await openProject(() => opened, opened.projectId || opened.id || 'file');
+      await refresh({ quiet: true });
+      return snapshot();
+    },
     onRendererChange: null,
     isReady: () => runtimeReady(),
     // The shell reports the registry.catalog outcome; the chip shows it as is.
