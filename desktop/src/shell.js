@@ -529,6 +529,7 @@
       ['library', t('create.sourceLibrary'), t('create.fromLibrary')],
       ['local', t('create.sourceLocal'), t('create.fromLocal')],
       ['url', t('create.sourceUrl'), t('create.fromUrl')],
+      ['templateFile', t('create.sourceTemplateFile'), t('create.fromTemplateFile')],
     ];
     for (const [type, title, detail] of options) {
       sources.append(node('button', {
@@ -611,6 +612,8 @@
         }));
       form.append(picker('create.pickController', urlControllers, w.controllerId,
         (value) => { w.controllerId = value; composeDraft().then(() => renderWizard()); }));
+    } else if (w.source.type === 'templateFile') {
+      form.append(templateSourcePicker(w));
     } else if (w.source.type === 'library') {
       try {
         state.library = await request('library.list');
@@ -658,6 +661,32 @@
     }
     return holder;
   }
+  // Template from a pinned URL or a local folder: Python fetches/reads it, checks
+  // the pin, and returns the manifest with its `template` provenance block.
+  function templateSourcePicker(w) {
+    const fields = root.GCSourceField;
+    const saved = w.templateSource || { mode: 'url', url: '', sha256: '', path: '' };
+    const input = fields.createSourceInput({ node, button, t, desktop: api }, {
+      kind: 'template', mode: saved.mode, folder: 'only',
+      onChange: (values) => { w.templateSource = values; },
+      onError: (error) => showError(error),
+    });
+    Object.entries({ url: saved.url, sha256: saved.sha256, path: saved.path }).forEach(([key, value]) => { input.inputs[key].value = value || ''; });
+    const load = button(t('create.templateLoad'), async () => {
+      w.templateSource = input.values();
+      const problems = fields.validateSource(w.templateSource, t);
+      if (problems.length) { setNotice(problems.join(' ')); return; }
+      await composeDraft();
+      renderWizard();
+    }, 'primary');
+    load.dataset.action = 'load-template-source';
+    return node('div', { className: 'library-form', dataset: { source: 'templateFile' } }, [input.element, load]);
+  }
+  function templateSourcePayload(w) {
+    const values = w.templateSource || {};
+    return values.mode === 'url' ? { url: String(values.url || '').trim(), sha256: String(values.sha256 || '').trim().toLowerCase() }
+      : { path: String(values.path || '').trim() };
+  }
   function picker(label, options, selected, onChange) {
     const select = node('select', { 'aria-label': t(label) });
     select.append(node('option', { value: '', text: t('field.choose') }));
@@ -691,6 +720,13 @@
     try {
       if (w.source.type === 'url') {
         await composeUrlDraft(w);
+      } else if (w.source.type === 'templateFile') {
+        if (!w.templateSource) return;
+        const planned = await request('sandbox.planTemplateSource', { source: templateSourcePayload(w) });
+        if (planned.missingFiles?.length) {
+          throw new Error(planned.missingFiles.map((item) => `${item.field}: ${item.path}`).join('; '));
+        }
+        w.manifestText = planned.manifestText;
       } else if (w.source.type === 'local') {
         if (!w.romPath) return;
         const composed = await request('sandbox.compose', {
@@ -794,7 +830,10 @@
     };
     let operation = 'sandbox.create';
     if (w.source.type === 'template') payload.templateId = w.source.id;
-    else if (w.source.type === 'local') {
+    else if (w.source.type === 'templateFile') {
+      operation = 'sandbox.createFromTemplateSource';
+      payload.source = templateSourcePayload(w);
+    } else if (w.source.type === 'local') {
       operation = 'sandbox.createLocal';
       Object.assign(payload, { romPath: w.romPath, title: w.title, consoleId: w.consoleId, controllerId: w.controllerId || undefined, coverPath: w.coverPath || undefined });
     } else if (w.source.type === 'url') {
@@ -900,8 +939,10 @@
     const facts = [
       [t('create.name'), w.name], [t('create.description'), w.description || '—'],
       [t('create.source'), w.source.type === 'local' ? w.romPath
-        : w.source.type === 'url' ? `${w.emulatorUrl} + ${w.gameUrl}` : flow.entryName(w.source.id, state.catalog, state.library)],
-      ...(w.source.type === 'template' ? [] : [[t('create.pickConsole'), flow.entryName(w.consoleId, state.catalog, state.library) || '—'],
+        : w.source.type === 'url' ? `${w.emulatorUrl} + ${w.gameUrl}`
+          : w.source.type === 'templateFile' ? (templateSourcePayload(w).url || templateSourcePayload(w).path)
+            : flow.entryName(w.source.id, state.catalog, state.library)],
+      ...(['template', 'templateFile'].includes(w.source.type) ? [] : [[t('create.pickConsole'), flow.entryName(w.consoleId, state.catalog, state.library) || '—'],
         [t('create.pickController'), flow.entryName(w.controllerId, state.catalog, state.library) || '—']]),
       [t('create.declared'), w.document ? t('create.services', { count: Object.keys(w.document.services || {}).length }) : '—'],
       [t('create.validation'), w.validation ? (w.validation.ok ? t('status.valid') : t('status.invalid')) : '—'],

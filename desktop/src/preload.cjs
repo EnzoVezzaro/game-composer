@@ -74,6 +74,7 @@ contextBridge.exposeInMainWorld('gameComposerDesktop', Object.freeze({
   pickRom: () => ipcRenderer.invoke('file:pickRom'),
   pickManifest: () => ipcRenderer.invoke('file:pickManifest'),
   pickCover: () => ipcRenderer.invoke('file:pickCover'),
+  pickPath: (options) => ipcRenderer.invoke('file:pickPath', { folder: options?.folder === true }),
   getSettings: () => ipcRenderer.invoke('settings:get'),
   saveSettings: (value) => ipcRenderer.invoke('settings:save', value),
   resetSettingsGroup: (group) => ipcRenderer.invoke('settings:resetGroup', String(group)),

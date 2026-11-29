@@ -105,7 +105,7 @@ test('the preload exposes only the documented bridge functions', () => {
   const { api } = realBridge();
   assert.deepEqual(Object.keys(api).sort(), [
     'cancelLifecycle', 'captureSandboxPreview', 'checkRuntime', 'closeProject', 'disconnectPhonePad', 'getEffectiveSettings', 'getManifestSchema', 'getSandboxPreview', 'getSettings', 'listSandboxes', 'listTemplates', 'onPhonePadRequest', 'onPhonePadStatus', 'onTrayNavigate', 'openDataFolder', 'openProject', 'openSandboxUrl',
-    'openTemplate', 'phonePadCapabilities', 'pickCover', 'pickManifest', 'pickRom', 'probeSandbox', 'registryRequest', 'resetSettingsGroup', 'restoreProject', 'runLifecycle', 'saveSettings', 'startPhoneController', 'startPhonePad', 'stopPhonePad',
+    'openTemplate', 'phonePadCapabilities', 'pickCover', 'pickManifest', 'pickPath', 'pickRom', 'probeSandbox', 'registryRequest', 'resetSettingsGroup', 'restoreProject', 'runLifecycle', 'saveSettings', 'startPhoneController', 'startPhonePad', 'stopPhonePad',
   ]);
   assert.ok(Object.isFrozen(api));
 });

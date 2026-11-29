@@ -15,6 +15,10 @@
       const console = (items?.consoles || []).find((entry) => entry.id === item.consoleId);
       return [item.platform, console?.name || item.consoleId].filter(Boolean).join(' · ');
     }
+    if (item.source === 'url' || (item.source === 'local' && kind !== 'games')) {
+      const where = item.source === 'url' ? t('library.fromUrl') : (item.role === 'build' ? t('library.fromFolder') : t('library.fromFile'));
+      return [kind === 'controllers' ? (item.platforms || []).join('/') : item.platform, item.baseId, where].filter(Boolean).join(' · ');
+    }
     if (item.source !== 'config') return item.platform || '';
     if (kind === 'consoles') {
       const s = item.settings || {};

@@ -13,8 +13,65 @@
   const KIND_FOR_ROUTE = Object.freeze({ consoles: 'console', games: 'game', controllers: 'controller' });
   const CONFIRM_MS = 4000;
 
+  // Where each Add form can take its item from. The first origin is the existing form.
+  const ORIGINS = Object.freeze({ console: ['registry', 'source'], controller: ['registry', 'source'], game: ['file', 'url'] });
+
+  function sourceModule(ctx) {
+    if (ctx.sourceField) return ctx.sourceField;
+    if (typeof window !== 'undefined' && window.GCSourceField) return window.GCSourceField;
+    return typeof require === 'function' ? require('./source-field.js') : null;
+  }
+
   function createLibraryPanel(ctx) {
     const { node, button, t, request, desktop, base, pageHead, noticeLine, setNotice, describe, navigate, state, loadCatalog, view } = ctx;
+    const SourceField = sourceModule(ctx);
+
+    // Tabs above an Add form: registry setup vs URL/path (consoles, controllers), file vs URL (games).
+    function originTabs(kind, current, route) {
+      const holder = node('div', { className: 'segmented origin-tabs', role: 'tablist', 'aria-label': t('library.origin'), dataset: { originTabs: kind } });
+      for (const origin of ORIGINS[kind]) {
+        const tab = node('button', { type: 'button', role: 'tab', className: 'segment', dataset: { origin }, 'aria-selected': String(origin === current), text: t(`library.origin.${origin}`) });
+        tab.addEventListener('click', () => { if (origin !== current) openForm(route, null, origin); });
+        holder.append(tab);
+      }
+      return holder;
+    }
+
+    const withOrigin = (kind, item, form, route) => (item || !SourceField ? form : node('div', {}, [originTabs(kind, ORIGINS[kind][0], route), form]));
+
+    // ---------- URL or local path (consoles, games, controllers) ----------
+    async function sourceForm(kind, route, origin) {
+      const needsConsole = kind !== 'controller';
+      const { entries, error } = needsConsole ? await registryOf('console') : { entries: [], error: null };
+      const errors = errorBox();
+      const form = node('form', { className: 'library-form', dataset: { form: `${kind}-source` }, novalidate: true });
+      const choices = kind === 'game' ? consoleChoices(entries) : entries;
+      const consoleSelect = needsConsole ? select(kind === 'console' ? 'library.baseConsole' : 'library.console', choices, choices[0]?.id || '') : null;
+      const name = node('input', { type: 'text', name: 'name', 'aria-label': t('library.displayName'), placeholder: t('source.nameHint') });
+      const input = SourceField.createSourceInput({ node, button, t, desktop }, {
+        kind, mode: origin === 'url' ? 'url' : 'path', folder: kind === 'controller' ? 'never' : 'allow',
+        onError: (caught) => errors.show([describe(caught).message]),
+      });
+      form.append(...[
+        node('p', { className: 'lede', text: t(`source.lede.${kind}`) }),
+        input.element,
+        consoleSelect ? field(kind === 'console' ? 'library.baseConsole' : 'library.console', consoleSelect,
+          kind === 'console' ? t('source.baseConsoleHint') : '') : null,
+        field('library.displayName', name),
+        errors, actions(`library.add${kind[0].toUpperCase()}${kind.slice(1)}`, route),
+      ].filter(Boolean));
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const values = { ...input.values(), name: name.value };
+        if (kind === 'console') values.baseId = consoleSelect.value;
+        if (kind === 'game') values.consoleId = consoleSelect.value;
+        const problems = SourceField.validateSource(values, t);
+        if (needsConsole && !consoleSelect.value) problems.push(t(kind === 'console' ? 'library.errorBase' : 'library.errorConsole'));
+        if (problems.length) { errors.show(problems); return; }
+        await save(errors, 'library.addSource', SourceField.sourcePayload(kind, values), route);
+      });
+      show(`library.add${kind[0].toUpperCase()}${kind.slice(1)}`, t(`source.title.${kind}`), node('div', {}, [originTabs(kind, origin, route), form]), error);
+    }
 
     async function registryOf(kind) {
       let error = null;
@@ -130,7 +187,7 @@
           await save(errors, 'library.addLocalGame', { path: values.path, title: values.name, consoleId: values.consoleId, notes: values.notes }, route);
         }
       });
-      show(item ? 'library.editGame' : 'library.addGame', item ? (item.name || '') : t('library.addGameLede'), form, error);
+      show(item ? 'library.editGame' : 'library.addGame', item ? (item.name || '') : t('library.addGameLede'), withOrigin('game', item, form, route), error);
     }
 
     // ---------- Console configuration ----------
@@ -169,7 +226,7 @@
         if (item) await save(errors, 'library.updateItem', { kind: 'console', id: item.id, fields: payload }, route);
         else await save(errors, 'library.addConsole', payload, route);
       });
-      show(item ? 'library.editConsole' : 'library.addConsole', item ? (item.name || '') : t('library.addConsoleLede'), form, error);
+      show(item ? 'library.editConsole' : 'library.addConsole', item ? (item.name || '') : t('library.addConsoleLede'), withOrigin('console', item, form, route), error);
     }
 
     // ---------- Controller configuration ----------
@@ -225,13 +282,14 @@
         if (item) await save(errors, 'library.updateItem', { kind: 'controller', id: item.id, fields: payload }, route);
         else await save(errors, 'library.addController', payload, route);
       });
-      show(item ? 'library.editController' : 'library.addController', item ? (item.name || '') : t('library.addControllerLede'), form, error);
+      show(item ? 'library.editController' : 'library.addController', item ? (item.name || '') : t('library.addControllerLede'), withOrigin('controller', item, form, route), error);
     }
 
-    function openForm(route, id = null) {
+    function openForm(route, id = null, origin = null) {
       const kind = KIND_FOR_ROUTE[route];
       const item = id ? ((state.library && state.library[route]) || []).find((entry) => entry.id === id) || null : null;
       if (id && !item) { navigate(route); return Promise.resolve(); }
+      if (!item && SourceField && (origin === 'source' || (kind === 'game' && origin === 'url'))) return sourceForm(kind, route, origin);
       if (kind === 'game') return gameForm(item);
       if (kind === 'console') return consoleForm(item);
       return controllerForm(item);
@@ -266,5 +324,5 @@
     return Object.freeze({ openForm, bind });
   }
 
-  return Object.freeze({ KIND_FOR_ROUTE, createLibraryPanel });
+  return Object.freeze({ KIND_FOR_ROUTE, ORIGINS, createLibraryPanel });
 });

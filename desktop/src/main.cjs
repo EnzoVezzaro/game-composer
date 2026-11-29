@@ -248,6 +248,13 @@ function createDesktopHandlers({
     const result = await dialog.showOpenDialog({ properties: ['openFile'], filters: [{ name: 'Kitty manifest', extensions: ['yml','yaml'] }] });
     return result.canceled ? null : result.filePaths[0] || null;
   });
+  // Library / Create sources: one file or one folder on this computer. Only the
+  // chosen path is returned; Python hashes it and nothing is uploaded.
+  ipcMain.handle('file:pickPath', async (_event, request) => {
+    const folder = request?.folder === true;
+    const result = await dialog.showOpenDialog({ properties: [folder ? 'openDirectory' : 'openFile'] });
+    return result.canceled ? null : result.filePaths[0] || null;
+  });
   ipcMain.handle('file:pickCover', async () => {
     const result = await dialog.showOpenDialog({ properties: ['openFile'], filters: [{ name: 'Cover image', extensions: ['png','jpg','jpeg','webp','gif'] }] });
     return result.canceled ? null : result.filePaths[0] || null;

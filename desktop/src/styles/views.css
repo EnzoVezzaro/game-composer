@@ -288,3 +288,12 @@ input.switch:focus-visible { outline: 2px solid var(--focus); outline-offset: 2p
 .settings-link { color: var(--info); font: 500 14px/1.4 var(--ui); text-decoration: underline; text-underline-offset: 2px; }
 .settings-link:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 2px; }
 @media (prefers-reduced-motion: no-preference) { .input-map tr th, .input-map tr td { transition: background-color 80ms linear; } }
+/* URL / local path source toggle (Library add forms, Create template source). */
+.segmented { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; margin: 0 0 14px; border: 1px solid var(--line); border-radius: var(--pill); background: var(--raised); }
+.segmented .segment { min-height: 32px; padding: 6px 14px; border: 0; border-radius: var(--pill); background: transparent; color: var(--ink); font: 600 13px/1.2 var(--ui); cursor: pointer; }
+.segmented .segment[aria-checked="true"], .segmented .segment[aria-selected="true"] { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.segmented .segment:focus-visible { outline: 2px solid var(--line-strong); outline-offset: 2px; }
+.source-input { display: grid; }
+.source-input .file-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.source-input .file-row input { flex: 1 1 220px; min-width: 0; }
+.source-fields[hidden] { display: none; }
