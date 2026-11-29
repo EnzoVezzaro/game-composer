@@ -111,8 +111,8 @@ Each service is an independent session with required `console`, `environment`, `
 | --- | --- | --- | --- | --- |
 | `os` | enum `linux` / `windows` / `macos` / `steamos` | yes | `SPECIFIED` / `EVIDENCED` | Declared guest OS; only `linux` launches today. |
 | `distribution` | string | no | `SPECIFIED` / `EVIDENCED` | Descriptive label (e.g. `alpine`). |
-| `image` | string | exactly one of `image` / `build` | `SPECIFIED` / `EVIDENCED` | OCI image reference. |
-| `build` | project path | exactly one of `image` / `build` | `SPECIFIED` / `EVIDENCED` | Directory containing a `Dockerfile`. |
+| `image` | string | exactly one of `image` / `build` | `SPECIFIED` / `EVIDENCED` | Remote runtime: OCI image reference, optionally digest-pinned `name[:tag]@sha256:<64 hex>`. |
+| `build` | `./` or absolute path | exactly one of `image` / `build` | `SPECIFIED` / `EVIDENCED` | Local runtime: directory containing a `Dockerfile`. |
 | `command` | argv, min 1 item | yes | `SPECIFIED` / `EVIDENCED` | Entry-point vector. |
 | `args` | argv | yes | `SPECIFIED` / `EVIDENCED` | Extra argv appended before the emulator. |
 | `workingDir` | absolute path | yes | `SPECIFIED` / `EVIDENCED` | Container working directory. |
@@ -121,19 +121,83 @@ Each service is an independent session with required `console`, `environment`, `
 - The adapter rejects a service with neither `image` nor `build`, and rejects non-`linux` `os` before launch. `EVIDENCED` (`_capability_check`).
 - Whether `os`, `distribution`, `restart` and image selection map to anything beyond the reviewed behavior is `UNKNOWN`.
 
-### 4.5 Source object (`emulator.source`, `game.source`)
+### 4.5 Sources: every kind as a local path or a pinned URL
 
-Exactly one shape is valid: `{path}` **or** `{url, sha256, maxBytes?}`. `SPECIFIED` / `EVIDENCED` (schema `oneOf`; `_normalize_source`).
+Owner rule (item 229): consoles, games, controllers, the runtime, templates and mounts can each be **remote** (a URL, or an image reference for the runtime) or **local** (a path). The manifest is the source of truth, so every kind is declarable here in both forms. `SPECIFIED` / `EVIDENCED` (schema `$defs/source`, `core._normalize_paths`, `runtime._run_service`, `tests/sources/test_manifest_sources.py`, real `kitty up` runs in `docs/evidence/sources/kitty-up-examples.txt`).
 
-| Field | Type | Required | Status | Meaning |
-| --- | --- | --- | --- | --- |
-| `path` | project path | iff local | `SPECIFIED` / `EVIDENCED` | Must start `./`, exist, and stay inside the project. |
-| `url` | HTTPS URI | iff remote | `SPECIFIED` / `EVIDENCED` | No embedded credentials. |
-| `sha256` | 64 hex chars | iff remote | `SPECIFIED` / `EVIDENCED` | Required for URL sources; verified after download. |
-| `maxBytes` | integer | no | `SPECIFIED` / `EVIDENCED` | 1…8589934592, default 2147483648; capped at the adapter limit. |
+**Source object** (`emulator.source`, `game.source`, `controls.profile`, `storage.mounts[].source`): exactly one of
 
-- URL sources are downloaded to a content-addressed `.gamecomposer/cache` directory and mounted read-only; a digest mismatch or oversize aborts launch. `EVIDENCED` (`_source_path` in `gamecomposer/runtime.py`).
-- Redirect policy, archive extraction, artifact formats, and fetch timing beyond launch are `UNKNOWN`. Mixing local emulator + URL game (or reverse) is schema-valid; it has not been executed. `UNKNOWN`.
+| Shape | Fields | Rules |
+| --- | --- | --- |
+| Local | `path`, optional `sha256` | `./relative` (resolved against the manifest's folder and kept inside it, symlinks included) **or** an absolute host path with no `.`/`..` segments. Must exist. A `sha256` pin is checked against the file on every load. Never uploaded. |
+| Remote | `url`, `sha256` (required), `maxBytes` | `https://` only: `http://`, `file://`, any other scheme and `user:pass@` are rejected, and so is a redirect off HTTPS. `kitty up` downloads once to `.gamecomposer/cache/<sha256>/<file>`, re-hashes, and refuses a mismatch before anything starts. `kitty config` and `core.load` require `maxBytes` (1…8589934592) so a download is always bounded. |
+
+**Per kind:**
+
+| Kind | Remote form | Local form | Where it lands in the guest |
+| --- | --- | --- | --- |
+| Emulator core / player file | `emulator.source: {url, sha256, maxBytes}` | `emulator.source: {path}` (file or folder) | `/gamecomposer/emulator/<file>`; `{emulator}` |
+| Game ROM | `game.source: {url, sha256, maxBytes}` | `game.source: {path, sha256?}` | `/gamecomposer/game/<file>`; `{game}` |
+| Controller profile / layout | `controls.profile: {url, sha256, maxBytes}` | `controls.profile: {path, sha256?}` | `/gamecomposer/controller/<file>`; `GAMECOMPOSER_CONTROLLER_PROFILE` |
+| Runtime | `environment.image: name[:tag][@sha256:<64 hex>]` (digest optional) | `environment.build: ./dir` or `/abs/dir` (needs a `Dockerfile`) | the container image |
+| Template | `template: {url, sha256, maxBytes}` (a template `gamecomposer.yml`) or `template: {id}` (registry) | `template: {path}` (a template folder) | not mounted: provenance. `kitty up` verifies it first (URL fetched and checked, folder must exist). |
+| Extra mounts | `storage.mounts: [{source: {url, sha256, maxBytes}, target}]` (one file) | `storage.mounts: [{source: {path}, target}]` (file or folder) | `target`, read-only. `/gamecomposer/{game,emulator,saves,user,controller}` are reserved. |
+| Saves / writable | none, by design | `storage.saves`, `storage.writable`: `./` only | `/gamecomposer/saves`, `/gamecomposer/user` |
+
+Saves are writable state, so they cannot be pinned to a URL and stay project-relative (an absolute writable host path is rejected). Pinned read-only content such as a save seed goes in `storage.mounts`.
+
+**YAML, both forms per kind** (runnable versions: `examples/sources/{local,remote,mixed}/gamecomposer.yml`):
+
+```yaml
+# Emulator core
+emulator:
+  source: {url: https://unpkg.com/jsnes@2.1.0/dist/jsnes.min.js,
+           sha256: 84946f0dae4bcf3b2dfebe84ad3bfeb1dbcb413bd9b1a69e1f45910a95fd7b41, maxBytes: 1048576}
+emulator:
+  source: {path: ./image/jsnes.min.js}            # or /opt/cores/jsnes.min.js
+
+# Game ROM
+game:
+  title: Green
+  source: {url: https://example.org/green.nes, sha256: <64 hex>, maxBytes: 1048576}
+game:
+  title: Green
+  source: {path: ./games/green.nes, sha256: <64 hex>}
+
+# Controller profile or layout
+controls:
+  gamepads: 1
+  mapping: {a: south}
+  profile: {url: https://example.org/pads/nes-pad.svg, sha256: <64 hex>, maxBytes: 65536}
+controls:
+  gamepads: 1
+  mapping: {a: south}
+  profile: {path: ./controller/nes-pad.json}
+
+# Runtime
+environment: {os: linux, image: "python:3.12-alpine@sha256:c5ba3deef00c7758561a0f03c26f44f10589263d40e732b8748e0d1f38f6dd89",
+              command: [/usr/bin/env], args: [], workingDir: /gamecomposer, env: {}}
+environment: {os: linux, build: ./image, command: [/usr/bin/env], args: [], workingDir: /gamecomposer, env: {}}
+
+# Template (top level)
+template: {url: https://example.org/templates/nes/gamecomposer.yml, sha256: <64 hex>, maxBytes: 65536}
+template: {id: 02-nes-local-homebrew}
+template: {path: ./template}                       # or an absolute folder
+
+# Saves (local only) and extra read-only mounts (both forms)
+storage:
+  saves: ./data/saves
+  writable: ./data/user
+  mounts:
+    - {source: {url: https://example.org/player/serve.py, sha256: <64 hex>, maxBytes: 65536}, target: /opt/player/serve.py}
+    - {source: {path: ./extras/README.txt}, target: /opt/extras/README.txt}
+```
+
+**`kitty config`** prints the normalized manifest plus an `x-resolved` map (not part of the manifest) showing, for every source, the absolute path it resolves to, or the URL, its pin and the cache file `kitty up` will verify. **`kitty up`** uses exactly those paths and cache files.
+
+**Errors** name the field and the fix: a URL without `sha256` (`…sha256: missing or malformed`), a bad scheme (`…'url' must be an HTTPS URL without embedded credentials (scheme 'http' is not allowed; …)`), an unreachable path (`services.nes.game.source.path does not exist: './games/x.nes' (resolved to /…/games/x.nes)`), a local pin mismatch (`… sha256 does not match the local file …: expected …, got …`) and a download mismatch (`SHA-256 mismatch for <url>: expected …, got …`).
+
+Portability: `./` paths travel with `kitty export`; absolute paths are machine-specific and are not copied. Archive extraction (a URL build context) is not supported: the remote runtime form is an image reference.
 
 ### 4.6 `emulator`, `game`, `controls`, `resources`, `storage`, `network`, `outputs`, `lifecycle`
 
@@ -141,9 +205,9 @@ Exactly one shape is valid: `{path}` **or** `{url, sha256, maxBytes?}`. `SPECIFI
 | --- | --- | --- | --- |
 | `emulator` | `source`, `executable`, `args` | `SPECIFIED` / `EVIDENCED` | Argument vector, never a shell string. Executable + `{game}` / `{emulator}` placeholders are substituted. |
 | `game` | `title`, `source`; optional `platform` | `SPECIFIED` / `EVIDENCED` | Title and asset source. |
-| `controls` | `gamepads` (0–8), `mapping` (open object) | `SPECIFIED` / `EVIDENCED` | Intent only. Gamepads > 0 without a browser player fail preflight. `EVIDENCED` (`_capability_check`). |
+| `controls` | `gamepads` (0–8), `mapping` (open object); optional `profile` (source, §4.5) | `SPECIFIED` / `EVIDENCED` | Intent only. Gamepads > 0 without a browser player fail preflight. `EVIDENCED` (`_capability_check`). |
 | `resources` | `cpus` (>0, ≤256), `memory` (e.g. `256MiB`) | `SPECIFIED` / `EVIDENCED` | Passed to Kiri as `--cpus` / `--memory`; enforcement is `UNKNOWN`. |
-| `storage` | `saves`, `writable` | `SPECIFIED` / `EVIDENCED` | Project-relative; overlap rejected; mounted at `/gamecomposer/saves` and `/gamecomposer/user`. `EVIDENCED` (`_ensure_dirs`). |
+| `storage` | `saves`, `writable`; optional `mounts` (§4.5) | `SPECIFIED` / `EVIDENCED` | `saves`/`writable` project-relative; overlap rejected; mounted at `/gamecomposer/saves` and `/gamecomposer/user`. `EVIDENCED` (`_ensure_dirs`). |
 | `network` | `mode`: `none` or `bridge` | `SPECIFIED` / `EVIDENCED` | `bridge` required for `browser-local` outputs. `EVIDENCED` (`_capability_check`). |
 | `outputs` | `video`, `audio`: `browser-local` or `none`; optional `port` 1–65535 | `SPECIFIED` / `EVIDENCED` | `browser-local` publishes a loopback page; it is browser-executed emulation, **not** relayed video. `web-stream` is **not** in v0.2. |
 | `lifecycle` | `restart`: `never` / `on-failure`; `stopGraceSeconds` 0–3600 | `SPECIFIED` / `EVIDENCED` | `stopGraceSeconds` → `--stop-timeout`. Whether `restart` is honoured is `UNKNOWN`. |

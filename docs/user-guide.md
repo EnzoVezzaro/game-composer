@@ -106,10 +106,17 @@ All service fields below are required unless marked optional. Unknown fields are
 
 ### Local `path` vs HTTPS `url` sources
 
-- **Local path:** `source: { path: ./roms/my-game.nes }`. The value must start with `./`, cannot contain `..` or absolute segments, must stay inside the manifest directory, and (for emulator/game files) must exist. `environment.build` must additionally be a directory containing a `Dockerfile`.
-- **HTTPS URL:** `source: { url: https://.../asset.nes, sha256: <64 hex chars> }`. The URL must be HTTPS with no embedded credentials, `sha256` is required, and `maxBytes` is optional (default 2 GiB, hard cap 8 GiB).
-- `up` downloads URL sources into `<project>/.gamecomposer/cache/<sha256>/<filename>`, verifies the digest, and mounts them read-only. A mismatch or oversized download aborts the launch. `config` performs no downloads.
-- Mixing source styles (local emulator with URL game, or the reverse) is supported because each source is resolved independently.
+Every kind can come from this computer or from a pinned URL: the emulator core, the game, the controller profile, the runtime, the template and extra mounts. Saves stay local.
+
+- **Local path:** `source: { path: ./roms/my-game.nes }` (relative to the manifest's folder, cannot leave it) or `source: { path: /Users/me/roms/my-game.nes }` (absolute, no `..`). The file must exist. Add `sha256` to pin it; a changed file then fails `config` and `up`. Local files are hashed, never uploaded.
+- **HTTPS URL:** `source: { url: https://.../asset.nes, sha256: <64 hex chars>, maxBytes: 1048576 }`. Only `https://`, no `user:pass@`; `sha256` is required. `up` downloads into `<project>/.gamecomposer/cache/<sha256>/<filename>`, verifies the digest and mounts it read-only. A mismatch stops the launch before anything starts.
+- **Runtime:** `environment.image: python:3.12-alpine@sha256:<digest>` (remote, digest optional) or `environment.build: ./image` (local folder with a `Dockerfile`).
+- **Controller profile:** `controls.profile` takes either form; the file is mounted at `/gamecomposer/controller/<file>`.
+- **Template:** `template: {id: …}`, `{url, sha256}` or `{path: ./template}` records where the manifest came from; `up` verifies it.
+- **Mounts:** `storage.mounts: [{source: {...}, target: /opt/extras/file}]` adds read-only files or folders.
+- `kitty config` shows where each source resolves (`x-resolved`). Mix forms freely: see `examples/sources/local`, `remote` and `mixed`, and [SOURCES.md](SOURCES.md) for the full matrix.
+
+In the desktop app, **Library → Add console / Add controller → URL or file** and **Add game → URL** take a URL with its SHA-256 pin or a local path (with **Choose file…** / **Choose folder…**). A console from a URL or file replaces the emulator core of a registry console you pick (a folder replaces its build context). A controller from a URL or file is a JSON profile shaped like a registry controller (`name`, `gamepads`, `buttons`, `targets`, `defaultMapping`). **Create → Template URL or folder** starts a world from a template manifest at a pinned URL or a template folder on disk.
 
 ### Config, resources, controls, storage, and outputs
 
