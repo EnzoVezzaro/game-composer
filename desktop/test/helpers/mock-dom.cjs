@@ -126,7 +126,7 @@ function loadRenderer(desktop) {
     clearInterval: () => {},
   };
   const context = vm.createContext({ window, Date, Object, String, Number, Math, Boolean, Error, Array, JSON, Promise, URL, RegExp });
-  for (const file of ['pixel-art.js', 'studio-status.js', 'ui-core.js', 'sandbox-model.js', 'renderer.js']) {
+  for (const file of ['pixel-art.js', 'studio-status.js', 'ui-core.js', 'sandbox-model.js', 'worlds-actions.js', 'worlds-view.js', 'renderer.js']) {
     vm.runInContext(fs.readFileSync(path.join(SRC, file), 'utf8'), context, { filename: file });
   }
   return { el: (id) => document.getElementById(id), document };

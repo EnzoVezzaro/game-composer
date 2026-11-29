@@ -14,13 +14,21 @@ const ROOT = path.resolve(__dirname, '../..');
 function realBridge() {
   const handlers = new Map();
   const sent = [];
+  let listings = 0;
+  const duo = path.join(ROOT, 'templates', '10-console-duo', 'gamecomposer.yml');
+  // First listing (startup restore) is empty; afterwards Kiri reports nes
+  // exited and snes running, so every state-aware action is on screen.
+  const records = () => JSON.stringify([
+    { container: 'gc-duo-nes', project: 'duo', instance: '1', service: 'nes', manifest: duo, state: 'exited', running: false, url: null },
+    { container: 'gc-duo-snes', project: 'duo', instance: '1', service: 'snes', manifest: duo, state: 'running', running: true, url: 'http://127.0.0.1:49999/' },
+  ]);
   const ipcMain = { handle: (name, callback) => handlers.set(name, callback) };
   const transportFactory = () => ({
     invoke: async (request) => {
       sent.push({ operation: request.operation, services: request.services ?? [], newInstance: request.newInstance });
       if (request.operation === 'config') return JSON.stringify({ name: 'console-duo', services: { nes: {}, snes: {} } });
       if (request.operation === 'status') return 'nes: absent\nsnes: absent';
-      if (request.operation === 'ls') return '[]';
+      if (request.operation === 'ls') { listings += 1; return listings === 1 ? '[]' : records(); }
       return `${request.operation}: ok`;
     },
   });
@@ -64,16 +72,18 @@ test('every lifecycle request the UI sends through the real preload names a supp
   const project = invoked.find((call) => call.channel === 'project:openTemplate');
   assert.ok(project, 'template opened through the preload');
   const configPath = path.join(ROOT, 'templates', '10-console-duo', 'gamecomposer.yml');
-  for (const key of ['nes|up', 'nes|stop', 'nes|logs', 'snes|down']) {
+  for (const key of ['nes|up', 'snes|stop', 'nes|logs', 'snes|down']) {
     const [service, action] = key.split('|');
     await rows.querySelector(`[data-focus-key="${configPath}#1#${service}|${action}"]`).click();
     await settle();
+    if (!el('worlds-confirm').hidden) { await el('worlds-confirm-ok').click(); await settle(); }
   }
   await rows.querySelector(`[data-focus-key="${configPath}|new"]`).click();
   await settle();
   for (const id of ['refresh-status', 'up-all', 'stop-all', 'down-all', 'refresh-logs']) {
     await el(id).click();
     await settle();
+    if (!el('worlds-confirm').hidden) { await el('worlds-confirm-ok').click(); await settle(); }
   }
   const runs = invoked.filter((call) => call.channel === 'lifecycle:run');
   assert.ok(runs.length >= 8, `expected at least 8 lifecycle requests, saw ${runs.length}`);
@@ -86,7 +96,7 @@ test('every lifecycle request the UI sends through the real preload names a supp
   assert.ok(invoked.some((call) => call.channel === 'sandboxes:list'), 'Refresh status reads the Kiri list');
   assert.ok(sent.some((call) => call.operation === 'up' && call.newInstance === true), 'New instance reached the transport');
   assert.equal(el('sandbox-error').hidden, true, 'no request was rejected by main.cjs');
-  const nesStop = sent.find((call) => call.operation === 'stop' && call.services.join() === 'nes');
+  const nesStop = sent.find((call) => call.operation === 'stop' && call.services.join() === 'snes');
   assert.ok(nesStop, 'row Stop reached the transport with its service name');
   assert.ok(invoked.every((call) => call.channel !== 'lifecycle:run' || call.payload.operation !== undefined));
 });
