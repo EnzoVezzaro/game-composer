@@ -11,6 +11,7 @@ const { locatePython } = require('./python-locator.cjs');
 const runtimeFacts = require('./runtime-facts.cjs');
 const { listTemplates, resolveTemplate } = require('./templates.cjs');
 const { createControllerManager } = require('./virtual-controller.cjs');
+const { normalizePlatform } = require('./player-window.cjs');
 
 const LIFECYCLE_OPERATIONS = Object.freeze(['up', 'status', 'logs', 'stop', 'down']);
 const DEFAULT_TIMEOUT_MS = 30_000;
@@ -368,9 +369,14 @@ function createDesktopHandlers({
 
   // "Open player" is a native Kitty window, never a system browser: same
   // loopback-only guard as the health probe, then a fresh single-purpose window.
-  ipcMain.handle('sandbox:openUrl', async (_event, url) => {
-    if (!isLoopbackUrl(url) || typeof openPlayerWindow !== 'function') return false;
-    await openPlayerWindow(String(url));
+  ipcMain.handle('sandbox:openUrl', async (_event, request) => {
+    // The renderer resolves `services.<name>.console.platform` from the
+    // manifest row; the native window sizes itself from that console. A bare
+    // URL (older callers, tray) still works and falls back to NES.
+    const value = request && typeof request === 'object' ? request.url : request;
+    if (!isLoopbackUrl(value) || typeof openPlayerWindow !== 'function') return false;
+    const platform = request && typeof request === 'object' ? request.platform : null;
+    await openPlayerWindow(String(value), { platform: normalizePlatform(platform) });
     return true;
   });
 

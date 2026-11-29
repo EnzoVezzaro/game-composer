@@ -14,6 +14,13 @@ import urllib.request
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+# The player markup is generated once from templates/_shared/player-shell by
+# `node templates/_shared/player-shell/build.cjs`. This script only fills the
+# console-specific placeholders, so no page is ever maintainer-edited twice.
+SHELL = HERE.parent / "templates" / "_shared" / "player-shell"
+PLAYER_TEMPLATE = (SHELL / "ejs-player.template.html").read_text(encoding="utf-8")
+PLAYER_HOOK = (SHELL / "ejs-hook.js").read_text(encoding="utf-8")
+PLAYER_CONFIGS = json.loads((SHELL / "registry-configs.json").read_text(encoding="utf-8"))
 SPEC = json.loads((HERE / "catalog-spec.json").read_text(encoding="utf-8"))
 CLONES = {
     "nesdev": Path(os.environ.get("GC_NESDB_CLONE", "")),
@@ -62,57 +69,18 @@ def layout_svg(controller: dict) -> str:
             + "\n".join(rects) + "\n</svg>\n")
 
 
-PLAYER = """<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" href="data:,">
-  <title>__TITLE__</title>
-  <style>
-    :root { color-scheme: dark; font: 16px system-ui, sans-serif; background: #10131a; color: #f5f5f5; }
-    body { margin: 0 auto; max-width: 68rem; padding: 1rem; }
-    #game { width: 100%; min-height: 32rem; aspect-ratio: 4 / 3; }
-    #game canvas { display: block; width: 100%; max-width: 100%; height: auto; image-rendering: pixelated; }
-    .note { color: #c6cad2; }
-  </style>
-</head>
-<body>
-  <main>
-    <h1>__TITLE__</h1>
-    <p class="note">Press <strong>Start Game</strong> to begin; the click also unlocks audio. Use a browser gamepad or keyboard.</p>
-    <div id="game" aria-label="__TITLE__ emulator"></div>
-    <p class="note">Core: <strong>__CORE__</strong> from EmulatorJS 4.2.3. License: GPL-3.0 (fetched at run time, not re-hosted).</p>
-  </main>
-  <script>
-    EJS_player = '#game';
-    EJS_core = '__CORE__';
-    EJS_gameUrl = '/rom';
-    EJS_gameName = '__TITLE__';
-    EJS_pathtodata = 'https://cdn.emulatorjs.org/4.2.3/data/';
-    EJS_startOnLoaded = false;
-    // Stable, mockable input boundary. Names match RetroArch's standard
-    // joypad mapping used by every core in this staging catalog.
-    window.__GC_INPUT_LOG__ = [];
-    window.__GC_INPUT__ = function (buttonName, isPressed) {
-      const indexes = {
-        BUTTON_2: 0, BUTTON_4: 1, SELECT: 2, START: 3,
-        DPAD_UP: 4, DPAD_DOWN: 5, DPAD_LEFT: 6, DPAD_RIGHT: 7,
-        BUTTON_1: 8, BUTTON_3: 9, LEFT_TOP_SHOULDER: 10, RIGHT_TOP_SHOULDER: 11
-      };
-      const index = Object.prototype.hasOwnProperty.call(indexes, buttonName) ? indexes[buttonName] : undefined;
-      const gm = window.EJS_emulator && window.EJS_emulator.gameManager;
-      const ok = index !== undefined && gm && typeof gm.simulateInput === 'function';
-      if (ok) gm.simulateInput(0, index, isPressed ? 1 : 0);
-      window.__GC_INPUT_LOG__.push({ button: buttonName, index, pressed: !!isPressed, ok,
-                                     t: Date.now(), iso: new Date().toISOString() });
-      return ok;
-    };
-  </script>
-  <script src="/emulator.js"></script>
-</body>
-</html>
-"""
+def player_html(console_id: str) -> str:
+    """Render the shared Kitty player shell for one registry console."""
+    cfg = PLAYER_CONFIGS[console_id]
+    return (PLAYER_TEMPLATE
+            .replace("__TITLE__", cfg["title"].replace("&", "&amp;"))
+            .replace("__GAME__", cfg["game"].replace("&", "&amp;"))
+            .replace("__CORE__", cfg["core"])
+            .replace("__ID__", cfg["id"])
+            .replace("__ARIA_LABEL__", cfg["ariaLabel"].replace("&", "&amp;"))
+            .replace("__KEYMAP__", cfg["keymap"])
+            .replace("__CONFIG_JSON__", cfg["configJson"])
+            .replace("__HOOK_SCRIPT__", PLAYER_HOOK))
 
 SERVE = '''"""Serve the local player, the pinned EmulatorJS loader and the mounted ROM."""
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -249,8 +217,7 @@ def main() -> None:
         files.append(saved(base / "image" / "Dockerfile", DOCKERFILE))
         files.append(saved(base / "image" / "serve.py", SERVE))
         files.append(saved(base / "image" / "player.html",
-                           PLAYER.replace("__TITLE__", console["name"].replace("&", "&amp;"))
-                                 .replace("__CORE__", console["core"])))
+                           player_html(cid)))
         entries.append({
             "kind": "console", "id": cid, "version": console["version"], "publisher": "Game Composer",
             "name": console["name"],

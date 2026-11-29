@@ -707,7 +707,7 @@
   function serviceAction(action, row) {
     setState({ selected: row.key, menuOpen: null });
     const vars = { who: `${row.service} #${row.instance} in ${projectLabel(row.configPath)}`, count: 1 };
-    if (action === 'open') { if (row.url) desktop.openSandboxUrl(row.url); return; }
+    if (action === 'open') { if (row.url) desktop.openSandboxUrl(row.url, { platform: row.platform }); return; }
     if (action === 'copy-url') { if (row.url) copyText(row.url, `${row.key}|copy`); return; }
     if (action === 'phone') {
       if (!row.url) return;

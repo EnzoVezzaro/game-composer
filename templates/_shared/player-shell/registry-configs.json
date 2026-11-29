@@ -1,0 +1,119 @@
+{
+  "ejs-nes-fceumm": {
+    "title": "NES / Famicom (EmulatorJS fceumm) · Kitty player",
+    "game": "NES / Famicom",
+    "core": "nes",
+    "id": "ejs-nes-fceumm",
+    "ariaLabel": "NES / Famicom NES emulator",
+    "keymap": "ArrowUp UP · ArrowDown DOWN · ArrowLeft LEFT · ArrowRight RIGHT · Enter START · ShiftLeft SELECT · KeyX A · KeyZ B",
+    "configJson": "{\n  \"id\": \"ejs-nes-fceumm\",\n  \"engine\": \"emulatorjs\",\n  \"title\": \"NES / Famicom (EmulatorJS fceumm) · Kitty player\",\n  \"game\": \"NES / Famicom\",\n  \"platform\": \"nes\",\n  \"core\": \"nes\",\n  \"width\": 256,\n  \"height\": 240,\n  \"slots\": 1,\n  \"capabilities\": {\n    \"save\": true,\n    \"load\": true,\n    \"pause\": true,\n    \"reset\": true,\n    \"speed\": true,\n    \"mute\": true,\n    \"fullscreen\": true,\n    \"screenshot\": true,\n    \"virtualPad\": true,\n    \"phone\": false\n  },\n  \"keys\": [\n    [\n      \"ArrowUp\",\n      \"UP\"\n    ],\n    [\n      \"ArrowDown\",\n      \"DOWN\"\n    ],\n    [\n      \"ArrowLeft\",\n      \"LEFT\"\n    ],\n    [\n      \"ArrowRight\",\n      \"RIGHT\"\n    ],\n    [\n      \"Enter\",\n      \"START\"\n    ],\n    [\n      \"ShiftLeft\",\n      \"SELECT\"\n    ],\n    [\n      \"KeyX\",\n      \"A\"\n    ],\n    [\n      \"KeyZ\",\n      \"B\"\n    ]\n  ]\n}"
+  },
+  "ejs-nes-nestopia": {
+    "title": "NES / Famicom (EmulatorJS nestopia) · Kitty player",
+    "game": "NES / Famicom",
+    "core": "nestopia",
+    "id": "ejs-nes-nestopia",
+    "ariaLabel": "NES / Famicom NES emulator",
+    "keymap": "ArrowUp UP · ArrowDown DOWN · ArrowLeft LEFT · ArrowRight RIGHT · Enter START · ShiftLeft SELECT · KeyX A · KeyZ B",
+    "configJson": "{\n  \"id\": \"ejs-nes-nestopia\",\n  \"engine\": \"emulatorjs\",\n  \"title\": \"NES / Famicom (EmulatorJS nestopia) · Kitty player\",\n  \"game\": \"NES / Famicom\",\n  \"platform\": \"nes\",\n  \"core\": \"nestopia\",\n  \"width\": 256,\n  \"height\": 240,\n  \"slots\": 1,\n  \"capabilities\": {\n    \"save\": true,\n    \"load\": true,\n    \"pause\": true,\n    \"reset\": true,\n    \"speed\": true,\n    \"mute\": true,\n    \"fullscreen\": true,\n    \"screenshot\": true,\n    \"virtualPad\": true,\n    \"phone\": false\n  },\n  \"keys\": [\n    [\n      \"ArrowUp\",\n      \"UP\"\n    ],\n    [\n      \"ArrowDown\",\n      \"DOWN\"\n    ],\n    [\n      \"ArrowLeft\",\n      \"LEFT\"\n    ],\n    [\n      \"ArrowRight\",\n      \"RIGHT\"\n    ],\n    [\n      \"Enter\",\n      \"START\"\n    ],\n    [\n      \"ShiftLeft\",\n      \"SELECT\"\n    ],\n    [\n      \"KeyX\",\n      \"A\"\n    ],\n    [\n      \"KeyZ\",\n      \"B\"\n    ]\n  ]\n}"
+  },
+  "ejs-snes-snes9x": {
+    "title": "SNES (EmulatorJS snes9x) · Kitty player",
+    "game": "SNES",
+    "core": "snes9x",
+    "id": "ejs-snes-snes9x",
+    "ariaLabel": "SNES SNES emulator",
+    "keymap": "ArrowUp UP · ArrowDown DOWN · ArrowLeft LEFT · ArrowRight RIGHT · Enter START · ShiftLeft SELECT · KeyX A · KeyZ B · KeyY X · KeyA Y · KeyW L · KeyQ R",
+    "configJson": "{\n  \"id\": \"ejs-snes-snes9x\",\n  \"engine\": \"emulatorjs\",\n  \"title\": \"SNES (EmulatorJS snes9x) · Kitty player\",\n  \"game\": \"SNES\",\n  \"platform\": \"snes\",\n  \"core\": \"snes9x\",\n  \"width\": 256,\n  \"height\": 224,\n  \"slots\": 1,\n  \"capabilities\": {\n    \"save\": true,\n    \"load\": true,\n    \"pause\": true,\n    \"reset\": true,\n    \"speed\": true,\n    \"mute\": true,\n    \"fullscreen\": true,\n    \"screenshot\": true,\n    \"virtualPad\": true,\n    \"phone\": false\n  },\n  \"keys\": [\n    [\n      \"ArrowUp\",\n      \"UP\"\n    ],\n    [\n      \"ArrowDown\",\n      \"DOWN\"\n    ],\n    [\n      \"ArrowLeft\",\n      \"LEFT\"\n    ],\n    [\n      \"ArrowRight\",\n      \"RIGHT\"\n    ],\n    [\n      \"Enter\",\n      \"START\"\n    ],\n    [\n      \"ShiftLeft\",\n      \"SELECT\"\n    ],\n    [\n      \"KeyX\",\n      \"A\"\n    ],\n    [\n      \"KeyZ\",\n      \"B\"\n    ],\n    [\n      \"KeyY\",\n      \"X\"\n    ],\n    [\n      \"KeyA\",\n      \"Y\"\n    ],\n    [\n      \"KeyW\",\n      \"L\"\n    ],\n    [\n      \"KeyQ\",\n      \"R\"\n    ]\n  ]\n}"
+  },
+  "ejs-gb-gambatte": {
+    "title": "Game Boy (EmulatorJS gambatte) · Kitty player",
+    "game": "Game Boy",
+    "core": "gb",
+    "id": "ejs-gb-gambatte",
+    "ariaLabel": "Game Boy GB emulator",
+    "keymap": "ArrowUp UP · ArrowDown DOWN · ArrowLeft LEFT · ArrowRight RIGHT · Enter START · ShiftLeft SELECT · KeyX A · KeyZ B",
+    "configJson": "{\n  \"id\": \"ejs-gb-gambatte\",\n  \"engine\": \"emulatorjs\",\n  \"title\": \"Game Boy (EmulatorJS gambatte) · Kitty player\",\n  \"game\": \"Game Boy\",\n  \"platform\": \"gb\",\n  \"core\": \"gb\",\n  \"width\": 160,\n  \"height\": 144,\n  \"slots\": 1,\n  \"capabilities\": {\n    \"save\": true,\n    \"load\": true,\n    \"pause\": true,\n    \"reset\": true,\n    \"speed\": true,\n    \"mute\": true,\n    \"fullscreen\": true,\n    \"screenshot\": true,\n    \"virtualPad\": true,\n    \"phone\": false\n  },\n  \"keys\": [\n    [\n      \"ArrowUp\",\n      \"UP\"\n    ],\n    [\n      \"ArrowDown\",\n      \"DOWN\"\n    ],\n    [\n      \"ArrowLeft\",\n      \"LEFT\"\n    ],\n    [\n      \"ArrowRight\",\n      \"RIGHT\"\n    ],\n    [\n      \"Enter\",\n      \"START\"\n    ],\n    [\n      \"ShiftLeft\",\n      \"SELECT\"\n    ],\n    [\n      \"KeyX\",\n      \"A\"\n    ],\n    [\n      \"KeyZ\",\n      \"B\"\n    ]\n  ]\n}"
+  },
+  "ejs-gb-mgba": {
+    "title": "Game Boy (EmulatorJS mGBA) · Kitty player",
+    "game": "Game Boy",
+    "core": "mgba",
+    "id": "ejs-gb-mgba",
+    "ariaLabel": "Game Boy GB emulator",
+    "keymap": "ArrowUp UP · ArrowDown DOWN · ArrowLeft LEFT · ArrowRight RIGHT · Enter START · ShiftLeft SELECT · KeyX A · KeyZ B",
+    "configJson": "{\n  \"id\": \"ejs-gb-mgba\",\n  \"engine\": \"emulatorjs\",\n  \"title\": \"Game Boy (EmulatorJS mGBA) · Kitty player\",\n  \"game\": \"Game Boy\",\n  \"platform\": \"gb\",\n  \"core\": \"mgba\",\n  \"width\": 160,\n  \"height\": 144,\n  \"slots\": 1,\n  \"capabilities\": {\n    \"save\": true,\n    \"load\": true,\n    \"pause\": true,\n    \"reset\": true,\n    \"speed\": true,\n    \"mute\": true,\n    \"fullscreen\": true,\n    \"screenshot\": true,\n    \"virtualPad\": true,\n    \"phone\": false\n  },\n  \"keys\": [\n    [\n      \"ArrowUp\",\n      \"UP\"\n    ],\n    [\n      \"ArrowDown\",\n      \"DOWN\"\n    ],\n    [\n      \"ArrowLeft\",\n      \"LEFT\"\n    ],\n    [\n      \"ArrowRight\",\n      \"RIGHT\"\n    ],\n    [\n      \"Enter\",\n      \"START\"\n    ],\n    [\n      \"ShiftLeft\",\n      \"SELECT\"\n    ],\n    [\n      \"KeyX\",\n      \"A\"\n    ],\n    [\n      \"KeyZ\",\n      \"B\"\n    ]\n  ]\n}"
+  },
+  "ejs-gbc-gambatte": {
+    "title": "Game Boy Color (EmulatorJS gambatte) · Kitty player",
+    "game": "Game Boy Color",
+    "core": "gb",
+    "id": "ejs-gbc-gambatte",
+    "ariaLabel": "Game Boy Color GBC emulator",
+    "keymap": "ArrowUp UP · ArrowDown DOWN · ArrowLeft LEFT · ArrowRight RIGHT · Enter START · ShiftLeft SELECT · KeyX A · KeyZ B",
+    "configJson": "{\n  \"id\": \"ejs-gbc-gambatte\",\n  \"engine\": \"emulatorjs\",\n  \"title\": \"Game Boy Color (EmulatorJS gambatte) · Kitty player\",\n  \"game\": \"Game Boy Color\",\n  \"platform\": \"gbc\",\n  \"core\": \"gb\",\n  \"width\": 160,\n  \"height\": 144,\n  \"slots\": 1,\n  \"capabilities\": {\n    \"save\": true,\n    \"load\": true,\n    \"pause\": true,\n    \"reset\": true,\n    \"speed\": true,\n    \"mute\": true,\n    \"fullscreen\": true,\n    \"screenshot\": true,\n    \"virtualPad\": true,\n    \"phone\": false\n  },\n  \"keys\": [\n    [\n      \"ArrowUp\",\n      \"UP\"\n    ],\n    [\n      \"ArrowDown\",\n      \"DOWN\"\n    ],\n    [\n      \"ArrowLeft\",\n      \"LEFT\"\n    ],\n    [\n      \"ArrowRight\",\n      \"RIGHT\"\n    ],\n    [\n      \"Enter\",\n      \"START\"\n    ],\n    [\n      \"ShiftLeft\",\n      \"SELECT\"\n    ],\n    [\n      \"KeyX\",\n      \"A\"\n    ],\n    [\n      \"KeyZ\",\n      \"B\"\n    ]\n  ]\n}"
+  },
+  "ejs-gbc-mgba": {
+    "title": "Game Boy Color (EmulatorJS mGBA) · Kitty player",
+    "game": "Game Boy Color",
+    "core": "mgba",
+    "id": "ejs-gbc-mgba",
+    "ariaLabel": "Game Boy Color GBC emulator",
+    "keymap": "ArrowUp UP · ArrowDown DOWN · ArrowLeft LEFT · ArrowRight RIGHT · Enter START · ShiftLeft SELECT · KeyX A · KeyZ B",
+    "configJson": "{\n  \"id\": \"ejs-gbc-mgba\",\n  \"engine\": \"emulatorjs\",\n  \"title\": \"Game Boy Color (EmulatorJS mGBA) · Kitty player\",\n  \"game\": \"Game Boy Color\",\n  \"platform\": \"gbc\",\n  \"core\": \"mgba\",\n  \"width\": 160,\n  \"height\": 144,\n  \"slots\": 1,\n  \"capabilities\": {\n    \"save\": true,\n    \"load\": true,\n    \"pause\": true,\n    \"reset\": true,\n    \"speed\": true,\n    \"mute\": true,\n    \"fullscreen\": true,\n    \"screenshot\": true,\n    \"virtualPad\": true,\n    \"phone\": false\n  },\n  \"keys\": [\n    [\n      \"ArrowUp\",\n      \"UP\"\n    ],\n    [\n      \"ArrowDown\",\n      \"DOWN\"\n    ],\n    [\n      \"ArrowLeft\",\n      \"LEFT\"\n    ],\n    [\n      \"ArrowRight\",\n      \"RIGHT\"\n    ],\n    [\n      \"Enter\",\n      \"START\"\n    ],\n    [\n      \"ShiftLeft\",\n      \"SELECT\"\n    ],\n    [\n      \"KeyX\",\n      \"A\"\n    ],\n    [\n      \"KeyZ\",\n      \"B\"\n    ]\n  ]\n}"
+  },
+  "ejs-gba-mgba": {
+    "title": "Game Boy Advance (EmulatorJS mGBA) · Kitty player",
+    "game": "Game Boy Advance",
+    "core": "gba",
+    "id": "ejs-gba-mgba",
+    "ariaLabel": "Game Boy Advance GBA emulator",
+    "keymap": "ArrowUp UP · ArrowDown DOWN · ArrowLeft LEFT · ArrowRight RIGHT · Enter START · ShiftLeft SELECT · KeyX A · KeyZ B",
+    "configJson": "{\n  \"id\": \"ejs-gba-mgba\",\n  \"engine\": \"emulatorjs\",\n  \"title\": \"Game Boy Advance (EmulatorJS mGBA) · Kitty player\",\n  \"game\": \"Game Boy Advance\",\n  \"platform\": \"gba\",\n  \"core\": \"gba\",\n  \"width\": 240,\n  \"height\": 160,\n  \"slots\": 1,\n  \"capabilities\": {\n    \"save\": true,\n    \"load\": true,\n    \"pause\": true,\n    \"reset\": true,\n    \"speed\": true,\n    \"mute\": true,\n    \"fullscreen\": true,\n    \"screenshot\": true,\n    \"virtualPad\": true,\n    \"phone\": false\n  },\n  \"keys\": [\n    [\n      \"ArrowUp\",\n      \"UP\"\n    ],\n    [\n      \"ArrowDown\",\n      \"DOWN\"\n    ],\n    [\n      \"ArrowLeft\",\n      \"LEFT\"\n    ],\n    [\n      \"ArrowRight\",\n      \"RIGHT\"\n    ],\n    [\n      \"Enter\",\n      \"START\"\n    ],\n    [\n      \"ShiftLeft\",\n      \"SELECT\"\n    ],\n    [\n      \"KeyX\",\n      \"A\"\n    ],\n    [\n      \"KeyZ\",\n      \"B\"\n    ]\n  ]\n}"
+  },
+  "ejs-a2600-stella": {
+    "title": "Atari 2600 (EmulatorJS Stella 2014) · Kitty player",
+    "game": "Atari 2600",
+    "core": "stella2014",
+    "id": "ejs-a2600-stella",
+    "ariaLabel": "Atari 2600 A2600 emulator",
+    "keymap": "ArrowUp UP · ArrowDown DOWN · ArrowLeft LEFT · ArrowRight RIGHT · Enter START · ShiftLeft SELECT · KeyX A · KeyZ B",
+    "configJson": "{\n  \"id\": \"ejs-a2600-stella\",\n  \"engine\": \"emulatorjs\",\n  \"title\": \"Atari 2600 (EmulatorJS Stella 2014) · Kitty player\",\n  \"game\": \"Atari 2600\",\n  \"platform\": \"a2600\",\n  \"core\": \"stella2014\",\n  \"width\": 160,\n  \"height\": 192,\n  \"slots\": 1,\n  \"capabilities\": {\n    \"save\": true,\n    \"load\": true,\n    \"pause\": true,\n    \"reset\": true,\n    \"speed\": true,\n    \"mute\": true,\n    \"fullscreen\": true,\n    \"screenshot\": true,\n    \"virtualPad\": true,\n    \"phone\": false\n  },\n  \"keys\": [\n    [\n      \"ArrowUp\",\n      \"UP\"\n    ],\n    [\n      \"ArrowDown\",\n      \"DOWN\"\n    ],\n    [\n      \"ArrowLeft\",\n      \"LEFT\"\n    ],\n    [\n      \"ArrowRight\",\n      \"RIGHT\"\n    ],\n    [\n      \"Enter\",\n      \"START\"\n    ],\n    [\n      \"ShiftLeft\",\n      \"SELECT\"\n    ],\n    [\n      \"KeyX\",\n      \"A\"\n    ],\n    [\n      \"KeyZ\",\n      \"B\"\n    ]\n  ]\n}"
+  },
+  "ejs-sms-smsplus": {
+    "title": "Sega Master System (EmulatorJS smsplus) · Kitty player",
+    "game": "Sega Master System",
+    "core": "segaMS",
+    "id": "ejs-sms-smsplus",
+    "ariaLabel": "Sega Master System SMS emulator",
+    "keymap": "ArrowUp UP · ArrowDown DOWN · ArrowLeft LEFT · ArrowRight RIGHT · Enter START · ShiftLeft SELECT · KeyX A · KeyZ B",
+    "configJson": "{\n  \"id\": \"ejs-sms-smsplus\",\n  \"engine\": \"emulatorjs\",\n  \"title\": \"Sega Master System (EmulatorJS smsplus) · Kitty player\",\n  \"game\": \"Sega Master System\",\n  \"platform\": \"sms\",\n  \"core\": \"segaMS\",\n  \"width\": 256,\n  \"height\": 192,\n  \"slots\": 1,\n  \"capabilities\": {\n    \"save\": true,\n    \"load\": true,\n    \"pause\": true,\n    \"reset\": true,\n    \"speed\": true,\n    \"mute\": true,\n    \"fullscreen\": true,\n    \"screenshot\": true,\n    \"virtualPad\": true,\n    \"phone\": false\n  },\n  \"keys\": [\n    [\n      \"ArrowUp\",\n      \"UP\"\n    ],\n    [\n      \"ArrowDown\",\n      \"DOWN\"\n    ],\n    [\n      \"ArrowLeft\",\n      \"LEFT\"\n    ],\n    [\n      \"ArrowRight\",\n      \"RIGHT\"\n    ],\n    [\n      \"Enter\",\n      \"START\"\n    ],\n    [\n      \"ShiftLeft\",\n      \"SELECT\"\n    ],\n    [\n      \"KeyX\",\n      \"A\"\n    ],\n    [\n      \"KeyZ\",\n      \"B\"\n    ]\n  ]\n}"
+  },
+  "ejs-ngp-mednafen": {
+    "title": "Neo Geo Pocket (EmulatorJS Mednafen) · Kitty player",
+    "game": "Neo Geo Pocket",
+    "core": "ngp",
+    "id": "ejs-ngp-mednafen",
+    "ariaLabel": "Neo Geo Pocket NGP emulator",
+    "keymap": "ArrowUp UP · ArrowDown DOWN · ArrowLeft LEFT · ArrowRight RIGHT · Enter START · ShiftLeft SELECT · KeyX A · KeyZ B",
+    "configJson": "{\n  \"id\": \"ejs-ngp-mednafen\",\n  \"engine\": \"emulatorjs\",\n  \"title\": \"Neo Geo Pocket (EmulatorJS Mednafen) · Kitty player\",\n  \"game\": \"Neo Geo Pocket\",\n  \"platform\": \"ngp\",\n  \"core\": \"ngp\",\n  \"width\": 160,\n  \"height\": 150,\n  \"slots\": 1,\n  \"capabilities\": {\n    \"save\": true,\n    \"load\": true,\n    \"pause\": true,\n    \"reset\": true,\n    \"speed\": true,\n    \"mute\": true,\n    \"fullscreen\": true,\n    \"screenshot\": true,\n    \"virtualPad\": true,\n    \"phone\": false\n  },\n  \"keys\": [\n    [\n      \"ArrowUp\",\n      \"UP\"\n    ],\n    [\n      \"ArrowDown\",\n      \"DOWN\"\n    ],\n    [\n      \"ArrowLeft\",\n      \"LEFT\"\n    ],\n    [\n      \"ArrowRight\",\n      \"RIGHT\"\n    ],\n    [\n      \"Enter\",\n      \"START\"\n    ],\n    [\n      \"ShiftLeft\",\n      \"SELECT\"\n    ],\n    [\n      \"KeyX\",\n      \"A\"\n    ],\n    [\n      \"KeyZ\",\n      \"B\"\n    ]\n  ]\n}"
+  },
+  "ejs-ws-mednafen": {
+    "title": "WonderSwan (EmulatorJS Mednafen) · Kitty player",
+    "game": "WonderSwan",
+    "core": "ws",
+    "id": "ejs-ws-mednafen",
+    "ariaLabel": "WonderSwan WS emulator",
+    "keymap": "ArrowUp UP · ArrowDown DOWN · ArrowLeft LEFT · ArrowRight RIGHT · Enter START · ShiftLeft SELECT · KeyX A · KeyZ B",
+    "configJson": "{\n  \"id\": \"ejs-ws-mednafen\",\n  \"engine\": \"emulatorjs\",\n  \"title\": \"WonderSwan (EmulatorJS Mednafen) · Kitty player\",\n  \"game\": \"WonderSwan\",\n  \"platform\": \"ws\",\n  \"core\": \"ws\",\n  \"width\": 224,\n  \"height\": 144,\n  \"slots\": 1,\n  \"capabilities\": {\n    \"save\": true,\n    \"load\": true,\n    \"pause\": true,\n    \"reset\": true,\n    \"speed\": true,\n    \"mute\": true,\n    \"fullscreen\": true,\n    \"screenshot\": true,\n    \"virtualPad\": true,\n    \"phone\": false\n  },\n  \"keys\": [\n    [\n      \"ArrowUp\",\n      \"UP\"\n    ],\n    [\n      \"ArrowDown\",\n      \"DOWN\"\n    ],\n    [\n      \"ArrowLeft\",\n      \"LEFT\"\n    ],\n    [\n      \"ArrowRight\",\n      \"RIGHT\"\n    ],\n    [\n      \"Enter\",\n      \"START\"\n    ],\n    [\n      \"ShiftLeft\",\n      \"SELECT\"\n    ],\n    [\n      \"KeyX\",\n      \"A\"\n    ],\n    [\n      \"KeyZ\",\n      \"B\"\n    ]\n  ]\n}"
+  },
+  "ejs-vb-beetle": {
+    "title": "Virtual Boy (EmulatorJS Beetle VB) · Kitty player",
+    "game": "Virtual Boy",
+    "core": "vb",
+    "id": "ejs-vb-beetle",
+    "ariaLabel": "Virtual Boy VB emulator",
+    "keymap": "ArrowUp UP · ArrowDown DOWN · ArrowLeft LEFT · ArrowRight RIGHT · Enter START · ShiftLeft SELECT · KeyX A · KeyZ B",
+    "configJson": "{\n  \"id\": \"ejs-vb-beetle\",\n  \"engine\": \"emulatorjs\",\n  \"title\": \"Virtual Boy (EmulatorJS Beetle VB) · Kitty player\",\n  \"game\": \"Virtual Boy\",\n  \"platform\": \"vb\",\n  \"core\": \"vb\",\n  \"width\": 384,\n  \"height\": 224,\n  \"slots\": 1,\n  \"capabilities\": {\n    \"save\": true,\n    \"load\": true,\n    \"pause\": true,\n    \"reset\": true,\n    \"speed\": true,\n    \"mute\": true,\n    \"fullscreen\": true,\n    \"screenshot\": true,\n    \"virtualPad\": true,\n    \"phone\": false\n  },\n  \"keys\": [\n    [\n      \"ArrowUp\",\n      \"UP\"\n    ],\n    [\n      \"ArrowDown\",\n      \"DOWN\"\n    ],\n    [\n      \"ArrowLeft\",\n      \"LEFT\"\n    ],\n    [\n      \"ArrowRight\",\n      \"RIGHT\"\n    ],\n    [\n      \"Enter\",\n      \"START\"\n    ],\n    [\n      \"ShiftLeft\",\n      \"SELECT\"\n    ],\n    [\n      \"KeyX\",\n      \"A\"\n    ],\n    [\n      \"KeyZ\",\n      \"B\"\n    ]\n  ]\n}"
+  }
+}
