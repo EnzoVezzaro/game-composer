@@ -9,6 +9,7 @@ const { createSettingsStore } = require('./settings.cjs');
 const { createPlayerWindowOpener } = require('./player-window.cjs');
 const { PRODUCT_NAME } = require('./product.js');
 const { createWindowOpenHandler } = require('./sponsor-links.cjs');
+const { createPreviewStore } = require('./sandbox-preview.cjs');
 
 const repositoryRoot = path.resolve(__dirname, '../..');
 const ICON_PATH = path.join(__dirname, '..', 'assets', 'brand', 'png', 'icon-512.png');
@@ -81,6 +82,7 @@ function boot(overrides = {}) {
       appInfo: { name: PRODUCT_NAME, version: app.isPackaged ? app.getVersion() : '', electron: process.versions.electron, chrome: process.versions.chrome, packaged: app.isPackaged },
       // Settings > Menu bar applies at once: same key the app menu toggles.
       onSettingsChange: (saved) => applyMenuBar(Boolean(saved?.showInMenuBar)),
+      previewStore: createPreviewStore({ directory: path.join(app.getPath('userData'), 'sandbox-previews'), BrowserWindow, isLoopbackUrl }),
       ...overrides,
     });
     const window = createWindow();

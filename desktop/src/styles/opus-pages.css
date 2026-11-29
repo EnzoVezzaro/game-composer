@@ -8,6 +8,16 @@
    without resizing or recropping the logo asset itself. */
 .rail-brand { padding: 0; }
 .rail-mark { margin: -26px auto -34px; }
+/* The tagline ("THE GAME COMPOSER") is drawn near-white in the transparent
+   logo and vanishes on the cream rail. Light themes swap in a variant whose
+   tagline is navy with a deeper green; dark keeps the original file. */
+.rail-mark-light { display: none; }
+:root:not([data-theme='dark']) .rail-mark-light { display: block; }
+:root:not([data-theme='dark']) .rail-mark:not(.rail-mark-light) { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root[data-theme='system'] .rail-mark-light { display: none; }
+  :root[data-theme='system'] .rail-mark:not(.rail-mark-light) { display: block; }
+}
 
 /* ---------- Library cards ----------
    The global `.card-actions` (Worlds card head) set grid-column: 2 and leaked
@@ -161,3 +171,9 @@
   .rail-support { flex-direction: row; flex: 2; }
   .rail-link { flex: 1; flex-direction: column; gap: 4px; width: auto; min-height: 52px; padding: 6px 10px; font-size: 12px; }
 }
+
+/* ---------- Sandbox previews ----------
+   First-boot screenshots of the running environment (sandbox-preview.cjs)
+   replace the pixel thumbnail once captured. */
+.recent-thumb.is-preview { object-fit: cover; object-position: center top; background: #000; }
+.detail-preview { display: block; width: 100%; aspect-ratio: 4 / 3; margin: 0 0 12px; object-fit: cover; object-position: center top; border: 1px solid var(--line); border-radius: var(--radius); background: #000; }

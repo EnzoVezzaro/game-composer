@@ -39,6 +39,8 @@ contextBridge.exposeInMainWorld('gameComposerDesktop', Object.freeze({
   closeProject: (configPath) => ipcRenderer.invoke('project:close', String(configPath)),
   probeSandbox: (url) => ipcRenderer.invoke('sandbox:probe', String(url)),
   openSandboxUrl: (url) => ipcRenderer.invoke('sandbox:openUrl', String(url)),
+  getSandboxPreview: (configPath, service) => ipcRenderer.invoke('sandbox:preview', { configPath: String(configPath), service: String(service) }),
+  captureSandboxPreview: (configPath, service, url) => ipcRenderer.invoke('sandbox:capturePreview', { configPath: String(configPath), service: String(service), url: String(url) }),
   startPhoneController: (url) => ipcRenderer.invoke('controller:start', { url: String(url) }),
   onTrayNavigate: (callback) => {
     if (typeof callback !== 'function') return () => {};
