@@ -9,8 +9,9 @@ node_modules/
 .venv/
 .gamecomposer/
 
-# Taste Skill browser profiles (runtime state, not project files)
-landing/.taste-skill/chrome-*/
+# Design-tool working state (not project files)
+.taste-skill/
+landing/.taste-skill/
 
 .probe-data/
 .probe-data2/

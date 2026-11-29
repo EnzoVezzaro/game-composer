@@ -128,7 +128,6 @@ def merge(index: dict, arch: str | None = None) -> dict:
     """Return a copy of a registry index with N64 entries added once."""
     import copy
     arch = arch or ("aarch64" if platform.machine() in ("arm64", "aarch64") else "x86_64")
-    from . import staging_catalog  # imported here to avoid a module-level cycle
 
     result = copy.deepcopy(index)
     existing = {(entry.get("kind"), entry.get("id")) for entry in result.get("entries", [])}
@@ -137,8 +136,7 @@ def merge(index: dict, arch: str | None = None) -> dict:
         if key not in existing:
             result["entries"].append(entry)
             existing.add(key)
-    # The staged expansion is additive and never overwrites an existing id.
-    return staging_catalog.merge(result)
+    return result
 
 
 __all__ = ["N64_CONSOLE_ID", "N64_CONTROLLER_ID", "N64_PLATFORM", "N64_EXAMPLE_ID",

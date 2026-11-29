@@ -20,10 +20,6 @@ Provenance is recorded for every entry:
   user-local file (owner decision), and no third-party bytes are copied.
 
 Existing entries are kept: installation is idempotent and additive.
-
-The separate ``install_expansion`` installs the staged ``registry-staging``
-catalog (real consoles, games and controllers from open homebrew) through the
-same Library/SQLite API; it never calls ``install`` or removes an entry.
 """
 from __future__ import annotations
 
@@ -138,78 +134,6 @@ def install(library, registry) -> dict:
     return installed
 
 
-# ---------------------------------------------------------------- expansion
-# The staged catalog (registry-staging/index.json) adds real consoles, games
-# and controllers from the expansion audit.  It is installed through the same
-# Library/SQLite API and never changes or removes an existing entry.
-EXPANSION_INDEX = REPO / "registry-staging" / "index.json"
-
-
-def expansion_specs() -> dict:
-    """Consoles, games and controllers from the staged, registry-shaped index."""
-    import json
-    index = json.loads(EXPANSION_INDEX.read_text(encoding="utf-8"))
-    return {kind: [entry for entry in index["entries"] if entry["kind"] == kind]
-            for kind in ("console", "game", "controller")}
-
-
-def install_expansion(library, registry, *, fetcher=None) -> dict:
-    """Add every staged entry through the real Library API; return installed items.
-
-    Games are pinned by upstream URL + SHA-256 and fetched with
-    ``Library.add_from_url`` (which verifies the bytes before storing them).
-    A ``fetcher`` may be supplied by tests or offline installs; it must return
-    the exact bytes of the pinned URL.  Existing entries are never replaced.
-    """
-    specs = expansion_specs()
-    snapshot = library.load()
-    installed: dict[str, list[dict]] = {"consoles": [], "games": [], "controllers": []}
-
-    for entry in specs["console"]:
-        existing = _find(snapshot["consoles"], "id", entry["id"])
-        item = existing or library.add_from_registry(registry, "console", entry["id"])
-        if not existing:
-            item = {**item, "kind": "console", "platform": entry["platform"],
-                    "model": entry.get("model", ""), "license": entry.get("license"),
-                    "core": entry.get("core"), "sourceUrl": (entry.get("emulator") or {}).get("sourceUrl"),
-                    "registryVersion": entry.get("version")}
-            library._replace("consoles", item)
-        installed["consoles"].append(item)
-
-    for entry in specs["game"]:
-        existing = _find(snapshot["games"], "id", entry["id"])
-        rom = entry["rom"]
-        if existing:
-            item = existing
-        else:
-            item = library.add_from_url(
-                rom["url"], kind="game", name=entry["name"],
-                console_id=entry["consoles"][0], registry=registry,
-                sha256=rom["sha256"], size=rom.get("size"),
-                license=entry.get("license"), fetcher=fetcher,
-                notes=f"Registry-staging entry {entry['id']}; source {entry.get('sourceUrl')}")
-            if item["id"] != entry["id"]:
-                # Same digest as an existing entry: keep the original, do not duplicate.
-                item = {**item, "stagingId": entry["id"]}
-        installed["games"].append(item)
-
-    for entry in specs["controller"]:
-        existing = _find(snapshot["controllers"], "id", entry["id"])
-        item = existing or library.add_from_registry(registry, "controller", entry["id"])
-        if not existing:
-            item = {**item, "kind": "controller",
-                    "platform": sorted(entry.get("defaultMapping", {}))[0],
-                    "defaultMapping": entry.get("defaultMapping", {}),
-                    "buttons": entry.get("buttons", []), "gamepads": entry.get("gamepads", 1),
-                    "license": entry.get("license"), "virtual": bool(entry.get("virtual")),
-                    "registryVersion": entry.get("version")}
-            library._replace("controllers", item)
-        installed["controllers"].append(item)
-
-    return installed
-
-
 __all__ = ["ASSETS", "GAME_SPECS", "CONSOLE_SPECS", "CONSOLE_REGISTRY_IDS",
            "CONTROLLER_SPECS", "CONTROLLER_REGISTRY_IDS", "TARGET_COUNTS",
-           "PROVENANCE_ALLOWED", "EXPANSION_INDEX", "game_assets", "install",
-           "expansion_specs", "install_expansion"]
+           "PROVENANCE_ALLOWED", "game_assets", "install"]

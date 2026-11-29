@@ -14,7 +14,7 @@ const PAGES = JSON.parse(fs.readFileSync(path.join(SHELL, 'pages.json'), 'utf8')
 const PLAYER = fs.readFileSync(path.join(ROOT, 'templates', '02-nes-local-homebrew', 'image', 'player.html'), 'utf8');
 
 test('every player page embeds the identical shared CSS and JS shell', () => {
-  assert.ok(PAGES.length >= 28, `expected all player pages, found ${PAGES.length}`);
+  assert.ok(PAGES.length >= 16, `expected all player pages, found ${PAGES.length}`);
   const files = new Set();
   for (const page of PAGES) {
     const html = fs.readFileSync(path.join(ROOT, page.path), 'utf8');
@@ -47,17 +47,17 @@ test('every player page embeds the identical shared CSS and JS shell', () => {
   assert.equal(files.size, PAGES.length, 'no duplicate page entries');
 });
 
-test('registry generator reuses the shell template, not a second player implementation', () => {
-  const generator = fs.readFileSync(path.join(ROOT, 'registry-staging', 'generate.py'), 'utf8');
-  assert.match(generator, /ejs-player\.template\.html/);
-  assert.match(generator, /registry-configs\.json/);
-  assert.doesNotMatch(generator, /^PLAYER = """<!doctype html>/m);
-  const template = fs.readFileSync(path.join(SHELL, 'ejs-player.template.html'), 'utf8');
-  assert.ok(template.includes(CSS) && template.includes(JS));
-  assert.match(template, /__CORE__/);
-  for (const page of PAGES.filter((entry) => entry.path.startsWith('registry-staging/'))) {
-    const html = fs.readFileSync(path.join(ROOT, page.path), 'utf8');
+test('registry console players come from the same shell, one EmulatorJS core each', () => {
+  const spec = JSON.parse(fs.readFileSync(path.join(SHELL, 'pages.json'), 'utf8'));
+  const { render } = require(path.join(SHELL, 'build.cjs'));
+  assert.ok(spec.registryPages.length > 0);
+  for (const page of spec.registryPages) {
+    assert.match(page.path, /^consoles\/[a-z0-9-]+\/image\/player\.html$/, page.path);
+    assert.equal(page.engine, 'emulatorjs', page.path);
+    const html = render(page);
+    assert.ok(html.includes(CSS) && html.includes(JS), page.path);
     assert.ok(html.includes(`EJS_core = '${page.core}';`), page.path);
+    assert.ok(html.includes(`"id": "${page.path.split('/')[1]}"`), page.path);
   }
 });
 

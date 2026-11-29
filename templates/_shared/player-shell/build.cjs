@@ -12,7 +12,10 @@ const ROOT = path.resolve(HERE, '..', '..', '..');
 const CSS = fs.readFileSync(path.join(HERE, 'shell.css'), 'utf8');
 const JS = fs.readFileSync(path.join(HERE, 'shell.js'), 'utf8');
 const MARKER = 'KITTY PLAYER SHELL v1';
-const PAGES = JSON.parse(fs.readFileSync(path.join(HERE, 'pages.json'), 'utf8')).pages;
+const PAGE_SPEC = JSON.parse(fs.readFileSync(path.join(HERE, 'pages.json'), 'utf8'));
+const PAGES = PAGE_SPEC.pages;
+// Console players of the separate game-composer-registry repo, relative to a checkout of it.
+const REGISTRY_PAGES = PAGE_SPEC.registryPages || [];
 
 const RESOLUTION = {
   nes: [256, 240], snes: [256, 224], gb: [160, 144], gbc: [160, 144], gba: [240, 160],
@@ -43,7 +46,7 @@ function configFor(page) {
   const [width, height] = RESOLUTION[page.platform] || [256, 240];
   return {
     id: page.id || ((page.path || '').split('/').includes('consoles')
-      ? page.path.split('/')[2]
+      ? page.path.split('/')[page.path.split('/').indexOf('consoles') + 1]
       : (page.path || 'emulatorjs').replace(/^.*\//, '').replace(/\.html$/, '') + '-' + page.platform),
     engine: page.engine,
     title: page.title,
@@ -202,57 +205,30 @@ ${setupScript}${phone}${emulator}</body>
 
 function sha256(text) { return crypto.createHash('sha256').update(text).digest('hex'); }
 
-function updateRegistryPins(written) {
-  const indexFile = path.join(ROOT, 'registry-staging', 'index.json');
-  const index = JSON.parse(fs.readFileSync(indexFile, 'utf8'));
-  let changed = 0;
-  for (const entry of index.entries) {
-    for (const file of entry.files || []) {
-      if (!file.path.endsWith('player.html')) continue;
-      const full = path.join(ROOT, 'registry-staging', file.path);
-      if (!written.has(full)) continue;
-      const bytes = fs.readFileSync(full);
-      file.size = bytes.length;
-      file.sha256 = sha256(bytes);
-      changed++;
-    }
-  }
-  fs.writeFileSync(indexFile, JSON.stringify(index, null, 2) + '\n');
-  return changed;
-}
-
 function main() {
-  const written = new Set();
   for (const page of PAGES) {
     const full = path.join(ROOT, page.path);
     const html = render(page);
     fs.mkdirSync(path.dirname(full), { recursive: true });
     fs.writeFileSync(full, html);
-    written.add(full);
     console.log(`${page.path} ${sha256(html).slice(0, 12)} ${Buffer.byteLength(html)} bytes`);
   }
-  // generate.py consumes this one placeholder page so the registry catalog and
-  // the checked-in pages can never diverge.
-  const templatePage = {
-    engine: 'emulatorjs', platform: 'snes', title: '__TITLE__', game: '__TITLE__', core: '__CORE__',
-  };
-  const templatePath = path.join(HERE, 'ejs-player.template.html');
-  fs.writeFileSync(templatePath, render(templatePage, { placeholders: true }));
-  fs.writeFileSync(path.join(HERE, 'ejs-hook.js'), EJS_INPUT_HOOK);
-  const registry = {};
-  for (const page of PAGES) {
-    if (!page.path.startsWith('registry-staging/consoles/')) continue;
-    const config = configFor(page);
-    registry[page.path.split('/')[2]] = {
-      title: page.title, game: page.game, core: page.core, id: config.id,
-      ariaLabel: `${page.game} ${page.platform.toUpperCase()} emulator`,
-      keymap: config.keys.map((pair) => `${pair[0]} ${pair[1]}`).join(' · '),
-      configJson: JSON.stringify(config, null, 2),
-    };
+  // --registry-dir <checkout> also regenerates the registry repo's console players
+  // from the same shell; run that repo's tools/build_index.py afterwards to re-pin them.
+  const flag = process.argv.indexOf('--registry-dir');
+  const registryDir = flag > -1 ? process.argv[flag + 1] : null;
+  if (flag > -1 && !registryDir) throw new Error('--registry-dir needs a path to a game-composer-registry checkout');
+  if (registryDir) {
+    for (const page of REGISTRY_PAGES) {
+      const full = path.join(path.resolve(registryDir), page.path);
+      const html = render(page);
+      fs.mkdirSync(path.dirname(full), { recursive: true });
+      fs.writeFileSync(full, html);
+      console.log(`registry ${page.path} ${sha256(html).slice(0, 12)} ${Buffer.byteLength(html)} bytes`);
+    }
+  } else {
+    console.log(`skipped ${REGISTRY_PAGES.length} registry console pages (pass --registry-dir <checkout> to write them)`);
   }
-  fs.writeFileSync(path.join(HERE, 'registry-configs.json'), JSON.stringify(registry, null, 2) + '\n');
-  const pins = updateRegistryPins(written);
-  console.log(`template ${path.relative(ROOT, templatePath)}; updated ${pins} registry pins`);
   console.log(`shell.css ${sha256(CSS)}, shell.js ${sha256(JS)}`);
 }
 

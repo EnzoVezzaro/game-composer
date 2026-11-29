@@ -86,14 +86,6 @@
         ]
       },
       {
-        "from": "../registry-staging",
-        "to": "repo/registry-staging",
-        "filter": [
-          "**/*",
-          "!**/.DS_Store"
-        ]
-      },
-      {
         "from": "../examples/n64/image",
         "to": "repo/examples/n64/image"
       },

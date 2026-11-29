@@ -1,6 +1,0 @@
-{
-  "at": "2026-11-29T04:24:43.844Z",
-  "entryId": "ejs-n64-parallel__xbox-pad",
-  "status": "BLOCKED",
-  "error": "page.waitForFunction: Timeout 90000ms exceeded.\n    at /Users/mac/orca/workspaces/game-composer/gc-registry-expand/tests/registry-expansion/capture.cjs:44:14"
-}

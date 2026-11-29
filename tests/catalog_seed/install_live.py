@@ -29,9 +29,6 @@ def main() -> int:
     snapshot = library.load()
     before = {k: len(snapshot[k]) for k in sections}
     installed = catalog_seed.install(library, registry)
-    expanded = catalog_seed.install_expansion(library, registry)
-    for section in sections:
-        installed[section] = [*installed[section], *expanded[section]]
     snapshot = library.load()
     after = {k: len(snapshot[k]) for k in sections}
     print(json.dumps({"dataDir": str(root), "catalogDb": str(library.catalog.path),
