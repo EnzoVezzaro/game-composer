@@ -254,3 +254,49 @@ test("services, instance and newInstance reach the transport unchanged", async (
     { operation: "down", services: ["nes"], instance: "2", newInstance: undefined },
   ]);
 });
+
+const H = "b".repeat(64);
+const registryEntries = [
+  { kind: "template", id: "10-console-duo", name: "Duo", consoles: ["nes", "snes"], files: [], manifest: { path: "m", size: 1, sha256: H }, assets: [] },
+  { kind: "console", id: "ejs-gba-mgba", name: "Game Boy Advance (EmulatorJS mGBA)", platform: "gba", model: "Game Boy Advance", core: "gba", files: [], supportedControls: [], buildContext: "x", emulator: { name: "mGBA", version: "4.2.3", source: { url: "https://cdn.test/l.js", sha256: H } } },
+  { kind: "console", id: "ejs-a2600-stella", name: "Atari 2600", platform: "a2600", core: "stella2014", files: [], supportedControls: [], buildContext: "x", emulator: { name: "stella", version: "1", source: { url: "https://cdn.test/l.js", sha256: H } } },
+  { kind: "game", id: "db-xniq", name: "xniq", platform: "gba", consoles: ["ejs-gba-mgba"], tags: ["homebrew"], files: [], rom: { fileName: "x.gba", bundled: false, url: "https://rom.test/x.gba", sha256: H } },
+  { kind: "controller", id: "phone-virtual", name: "Phone", virtual: true, gamepads: 1, buttons: [], files: [], defaultMapping: { gba: {}, nes: {} } },
+  { kind: "controller", id: "xbox-pad", name: "Xbox", gamepads: 1, buttons: [], files: [], defaultMapping: { gba: {}, nes: {}, snes: {} } },
+  { kind: "controller", id: "gba-pad", name: "GBA pad", gamepads: 1, buttons: [], files: [], defaultMapping: { gba: { a: "south" } } },
+  { kind: "controller", id: "legacy-pad", name: "Old pad", gamepads: 1, buttons: [], files: [] },
+];
+
+test("registry helpers: entryPlatforms covers every kind", async () => {
+  const { entryPlatforms } = await import("../dist/index.js");
+  const ids = Object.fromEntries(registryEntries.map((e) => [e.id, entryPlatforms(e)]));
+  assert.deepEqual(ids["10-console-duo"], ["nes", "snes"]);
+  assert.deepEqual(ids["ejs-gba-mgba"], ["gba"]);
+  assert.deepEqual(ids["db-xniq"], ["gba"]);
+  assert.deepEqual(ids["xbox-pad"], ["gba", "nes", "snes"]);
+  assert.deepEqual(ids["legacy-pad"], []);
+});
+
+test("registry helpers: filterEntries matches kind, platform and text like the CLI", async () => {
+  const { filterEntries } = await import("../dist/index.js");
+  const ids = (filter) => filterEntries(registryEntries, filter).map((e) => e.id);
+  assert.deepEqual(ids({ platform: "GBA", kind: "controller" }), ["phone-virtual", "xbox-pad", "gba-pad"]);
+  assert.deepEqual(ids({ platform: "ejs-gba-mgba" }), ["db-xniq"]);
+  assert.deepEqual(ids({ query: "stella" }), ["ejs-a2600-stella"]);
+  assert.deepEqual(ids({ query: "homebrew", kind: "game" }), ["db-xniq"]);
+  assert.equal(filterEntries(registryEntries).length, registryEntries.length);
+});
+
+test("registry helpers: defaultController prefers dedicated, then generic, then virtual pads", async () => {
+  const { defaultController } = await import("../dist/index.js");
+  assert.equal(defaultController(registryEntries, "gba")?.id, "gba-pad");
+  assert.equal(defaultController(registryEntries, "nes")?.id, "xbox-pad");
+  assert.equal(defaultController(registryEntries.filter((e) => e.id !== "xbox-pad"), "nes")?.id, "phone-virtual");
+  assert.equal(defaultController(registryEntries, "vb"), undefined);
+});
+
+test("registry helpers: registryIndexUrl pins a commit", async () => {
+  const { registryIndexUrl, REGISTRY_REPO } = await import("../dist/index.js");
+  assert.equal(registryIndexUrl("a".repeat(40)), `https://raw.githubusercontent.com/${REGISTRY_REPO}/${"a".repeat(40)}/index.json`);
+  assert.throws(() => registryIndexUrl("main"), TypeError);
+});

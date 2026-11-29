@@ -6,6 +6,8 @@ All notable changes to Kitty are recorded here. The format follows [Keep a Chang
 
 ### Added
 
+- SDK 0.3.0 (not yet published): registry types for the expanded public registry (`ConsoleEntry.core`, `GameRom`, `ControllerEntry.virtual`, license fields) and helpers `entryPlatforms`, `filterEntries`, `defaultController`, `registryIndexUrl`, `REGISTRY_REPO`. Backward compatible with 0.2.0.
+- `registry` CLI subcommands: `ls [--kind] [--platform]`, `search <text>`, `show <id>`, `refresh` and `platforms`, each with `--json`.
 - Open-source project files: rewritten README, CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, this changelog, issue and pull request templates, FUNDING, and a CI workflow for the Python, SDK and desktop test suites.
 
 ## [0.2.0] - 2026-11-29

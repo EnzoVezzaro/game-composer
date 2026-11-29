@@ -51,12 +51,19 @@ export interface ConsoleEntry extends RegistryEntryBase {
         readonly source: {
             readonly url: string;
             readonly sha256: string;
+            readonly maxBytes?: number;
         };
         readonly license?: string;
         readonly sourceUrl?: string;
     };
+    /** EmulatorJS core the player page loads (`EJS_core`), e.g. "gba" or "stella2014". */
+    readonly core?: string;
+    readonly licenseNote?: string;
+    readonly licenseFile?: string;
     readonly supportedControls: readonly string[];
     readonly buildContext: string;
+    /** Service fragment merged into a composed manifest. */
+    readonly manifest?: Readonly<Record<string, unknown>>;
     readonly icon?: RegistryFile;
 }
 export interface GameEntry extends RegistryEntryBase {
@@ -65,14 +72,18 @@ export interface GameEntry extends RegistryEntryBase {
     readonly consoles: readonly string[];
     readonly sourceUrl?: string;
     readonly cover?: RegistryFile;
-    readonly rom: {
-        readonly fileName: string;
-        readonly bundled: boolean;
-        readonly path?: string;
-        readonly url?: string;
-        readonly sha256: string;
-        readonly size?: number;
-    };
+    readonly licenseFile?: string;
+    readonly licenseNote?: string;
+    /** Bundled ROMs have `path`; others are fetched from the pinned https `url`. */
+    readonly rom: GameRom;
+}
+export interface GameRom {
+    readonly fileName: string;
+    readonly bundled: boolean;
+    readonly path?: string;
+    readonly url?: string;
+    readonly sha256: string;
+    readonly size?: number;
 }
 export interface ControllerEntry extends RegistryEntryBase {
     readonly kind: "controller";
@@ -82,6 +93,8 @@ export interface ControllerEntry extends RegistryEntryBase {
     readonly keyboardFallback?: Readonly<Record<string, string>>;
     readonly targets?: readonly string[];
     readonly layout?: RegistryFile;
+    /** On-screen pad (phone over QR) rather than a physical gamepad. */
+    readonly virtual?: boolean;
 }
 export type RegistryEntry = TemplateEntry | ConsoleEntry | GameEntry | ControllerEntry;
 export interface RegistryCatalog {
@@ -143,5 +156,26 @@ export type RegistryResponse<T> = {
         readonly message: string;
     };
 };
+/** Repository that hosts the public registry index. */
+export declare const REGISTRY_REPO = "EnzoVezzaro/game-composer-registry";
+/** Raw index URL for one registry commit; clients should pin a commit, not a branch. */
+export declare function registryIndexUrl(commit: string, repo?: string): string;
+/**
+ * Platforms an entry covers, sorted: `platform` for consoles and games,
+ * `consoles` for templates (they list platforms), and every key of a
+ * controller's `defaultMapping`.
+ */
+export declare function entryPlatforms(entry: RegistryEntry): string[];
+export interface RegistryFilter {
+    readonly kind?: RegistryKind;
+    /** Platform id ("gba") or, for games, a console id they list. Case-insensitive. */
+    readonly platform?: string;
+    /** Case-insensitive text matched against id, name, description, publisher, model, core, platforms and tags. */
+    readonly query?: string;
+}
+/** Same matching rules as the Python `Registry.entries` and `kitty registry ls`. */
+export declare function filterEntries<T extends RegistryEntry>(entries: readonly T[], filter?: RegistryFilter): T[];
+/** Default controller for a platform: dedicated pads first, generic pads next, virtual pads last. */
+export declare function defaultController(entries: readonly RegistryEntry[], platform: string): ControllerEntry | undefined;
 export {};
 //# sourceMappingURL=registry.d.ts.map

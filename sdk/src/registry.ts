@@ -49,9 +49,15 @@ export interface ConsoleEntry extends RegistryEntryBase {
   readonly kind: "console";
   readonly platform: string;
   readonly model?: string;
-  readonly emulator: { readonly name: string; readonly version: string; readonly source: { readonly url: string; readonly sha256: string }; readonly license?: string; readonly sourceUrl?: string };
+  readonly emulator: { readonly name: string; readonly version: string; readonly source: { readonly url: string; readonly sha256: string; readonly maxBytes?: number }; readonly license?: string; readonly sourceUrl?: string };
+  /** EmulatorJS core the player page loads (`EJS_core`), e.g. "gba" or "stella2014". */
+  readonly core?: string;
+  readonly licenseNote?: string;
+  readonly licenseFile?: string;
   readonly supportedControls: readonly string[];
   readonly buildContext: string;
+  /** Service fragment merged into a composed manifest. */
+  readonly manifest?: Readonly<Record<string, unknown>>;
   readonly icon?: RegistryFile;
 }
 
@@ -61,7 +67,19 @@ export interface GameEntry extends RegistryEntryBase {
   readonly consoles: readonly string[];
   readonly sourceUrl?: string;
   readonly cover?: RegistryFile;
-  readonly rom: { readonly fileName: string; readonly bundled: boolean; readonly path?: string; readonly url?: string; readonly sha256: string; readonly size?: number };
+  readonly licenseFile?: string;
+  readonly licenseNote?: string;
+  /** Bundled ROMs have `path`; others are fetched from the pinned https `url`. */
+  readonly rom: GameRom;
+}
+
+export interface GameRom {
+  readonly fileName: string;
+  readonly bundled: boolean;
+  readonly path?: string;
+  readonly url?: string;
+  readonly sha256: string;
+  readonly size?: number;
 }
 
 export interface ControllerEntry extends RegistryEntryBase {
@@ -72,6 +90,8 @@ export interface ControllerEntry extends RegistryEntryBase {
   readonly keyboardFallback?: Readonly<Record<string, string>>;
   readonly targets?: readonly string[];
   readonly layout?: RegistryFile;
+  /** On-screen pad (phone over QR) rather than a physical gamepad. */
+  readonly virtual?: boolean;
 }
 
 export type RegistryEntry = TemplateEntry | ConsoleEntry | GameEntry | ControllerEntry;
@@ -131,3 +151,59 @@ export type RegistryOperation =
 export type RegistryResponse<T> =
   | { readonly ok: true; readonly data: T }
   | { readonly ok: false; readonly error: { readonly type: string; readonly message: string } };
+
+/** Repository that hosts the public registry index. */
+export const REGISTRY_REPO = "EnzoVezzaro/game-composer-registry";
+
+/** Raw index URL for one registry commit; clients should pin a commit, not a branch. */
+export function registryIndexUrl(commit: string, repo: string = REGISTRY_REPO): string {
+  if (!/^[0-9a-f]{7,40}$/.test(commit)) throw new TypeError(`registry commit must be a hex SHA: ${commit}`);
+  return `https://raw.githubusercontent.com/${repo}/${commit}/index.json`;
+}
+
+/**
+ * Platforms an entry covers, sorted: `platform` for consoles and games,
+ * `consoles` for templates (they list platforms), and every key of a
+ * controller's `defaultMapping`.
+ */
+export function entryPlatforms(entry: RegistryEntry): string[] {
+  const found = new Set<string>();
+  if ("platform" in entry && typeof entry.platform === "string" && entry.platform) found.add(entry.platform);
+  if (entry.kind === "template") for (const id of entry.consoles ?? []) found.add(id);
+  if (entry.kind === "controller") for (const id of Object.keys(entry.defaultMapping ?? {})) found.add(id);
+  return [...found].sort();
+}
+
+export interface RegistryFilter {
+  readonly kind?: RegistryKind;
+  /** Platform id ("gba") or, for games, a console id they list. Case-insensitive. */
+  readonly platform?: string;
+  /** Case-insensitive text matched against id, name, description, publisher, model, core, platforms and tags. */
+  readonly query?: string;
+}
+
+/** Same matching rules as the Python `Registry.entries` and `kitty registry ls`. */
+export function filterEntries<T extends RegistryEntry>(entries: readonly T[], filter: RegistryFilter = {}): T[] {
+  const platform = filter.platform?.toLowerCase();
+  const needle = filter.query?.trim().toLowerCase() ?? "";
+  return entries.filter((entry) => {
+    if (filter.kind && entry.kind !== filter.kind) return false;
+    const platforms = entryPlatforms(entry);
+    if (platform) {
+      const consoles = entry.kind === "game" ? entry.consoles ?? [] : [];
+      if (!platforms.includes(platform) && !consoles.includes(platform)) return false;
+    }
+    if (!needle) return true;
+    const extra = entry.kind === "console" ? [entry.model ?? "", entry.core ?? ""] : [];
+    const haystack = [entry.id, entry.name, entry.description ?? "", entry.publisher ?? "", ...extra,
+      ...platforms, ...(entry.tags ?? [])].join(" ").toLowerCase();
+    return haystack.includes(needle);
+  });
+}
+
+/** Default controller for a platform: dedicated pads first, generic pads next, virtual pads last. */
+export function defaultController(entries: readonly RegistryEntry[], platform: string): ControllerEntry | undefined {
+  const pads = entries.filter((e): e is ControllerEntry => e.kind === "controller" && entryPlatforms(e).includes(platform));
+  const rank = (pad: ControllerEntry) => (pad.virtual || /phone|virtual/i.test(pad.id) ? 1000 : 0) + entryPlatforms(pad).length;
+  return pads.map((pad, index) => ({ pad, index })).sort((a, b) => rank(a.pad) - rank(b.pad) || a.index - b.index)[0]?.pad;
+}
