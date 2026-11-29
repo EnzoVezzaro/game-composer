@@ -486,6 +486,14 @@
   async function selectStage() {
     const w = state.wizard;
     if (!state.catalogLoaded) { try { await loadCatalog(); } catch (error) { state.error = describe(error); } }
+    if (w.source.type === 'template' && w.source.id && !w.manifestText) {
+      try {
+        const preview = await request('registry.preview', { kind: 'template', id: w.source.id });
+        w.manifestText = preview?.manifestText || '';
+        if (w.manifestText) w.document = (await request('manifest.parse', { text: w.manifestText })).document;
+        state.error = null;
+      } catch (error) { state.error = describe(error); }
+    }
     const sources = node('div', { className: 'source-grid' });
     const options = [
       ['template', t('create.sourceTemplate'), t('create.fromTemplate')],
@@ -526,6 +534,7 @@
             onClick: () => {
               w.source = { type: 'template', id: item.id };
               w.templateName = item.name || item.id;
+              w.manifestText = ''; w.document = null; w.validation = null; w.errors = [];
               renderWizard();
             },
           }, [
@@ -694,10 +703,12 @@
         w.checked = true;
         if (w.source.type === 'template') {
           if (!w.source.id) { setNotice(t('create.noSource')); return; }
-          const preview = await request('registry.preview', { kind: 'template', id: w.source.id });
-          w.manifestText = preview.manifestText;
-          const parsed = await request('manifest.parse', { text: w.manifestText });
-          w.document = parsed.document;
+          if (!w.manifestText) {
+            const preview = await request('registry.preview', { kind: 'template', id: w.source.id });
+            w.manifestText = preview.manifestText || '';
+          }
+          if (!w.manifestText) { setNotice(t('create.noSource')); return; }
+          if (!w.document) w.document = (await request('manifest.parse', { text: w.manifestText })).document;
         } else await composeDraft(); // recompose so the preview carries the name typed after picking
         if (!w.manifestText) { setNotice(t('create.noSource')); return; }
         w.stage = 1;
