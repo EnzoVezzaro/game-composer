@@ -109,6 +109,54 @@ def _check_file(item, label: str) -> None:
         raise RegistryError(f"{label}.size must be a non-negative integer")
 
 
+def _check_kind_fields(entry: dict, label: str) -> None:
+    """Shape checks for the optional per-kind fields of the expanded registry.
+
+    Fields are checked only when present, so older indexes keep validating.
+    """
+    kind = entry["kind"]
+    if "platform" in entry and (not isinstance(entry["platform"], str) or not entry["platform"]):
+        raise RegistryError(f"{label}.platform must be a non-empty string")
+    if "consoles" in entry and (not isinstance(entry["consoles"], list)
+                                or not all(isinstance(c, str) and c for c in entry["consoles"])):
+        raise RegistryError(f"{label}.consoles must be a list of ids")
+    if kind == "console" and "core" in entry and (not isinstance(entry["core"], str) or not entry["core"]):
+        raise RegistryError(f"{label}.core must be a non-empty string")
+    if kind == "game" and "rom" in entry:
+        rom = entry["rom"]
+        if not isinstance(rom, dict) or not SHA256.match(str(rom.get("sha256", ""))):
+            raise RegistryError(f"{label}.rom must have a 64-hex sha256")
+        if rom.get("url") is not None and urlparse(str(rom["url"])).scheme != "https":
+            raise RegistryError(f"{label}.rom.url must be https")
+        if rom.get("path") is not None:
+            safe_relative(str(rom["path"]), f"{label}.rom")
+        if not rom.get("url") and not rom.get("path"):
+            raise RegistryError(f"{label}.rom needs a url or a path")
+    if kind == "controller" and "defaultMapping" in entry:
+        mapping = entry["defaultMapping"]
+        if not isinstance(mapping, dict) or not all(isinstance(v, dict) for v in mapping.values()):
+            raise RegistryError(f"{label}.defaultMapping must map platform -> button mapping")
+    for key in ("icon", "cover", "layout"):
+        if key in entry:
+            _check_file(entry[key], f"{label}.{key}")
+
+
+def entry_platforms(entry: dict) -> list[str]:
+    """Platforms an entry belongs to, sorted.
+
+    Consoles and games name one ``platform``; templates list platforms in
+    ``consoles``; controllers cover every platform in ``defaultMapping``.
+    """
+    found: set[str] = set()
+    if isinstance(entry.get("platform"), str) and entry["platform"]:
+        found.add(entry["platform"])
+    if entry.get("kind") == "template":
+        found.update(c for c in entry.get("consoles", []) if isinstance(c, str))
+    if isinstance(entry.get("defaultMapping"), dict):
+        found.update(entry["defaultMapping"])
+    return sorted(found)
+
+
 def validate_index(index) -> dict:
     """Structural checks on index.json; returns it unchanged."""
     if not isinstance(index, dict) or index.get("schemaVersion") != 1:
@@ -136,6 +184,7 @@ def validate_index(index) -> dict:
             _check_file(item, f"{label}.files[{m}]")
         if entry["kind"] == "template":
             _check_file(entry.get("manifest"), f"{label}.manifest")
+        _check_kind_fields(entry, label)
     return index
 
 
@@ -203,15 +252,37 @@ class Registry:
         for entry in self.catalog()["index"]["entries"]:
             if kind and entry["kind"] != kind:
                 continue
-            platforms = set(entry.get("consoles", [])) | {entry.get("platform")} | set(entry.get("defaultMapping", {}))
-            if platform and platform not in platforms:
+            # A game's ``consoles`` holds console ids, so a console id also matches.
+            platforms = set(entry_platforms(entry)) | set(entry.get("consoles", []))
+            if platform and platform.lower() not in platforms:
                 continue
             haystack = " ".join([entry["id"], entry["name"], entry.get("description", ""),
-                                 entry.get("publisher", ""), *entry.get("tags", [])]).lower()
+                                 entry.get("publisher", ""), entry.get("model", ""),
+                                 str(entry.get("core", "")), *entry_platforms(entry),
+                                 *entry.get("tags", [])]).lower()
             if needle and needle not in haystack:
                 continue
             result.append(entry)
         return result
+
+    def platforms(self) -> list[dict]:
+        """One row per platform with the entry ids of each kind that cover it."""
+        rows: dict[str, dict] = {}
+        for entry in self.catalog()["index"]["entries"]:
+            for name in entry_platforms(entry):
+                row = rows.setdefault(name, {"platform": name, **{f"{k}s": [] for k in KINDS}})
+                row[f"{entry['kind']}s"].append(entry["id"])
+        return [rows[name] for name in sorted(rows)]
+
+    def find(self, entry_id: str, kind: str | None = None) -> dict:
+        """Look an id up across kinds; ambiguous ids need ``kind``."""
+        matches = [e for e in self.entries(kind) if e["id"] == entry_id]
+        if not matches:
+            raise RegistryError(f"{entry_id!r} is not in the registry")
+        if len(matches) > 1:
+            kinds = ", ".join(sorted(e["kind"] for e in matches))
+            raise RegistryError(f"{entry_id!r} exists as {kinds}; pass a kind")
+        return matches[0]
 
     def entry(self, kind: str, entry_id: str) -> dict:
         for entry in self.entries(kind):

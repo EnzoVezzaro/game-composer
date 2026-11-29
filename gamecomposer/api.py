@@ -53,9 +53,10 @@ REGISTRY_OPERATIONS = (
 # wizard; the library accepts any file, including unknown extensions.
 LOCAL_GAME_PLATFORMS = {
     ".nes": "nes", ".fds": "nes", ".sfc": "snes", ".smc": "snes", ".gb": "gb",
-    ".gbc": "gbc", ".gba": "gba", ".md": "megadrive", ".gen": "megadrive",
-    ".sms": "mastersystem", ".gg": "gamegear", ".n64": "n64", ".z64": "n64",
-    ".v64": "n64", ".nds": "nds", ".pce": "pcengine", ".a26": "atari2600",
+    ".gbc": "gbc", ".gba": "gba", ".md": "md", ".gen": "md",
+    ".sms": "sms", ".gg": "gg", ".n64": "n64", ".z64": "n64",
+    ".v64": "n64", ".nds": "nds", ".pce": "pce", ".a26": "a2600",
+    ".ngp": "ngp", ".ngc": "ngp", ".ws": "ws", ".wsc": "ws", ".vb": "vb",
     ".iso": "psx", ".cue": "psx", ".chd": "psx",
 }
 

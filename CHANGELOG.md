@@ -9,6 +9,8 @@ All notable changes to Kitty are recorded here. The format follows [Keep a Chang
 - `kitty` command. The Python distribution is renamed from `game-composer` to `kitty-game-composer` (0.2.0), with full PyPI metadata and a wheel that holds only the `gamecomposer` package. `kitty --version` prints the installed version. The previous command names and the `*-desktop` scripts stay as aliases.
 - npm launcher `@kitty-game-composer/cli` 0.2.0 in `cli-npm/`. It finds the Python CLI (a Python `kitty` on `PATH`, then `python -m gamecomposer.cli`) and forwards arguments, stdio and the exit code, or prints the `pipx install kitty-game-composer` hint and exits `127`. No dependencies, install scripts or network calls. Neither package is published yet.
 - CI jobs for the npm launcher tests and for building, checking and smoke-testing the Python wheel.
+- SDK 0.3.0 (not yet published): registry types for the expanded public registry (`ConsoleEntry.core`, `GameRom`, `ControllerEntry.virtual`, license fields) and helpers `entryPlatforms`, `filterEntries`, `defaultController`, `registryIndexUrl`, `REGISTRY_REPO`. Backward compatible with 0.2.0.
+- `registry` CLI subcommands: `ls [--kind] [--platform]`, `search <text>`, `show <id>`, `refresh` and `platforms`, each with `--json`.
 - Open-source project files: rewritten README, CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, this changelog, issue and pull request templates, FUNDING, and a CI workflow for the Python, SDK and desktop test suites.
 
 ### Fixed

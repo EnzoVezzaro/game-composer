@@ -17,6 +17,20 @@
   }
   const shadow = (r, x, w) => r(x + 1, 26, w - 2, 1, '#bccd86');
 
+  // Portable systems (Game Boy family, Neo Geo Pocket, WonderSwan): one
+  // upright handheld with a screen, d-pad and two face buttons.
+  function handheld(r) {
+    shadow(r, 23, 18);
+    r(23, 4, 18, 22, '#c9c6d2'); // shell
+    r(23, 4, 18, 1, '#dedbe6');
+    r(25, 6, 14, 10, '#4b4562'); // bezel
+    r(27, 7, 10, 8, '#9bbc4f'); // screen
+    r(26, 19, 1, 4, '#2c2b30'); r(25, 20, 3, 2, '#2c2b30'); // d-pad
+    r(35, 21, 2, 2, '#b0306a'); r(38, 19, 2, 2, '#b0306a'); // B A
+    r(30, 24, 2, 1, '#8c88a0'); r(33, 24, 2, 1, '#8c88a0'); // select / start
+  }
+  const HANDHELD = new Set(['gb', 'gbc', 'gba', 'ngp', 'ws', 'gg']);
+
   const CONSOLES = {
     nes(r) {
       shadow(r, 16, 32);
@@ -64,7 +78,29 @@
     },
   };
 
+  const CONSOLE_DRAWINGS = { ...CONSOLES, handheld };
+
   const CONTROLLERS = {
+    // Modern dual-stick pad (Xbox / PlayStation style, any generic gamepad).
+    gamepad(r) {
+      shadow(r, 14, 36);
+      r(18, 11, 28, 9, '#3a3a42'); // body
+      r(14, 13, 8, 11, '#3a3a42'); r(42, 13, 8, 11, '#3a3a42'); // grips
+      r(19, 14, 1, 4, '#d9d7e0'); r(18, 15, 3, 2, '#d9d7e0'); // d-pad
+      r(25, 17, 3, 3, '#6d6a78'); r(36, 17, 3, 3, '#6d6a78'); // sticks
+      r(30, 13, 1, 1, '#b8f03a'); r(33, 13, 1, 1, '#b8f03a'); // view / menu
+      r(43, 13, 2, 2, '#f2c14e'); r(41, 15, 2, 2, '#3d6fd1'); r(45, 15, 2, 2, '#e0302b'); r(43, 17, 2, 2, '#3ea34a');
+    },
+    // On-screen pad on a phone (paired by QR).
+    phone(r) {
+      shadow(r, 20, 24);
+      r(20, 9, 24, 17, '#26262c'); // phone body, landscape
+      r(22, 11, 20, 13, '#eef6d6'); // screen
+      r(24, 15, 1, 5, '#4b4562'); r(22, 16, 5, 3, '#4b4562'); // d-pad
+      r(37, 15, 3, 3, '#b8f03a'); r(33, 18, 3, 3, '#b8f03a'); // A B
+      r(30, 22, 4, 1, '#8c88a0');
+    },
+    'handheld-pad': handheld,
     'nes-pad'(r) {
       shadow(r, 14, 36);
       r(14, 11, 36, 15, '#cfccc4'); // shell
@@ -110,6 +146,7 @@
 
   function consoleKey(item) {
     const platform = String(item?.platform || '').toLowerCase();
+    if (HANDHELD.has(platform)) return 'handheld';
     return Object.prototype.hasOwnProperty.call(CONSOLES, platform) && platform !== 'generic' ? platform : 'generic';
   }
 
@@ -117,15 +154,20 @@
     const text = `${item?.baseId || ''} ${item?.id || ''} ${item?.name || ''}`.toLowerCase();
     if (/keyboard/.test(text) && !/pad/.test(String(item?.baseId || item?.id || '').toLowerCase())) return 'keyboard';
     for (const key of ['n64-pad', 'snes-pad', 'nes-pad']) if (text.includes(key)) return key;
-    const platform = String(item?.platform || '').toLowerCase();
-    return CONTROLLERS[`${platform}-pad`] ? `${platform}-pad` : 'nes-pad';
+    if (/phone|virtual/.test(text) || item?.virtual) return 'phone';
+    if (/xbox|playstation|gamepad|dualshock/.test(text)) return 'gamepad';
+    const platform = String(item?.platform || Object.keys(item?.defaultMapping || {})[0] || '').toLowerCase();
+    if (CONTROLLERS[`${platform}-pad`]) return `${platform}-pad`;
+    if (HANDHELD.has(platform) || /(^|\s)(gb|gbc|gba|ngp|ws)-pad/.test(text)) return 'handheld-pad';
+    if (!platform || platform === 'nes') return 'nes-pad';
+    return 'gamepad';
   }
 
-  function consoleSvg(item) { const c = canvas(); CONSOLES[consoleKey(item)](c.r); return c.svg(); }
+  function consoleSvg(item) { const c = canvas(); CONSOLE_DRAWINGS[consoleKey(item)](c.r); return c.svg(); }
   function controllerSvg(item) { const c = canvas(); CONTROLLERS[controllerKey(item)](c.r); return c.svg(); }
 
   return Object.freeze({
-    CONSOLE_KEYS: Object.freeze(Object.keys(CONSOLES)),
+    CONSOLE_KEYS: Object.freeze(Object.keys(CONSOLE_DRAWINGS)),
     CONTROLLER_KEYS: Object.freeze(Object.keys(CONTROLLERS)),
     consoleKey, controllerKey, consoleSvg, controllerSvg,
   });

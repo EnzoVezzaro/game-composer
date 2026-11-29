@@ -11,15 +11,16 @@ const shell = fs.readFileSync(path.join(SRC, 'shell.js'), 'utf8');
 const html = fs.readFileSync(path.join(SRC, 'index.html'), 'utf8');
 
 test('catalog covers every platform console and pad type', () => {
-  assert.deepEqual([...hw.CONSOLE_KEYS].sort(), ['generic', 'n64', 'nes', 'snes']);
-  assert.deepEqual([...hw.CONTROLLER_KEYS].sort(), ['keyboard', 'n64-pad', 'nes-pad', 'snes-pad']);
+  assert.deepEqual([...hw.CONSOLE_KEYS].sort(), ['generic', 'handheld', 'n64', 'nes', 'snes']);
+  assert.deepEqual([...hw.CONTROLLER_KEYS].sort(), ['gamepad', 'handheld-pad', 'keyboard', 'n64-pad', 'nes-pad', 'phone', 'snes-pad']);
 });
 
 test('consoles map by platform, unknown falls back to generic', () => {
   assert.equal(hw.consoleKey({ platform: 'nes' }), 'nes');
   assert.equal(hw.consoleKey({ platform: 'SNES' }), 'snes');
   assert.equal(hw.consoleKey({ platform: 'n64' }), 'n64');
-  assert.equal(hw.consoleKey({ platform: 'gb' }), 'generic');
+  for (const platform of ['gb', 'gbc', 'gba', 'ngp', 'ws']) assert.equal(hw.consoleKey({ platform }), 'handheld');
+  assert.equal(hw.consoleKey({ platform: 'a2600' }), 'generic');
   assert.equal(hw.consoleKey({}), 'generic');
 });
 
@@ -30,6 +31,18 @@ test('controllers map by base id, id or name; keyboards stay keyboards', () => {
   assert.equal(hw.controllerKey({ id: 'controller-3', baseId: 'keyboard', name: 'Keyboard — NES' }), 'keyboard');
   assert.equal(hw.controllerKey({ id: 'keyboard', platform: 'nes' }), 'keyboard');
   assert.equal(hw.controllerKey({ id: 'x', platform: 'snes' }), 'snes-pad');
+});
+
+test('expanded registry pads: generic, phone and handheld pads get their own drawing', () => {
+  assert.equal(hw.controllerKey({ id: 'xbox-pad', name: 'Xbox-style gamepad' }), 'gamepad');
+  assert.equal(hw.controllerKey({ id: 'playstation-pad', name: 'PlayStation-style gamepad' }), 'gamepad');
+  assert.equal(hw.controllerKey({ id: 'phone-virtual', name: 'Phone virtual pad (QR)' }), 'phone');
+  assert.equal(hw.controllerKey({ id: 'gba-pad', name: 'Game Boy Advance pad', defaultMapping: { gba: {} } }), 'handheld-pad');
+  assert.equal(hw.controllerKey({ id: 'controller-9', baseId: 'gb-pad', name: 'Mine' }), 'handheld-pad');
+  assert.equal(hw.controllerKey({ id: 'a2600-pad', name: 'Atari 2600 joystick', defaultMapping: { a2600: {} } }), 'gamepad');
+  assert.equal(hw.controllerKey({ id: 'mystery' }), 'nes-pad');
+  assert.notEqual(hw.controllerSvg({ id: 'xbox-pad' }), hw.controllerSvg({ id: 'phone-virtual' }));
+  assert.notEqual(hw.consoleSvg({ platform: 'gba' }), hw.consoleSvg({ platform: 'nes' }));
 });
 
 test('drawings are self-contained crisp SVGs at the cover aspect', () => {

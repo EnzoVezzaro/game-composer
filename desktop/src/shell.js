@@ -331,15 +331,23 @@
     const search = node('input', { type: 'search', 'aria-label': t('discover.search'), placeholder: t('discover.search'), dataset: { navKey: 'search' } });
     const kindSelect = node('select', { 'aria-label': t('discover.kind') });
     for (const value of ['', ...kinds]) kindSelect.append(node('option', { value, text: value ? t(`kind.${value}`) : t('kind.all') }));
-    const consoleSelect = node('select', { 'aria-label': t('discover.console') });
+    const consoleSelect = node('select', { 'aria-label': t('discover.console'), dataset: { filter: 'console' } });
     consoleSelect.append(node('option', { value: '', text: t('kind.all') }));
     const platformName = root.GCInputDefaults?.platformName || ((id) => String(id).toUpperCase());
     for (const option of root.GCRegistryView.consoleOptions(state.catalog, (id) => platformName(id), t)) {
       consoleSelect.append(node('option', { value: option.value, text: option.text }));
     }
+    const platformSelect = node('select', { 'aria-label': t('discover.platform'), dataset: { filter: 'platform' } });
+    platformSelect.append(node('option', { value: '', text: t('discover.allPlatforms') }));
+    const order = Object.keys(root.GCInputDefaults?.PLATFORM_NAMES || {});
+    const rank = (id) => (order.indexOf(id) === -1 ? order.length : order.indexOf(id));
+    for (const value of root.GCRegistryView.platforms(state.catalog).sort((a, b) => rank(a) - rank(b) || a.localeCompare(b))) {
+      platformSelect.append(node('option', { value, text: platformName(value) }));
+    }
+    }
     const grid = node('div', { className: 'catalog-grid' });
     const paint = () => {
-      const entries = root.GCRegistryView.filter(state.catalog, { kind: kindSelect.value, consoleId: consoleSelect.value, query: search.value });
+      const entries = root.GCRegistryView.filter(state.catalog, { kind: kindSelect.value, consoleId: consoleSelect.value, platform: platformSelect.value, query: search.value });
       grid.innerHTML = root.GCRegistryView.cards(entries, t, coverFor);
       grid.querySelectorAll('[data-action="detail"]').forEach((item) => item.addEventListener('click', () => {
         const entry = state.catalog.find((candidate) => candidate.id === item.dataset.id);
@@ -350,7 +358,8 @@
     search.addEventListener('input', paint);
     kindSelect.addEventListener('change', paint);
     consoleSelect.addEventListener('change', paint);
-    chips.append(search, kindSelect, consoleSelect);
+    chips.append(search, kindSelect, consoleSelect, platformSelect);
+    platformSelect.addEventListener('change', paint);
     paint();
     baseFor(epoch, [
       pageHead(t('discover.title'), t('discover.lede'), button(t('nav.create'), () => navigate('wizard'), 'primary')),

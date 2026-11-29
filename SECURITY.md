@@ -26,6 +26,6 @@ You should get an acknowledgement within 7 days. Once a fix is ready, the adviso
 
 ## Scope
 
-In scope: the Python core and CLI (`gamecomposer/`), the desktop app (`desktop/`), the SDK (`sdk/`), the guest images and player pages in `examples/` and `registry-staging/`, and the manifest schema.
+In scope: the Python core and CLI (`gamecomposer/`), the desktop app (`desktop/`), the SDK (`sdk/`), the guest images and player pages in `examples/`, and the manifest schema. Registry entries and their player pages are covered by the [registry repo's policy](https://github.com/EnzoVezzaro/game-composer-registry).
 
 Out of scope: vulnerabilities in Kiri itself, in upstream emulators, or in third-party games. Report those to their own projects; we will still want to hear about them if Kitty makes them easier to reach.

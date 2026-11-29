@@ -1,0 +1,1261 @@
+{
+ "schemaVersion": 1,
+ "name": "game-composer-registry",
+ "version": "fixture-expanded",
+ "kinds": [
+  "template",
+  "console",
+  "game",
+  "controller"
+ ],
+ "policy": "Only freely redistributable homebrew games. No commercial ROMs, BIOS, firmware or box art.",
+ "description": "Test fixture: a trimmed copy of the expanded public registry index (no file bytes).",
+ "entries": [
+  {
+   "kind": "template",
+   "id": "10-console-duo",
+   "version": "1.0.0",
+   "publisher": "Game Composer",
+   "name": "Console duo",
+   "description": "Two sandboxes in one manifest: NES then SNES, dependency ordered.",
+   "consoles": [
+    "nes",
+    "snes"
+   ],
+   "tags": [
+    "multi-service"
+   ],
+   "license": "MIT",
+   "uses": {
+    "consoles": [
+     "jsnes-nes",
+     "emulatorjs-snes"
+    ],
+    "games": [
+     "8bit-table-tennis",
+     "pocket-bugs"
+    ],
+    "controllers": [
+     "snes-pad"
+    ]
+   },
+   "manifest": {
+    "path": "templates/10-console-duo/gamecomposer.yml",
+    "size": 2699,
+    "sha256": "d680b1dadfc3bdaff12c26ca394b4c811ce317dcec117d306a9d20e41dd9e466"
+   },
+   "icon": {
+    "path": "consoles/jsnes-nes/icon.svg",
+    "size": 580,
+    "sha256": "36c65536e7c213516118f6d508ece740299785fa2870476f43dc5412941490a8"
+   },
+   "assets": [
+    {
+     "kind": "game",
+     "title": "8-Bit Table Tennis",
+     "bundled": false,
+     "url": "https://github.com/mike42/8bit-table-tennis/releases/download/v1.0/table_tennis_v1.0.nes",
+     "sha256": "05122457672f95fcf2ee518c3f37e506617725c2d031100b1b1c8b7785068ea3",
+     "size": 40976,
+     "license": "MIT",
+     "fetchedAt": "run"
+    },
+    {
+     "kind": "game",
+     "title": "Pocket Bugs",
+     "bundled": false,
+     "url": "https://raw.githubusercontent.com/eoinjordan/snes-studio/6582d92d990ab91bed24064a431c757c576b16f4/web/public/roms/pocket-bugs.sfc",
+     "sha256": "f1e3c67382b2de3a4dc25fffe0f026085977b0ab4169d9b5181b93674a69efad",
+     "size": 262144,
+     "license": "MIT",
+     "fetchedAt": "run"
+    },
+    {
+     "kind": "emulator",
+     "title": "JSNES 2.1.0",
+     "bundled": false,
+     "url": "https://unpkg.com/jsnes@2.1.0/dist/jsnes.min.js",
+     "sha256": "84946f0dae4bcf3b2dfebe84ad3bfeb1dbcb413bd9b1a69e1f45910a95fd7b41",
+     "license": "Apache-2.0",
+     "fetchedAt": "run"
+    },
+    {
+     "kind": "emulator",
+     "title": "EmulatorJS 4.2.3 loader",
+     "bundled": false,
+     "url": "https://cdn.emulatorjs.org/4.2.3/data/loader.js",
+     "sha256": "69e0903bf1e2f62ced78895e7e511fa26e11316f7eb734925c35e919ba1287b2",
+     "license": "GPL-3.0",
+     "fetchedAt": "run"
+    }
+   ],
+   "files": [
+    {
+     "path": "templates/10-console-duo/README.md",
+     "size": 284,
+     "sha256": "07ebee5432b9cd6b254be7bc1810813b3912d662d75dbb39aa53865a1803fd53"
+    },
+    {
+     "path": "templates/10-console-duo/gamecomposer.yml",
+     "size": 2699,
+     "sha256": "d680b1dadfc3bdaff12c26ca394b4c811ce317dcec117d306a9d20e41dd9e466"
+    },
+    {
+     "path": "templates/10-console-duo/image/Dockerfile",
+     "size": 161,
+     "sha256": "dee8e141eab66e517343d17808aa4c5484fd1739edf22355cc285538462c2f82"
+    },
+    {
+     "path": "templates/10-console-duo/image/JSNES-LICENSE",
+     "size": 10758,
+     "sha256": "530136cec696ac1fcdeb792a77472cb273f9f814ad0ed795dccdc95db7423e0a"
+    },
+    {
+     "path": "templates/10-console-duo/image/jsnes.min.js",
+     "size": 125207,
+     "sha256": "574f7181c68a3e26fd60744a09e9a7b671d1bc5a6a19f191d7362f10cd76578e"
+    },
+    {
+     "path": "templates/10-console-duo/image/player.html",
+     "size": 3544,
+     "sha256": "757dd3e2d16ea03fff7e31a71dacd11dbcbcddbfce5108997e9b72abe543ee97"
+    },
+    {
+     "path": "templates/10-console-duo/image/serve.py",
+     "size": 2152,
+     "sha256": "d55d85bdc5cba07e72cd7216a76b6da69ed42275dd6aecac1635e2a516bd048c"
+    },
+    {
+     "path": "templates/10-console-duo/image-nes/Dockerfile",
+     "size": 161,
+     "sha256": "dee8e141eab66e517343d17808aa4c5484fd1739edf22355cc285538462c2f82"
+    },
+    {
+     "path": "templates/10-console-duo/image-nes/JSNES-LICENSE",
+     "size": 10758,
+     "sha256": "530136cec696ac1fcdeb792a77472cb273f9f814ad0ed795dccdc95db7423e0a"
+    },
+    {
+     "path": "templates/10-console-duo/image-nes/jsnes.min.js",
+     "size": 125207,
+     "sha256": "574f7181c68a3e26fd60744a09e9a7b671d1bc5a6a19f191d7362f10cd76578e"
+    },
+    {
+     "path": "templates/10-console-duo/image-nes/player.html",
+     "size": 3544,
+     "sha256": "757dd3e2d16ea03fff7e31a71dacd11dbcbcddbfce5108997e9b72abe543ee97"
+    },
+    {
+     "path": "templates/10-console-duo/image-nes/serve.py",
+     "size": 2152,
+     "sha256": "d55d85bdc5cba07e72cd7216a76b6da69ed42275dd6aecac1635e2a516bd048c"
+    },
+    {
+     "path": "templates/10-console-duo/image-snes/Dockerfile",
+     "size": 147,
+     "sha256": "ab952362f197a531f6bfd0d384796854347dbde9239e8b0e1f8ad353f94d7511"
+    },
+    {
+     "path": "templates/10-console-duo/image-snes/player.html",
+     "size": 2457,
+     "sha256": "506e34dd160b5653054b7edc3f7c0a1324ad19aa607d115f6590cccfe40366db"
+    },
+    {
+     "path": "templates/10-console-duo/image-snes/serve.py",
+     "size": 2022,
+     "sha256": "50b8a8a9a4d124c331ea025be4b3dd2e510abe64d8c4fb43a2e3f42a41259de9"
+    }
+   ],
+   "size": 594373,
+   "verified": true
+  },
+  {
+   "kind": "console",
+   "id": "jsnes-nes",
+   "version": "2.1.0",
+   "publisher": "Game Composer",
+   "name": "JSNES (NES)",
+   "description": "Browser NES emulator JSNES 2.1.0 served from a tiny Python player inside the sandbox.",
+   "platform": "nes",
+   "model": "NES-compatible",
+   "emulator": {
+    "name": "JSNES",
+    "version": "2.1.0",
+    "source": {
+     "url": "https://unpkg.com/jsnes@2.1.0/dist/jsnes.min.js",
+     "sha256": "84946f0dae4bcf3b2dfebe84ad3bfeb1dbcb413bd9b1a69e1f45910a95fd7b41",
+     "maxBytes": 1048576
+    },
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/bfirsh/jsnes"
+   },
+   "license": "Apache-2.0",
+   "licenseFile": "licenses/jsnes-Apache-2.0.txt",
+   "supportedControls": [
+    "a",
+    "b",
+    "start",
+    "select",
+    "dpad"
+   ],
+   "tags": [
+    "nes",
+    "8-bit",
+    "browser"
+   ],
+   "icon": {
+    "path": "consoles/jsnes-nes/icon.svg",
+    "size": 580,
+    "sha256": "36c65536e7c213516118f6d508ece740299785fa2870476f43dc5412941490a8"
+   },
+   "buildContext": "consoles/jsnes-nes/image",
+   "manifest": {
+    "environment": {
+     "os": "linux",
+     "distribution": "alpine",
+     "build": "./image",
+     "command": [
+      "/usr/bin/env"
+     ],
+     "args": [],
+     "workingDir": "/gamecomposer",
+     "env": {}
+    },
+    "emulator": {
+     "source": {
+      "url": "https://unpkg.com/jsnes@2.1.0/dist/jsnes.min.js",
+      "sha256": "84946f0dae4bcf3b2dfebe84ad3bfeb1dbcb413bd9b1a69e1f45910a95fd7b41",
+      "maxBytes": 1048576
+     },
+     "executable": "/usr/local/bin/python",
+     "args": [
+      "/opt/player/serve.py",
+      "{game}"
+     ]
+    },
+    "resources": {
+     "cpus": 1,
+     "memory": "256MiB"
+    },
+    "outputs": {
+     "video": "browser-local",
+     "audio": "browser-local",
+     "port": 8080
+    }
+   },
+   "files": [
+    {
+     "path": "consoles/jsnes-nes/icon.svg",
+     "size": 580,
+     "sha256": "36c65536e7c213516118f6d508ece740299785fa2870476f43dc5412941490a8"
+    },
+    {
+     "path": "consoles/jsnes-nes/image/Dockerfile",
+     "size": 161,
+     "sha256": "dee8e141eab66e517343d17808aa4c5484fd1739edf22355cc285538462c2f82"
+    },
+    {
+     "path": "consoles/jsnes-nes/image/JSNES-LICENSE",
+     "size": 10758,
+     "sha256": "530136cec696ac1fcdeb792a77472cb273f9f814ad0ed795dccdc95db7423e0a"
+    },
+    {
+     "path": "consoles/jsnes-nes/image/jsnes.min.js",
+     "size": 125207,
+     "sha256": "574f7181c68a3e26fd60744a09e9a7b671d1bc5a6a19f191d7362f10cd76578e"
+    },
+    {
+     "path": "consoles/jsnes-nes/image/player.html",
+     "size": 3544,
+     "sha256": "757dd3e2d16ea03fff7e31a71dacd11dbcbcddbfce5108997e9b72abe543ee97"
+    },
+    {
+     "path": "consoles/jsnes-nes/image/serve.py",
+     "size": 2152,
+     "sha256": "d55d85bdc5cba07e72cd7216a76b6da69ed42275dd6aecac1635e2a516bd048c"
+    }
+   ],
+   "size": 142402,
+   "verified": true
+  },
+  {
+   "kind": "game",
+   "id": "8bit-table-tennis",
+   "version": "1.0",
+   "publisher": "Michael Billington (mike42)",
+   "name": "8-Bit Table Tennis",
+   "description": "Two-player table tennis homebrew for the NES. Up/Down to move, A to serve.",
+   "platform": "nes",
+   "consoles": [
+    "jsnes-nes"
+   ],
+   "license": "MIT",
+   "licenseFile": "licenses/8bit-table-tennis-MIT.txt",
+   "sourceUrl": "https://github.com/mike42/8bit-table-tennis",
+   "tags": [
+    "nes",
+    "sports",
+    "homebrew",
+    "2-player"
+   ],
+   "cover": {
+    "path": "games/8bit-table-tennis/cover.svg",
+    "size": 810,
+    "sha256": "5966d2ee1f8bb8345f3a35b69d9ef4fffd7c578bfcae7cb81e085de1818242ed"
+   },
+   "rom": {
+    "fileName": "table_tennis_v1.0.nes",
+    "bundled": true,
+    "path": "games/8bit-table-tennis/table_tennis_v1.0.nes",
+    "url": "https://github.com/mike42/8bit-table-tennis/releases/download/v1.0/table_tennis_v1.0.nes",
+    "sha256": "05122457672f95fcf2ee518c3f37e506617725c2d031100b1b1c8b7785068ea3",
+    "size": 40976
+   },
+   "files": [
+    {
+     "path": "games/8bit-table-tennis/cover.svg",
+     "size": 810,
+     "sha256": "5966d2ee1f8bb8345f3a35b69d9ef4fffd7c578bfcae7cb81e085de1818242ed"
+    },
+    {
+     "path": "games/8bit-table-tennis/table_tennis_v1.0.nes",
+     "size": 40976,
+     "sha256": "05122457672f95fcf2ee518c3f37e506617725c2d031100b1b1c8b7785068ea3"
+    }
+   ],
+   "size": 41786,
+   "verified": true
+  },
+  {
+   "kind": "controller",
+   "id": "nes-pad",
+   "version": "1.0.0",
+   "publisher": "Game Composer",
+   "name": "NES-style pad",
+   "description": "Four buttons and a D-pad. Maps onto any W3C standard browser gamepad.",
+   "license": "MIT",
+   "tags": [
+    "nes",
+    "gamepad"
+   ],
+   "gamepads": 1,
+   "buttons": [
+    "a",
+    "b",
+    "start",
+    "select",
+    "dpad"
+   ],
+   "defaultMapping": {
+    "nes": {
+     "a": "south",
+     "b": "east",
+     "start": "start",
+     "select": "back",
+     "dpad": "dpad"
+    }
+   },
+   "keyboardFallback": {
+    "a": "X",
+    "b": "Z",
+    "start": "Enter",
+    "select": "Shift",
+    "dpad": "Arrow keys"
+   },
+   "targets": [
+    "south",
+    "east",
+    "west",
+    "north",
+    "start",
+    "back",
+    "dpad",
+    "lb",
+    "rb"
+   ],
+   "layout": {
+    "path": "controllers/nes-pad/layout.svg",
+    "size": 1132,
+    "sha256": "885a38d58325f754d0a641b854f189f51fbfc9a2ae383eadc204a2daaf7226c6"
+   },
+   "files": [
+    {
+     "path": "controllers/nes-pad/layout.svg",
+     "size": 1132,
+     "sha256": "885a38d58325f754d0a641b854f189f51fbfc9a2ae383eadc204a2daaf7226c6"
+    }
+   ],
+   "size": 1132,
+   "verified": true
+  },
+  {
+   "kind": "console",
+   "id": "ejs-nes-fceumm",
+   "version": "1.0.0",
+   "publisher": "Game Composer",
+   "name": "NES / Famicom (EmulatorJS fceumm)",
+   "description": "fceumm for NES in a Linux guest, served to the browser.",
+   "license": "GPL-3.0",
+   "licenseNote": "EmulatorJS is GPL-3.0; each libretro core is fetched from the pinned CDN at run time and is not re-hosted here.",
+   "platform": "nes",
+   "model": "NES / Famicom",
+   "emulator": {
+    "name": "fceumm",
+    "version": "4.2.3",
+    "source": {
+     "url": "https://cdn.emulatorjs.org/4.2.3/data/loader.js",
+     "sha256": "69e0903bf1e2f62ced78895e7e511fa26e11316f7eb734925c35e919ba1287b2",
+     "maxBytes": 1048576
+    },
+    "license": "GPL-3.0",
+    "sourceUrl": "https://github.com/EmulatorJS/EmulatorJS"
+   },
+   "core": "nes",
+   "supportedControls": [
+    "a",
+    "b",
+    "back",
+    "circle",
+    "cross",
+    "dpad",
+    "l1",
+    "lb",
+    "r1",
+    "rb",
+    "select",
+    "square",
+    "start",
+    "triangle",
+    "x",
+    "y"
+   ],
+   "tags": [
+    "nes",
+    "emulatorjs",
+    "browser",
+    "nes"
+   ],
+   "icon": {
+    "path": "consoles/ejs-nes-fceumm/icon.svg",
+    "size": 357,
+    "sha256": "461d2c9c4b3f612b689e3e207e860563aa2f5bdb914d4d3f888d38aec3cbb72f"
+   },
+   "buildContext": "consoles/ejs-nes-fceumm/image",
+   "manifest": {
+    "environment": {
+     "os": "linux",
+     "distribution": "alpine",
+     "build": "./image",
+     "command": [
+      "/usr/bin/env"
+     ],
+     "args": [],
+     "workingDir": "/gamecomposer",
+     "env": {}
+    },
+    "emulator": {
+     "source": {
+      "url": "https://cdn.emulatorjs.org/4.2.3/data/loader.js",
+      "sha256": "69e0903bf1e2f62ced78895e7e511fa26e11316f7eb734925c35e919ba1287b2",
+      "maxBytes": 1048576
+     },
+     "executable": "/usr/local/bin/python",
+     "args": [
+      "/opt/player/serve.py",
+      "{game}"
+     ]
+    },
+    "resources": {
+     "cpus": 1,
+     "memory": "512MiB"
+    },
+    "outputs": {
+     "video": "browser-local",
+     "audio": "browser-local",
+     "port": 8090
+    }
+   },
+   "files": [
+    {
+     "path": "consoles/ejs-nes-fceumm/icon.svg",
+     "size": 357,
+     "sha256": "461d2c9c4b3f612b689e3e207e860563aa2f5bdb914d4d3f888d38aec3cbb72f"
+    },
+    {
+     "path": "consoles/ejs-nes-fceumm/image/Dockerfile",
+     "size": 147,
+     "sha256": "ab952362f197a531f6bfd0d384796854347dbde9239e8b0e1f8ad353f94d7511"
+    },
+    {
+     "path": "consoles/ejs-nes-fceumm/image/serve.py",
+     "size": 1941,
+     "sha256": "15f9ade628d26d6f2e357911637accfcaf9001a04b2c020849fdecd9cb1103b0"
+    },
+    {
+     "path": "consoles/ejs-nes-fceumm/image/player.html",
+     "size": 35915,
+     "sha256": "5c53722ce931b23da7e828b7ce50ab314e611157e18ed29de7e32734f87372b0"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "kind": "console",
+   "id": "ejs-gba-mgba",
+   "version": "1.0.0",
+   "publisher": "Game Composer",
+   "name": "Game Boy Advance (EmulatorJS mGBA)",
+   "description": "mGBA for GBA in a Linux guest, served to the browser.",
+   "license": "MPL-2.0",
+   "licenseNote": "EmulatorJS is GPL-3.0; each libretro core is fetched from the pinned CDN at run time and is not re-hosted here.",
+   "platform": "gba",
+   "model": "Game Boy Advance",
+   "emulator": {
+    "name": "mGBA",
+    "version": "4.2.3",
+    "source": {
+     "url": "https://cdn.emulatorjs.org/4.2.3/data/loader.js",
+     "sha256": "69e0903bf1e2f62ced78895e7e511fa26e11316f7eb734925c35e919ba1287b2",
+     "maxBytes": 1048576
+    },
+    "license": "GPL-3.0",
+    "sourceUrl": "https://github.com/EmulatorJS/EmulatorJS"
+   },
+   "core": "gba",
+   "supportedControls": [
+    "a",
+    "b",
+    "back",
+    "circle",
+    "cross",
+    "dpad",
+    "l",
+    "l1",
+    "lb",
+    "r",
+    "r1",
+    "rb",
+    "select",
+    "square",
+    "start",
+    "triangle",
+    "x",
+    "y"
+   ],
+   "tags": [
+    "gba",
+    "emulatorjs",
+    "browser",
+    "gba"
+   ],
+   "icon": {
+    "path": "consoles/ejs-gba-mgba/icon.svg",
+    "size": 358,
+    "sha256": "13da96c2bf613e53ed5c4901dcb25616c75f59bcee495ca1596f949a71c7613b"
+   },
+   "buildContext": "consoles/ejs-gba-mgba/image",
+   "manifest": {
+    "environment": {
+     "os": "linux",
+     "distribution": "alpine",
+     "build": "./image",
+     "command": [
+      "/usr/bin/env"
+     ],
+     "args": [],
+     "workingDir": "/gamecomposer",
+     "env": {}
+    },
+    "emulator": {
+     "source": {
+      "url": "https://cdn.emulatorjs.org/4.2.3/data/loader.js",
+      "sha256": "69e0903bf1e2f62ced78895e7e511fa26e11316f7eb734925c35e919ba1287b2",
+      "maxBytes": 1048576
+     },
+     "executable": "/usr/local/bin/python",
+     "args": [
+      "/opt/player/serve.py",
+      "{game}"
+     ]
+    },
+    "resources": {
+     "cpus": 1,
+     "memory": "512MiB"
+    },
+    "outputs": {
+     "video": "browser-local",
+     "audio": "browser-local",
+     "port": 8098
+    }
+   },
+   "files": [
+    {
+     "path": "consoles/ejs-gba-mgba/icon.svg",
+     "size": 358,
+     "sha256": "13da96c2bf613e53ed5c4901dcb25616c75f59bcee495ca1596f949a71c7613b"
+    },
+    {
+     "path": "consoles/ejs-gba-mgba/image/Dockerfile",
+     "size": 147,
+     "sha256": "ab952362f197a531f6bfd0d384796854347dbde9239e8b0e1f8ad353f94d7511"
+    },
+    {
+     "path": "consoles/ejs-gba-mgba/image/serve.py",
+     "size": 1941,
+     "sha256": "15f9ade628d26d6f2e357911637accfcaf9001a04b2c020849fdecd9cb1103b0"
+    },
+    {
+     "path": "consoles/ejs-gba-mgba/image/player.html",
+     "size": 35924,
+     "sha256": "5055c0eb0e2a34c6f1516f063879373cfa7c522702479679d14335983cbe8d99"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "kind": "console",
+   "id": "ejs-a2600-stella",
+   "version": "1.0.0",
+   "publisher": "Game Composer",
+   "name": "Atari 2600 (EmulatorJS Stella 2014)",
+   "description": "Stella 2014 for A2600 in a Linux guest, served to the browser.",
+   "license": "GPL-2.0",
+   "licenseNote": "EmulatorJS is GPL-3.0; each libretro core is fetched from the pinned CDN at run time and is not re-hosted here.",
+   "platform": "a2600",
+   "model": "Atari 2600",
+   "emulator": {
+    "name": "Stella 2014",
+    "version": "4.2.3",
+    "source": {
+     "url": "https://cdn.emulatorjs.org/4.2.3/data/loader.js",
+     "sha256": "69e0903bf1e2f62ced78895e7e511fa26e11316f7eb734925c35e919ba1287b2",
+     "maxBytes": 1048576
+    },
+    "license": "GPL-3.0",
+    "sourceUrl": "https://github.com/EmulatorJS/EmulatorJS"
+   },
+   "core": "stella2014",
+   "supportedControls": [
+    "a",
+    "b",
+    "back",
+    "circle",
+    "cross",
+    "dpad",
+    "fire",
+    "l1",
+    "lb",
+    "r1",
+    "rb",
+    "reset",
+    "select",
+    "square",
+    "start",
+    "triangle",
+    "x",
+    "y"
+   ],
+   "tags": [
+    "a2600",
+    "emulatorjs",
+    "browser",
+    "stella2014"
+   ],
+   "icon": {
+    "path": "consoles/ejs-a2600-stella/icon.svg",
+    "size": 361,
+    "sha256": "95b4d49fc11b22b647ab89d1a530151fdd5cd19240ff0d6742877adccf8b29f3"
+   },
+   "buildContext": "consoles/ejs-a2600-stella/image",
+   "manifest": {
+    "environment": {
+     "os": "linux",
+     "distribution": "alpine",
+     "build": "./image",
+     "command": [
+      "/usr/bin/env"
+     ],
+     "args": [],
+     "workingDir": "/gamecomposer",
+     "env": {}
+    },
+    "emulator": {
+     "source": {
+      "url": "https://cdn.emulatorjs.org/4.2.3/data/loader.js",
+      "sha256": "69e0903bf1e2f62ced78895e7e511fa26e11316f7eb734925c35e919ba1287b2",
+      "maxBytes": 1048576
+     },
+     "executable": "/usr/local/bin/python",
+     "args": [
+      "/opt/player/serve.py",
+      "{game}"
+     ]
+    },
+    "resources": {
+     "cpus": 1,
+     "memory": "512MiB"
+    },
+    "outputs": {
+     "video": "browser-local",
+     "audio": "browser-local",
+     "port": 8101
+    }
+   },
+   "files": [
+    {
+     "path": "consoles/ejs-a2600-stella/icon.svg",
+     "size": 361,
+     "sha256": "95b4d49fc11b22b647ab89d1a530151fdd5cd19240ff0d6742877adccf8b29f3"
+    },
+    {
+     "path": "consoles/ejs-a2600-stella/image/Dockerfile",
+     "size": 147,
+     "sha256": "ab952362f197a531f6bfd0d384796854347dbde9239e8b0e1f8ad353f94d7511"
+    },
+    {
+     "path": "consoles/ejs-a2600-stella/image/serve.py",
+     "size": 1941,
+     "sha256": "15f9ade628d26d6f2e357911637accfcaf9001a04b2c020849fdecd9cb1103b0"
+    },
+    {
+     "path": "consoles/ejs-a2600-stella/image/player.html",
+     "size": 35930,
+     "sha256": "87dece581f34ed7044635fe5ac056d3bf6e9e9be3365f46b289c7c6a617b2728"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "gba-pad",
+   "kind": "controller",
+   "name": "Game Boy Advance pad",
+   "version": "1.0.0",
+   "license": "MIT",
+   "description": "Game Boy Advance pad input profile for Game Composer browser players.",
+   "tags": [
+    "gba",
+    "gamepad",
+    "shoulder"
+   ],
+   "gamepads": 1,
+   "buttons": [
+    "a",
+    "b",
+    "l",
+    "r",
+    "start",
+    "select",
+    "dpad"
+   ],
+   "defaultMapping": {
+    "gba": {
+     "a": "south",
+     "b": "east",
+     "l": "lb",
+     "r": "rb",
+     "start": "start",
+     "select": "back",
+     "dpad": "dpad"
+    }
+   },
+   "keyboardFallback": {
+    "a": "X",
+    "b": "Z",
+    "l": "Q",
+    "r": "W",
+    "start": "Enter",
+    "select": "Shift",
+    "dpad": "Arrow keys"
+   },
+   "targets": [
+    "south",
+    "east",
+    "west",
+    "north",
+    "start",
+    "back",
+    "dpad",
+    "lb",
+    "rb"
+   ],
+   "files": [
+    {
+     "path": "controllers/gba-pad/layout.svg",
+     "size": 1320,
+     "sha256": "9a4801d795da02540420681ec64da00a7972848b10f04a2f4aaa919e4fbf88b0"
+    }
+   ],
+   "layout": {
+    "path": "controllers/gba-pad/layout.svg",
+    "size": 1320,
+    "sha256": "9a4801d795da02540420681ec64da00a7972848b10f04a2f4aaa919e4fbf88b0"
+   },
+   "verified": true
+  },
+  {
+   "id": "xbox-pad",
+   "kind": "controller",
+   "name": "Xbox-style gamepad",
+   "version": "1.0.0",
+   "license": "MIT",
+   "description": "Xbox-style gamepad input profile for Game Composer browser players.",
+   "tags": [
+    "generic",
+    "xbox",
+    "gamepad"
+   ],
+   "gamepads": 4,
+   "buttons": [
+    "a",
+    "b",
+    "x",
+    "y",
+    "lb",
+    "rb",
+    "lt",
+    "rt",
+    "start",
+    "back",
+    "dpad"
+   ],
+   "defaultMapping": {
+    "nes": {
+     "a": "south",
+     "b": "east",
+     "x": "west",
+     "y": "north",
+     "lb": "lb",
+     "rb": "rb",
+     "start": "start",
+     "back": "back",
+     "dpad": "dpad"
+    },
+    "snes": {
+     "a": "south",
+     "b": "east",
+     "x": "west",
+     "y": "north",
+     "lb": "lb",
+     "rb": "rb",
+     "start": "start",
+     "back": "back",
+     "dpad": "dpad"
+    },
+    "gb": {
+     "a": "south",
+     "b": "east",
+     "x": "west",
+     "y": "north",
+     "lb": "lb",
+     "rb": "rb",
+     "start": "start",
+     "back": "back",
+     "dpad": "dpad"
+    },
+    "gbc": {
+     "a": "south",
+     "b": "east",
+     "x": "west",
+     "y": "north",
+     "lb": "lb",
+     "rb": "rb",
+     "start": "start",
+     "back": "back",
+     "dpad": "dpad"
+    },
+    "gba": {
+     "a": "south",
+     "b": "east",
+     "x": "west",
+     "y": "north",
+     "lb": "lb",
+     "rb": "rb",
+     "start": "start",
+     "back": "back",
+     "dpad": "dpad"
+    },
+    "n64": {
+     "a": "south",
+     "b": "east",
+     "x": "west",
+     "y": "north",
+     "lb": "lb",
+     "rb": "rb",
+     "start": "start",
+     "back": "back",
+     "dpad": "dpad"
+    },
+    "sms": {
+     "a": "south",
+     "b": "east",
+     "x": "west",
+     "y": "north",
+     "lb": "lb",
+     "rb": "rb",
+     "start": "start",
+     "back": "back",
+     "dpad": "dpad"
+    },
+    "gg": {
+     "a": "south",
+     "b": "east",
+     "x": "west",
+     "y": "north",
+     "lb": "lb",
+     "rb": "rb",
+     "start": "start",
+     "back": "back",
+     "dpad": "dpad"
+    },
+    "md": {
+     "a": "south",
+     "b": "east",
+     "x": "west",
+     "y": "north",
+     "lb": "lb",
+     "rb": "rb",
+     "start": "start",
+     "back": "back",
+     "dpad": "dpad"
+    },
+    "sega32x": {
+     "a": "south",
+     "b": "east",
+     "x": "west",
+     "y": "north",
+     "lb": "lb",
+     "rb": "rb",
+     "start": "start",
+     "back": "back",
+     "dpad": "dpad"
+    },
+    "a2600": {
+     "a": "south",
+     "b": "east",
+     "x": "west",
+     "y": "north",
+     "lb": "lb",
+     "rb": "rb",
+     "start": "start",
+     "back": "back",
+     "dpad": "dpad"
+    },
+    "a5200": {
+     "a": "south",
+     "b": "east",
+     "x": "west",
+     "y": "north",
+     "lb": "lb",
+     "rb": "rb",
+     "start": "start",
+     "back": "back",
+     "dpad": "dpad"
+    },
+    "a7800": {
+     "a": "south",
+     "b": "east",
+     "x": "west",
+     "y": "north",
+     "lb": "lb",
+     "rb": "rb",
+     "start": "start",
+     "back": "back",
+     "dpad": "dpad"
+    },
+    "pce": {
+     "a": "south",
+     "b": "east",
+     "x": "west",
+     "y": "north",
+     "lb": "lb",
+     "rb": "rb",
+     "start": "start",
+     "back": "back",
+     "dpad": "dpad"
+    },
+    "ngp": {
+     "a": "south",
+     "b": "east",
+     "x": "west",
+     "y": "north",
+     "lb": "lb",
+     "rb": "rb",
+     "start": "start",
+     "back": "back",
+     "dpad": "dpad"
+    },
+    "ws": {
+     "a": "south",
+     "b": "east",
+     "x": "west",
+     "y": "north",
+     "lb": "lb",
+     "rb": "rb",
+     "start": "start",
+     "back": "back",
+     "dpad": "dpad"
+    },
+    "vb": {
+     "a": "south",
+     "b": "east",
+     "x": "west",
+     "y": "north",
+     "lb": "lb",
+     "rb": "rb",
+     "start": "start",
+     "back": "back",
+     "dpad": "dpad"
+    }
+   },
+   "keyboardFallback": {
+    "a": "X",
+    "b": "Z",
+    "x": "A",
+    "y": "S",
+    "lb": "Q",
+    "rb": "W",
+    "start": "Enter",
+    "back": "Shift",
+    "dpad": "Arrow keys"
+   },
+   "targets": [
+    "south",
+    "east",
+    "west",
+    "north",
+    "start",
+    "back",
+    "dpad",
+    "lb",
+    "rb"
+   ],
+   "files": [
+    {
+     "path": "controllers/xbox-pad/layout.svg",
+     "size": 1930,
+     "sha256": "ab05a90471955c6aedecc94a4a6e6db9f714926b907b5f5a43b98a0f9fd7976e"
+    }
+   ],
+   "layout": {
+    "path": "controllers/xbox-pad/layout.svg",
+    "size": 1930,
+    "sha256": "ab05a90471955c6aedecc94a4a6e6db9f714926b907b5f5a43b98a0f9fd7976e"
+   },
+   "verified": true
+  },
+  {
+   "id": "phone-virtual",
+   "kind": "controller",
+   "name": "Phone virtual pad (QR)",
+   "version": "1.0.0",
+   "license": "MIT",
+   "description": "Phone virtual pad (QR) input profile for Game Composer browser players.",
+   "tags": [
+    "generic",
+    "phone",
+    "virtual"
+   ],
+   "gamepads": 0,
+   "buttons": [
+    "a",
+    "b",
+    "start",
+    "select",
+    "dpad"
+   ],
+   "defaultMapping": {
+    "nes": {
+     "a": "south",
+     "b": "east",
+     "start": "start",
+     "select": "back",
+     "dpad": "dpad"
+    },
+    "snes": {
+     "a": "south",
+     "b": "east",
+     "start": "start",
+     "select": "back",
+     "dpad": "dpad"
+    },
+    "gb": {
+     "a": "south",
+     "b": "east",
+     "start": "start",
+     "select": "back",
+     "dpad": "dpad"
+    },
+    "gbc": {
+     "a": "south",
+     "b": "east",
+     "start": "start",
+     "select": "back",
+     "dpad": "dpad"
+    },
+    "gba": {
+     "a": "south",
+     "b": "east",
+     "start": "start",
+     "select": "back",
+     "dpad": "dpad"
+    },
+    "n64": {
+     "a": "south",
+     "b": "east",
+     "start": "start",
+     "select": "back",
+     "dpad": "dpad"
+    },
+    "a2600": {
+     "a": "south",
+     "b": "east",
+     "start": "start",
+     "select": "back",
+     "dpad": "dpad"
+    }
+   },
+   "keyboardFallback": {
+    "a": "X",
+    "b": "Z",
+    "start": "Enter",
+    "select": "Shift",
+    "dpad": "Arrow keys"
+   },
+   "targets": [
+    "south",
+    "east",
+    "west",
+    "north",
+    "start",
+    "back",
+    "dpad",
+    "lb",
+    "rb"
+   ],
+   "files": [
+    {
+     "path": "controllers/phone-virtual/layout.svg",
+     "size": 1018,
+     "sha256": "9cf71bdfc1ccbc170415b0677de599aacaaa553446775860b1025cdbe90c91f6"
+    }
+   ],
+   "virtual": true,
+   "note": "Item 187 QR phone controller: buttons use the A/B/SELECT/START/UP/DOWN/LEFT/RIGHT wire names from desktop/virtual-controller/input-map.cjs.",
+   "layout": {
+    "path": "controllers/phone-virtual/layout.svg",
+    "size": 1018,
+    "sha256": "9cf71bdfc1ccbc170415b0677de599aacaaa553446775860b1025cdbe90c91f6"
+   },
+   "verified": true
+  },
+  {
+   "kind": "game",
+   "id": "db-annalog",
+   "version": "1.0.0",
+   "publisher": "Matthew Steele, Jon Moran, The Retro Room",
+   "name": "Annalog",
+   "description": "Annalog for NES \u2014 GPL-3.0-or-later. Source: Homebrew Hub database entry annalog.",
+   "platform": "nes",
+   "consoles": [
+    "ejs-nes-fceumm",
+    "ejs-nes-nestopia"
+   ],
+   "license": "GPL-3.0-or-later",
+   "licenseFile": "licenses/db-annalog.license.json",
+   "sourceUrl": "https://github.com/mdsteele/annalog",
+   "tags": [
+    "nes",
+    "homebrew",
+    "open-license"
+   ],
+   "rom": {
+    "fileName": "annalog.nes",
+    "bundled": false,
+    "url": "https://raw.githubusercontent.com/nesdev-org/homebrew-db/7410c2d3e7cebbea4b4c68fd151c76c4aa46791c/entries/annalog/annalog.nes",
+    "sha256": "4f485e6583b3543ec6976c618c0bcfccd2a164ed7018cf92ff8c0f27b507061d",
+    "size": 393232
+   },
+   "files": [
+    {
+     "path": "licenses/db-annalog.license.json",
+     "size": 2861,
+     "sha256": "ae1630dd4408a210a987872f733a97503951f856dd2accdbd351db1409cf9189"
+    }
+   ],
+   "size": 393232,
+   "verified": true
+  },
+  {
+   "kind": "game",
+   "id": "db-xniq",
+   "version": "1.0.0",
+   "publisher": "exelotl, Rik, Pyro_Pyro",
+   "name": "xniq",
+   "description": "xniq for GBA \u2014 MIT. Source: Homebrew Hub database entry xniq.",
+   "platform": "gba",
+   "consoles": [
+    "ejs-gba-mgba"
+   ],
+   "license": "MIT",
+   "licenseFile": "licenses/db-xniq.license.json",
+   "sourceUrl": "https://git.sr.ht/~exelotl/xniq",
+   "tags": [
+    "gba",
+    "homebrew",
+    "open-license"
+   ],
+   "rom": {
+    "fileName": "xniq-alpha.gba",
+    "bundled": false,
+    "url": "https://raw.githubusercontent.com/gbadev-org/games/fa2a53895c130c37d4a49533f8f28b559b0618a8/entries/xniq/xniq-alpha.gba",
+    "sha256": "49da35070ebfc3760a07354a0f90a68c16bd0590046cc99d8a7dfcd947563cc1",
+    "size": 1436448
+   },
+   "files": [
+    {
+     "path": "licenses/db-xniq.license.json",
+     "size": 1029,
+     "sha256": "03e3148b58e20109762f256e91276549e4302092ae2e0b0c1049f469cf5b2a36"
+    }
+   ],
+   "size": 1436448,
+   "verified": true
+  },
+  {
+   "kind": "game",
+   "id": "pipes-2600",
+   "version": "1.0.0",
+   "publisher": "albf",
+   "name": "Pipes 2600",
+   "description": "Pipes 2600 for A2600 \u2014 MIT. Canonical upstream release/source URL.",
+   "platform": "a2600",
+   "consoles": [
+    "ejs-a2600-stella"
+   ],
+   "license": "MIT",
+   "licenseFile": "licenses/pipes-2600-MIT.txt",
+   "sourceUrl": "https://github.com/albf/pipes-2600",
+   "tags": [
+    "a2600",
+    "homebrew",
+    "open-license"
+   ],
+   "rom": {
+    "fileName": "pipe2600.bin",
+    "bundled": false,
+    "url": "https://raw.githubusercontent.com/albf/pipes-2600/master/pipe2600.bin",
+    "sha256": "5313fe8d2733d7d8e0ce5b53c4708552b8fb4daffe25fb5fb841cee350e7ff60",
+    "size": 8192
+   },
+   "files": [
+    {
+     "path": "licenses/pipes-2600-MIT.txt",
+     "size": 1136,
+     "sha256": "7dd5aaf08550c5480f6c513f75723c0dd1b7ad0d8667bed096b01fa4d8c920bf"
+    }
+   ],
+   "size": 8192,
+   "verified": true
+  }
+ ]
+}

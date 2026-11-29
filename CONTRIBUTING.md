@@ -81,7 +81,7 @@ Keep both versions in step with each other when you bump one.
 
 ## Adding a console, game or controller
 
-The staging catalog lives in [registry-staging/](registry-staging). Edit `catalog-spec.json`, run `generate.py`, and include the licence notice for each game under `registry-staging/licenses/`. A new entry needs a real Kiri session as evidence before it can move to the public registry. The format and the evidence bar are described in [docs/REGISTRY.md](docs/REGISTRY.md) and [docs/REGISTRY-EXPANSION.md](docs/REGISTRY-EXPANSION.md).
+Consoles, games and controllers live in their own repo, [game-composer-registry](https://github.com/EnzoVezzaro/game-composer-registry). Open registry pull requests there: add the entry and its files, rebuild `index.json` with `tools/build_index.py`, run `tools/validate.py`, and include the licence notice for each game under `licenses/`. A new console needs a real Kiri session as evidence. In this repo, a registry release only changes the pin in `gamecomposer/registry.py`; see [docs/REGISTRY.md](docs/REGISTRY.md).
 
 ## Security issues
 

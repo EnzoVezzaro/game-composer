@@ -127,7 +127,12 @@ def _version() -> str:
         return "unknown"
 
 
-def main():
+def main(argv=None):
+    argv = sys.argv[1:] if argv is None else list(argv)
+    if argv[:1] == ["registry"]:
+        # `<prog> registry ls|search|show|refresh|platforms`, see registry_cli.py.
+        from .registry_cli import main as registry_main
+        return registry_main(argv[1:], prog=f"{_prog()} registry")
     parser = argparse.ArgumentParser(
         prog=_prog(),
         description="Kitty, the game composer: validate and run gamecomposer.yml sessions on Kiri.",
@@ -146,7 +151,7 @@ def main():
     parser.add_argument("--json", action="store_true", help="with ls: print JSON instead of a table")
     parser.add_argument("action", choices=("config", "up", "ps", "status", "logs", "stop", "down", "ls"))
     parser.add_argument("services", nargs="*")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     started = time.monotonic()
     try:
         if args.new_instance and args.action != "up":

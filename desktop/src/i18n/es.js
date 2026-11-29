@@ -118,6 +118,8 @@
   'discover.search':"Buscar en el catálogo",
   'discover.kind':"Tipo",
   'discover.console':"Consola compatible",
+  'discover.platform':"Plataforma",
+  'discover.allPlatforms':"Todas las plataformas",
   'discover.preview':"Vista previa",
   'discover.previewTitle':"Vista previa del catálogo (solo lectura)",
   'discover.compatibility':"Compatibilidad",

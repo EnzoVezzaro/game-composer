@@ -118,6 +118,8 @@
   'discover.search':"Search the catalog",
   'discover.kind':"Kind",
   'discover.console':"Compatible console",
+  'discover.platform':"Platform",
+  'discover.allPlatforms':"All platforms",
   'discover.preview':"Preview",
   'discover.previewTitle':"Registry preview (read-only)",
   'discover.compatibility':"Compatibility",

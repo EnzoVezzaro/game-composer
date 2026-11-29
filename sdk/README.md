@@ -44,6 +44,16 @@ await client.down({ projectDirectory: process.cwd() });
 
 Requests accept `timeoutMs`, an `AbortSignal`, `instance`, `services`, and `newInstance`. Failures are reported as `LifecycleTimeoutError`, `LifecycleAbortedError`, or `LifecycleTransportError`. TypeScript types for manifests, services, registry entries, and instance records are exported from the package root.
 
+Registry helpers (0.3.0) match the app and the `kitty registry` CLI:
+
+```ts
+import { filterEntries, entryPlatforms, defaultController, registryIndexUrl } from "@kitty-game-composer/sdk";
+
+const gba = filterEntries(catalog.entries, { platform: "gba" });   // consoles, games and pads for GBA
+const pad = defaultController(catalog.entries, "gba");              // dedicated pad, then generic, then phone
+const url = registryIndexUrl("<commit sha>");                        // pinned raw index.json URL
+```
+
 ## Development
 
 ```sh
