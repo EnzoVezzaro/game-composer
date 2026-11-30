@@ -179,6 +179,10 @@ function maskedText(text) {
 function wsConnect(port, { session, host = HOST, origin = ORIGIN, protocol = SUBPROTOCOL } = {}) {
   return new Promise((resolve) => {
     const socket = net.connect(port, '127.0.0.1');
+    // Browsers set TCP_NODELAY on WebSockets. Without it, Linux holds all but
+    // the first short frame until a delayed ACK arrives (~40ms), so a burst of
+    // presses lands after the test's tick() and only the first edge is seen.
+    socket.setNoDelay(true);
     let buf = Buffer.alloc(0);
     const messages = [];
     let opened = false;
