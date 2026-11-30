@@ -23,9 +23,14 @@ main > :is(section, .section) > :is(.wrap, .container) { height: auto; }
 .nav__logo.brand-badge img.brand-badge__word { height: 22px; width: auto; }
 .brand-badge:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
 @media (max-width: 639px) {
-  .brand-badge { padding: 3px 10px 3px 4px; min-height: 0; }
+  .brand-badge { padding: 3px 10px 3px 4px; min-height: 44px; }
   .nav__logo.brand-badge img.brand-badge__face { height: 32px; }
   .nav__logo.brand-badge img.brand-badge__word { height: 18px; }
+}
+@media (max-width: 359px) {
+  /* Keep the brand, primary action, and menu control on one line at 320px. */
+  .nav__bar { gap: 4px; }
+  .nav:not(.is-open) .nav__actions .btn { padding-inline: 6px; font-size: 12px; }
 }
 
 /* ---------------------------------------------------------------- screenshots */
@@ -93,6 +98,7 @@ main > :is(section, .section) > :is(.wrap, .container) { height: auto; }
 .band-player .split { align-items: start; }
 .player-aside { padding: var(--s-6); border-radius: 16px; background: var(--surface); }
 .keys { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s-2); font-size: var(--t-small); }
+.keys li { text-align: center; }
 .keys kbd { display: inline-block; min-width: 1.9em; padding: 1px 6px; margin-right: 4px; border: 1px solid color-mix(in oklab, var(--ink) 30%, transparent); border-bottom-width: 2px; border-radius: 6px; background: var(--bg); font: 500 12px/1.5 var(--font-mono); text-align: center; color: var(--ink); }
 .keys .muted { color: var(--muted); }
 @media (max-width: 639px) { .player-aside { padding: var(--s-5); } }
@@ -146,4 +152,17 @@ main > :is(section, .section) > :is(.wrap, .container) { height: auto; }
 @media (max-width: 639px) {
   .site-foot__links a { padding-block: 10px; }
   .site-foot__links ul { gap: 0; }
+}
+
+@media (max-width: 359px) {
+  /* 320x640 mobile consistency: keep the hero lead unclipped and the hero's
+     primary CTA on the first screen, without changing copy or the 390/desktop
+     composition. Scoped to <=359px; placed last so it wins ties. */
+  main > section.hero { padding-top: 52px; padding-bottom: 16px; }
+  .hero__stage { padding: 10px 12px; }
+  .hero__logo { width: min(58%, 190px); }
+  .hero h1 { font-size: clamp(32px, 9vw, 34px); line-height: 1.08; }
+  .hero__lead { font-size: 15px; line-height: 1.45; margin-top: 14px; }
+  .hero .btn-row { margin-top: 14px; }
+  .hero__proof { margin-top: 10px; }
 }
