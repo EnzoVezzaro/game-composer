@@ -1,0 +1,307 @@
+{
+  "startedAt": "2026-11-30T17:55:45.761Z",
+  "host": {
+    "platform": "darwin",
+    "release": "25.6.0",
+    "node": "v22.23.4"
+  },
+  "cases": [
+    {
+      "kind": "stream",
+      "startedAt": "2026-11-30T17:55:47.453Z",
+      "sandbox": {
+        "manifest": "templates/02-nes-local-homebrew/gamecomposer.yml",
+        "instance": "1",
+        "playerUrl": "http://127.0.0.1:63172/"
+      },
+      "cloudflaredBeforeClick": 0,
+      "entry": "Worlds row action: Phone controller",
+      "startingCopy": "Opening a link on your local network\u2026",
+      "clickToQrMs": 289,
+      "connectionMode": "lan",
+      "modalWaiting": {
+        "hidden": false,
+        "state": "waiting",
+        "badge": "Local network",
+        "badgeHidden": false,
+        "lede": "Scan with a phone on the same Wi-Fi.",
+        "status": "Waiting for phone\u2026 link expires in 10:00",
+        "link": "http://192.168.1.117:63234/#t=<token>",
+        "warn": false
+      },
+      "qr": {
+        "decodedMatchesLink": true,
+        "decoder": "macOS Vision VNDetectBarcodesRequest",
+        "screenshotStored": false
+      },
+      "cloudflaredOwnedPids": [],
+      "cloudflaredDuringSession": 0,
+      "phoneUrlAfterJoin": "http://192.168.1.117:63234/",
+      "modalConnected": {
+        "hidden": false,
+        "state": "connected",
+        "badge": "Local network",
+        "badgeHidden": false,
+        "lede": "Your phone is the controller now. Keep this window open while you play.",
+        "status": "Connected: Android \u00b7 Chrome",
+        "link": "http://192.168.1.117:63234/#t=<token>",
+        "warn": false
+      },
+      "profile": {
+        "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Mobile Safari/537.36",
+        "viewport": {
+          "width": 426,
+          "height": 872
+        },
+        "devicePixelRatio": 3,
+        "face": "2",
+        "shoulders": "false",
+        "online": true,
+        "adbScreen": "Physical size: 1280x2856",
+        "adbDensity": "Physical density: 480"
+      },
+      "frames": {
+        "idleDrift": {
+          "size": [
+            1536,
+            1440
+          ],
+          "changedPixels": 0,
+          "totalPixels": 2211840,
+          "changedRatio": 0,
+          "meanAbsoluteRgbDifference": 0
+        },
+        "beforeToStarted": {
+          "size": [
+            1536,
+            1440
+          ],
+          "changedPixels": 421808,
+          "totalPixels": 2211840,
+          "changedRatio": 0.190705,
+          "meanAbsoluteRgbDifference": 16.0494
+        },
+        "beforeToAfter": {
+          "size": [
+            1536,
+            1440
+          ],
+          "changedPixels": 927068,
+          "totalPixels": 2211840,
+          "changedRatio": 0.419139,
+          "meanAbsoluteRgbDifference": 17.4137
+        },
+        "startedToAfter": {
+          "size": [
+            1536,
+            1440
+          ],
+          "changedPixels": 1120902,
+          "totalPixels": 2211840,
+          "changedRatio": 0.506774,
+          "meanAbsoluteRgbDifference": 25.6541
+        }
+      },
+      "diagnostics": {
+        "modalAfterInput": {
+          "hidden": false,
+          "state": "connected",
+          "badge": "Local network",
+          "badgeHidden": false,
+          "lede": "Your phone is the controller now. Keep this window open while you play.",
+          "status": "Connected: Android \u00b7 Chrome \u00b7 20 presses",
+          "link": "http://192.168.1.117:63234/#t=<token>",
+          "warn": false
+        },
+        "phoneState": "connected",
+        "sentSample": [
+          {
+            "b": "START",
+            "d": true,
+            "n": 1,
+            "at": 1796061358894
+          },
+          {
+            "b": "START",
+            "d": false,
+            "n": 2,
+            "at": 1796061359028
+          },
+          {
+            "b": "START",
+            "d": true,
+            "n": 3,
+            "at": 1796061361797
+          },
+          {
+            "b": "START",
+            "d": false,
+            "n": 4,
+            "at": 1796061361974
+          },
+          {
+            "b": "START",
+            "d": true,
+            "n": 5,
+            "at": 1796061362977
+          },
+          {
+            "b": "START",
+            "d": false,
+            "n": 6,
+            "at": 1796061363146
+          }
+        ],
+        "playerShell": {
+          "shell": true,
+          "adapter": true,
+          "wrapped": true,
+          "status": "Controls auto-hidden \u00b7 press H to show",
+          "start": "Pause"
+        }
+      },
+      "input": {
+        "sentEdges": 20,
+        "playerPresses": 19,
+        "matched": 19,
+        "buttonsSeenByPlayer": [
+          "A",
+          "B",
+          "LEFT",
+          "RIGHT",
+          "START"
+        ],
+        "multitouchOverlap": false,
+        "phoneToPlayerLatencyMs": {
+          "n": 19,
+          "min": 867,
+          "p50": 868,
+          "p95": 871,
+          "max": 871,
+          "mean": 868.3
+        }
+      },
+      "rtt": {
+        "n": 22,
+        "min": 1.3,
+        "p50": 4.1,
+        "p95": 306.1,
+        "max": 365.4,
+        "mean": 42.3
+      },
+      "teardownPath": "Disconnect button in the modal",
+      "modalStopped": {
+        "hidden": false,
+        "state": "stopped",
+        "badge": "Local network",
+        "badgeHidden": true,
+        "lede": "You disconnected the phone.",
+        "status": "Link closed. Nothing is shared now.",
+        "link": "",
+        "warn": false
+      },
+      "phoneAfterStop": {
+        "state": "ended",
+        "title": "Disconnected"
+      },
+      "cloudflaredAt1500ms": [],
+      "cloudflaredExitPoll": {
+        "timeoutMs": 10000,
+        "elapsedMs": 32,
+        "samples": [
+          {
+            "elapsedMs": 32,
+            "value": []
+          }
+        ],
+        "exited": true
+      },
+      "cloudflaredAfterStop": 0,
+      "linkAfterStop": "not-applicable-lan",
+      "finishedAt": "2026-11-30T17:56:17.560Z"
+    }
+  ],
+  "outcome": "passed",
+  "steps": [
+    {
+      "at": "2026-11-30T17:55:47.452Z",
+      "m": "Kitty app pid 47684, isolated user data /var/folders/lt/lfbc4_451gg2pb0vvbz8lc4m0000gn/T/kitty-pad-e2e-ud-Cuf96e"
+    },
+    {
+      "at": "2026-11-30T17:55:49.756Z",
+      "m": "stream: throwaway sandbox 1 at http://127.0.0.1:63172/"
+    },
+    {
+      "at": "2026-11-30T17:55:53.536Z",
+      "m": "stream: QR ready in 289 ms, decoded and matches link"
+    },
+    {
+      "at": "2026-11-30T17:55:54.240Z",
+      "m": "Android Chrome connected through 192.168.1.117:63234 in 659 ms"
+    },
+    {
+      "at": "2026-11-30T17:56:15.543Z",
+      "m": "stream: 19 presses reached the player; latency p50 868 ms; frame change 0.419139"
+    }
+  ],
+  "cloudflaredRunningAtStart": 0,
+  "cleanup": {
+    "cloudflaredLeftoverKilled": 0,
+    "cloudflaredRunningAfter": 0,
+    "kiriPsAfter": [
+      "gc-213095e727e6-snes",
+      "gc-dc43ea573e9e-game",
+      "gc-b789db4d8cb4-game",
+      "gc-09d2de36aca4-game",
+      "gc-7c345389a908_2-nes"
+    ]
+  },
+  "finishedAt": "2026-11-30T17:56:18.302Z",
+  "artifacts": [
+    {
+      "path": "tests/virtual-controller-tunnel/evidence-android-lan-pass/stream-modal-connected.png",
+      "bytes": 33998,
+      "sha256": "98d2bf6bafa889d37b6a675f7bb85101976f2169fde06017c07cda0405f360c8"
+    },
+    {
+      "path": "tests/virtual-controller-tunnel/evidence-android-lan-pass/stream-phone-portrait.png",
+      "bytes": 62750,
+      "sha256": "763257d716f9a6d4ec3f0dbd19e71676bcc3b94ab78de62859713916d4adeaba"
+    },
+    {
+      "path": "tests/virtual-controller-tunnel/evidence-android-lan-pass/stream-android-screen-connected.png",
+      "bytes": 97920,
+      "sha256": "4946260afa3f3b1af210880bd8e7f033b199cbc638b1fdf8e1f9130630a7729a"
+    },
+    {
+      "path": "tests/virtual-controller-tunnel/evidence-android-lan-pass/stream-frame-before.png",
+      "bytes": 72306,
+      "sha256": "2838ccfe4582d0a3c0ea4ec94a4b74a1acde2a0d22b8845da3336a2a8491a2be"
+    },
+    {
+      "path": "tests/virtual-controller-tunnel/evidence-android-lan-pass/stream-frame-idle.png",
+      "bytes": 72306,
+      "sha256": "2838ccfe4582d0a3c0ea4ec94a4b74a1acde2a0d22b8845da3336a2a8491a2be"
+    },
+    {
+      "path": "tests/virtual-controller-tunnel/evidence-android-lan-pass/stream-frame-started.png",
+      "bytes": 82002,
+      "sha256": "207d5fe79c88e3ffbac873439c55cdba0cb3f2c3b3d065aa69d0a9a99d562049"
+    },
+    {
+      "path": "tests/virtual-controller-tunnel/evidence-android-lan-pass/stream-frame-after.png",
+      "bytes": 39822,
+      "sha256": "716ff7fc3fd8c450c0edcd7a0bd07c9ea6c6e488eb69021a496353bb1fd95041"
+    },
+    {
+      "path": "tests/virtual-controller-tunnel/evidence-android-lan-pass/stream-modal-stopped.png",
+      "bytes": 28427,
+      "sha256": "d8c2e2b7fc039254c3418e462358da04f2f3aadfa0ba3e06fa5c50fb22a9f9b7"
+    },
+    {
+      "path": "tests/virtual-controller-tunnel/evidence-android-lan-pass/stream-phone-ended.png",
+      "bytes": 49184,
+      "sha256": "22669844f5918dc9fea8d20f4b46d6b111ba249fe417033892388f057773639c"
+    }
+  ]
+}
