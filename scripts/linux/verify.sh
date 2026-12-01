@@ -5,13 +5,14 @@
 set -euo pipefail
 
 ARCH="${1:?usage: verify.sh x64|arm64}"
+ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+VERSION="$(node -p 'require(process.argv[1]).version' "$ROOT/desktop/package.json")"
 case "$ARCH" in
-  x64)   PLATFORM=linux/amd64; APPIMAGE=Kitty-0.2.0-x86_64.AppImage; DEB=kitty_0.2.0_amd64.deb ;;
-  arm64) PLATFORM=linux/arm64; APPIMAGE=Kitty-0.2.0-arm64.AppImage;  DEB=kitty_0.2.0_arm64.deb ;;
+  x64)   PLATFORM=linux/amd64; APPIMAGE="Kitty-${VERSION}-x86_64.AppImage"; DEB="kitty_${VERSION}_amd64.deb" ;;
+  arm64) PLATFORM=linux/arm64; APPIMAGE="Kitty-${VERSION}-arm64.AppImage";  DEB="kitty_${VERSION}_arm64.deb" ;;
   *) echo "unknown arch: $ARCH" >&2; exit 2 ;;
 esac
 
-ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 CONTEXT="${GC_DOCKER_CONTEXT:-kiri}"
 OUT="$ROOT/.linux-build/out"
 EVIDENCE="$ROOT/docs/evidence/linux-installer"

@@ -19,6 +19,9 @@ mkdir -p /build/app /build/payload/sdk /build/payload/desktop-virtual-controller
 # Native dependencies are supplied by electron-builder, not by npm here.
 cp -R /src/desktop/src /build/app/src
 cp -R /src/desktop/assets /build/app/assets
+# Main-process modules use relative requires from desktop/src into this folder.
+# Keep it inside app.asar as well as the repository copy in extraResources.
+cp -R /src/desktop/virtual-controller /build/app/virtual-controller
 node -e '
   const p = require("/src/desktop/package.json");
   p.homepage = "https://github.com/EnzoVezzaro/game-composer";
@@ -27,6 +30,7 @@ node -e '
   delete p.dependencies; delete p.devDependencies; delete p.scripts;
   require("node:fs").writeFileSync("/build/app/package.json", JSON.stringify(p, null, 2));
 '
+VERSION="$(node -p 'require("/build/app/package.json").version')"
 
 # SDK dist is built here from the same revision, not copied from the host.
 cp -R /src/sdk /build/sdk-src
@@ -43,12 +47,12 @@ cp -R /src/desktop/virtual-controller/. /build/payload/desktop-virtual-controlle
 
 (cd /build/app && npx --yes electron-builder@26.18.0 --linux "--$ARCH" -c /build/electron-builder.yml --publish never)
 
-for f in /build/out/*.AppImage; do mv "$f" "/out/Kitty-0.2.0-${APPIMAGE_ARCH}.AppImage"; done
-for f in /build/out/*.deb; do mv "$f" "/out/kitty_0.2.0_${DEB_ARCH}.deb"; done
+for f in /build/out/*.AppImage; do mv "$f" "/out/Kitty-${VERSION}-${APPIMAGE_ARCH}.AppImage"; done
+for f in /build/out/*.deb; do mv "$f" "/out/kitty_${VERSION}_${DEB_ARCH}.deb"; done
 
 {
   echo "revision=$REPO_REV arch=$ARCH built=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-  file /out/Kitty-0.2.0-${APPIMAGE_ARCH}.AppImage /out/kitty_0.2.0_${DEB_ARCH}.deb
-  stat -c '%n %s bytes' /out/Kitty-0.2.0-${APPIMAGE_ARCH}.AppImage /out/kitty_0.2.0_${DEB_ARCH}.deb
-  sha256sum /out/Kitty-0.2.0-${APPIMAGE_ARCH}.AppImage /out/kitty_0.2.0_${DEB_ARCH}.deb
+  file "/out/Kitty-${VERSION}-${APPIMAGE_ARCH}.AppImage" "/out/kitty_${VERSION}_${DEB_ARCH}.deb"
+  stat -c '%n %s bytes' "/out/Kitty-${VERSION}-${APPIMAGE_ARCH}.AppImage" "/out/kitty_${VERSION}_${DEB_ARCH}.deb"
+  sha256sum "/out/Kitty-${VERSION}-${APPIMAGE_ARCH}.AppImage" "/out/kitty_${VERSION}_${DEB_ARCH}.deb"
 } | tee "/out/BUILD-INFO.$ARCH"

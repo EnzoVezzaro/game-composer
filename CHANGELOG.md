@@ -4,14 +4,34 @@ All notable changes to Kitty are recorded here. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+### Added
+
+- Manifest and SDK support for each source kind as either a local path or a pinned URL, with matching Library and Create-flow controls.
+- A prototype remote phone pad using a Cloudflare quick tunnel. It remains a prototype and is not a general remote-play feature.
+- Registry round-two retest and evidence updates; those records do not establish game playability.
+
 ### Changed
 
-- Open-source release pass: README rewritten for first-time visitors, a docs index at `docs/README.md`, and `THIRD_PARTY_NOTICES.md` for every bundled third-party file. The desktop bundle ships the notices next to `LICENSE`.
-- Internal handoffs, reviews, evidence indexes and plans moved to `docs/internal/`. User-facing docs no longer contain local absolute paths.
-- Templates and examples document the `kitty` command instead of `gamecompose` (both still work).
+- Aligned Python, npm CLI, desktop, and SDK package version metadata at 0.3.0.
+- Updated the Create flow and Library to choose local paths or pinned URLs for consoles, games, controllers, and templates.
+- Reworked public README and docs, moved internal handoffs and evidence under `docs/internal/`, and documented third-party notices and ROM license texts.
+- Updated the player shell and registry documentation after removing `registry-staging/`; the public registry is the catalog source.
+
+### Fixed
+
+- N64 image data is now included in the Python wheel, with a regression check for the isolated package contents.
+- Prevented QR join tokens from being written to saved tunnel evidence and enabled TCP_NODELAY in the tunnel pad test client.
+- Tightened the landing page's mobile layout and polished the desktop Create flow.
+
+### Acceptance notes
+
+- Game-playability acceptance has **not passed**; the evidence matrix remains unknown/inconclusive.
+- Linux-host support has not been checked. Windows and SteamOS remain out of scope.
+- Physical phone, physical gamepad, and Safari behavior remain unverified. The tunnel is a prototype.
 
 ### Removed
 
+- `registry-staging/` and the code that merged it into the catalog. The public [game-composer-registry](https://github.com/EnzoVezzaro/game-composer-registry) is the catalog source. Three staged games whose licence came from a bundling repo, not their authors, are no longer offered. The player shell regenerates the registry's console pages with `--registry-dir`.
 - `.taste-skill/` design-tool working files.
 
 ## [0.3.0] - 2026-12-01
