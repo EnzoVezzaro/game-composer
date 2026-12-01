@@ -13,7 +13,11 @@ import platform
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-IMAGE_DIR = REPO / "examples" / "n64" / "image"
+_CHECKOUT_IMAGE_DIR = REPO / "examples" / "n64" / "image"
+# Source checkouts keep the example beside the repository examples. Wheels ship
+# the same build context as package data so registry listing works after install.
+IMAGE_DIR = (_CHECKOUT_IMAGE_DIR if _CHECKOUT_IMAGE_DIR.is_dir()
+             else Path(__file__).resolve().parent / "n64" / "image")
 
 GOPHER64_VERSION = "1.2.4"
 GOPHER64_REPO = "https://github.com/gopher64/gopher64"

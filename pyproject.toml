@@ -49,4 +49,4 @@ packages = ["gamecomposer", "gamecomposer.input"]
 include-package-data = false
 
 [tool.setuptools.package-data]
-gamecomposer = ["*.json"]
+gamecomposer = ["*.json", "n64/image/*"]
