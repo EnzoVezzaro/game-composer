@@ -1,6 +1,7 @@
 """Regression coverage for package data required by the installed registry CLI."""
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import subprocess
@@ -8,6 +9,8 @@ import sys
 import time
 import venv
 from pathlib import Path
+
+from gamecomposer.registry import DEFAULT_INDEX_URL
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -69,16 +72,35 @@ print(json.dumps({
         assert item["exists"]
         assert item["actual_sha256"] == item["sha256"]
 
-    cache = tmp_path / "cache" / "game-composer" / "registry"
+    cache = (tmp_path / "cache" / "registry"
+             / hashlib.sha256(DEFAULT_INDEX_URL.encode("utf-8")).hexdigest()[:16])
     cache.mkdir(parents=True)
     index = (ROOT / "tests/registry/fixtures/expanded-index.json").read_bytes()
     (cache / "index.json").write_bytes(index)
-    (cache / "meta.json").write_text(json.dumps({"fetchedAt": int(time.time())}), encoding="utf-8")
+    (cache / "meta.json").write_text(json.dumps({
+        "url": DEFAULT_INDEX_URL,
+        "fetchedAt": int(time.time()),
+        "sha256": hashlib.sha256(index).hexdigest(),
+    }), encoding="utf-8")
     env = os.environ.copy()
     env["GAMECOMPOSER_CACHE_DIR"] = str(tmp_path / "cache")
-    kitty = environment / ("Scripts/kitty.exe" if os.name == "nt" else "bin/kitty")
-    result = subprocess.run([str(kitty), "registry", "ls", "--json"],
+    # Exercise the installed registry CLI with a fetcher that fails immediately,
+    # so the cached-index path is tested without any network access.
+    offline_registry_cli = """
+from gamecomposer.registry import Registry, RegistryUnavailable
+from gamecomposer.registry_cli import main
+
+def offline_fetch(url):
+    raise RegistryUnavailable(f"network disabled in wheel test: {url}")
+
+raise SystemExit(main(
+    ["ls", "--json"],
+    registry_factory=lambda: Registry(fetch=offline_fetch),
+))
+"""
+    result = subprocess.run([str(python), "-c", offline_registry_cli],
                             check=True, capture_output=True, text=True, env=env, cwd=tmp_path)
     payload = json.loads(result.stdout)
-    assert payload["state"] in {"online", "offline"}
+    assert payload["state"] == "offline"
+    assert "Offline, showing cached catalog" in result.stderr
     assert any(entry["id"] == "gopher64-n64" for entry in payload["entries"])
