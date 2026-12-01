@@ -21,6 +21,7 @@ concurrency:
 jobs:
   publish:
     name: Build and publish npm launcher (OIDC provenance)
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/npm-v')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

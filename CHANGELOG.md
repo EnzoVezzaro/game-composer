@@ -15,6 +15,17 @@ All notable changes to Kitty are recorded here. The format follows [Keep a Chang
 - `registry-staging/` and the code that merged it into the catalog. The public [game-composer-registry](https://github.com/EnzoVezzaro/game-composer-registry) is the only catalog source. Three staged games whose licence came from a bundling repo, not their authors, are no longer offered. The player shell regenerates the registry's console pages with `--registry-dir`.
 - `.taste-skill/` design-tool working files.
 
+## [0.3.0] - 2026-12-01
+
+### Added
+
+- Python CLI manifests can declare local file paths or pinned HTTPS URLs for emulator, game, controller profile, storage mount, and template sources. URL assets require SHA-256 pins and are fetched and verified when starting a session; local paths are resolved and validated before use.
+- The built-in N64 emulator image is included in the Python wheel, so installed CLI users can access its complete build context and verified image assets.
+
+### Fixed
+
+- Corrected the Python wheel's N64 package data and strengthened the isolated installed-wheel regression to verify all three packaged image files against their expected hashes and paths.
+
 ## [0.2.1] - 2026-11-29
 
 ### Changed
