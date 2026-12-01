@@ -477,11 +477,11 @@
     const epoch = state.epoch;
     if (!state.wizard) { startWizard(); return; }
     const w = state.wizard;
-    const body = node('div', { className: 'create-grid' });
+    const body = node('div', { className: `create-grid create-grid-stage-${w.stage}` });
     let aside = null;
     if (w.stage === 0) {
       body.append(await selectStage());
-      aside = node('div', { className: 'create-aside' }, [
+      aside = node('aside', { className: 'create-aside' }, [
         node('div', { className: 'panel panel-pad' }, [node('h2', { text: t('editor.readOnly') }), node('p', { className: 'lede', text: t('create.launchNote') })]),
         node('pre', { className: 'terminal', text: w.manifestText || t('create.noSource') }),
       ]);
@@ -494,7 +494,10 @@
       body.replaceChildren(...split);
     } else {
       body.append(reviewStage());
-      body.append(node('div', { className: 'create-aside' }, [node('pre', { className: 'terminal', text: w.manifestText })]));
+      body.append(node('aside', { className: 'create-aside review-manifest' }, [
+        node('div', { className: 'panel panel-pad' }, [node('h2', { text: t('editor.readOnly') }), node('p', { className: 'lede', text: t('create.launchNote') })]),
+        node('pre', { className: 'terminal', text: w.manifestText }),
+      ]));
     }
     const actions = node('div', { className: 'create-actions' }, [
       button(t('action.cancel'), () => { state.wizard = null; navigate('project'); }),
@@ -505,9 +508,23 @@
       button(w.stage === 2 ? t('action.create') : t('action.next'), () => advanceWizard(), 'primary'),
     ]);
     if (w.stage === 0) { actions.children[1].disabled = true; actions.children[1].dataset.alwaysDisabled = 'true'; }
+    const primary = actions.querySelector('.button.primary');
+    const nameInput = body.querySelector('[data-wizard-name]');
+    const canContinue = () => {
+      const hasName = Boolean(String(w.name || '').trim());
+      const hasSource = w.source.type === 'template' ? Boolean(w.source.id && w.manifestText)
+        : w.source.type === 'library' ? Boolean(w.source.id && w.consoleId)
+          : w.source.type === 'local' ? Boolean(w.romPath && w.consoleId)
+            : w.source.type === 'url' ? Boolean(w.emulatorUrl && w.gameUrl && w.emulatorMeta && w.gameMeta && w.consoleId)
+              : w.source.type === 'templateFile' ? Boolean(w.manifestText && w.templateSource) : false;
+      primary.disabled = w.stage === 0 ? !(hasName && hasSource) : w.stage === 2 ? !w.validation?.ok : false;
+    };
+    if (w.stage === 0 && nameInput) nameInput.addEventListener('input', canContinue);
+    canContinue();
     baseFor(epoch, [
-      pageHead(t('create.title'), t('create.lede')), wizardStages(),
-      node('div', {}, [body, aside ? aside : null]),
+      pageHead(t('create.title'), t('create.lede')),
+      node('div', { className: 'create-progress' }, [wizardStages(), node('p', { className: 'create-progress-note', text: w.stage === 0 ? t('create.selectTitle') : w.stage === 1 ? t('create.configureTitle') : t('create.reviewTitle') })]),
+      body,
       noticeLine(), errorPanel(state.error, () => { state.error = null; renderWizard(); }), actions,
     ]);
   }
@@ -520,8 +537,11 @@
     if (w.source.type === 'template' && w.source.id && !w.manifestText) {
       try {
         const preview = await request('registry.preview', { kind: 'template', id: w.source.id });
-        if (state.wizard === w && w.source.type === 'template') w.manifestText = preview.manifestText || '';
-      } catch { /* the aside keeps the "template selected" line; Continue retries */ }
+        if (state.wizard === w && w.source.type === 'template' && w.source.id) {
+          w.manifestText = preview.manifestText || '';
+          if (w.manifestText) w.document = (await request('manifest.parse', { text: w.manifestText })).document;
+        }
+      } catch (error) { state.error = describe(error); }
     }
     const sources = node('div', { className: 'source-grid' });
     const options = [
@@ -535,19 +555,38 @@
       sources.append(node('button', {
         type: 'button', className: 'source-option', dataset: { source: type }, 'aria-pressed': String(flow.sourcePressed(w.source, type)),
         onClick: () => {
-          if (type === 'template') navigate(`registry/detail/${encodeURIComponent(state.catalog[0]?.id || '')}`);
-          else {
-            if (w.source.type !== type) { w.manifestText = ''; w.document = null; }
+          if (w.source.type !== type) {
+            w.manifestText = ''; w.document = null; w.validation = null; w.errors = [];
+            w.romPath = ''; w.title = ''; w.consoleId = ''; w.controllerId = ''; w.templateSource = null;
             w.source = { type };
-            if (type === 'url' && !w.emulatorUrl && !w.gameUrl) Object.assign(w, URL_PRESETS.n64);
-            renderWizard();
           }
+          if (type === 'url' && !w.emulatorUrl && !w.gameUrl) Object.assign(w, URL_PRESETS.n64);
+          renderWizard();
         },
       }, [node('strong', { text: title }), node('span', { text: detail })]));
     }
-    const form = node('div', { className: 'create-form' }, [node('h2', { text: t('create.selectTitle') }), sources]);
+    const form = node('div', { className: 'create-form create-select-form' }, [node('div', { className: 'create-form-heading' }, [node('h2', { text: t('create.selectTitle') })]), sources]);
     if (w.source.type === 'template' && w.source.id) {
       form.append(node('p', { className: 'chosen-source', role: 'status', text: t('create.chosenTemplate', { name: flow.entryName(w.source.id, state.catalog) }) }));
+    }
+    if (w.source.type === 'template') {
+      const templates = state.catalog.filter((entry) => entry.kind === 'template');
+      const chooser = node('div', { className: 'template-choice-grid', role: 'group', 'aria-label': t('create.sourceTemplate') });
+      for (const item of templates) {
+        const cover = coverFor(item, 'template');
+        chooser.append(node('button', {
+          type: 'button', className: 'wizard-template-option', 'aria-pressed': String(w.source.id === item.id),
+          onClick: () => {
+            if (w.source.id === item.id) return;
+            w.source = { type: 'template', id: item.id };
+            w.manifestText = ''; w.document = null; w.validation = null; w.errors = [];
+            renderWizard();
+          },
+        }, [node('span', { className: 'wizard-template-cover' }, cover ? [node('img', { src: cover, alt: '' })] : []),
+          node('span', { className: 'wizard-template-copy' }, [node('strong', { text: item.name || item.id }), node('small', { text: item.description || item.publisher || item.id })])]));
+      }
+      if (!templates.length) chooser.append(node('p', { className: 'empty', text: t('create.noSource') }));
+      form.append(chooser);
     }
     if (w.source.type === 'local') {
       const choose = async (path) => {
@@ -621,7 +660,7 @@
         form.append(librarySetPickers(w));
       } catch (error) { state.error = describe(error); }
     }
-    const name = node('input', { type: 'text', 'aria-label': t('create.name'), value: w.name, required: true, placeholder: t('create.name'), dataset: { field: 'sandbox-name' } });
+    const name = node('input', { type: 'text', 'aria-label': t('create.name'), value: w.name, required: true, placeholder: t('create.name'), dataset: { field: 'sandbox-name', wizardName: 'true' } });
     name.addEventListener('input', () => { w.name = name.value; w.checked = false; name.removeAttribute('aria-invalid'); });
     const description = node('textarea', { 'aria-label': t('create.description'), value: w.description, rows: '3', placeholder: t('create.description') });
     description.addEventListener('input', () => { w.description = description.value; });
@@ -947,10 +986,10 @@
       [t('create.declared'), w.document ? t('create.services', { count: Object.keys(w.document.services || {}).length }) : '—'],
       [t('create.validation'), w.validation ? (w.validation.ok ? t('status.valid') : t('status.invalid')) : '—'],
     ];
-    return node('div', { className: 'create-form' }, [
-      node('h2', { text: t('create.reviewTitle') }),
+    return node('section', { className: 'create-form review-card' }, [
+      node('div', { className: 'create-form-heading' }, [node('h2', { text: t('create.reviewTitle') })]),
       node('dl', { className: 'review-list' }, facts.flatMap(([key, value]) => [node('dt', { text: key }), node('dd', { text: String(value ?? '—') })])),
-      node('p', { text: t('create.launchNote') }),
+      node('div', { className: 'review-confirmation' }, [node('span', { className: 'icon icon-check', 'aria-hidden': 'true' }), node('div', {}, [node('strong', { text: t('status.valid') }), node('p', { text: t('create.launchNote') })])]),
     ]);
   }
 

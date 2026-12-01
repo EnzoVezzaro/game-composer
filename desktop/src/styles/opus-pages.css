@@ -140,6 +140,53 @@
   .source-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
+/* ---------- Create selection and validation states ---------- */
+.create-progress { display: grid; gap: 8px; margin: 0 0 18px; }
+.create-progress .stepper { margin: 0; }
+.create-progress-note { margin: 0; color: var(--muted); font: 600 12px/1.35 var(--caps); letter-spacing: .05em; text-transform: uppercase; }
+.create-grid { align-items: stretch; gap: 16px; }
+.create-grid-stage-0 { grid-template-columns: minmax(0, 1.35fr) minmax(280px, .8fr); }
+.create-grid-stage-2 { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+.create-grid .create-aside { min-width: 0; margin: 0; align-content: start; }
+.create-aside .terminal { max-height: 560px; overflow: auto; overflow-wrap: anywhere; }
+.create-form-heading { margin: 0 0 16px; }
+.create-form-heading h2 { margin: 0; }
+.create-select-form .source-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.template-choice-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; margin: 12px 0 18px; }
+.wizard-template-option { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; align-items: center; min-width: 0; min-height: 82px; padding: 10px; border: 1px solid var(--control-line); border-radius: var(--radius); background: var(--ground); color: var(--ink); text-align: left; cursor: pointer; }
+.wizard-template-option:hover { border-color: var(--line-strong); }
+.wizard-template-option[aria-pressed="true"] { border-color: var(--focus); background: var(--lime-soft); box-shadow: inset 0 0 0 1px var(--focus); }
+.wizard-template-option:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.wizard-template-cover { display: grid; place-items: center; width: 64px; height: 56px; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-s); background: var(--raised); }
+.wizard-template-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.wizard-template-copy { display: grid; min-width: 0; gap: 4px; }
+.wizard-template-copy strong { font: 650 13px/1.25 var(--ui); }
+.wizard-template-copy small { display: -webkit-box; overflow: hidden; color: var(--muted); font: 400 11px/1.35 var(--ui); -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+.review-card { align-self: start; }
+.review-confirmation { display: flex; align-items: flex-start; gap: 12px; margin-top: 18px; padding: 14px; border: 1px solid var(--lime-line); border-radius: var(--radius); background: var(--lime-soft); color: var(--ink); }
+.review-confirmation > .icon { display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--lime); color: var(--on-lime); }
+.review-confirmation p { margin: 4px 0 0; color: var(--muted); font-size: 13px; line-height: 1.45; }
+.create-actions .button.primary:disabled { cursor: not-allowed; opacity: .55; }
+@media (max-width: 1080px) {
+  .create-grid-stage-0, .create-grid-stage-2 { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 620px) {
+  .create-select-form .source-grid { grid-template-columns: minmax(0, 1fr); }
+  .template-choice-grid { grid-template-columns: minmax(0, 1fr); }
+  .create-form { padding: 16px; }
+  .create-actions { justify-content: stretch; }
+  .create-actions .button { flex: 1 1 auto; }
+}
+@media (max-width: 700px) {
+  .topbar { gap: 8px; padding: 0 10px; }
+  .breadcrumb { gap: 5px; overflow: hidden; font-size: 15px; }
+  .breadcrumb > strong { overflow: hidden; text-overflow: ellipsis; }
+  .hud-meta { min-width: 0; gap: 0; }
+  .runtime-chip { min-width: 34px; max-width: 150px; padding-right: 8px; }
+  #runtime-chip-text { max-width: 110px; overflow: hidden; text-overflow: ellipsis; }
+  .runtime-chip .icon { flex: none; }
+}
+
 /* ---------- Settings rows ----------
    Give the control column more room so detected paths (Kiri, Python, data
    folder) are readable, as in the reference's label-left / control-right
