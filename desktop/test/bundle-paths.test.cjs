@@ -31,6 +31,23 @@ test('electron-builder config bundles every repository path the app reads', () =
   assert.ok(!pkg.build.files.some((pattern) => /^test|docs/.test(pattern)), 'tests and docs are not packaged');
 });
 
+test('Linux package keeps relative main-process controller imports inside app.asar', () => {
+  const builder = fs.readFileSync(path.resolve(__dirname, '../../scripts/linux/electron-builder.yml'), 'utf8');
+  const build = fs.readFileSync(path.resolve(__dirname, '../../scripts/linux/build-inner.sh'), 'utf8');
+  assert.ok(builder.includes('  - virtual-controller/**/*'), 'Linux electron-builder files include the controller modules');
+  assert.match(build, /cp -R \/src\/desktop\/virtual-controller \/build\/app\/virtual-controller/, 'Linux build stages modules beside src for relative requires');
+  for (const modulePath of [
+    '../virtual-controller/pad-session.cjs',
+    '../virtual-controller/pad-server.cjs',
+    '../virtual-controller/pad-input.cjs',
+    '../virtual-controller/tunnel.cjs',
+    '../virtual-controller/qr.cjs',
+  ]) {
+    const resolved = path.resolve(__dirname, '../src', modulePath);
+    assert.ok(fs.existsSync(resolved), `${modulePath} resolves from packaged src`);
+  }
+});
+
 test('electron-builder config ships the licence and third-party notices', () => {
   const pkg = require('../package.json');
   const extra = pkg.build.extraResources.map((entry) => entry.to);

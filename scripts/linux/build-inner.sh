@@ -19,6 +19,9 @@ mkdir -p /build/app /build/payload/sdk /build/payload/desktop-virtual-controller
 # Native dependencies are supplied by electron-builder, not by npm here.
 cp -R /src/desktop/src /build/app/src
 cp -R /src/desktop/assets /build/app/assets
+# Main-process modules use relative requires from desktop/src into this folder.
+# Keep it inside app.asar as well as the repository copy in extraResources.
+cp -R /src/desktop/virtual-controller /build/app/virtual-controller
 node -e '
   const p = require("/src/desktop/package.json");
   p.homepage = "https://github.com/EnzoVezzaro/game-composer";
