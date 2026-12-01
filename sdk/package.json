@@ -1,6 +1,6 @@
 {
   "name": "@kitty-game-composer/sdk",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Typed SDK contract for Game Composer configuration and lifecycle operations",
   "license": "MIT",
   "author": "EnzoVezzaro",
