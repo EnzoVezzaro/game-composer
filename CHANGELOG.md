@@ -34,6 +34,22 @@ All notable changes to Kitty are recorded here. The format follows [Keep a Chang
 - `registry-staging/` and the code that merged it into the catalog. The public [game-composer-registry](https://github.com/EnzoVezzaro/game-composer-registry) is the catalog source. Three staged games whose licence came from a bundling repo, not their authors, are no longer offered. The player shell regenerates the registry's console pages with `--registry-dir`.
 - `.taste-skill/` design-tool working files.
 
+## [0.3.0] - 2026-12-01
+
+### Added
+
+- Python manifests accept local paths or SHA-256-pinned HTTPS URLs for emulator and game assets, controller profiles, extra mounts, and templates; `kitty up` resolves local sources and downloads and verifies URL assets at startup.
+- Python Library APIs can add games, emulator cores or build folders, and controller profiles from local files/folders or pinned URLs. Template APIs accept local folders or pinned remote manifests and carry their source files into new projects.
+- The built-in N64 emulator image is included in the Python wheel, so installed CLI users can access its complete build context and verified image assets.
+
+### Changed
+
+- Removed `registry-staging/` and its catalog merge. The Python registry client now reads the pinned public registry and adds built-in N64 entries locally; three staged games with license provenance from a bundling repository rather than their authors are no longer offered.
+
+### Fixed
+
+- Corrected the Python wheel's N64 package data and strengthened the isolated installed-wheel regression to verify all three packaged image files against their expected hashes and paths.
+
 ## [0.2.1] - 2026-11-29
 
 ### Changed
@@ -106,6 +122,7 @@ First tagged release of Kitty, the game composer: a desktop app that sets up a r
 
 Desktop tests 382/382, `npm run check` clean, SDK tests 18/18, Python tests 262 passed + 11 subtests, `git diff --check` clean.
 
-[Unreleased]: https://github.com/EnzoVezzaro/game-composer/compare/v0.2.1...HEAD
+[Unreleased]: https://github.com/EnzoVezzaro/game-composer/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/EnzoVezzaro/game-composer/releases/tag/v0.3.0
 [0.2.1]: https://github.com/EnzoVezzaro/game-composer/releases/tag/v0.2.1
 [0.2.0]: https://github.com/EnzoVezzaro/game-composer/releases/tag/v0.2.0
