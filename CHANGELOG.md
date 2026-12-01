@@ -102,6 +102,7 @@ First tagged release of Kitty, the game composer: a desktop app that sets up a r
 
 Desktop tests 382/382, `npm run check` clean, SDK tests 18/18, Python tests 262 passed + 11 subtests, `git diff --check` clean.
 
-[Unreleased]: https://github.com/EnzoVezzaro/game-composer/compare/v0.2.1...HEAD
+[Unreleased]: https://github.com/EnzoVezzaro/game-composer/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/EnzoVezzaro/game-composer/releases/tag/v0.3.0
 [0.2.1]: https://github.com/EnzoVezzaro/game-composer/releases/tag/v0.2.1
 [0.2.0]: https://github.com/EnzoVezzaro/game-composer/releases/tag/v0.2.0
