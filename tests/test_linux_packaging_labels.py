@@ -16,7 +16,7 @@ def test_linux_build_uses_the_desktop_package_version():
     assert "0.2.0" not in build
     assert '"/out/Kitty-${VERSION}-${APPIMAGE_ARCH}.AppImage"' in build
     assert '"/out/kitty_${VERSION}_${DEB_ARCH}.deb"' in build
-    assert package["version"] == "0.3.0"
+    assert package["version"] == "0.3.1"
 
 
 def test_linux_verifier_uses_the_desktop_package_version_for_both_arches():

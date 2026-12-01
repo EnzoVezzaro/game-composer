@@ -4,35 +4,22 @@ All notable changes to Kitty are recorded here. The format follows [Keep a Chang
 
 ## [Unreleased]
 
-### Added
-
-- Manifest and SDK support for each source kind as either a local path or a pinned URL, with matching Library and Create-flow controls.
-- A prototype remote phone pad using a Cloudflare quick tunnel. It remains a prototype and is not a general remote-play feature.
-- Registry round-two retest and evidence updates; those records do not establish game playability.
+## [0.3.1] - 2026-12-01
 
 ### Changed
 
-- Aligned Python, npm CLI, desktop, and SDK package version metadata at 0.3.0.
-- Updated the Create flow and Library to choose local paths or pinned URLs for consoles, games, controllers, and templates.
-- Reworked public README and docs, moved internal handoffs and evidence under `docs/internal/`, and documented third-party notices and ROM license texts.
-- Updated the player shell and registry documentation after removing `registry-staging/`; the public registry is the catalog source.
+- Aligned Python, npm CLI, desktop, and SDK package metadata at 0.3.1. Linux AppImage and `.deb` filenames and verification paths derive their version from the desktop package metadata.
 
 ### Fixed
 
-- N64 image data is now included in the Python wheel, with a regression check for the isolated package contents.
-- Prevented QR join tokens from being written to saved tunnel evidence and enabled TCP_NODELAY in the tunnel pad test client.
-- Tightened the landing page's mobile layout and polished the desktop Create flow.
+- Included the desktop virtual-controller modules inside the packaged Electron app so relative main-process imports are present in the app archive.
+- Added regression checks for the packaged module paths and Linux package labels.
 
 ### Acceptance notes
 
-- Game-playability acceptance has **not passed**; the evidence matrix remains unknown/inconclusive.
-- Linux-host support has not been checked. Windows and SteamOS remain out of scope.
-- Physical phone, physical gamepad, and Safari behavior remain unverified. The tunnel is a prototype.
-
-### Removed
-
-- `registry-staging/` and the code that merged it into the catalog. The public [game-composer-registry](https://github.com/EnzoVezzaro/game-composer-registry) is the catalog source. Three staged games whose licence came from a bundling repo, not their authors, are no longer offered. The player shell regenerates the registry's console pages with `--registry-dir`.
-- `.taste-skill/` design-tool working files.
+- A packaged Linux AppImage or `.deb` launch has **not been verified for this candidate**, including after the virtual-controller bundling change. The available older Linux launch evidence covers the 0.2.0 artifacts only; no Linux-host game session has been recorded.
+- Game-playability acceptance has **not passed**; the evidence remains inconclusive and does not establish gameplay for an emulator/game pair.
+- Controller coverage is partial. Physical phone, physical gamepad, Safari, Windows, and SteamOS behavior remain unverified or out of scope; see the platform and controller matrices.
 
 ## [0.3.0] - 2026-12-01
 
@@ -122,7 +109,8 @@ First tagged release of Kitty, the game composer: a desktop app that sets up a r
 
 Desktop tests 382/382, `npm run check` clean, SDK tests 18/18, Python tests 262 passed + 11 subtests, `git diff --check` clean.
 
-[Unreleased]: https://github.com/EnzoVezzaro/game-composer/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/EnzoVezzaro/game-composer/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/EnzoVezzaro/game-composer/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/EnzoVezzaro/game-composer/releases/tag/v0.3.0
 [0.2.1]: https://github.com/EnzoVezzaro/game-composer/releases/tag/v0.2.1
 [0.2.0]: https://github.com/EnzoVezzaro/game-composer/releases/tag/v0.2.0
