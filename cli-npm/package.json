@@ -1,6 +1,6 @@
 {
   "name": "@kitty-game-composer/cli",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "npm launcher for the Kitty game composer CLI (the Python package kitty-game-composer)",
   "license": "MIT",
   "author": "EnzoVezzaro",
