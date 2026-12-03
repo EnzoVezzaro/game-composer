@@ -302,6 +302,29 @@ test('after a restart the app reopens every project that still has sandboxes in 
   assert.equal(el('sandbox-others-list').querySelectorAll('BUTTON').length, 0, 'no actions on sandboxes this app does not own');
 });
 
+test('a project opened during Kiri restore is not overwritten by the older restore snapshot', async () => {
+  const desktop = bridge();
+  desktop.kiri.push(record('nes000000000', '1', 'nes'));
+  const restoreStarted = new Promise((resolve) => { desktop.onRestoreStarted = resolve; });
+  let finishRestore;
+  const restoreGate = new Promise((resolve) => { finishRestore = resolve; });
+  const restore = desktop.restoreProject;
+  desktop.restoreProject = async (configPath) => {
+    desktop.onRestoreStarted();
+    await restoreGate;
+    return restore(configPath);
+  };
+
+  const { el } = loadRenderer(desktop);
+  await restoreStarted;
+  await openTemplate(el, 1);
+  finishRestore();
+  await settle();
+
+  assert.equal(el('project-name').textContent, '2 projects');
+  assert.deepEqual([...el('sandbox-rows').querySelectorAll('[data-project]')].map((item) => item.dataset.project), [DUO_PATH, NES_PATH]);
+});
+
 test('Close hides a project here without stopping its sandboxes', async () => {
   const desktop = bridge();
   const { el } = loadRenderer(desktop);

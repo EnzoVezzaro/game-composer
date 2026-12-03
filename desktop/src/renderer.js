@@ -507,9 +507,19 @@
       }
     }
     if (projects !== state.projects) {
-      setState({ projects, openedAt, notice: projects.length === 1
+      // A user can open a project while the asynchronous Kiri restore is in
+      // flight. Merge against the latest renderer state so this older restore
+      // snapshot cannot discard the project they just opened.
+      const latestProjects = state.projects;
+      const latestPaths = new Set(latestProjects.map((project) => project.configPath));
+      const mergedProjects = [
+        ...latestProjects,
+        ...projects.filter((project) => !latestPaths.has(project.configPath)),
+      ];
+      const mergedOpenedAt = { ...openedAt, ...state.openedAt };
+      setState({ projects: mergedProjects, openedAt: mergedOpenedAt, notice: mergedProjects.length === 1
         ? tr('worlds.reopenedOne', 'Reopened 1 project with sandboxes in Kiri.')
-        : tr('worlds.reopened', `Reopened ${projects.length} projects with sandboxes in Kiri.`, { count: projects.length }) });
+        : tr('worlds.reopened', `Reopened ${mergedProjects.length} projects with sandboxes in Kiri.`, { count: mergedProjects.length }) });
       await refresh({ quiet: true });
     }
   }

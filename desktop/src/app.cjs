@@ -12,6 +12,11 @@ const { createWindowOpenHandler, openAllowed, REPO_URLS } = require('./sponsor-l
 const { createPreviewStore } = require('./sandbox-preview.cjs');
 const { resolveRepositoryRoot } = require('./bundle-paths.cjs');
 
+// E2E runs can opt into a throwaway profile without touching the user's data.
+if (!app.isPackaged && process.env.GAMECOMPOSER_TEST_USER_DATA_DIR) {
+  app.setPath('userData', path.resolve(process.env.GAMECOMPOSER_TEST_USER_DATA_DIR));
+}
+
 const repositoryRoot = resolveRepositoryRoot({ isPackaged: app.isPackaged, resourcesPath: process.resourcesPath, sourceDirectory: __dirname });
 const ICON_PATH = path.join(__dirname, '..', 'assets', 'brand', 'png', 'icon-512.png');
 

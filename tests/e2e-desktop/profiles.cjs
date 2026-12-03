@@ -171,11 +171,11 @@ const PROFILES = {
       { control: 'dpad.right', key: 'ArrowRight', hold: 2000 },
     ],
     async prepare(page, record) {
-      const start = page.locator('.ejs_start_button');
-      await start.waitFor({ state: 'visible', timeout: 60_000 });
-      record.steps.push({ step: `click EmulatorJS "${(await start.innerText()).trim()}"`, at: new Date().toISOString() });
-      // Trusted clicks only. If the mousedown scrolls the page, the click lands on
-      // the parent and EmulatorJS ignores it; a second real click then works.
+      // The page shell deliberately hides EmulatorJS chrome and exposes its own
+      // accessible Play/Pause control; the old EJS start button has zero size.
+      const start = page.locator('#controls #start');
+      await start.waitFor({ state: 'visible', timeout: 30_000 });
+      record.steps.push({ step: `click player-shell "${(await start.innerText()).trim()}"`, at: new Date().toISOString() });
       record.startClicks = [];
       for (let attempt = 1; attempt <= 3; attempt++) {
         if (!(await start.isVisible().catch(() => false))) break;

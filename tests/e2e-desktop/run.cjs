@@ -40,6 +40,21 @@ function projectId(configPath) {
   return crypto.createHash('sha256').update(fs.realpathSync(configPath)).digest('hex').slice(0, 12);
 }
 
+function serviceRow(window, profile) {
+  const configPath = path.resolve(ROOT, profile.configPath);
+  const key = `${configPath}#1#${profile.service}`;
+  return window.locator(`.svc[data-key=${JSON.stringify(key)}]`);
+}
+
+async function downService(window, profile) {
+  const row = serviceRow(window, profile);
+  const key = `${path.resolve(ROOT, profile.configPath)}#1#${profile.service}`;
+  await row.locator(`[data-focus-key=${JSON.stringify(`row:${key}|menu`)}]`).click();
+  await row.locator(`[data-focus-key=${JSON.stringify(`${key}|down`)}]`).click();
+  await window.locator('#worlds-confirm').waitFor({ state: 'visible' });
+  await window.locator('#worlds-confirm-ok').click();
+}
+
 function containerInfo(name) {
   const raw = kiri(['container', 'inspect', name]);
   if (!raw) return null;
@@ -83,14 +98,16 @@ function recognisable(frame) {
   return frame.distinctColours > 2 && frame.significantColours >= 4 && frame.dominantColourShare < 0.97;
 }
 
-async function launchApp(record, initScript) {
+async function launchApp(record, initScript, userDataDir) {
   const electronBinary = process.env.GAMECOMPOSER_ELECTRON || require(path.join(DESKTOP, 'node_modules', 'electron'));
+  fs.mkdirSync(userDataDir, { recursive: true });
   record.electronBinary = electronBinary;
+  record.userDataDir = userDataDir;
   const app = await _electron.launch({
     executablePath: electronBinary,
     args: [DESKTOP],
     cwd: DESKTOP,
-    env: { ...process.env, GAMECOMPOSER_PYTHON: PYTHON },
+    env: { ...process.env, GAMECOMPOSER_PYTHON: PYTHON, GAMECOMPOSER_TEST_USER_DATA_DIR: userDataDir },
   });
   const window = await app.firstWindow();
   // Installed before any player page exists; applies to every new page in the context.
@@ -101,6 +118,7 @@ async function launchApp(record, initScript) {
   record.app = await app.evaluate(({ app: electronApp }) => ({
     name: electronApp.getName(),
     version: electronApp.getVersion(),
+    userDataDir: electronApp.getPath('userData'),
     electron: process.versions.electron,
     chrome: process.versions.chrome,
   }));
@@ -122,6 +140,14 @@ async function openProject(app, window, profile, dir, record) {
     .catch(() => {});
   record.runtimeChip = await window.locator('#runtime-chip-text').innerText();
   await appShot(window, dir, '01-project-view', record);
+  // Fresh isolated profiles show the welcome tour over the first-run screen.
+  // Dismiss it so the real Open/Create controls are interactable.
+  const skipTour = window.locator('#tour-skip');
+  if (await skipTour.isVisible().catch(() => false)) {
+    await skipTour.click();
+    await window.locator('#tour').waitFor({ state: 'hidden' });
+    record.steps.push({ step: 'dismiss first-run welcome tour', at: iso() });
+  }
   if (profile.open.kind === 'template') {
     const button = window.locator(`button.template[data-id="${profile.open.id}"]`);
     await button.waitFor({ state: 'visible', timeout: 30_000 });
@@ -138,16 +164,17 @@ async function openProject(app, window, profile, dir, record) {
     record.steps.push({ step: `click "Open file…" (dialog answered with ${profile.open.path})`, at: iso() });
     await window.locator('#open-file').click();
   }
-  await window.locator(`tr[data-name="${profile.service}"]`).waitFor({ state: 'visible', timeout: 60_000 });
+  await serviceRow(window, profile).waitFor({ state: 'visible', timeout: 60_000 });
   record.steps.push({ step: 'sandboxes view shows the service row', at: iso() });
 }
 
 async function launchSandbox(window, profile, dir, record) {
-  const row = window.locator(`tr[data-name="${profile.service}"]`);
-  await window.locator(`button[aria-label="Up ${profile.service}"]:not([disabled])`).waitFor({ timeout: 60_000 });
+  const row = serviceRow(window, profile);
+  const startButton = row.locator('button.button.primary:not([disabled])');
+  await startButton.waitFor({ timeout: 60_000 });
   record.launchClickedAt = iso();
-  record.steps.push({ step: `click "Up ${profile.service}"`, at: record.launchClickedAt });
-  await window.locator(`button[aria-label="Up ${profile.service}"]`).click();
+  record.steps.push({ step: `click primary start action for ${profile.service}`, label: await startButton.innerText(), at: record.launchClickedAt });
+  await startButton.click();
   const deadline = Date.now() + 420_000;
   while (Date.now() < deadline) {
     const status = await row.locator('.pill').first().getAttribute('data-status');
@@ -164,11 +191,11 @@ async function launchSandbox(window, profile, dir, record) {
   record.ui = {
     status: await row.locator('.pill').first().innerText(),
     url: (await row.locator('button.link').innerText().catch(() => null)),
-    health: await row.locator('td[data-label="Health"]').innerText(),
+    health: await row.locator('[data-health]').innerText(),
     notice: await window.locator('#sandbox-notice').innerText(),
   };
   await wait(2500);
-  record.ui.health = await row.locator('td[data-label="Health"]').innerText();
+  record.ui.health = await row.locator('[data-health]').innerText();
   await appShot(window, dir, '02-running', record);
 }
 
@@ -201,7 +228,7 @@ async function runSession(profile, n, outDir) {
   if (preexisting) throw new Error(`${container} already exists (${preexisting.state}); remove it from the app first.`);
   record.containerAbsentBefore = true;
 
-  const { app, window } = await launchApp(record);
+  const { app, window } = await launchApp(record, null, path.join(outDir, `user-data-${n}`));
   try {
     await runFlow(app, window, profile, dir, container, record);
   } catch (error) {
@@ -233,7 +260,7 @@ async function runFlow(app, window, profile, dir, container, record) {
 
     const playerPromise = app.waitForEvent('window', { timeout: 30_000 });
     record.steps.push({ step: 'click the player link in the sandbox row', at: iso() });
-    await window.locator(`tr[data-name="${profile.service}"] button.link`).click();
+    await serviceRow(window, profile).locator('button.link').click();
     const page = await playerPromise;
     page.on('request', (request) => record.playerRequests.push(request.url()));
     page.on('console', (message) => { if (message.type() === 'error') record.consoleErrors.push(message.text()); });
@@ -243,7 +270,17 @@ async function runFlow(app, window, profile, dir, container, record) {
     record.playerResources = await page.evaluate(() => performance.getEntriesByType('resource').map((e) => e.name));
     record.openedUrls = await app.evaluate(() => globalThis.__gcOpened);
     record.playerUrl = page.url();
-    await profile.prepare(page, record);
+    try {
+      await profile.prepare(page, record);
+    } catch (error) {
+      record.playerPrepareFailure = {
+        bodyText: await page.locator('body').innerText().catch(() => null),
+        html: await page.locator('#game').innerHTML().catch(() => null),
+        url: page.url(),
+      };
+      await page.screenshot({ path: path.join(dir, '08-player-prepare-failure.png'), fullPage: true }).catch(() => {});
+      throw error;
+    }
     await page.waitForTimeout(profile.settleMs);
     record.playerState = await page.evaluate(profile.stateProbe).catch((error) => ({ error: String(error) }));
 
@@ -266,11 +303,11 @@ async function runFlow(app, window, profile, dir, container, record) {
 
     record.kiriLogs = kiri(['logs', '--tail', '40', container]);
     record.steps.push({ step: `click "Down ${profile.service}"`, at: iso() });
-    await window.locator(`button[aria-label="Down ${profile.service}"]`).click();
+    await downService(window, profile);
     const deadline = Date.now() + 90_000;
     while (Date.now() < deadline && containerInfo(container)) await wait(1000);
     await wait(1500);
-    record.uiAfterDown = await window.locator(`tr[data-name="${profile.service}"] .pill`).first().innerText();
+    record.uiAfterDown = await serviceRow(window, profile).locator('.pill').first().innerText();
     record.containerAbsentAfter = !containerInfo(container);
     await appShot(window, dir, '03-after-down', record);
   }
@@ -325,6 +362,7 @@ async function main() {
     commit: git(['rev-parse', 'HEAD']),
     dirtyFiles: git(['status', '--porcelain']).split('\n').filter(Boolean),
     desktopPackageVersion: require(path.join(DESKTOP, 'package.json')).version,
+    userDataRoot: ARTIFACTS_ROOT,
     python: PYTHON,
     configPath: profile.configPath,
     openedVia: profile.open,
@@ -579,7 +617,7 @@ async function upContainer(window, profile, container, dir, label) {
 async function openPlayer(app, window, profile, sub) {
   const playerPromise = app.waitForEvent('window', { timeout: 30_000 });
   sub.steps.push({ step: 'click the player link in the sandbox row', at: iso() });
-  await window.locator(`tr[data-name="${profile.service}"] button.link`).click();
+  await serviceRow(window, profile).locator('button.link').click();
   const page = await playerPromise;
   page.on('request', (request) => sub.requests.push(request.url()));
   page.on('console', (message) => { if (message.type() === 'error') sub.consoleErrors.push(message.text()); });
@@ -722,16 +760,18 @@ async function measureAudio(page, mark, dir, record) {
 }
 
 async function clickDown(window, profile, container, sub) {
-  const button = window.locator(`button[aria-label="Down ${profile.service}"]`);
+  const row = serviceRow(window, profile);
+  const key = `${path.resolve(ROOT, profile.configPath)}#1#${profile.service}`;
+  const button = row.locator(`[data-focus-key=${JSON.stringify(`row:${key}|menu`)}]`);
   sub.downButtonPresent = await button.count() > 0;
   if (!sub.downButtonPresent) return false;
   sub.steps.push({ step: `click "Down ${profile.service}"`, at: iso() });
-  await button.click();
+  await downService(window, profile);
   const deadline = Date.now() + 90_000;
   while (Date.now() < deadline && containerInfo(container)) await wait(1000);
   await wait(1000);
   sub.absentAfterDown = !containerInfo(container);
-  sub.uiAfterDown = await window.locator(`tr[data-name="${profile.service}"] .pill`).first().innerText().catch(() => null);
+  sub.uiAfterDown = await serviceRow(window, profile).locator('.pill').first().innerText().catch(() => null);
   return sub.absentAfterDown;
 }
 
@@ -1103,7 +1143,7 @@ async function runSandboxSession(profile, n, outDir, priorIds) {
   if (preexisting) {
     record.error = `${container} already exists (${preexisting.state}) before the session; not touched`;
   } else {
-    const { app, window } = await launchApp(record, profile.initScript);
+    const { app, window } = await launchApp(record, profile.initScript, path.join(outDir, `user-data-${n}`));
     try {
       await sandboxFlow(app, window, profile, dir, container, record);
     } catch (error) {
@@ -1133,7 +1173,7 @@ async function sandboxMain(profile, count) {
     test: profile.title, generatedAt: iso(), commit: git(['rev-parse', 'HEAD']),
     dirtyFiles: git(['status', '--porcelain']).split('\n').filter(Boolean),
     command: `node tests/e2e-desktop/run.cjs ${profile.id} ${count}`,
-    env: { GAMECOMPOSER_PYTHON: PYTHON, PLAYWRIGHT_CORE: process.env.PLAYWRIGHT_CORE || null, GAMECOMPOSER_ELECTRON: process.env.GAMECOMPOSER_ELECTRON || null },
+    env: { GAMECOMPOSER_PYTHON: PYTHON, PLAYWRIGHT_CORE: process.env.PLAYWRIGHT_CORE || null, GAMECOMPOSER_ELECTRON: process.env.GAMECOMPOSER_ELECTRON || null, userDataRoot: ARTIFACTS_ROOT },
     desktopPackageVersion: require(path.join(DESKTOP, 'package.json')).version,
     configPath: profile.configPath, openedVia: profile.open, controlsMapping: profile.mapping, thresholds: profile.thresholds,
     disclosedStub: 'shell.openExternal is overridden to open the player URL in an Electron BrowserWindow (instead of the system browser) so Playwright can drive it; the stream probe is a Playwright context init script that wraps the page WebSocket/AudioContext (observes only).',
