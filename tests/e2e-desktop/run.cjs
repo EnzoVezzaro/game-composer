@@ -20,6 +20,9 @@ const { PROFILES } = require('./profiles.cjs');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const DESKTOP = path.join(ROOT, 'desktop');
+// Keep fresh-run evidence outside the checkout when requested. This avoids
+// deleting committed acceptance artifacts when the harness clears its output.
+const ARTIFACTS_ROOT = path.resolve(process.env.GAMECOMPOSER_E2E_ARTIFACTS_DIR || path.join(__dirname, 'artifacts'));
 const { _electron } = require(process.env.PLAYWRIGHT_CORE || '/private/tmp/gc2-e2e-playwright/node_modules/playwright-core');
 const PYTHON = process.env.GAMECOMPOSER_PYTHON || path.join(ROOT, '.venv', 'bin', 'python');
 const iso = () => new Date().toISOString();
@@ -313,7 +316,7 @@ async function main() {
   const profile = PROFILES[id];
   if (!profile) throw new Error(`usage: run.cjs <${Object.keys(PROFILES).join('|')}> [sessions]`);
   if (profile.flow === 'sandbox') return sandboxMain(profile, Number(count));
-  const outDir = path.join(__dirname, 'artifacts', profile.id);
+  const outDir = path.join(ARTIFACTS_ROOT, profile.id);
   fs.rmSync(outDir, { recursive: true, force: true });
   fs.mkdirSync(outDir, { recursive: true });
   const report = {
@@ -1123,7 +1126,7 @@ async function runSandboxSession(profile, n, outDir, priorIds) {
 }
 
 async function sandboxMain(profile, count) {
-  const outDir = path.join(__dirname, 'artifacts', profile.id);
+  const outDir = path.join(ARTIFACTS_ROOT, profile.id);
   fs.rmSync(outDir, { recursive: true, force: true });
   fs.mkdirSync(outDir, { recursive: true });
   const report = {
