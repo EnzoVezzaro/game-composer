@@ -165,3 +165,19 @@ def test_local_template_preserves_required_empty_directories(project, tmp_path):
     created = template_sources.create(boxes, {"path": str(folder)}, "Empty directory project")
     assert (Path(created["path"]) / "empty-assets").is_dir()
     load(Path(created["manifestPath"]))
+
+
+def test_local_template_preflight_reports_missing_build_context(project):
+    boxes, folder = project
+    manifest = folder / "gamecomposer.yml"
+    document = yaml.safe_load(manifest.read_text())
+    document["services"]["nes"]["environment"]["build"] = "./missing-image"
+    manifest.write_text(yaml.safe_dump(document))
+
+    planned = template_sources.plan(boxes, {"path": str(folder)})
+
+    assert not planned["ok"]
+    assert {item["path"] for item in planned["missingFiles"]} == {"./missing-image"}
+    with pytest.raises(ValueError, match="template needs files"):
+        template_sources.create(boxes, {"path": str(folder)}, "Missing build context")
+    assert {item["id"] for item in boxes.list()} == {"first"}

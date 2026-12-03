@@ -16,7 +16,13 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from .core import iter_sources, url_problem
+from .core import (
+    ManifestError,
+    _resolve_project_path,
+    iter_local_references,
+    resolve_local_path,
+    url_problem,
+)
 from .preview import validate_text
 from .registry import IntegrityError
 from .sandboxes import MANIFEST, SandboxError, Sandboxes, _dump_yaml
@@ -75,12 +81,30 @@ def plan(sandboxes: Sandboxes, source: dict) -> dict:
     text, provenance, folder = _read(sandboxes, source)
     text, checked = _with_template(text, provenance)
     missing = []
+    errors = list(checked["errors"])
     if checked["ok"]:
-        for label, item in iter_sources(checked["document"]):
-            if "path" in item and label != "template" and item["path"].startswith("./"):
-                if folder is None or not (folder / item["path"][2:]).exists():
-                    missing.append({"field": label, "path": item["path"]})
-    return {"ok": checked["ok"] and not missing, "manifestText": text, "errors": checked["errors"],
+        for label, holder, key, directory in iter_local_references(checked["document"]):
+            if label == "template":
+                continue
+            value = holder[key]
+            if folder is None and not value.startswith("/"):
+                missing.append({"field": label, "path": value})
+                continue
+            root = folder or Path.cwd()
+            try:
+                normalized = _resolve_project_path(
+                    root, value, label, must_exist=False, directory=directory, allow_absolute=True,
+                )
+            except ManifestError as exc:
+                errors.append({"path": label, "message": str(exc)})
+                continue
+            candidate = resolve_local_path(root, normalized)
+            invalid_type = (directory is True and not candidate.is_dir()) or (
+                directory is False and not candidate.is_file()
+            )
+            if not candidate.exists() or invalid_type:
+                missing.append({"field": label, "path": value})
+    return {"ok": checked["ok"] and not missing and not errors, "manifestText": text, "errors": errors,
             "missingFiles": missing, "template": provenance}
 
 
