@@ -325,6 +325,32 @@ test('a project opened during Kiri restore is not overwritten by the older resto
   assert.deepEqual([...el('sandbox-rows').querySelectorAll('[data-project]')].map((item) => item.dataset.project), [DUO_PATH, NES_PATH]);
 });
 
+test('a project closed during Kiri restore is not resurrected by the older restore snapshot', async () => {
+  const desktop = bridge();
+  desktop.kiri.push(record('nes000000000', '1', 'nes'));
+  const restoreStarted = new Promise((resolve) => { desktop.onRestoreStarted = resolve; });
+  let finishRestore;
+  const restoreGate = new Promise((resolve) => { finishRestore = resolve; });
+  const restore = desktop.restoreProject;
+  desktop.restoreProject = async (configPath) => {
+    desktop.onRestoreStarted();
+    await restoreGate;
+    return restore(configPath);
+  };
+
+  const { el } = loadRenderer(desktop);
+  await restoreStarted;
+  await openTemplate(el, 1);
+  await el('sandbox-rows').querySelector(`[data-focus-key="${DUO_PATH}|close"]`).click();
+  await el('worlds-confirm-ok').click();
+  await settle();
+  finishRestore();
+  await settle();
+
+  assert.equal(el('sandbox-rows').querySelectorAll('[data-project]').length, 1);
+  assert.deepEqual([...el('sandbox-rows').querySelectorAll('[data-project]')].map((item) => item.dataset.project), [NES_PATH]);
+});
+
 test('Close hides a project here without stopping its sandboxes', async () => {
   const desktop = bridge();
   const { el } = loadRenderer(desktop);

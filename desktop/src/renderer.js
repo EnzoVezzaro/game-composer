@@ -120,6 +120,7 @@
   let followInFlight = false;
   let refreshSeq = 0;
   let restored = false;
+  let closedDuringRestore = null;
 
   function setState(patch) {
     if (Object.keys(patch).every((key) => state[key] === patch[key])) return;
@@ -240,6 +241,7 @@
   }
 
   async function closeProject(configPath) {
+    closedDuringRestore?.add(configPath);
     try { await desktop.closeProject(configPath); } catch { /* the renderer copy is what matters here */ }
     const projects = state.projects.filter((project) => project.configPath !== configPath);
     const sandboxes = model.buildSandboxState(projects, currentRecords(), state.sandboxes);
@@ -491,36 +493,44 @@
   async function restoreFromKiri() {
     if (restored || !runtimeReady()) return;
     restored = true;
-    const records = await refresh({ quiet: true });
-    if (!records) return;
-    const manifests = [...new Set(records.map((record) => record.manifest).filter(Boolean))];
-    let projects = state.projects;
-    const openedAt = { ...state.openedAt };
-    for (const manifest of manifests) {
-      if (projects.some((project) => project.configPath === manifest)) continue;
-      try {
-        const restoredProject = await desktop.restoreProject(manifest);
-        projects = [...projects, restoredProject];
-        openedAt[restoredProject.configPath] = Date.now();
-      } catch {
-        // A manifest that moved or no longer validates stays under "Other sandboxes".
+    const closedPaths = new Set();
+    closedDuringRestore = closedPaths;
+    try {
+      const records = await refresh({ quiet: true });
+      if (!records) return;
+      const manifests = [...new Set(records.map((record) => record.manifest).filter(Boolean))];
+      const initiallyOpenPaths = new Set(state.projects.map((project) => project.configPath));
+      let projects = state.projects;
+      const openedAt = { ...state.openedAt };
+      for (const manifest of manifests) {
+        if (projects.some((project) => project.configPath === manifest)) continue;
+        try {
+          const restoredProject = await desktop.restoreProject(manifest);
+          projects = [...projects, restoredProject];
+          openedAt[restoredProject.configPath] = Date.now();
+        } catch {
+          // A manifest that moved or no longer validates stays under "Other sandboxes".
+        }
       }
-    }
-    if (projects !== state.projects) {
-      // A user can open a project while the asynchronous Kiri restore is in
-      // flight. Merge against the latest renderer state so this older restore
-      // snapshot cannot discard the project they just opened.
-      const latestProjects = state.projects;
-      const latestPaths = new Set(latestProjects.map((project) => project.configPath));
-      const mergedProjects = [
-        ...latestProjects,
-        ...projects.filter((project) => !latestPaths.has(project.configPath)),
-      ];
-      const mergedOpenedAt = { ...openedAt, ...state.openedAt };
-      setState({ projects: mergedProjects, openedAt: mergedOpenedAt, notice: mergedProjects.length === 1
-        ? tr('worlds.reopenedOne', 'Reopened 1 project with sandboxes in Kiri.')
-        : tr('worlds.reopened', `Reopened ${mergedProjects.length} projects with sandboxes in Kiri.`, { count: mergedProjects.length }) });
-      await refresh({ quiet: true });
+      if (projects !== state.projects) {
+        // Merge only projects restored by this pass. Reusing the older snapshot
+        // would also resurrect a project the user closed while Kiri was loading.
+        const latestProjects = state.projects;
+        const latestPaths = new Set(latestProjects.map((project) => project.configPath));
+        const restoredProjects = projects.filter((project) =>
+          !initiallyOpenPaths.has(project.configPath) && !closedPaths.has(project.configPath));
+        const mergedProjects = [
+          ...latestProjects,
+          ...restoredProjects.filter((project) => !latestPaths.has(project.configPath)),
+        ];
+        const mergedOpenedAt = { ...openedAt, ...state.openedAt };
+        setState({ projects: mergedProjects, openedAt: mergedOpenedAt, notice: mergedProjects.length === 1
+          ? tr('worlds.reopenedOne', 'Reopened 1 project with sandboxes in Kiri.')
+          : tr('worlds.reopened', `Reopened ${mergedProjects.length} projects with sandboxes in Kiri.`, { count: mergedProjects.length }) });
+        await refresh({ quiet: true });
+      }
+    } finally {
+      if (closedDuringRestore === closedPaths) closedDuringRestore = null;
     }
   }
 
