@@ -8,6 +8,7 @@ hand-off to the normal ``up`` path.
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 import os
 import re
@@ -18,7 +19,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable
 
-from .core import ManifestError, load, parse_text
+from .core import ManifestError, load, parse_text, iter_local_references, resolve_local_path
 from .library import Library, game_source
 from .preview import compose, manifest_sha256, validate_text
 from .registry import Registry, RegistryError, data_dir, safe_relative
@@ -82,7 +83,9 @@ class Sandboxes:
                 continue
             try:
                 info = json.loads(meta.read_text(encoding="utf-8"))
-            except (OSError, json.JSONDecodeError):
+                if not isinstance(info, dict) or not isinstance(info.get("name"), str):
+                    raise ValueError("project metadata must be an object with a name")
+            except (OSError, ValueError):
                 info = {"name": folder.name, "error": "project.json is unreadable"}
             projects.append({**info, "id": folder.name, "path": str(folder), "manifestPath": str(folder / MANIFEST)})
         return projects
@@ -320,22 +323,44 @@ class Sandboxes:
         project = self.get(project_id)
         source_dir = Path(project["path"])
         target = Path(destination).expanduser().resolve()
-        target.parent.mkdir(parents=True, exist_ok=True)
-        document = parse_text((source_dir / MANIFEST).read_text(encoding="utf-8"))
+        document = load(source_dir / MANIFEST)
         copied: list[str] = []
+        transfers = {}
         if copy_files and target.parent != source_dir.resolve():
-            for relative in _referenced_paths(document):
-                source = source_dir / relative
-                if not source.exists():
-                    continue
-                destination_path = target.parent / relative
-                if source.is_dir():
-                    shutil.copytree(source, destination_path, dirs_exist_ok=True)
+            for _, holder, key, _ in iter_local_references(document):
+                value = holder[key]
+                source = resolve_local_path(source_dir, value).resolve()
+                if source.is_dir() and target.parent.is_relative_to(source):
+                    raise SandboxError("export destination must be outside its source folders")
+                if value.startswith("/"):
+                    digest = hashlib.sha256(value.encode("utf-8")).hexdigest()[:16]
+                    relative = f".kitty-imports/{digest}/{source.name or 'root'}"
+                    holder[key] = f"./{relative}"
                 else:
-                    destination_path.parent.mkdir(parents=True, exist_ok=True)
-                    shutil.copyfile(source, destination_path)
-                copied.append(relative)
-        shutil.copyfile(source_dir / MANIFEST, target)
+                    relative = value[2:]
+                destination_path = (target.parent / relative).resolve()
+                if not destination_path.is_relative_to(target.parent):
+                    raise SandboxError(f"export path escapes destination: {relative}")
+                if source.is_dir():
+                    for child in source.rglob("*"):
+                        child_target = destination_path / child.relative_to(source)
+                        if not child_target.resolve().is_relative_to(target.parent):
+                            raise SandboxError(f"export path escapes destination: {relative}/{child.relative_to(source)}")
+                transfers[relative] = (source, destination_path)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        for relative, (source, destination_path) in transfers.items():
+            if source.is_dir():
+                shutil.copytree(source, destination_path, dirs_exist_ok=True)
+            else:
+                destination_path.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(source, destination_path)
+            copied.append(relative)
+        # Absolute inputs become verified project-relative copies in the export.
+        # Keep the original text when no rewriting was necessary.
+        original_text = (source_dir / MANIFEST).read_text(encoding="utf-8")
+        text = original_text if parse_text(original_text) == document else _dump_yaml(document)
+        if target != (source_dir / MANIFEST).resolve():
+            target.write_text(text, encoding="utf-8")
         return {"path": str(target), "copiedFiles": copied}
 
     def duplicate(self, project_id: str, name: str, description: str = "") -> dict:
@@ -349,23 +374,26 @@ class Sandboxes:
         final = self.projects_dir / check["slug"]
         if final.exists():
             raise SandboxError(f"A sandbox named {name.strip()!r} already exists.")
-        shutil.copytree(source["path"], final)
+        staging = Path(tempfile.mkdtemp(prefix=".staging-", dir=self.projects_dir))
         try:
-            manifest = final / MANIFEST
+            shutil.copytree(source["path"], staging, dirs_exist_ok=True)
+            manifest = staging / MANIFEST
             document = parse_text(manifest.read_text(encoding="utf-8"))
             document["name"] = check["slug"]
             text = _dump_yaml(document)
             if not validate_text(text)["ok"]:
                 raise SandboxError("manifest is not valid")
             manifest.write_text(text, encoding="utf-8")
-            meta_path = final / PROJECT_FILE
+            load(manifest)
+            meta_path = staging / PROJECT_FILE
             meta = json.loads(meta_path.read_text(encoding="utf-8"))
             meta.update(name=name.strip(), description=description, slug=check["slug"],
                         createdAt=int(time.time()), lastAction="duplicated",
                         manifestSha256=manifest_sha256(text))
             meta_path.write_text(json.dumps(meta, indent=2), encoding="utf-8")
+            os.rename(staging, final)
         except BaseException:
-            shutil.rmtree(final, ignore_errors=True)
+            shutil.rmtree(staging, ignore_errors=True)
             raise
         return self.get(check["slug"])
 
@@ -380,20 +408,6 @@ def _write(root: Path, relative: str, data: bytes) -> None:
     target = root / safe_relative(relative, "project file")
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_bytes(data)
-
-
-def _referenced_paths(document: dict) -> list[str]:
-    """Relative local paths a manifest needs beside it (game, emulator, build)."""
-    found: list[str] = []
-    for service in document.get("services", {}).values():
-        for component in ("emulator", "game"):
-            source = service.get(component, {}).get("source", {})
-            if isinstance(source, dict) and "path" in source:
-                found.append(source["path"][2:])
-        build = service.get("environment", {}).get("build")
-        if isinstance(build, str) and build.startswith("./"):
-            found.append(build[2:])
-    return list(dict.fromkeys(found))
 
 
 __all__ = ["Sandboxes", "SandboxError", "deep_merge", "slugify", "RegistryError"]

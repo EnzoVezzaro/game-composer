@@ -3,7 +3,7 @@ import json
 from urllib.request import urlopen
 from pathlib import Path
 
-from .core import load, order, resolved_sources
+from .core import load, order, resolved_sources, iter_local_references, resolve_local_path, _resolve_project_path
 
 LIFECYCLE_ACTIONS = frozenset({"up", "ps", "status", "logs", "stop", "down", "instances"})
 
@@ -94,16 +94,23 @@ def _import_missing_files(document, base):
     """Path sources that cannot be satisfied on this machine: [{path, sha256, reason}]."""
     from .library import file_sha256
     missing = []
-    for service in document.get("services", {}).values():
-        for component in ("emulator", "game"):
-            source = service.get(component, {}).get("source", {})
-            if "path" not in source:
-                continue
-            candidate = base / source["path"][2:] if base is not None else None
-            if candidate is None or not candidate.is_file():
-                missing.append({"path": source["path"], "sha256": source.get("sha256"), "reason": "missing"})
-            elif source.get("sha256") and file_sha256(candidate) != source["sha256"].lower():
-                missing.append({"path": source["path"], "sha256": source.get("sha256"), "reason": "checksum"})
+    for label, source, key, directory in iter_local_references(document):
+        value = source[key]
+        candidate = None
+        if base is not None or value.startswith("/"):
+            normalized = _resolve_project_path(base or Path.cwd(), value, label, must_exist=False,
+                                               directory=directory, allow_absolute=True)
+            candidate = resolve_local_path(base or Path.cwd(), normalized)
+        digest = source.get("sha256") if key == "path" else None
+        reason = None
+        if candidate is None or not candidate.exists():
+            reason = "missing"
+        elif directory is True and not candidate.is_dir() or directory is False and not candidate.is_file():
+            reason = "type"
+        elif digest and (not candidate.is_file() or file_sha256(candidate) != digest.lower()):
+            reason = "checksum"
+        if reason:
+            missing.append({"path": value, "sha256": digest, "reason": reason})
     return missing
 
 

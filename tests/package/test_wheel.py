@@ -39,7 +39,8 @@ def test_built_wheel_installs_n64_context_and_registry_ls_runs(tmp_path: Path) -
             assert archive.read(member) == (ROOT / "examples/n64/image" / name).read_bytes()
 
     environment = tmp_path / "venv"
-    venv.EnvBuilder(with_pip=True, system_site_packages=True).create(environment)
+    # A copied uv-managed macOS executable cannot resolve its relative libpython.
+    venv.EnvBuilder(with_pip=True, system_site_packages=True, symlinks=os.name != "nt").create(environment)
     python = environment / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
     subprocess.run([str(python), "-m", "pip", "install", "--no-deps", str(wheel)],
                    check=True, capture_output=True, text=True)

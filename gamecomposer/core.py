@@ -73,6 +73,18 @@ def iter_url_sources(document: dict) -> Iterator[tuple[str, dict]]:
             yield label, source
 
 
+def iter_local_references(document: dict):
+    """Local inputs, excluding writable runtime state; yields label, holder, key, directory."""
+    for label, source in iter_sources(document):
+        if "path" in source:
+            directory = True if label == "template" else (False if label.endswith("controls.profile") else None)
+            yield label, source, "path", directory
+    for name, service in document.get("services", {}).items():
+        environment = service.get("environment", {})
+        if "build" in environment:
+            yield f"services.{name}.environment.build", environment, "build", True
+
+
 def url_problem(url) -> str | None:
     """Why ``url`` is not an acceptable pinned source URL, or None."""
     if not isinstance(url, str) or not url:

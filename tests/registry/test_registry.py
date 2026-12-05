@@ -481,6 +481,7 @@ def test_manifest_import_reports_missing_and_changed_local_files(tmp_path):
     assert imported["data"]["missingFiles"] == [
         {"path": "./image/jsnes.min.js", "sha256": None, "reason": "missing"},
         {"path": "./green.nes", "sha256": sha(payload), "reason": "missing"},
+        {"path": "./image", "sha256": None, "reason": "missing"},
     ]
     (manifest.parent / "image").mkdir()
     (manifest.parent / "image/jsnes.min.js").write_bytes((REPO / "tests/cli/image/jsnes.min.js").read_bytes())
@@ -499,7 +500,7 @@ def test_import_from_url_without_a_base_dir_marks_every_path_source_missing(tmp_
     monkeypatch.setattr(api, "urlopen", lambda url, timeout: __import__("io").BytesIO(text.encode()), raising=False)
     imported = api.request("manifest.import", {"url": "https://example.test/gamecomposer.yml"})
     assert imported["ok"]
-    assert {item["path"] for item in imported["data"]["missingFiles"]} == {"./image/jsnes.min.js", "./green.nes"}
+    assert {item["path"] for item in imported["data"]["missingFiles"]} == {"./image/jsnes.min.js", "./green.nes", "./image"}
 
 
 def test_create_from_parts_accepts_a_renamed_service_and_verifies_the_digest(tmp_path, net, registry, monkeypatch):

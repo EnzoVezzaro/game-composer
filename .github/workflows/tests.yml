@@ -22,8 +22,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m pip install -e . pytest
-      # url-source and url-swarm are standalone scripts that exit at import time, not pytest modules.
-      - run: python -m pytest -q tests --ignore=tests/url-source/test_url_source.py --ignore=tests/url-swarm
+      # tests/conftest.py excludes standalone network probes from collection.
+      - run: python -m pytest -q tests
 
   sdk:
     name: SDK (build, typecheck, node:test)
@@ -96,3 +96,4 @@ jobs:
           /tmp/kitty-venv/bin/kitty --help
           /tmp/kitty-venv/bin/kitty --file gamecomposer.yml config > /dev/null
           PATH=/tmp/kitty-venv/bin:$PATH node cli-npm/bin/kitty.js --version
+          /tmp/kitty-venv/bin/python -I tests/package/fresh_project_workflow.py "$GITHUB_WORKSPACE"

@@ -88,11 +88,17 @@ def _folder_files(folder: Path) -> list[tuple[Path, str]]:
     files, total = [], 0
     for path in sorted(folder.rglob("*")):
         relative = path.relative_to(folder).as_posix()
-        if path.is_symlink() or not path.is_file() or relative == MANIFEST:
+        if path.is_symlink() or relative == MANIFEST:
             continue
         if relative.split("/")[0] in {".gamecomposer", ".git", "data"} or relative.endswith(".bak"):
             continue
-        total += path.stat().st_size
+        if path.is_dir():
+            if any(path.iterdir()):
+                continue
+        elif path.is_file():
+            total += path.stat().st_size
+        else:
+            continue
         files.append((path, relative))
         if len(files) > MAX_FOLDER_FILES or total > MAX_FOLDER_BYTES:
             raise SandboxError(f"template folder {folder} is too large to copy")
