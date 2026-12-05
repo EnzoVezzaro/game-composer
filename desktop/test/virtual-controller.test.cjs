@@ -231,6 +231,21 @@ test('real LAN service: invite, controller page, QR, input forwarding and releas
     const after = JSON.parse((await httpRequest(port, '/health')).body);
     assert.deepEqual(after.held, []);
     assert.equal(after.guestConnected, false);
+    assert.equal((await httpRequest(port, '/join', { method: 'POST', headers: { Authorization: `Bearer ${token}` } })).status, 409);
+
+    const resumed = await phoneSocket(port, guestSession);
+    resumed.send({ t: 'down', b: 'B' });
+    for (let i = 0; i < 100 && upstream.messages.length < 5; i++) await sleep(20);
+    assert.deepEqual(upstream.messages[4], { t: 'down', b: 'B' });
+    const replacement = await phoneSocket(port, guestSession);
+    replacement.send({ t: 'down', b: 'START' });
+    replacement.send({ t: 'up', b: 'START' });
+    for (let i = 0; i < 100 && upstream.messages.length < 8; i++) await sleep(20);
+    assert.deepEqual(upstream.messages.slice(5), [
+      { t: 'up', b: 'B' }, { t: 'down', b: 'START' }, { t: 'up', b: 'START' },
+    ], 'replacement releases the old socket before forwarding new input');
+    resumed.socket.destroy();
+    replacement.socket.destroy();
   } finally {
     await stop();
   }

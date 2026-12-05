@@ -332,7 +332,7 @@ function main() {
       ok: true, endpoint: `ws://${endpoint.host}:${endpoint.port}${endpoint.path}`,
       lanIp, port: args.port, upstream: state.upstreamReady ? 'connected' : 'reconnecting',
       clients: state.clients.size, held: [...state.held], inputEvents: state.inputEvents,
-      forwarded: state.forwarded, expiresAt, guestConnected: Boolean(state.session),
+      forwarded: state.forwarded, expiresAt, guestConnected: state.clients.size > 0,
     };
   }
 
@@ -393,6 +393,12 @@ function main() {
     socket.end(`HTTP/1.1 ${statusCode}\r\nConnection: close\r\nContent-Length: 0\r\n\r\n`);
   }
 
+  function disconnectClient(client) {
+    if (!state.clients.delete(client)) return;
+    applyInputs(); // releases every button this guest held, exactly once
+    log('guest controller disconnected; buttons released');
+  }
+
   function onUpgrade(req, socket) {
     if (!trustedRequest(req)) return rejectUpgrade(socket, '403 Forbidden');
     const url = new URL(req.url, `http://${req.headers.host || lanIp}`);
@@ -405,23 +411,21 @@ function main() {
     if (!state.session || sessionId !== state.session.id || Date.now() > state.session.expiresAt) return rejectUpgrade(socket, '403 Forbidden');
     const origin = req.headers.origin;
     if (origin && origin !== `http://${req.headers.host}`) return rejectUpgrade(socket, '403 Forbidden');
-    if (state.clients.size >= 1) return rejectUpgrade(socket, '503 Service Unavailable');
+    // A refresh can open its new socket before the previous one finishes closing.
+    for (const previous of state.clients) {
+      disconnectClient(previous);
+      previous.socket.destroy();
+    }
     const accept = crypto.createHash('sha1').update(key + WS_GUID).digest('base64');
     socket.write(['HTTP/1.1 101 Switching Protocols', 'Upgrade: websocket', 'Connection: Upgrade',
       `Sec-WebSocket-Accept: ${accept}`, `Sec-WebSocket-Protocol: ${SUBPROTOCOL}`, '', ''].join('\r\n'));
     socket.setNoDelay(true);
-    const client = { socket, buf: Buffer.alloc(0), pressed: new Set(), session: state.session.id };
+    const client = { socket, buf: Buffer.alloc(0), pressed: new Set() };
     state.clients.add(client);
     log('guest controller connected');
     socket.on('error', () => socket.destroy());
     socket.on('data', (chunk) => onClientData(client, chunk));
-    socket.on('close', () => {
-      if (!state.clients.delete(client)) return;
-      client.pressed.clear();
-      applyInputs(); // releases every button this guest held, exactly once
-      if (state.session?.id === client.session) state.session = null;
-      log('guest controller disconnected; buttons released');
-    });
+    socket.on('close', () => disconnectClient(client));
   }
 
   function serverFrame(text) {
@@ -438,6 +442,7 @@ function main() {
   }
 
   function onClientData(client, chunk) {
+    if (!state.clients.has(client)) return;
     client.buf = client.buf.length ? Buffer.concat([client.buf, chunk]) : chunk;
     if (client.buf.length > MAX_UPSTREAM_BUFFER) return client.socket.destroy();
     for (;;) {

@@ -228,6 +228,38 @@ async function tunnelServer(t, opts = {}) {
 }
 const tick = (ms = 30) => new Promise((r) => setTimeout(r, ms));
 
+test('phone page consumes zoom gestures while leaving single taps alone', async (t) => {
+  const { port } = await tunnelServer(t);
+  const doc = Object.assign(new EventTarget(), {
+    body: { dataset: {} },
+    getElementById: () => new EventTarget(),
+  });
+  const asset = await request(port, { path: '/pad.js' });
+  assert.equal(asset.status, 200);
+  vm.runInNewContext(asset.text, {
+    document: doc, window: new EventTarget(), location: { hash: '' },
+    sessionStorage: { getItem: () => null, removeItem() {} }, URLSearchParams, clearInterval, clearTimeout,
+  });
+  function allowed(type, fields = {}) {
+    const event = new Event(type, { cancelable: true });
+    for (const [name, value] of Object.entries(fields)) Object.defineProperty(event, name, { value });
+    return doc.dispatchEvent(event);
+  }
+  function tap(timeStamp, x) {
+    return allowed('touchend', { timeStamp, touches: [], changedTouches: [{ clientX: x, clientY: 20 }] });
+  }
+  assert.equal(tap(100, 30), true, 'first tap still produces its normal action');
+  assert.equal(tap(220, 31), false, 'second nearby tap cannot trigger page zoom');
+  assert.equal(tap(320, 100), true, 'a rapid tap elsewhere still works normally');
+  assert.equal(tap(900, 100), true, 'a later tap at the same point works normally');
+  for (const type of ['touchstart', 'touchmove']) {
+    assert.equal(allowed(type, { touches: [{}] }), true);
+    assert.equal(allowed(type, { touches: [{}, {}] }), false);
+  }
+  assert.equal(allowed('gesturestart'), false);
+  assert.equal(allowed('gesturechange'), false);
+});
+
 test('tunnel server listens on loopback only and serves just the pad files', async (t) => {
   const { server, port } = await tunnelServer(t);
   assert.equal(server.origin, ORIGIN);

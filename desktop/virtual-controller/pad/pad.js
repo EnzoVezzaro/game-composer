@@ -217,7 +217,26 @@
     pad.addEventListener(type, onPointer, { passive: false });
   });
   doc.addEventListener('contextmenu', function (e) { e.preventDefault(); });
-  doc.addEventListener('gesturestart', function (e) { e.preventDefault(); });
+
+  // WebKit can still zoom over the page background. Cancel the native gesture
+  // or the second nearby tap while leaving single taps (e.g. Reconnect) alone.
+  var lastTap = null;
+  doc.addEventListener('touchend', function (e) {
+    if (e.touches.length || e.changedTouches.length !== 1) { lastTap = null; return; }
+    var touch = e.changedTouches[0];
+    if (lastTap && e.timeStamp - lastTap.time < 400 &&
+        Math.hypot(touch.clientX - lastTap.x, touch.clientY - lastTap.y) < 36) e.preventDefault();
+    lastTap = { time: e.timeStamp, x: touch.clientX, y: touch.clientY };
+  }, { passive: false });
+  ['touchstart', 'touchmove'].forEach(function (type) {
+    doc.addEventListener(type, function (e) {
+      if (e.touches.length > 1) { lastTap = null; e.preventDefault(); }
+    }, { passive: false });
+  });
+  ['gesturestart', 'gesturechange'].forEach(function (type) {
+    doc.addEventListener(type, function (e) { e.preventDefault(); }, { passive: false });
+  });
+
   function letGo() { pointers.clear(); sync(); send({ t: 'release' }); }
   doc.addEventListener('visibilitychange', function () {
     if (doc.visibilityState === 'hidden') letGo();

@@ -1,7 +1,7 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no"><meta name="theme-color" content="#12151d"><title>Game Composer · Controller</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no"><meta name="theme-color" content="#12151d"><title>Game Composer · Controller</title>
 <meta http-equiv="Content-Security-Policy" content="__CSP__">
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%}body{background:#12151d;color:#f4f6fb;font:16px system-ui,-apple-system,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px env(safe-area-inset-bottom);touch-action:manipulation;overflow:hidden}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;touch-action:none}body{background:#12151d;color:#f4f6fb;font:16px system-ui,-apple-system,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px env(safe-area-inset-bottom);overflow:hidden}
 header{text-align:center}strong{font-size:1.1rem;letter-spacing:.08em;text-transform:uppercase}#status{display:block;margin-top:6px;color:#9aa6bf;font-size:.85rem}#status[data-state="ok"]{color:#6ee7a8}#status[data-state="error"]{color:#fca5a5}
 .pad{display:grid;grid-template-columns:repeat(3,72px);grid-template-rows:repeat(3,72px);gap:6px;justify-content:center}
 .pad button,.actions button{width:100%;height:100%;border:1px solid #33405e;border-radius:14px;background:#202a3f;color:#eaf0ff;font-size:1.25rem;font-weight:700;touch-action:none;user-select:none;transition:transform .06s,background .06s}
@@ -20,6 +20,7 @@ footer{color:#6b7690;font-size:.75rem;text-align:center;max-width:26rem}
   const status = document.querySelector('#status');
   const say = (text, state) => { status.textContent = text; status.dataset.state = state || 'idle'; };
   const token = location.hash.replace(/^#/, '').trim();
+  const sessionKey = 'kitty.pad.lan.session';
   const pressed = new Set();
   let socket = null;
 
@@ -47,11 +48,21 @@ footer{color:#6b7690;font-size:.75rem;text-align:center;max-width:26rem}
   }
 
   async function join() {
-    if (!token) { say('Open this page from the QR code on the player', 'error'); return; }
+    if (!token) {
+      let savedSession;
+      try { savedSession = sessionStorage.getItem(sessionKey); } catch (_) { /* storage unavailable */ }
+      if (savedSession) connect(savedSession);
+      else say('Open this page from the QR code on the player', 'error');
+      return;
+    }
     try {
       const response = await fetch('/join', { method: 'POST', headers: { Authorization: 'Bearer ' + token } });
       const body = await response.json();
       if (!response.ok || !body.session) { say(body.error || 'Invite rejected', 'error'); return; }
+      try {
+        sessionStorage.setItem(sessionKey, body.session);
+        history.replaceState(null, '', location.pathname + location.search);
+      } catch (_) { /* the current connection can still play */ }
       connect(body.session);
     } catch (error) { say('Join failed: ' + error.message, 'error'); }
   }
@@ -77,9 +88,15 @@ footer{color:#6b7690;font-size:.75rem;text-align:center;max-width:26rem}
       node.addEventListener('mouseup', up);
       node.addEventListener('touchstart', down, { passive: false });
       node.addEventListener('touchend', up, { passive: false });
+      node.addEventListener('touchcancel', up, { passive: false });
     }
   }
   for (const node of document.querySelectorAll('[data-button]')) bind(node);
+  // This page only handles touch presses through pointer or touch events.
+  // Consume native zoom over the background too, without gating button events.
+  for (const type of ['touchstart', 'touchmove', 'gesturestart', 'gesturechange']) {
+    document.addEventListener(type, event => event.preventDefault(), { passive: false });
+  }
   addEventListener('blur', releaseAll);
   addEventListener('pagehide', releaseAll);
   document.addEventListener('visibilitychange', () => { if (document.hidden) releaseAll(); });
