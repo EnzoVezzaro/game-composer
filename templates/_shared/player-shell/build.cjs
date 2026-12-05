@@ -207,11 +207,15 @@ function sha256(text) { return crypto.createHash('sha256').update(text).digest('
 
 function main() {
   for (const page of PAGES) {
-    const full = path.join(ROOT, page.path);
     const html = render(page);
-    fs.mkdirSync(path.dirname(full), { recursive: true });
-    fs.writeFileSync(full, html);
-    console.log(`${page.path} ${sha256(html).slice(0, 12)} ${Buffer.byteLength(html)} bytes`);
+    // Package copies use the same rendered bytes and config as their example.
+    const outputs = page.mirrorPath ? [page.path, page.mirrorPath] : [page.path];
+    for (const output of outputs) {
+      const full = path.join(ROOT, output);
+      fs.mkdirSync(path.dirname(full), { recursive: true });
+      fs.writeFileSync(full, html);
+      console.log(`${output} ${sha256(html).slice(0, 12)} ${Buffer.byteLength(html)} bytes`);
+    }
   }
   // --registry-dir <checkout> also regenerates the registry repo's console players
   // from the same shell; run that repo's tools/build_index.py afterwards to re-pin them.

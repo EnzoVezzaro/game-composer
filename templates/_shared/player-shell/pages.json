@@ -15,7 +15,7 @@
     { "path": "templates/10-console-duo/image-snes/player.html", "engine": "emulatorjs", "title": "Kit’s Rooftop Run · Kitty player", "game": "Kit’s Rooftop Run", "platform": "snes", "core": "snes9x" },
     { "path": "examples/nes/image/player.html", "engine": "jsnes", "title": "8-Bit Table Tennis · Kitty player", "game": "8-Bit Table Tennis", "platform": "nes" },
     { "path": "examples/snes/image/player.html", "engine": "emulatorjs", "title": "Kit’s Rooftop Run · Kitty player", "game": "Kit’s Rooftop Run", "platform": "snes", "core": "snes9x", "hook": "__GC_SNES_INPUT__" },
-    { "path": "examples/n64/image/player.html", "engine": "frame", "title": "Gopher64 · Kitty player", "game": "N64", "platform": "n64" },
+    { "path": "examples/n64/image/player.html", "mirrorPath": "gamecomposer/n64/image/player.html", "engine": "frame", "title": "Gopher64 · Kitty player", "game": "N64", "platform": "n64" },
     { "path": "tests/cli/image/player.html", "engine": "jsnes", "title": "8-Bit Table Tennis · Kitty player", "game": "8-Bit Table Tennis", "platform": "nes" }
   ],
   "registryPages": [
