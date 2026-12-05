@@ -208,9 +208,8 @@ function sha256(text) { return crypto.createHash('sha256').update(text).digest('
 function main() {
   for (const page of PAGES) {
     const html = render(page);
-    // Package copies use the same rendered bytes and config as their example.
-    const outputs = page.mirrorPath ? [page.path, page.mirrorPath] : [page.path];
-    for (const output of outputs) {
+    // Mirrors reuse the rendered bytes, including the canonical page's config.
+    for (const output of [page.path, ...(page.mirrors || [])]) {
       const full = path.join(ROOT, output);
       fs.mkdirSync(path.dirname(full), { recursive: true });
       fs.writeFileSync(full, html);

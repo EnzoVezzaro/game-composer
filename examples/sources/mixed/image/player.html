@@ -205,6 +205,7 @@ window.__GC_PLAYER_CONFIG__ = {
   var volume = el('volume');
   var adapter = null;
   var started = false;
+  var starting = false; // a start is in flight; Enter or a second Play must not start again
   var paused = false;
   var speed = 1;
   var muted = false;
@@ -375,6 +376,8 @@ window.__GC_PLAYER_CONFIG__ = {
     if (!adapter) { say('Player not ready'); return; }
     wake();
     if (!started) {
+      if (starting) return;
+      starting = true;
       try {
         if (buttons.start) buttons.start.disabled = true;
         say(t('connecting'));
@@ -390,6 +393,8 @@ window.__GC_PLAYER_CONFIG__ = {
         started = false;
         if (buttons.start) buttons.start.disabled = false;
         say(error?.message || String(error));
+      } finally {
+        starting = false;
       }
       return;
     }
@@ -557,7 +562,10 @@ window.__GC_PLAYER_CONFIG__ = {
             shellApi.say(msg.pausedReason ? 'Emulator paused: ' + msg.pausedReason : shellApi.t('ready'));
           } else if (msg.t === 'saved') shellApi.say('Saved · slot ' + (msg.slot || 1));
           else if (msg.t === 'loaded') shellApi.say('Restored · slot ' + (msg.slot || 1));
-          else if (msg.t === 'status') shellApi.say('Emulator paused: ' + (msg.pausedReason || 'by player'));
+          else if (msg.t === 'status') {
+            if (msg.pausedReason) shellApi.say('Emulator paused: ' + msg.pausedReason);
+            else shellApi.say(msg.paused ? 'Emulator paused: by player' : shellApi.t('ready'));
+          }
           else if (msg.t === 'reset') shellApi.say('Reset');
           else if (msg.t === 'speed') shellApi.say('Speed ' + msg.speed + '×');
           else if (msg.t === 'error') shellApi.say(msg.message);
@@ -575,7 +583,9 @@ window.__GC_PLAYER_CONFIG__ = {
           socket = new root.WebSocket('ws://' + root.location.host + '/stream', 'gamecomposer.v1');
           socket.binaryType = 'arraybuffer';
           socket.onmessage = function (event) { onMessage(event, shell); };
-          socket.onopen = function () { shell.say(shell.t('ready')); };
+          // The host keeps one pause flag for every window. Play means run: a
+          // pause left by a closed window must not leave this canvas black.
+          socket.onopen = function () { send({ t: 'resume' }); shell.say(shell.t('ready')); };
           socket.onerror = function () { shell.say('Emulator stream failed'); };
           socket.onclose = function () {
             socket = null;
@@ -653,22 +663,41 @@ window.__GC_PLAYER_CONFIG__ = {
     };
 
     // EmulatorJS pages (templates 06-09, 10-snes, examples/snes, registry staging).
+    var EJS_POLL_MS = 100;
+    var EJS_LOADER_WAIT_MS = 60000;
+    var EJS_GAME_WAIT_MS = 120000;
     shell.engines.emulatorjs = function (docRef) {
       function call(name) {
         var emu = root.EJS_emulator;
         return emu && typeof emu[name] === 'function' ? emu[name] : null;
       }
       return {
+        // Play can come before /emulator.js has loaded, and after EmulatorJS's
+        // start button it still downloads the core. Resolve only once it
+        // reports the game running, so the shell never says Playing over an
+        // empty area, and show EmulatorJS's own load error if it fails.
+        // EJS 4.2.3 must be started through its own start button: calling
+        // startGame() directly skips UI setup and throws on innerText.
         start: function () {
-          var emu = root.EJS_emulator;
-          if (!emu) return Promise.reject(new Error('EmulatorJS loader is not ready'));
-          // EJS 4.2.3 requires its own trusted-gesture start button: calling
-          // startGame() directly skips UI setup and throws on innerText.
-          var start = docRef.querySelector('.ejs_start_button, .ejs-start-button, [data-ejs-start]');
-          if (start) start.click();
-          else if (typeof emu.startGame === 'function') emu.startGame();
-          else if (typeof emu.start === 'function') emu.start();
-          return Promise.resolve(emu);
+          var waited = 0;
+          var clickedAt = -1;
+          return new Promise(function (resolve, reject) {
+            function poll() {
+              var emu = root.EJS_emulator;
+              if (emu && emu.started) { resolve(emu); return; }
+              if (emu && emu.failedToStart) { reject(new Error(emu.textElem?.innerText || 'EmulatorJS could not start the game')); return; }
+              if (emu && clickedAt < 0) {
+                var button = docRef.querySelector('.ejs_start_button, .ejs-start-button, [data-ejs-start]');
+                if (button) { clickedAt = waited; button.click(); }
+                else if (emu.textElem) clickedAt = waited; // already loading from an earlier start
+              }
+              if (clickedAt < 0 && waited >= EJS_LOADER_WAIT_MS) { reject(new Error('EmulatorJS loader is not ready')); return; }
+              if (clickedAt >= 0 && waited - clickedAt >= EJS_GAME_WAIT_MS) { reject(new Error('EmulatorJS is still loading the game; press Play to keep waiting')); return; }
+              waited += EJS_POLL_MS;
+              root.setTimeout(poll, EJS_POLL_MS);
+            }
+            poll();
+          });
         },
         press: function (name, down) {
           var code = EJS_CODES[name];
