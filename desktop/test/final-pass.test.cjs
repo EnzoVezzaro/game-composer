@@ -57,7 +57,7 @@ test('Select shows a picked template through the read-only registry.preview only
 
 test('the owner logo stays the rail mark with no dark plate or crop', () => {
   const html = read('index.html');
-  assert.ok(html.includes('class="rail-mark"') && html.includes('kitty-logo-transparent.png'), 'transparent Kitty logo is the rail mark');
+  assert.ok(html.includes('class="rail-mark"') && html.includes('logo/kitty-cat.png'), 'transparent Kitty logo is the rail mark');
   const tokens = read('styles/tokens.css');
   assert.ok(!tokens.includes('--logo-plate'), 'no background plate token');
   const css = read('styles.css');
@@ -65,7 +65,7 @@ test('the owner logo stays the rail mark with no dark plate or crop', () => {
   assert.ok(rule, 'rail mark rule exists');
   assert.ok(!rule[0].includes('background:'), 'no dark background behind the logo');
   assert.ok(!rule[0].includes('object-view-box'), 'logo is shown whole, not cropped');
-  assert.match(rule[0], /width: 184px/);
+  assert.match(rule[0], /width: 132px/);
 });
 
 test('Discover filtered-empty block spans the whole grid', () => {

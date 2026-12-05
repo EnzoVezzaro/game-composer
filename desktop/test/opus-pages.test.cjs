@@ -47,9 +47,9 @@ test('voxel stage lift applies in light only; dark keeps the original grade', ()
   assert.match(css, /:root\[data-theme='system'\] \{ --stage-lift: 1; \}/);
 });
 
-test('rail keeps the transparent full-Kitty logo at its declared size', () => {
-  assert.match(html, /class="rail-mark" src="\.\.\/assets\/brand\/kitty-logo-transparent\.png" alt="Kitty" width="184" height="184"/);
-  assert.match(css, /\.rail-mark \{ margin: -26px auto -34px; \}/);
+test('rail uses the owner cat mark without negative margins', () => {
+  assert.match(html, /class="rail-mark" src="\.\.\/assets\/brand\/logo\/kitty-cat\.png" alt="Kitty" width="480" height="283"/);
+  assert.doesNotMatch(css, /\.rail-(?:brand|mark)\b/);
 });
 
 test('every asset referenced by opus-pages.css exists', () => {
@@ -65,9 +65,8 @@ test('settings decoration is removed (owner feedback)', () => {
   assert.doesNotMatch(read(SRC, 'styles', 'views.css'), /settings-art/);
 });
 
-test('light themes use a logo variant with a readable tagline; dark keeps the original', () => {
-  assert.match(html, /<img class="rail-mark" src="\.\.\/assets\/brand\/kitty-logo-transparent\.png" alt="Kitty" width="184" height="184" \/>\n\s*<img class="rail-mark rail-mark-light" src="\.\.\/assets\/brand\/kitty-logo-light\.png" alt="Kitty" width="184" height="184" \/>/);
-  assert.ok(fs.existsSync(path.join(SRC, '..', 'assets', 'brand', 'kitty-logo-light.png')));
-  assert.match(css, /:root:not\(\[data-theme='dark'\]\) \.rail-mark-light \{ display: block; \}/);
-  assert.match(css, /:root\[data-theme='system'\] \.rail-mark-light \{ display: none; \}/);
+test('light and dark themes share a single transparent rail mark', () => {
+  assert.equal((html.match(/<img class="rail-mark" /g) || []).length, 1);
+  assert.doesNotMatch(html, /rail-mark-light/);
+  assert.ok(fs.existsSync(path.join(SRC, '..', 'assets', 'brand', 'logo', 'kitty-cat.png')));
 });

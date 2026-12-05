@@ -44,7 +44,7 @@ test('the rail keeps every destination and adds the owner SETTINGS group label',
   for (const id of ['nav-project', 'nav-sandboxes']) assert.match(html, new RegExp(`id="${id}"`));
   for (const route of ['registry', 'consoles', 'settings']) assert.match(html, new RegExp(`data-route="${route}"`));
   assert.match(html, /id="rail-settings-label" data-i18n="rail.settings"/);
-  assert.match(html, /class="rail-mark" src="\.\.\/assets\/brand\/kitty-logo-transparent\.png" alt="Kitty" width="184" height="184"/);
+  assert.match(html, /class="rail-mark" src="\.\.\/assets\/brand\/logo\/kitty-cat\.png" alt="Kitty" width="480" height="283"/);
   const en = read(SRC, 'i18n', 'en.js');
   const es = read(SRC, 'i18n', 'es.js');
   assert.match(en, /'rail.settings':"Settings"/);

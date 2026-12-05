@@ -2,23 +2,6 @@
    Layout and feel only: every control, route and state stays as it was.
    Loaded last so each rule reads as a deliberate override of the base sheets. */
 
-/* ---------- Rail ----------
-   The transparent logo file carries ~21% empty canvas above and ~25% below
-   the artwork. Pull the group labels up under the mark, as in the references,
-   without resizing or recropping the logo asset itself. */
-.rail-brand { padding: 0; }
-.rail-mark { margin: -26px auto -34px; }
-/* The tagline ("THE GAME COMPOSER") is drawn near-white in the transparent
-   logo and vanishes on the cream rail. Light themes swap in a variant whose
-   tagline is navy with a deeper green; dark keeps the original file. */
-.rail-mark-light { display: none; }
-:root:not([data-theme='dark']) .rail-mark-light { display: block; }
-:root:not([data-theme='dark']) .rail-mark:not(.rail-mark-light) { display: none; }
-@media (prefers-color-scheme: dark) {
-  :root[data-theme='system'] .rail-mark-light { display: none; }
-  :root[data-theme='system'] .rail-mark:not(.rail-mark-light) { display: block; }
-}
-
 /* ---------- Library cards ----------
    The global `.card-actions` (Worlds card head) set grid-column: 2 and leaked
    into Library cards, splitting each into a thumb column and a button column.
