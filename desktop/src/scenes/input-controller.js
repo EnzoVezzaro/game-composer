@@ -17,8 +17,8 @@
   const CAPS = [
     ['up', -2.35, -0.53], ['down', -2.35, 0.69],
     ['left', -2.96, 0.08], ['right', -1.74, 0.08],
-    ['north', 2.31, -0.63], ['south', 2.31, 0.78],
-    ['west', 1.58, 0.07], ['east', 3.04, 0.07],
+    ['north', 2.31, -0.63, 0.43, 0.43, '#a9abcb'], ['south', 2.31, 0.78, 0.43, 0.43, '#a2bed3'],
+    ['west', 1.58, 0.07, 0.43, 0.43, '#b8adc9'], ['east', 3.04, 0.07, 0.43, 0.43, '#c7afba'],
     ['back', -0.53, 0.16, 0.65, 0.28], ['start', 0.53, 0.16, 0.65, 0.28],
     ['lb', -2.64, -1.79, 1.44, 0.38], ['rb', 2.64, -1.79, 1.44, 0.38],
     ['lt', -2.64, -2.18, 1.15, 0.32], ['rt', 2.64, -2.18, 1.15, 0.32],
@@ -36,7 +36,7 @@
     renderer.setPixelRatio(Math.min(2, ratio));
     renderer.setSize(canvas.width, canvas.height, false);
     const scene = new THREE.Scene();
-    const camera = new THREE.OrthographicCamera(-5.1, 5.1, 2.55, -2.55, 0.1, 50);
+    const camera = new THREE.OrthographicCamera(-6.8, 6.8, 3.4, -3.4, 0.1, 50);
     camera.position.set(2, 10, 7);
     camera.lookAt(0, 0.18, 0.1);
     scene.add(new THREE.HemisphereLight(0xf2f6ff, 0xb0b3c2, 2));
@@ -66,9 +66,9 @@
         const supported = CAPS.reduce((mask, [name], i) => mask | (targets.has(name) ? (1 << i) : 0), 0);
         if (previous === supported) return;
         previous = supported;
-        CAPS.forEach(([name, x, z, width = 0.43, depth = 0.43], index) => {
+        CAPS.forEach(([name, x, z, width = 0.43, depth = 0.43, idle = '#c6ceda'], index) => {
           const pressed = targets.has(name);
-          put(BODY.length + index, [x, pressed ? 0.55 : 0.64, z, width, 0.23, depth, pressed ? '#cefb55' : '#c6ceda']);
+          put(BODY.length + index, [x, pressed ? 0.55 : 0.64, z, width, 0.23, depth, pressed ? '#cefb55' : idle]);
         });
         mesh.instanceMatrix.needsUpdate = true;
         mesh.instanceColor.needsUpdate = true;

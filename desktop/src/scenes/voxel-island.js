@@ -33,8 +33,8 @@
     wood: '#c48a4b',
     woodDark: '#8f5a2c',
     ladder: '#e0a341',
-    cloud: '#ffffff',
-    cloudShade: '#e6eef2',
+    cloud: '#f5faff',
+    cloudShade: '#bbd1e4',
     mineral: '#71b6ae',
   });
 
@@ -81,7 +81,7 @@
         const trail = x >= -1 && x <= 1 && z >= -2 && z <= 5;
         const underCanopy = (x < -4 && z >= 2) || (x > 5 && z < -3);
         const contact = (x >= -3 && x <= 2 && z >= -5 && z <= -3)
-          || (x >= 3 && x <= 4 && z >= 1 && z <= 2);
+          || (x >= 0 && x <= 2 && z >= 2 && z <= 3);
         const ground = trail ? pick(COLORS.path) : underCanopy ? COLORS.moss : pick(COLORS.grass);
         put(x, 0, z, contact ? (trail ? COLORS.pathShade : COLORS.contact) : ground);
         surface.set(`${x},${z}`, true);
@@ -126,27 +126,32 @@
 
     // The tuxedo cat sits in the foreground. Ears, paws, tail and headphones
     // break its outline; eye and muzzle pixels sit on the +z face.
-    fineAt(3.6, 1.23, 2.1, COLORS.catFur, 1.48, 1.44, 1.34);
-    fineAt(3.6, 1.34, 2.78, COLORS.catWhite, 0.74, 0.86, 0.12);
-    fineAt(3.56, 2.42, 2.35, COLORS.catFur, 1.86, 1.34, 1.48);
-    for (const x of [2.98, 4.14]) {
-      fineAt(x, 3.24, 2.48, COLORS.catFur, 0.52, 0.6, 0.56);
-      fineAt(x, 3.25, 2.78, COLORS.catPink, 0.24, 0.33, 0.08);
-      fineAt(x, 2.5, 3.11, COLORS.lime, 0.31, 0.38, 0.08);
-      fineAt(x, 0.71, 2.82, COLORS.catWhite, 0.47, 0.42, 0.64);
+    const catScale = 1.38;
+    function catBlock(x, y, z, color, w, h, d) {
+      fineAt(1.45 + (x - 3.56) * catScale, 0.5 + (y - 0.5) * catScale,
+        2.7 + (z - 2.35) * catScale, color, w * catScale, h * catScale, d * catScale);
     }
-    fineAt(3.56, 2.14, 3.1, COLORS.catWhite, 1.31, 0.37, 0.2);
-    fineAt(3.56, 2.31, 3.22, COLORS.catPink, 0.26, 0.14, 0.08);
-    fineAt(3.56, 3.08, 2.1, COLORS.headband, 1.94, 0.18, 0.45);
-    for (const x of [2.52, 4.59]) fineAt(x, 2.62, 2.26, COLORS.headband, 0.32, 0.65, 0.8);
-    fineAt(4.77, 0.85, 1.58, COLORS.catFur, 1.02, 0.39, 0.43);
-    fineAt(5.16, 1.2, 1.58, COLORS.catFur, 0.36, 0.64, 0.43);
+    catBlock(3.6, 1.23, 2.1, COLORS.catFur, 1.48, 1.44, 1.34);
+    catBlock(3.6, 1.34, 2.78, COLORS.catWhite, 0.74, 0.86, 0.12);
+    catBlock(3.56, 2.42, 2.35, COLORS.catFur, 1.86, 1.34, 1.48);
+    for (const x of [2.98, 4.14]) {
+      catBlock(x, 3.24, 2.48, COLORS.catFur, 0.52, 0.6, 0.56);
+      catBlock(x, 3.25, 2.78, COLORS.catPink, 0.24, 0.33, 0.08);
+      catBlock(x, 2.5, 3.11, COLORS.lime, 0.31, 0.38, 0.08);
+      catBlock(x, 0.71, 2.82, COLORS.catWhite, 0.47, 0.42, 0.64);
+    }
+    catBlock(3.56, 2.14, 3.1, COLORS.catWhite, 1.31, 0.37, 0.2);
+    catBlock(3.56, 2.31, 3.22, COLORS.catPink, 0.26, 0.14, 0.08);
+    catBlock(3.56, 3.08, 2.1, COLORS.headband, 1.94, 0.18, 0.45);
+    for (const x of [2.52, 4.59]) catBlock(x, 2.62, 2.26, COLORS.headband, 0.32, 0.65, 0.8);
+    catBlock(4.77, 0.85, 1.58, COLORS.catFur, 1.02, 0.39, 0.43);
+    catBlock(5.16, 1.2, 1.58, COLORS.catFur, 0.36, 0.64, 0.43);
 
     // Trees around the rim.
     const trees = [[-7, 4], [-5, 5], [7, -5], [7, -8]];
     for (const [tx, tz] of trees) {
       if (!onIsland(tx, tz)) continue;
-      const height = 2 + Math.floor(r() * 2);
+      const height = 2 + Math.floor(r() * 2) - (tx > 0 ? 1 : 0);
       for (let y = 1; y <= height; y += 1) put(tx, y, tz, COLORS.trunk);
       for (let dx = -1; dx <= 1; dx += 1) {
         for (let dz = -1; dz <= 1; dz += 1) {
@@ -156,6 +161,10 @@
             put(tx + dx, height + 1 + dy, tz + dz, pick(COLORS.leaf));
           }
         }
+      }
+      if (tx > 0) {
+        put(tx + 2, height + 1, tz, COLORS.leaf[0]);
+        put(tx + 2, height + 2, tz, COLORS.leaf[1]);
       }
     }
 
@@ -190,7 +199,6 @@
     };
     cloud(-10, 5, -3, 4);
     cloud(6, 7, -10, 4);
-    cloud(8, -4, 5, 3);
     for (const [x, y, z] of [[0, -3, 5], [1, -3.5, 4.8], [5, -3, 0.8], [6, -2.5, -1]]) {
       fineAt(x, y, z, COLORS.mineral, 0.38, 0.34, 0.4);
     }
@@ -257,10 +265,23 @@
     scene.add(island);
     scene.add(cloudGroup);
     const disposables = [];
-    function instanced(list, size, parent) {
+    function instanced(list, size, parent, clouds = false) {
       if (!list.length) return null;
       const geometry = new THREE.BoxGeometry(1, 1, 1);
-      const material = new THREE.MeshLambertMaterial({ color: 0xffffff });
+      const material = clouds
+        ? new THREE.MeshBasicMaterial({ vertexColors: true })
+        : new THREE.MeshLambertMaterial({ color: 0xffffff });
+      if (clouds) {
+        // Keep the sky props cool under the warm key light without flattening the faces.
+        const normals = geometry.getAttribute('normal');
+        const faceColor = new THREE.Color();
+        const colors = [];
+        for (let i = 0; i < normals.count; i += 1) {
+          faceColor.set(normals.getY(i) > 0 ? '#ffffff' : normals.getX(i) !== 0 ? '#c2d0df' : '#d9e2ed');
+          colors.push(faceColor.r, faceColor.g, faceColor.b);
+        }
+        geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+      }
       const mesh = new THREE.InstancedMesh(geometry, material, list.length);
       const matrix = new THREE.Matrix4();
       const color = new THREE.Color();
@@ -278,7 +299,7 @@
     }
     instanced(data.solid, 1, island);
     instanced(data.fine, 0.5, island);
-    instanced(data.clouds, 1, cloudGroup);
+    instanced(data.clouds, 1, cloudGroup, true);
     island.position.y = -0.5;
 
     function render() {

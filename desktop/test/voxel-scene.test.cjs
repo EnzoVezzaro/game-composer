@@ -119,13 +119,14 @@ test('voxelLayout is deterministic and centres any count', () => {
 
 test('voxelShape and stateVisual never encode metrics', () => {
   const shape = voxel.voxelShape();
-  assert.equal(shape.filter((cube) => cube.part === 'signal').length, 1);
+  assert.equal(shape.filter((cube) => cube.part === 'signal').length, 2);
   assert.equal(shape.filter((cube) => cube.part === 'rim').length, 1);
   assert.ok(shape.every(({ w, h, d }) => w > 0 && h > 0 && d > 0));
-  assert.deepEqual(voxel.stateVisual('running'), { color: '#C2F04A', animate: true, label: 'running' });
-  assert.deepEqual(voxel.stateVisual('starting', true), { color: '#B6F0FF', animate: true, label: 'starting' });
+  assert.deepEqual(voxel.stateVisual('running'), { color: '#C2F04A', label: 'running' });
+  assert.deepEqual(voxel.stateVisual('starting', true), { color: '#B6F0FF', label: 'starting' });
   assert.equal(voxel.stateVisual('failed').color, '#FF6B62');
-  assert.equal(voxel.stateVisual('failed').animate, false);
+  assert.equal(voxel.stateVisual('stopped').color, '#536478');
+  assert.equal(voxel.stateVisual('unknown').color, '#B2BDCD');
   assert.equal(voxel.stateVisual('nonsense').label, 'unknown');
 });
 
@@ -170,70 +171,56 @@ test('the camera pulls back for added rows and a narrow viewport', () => {
   handle.dispose();
 });
 
-test('real handle renders only when visible, stops on reduced motion, and disposes', () => {
-  const fake = fakeThree();
-  const { THREE, disposed } = fake;
-  const events = new Map();
-  const documentStub = {
-    hidden: false,
-    addEventListener: (type, fn) => events.set(type, fn),
-    removeEventListener: (type, fn) => { if (events.get(type) === fn) events.delete(type); },
+test('live state renders on demand without an idle loop, and disposes', () => {
+  const { THREE, disposed } = fakeThree();
+  let renderer;
+  THREE.WebGLRenderer.prototype.render = function () {
+    this.renders++;
+    renderer = this;
   };
-  const frames = [];
-  const cancelled = [];
   const handle = voxel.createVoxelScene({
     THREE,
     canvas: {},
-    document: documentStub,
-    requestFrame: (fn) => { frames.push(fn); return frames.length; },
-    cancelFrame: (id) => cancelled.push(id),
+    requestFrame() { assert.fail('Worlds must not schedule an idle frame'); },
     width: 640,
     height: 400,
     state: [{ key: 'a', status: 'running' }, { key: 'b', status: 'stopped' }],
   });
 
   assert.equal(handle.available, true);
-  assert.equal(handle.getState().animating, true);
-  assert.equal(frames.length, 1);
-  assert.equal(cancelled.length, 0);
-  assert.equal(fake.renderer.renders >= 1, true);
-  assert.equal(fake.renderer.shadowMap.enabled, true);
-  assert.deepEqual(fake.renderer.size, [640, 400]);
+  assert.equal(handle.getState().animating, false);
+  assert.equal(renderer.shadowMap.enabled, true);
+  assert.deepEqual(renderer.size, [640, 400]);
 
   handle.setSelection('a');
   handle.setHovered('b');
   assert.equal(handle.getState().selected, 'a');
   assert.equal(handle.getState().hovered, 'b');
-  const afterHover = fake.renderer.renders;
+  const afterHover = renderer.renders;
   handle.setHovered('b');
-  assert.equal(fake.renderer.renders, afterHover, 'no redundant render for an unchanged hover');
+  assert.equal(renderer.renders, afterHover, 'unchanged hover does not redraw');
 
   handle.setVisible(false);
-  assert.equal(handle.getState().animating, false);
-  assert.equal(cancelled.length, 1);
+  handle.setState([{ key: 'a', status: 'starting' }]);
+  assert.equal(renderer.renders, afterHover, 'hidden stage does not redraw');
   handle.setVisible(true);
-  assert.equal(handle.getState().animating, true);
+  assert.equal(renderer.renders, afterHover + 1, 'opening the stage draws current state');
   handle.setReducedMotion(true);
-  assert.equal(handle.getState().animating, false);
   assert.equal(handle.getState().reducedMotion, true);
-  assert.equal(handle.getState().instances.length, 2);
-
-  handle.setState([{ key: 'a', status: 'stopped' }]);
-  assert.equal(handle.getState().animating, false, 'stopped state has no idle loop');
+  assert.equal(renderer.renders, afterHover + 1, 'motion preference needs no redraw');
 
   handle.resize(320, 240);
-  assert.deepEqual(fake.renderer.size, [320, 240]);
+  assert.deepEqual(renderer.size, [320, 240]);
   handle.dispose();
   handle.dispose();
   assert.equal(handle.getState().disposed, true);
-  assert.equal(fake.renderer.disposed, true);
-  assert.equal(fake.renderer.contextLost, true);
-  assert.equal(events.has('visibilitychange'), false);
+  assert.equal(renderer.disposed, true);
+  assert.equal(renderer.contextLost, true);
   assert.ok(disposed.includes('box'));
   assert.ok(disposed.includes('plane'));
 });
 
-test('status color is confined to the inset display and rim', () => {
+test('the inset display and top label share the state color', () => {
   assert.equal(voxel.padColor('#C2F04A'), '#78952E');
   assert.equal(voxel.padColor('#FFFFFF', 0.5), '#808080');
   assert.equal(voxel.padColor('not-a-colour'), '#7E8A8F');

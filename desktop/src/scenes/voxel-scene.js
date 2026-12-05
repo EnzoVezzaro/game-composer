@@ -9,14 +9,13 @@
   'use strict';
 
   const STATES = Object.freeze(['starting', 'running', 'stopped', 'unknown', 'failed']);
-  const ACTIVE_STATES = Object.freeze(['starting', 'running']);
 
   // Four status colours from DESIGN.md. Neutral greys are not status claims.
   const STATE_COLOR = Object.freeze({
     starting: Object.freeze({ base: '#6FD8EF', emphasis: '#B6F0FF' }),
     running: Object.freeze({ base: '#C2F04A', emphasis: '#E4FF9B' }),
-    stopped: Object.freeze({ base: '#5C6B72', emphasis: '#9BA8B2' }),
-    unknown: Object.freeze({ base: '#7E8A8F', emphasis: '#C2CCCE' }),
+    stopped: Object.freeze({ base: '#536478', emphasis: '#72869C' }),
+    unknown: Object.freeze({ base: '#B2BDCD', emphasis: '#DAE1E9' }),
     failed: Object.freeze({ base: '#FF6B62', emphasis: '#FFB3AD' }),
   });
 
@@ -78,14 +77,14 @@
   }
 
   // A stepped plinth and cartridge housing. Every state uses the same
-  // geometry; the inset display and rim are the only status colors.
+  // geometry, including a state-colored top label and inset display.
   const SHAPE = Object.freeze([
-    { x: 0, y: -0.31, z: 0, w: 3.15, h: 0.38, d: 3.15, part: 'base' },
-    { x: 0, y: -0.03, z: 0, w: 2.84, h: 0.18, d: 2.84, part: 'rim' },
+    { x: 0, y: -0.35, z: 0, w: 3.15, h: 0.30, d: 3.15, part: 'base' },
+    { x: 0, y: -0.10, z: 0, w: 2.98, h: 0.31, d: 2.98, part: 'rim' },
     { x: 0, y: 0.12, z: 0, w: 2.62, h: 0.22, d: 2.62, part: 'deck' },
     { x: 0, y: 0.35, z: 0.03, w: 2.02, h: 0.28, d: 1.76, part: 'base' },
     { x: 0, y: 0.82, z: -0.12, w: 1.84, h: 0.72, d: 1.58, part: 'shell' },
-    { x: 0, y: 1.26, z: -0.22, w: 1.6, h: 0.18, d: 1.3, part: 'deck' },
+    { x: 0, y: 1.26, z: -0.22, w: 1.72, h: 0.18, d: 1.42, part: 'signal' },
     { x: 0, y: 0.85, z: 0.7, w: 1.44, h: 0.5, d: 0.12, part: 'base' },
     { x: 0, y: 0.85, z: 0.78, w: 1.08, h: 0.25, d: 0.1, part: 'signal' },
     { x: -0.37, y: 1.36, z: -0.3, w: 0.18, h: 0.04, d: 0.74, part: 'base' },
@@ -102,7 +101,6 @@
     const pair = STATE_COLOR[key];
     return Object.freeze({
       color: emphasized ? pair.emphasis : pair.base,
-      animate: ACTIVE_STATES.includes(key),
       label: key,
     });
   }
@@ -158,24 +156,12 @@
       return staticHandle(THREE ? 'CANVAS_UNAVAILABLE' : 'THREE_UNAVAILABLE', options);
     }
 
-    const doc = options.document || (root && root.document) || null;
-    const IntersectionObserverImpl = options.IntersectionObserver
-      || (root && root.IntersectionObserver) || null;
-    const requestFrame = options.requestFrame || (root && root.requestAnimationFrame) || null;
-    const cancelFrame = options.cancelFrame || (root && root.cancelAnimationFrame) || null;
-    const now = options.now || (() => (typeof performance !== 'undefined' && performance.now
-      ? performance.now() : Date.now()));
-
     let normalized = normalizeSandboxState(options.state);
     let hovered = null;
     let selected = null;
     let visible = options.visible !== false;
     let reducedMotion = Boolean(options.reducedMotion);
-    let inView = true;
     let disposed = false;
-    let animating = false;
-    let frameId = null;
-    let lastRender = -Infinity;
     let layout = [];
     let capacity = 0;
     let width = Math.max(1, Math.floor(Number(options.width) || 640));
@@ -185,7 +171,6 @@
     const SELECT_Y = -0.47;
     let planeGeometry = null;
     let planeMaterial = null;
-    let observer = null;
 
     let renderer;
     try {
@@ -203,12 +188,38 @@
     renderer.setPixelRatio(Math.min((root && root.devicePixelRatio) || 1, 2));
     renderer.setSize(width, height, false);
 
-    const extent = Number(options.extent) > 0 ? Number(options.extent) : 11;
-    const aspect = width / height;
-    const camera = new THREE.OrthographicCamera(-extent * aspect, extent * aspect, extent, -extent, 0.1, 120);
-    camera.position.set(14, 16, 20);
-    camera.lookAt(0, 0, 0);
-    camera.updateProjectionMatrix?.();
+    const extent = Number(options.extent) > 0 ? Number(options.extent) : 2.55;
+    const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 120);
+    const eyeX = 10;
+    const eyeY = 16;
+    const eyeZ = 22;
+    const aimY = 0.38;
+    camera.position.set(eyeX, eyeY + aimY, eyeZ);
+    camera.lookAt(0, aimY, 0);
+    const groundLength = Math.hypot(eyeX, eyeZ);
+    const eyeLength = Math.hypot(groundLength, eyeY);
+    const acrossX = eyeZ / groundLength;
+    const acrossZ = -eyeX / groundLength;
+    const upX = -eyeX * eyeY / (groundLength * eyeLength);
+    const upY = groundLength / eyeLength;
+    const upZ = -eyeZ * eyeY / (groundLength * eyeLength);
+    const plateSize = 3.8;
+    const plateHeight = 0.3;
+    const silhouette = [...voxelShape(), { x: 0, y: SELECT_Y, z: 0, w: plateSize, h: plateHeight, d: plateSize }];
+    let left = Infinity;
+    let right = -Infinity;
+    let bottom = Infinity;
+    let top = -Infinity;
+    for (const block of silhouette) {
+      const x = acrossX * block.x + acrossZ * block.z;
+      const y = upX * block.x + upY * (block.y - aimY) + upZ * block.z;
+      const rx = (acrossX * block.w - acrossZ * block.d) / 2;
+      const ry = (-upX * block.w + upY * block.h - upZ * block.d) / 2;
+      left = Math.min(left, x - rx);
+      right = Math.max(right, x + rx);
+      bottom = Math.min(bottom, y - ry);
+      top = Math.max(top, y + ry);
+    }
 
     const scene = new THREE.Scene();
     // Physically based light units (three r155+): ambient + sun sum to ~PI so
@@ -256,14 +267,27 @@
 
     function frameLayout() {
       const aspect = width / height;
-      const maxX = Math.max(0, ...layout.map(place => Math.abs(place.x)));
-      const maxZ = Math.max(0, ...layout.map(place => Math.abs(place.z)));
-      const halfHeight = Math.max(extent, 2.5 + 0.35 * maxX + 0.5 * maxZ,
-        (3 + 0.82 * maxX + 0.58 * maxZ) / aspect);
-      camera.left = -halfHeight * aspect;
-      camera.right = halfHeight * aspect;
-      camera.top = halfHeight;
-      camera.bottom = -halfHeight;
+      // Fit the projected envelope of all cartridges, including the selection
+      // plate, so selecting a project does not move the camera.
+      let minX = Infinity;
+      let maxX = -Infinity;
+      let minY = Infinity;
+      let maxY = -Infinity;
+      for (const { x, z } of layout) {
+        const across = acrossX * x + acrossZ * z;
+        const up = upX * x + upZ * z;
+        minX = Math.min(minX, across + left);
+        maxX = Math.max(maxX, across + right);
+        minY = Math.min(minY, up + bottom);
+        maxY = Math.max(maxY, up + top);
+      }
+      const centerX = layout.length ? (maxX + minX) / 2 : 0;
+      const centerY = layout.length ? (maxY + minY) / 2 : 0;
+      const framedHeight = Math.max(extent, (maxY - minY) * 0.57, (maxX - minX) * 0.6 / aspect);
+      camera.left = centerX - framedHeight * aspect;
+      camera.right = centerX + framedHeight * aspect;
+      camera.top = centerY + framedHeight;
+      camera.bottom = centerY - framedHeight;
       camera.updateProjectionMatrix?.();
     }
 
@@ -307,7 +331,7 @@
         // solid-voxel language as the Studio island), not a wireframe. It uses
         // the theme ink, not lime, so it never merges with a running pad.
         selectionBox = new THREE.Mesh(
-          new THREE.BoxGeometry(3.8, 0.3, 3.8),
+          new THREE.BoxGeometry(plateSize, plateHeight, plateSize),
           new THREE.MeshLambertMaterial({ color: options.selectionColor || '#1F2430' }),
         );
         scene.add(selectionBox);
@@ -317,67 +341,17 @@
     }
 
     function render() {
-      if (disposed || !renderer) return;
-      renderer.render(scene, camera);
+      if (!disposed && visible) renderer.render(scene, camera);
     }
-
-    const docHidden = () => Boolean(doc && doc.hidden);
-    const shouldLoop = () => visible && inView && !reducedMotion && !docHidden()
-      && normalized.instances.some((item) => ACTIVE_STATES.includes(item.status));
-
-    function frame(timestamp) {
-      if (disposed || !animating) return;
-      if (!shouldLoop()) {
-        animating = false;
-        frameId = null;
-        sun.intensity = 2.15;
-        render();
-        return;
-      }
-      const t = Number.isFinite(timestamp) ? timestamp : now();
-      if (t - lastRender >= 32) {
-        lastRender = t;
-        sun.intensity = 2.15 + Math.sin(t / 1500) * 0.1;
-        render();
-      }
-      frameId = requestFrame ? requestFrame(frame) : null;
-    }
-
-    function syncLoop() {
-      if (disposed) return;
-      if (shouldLoop() && !animating && requestFrame) {
-        animating = true;
-        frameId = requestFrame(frame);
-      } else if (!shouldLoop() && animating) {
-        animating = false;
-        if (frameId !== null && cancelFrame) cancelFrame(frameId);
-        frameId = null;
-        sun.intensity = 2.15;
-        render();
-      }
-    }
-
-    function onVisibility() { syncLoop(); }
 
     rebuild();
-    syncLoop();
     render();
-
-    if (doc && typeof doc.addEventListener === 'function') doc.addEventListener('visibilitychange', onVisibility);
-    if (IntersectionObserverImpl && canvas && typeof canvas.getBoundingClientRect === 'function') {
-      observer = new IntersectionObserverImpl((entries) => {
-        inView = entries.length ? Boolean(entries[0].isIntersecting) : true;
-        syncLoop();
-      });
-      observer.observe(canvas);
-    }
 
     return Object.freeze({
       available: true,
       setState(next) {
         normalized = normalizeSandboxState(next);
         rebuild();
-        syncLoop();
         render();
       },
       setHovered(key) {
@@ -395,8 +369,9 @@
         render();
       },
       setVisible(value) {
+        if (visible === Boolean(value)) return;
         visible = Boolean(value);
-        syncLoop();
+        render();
       },
       // The ground follows the app theme (light grade by default).
       setGround(color) {
@@ -411,7 +386,6 @@
       },
       setReducedMotion(value) {
         reducedMotion = Boolean(value);
-        syncLoop();
       },
       resize(newWidth, newHeight) {
         width = Math.max(1, Math.floor(Number(newWidth) || width));
@@ -424,11 +398,6 @@
       dispose() {
         if (disposed) return;
         disposed = true;
-        animating = false;
-        if (frameId !== null && cancelFrame) cancelFrame(frameId);
-        frameId = null;
-        if (doc && typeof doc.removeEventListener === 'function') doc.removeEventListener('visibilitychange', onVisibility);
-        observer?.disconnect?.();
         if (mesh) scene.remove(mesh);
         if (selectionBox) scene.remove(selectionBox);
         mesh?.dispose?.();
@@ -450,8 +419,7 @@
           selected,
           visible,
           reducedMotion,
-          animating,
-          inView,
+          animating: false,
           disposed,
           capacity,
         });
@@ -460,7 +428,7 @@
   }
 
   return Object.freeze({
-    STATES, ACTIVE_STATES, STATE_COLOR, emptyCounts, normalizeSandboxState,
+    STATES, STATE_COLOR, emptyCounts, normalizeSandboxState,
     voxelLayout, voxelShape, stateVisual, padColor, createVoxelScene,
   });
 });

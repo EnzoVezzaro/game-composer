@@ -1268,13 +1268,11 @@
       voxel = voxelModule.createVoxelScene({
         THREE: root.THREE || null,
         canvas,
-        document: doc,
         state: voxelState(snapshot),
         visible: false,
         reducedMotion: state.prefs.reducedMotion || prefersReducedMotion(),
         groundColor: themeGround() || '#edf8cc',
         selectionColor: themeToken('--ink') || '#1F2430',
-        extent: 4.5, // one instance fills the stage; the camera never implies scale as data
         spacing: 4.2, // 3-wide pads + a visible gap: each instance stays its own island
         width: 640, height: 240,
       });
