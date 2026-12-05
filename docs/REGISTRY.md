@@ -10,8 +10,8 @@ change.
 
 The app reads the index from a pinned commit:
 
-- commit `12df9d4f888a24ed72b9be245baa1535f74d8f9a` (tag `2026.11.29.1`)
-- index SHA-256 `5cff9d0bde961207dff53133eb3f8290e86eafd2fdd41ebd7c21aebe5e83b685`
+- commit `a5009d4db71614ae0480a2811696fd8fcfc3dce2` (tag `2026.12.05`)
+- index SHA-256 `75b96c19290a248a5a3ddd37e39af83966e867cc6a78424fb1ccd24f8e52f6eb`
 
 What the registry holds at the pinned commit:
 
@@ -157,4 +157,5 @@ Tests: `tests/registry/test_registry.py` uses a fake in-memory registry and need
 `tests/registry/fixtures/expanded-index.json`, a trimmed copy of the public index.
 The `.log` files in `tests/registry/` are dated evidence from the earlier `v1.0.0` pin; a fresh
 live check of the `2026.11.29` pin is recorded in [REPORT.md](internal/REPORT.md); the `2026.11.29.1` pin was checked in the desktop app on 2026-12-05 (Discover counts plus a Mega Drive, Lynx and Atari 5200 world with input), see [desktop/docs/screenshots/registry-2026-11-29-1](../desktop/docs/screenshots/registry-2026-11-29-1/README.md).
-`tests/registry/test_registry_pin.py` checks the pin against `tests/registry/fixtures/pinned-index-2026.11.29.1.json`, a byte-for-byte copy of the pinned index.
+`2026.12.05` changes only player files; entries and counts are the same as `2026.11.29.1`. It regenerates the 20 console and 12 template player pages from the current Kitty player shell, and ships the shell's EmulatorJS checkpoint server as `serve.py` in all 24 EmulatorJS image folders (19 consoles and the 5 SNES template images), so Save/Load in those worlds writes checkpoints to the world's save folder. Known issue, not changed by this release: Pocket Bugs (SNES templates) goes to a black screen after START. That screen is the same on the previous template page, so continued play and a visible checkpoint restore were checked on Kit's Rooftop Run instead (see the registry CHANGELOG).
+`tests/registry/test_registry_pin.py` checks the pin against `tests/registry/fixtures/pinned-index-2026.12.05.json`, a byte-for-byte copy of the pinned index.

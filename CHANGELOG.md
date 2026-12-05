@@ -6,7 +6,7 @@ All notable changes to Kitty are recorded here. The format follows [Keep a Chang
 
 ### Changed
 
-- The registry pin moves to `2026.11.29.1` (`12df9d4f`, index SHA-256 `5cff9d0b…`): 20 consoles, 46 games, 20 controllers, 10 templates. New: Mega Drive / Genesis (Genesis Plus GX, PicoDrive), a second Master System core (PicoDrive), Atari Lynx (Handy) and Atari 5200 (a5200). There are 8 homebrew games for these platforms, plus Mega Drive, Lynx, 5200, 8BitDo-style, Switch Pro-style and arcade-stick controllers.
+- The registry pin moves to `2026.12.05` (`a5009d4d`, index SHA-256 `75b96c19…`). Its console and template player pages come from the current player shell, so EmulatorJS consoles wait for a slow loader on an early Play and say Playing only once the game runs. EmulatorJS consoles and SNES templates from Discover keep Save/Load checkpoints in the world's save folder, and the 12 template players now show their game's name. Entries are those of `2026.11.29.1`: 20 consoles, 46 games, 20 controllers, 10 templates. New: Mega Drive / Genesis (Genesis Plus GX, PicoDrive), a second Master System core (PicoDrive), Atari Lynx (Handy) and Atari 5200 (a5200). There are 8 homebrew games for these platforms, plus Mega Drive, Lynx, 5200, 8BitDo-style, Switch Pro-style and arcade-stick controllers.
 
 ### Added
 

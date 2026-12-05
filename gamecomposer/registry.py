@@ -24,8 +24,8 @@ from urllib.parse import urlparse
 from . import local_catalog
 
 REGISTRY_REPO = "EnzoVezzaro/game-composer-registry"
-REGISTRY_COMMIT = "12df9d4f888a24ed72b9be245baa1535f74d8f9a"  # tag 2026.11.29.1
-REGISTRY_INDEX_SHA256 = "5cff9d0bde961207dff53133eb3f8290e86eafd2fdd41ebd7c21aebe5e83b685"
+REGISTRY_COMMIT = "a5009d4db71614ae0480a2811696fd8fcfc3dce2"  # tag 2026.12.05
+REGISTRY_INDEX_SHA256 = "75b96c19290a248a5a3ddd37e39af83966e867cc6a78424fb1ccd24f8e52f6eb"
 DEFAULT_INDEX_URL = f"https://raw.githubusercontent.com/{REGISTRY_REPO}/{REGISTRY_COMMIT}/index.json"
 
 KINDS = ("template", "console", "game", "controller")

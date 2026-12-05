@@ -212,9 +212,9 @@ The full file is [gamecomposer.yml](gamecomposer.yml); the format is specified i
 
 ## Consoles and the registry
 
-Consoles, games, controllers and templates come from the public registry, [**game-composer-registry**](https://github.com/EnzoVezzaro/game-composer-registry), a separate repo with its own CI. Kitty reads it from a pinned commit (tag `2026.11.29.1`) and checks the index and every download against its SHA-256. To add an entry, open an issue or pull request there; see [docs/REGISTRY.md](docs/REGISTRY.md).
+Consoles, games, controllers and templates come from the public registry, [**game-composer-registry**](https://github.com/EnzoVezzaro/game-composer-registry), a separate repo with its own CI. Kitty reads it from a pinned commit (tag `2026.12.05`) and checks the index and every download against its SHA-256. To add an entry, open an issue or pull request there; see [docs/REGISTRY.md](docs/REGISTRY.md).
 
-**Registry `2026.11.29.1`:** 20 consoles, 46 games, 20 controllers, 10 templates.
+**Registry `2026.12.05`:** 20 consoles, 46 games, 20 controllers, 10 templates.
 
 | Platform | Emulator (core) | Homebrew games |
 | --- | --- | --- |

@@ -1,6 +1,6 @@
 """The published registry pin (commit + index SHA-256) and what it lists.
 
-``fixtures/pinned-index-2026.11.29.1.json`` is a byte-for-byte copy of
+``fixtures/pinned-index-2026.12.05.json`` is a byte-for-byte copy of
 ``index.json`` at the pinned commit, so these checks run offline.
 """
 from __future__ import annotations
@@ -16,21 +16,21 @@ from gamecomposer.registry import (
     DEFAULT_INDEX_URL, REGISTRY_COMMIT, REGISTRY_INDEX_SHA256, Registry, IntegrityError, validate_index,
 )
 
-PINNED = Path(__file__).with_name("fixtures") / "pinned-index-2026.11.29.1.json"
+PINNED = Path(__file__).with_name("fixtures") / "pinned-index-2026.12.05.json"
 RAW = PINNED.read_bytes()
 INDEX = json.loads(RAW)
 
 
-def test_pin_is_the_published_round_two_commit():
-    assert REGISTRY_COMMIT == "12df9d4f888a24ed72b9be245baa1535f74d8f9a"
-    assert REGISTRY_INDEX_SHA256 == "5cff9d0bde961207dff53133eb3f8290e86eafd2fdd41ebd7c21aebe5e83b685"
+def test_pin_is_the_registry_release_commit():
+    assert REGISTRY_COMMIT == "a5009d4db71614ae0480a2811696fd8fcfc3dce2"
+    assert REGISTRY_INDEX_SHA256 == "75b96c19290a248a5a3ddd37e39af83966e867cc6a78424fb1ccd24f8e52f6eb"
     assert REGISTRY_COMMIT in DEFAULT_INDEX_URL
 
 
 def test_fixture_is_the_pinned_index_byte_for_byte():
     assert hashlib.sha256(RAW).hexdigest() == REGISTRY_INDEX_SHA256
     assert validate_index(INDEX) is INDEX
-    assert INDEX["version"] == "2026.11.29.1"
+    assert INDEX["version"] == "2026.12.05"
 
 
 def test_pinned_index_counts():
@@ -69,11 +69,11 @@ def test_default_registry_checks_the_pinned_sha(tmp_path, monkeypatch):
 
     catalog = Registry(cache=tmp_path, fetch=fetch).catalog()
     assert fetched == [DEFAULT_INDEX_URL]
-    assert catalog["state"] == "online" and catalog["version"] == "2026.11.29.1"
+    assert catalog["state"] == "online" and catalog["version"] == "2026.12.05"
     ids = {entry["id"] for entry in catalog["index"]["entries"]}
     assert {entry["id"] for entry in INDEX["entries"]} <= ids  # plus the built-in N64 entries
 
-    tampered = RAW.replace(b"2026.11.29.1", b"2026.11.29.9", 1)
+    tampered = RAW.replace(b"2026.12.05", b"2026.12.09", 1)
     with pytest.raises(IntegrityError):
         Registry(cache=tmp_path / "other", fetch=lambda url: tampered).catalog()
 
