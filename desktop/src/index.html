@@ -19,7 +19,10 @@
     <div class="app-frame">
       <nav class="rail" id="rail-nav" aria-label="Main">
         <div class="rail-brand">
-          <img class="rail-mark" src="../assets/brand/logo/kitty-cat.png" alt="Kitty" width="480" height="283" />
+          <span class="brand-badge">
+            <img class="brand-badge__face" src="../assets/brand/logo/kitty-face.png" alt="" width="256" height="192" />
+            <img class="brand-badge__word" src="../assets/brand/logo/kitty-wordmark.png" alt="Kitty" width="480" height="117" />
+          </span>
         </div>
         <span class="rail-group-label" id="rail-work-label" data-i18n="rail.studio">Studio</span>
         <button class="rail-button" type="button" id="nav-project" data-view="project" aria-label="Studio home" aria-current="page">
@@ -78,7 +81,12 @@
 
       <header class="topbar">
         <p class="breadcrumb">
-          <span class="crumb-app">Kitty</span><span class="slash" aria-hidden="true">/</span><strong id="route-name">Studio</strong>
+          <span class="crumb-app">Kitty</span>
+          <span class="brand-badge crumb-badge">
+            <img class="brand-badge__face" src="../assets/brand/logo/kitty-face.png" alt="" width="256" height="192" />
+            <img class="brand-badge__word" src="../assets/brand/logo/kitty-wordmark.png" alt="Kitty" width="480" height="117" />
+          </span>
+          <span class="slash" aria-hidden="true">/</span><strong id="route-name">Studio</strong>
           <span class="crumb-project" id="project-name">No project open</span>
         </p>
         <div class="hud-meta">

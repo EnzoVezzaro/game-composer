@@ -228,8 +228,8 @@ test('the cat in every view is the owner logo (kitty_logo.png crops), never a re
     const png = fs.readFileSync(path.join(brand, 'logo', file));
     assert.equal(png.toString('ascii', 1, 4), 'PNG', file);
   }
-  assert.match(html, /class="rail-mark" src="\.\.\/assets\/brand\/logo\/kitty-cat\.png"/);
-  // Owner 2026-11-28: no cat in the top bar; the breadcrumb starts with the app name.
+  assert.match(html, /class="brand-badge__word" src="\.\.\/assets\/brand\/logo\/kitty-wordmark\.png"/);
+  // The full-width breadcrumb starts with the app name.
   assert.doesNotMatch(html, /crumb-mark|logo\/kitty-head\.png/);
   assert.match(html, /<p class="breadcrumb">\s*<span class="crumb-app">Kitty<\/span>/);
   assert.match(html, /class="tour-cat" src="\.\.\/assets\/brand\/logo\/kitty-peek\.png"/);

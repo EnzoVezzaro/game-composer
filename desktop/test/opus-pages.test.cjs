@@ -47,8 +47,8 @@ test('voxel stage lift applies in light only; dark keeps the original grade', ()
   assert.match(css, /:root\[data-theme='system'\] \{ --stage-lift: 1; \}/);
 });
 
-test('rail uses the owner cat mark without negative margins', () => {
-  assert.match(html, /class="rail-mark" src="\.\.\/assets\/brand\/logo\/kitty-cat\.png" alt="Kitty" width="480" height="283"/);
+test('rail uses the website badge without legacy margin overrides', () => {
+  assert.match(html, /class="brand-badge__word" src="\.\.\/assets\/brand\/logo\/kitty-wordmark\.png" alt="Kitty" width="480" height="117"/);
   assert.doesNotMatch(css, /\.rail-(?:brand|mark)\b/);
 });
 
@@ -65,8 +65,12 @@ test('settings decoration is removed (owner feedback)', () => {
   assert.doesNotMatch(read(SRC, 'styles', 'views.css'), /settings-art/);
 });
 
-test('light and dark themes share a single transparent rail mark', () => {
-  assert.equal((html.match(/<img class="rail-mark" /g) || []).length, 1);
+test('full and compact layouts share the website badge', () => {
+  const desktopBrand = path.join(SRC, '..', 'assets', 'brand', 'logo');
+  const landingBrand = path.join(SRC, '..', '..', 'landing', 'assets', 'brand', 'logo');
+  for (const file of ['kitty-face.png', 'kitty-wordmark.png']) {
+    assert.deepEqual(fs.readFileSync(path.join(desktopBrand, file)), fs.readFileSync(path.join(landingBrand, file)));
+  }
+  assert.equal((html.match(/<img class="brand-badge__word" /g) || []).length, 2);
   assert.doesNotMatch(html, /rail-mark-light/);
-  assert.ok(fs.existsSync(path.join(SRC, '..', 'assets', 'brand', 'logo', 'kitty-cat.png')));
 });

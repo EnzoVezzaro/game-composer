@@ -76,7 +76,20 @@ code, pre, .mono { font-family: var(--mono); }
   overflow-y: auto;
 }
 .rail-brand { flex: none; display: grid; place-items: center; padding: 4px 0 8px; }
-.rail-mark { display: block; width: 132px; max-width: 100%; height: auto; image-rendering: auto; }
+/* Match the header badge in landing/assets/page.css. */
+.brand-badge {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 12px 2px 6px;
+  border-radius: 12px;
+  background: #0b1a25;
+}
+.brand-badge img { display: block; width: auto; image-rendering: auto; }
+.brand-badge__face { height: 40px; }
+.brand-badge__word { height: 22px; }
+.crumb-badge { display: none; }
 .rail-group-label {
   margin: 14px 8px 5px;
   font: 700 11px/1 var(--caps);
@@ -673,6 +686,10 @@ code, pre, .mono { font-family: var(--mono); }
   .app-frame { grid-template-columns: minmax(0, 1fr); grid-template-rows: var(--hud-height) minmax(0, 1fr) auto; }
   .rail { grid-row: 3; flex-direction: row; align-items: center; padding: 6px 8px; border-right: 0; border-top: 1px solid var(--line); overflow-x: auto; }
   .rail-brand, .rail-group-label, .rail-spacer { display: none; }
+  .crumb-app { display: none; }
+  .crumb-badge { display: inline-flex; padding: 3px 10px 3px 4px; min-height: 44px; }
+  .crumb-badge .brand-badge__face { height: 32px; }
+  .crumb-badge .brand-badge__word { height: 18px; }
   .rail-button { flex-direction: column; gap: 4px; min-height: 52px; padding: 6px 10px; font-size: 12px; width: auto; flex: 1; }
   /* The Worlds count is a corner badge here, so the label row stays one line. */
   .rail-button { position: relative; }

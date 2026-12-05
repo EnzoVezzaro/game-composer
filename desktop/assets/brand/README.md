@@ -8,7 +8,8 @@ that file by `node scripts/build-brand-assets.cjs` (needs ImageMagick `magick`);
 |---|---|
 | `kitty_logo.png` | Source logo (do not edit) |
 | `kitti_screen.png` | UI direction reference only — its orange cat is a placeholder, never used |
-| `logo/kitty-cat.png` | Rail mark (cat on console, transparent) |
+| `logo/kitty-face.png`, `logo/kitty-wordmark.png` | Website header badge and desktop rail or compact header |
+| `logo/kitty-cat.png` | Empty state illustration (cat on console, transparent) |
 | `logo/kitty-head.png` | Top-bar icon, 16/32px app icon source |
 | `logo/kitty-peek.png` | Onboarding tour card, Worlds empty state |
 | `logo/kitty-lockup.png` | Full lockup for Settings › About / splash |

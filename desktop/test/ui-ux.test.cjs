@@ -47,7 +47,7 @@ test('every id the renderer looks up exists exactly once in the markup', () => {
 });
 
 test('brand mark is wired into the header and the favicon', () => {
-  assert.match(html, /<img class="rail-mark" src="\.\.\/assets\/brand\/logo\/kitty-cat\.png" alt="Kitty"/);
+  assert.match(html, /<img class="brand-badge__word" src="\.\.\/assets\/brand\/logo\/kitty-wordmark\.png" alt="Kitty"/);
   assert.match(html, /rel="icon" href="\.\.\/assets\/brand\/png\/icon-32\.png"/);
   for (const file of ['mark-light.svg', 'mark-dark.svg', 'lockup-light.svg', 'lockup-dark.svg', 'png/icon-16.png', 'png/icon-1024.png']) {
     assert.ok(fs.existsSync(path.join(SRC, '..', 'assets', 'brand', file)), file);

@@ -55,17 +55,15 @@ test('Select shows a picked template through the read-only registry.preview only
   assert.ok(en['create.templatePicked'].includes('{id}') && es['create.templatePicked'].includes('{id}'));
 });
 
-test('the owner logo stays the rail mark with no dark plate or crop', () => {
+test('the rail fits the landscape website badge without clipping the artwork', () => {
   const html = read('index.html');
-  assert.ok(html.includes('class="rail-mark"') && html.includes('logo/kitty-cat.png'), 'transparent Kitty logo is the rail mark');
-  const tokens = read('styles/tokens.css');
-  assert.ok(!tokens.includes('--logo-plate'), 'no background plate token');
+  assert.match(html, /class="rail-brand"[^>]*>\s*<span class="brand-badge">/);
   const css = read('styles.css');
-  const rule = css.match(/\.rail-mark \{[^}]*\}/);
-  assert.ok(rule, 'rail mark rule exists');
-  assert.ok(!rule[0].includes('background:'), 'no dark background behind the logo');
-  assert.ok(!rule[0].includes('object-view-box'), 'logo is shown whole, not cropped');
-  assert.match(rule[0], /width: 132px/);
+  const rule = css.match(/\.brand-badge \{[^}]*\}/);
+  assert.ok(rule, 'badge rule exists');
+  assert.match(rule[0], /background: #0b1a25/);
+  assert.match(rule[0], /border-radius: 12px/);
+  assert.doesNotMatch(rule[0], /margin:[^;]*-|overflow: hidden/);
 });
 
 test('Discover filtered-empty block spans the whole grid', () => {
