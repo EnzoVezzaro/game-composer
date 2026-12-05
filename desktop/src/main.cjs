@@ -9,7 +9,7 @@ const { createSettingsStore } = require('./settings-store.cjs');
 const { defaults: DEFAULT_SETTINGS } = require('./settings-schema.js');
 const { locatePython } = require('./python-locator.cjs');
 const runtimeFacts = require('./runtime-facts.cjs');
-const { listTemplates, resolveTemplate } = require('./templates.cjs');
+const { listTemplates, resolveTemplate, templateProjectPath, materializeTemplate } = require('./templates.cjs');
 const { createControllerManager } = require('./virtual-controller.cjs');
 const { normalizePlatform } = require('./player-window.cjs');
 const { registerPhonePad } = require('./phone-pad-ipc.cjs');
@@ -118,6 +118,8 @@ function createDesktopHandlers({
   let pythonPromise;
   let detectedPromise = null;
   const settingsStore = userDataPath ? createSettingsStore(path.join(userDataPath, 'settings.json')) : null;
+  const packagedMac = appInfo?.packaged && process.platform === 'darwin';
+  const templateWorkspace = packagedMac && userDataPath ? path.join(userDataPath, 'templates') : null;
   const active = new Map();
   const controller = createControllerManager({ repositoryRoot, userDataPath });
   const phonePad = registerPhonePad({
@@ -207,8 +209,19 @@ function createDesktopHandlers({
   }
 
   function originFor(configPath) {
-    const template = listTemplates(repositoryRoot).find((entry) => path.resolve(entry.configPath) === path.resolve(configPath));
+    const resolved = path.resolve(configPath);
+    const template = listTemplates(repositoryRoot).find((entry) => path.resolve(entry.configPath) === resolved
+      || (templateWorkspace && path.resolve(templateProjectPath(templateWorkspace, entry)) === resolved));
     return template ? { kind: 'template', id: template.id, title: template.title } : { kind: 'file' };
+  }
+
+  function isBundledProject(configPath) {
+    if (!packagedMac) return false;
+    let resolved = path.resolve(configPath);
+    let root = path.resolve(repositoryRoot);
+    try { resolved = fs.realpathSync(resolved); } catch { /* Let Python report missing manifests. */ }
+    try { root = fs.realpathSync(root); } catch { /* Fall back to the configured root. */ }
+    return resolved.startsWith(root + path.sep);
   }
 
   function projectFor(request) {
@@ -312,7 +325,9 @@ function createDesktopHandlers({
   ipcMain.handle('project:openTemplate', async (_event, id) => {
     try {
       const template = resolveTemplate(repositoryRoot, id);
-      return await loadProject(template.configPath, { kind: 'template', id: template.id, title: template.title });
+      // Up creates project-local caches and storage. Keep the bundled template read-only.
+      const configPath = templateWorkspace ? materializeTemplate(templateWorkspace, template) : template.configPath;
+      return await loadProject(configPath, { kind: 'template', id: template.id, title: template.title });
     } catch (error) {
       throw actionableError(error, 'Opening template');
     }
@@ -478,6 +493,9 @@ function createDesktopHandlers({
       throw new Error(`Unsupported lifecycle operation: ${operation}. Choose up, status, logs, stop, or down.`);
     }
     const project = projectFor(request);
+    if (operation === 'up' && isBundledProject(project.configPath)) {
+      throw new Error('This project is inside Kitty.app. Open it from Studio to use a writable copy, or move the project folder outside Kitty.app.');
+    }
     const instance = instanceFrom(request);
     if (instance === 'new' && operation !== 'up') throw new Error('A new instance can only be started with up.');
     const unknown = services.filter((name) => !project.services.has(name));

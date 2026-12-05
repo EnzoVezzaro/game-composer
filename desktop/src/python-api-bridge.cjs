@@ -1,5 +1,6 @@
 const path = require('node:path');
 const { spawn } = require('node:child_process');
+const { pythonEnvironment } = require('./python-environment.cjs');
 
 const DEFAULT_REQUEST_TIMEOUT_MS = 30_000;
 const MAX_REQUEST_TIMEOUT_MS = 120_000;
@@ -149,11 +150,7 @@ function createPythonApiTransport({
       const listing = operation === 'ls';
       const configPath = listing ? '' : request.configPath ?? path.join(request.projectDirectory ?? process.cwd(), 'gamecomposer.yml');
       const projectDirectory = request.projectDirectory ?? (listing ? repositoryRoot : path.dirname(configPath));
-      const env = {
-        ...process.env,
-        ...extraEnv,
-        PYTHONPATH: [repositoryRoot, process.env.PYTHONPATH].filter(Boolean).join(path.delimiter),
-      };
+      const env = pythonEnvironment(repositoryRoot, process.env, extraEnv);
 
       return new Promise((resolve, reject) => {
         let settled = false;

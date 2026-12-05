@@ -56,4 +56,28 @@ function resolveTemplate(repositoryRoot, id, options) {
   return template;
 }
 
-module.exports = { parseTemplateCatalogue, listTemplates, resolveTemplate, titleFromId };
+function templateProjectPath(directory, template) {
+  return path.join(directory, template.id, path.basename(template.configPath));
+}
+
+function materializeTemplate(directory, template) {
+  const configPath = templateProjectPath(directory, template);
+  if (fs.existsSync(configPath)) return configPath;
+
+  fs.mkdirSync(directory, { recursive: true });
+  const staging = fs.mkdtempSync(path.join(directory, '.template-'));
+  try {
+    fs.cpSync(path.dirname(template.configPath), staging, { recursive: true });
+    try {
+      fs.renameSync(staging, path.dirname(configPath));
+    } catch (error) {
+      // An overlapping open may have finished staging this template first.
+      if (!['EEXIST', 'ENOTEMPTY'].includes(error.code) || !fs.existsSync(configPath)) throw error;
+    }
+    return configPath;
+  } finally {
+    fs.rmSync(staging, { recursive: true, force: true });
+  }
+}
+
+module.exports = { parseTemplateCatalogue, listTemplates, resolveTemplate, titleFromId, templateProjectPath, materializeTemplate };

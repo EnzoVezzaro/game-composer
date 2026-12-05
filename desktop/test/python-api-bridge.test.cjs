@@ -15,7 +15,15 @@ function fakeChild() {
 
 test('bridge returns stdout from a successful lifecycle operation', async () => {
   const child = fakeChild();
-  const transport = createPythonApiTransport({ repositoryRoot: '/repo', spawnProcess: () => child });
+  const transport = createPythonApiTransport({
+    repositoryRoot: '/repo',
+    extraEnv: { PYTHONDONTWRITEBYTECODE: '', KITTY_TEST_OVERRIDE: 'kept' },
+    spawnProcess: (_executable, _args, { env }) => {
+      assert.equal(env.PYTHONDONTWRITEBYTECODE, '1');
+      assert.equal(env.KITTY_TEST_OVERRIDE, 'kept');
+      return child;
+    },
+  });
   const result = transport.invoke({ operation: 'config', configPath: '/project/gamecomposer.yml' });
   child.stdout.end(' {"name":"demo"}\n');
   child.emit('close', 0, null);

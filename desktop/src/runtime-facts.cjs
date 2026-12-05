@@ -7,6 +7,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { execFile } = require('node:child_process');
+const { pythonEnvironment } = require('./python-environment.cjs');
 
 const PROBE_TIMEOUT_MS = 8_000;
 
@@ -108,7 +109,7 @@ const PYTHON_FACTS_SCRIPT = [
 
 async function pythonFacts({ executable, repositoryRoot, env = process.env, runner = run } = {}) {
   if (!executable) return Object.freeze({ ok: false, reason: 'no-python' });
-  const childEnv = { ...env, PYTHONPATH: [repositoryRoot, env.PYTHONPATH].filter(Boolean).join(path.delimiter) };
+  const childEnv = pythonEnvironment(repositoryRoot, env);
   const result = await runner(executable, ['-c', PYTHON_FACTS_SCRIPT], { env: childEnv });
   try {
     const data = JSON.parse(result.stdout.trim().split(/\r?\n/).pop());

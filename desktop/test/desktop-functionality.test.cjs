@@ -5,12 +5,12 @@ const assert = require('node:assert/strict');
 const test = require('node:test');
 const { createDesktopHandlers, LIFECYCLE_OPERATIONS } = require('../src/main.cjs');
 
-function harness({ invoke = async ({ operation }) => operation === 'config' ? JSON.stringify({ name: 'fixture', services: {} }) : `${operation}: ready`, openPath = '/tmp/project/gamecomposer.yml' } = {}) {
+function harness({ invoke = async ({ operation }) => operation === 'config' ? JSON.stringify({ name: 'fixture', services: {} }) : `${operation}: ready`, openPath = '/tmp/project/gamecomposer.yml', ...options } = {}) {
   const handlers = new Map();
   const ipcMain = { handle: (name, callback) => handlers.set(name, callback) };
   const dialog = { showOpenDialog: async () => ({ canceled: false, filePaths: [openPath] }) };
   const pythonLocator = async () => ({ ok: true, executable: '/fake/python', source: 'test', version: '3.12.0' });
-  const desktop = createDesktopHandlers({ ipcMain, dialog, repositoryRoot: path.resolve(__dirname, '../..'), transportFactory: () => ({ invoke }), pythonLocator });
+  const desktop = createDesktopHandlers({ ipcMain, dialog, repositoryRoot: path.resolve(__dirname, '../..'), transportFactory: () => ({ invoke }), pythonLocator, ...options });
   return { handlers, desktop, event: { sender: { once() {} } } };
 }
 
@@ -100,6 +100,43 @@ test('templates are listed and opened by id only, and per-sandbox actions pass s
   await handlers.get('lifecycle:run')(event, { operation: 'stop', services: ['snes'] });
   assert.deepEqual(calls.at(-1).services, ['snes']);
   await assert.rejects(handlers.get('lifecycle:run')(event, { operation: 'up', services: ['ghost'] }), /Unknown sandbox: ghost/);
+});
+
+test('packaged Mac templates use a persistent writable copy for lifecycle and restore', { skip: process.platform !== 'darwin' }, async (t) => {
+  const userDataPath = fs.mkdtempSync(path.join(os.tmpdir(), 'kitty-template-'));
+  t.after(() => fs.rmSync(userDataPath, { recursive: true, force: true }));
+  const id = '02-nes-local-homebrew';
+  const source = path.resolve(__dirname, '../../templates', id, 'gamecomposer.yml');
+  const copy = path.join(userDataPath, 'templates', id, 'gamecomposer.yml');
+  const calls = [];
+  const { handlers, event } = harness({
+    userDataPath, appInfo: { packaged: true }, openPath: source,
+    invoke: async (request) => {
+      calls.push(request);
+      if (request.operation === 'config') return JSON.stringify({ name: 'fixture', services: { nes: {} } });
+      if (request.operation === 'ls') return JSON.stringify([{ manifest: copy, service: 'nes' }]);
+      return 'started';
+    },
+  });
+  const open = () => handlers.get('project:openTemplate')(event, id);
+  const [first, second] = await Promise.all([open(), open()]);
+  assert.equal(first.configPath, copy);
+  assert.equal(second.projectId, first.projectId);
+  assert.deepEqual(fs.readFileSync(copy), fs.readFileSync(source));
+  const asset = 'assets/void-lancer-v1.0.0.nes';
+  assert.deepEqual(fs.readFileSync(path.join(path.dirname(copy), asset)), fs.readFileSync(path.join(path.dirname(source), asset)));
+  const saves = path.join(path.dirname(copy), 'data', 'saves');
+  fs.mkdirSync(saves, { recursive: true });
+  fs.writeFileSync(path.join(saves, 'test-save'), 'saved');
+  await open();
+  assert.equal(fs.readFileSync(path.join(saves, 'test-save'), 'utf8'), 'saved');
+  await handlers.get('lifecycle:run')(event, { operation: 'up', configPath: copy });
+  assert.equal(calls.at(-1).projectDirectory, path.dirname(copy));
+  await handlers.get('sandboxes:list')();
+  assert.deepEqual((await handlers.get('project:restore')(event, copy)).origin, first.origin);
+  await handlers.get('project:open')();
+  await assert.rejects(handlers.get('lifecycle:run')(event, { operation: 'up', configPath: source }), /inside Kitty\.app/);
+  assert.equal(calls.at(-1).operation, 'config');
 });
 
 test('a missing-deps interpreter blocks opening with the install message and code', async () => {

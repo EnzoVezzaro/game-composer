@@ -10,6 +10,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { execFile } = require('node:child_process');
+const { pythonEnvironment } = require('./python-environment.cjs');
 
 const REQUIRED_MODULES = Object.freeze(['yaml', 'jsonschema', 'gamecomposer']);
 const PROBE_TIMEOUT_MS = 10_000;
@@ -68,10 +69,7 @@ function candidateList({ repositoryRoot, env = process.env, platform = process.p
 
 function defaultProbe(executable, { repositoryRoot, env }) {
   return new Promise((resolve) => {
-    const childEnv = {
-      ...env,
-      PYTHONPATH: [repositoryRoot, env.PYTHONPATH].filter(Boolean).join(path.delimiter),
-    };
+    const childEnv = pythonEnvironment(repositoryRoot, env);
     execFile(executable, ['-c', PROBE_SCRIPT], { env: childEnv, timeout: PROBE_TIMEOUT_MS, windowsHide: true }, (error, stdout) => {
       if (error && !stdout) {
         resolve({ ok: false, reason: error.code === 'ENOENT' ? 'not found' : error.message });

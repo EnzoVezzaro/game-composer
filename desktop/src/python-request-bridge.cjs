@@ -1,5 +1,5 @@
-const path = require('node:path');
 const { spawn } = require('node:child_process');
+const { pythonEnvironment } = require('./python-environment.cjs');
 const REQUEST_CALL = [
   'import sys',
   'from gamecomposer.api import request_json',
@@ -12,7 +12,7 @@ function createPythonRequestTransport({ repositoryRoot, pythonExecutable = proce
     if (typeof operation !== 'string' || !operation) return Promise.reject(new TypeError('operation is required'));
     return new Promise((resolve, reject) => {
       const child = spawnProcess(pythonExecutable, ['-c', REQUEST_CALL, operation, JSON.stringify(payload)], {
-        cwd: repositoryRoot, env: { ...process.env, ...extraEnv, PYTHONPATH: [repositoryRoot, process.env.PYTHONPATH].filter(Boolean).join(path.delimiter) },
+        cwd: repositoryRoot, env: pythonEnvironment(repositoryRoot, process.env, extraEnv),
         stdio: ['ignore', 'pipe', 'pipe'],
       });
       let stdout = ''; let stderr = '';
