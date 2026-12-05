@@ -72,6 +72,7 @@ let audioLen = 0;
 let frame = 0;
 let pausedReason = "loading";
 let frameReady = false;
+let hasFrame = false; // a picture exists to hand to a player that joins later
 let paused = false;
 let speed = 1;
 
@@ -82,6 +83,7 @@ const nes = new jsnes.NES({
     // jsnes PPU buffer: Uint32Array(61440), pixel = 0x00BBGGRR; as LE bytes R,G,B,0.
     for (let i = 0; i < videoPixels.length; i++) videoPixels[i] = 0xff000000 | buffer[i];
     frameReady = true;
+    hasFrame = true;
   },
   onAudioSample(left, right) {
     // jsnes emits sample/32768 floats (nominal [-1, 1)); clamp to 16-bit PCM.
@@ -363,6 +365,13 @@ function onUpgrade(req, socket) {
   socket.on("data", (chunk) => onSocketData(client, chunk));
   socket.on("close", () => { if (clients.delete(client)) applyInput(); });
   sendJson(client, { t: "hello", width: WIDTH, height: HEIGHT, sampleRate: SAMPLE_RATE, frameHz: FRAME_HZ, frame, pausedReason, paused, speed });
+  // A paused or crashed host renders no new frames. Hand the newcomer the last
+  // picture so its canvas shows the game instead of staying black.
+  if (hasFrame) {
+    videoMsg.writeUInt8(1, 0);
+    videoMsg.writeUInt32LE(frame >>> 0, 4);
+    sendFrame(socket, 0x2, Buffer.from(videoMsg));
+  }
 }
 
 // ---- HTTP -----------------------------------------------------------------

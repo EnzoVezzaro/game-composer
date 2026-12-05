@@ -572,7 +572,10 @@ window.__GC_PLAYER_CONFIG__ = {
             shellApi.say(msg.pausedReason ? 'Emulator paused: ' + msg.pausedReason : shellApi.t('ready'));
           } else if (msg.t === 'saved') shellApi.say('Saved · slot ' + (msg.slot || 1));
           else if (msg.t === 'loaded') shellApi.say('Restored · slot ' + (msg.slot || 1));
-          else if (msg.t === 'status') shellApi.say('Emulator paused: ' + (msg.pausedReason || 'by player'));
+          else if (msg.t === 'status') {
+            if (msg.pausedReason) shellApi.say('Emulator paused: ' + msg.pausedReason);
+            else shellApi.say(msg.paused ? 'Emulator paused: by player' : shellApi.t('ready'));
+          }
           else if (msg.t === 'reset') shellApi.say('Reset');
           else if (msg.t === 'speed') shellApi.say('Speed ' + msg.speed + '×');
           else if (msg.t === 'error') shellApi.say(msg.message);
@@ -590,7 +593,9 @@ window.__GC_PLAYER_CONFIG__ = {
           socket = new root.WebSocket('ws://' + root.location.host + '/stream', 'gamecomposer.v1');
           socket.binaryType = 'arraybuffer';
           socket.onmessage = function (event) { onMessage(event, shell); };
-          socket.onopen = function () { shell.say(shell.t('ready')); };
+          // The host keeps one pause flag for every window. Play means run: a
+          // pause left by a closed window must not leave this canvas black.
+          socket.onopen = function () { send({ t: 'resume' }); shell.say(shell.t('ready')); };
           socket.onerror = function () { shell.say('Emulator stream failed'); };
           socket.onclose = function () {
             socket = null;
