@@ -77,19 +77,24 @@
     }));
   }
 
-  // One pad + one core cube per instance. Shape is identical for every status;
-  // only colour and the optional idle loop differ, so geometry never implies a metric.
-  const PAD_OFFSETS = Object.freeze((() => {
-    const out = [];
-    for (let x = -1; x <= 1; x += 1) {
-      for (let z = -1; z <= 1; z += 1) out.push(Object.freeze({ x, y: 0, z, part: 'pad' }));
-    }
-    out.push(Object.freeze({ x: 0, y: 1, z: 0, part: 'core' }));
-    return out;
-  })());
+  // A stepped plinth and cartridge housing. Every state uses the same
+  // geometry; the inset display and rim are the only status colors.
+  const SHAPE = Object.freeze([
+    { x: 0, y: -0.31, z: 0, w: 3.15, h: 0.38, d: 3.15, part: 'base' },
+    { x: 0, y: -0.03, z: 0, w: 2.84, h: 0.18, d: 2.84, part: 'rim' },
+    { x: 0, y: 0.12, z: 0, w: 2.62, h: 0.22, d: 2.62, part: 'deck' },
+    { x: 0, y: 0.35, z: 0.03, w: 2.02, h: 0.28, d: 1.76, part: 'base' },
+    { x: 0, y: 0.82, z: -0.12, w: 1.84, h: 0.72, d: 1.58, part: 'shell' },
+    { x: 0, y: 1.26, z: -0.22, w: 1.6, h: 0.18, d: 1.3, part: 'deck' },
+    { x: 0, y: 0.85, z: 0.7, w: 1.44, h: 0.5, d: 0.12, part: 'base' },
+    { x: 0, y: 0.85, z: 0.78, w: 1.08, h: 0.25, d: 0.1, part: 'signal' },
+    { x: -0.37, y: 1.36, z: -0.3, w: 0.18, h: 0.04, d: 0.74, part: 'base' },
+    { x: 0, y: 1.36, z: -0.3, w: 0.18, h: 0.04, d: 0.74, part: 'base' },
+    { x: 0.37, y: 1.36, z: -0.3, w: 0.18, h: 0.04, d: 0.74, part: 'base' },
+  ].map(Object.freeze));
 
   function voxelShape() {
-    return PAD_OFFSETS;
+    return SHAPE;
   }
 
   function stateVisual(status, emphasized = false) {
@@ -170,19 +175,29 @@
     let disposed = false;
     let animating = false;
     let frameId = null;
+    let lastRender = -Infinity;
+    let layout = [];
     let capacity = 0;
     let width = Math.max(1, Math.floor(Number(options.width) || 640));
     let height = Math.max(1, Math.floor(Number(options.height) || 400));
     let mesh = null;
     let selectionBox = null;
-    const SELECT_Y = -0.5;
+    const SELECT_Y = -0.47;
     let planeGeometry = null;
     let planeMaterial = null;
     let observer = null;
 
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true, powerPreference: 'low-power' });
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' });
+    } catch {
+      const fallback = staticHandle('WEBGL_UNAVAILABLE', options);
+      fallback.setState(options.state);
+      return fallback;
+    }
     if (renderer.shadowMap) {
       renderer.shadowMap.enabled = true;
+      renderer.shadowMap.autoUpdate = false;
       if (THREE.PCFSoftShadowMap !== undefined) renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     }
     renderer.setPixelRatio(Math.min((root && root.devicePixelRatio) || 1, 2));
@@ -199,9 +214,9 @@
     // Physically based light units (three r155+): ambient + sun sum to ~PI so
     // the theme ground and state colours render at their real value instead
     // of the muddy ~70% the legacy 0.7 / 0.85 intensities produced.
-    scene.add(new THREE.AmbientLight(0xffffff, 1.45));
-    const sun = new THREE.DirectionalLight(0xffffff, 2.1);
-    sun.position.set(8, 16, 10);
+    scene.add(new THREE.AmbientLight(0xe4efff, 1.54));
+    const sun = new THREE.DirectionalLight(0xffefd9, 2.15);
+    sun.position.set(-7, 13, 6);
     sun.castShadow = true;
     if (sun.shadow) {
       sun.shadow.camera.left = -24;
@@ -210,6 +225,7 @@
       sun.shadow.camera.bottom = -24;
       sun.shadow.camera.updateProjectionMatrix?.();
       sun.shadow.mapSize?.set?.(512, 512);
+      sun.shadow.normalBias = 0.025;
     }
     scene.add(sun);
 
@@ -238,8 +254,22 @@
       scene.add(mesh);
     }
 
+    function frameLayout() {
+      const aspect = width / height;
+      const maxX = Math.max(0, ...layout.map(place => Math.abs(place.x)));
+      const maxZ = Math.max(0, ...layout.map(place => Math.abs(place.z)));
+      const halfHeight = Math.max(extent, 2.5 + 0.35 * maxX + 0.5 * maxZ,
+        (3 + 0.82 * maxX + 0.58 * maxZ) / aspect);
+      camera.left = -halfHeight * aspect;
+      camera.right = halfHeight * aspect;
+      camera.top = halfHeight;
+      camera.bottom = -halfHeight;
+      camera.updateProjectionMatrix?.();
+    }
+
     function rebuild() {
-      const layout = voxelLayout(normalized.instances.length, { columns: options.columns, spacing: options.spacing });
+      layout = voxelLayout(normalized.instances.length, { columns: options.columns, spacing: options.spacing });
+      frameLayout();
       const shape = voxelShape();
       const needed = Math.max(1, layout.length * shape.length);
       ensureCapacity(needed);
@@ -251,18 +281,26 @@
         if (item.key === selected) selectedPosition = place;
         const emphasized = item.key === hovered || item.key === selected;
         const hex = stateVisual(item.status, emphasized).color;
-        const color = new THREE.Color(hex);
-        const pad = new THREE.Color(padColor(hex));
+        const colors = {
+          base: new THREE.Color('#313c48'),
+          deck: new THREE.Color('#9ba9b4'),
+          shell: new THREE.Color('#657587'),
+          rim: new THREE.Color(padColor(hex)),
+          signal: new THREE.Color(hex),
+        };
         for (const cube of shape) {
-          matrix.makeTranslation(place.x + cube.x, cube.y, place.z + cube.z);
+          matrix.makeScale(cube.w, cube.h, cube.d);
+          matrix.setPosition(place.x + cube.x, cube.y, place.z + cube.z);
           mesh.setMatrixAt(index, matrix);
-          mesh.setColorAt(index, cube.part === 'pad' ? pad : color);
+          mesh.setColorAt(index, colors[cube.part]);
           index += 1;
         }
       });
       mesh.count = index;
       if (mesh.instanceMatrix) mesh.instanceMatrix.needsUpdate = true;
       if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+      mesh.computeBoundingSphere?.();
+      if (renderer.shadowMap) renderer.shadowMap.needsUpdate = true;
 
       if (!selectionBox) {
         // Selection is a filled base plate under the instance's pad (same
@@ -292,15 +330,16 @@
       if (!shouldLoop()) {
         animating = false;
         frameId = null;
-        mesh.rotation.y = 0;
-        if (selectionBox) selectionBox.position.y = SELECT_Y;
+        sun.intensity = 2.15;
         render();
         return;
       }
       const t = Number.isFinite(timestamp) ? timestamp : now();
-      mesh.rotation.y = Math.sin(t / 3200) * 0.035; // one subtle idle turn, no constant spin
-      if (selectionBox && selectionBox.visible) selectionBox.position.y = SELECT_Y + Math.sin(t / 3200) * 0.04;
-      render();
+      if (t - lastRender >= 32) {
+        lastRender = t;
+        sun.intensity = 2.15 + Math.sin(t / 1500) * 0.1;
+        render();
+      }
       frameId = requestFrame ? requestFrame(frame) : null;
     }
 
@@ -313,8 +352,7 @@
         animating = false;
         if (frameId !== null && cancelFrame) cancelFrame(frameId);
         frameId = null;
-        if (mesh) mesh.rotation.y = 0;
-        if (selectionBox) selectionBox.position.y = SELECT_Y;
+        sun.intensity = 2.15;
         render();
       }
     }
@@ -378,12 +416,7 @@
       resize(newWidth, newHeight) {
         width = Math.max(1, Math.floor(Number(newWidth) || width));
         height = Math.max(1, Math.floor(Number(newHeight) || height));
-        const nextAspect = width / height;
-        camera.left = -extent * nextAspect;
-        camera.right = extent * nextAspect;
-        camera.top = extent;
-        camera.bottom = -extent;
-        camera.updateProjectionMatrix?.();
+        frameLayout();
         renderer.setSize(width, height, false);
         render();
       },

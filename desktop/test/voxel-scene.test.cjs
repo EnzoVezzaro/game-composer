@@ -52,7 +52,10 @@ function fakeThree() {
     }
   }
   class Color { constructor(value) { this.value = value; } }
-  class Matrix4 { makeTranslation(x, y, z) { this.translation = [x, y, z]; return this; } }
+  class Matrix4 {
+    makeScale(x, y, z) { this.scale = [x, y, z]; return this; }
+    setPosition(x, y, z) { this.translation = [x, y, z]; return this; }
+  }
   class WebGLRenderer {
     constructor(options) {
       this.options = options;
@@ -116,9 +119,9 @@ test('voxelLayout is deterministic and centres any count', () => {
 
 test('voxelShape and stateVisual never encode metrics', () => {
   const shape = voxel.voxelShape();
-  assert.equal(shape.length, 10);
-  assert.equal(shape.filter((cube) => cube.part === 'pad' && cube.y === 0).length, 9);
-  assert.deepEqual(shape[9], { x: 0, y: 1, z: 0, part: 'core' });
+  assert.equal(shape.filter((cube) => cube.part === 'signal').length, 1);
+  assert.equal(shape.filter((cube) => cube.part === 'rim').length, 1);
+  assert.ok(shape.every(({ w, h, d }) => w > 0 && h > 0 && d > 0));
   assert.deepEqual(voxel.stateVisual('running'), { color: '#C2F04A', animate: true, label: 'running' });
   assert.deepEqual(voxel.stateVisual('starting', true), { color: '#B6F0FF', animate: true, label: 'starting' });
   assert.equal(voxel.stateVisual('failed').color, '#FF6B62');
@@ -141,6 +144,30 @@ test('missing Three.js or canvas yields a safe static handle', () => {
     handle.dispose();
     assert.equal(handle.getState().disposed, true);
   }
+});
+
+test('WebGL initialization failure retains the sandbox state for the fallback', () => {
+  const THREE = { WebGLRenderer: class { constructor() { throw new Error('WebGL is disabled'); } } };
+  const handle = voxel.createVoxelScene({ THREE, canvas: {}, state: [{ key: 'a', status: 'running' }] });
+  assert.equal(handle.getState().reason, 'WEBGL_UNAVAILABLE');
+  assert.equal(handle.getState().counts.running, 1);
+  assert.equal(handle.getState().animating, false);
+});
+
+test('the camera pulls back for added rows and a narrow viewport', () => {
+  const { THREE } = fakeThree();
+  let camera;
+  THREE.WebGLRenderer.prototype.render = (_scene, current) => { camera = current; };
+  const handle = voxel.createVoxelScene({ THREE, canvas: {}, width: 640, height: 220, extent: 4.5, spacing: 4.2 });
+  const initial = camera.top;
+  handle.setState(Array.from({ length: 20 }, (_, i) => ({ key: String(i), status: 'unknown' })));
+  const wide = camera.top;
+  assert.ok(wide > initial);
+  handle.resize(220, 220);
+  assert.ok(camera.top > wide);
+  handle.setState([]);
+  assert.equal(camera.top, initial);
+  handle.dispose();
 });
 
 test('real handle renders only when visible, stops on reduced motion, and disposes', () => {
@@ -206,7 +233,7 @@ test('real handle renders only when visible, stops on reduced motion, and dispos
   assert.ok(disposed.includes('plane'));
 });
 
-test('pads carry the darkened state colour so the core cube reads against pad and ground', () => {
+test('status color is confined to the inset display and rim', () => {
   assert.equal(voxel.padColor('#C2F04A'), '#78952E');
   assert.equal(voxel.padColor('#FFFFFF', 0.5), '#808080');
   assert.equal(voxel.padColor('not-a-colour'), '#7E8A8F');
@@ -221,7 +248,9 @@ test('pads carry the darkened state colour so the core cube reads against pad an
   const shape = voxel.voxelShape();
   const colours = mesh.colors.slice(0, shape.length).map((color) => color.value);
   shape.forEach((cube, index) => {
-    assert.equal(colours[index], cube.part === 'core' ? '#C2F04A' : '#78952E', `${cube.part} ${index}`);
+    if (cube.part === 'signal') assert.equal(colours[index], '#C2F04A');
+    else if (cube.part === 'rim') assert.equal(colours[index], '#78952E');
+    else assert.ok(['#313c48', '#9ba9b4', '#657587'].includes(colours[index]));
   });
   handle.dispose();
 });

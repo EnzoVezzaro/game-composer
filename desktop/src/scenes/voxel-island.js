@@ -11,17 +11,21 @@
   'use strict';
 
   const COLORS = Object.freeze({
-    grass: ['#7cc93a', '#6cbc33', '#8bd645'],
-    grassSide: '#5aa02a',
-    dirt: ['#8b5e37', '#7a512f', '#94683d'],
-    stone: ['#6f6a7d', '#5d586b', '#7d7889'],
+    grass: ['#7ab748', '#80bd4e', '#87bd53'],
+    moss: '#5d993f',
+    contact: '#577c3d',
+    pathShade: '#ac8b64',
+    path: ['#cba979', '#d5b888'],
+    dirt: ['#95694c', '#8a614a', '#a17151'],
+    stone: ['#55566d', '#494b61', '#626379'],
     trunk: '#6e4a2c',
-    leaf: ['#3f8a2a', '#4f9e31', '#5fb238'],
-    case: '#e6ebee',
-    caseDark: '#b9c3cc',
-    bezel: '#2f3542',
+    leaf: ['#347858', '#448c60', '#5aa769'],
+    case: '#f2e1c1',
+    caseDark: '#9b8b80',
+    bezel: '#2a313e',
     screen: '#79c4ea',
-    screenLit: '#a6ddf5',
+    glass: '#204553',
+    headband: '#6d5986',
     lime: '#c7f144', // owner reference lime accent
     catFur: '#3d3654',
     catWhite: '#f6f1e7',
@@ -31,7 +35,7 @@
     ladder: '#e0a341',
     cloud: '#ffffff',
     cloudShade: '#e6eef2',
-    spark: ['#7fe7c4', '#6fd8ef', '#b8f03a'],
+    mineral: '#71b6ae',
   });
 
   function seeded(seed) {
@@ -44,8 +48,7 @@
   }
 
   // Returns { solid: [...], fine: [...], clouds: [...] }. `solid` voxels are
-  // unit cubes, `fine` voxels are half-size (screen pixels, ladder rungs, cat
-  // details), `clouds` drift independently. Every entry: { x, y, z, color }.
+  // unit cubes, `fine` voxels are scaled blocks, and `clouds` drift independently.
   function buildIsland(seed = 'kitty') {
     const r = seeded(seed);
     const pick = (list) => list[Math.floor(r() * list.length)];
@@ -59,7 +62,9 @@
       taken.add(key);
       solid.push(Object.freeze({ x, y, z, color }));
     };
-    const fineAt = (x, y, z, color) => fine.push(Object.freeze({ x, y, z, color }));
+    const fineAt = (x, y, z, color, width = 0.5, height = 0.5, depth = 0.5) => {
+      fine.push(Object.freeze({ x, y, z, color, width, height, depth }));
+    };
 
     // Island body: a squashed disc of grass over dirt, tapering into stone.
     // A wide plateau: stretched along the screen's horizontal axis (x - z)
@@ -73,7 +78,12 @@
         const d = Math.sqrt((u / 1.7) ** 2 + v * v) + r() * 0.9;
         if (d > R) continue;
         const depth = Math.max(1, Math.round((R - d) * 0.9 + r() * 1.5));
-        put(x, 0, z, pick(COLORS.grass));
+        const trail = x >= -1 && x <= 1 && z >= -2 && z <= 5;
+        const underCanopy = (x < -4 && z >= 2) || (x > 5 && z < -3);
+        const contact = (x >= -3 && x <= 2 && z >= -5 && z <= -3)
+          || (x >= 3 && x <= 4 && z >= 1 && z <= 2);
+        const ground = trail ? pick(COLORS.path) : underCanopy ? COLORS.moss : pick(COLORS.grass);
+        put(x, 0, z, contact ? (trail ? COLORS.pathShade : COLORS.contact) : ground);
         surface.set(`${x},${z}`, true);
         for (let y = 1; y <= depth; y += 1) {
           put(x, -y, z, y <= 2 ? pick(COLORS.dirt) : pick(COLORS.stone));
@@ -82,13 +92,17 @@
     }
     const onIsland = (x, z) => surface.has(`${x},${z}`);
 
-    // Retro computer on a desk at the back.
-    for (let x = -3; x <= 2; x += 1) for (let z = -5; z <= -3; z += 1) if (onIsland(x, z)) put(x, 1, z, COLORS.caseDark);
-    for (let x = -2; x <= 1; x += 1) for (let y = 2; y <= 5; y += 1) for (let z = -5; z <= -4; z += 1) put(x, y, z, COLORS.case);
-    for (let y = 2; y <= 4; y += 1) put(3, y, -4, COLORS.caseDark); // tower
-    put(3, 5, -4, COLORS.case);
-    // Screen: 8 x 6 half-voxels on the monitor's front face (z = -3.5 plane),
-    // showing the Kitty cat face in lime on blue.
+    // Layered cabinet and recessed phosphor panel. The front faces +z.
+    fineAt(-0.5, 1.35, -3.5, COLORS.wood, 5.5, 0.38, 2.8);
+    for (const x of [-2.65, 1.65]) {
+      fineAt(x, 0.92, -2.45, COLORS.woodDark, 0.46, 0.85, 0.46);
+      fineAt(x, 0.92, -4.55, COLORS.woodDark, 0.46, 0.85, 0.46);
+    }
+    fineAt(-0.9, 1.68, -3.7, COLORS.caseDark, 2.65, 0.3, 1.85);
+    fineAt(-0.9, 3.17, -4.02, COLORS.caseDark, 3.8, 3.0, 1.9);
+    fineAt(-0.9, 3.24, -3.12, COLORS.case, 4.12, 3.15, 0.85);
+    fineAt(-0.9, 3.4, -2.67, COLORS.bezel, 3.57, 2.36, 0.16);
+    fineAt(-0.9, 3.4, -2.57, COLORS.glass, 3.31, 2.1, 0.12);
     const face = [
       '.L....L.',
       '.LL..LL.',
@@ -97,35 +111,39 @@
       '.LLLLLL.',
       '..LLLL..',
     ];
-    face.forEach((row, j) => {
-      [...row].forEach((cell, i) => {
-        fineAt(-2.25 + i * 0.5, 5.25 - j * 0.5, -3.3, cell === 'L' ? COLORS.lime : (j + i) % 3 ? COLORS.screen : COLORS.screenLit);
-      });
-    });
-    // Keyboard.
-    for (let i = 0; i < 6; i += 1) fineAt(-2.25 + i * 0.5, 1.6, -2.6, i % 2 ? COLORS.bezel : COLORS.caseDark);
-
-    // The Kitty cat sitting on the grass in front of the desk, in brand
-    // colours: a 4 x 5 x 3 half-voxel figure facing the viewer.
-    const catRows = [
-      // front view rows, top to bottom; F fur, W white, L lime, P pink, H headphone
-      'F..F',
-      'FFFF',
-      'LFFL',
-      'FWWF',
-      'FWWF',
-    ];
-    catRows.forEach((row, j) => [...row].forEach((cell, i) => {
-      if (cell === '.') return;
-      const color = { F: COLORS.catFur, W: COLORS.catWhite, L: COLORS.lime, P: COLORS.catPink, H: COLORS.bezel }[cell];
-      const y = 1.25 + (catRows.length - 1 - j) * 0.5;
-      for (let k = 0; k < 3; k += 1) fineAt(3 + i * 0.5, y, 0.5 + k * 0.5, k === 2 ? color : (cell === 'L' ? COLORS.bezel : COLORS.catFur));
+    face.forEach((row, j) => [...row].forEach((cell, i) => {
+      if (cell === 'L') fineAt(-2.02 + i * 0.32, 4.2 - j * 0.32, -2.49, COLORS.lime, 0.32, 0.32, 0.04);
     }));
-    fineAt(3.5, 2.75, 1.6, COLORS.lime); fineAt(4, 2.75, 1.6, COLORS.lime); // eyes over the face plane
-    fineAt(4.5, 1.25, 0.25, COLORS.catFur); fineAt(5, 1.75, 0.25, COLORS.catFur); // tail
+    fineAt(-1.95, 4.34, -2.5, COLORS.screen, 0.8, 0.075, 0.025);
+    fineAt(0.62, 1.94, -2.66, COLORS.lime, 0.18, 0.14, 0.08);
+    // Keyboard and tower vents are larger than a pixel at the desktop size.
+    fineAt(-0.9, 1.6, -2.05, COLORS.bezel, 2.8, 0.18, 0.72);
+    for (let i = 0; i < 7; i += 1) fineAt(-2 + i * 0.36, 1.72, -2.03, COLORS.case, 0.28, 0.11, 0.45);
+    fineAt(2.1, 2.54, -3.7, COLORS.caseDark, 1.1, 2.05, 1.65);
+    fineAt(2.1, 2.54, -2.85, COLORS.case, 1.1, 2.05, 0.23);
+    for (const y of [2, 2.24, 2.48]) fineAt(2.1, y, -2.71, COLORS.bezel, 0.62, 0.1, 0.04);
+    fineAt(2.34, 3.11, -2.71, COLORS.lime, 0.14, 0.14, 0.05);
+
+    // The tuxedo cat sits in the foreground. Ears, paws, tail and headphones
+    // break its outline; eye and muzzle pixels sit on the +z face.
+    fineAt(3.6, 1.23, 2.1, COLORS.catFur, 1.48, 1.44, 1.34);
+    fineAt(3.6, 1.34, 2.78, COLORS.catWhite, 0.74, 0.86, 0.12);
+    fineAt(3.56, 2.42, 2.35, COLORS.catFur, 1.86, 1.34, 1.48);
+    for (const x of [2.98, 4.14]) {
+      fineAt(x, 3.24, 2.48, COLORS.catFur, 0.52, 0.6, 0.56);
+      fineAt(x, 3.25, 2.78, COLORS.catPink, 0.24, 0.33, 0.08);
+      fineAt(x, 2.5, 3.11, COLORS.lime, 0.31, 0.38, 0.08);
+      fineAt(x, 0.71, 2.82, COLORS.catWhite, 0.47, 0.42, 0.64);
+    }
+    fineAt(3.56, 2.14, 3.1, COLORS.catWhite, 1.31, 0.37, 0.2);
+    fineAt(3.56, 2.31, 3.22, COLORS.catPink, 0.26, 0.14, 0.08);
+    fineAt(3.56, 3.08, 2.1, COLORS.headband, 1.94, 0.18, 0.45);
+    for (const x of [2.52, 4.59]) fineAt(x, 2.62, 2.26, COLORS.headband, 0.32, 0.65, 0.8);
+    fineAt(4.77, 0.85, 1.58, COLORS.catFur, 1.02, 0.39, 0.43);
+    fineAt(5.16, 1.2, 1.58, COLORS.catFur, 0.36, 0.64, 0.43);
 
     // Trees around the rim.
-    const trees = [[-7, 4], [-5, 6], [-6, 1], [7, -5], [5, -7], [8, -8], [-2, 4]];
+    const trees = [[-7, 4], [-5, 5], [7, -5], [7, -8]];
     for (const [tx, tz] of trees) {
       if (!onIsland(tx, tz)) continue;
       const height = 2 + Math.floor(r() * 2);
@@ -141,10 +159,12 @@
       }
     }
 
-    // Crates near the front.
-    for (const [cx, cz, stack] of [[4, -1, 2], [5, -1, 1], [4, 0, 1], [-4, 1, 1]]) {
-      if (!onIsland(cx, cz)) continue;
-      for (let y = 1; y <= stack; y += 1) put(cx, y, cz, y % 2 ? COLORS.wood : COLORS.woodDark);
+    // Crate faces have a frame rather than another terrain-colored cube.
+    for (const [x, z] of [[5.8, -0.5], [-3.9, 1.4]]) {
+      fineAt(x, 1.02, z, COLORS.woodDark, 1.05, 1.05, 1.05);
+      fineAt(x, 1.02, z + 0.55, COLORS.wood, 0.76, 0.75, 0.08);
+      fineAt(x, 1.02, z + 0.61, COLORS.woodDark, 0.76, 0.12, 0.08);
+      fineAt(x, 1.56, z, COLORS.wood, 0.86, 0.08, 0.86);
     }
 
     // Ladders down the front and right edges (half-voxel rails and rungs).
@@ -160,7 +180,7 @@
     ladder(-3, 9.1, 0.5, -3.5, 'x');
     ladder(9.1, -3, 0.5, -3, 'z');
 
-    // Clouds and floating sparks.
+    // Clouds use stepped silhouettes with a shaded base.
     const cloud = (cx, cy, cz, w) => {
       for (let i = 0; i < w; i += 1) {
         clouds.push(Object.freeze({ x: cx + i, y: cy, z: cz, color: COLORS.cloud }));
@@ -168,12 +188,11 @@
         clouds.push(Object.freeze({ x: cx + i, y: cy, z: cz + 1, color: COLORS.cloudShade }));
       }
     };
-    cloud(-9, 7, -6, 4);
-    cloud(6, 9, -8, 3);
-    cloud(-12, 2, 3, 3);
-    cloud(9, -3, 9, 4);
-    for (let i = 0; i < 9; i += 1) {
-      fineAt(-10 + r() * 20, -1 + r() * 9, -6 + r() * 12, pick(COLORS.spark));
+    cloud(-10, 5, -3, 4);
+    cloud(6, 7, -10, 4);
+    cloud(8, -4, 5, 3);
+    for (const [x, y, z] of [[0, -3, 5], [1, -3.5, 4.8], [5, -3, 0.8], [6, -2.5, -1]]) {
+      fineAt(x, y, z, COLORS.mineral, 0.38, 0.34, 0.4);
     }
 
     return Object.freeze({ solid: Object.freeze(solid), fine: Object.freeze(fine), clouds: Object.freeze(clouds) });
@@ -207,6 +226,7 @@
     let disposed = false;
     let animating = false;
     let frameId = null;
+    let lastRender = -Infinity;
 
     renderer.setPixelRatio(Math.min((root && root.devicePixelRatio) || 1, 2));
     renderer.setSize(width, height, false);
@@ -214,20 +234,21 @@
 
     const extent = Number(options.extent) > 0 ? Number(options.extent) : 11;
     const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 200);
-    camera.position.set(20, 17, 20);
+    camera.position.set(15, 16, 23);
     camera.lookAt(0, 1.2, 0);
     function frameCamera() {
       const aspect = width / height;
-      camera.left = -extent * aspect; camera.right = extent * aspect;
-      camera.top = extent; camera.bottom = -extent;
+      const halfHeight = Math.max(extent, 12 / aspect);
+      camera.left = -halfHeight * aspect; camera.right = halfHeight * aspect;
+      camera.top = halfHeight; camera.bottom = -halfHeight;
       camera.updateProjectionMatrix();
     }
     frameCamera();
 
     const scene = new THREE.Scene();
-    scene.add(new THREE.HemisphereLight(0xfffcf0, 0xb8c2cf, 2.1));
-    const sun = new THREE.DirectionalLight(0xffffff, 1.5);
-    sun.position.set(-6, 14, 9);
+    scene.add(new THREE.HemisphereLight(0xfff4df, 0x8e9bb3, 1.74));
+    const sun = new THREE.DirectionalLight(0xffebcf, 1.9);
+    sun.position.set(-8, 12, 6);
     scene.add(sun);
 
     const data = buildIsland(options.seed || 'kitty');
@@ -238,13 +259,14 @@
     const disposables = [];
     function instanced(list, size, parent) {
       if (!list.length) return null;
-      const geometry = new THREE.BoxGeometry(size, size, size);
+      const geometry = new THREE.BoxGeometry(1, 1, 1);
       const material = new THREE.MeshLambertMaterial({ color: 0xffffff });
       const mesh = new THREE.InstancedMesh(geometry, material, list.length);
       const matrix = new THREE.Matrix4();
       const color = new THREE.Color();
       list.forEach((voxel, index) => {
-        matrix.makeTranslation(voxel.x, voxel.y, voxel.z);
+        matrix.makeScale(voxel.width ?? size, voxel.height ?? size, voxel.depth ?? size);
+        matrix.setPosition(voxel.x, voxel.y, voxel.z);
         mesh.setMatrixAt(index, matrix);
         mesh.setColorAt(index, color.set(voxel.color));
       });
@@ -272,8 +294,11 @@
     function frame(time) {
       if (disposed || !animating) return;
       if (!shouldLoop()) { animating = false; frameId = null; return; }
-      pose(time);
-      render();
+      if (time - lastRender >= 32) {
+        lastRender = time;
+        pose(time);
+        render();
+      }
       frameId = requestFrame(frame);
     }
     function syncLoop() {

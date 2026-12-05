@@ -1265,7 +1265,7 @@
         document: doc,
         state: voxelState(snapshot),
         visible: false,
-        reducedMotion: state.prefs.reducedMotion,
+        reducedMotion: state.prefs.reducedMotion || prefersReducedMotion(),
         groundColor: themeGround() || '#edf8cc',
         selectionColor: themeToken('--ink') || '#1F2430',
         extent: 4.5, // one instance fills the stage; the camera never implies scale as data
@@ -1293,12 +1293,12 @@
     if (!voxel) return;
     voxel.setGround?.(themeGround());
     voxel.setSelectionColor?.(themeToken('--ink'));
-    voxel.setReducedMotion(state.prefs.reducedMotion);
+    voxel.setReducedMotion(state.prefs.reducedMotion || prefersReducedMotion());
     setVoxelVisibility();
   }
   function setVoxelVisibility() {
     if (!voxel) return;
-    const visible = ['project', 'sandboxes'].includes(routeKind(state.route));
+    const visible = routeKind(state.route) === 'sandboxes';
     voxel.setVisible(visible);
   }
   function updateVoxelSelection(snapshot) {
@@ -1383,6 +1383,16 @@
   function setIslandVisibility() {
     if (island) island.setVisible(routeKind(state.route) === 'project');
   }
+
+  const motionPreference = root.matchMedia?.('(prefers-reduced-motion: reduce)');
+  const onMotionPreferenceChange = () => {
+    syncIslandPrefs();
+    voxel?.setReducedMotion(state.prefs.reducedMotion || prefersReducedMotion());
+  };
+  motionPreference?.addEventListener?.('change', onMotionPreferenceChange);
+  root.addEventListener?.('beforeunload', () => {
+    motionPreference?.removeEventListener?.('change', onMotionPreferenceChange);
+  });
 
   // ---------- Onboarding tour ----------
 

@@ -74,7 +74,7 @@ test('settings keeps all nine groups and adds glyphs', () => {
 });
 
 test('studio hero island is brighter but keeps its tested voxel contract', () => {
-  assert.equal(island.COLORS.case, '#e6ebee');
+  assert.equal(island.COLORS.case, '#f2e1c1');
   assert.equal(island.COLORS.screen, '#79c4ea');
   assert.equal(island.COLORS.lime, '#c7f144');
   const built = island.buildIsland('kitty');

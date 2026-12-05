@@ -291,7 +291,7 @@
   'worlds.upAll':"Up all",
   'worlds.stopAll':"Stop all",
   'worlds.downAll':"Down all",
-  'worlds.stageNote':"Each cube is one live service from the Kiri listing. Colour is state only — no CPU, memory or uptime is drawn.",
+  'worlds.stageNote':"Each model represents a service in the Kiri listing. Colour is state only — no CPU, memory or uptime is drawn.",
   'worlds.emptyTitle':"No project open",
   'worlds.emptyBody':"Sandboxes come from the services in a manifest. Open one or more templates or files; each can run as many instances as you like.",
   'worlds.choose':"Choose a project",

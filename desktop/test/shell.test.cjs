@@ -103,7 +103,7 @@ test('CSP stays strict and every script/style/font/3D asset is local', () => {
 
 test('motion tokens are applied from the testable module and reduced motion is honoured', () => {
   assert.ok(shell.includes('motion.cssVariables({ reducedMotion: state.prefs.reducedMotion })'));
-  assert.ok(shell.includes('voxel.setReducedMotion(state.prefs.reducedMotion)'));
+  assert.ok(shell.includes('voxel.setReducedMotion(state.prefs.reducedMotion || prefersReducedMotion())'));
   assert.ok(shell.includes("data-reduced-motion = String(state.prefs.reducedMotion)") || shell.includes("dataset.reducedMotion = String(state.prefs.reducedMotion)"));
   assert.ok(read(path.join('styles', 'motion.css')).includes('@media (prefers-reduced-motion: reduce)'));
 });

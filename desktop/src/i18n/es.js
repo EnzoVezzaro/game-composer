@@ -291,7 +291,7 @@
   'worlds.upAll':"Arrancar todo",
   'worlds.stopAll':"Detener todo",
   'worlds.downAll':"Eliminar todo",
-  'worlds.stageNote':"Cada cubo es un servicio real de la lista de Kiri. El color solo indica el estado: no se dibuja CPU, memoria ni tiempo activo.",
+  'worlds.stageNote':"Cada modelo representa un servicio de la lista de Kiri. El color solo indica el estado: no se dibuja CPU, memoria ni tiempo activo.",
   'worlds.emptyTitle':"Ningún proyecto abierto",
   'worlds.emptyBody':"Los sandboxes salen de los servicios de un manifiesto. Abre una o más plantillas o archivos; cada uno puede tener tantas instancias como quieras.",
   'worlds.choose':"Elegir un proyecto",
