@@ -1,0 +1,62 @@
+{
+ "url": "http://127.0.0.1:54115/",
+ "platform": "md",
+ "opened": true,
+ "size": {
+  "innerWidth": 960,
+  "innerHeight": 672
+ },
+ "started": true,
+ "core": "genesis_plus_gx",
+ "gamepadStatus": "Gamepad: connected",
+ "frames": {
+  "boot": "0ef0ba5dd96038d8ffc54cbb67f15bee579fa3fbee941d12685eed2ec86ab381",
+  "idle": "7cfa6588a3eac4698c41565a5444529529b0e5ec54ee0057c1d4e4ff38d6d152",
+  "start": "e99e98c7557ab559b08032faaeb60f5ff43405b95790bb8b3bd0057ef6913dd8",
+  "a": "aabf165e3949630e8321daf3844c3c3ae78c9df6b5f12a589d70000fab8b58a8",
+  "start2": "eecadbe46aef4e9fe5c9774160329ef91307c01e1e30a122fc04943a7753bf75",
+  "right": "60fc7c5cc200b5b0e6749079cf2d16a60637b109d6844816cd92b5eccf7b2403",
+  "up": "60fc7c5cc200b5b0e6749079cf2d16a60637b109d6844816cd92b5eccf7b2403",
+  "a2": "5251d762d7c35ce5d375c3c208da184c3c3a5200ebe8b71891355be7fc9ea837",
+  "b": "ff9756f1404c54a89129f370d7769be8d53c0398d1b7e6be1abe871893c8f026",
+  "left": "6f3f7c542d6076ba098f6ae6528e1e7c8c73bc4981a0a560a5bf0142b0e60e15"
+ },
+ "distinct": 9,
+ "idleStatic": false,
+ "changedAfterInput": true,
+ "inputLogOk": 16,
+ "inputLogSample": [
+  {
+   "button": "START",
+   "index": 3,
+   "pressed": true,
+   "ok": true,
+   "t": 1796474297532,
+   "iso": "2026-12-05T12:38:17.532Z"
+  },
+  {
+   "button": "START",
+   "index": 3,
+   "pressed": false,
+   "ok": true,
+   "t": 1796474297730,
+   "iso": "2026-12-05T12:38:17.730Z"
+  },
+  {
+   "button": "BUTTON_2",
+   "index": 0,
+   "pressed": true,
+   "ok": true,
+   "t": 1796474298481,
+   "iso": "2026-12-05T12:38:18.481Z"
+  },
+  {
+   "button": "BUTTON_2",
+   "index": 0,
+   "pressed": false,
+   "ok": true,
+   "t": 1796474298682,
+   "iso": "2026-12-05T12:38:18.682Z"
+  }
+ ]
+}

@@ -212,9 +212,9 @@ The full file is [gamecomposer.yml](gamecomposer.yml); the format is specified i
 
 ## Consoles and the registry
 
-Consoles, games, controllers and templates come from the public registry, [**game-composer-registry**](https://github.com/EnzoVezzaro/game-composer-registry), a separate repo with its own CI. Kitty reads it from a pinned commit (tag `2026.11.29`) and checks the index and every download against its SHA-256. To add an entry, open an issue or pull request there; see [docs/REGISTRY.md](docs/REGISTRY.md).
+Consoles, games, controllers and templates come from the public registry, [**game-composer-registry**](https://github.com/EnzoVezzaro/game-composer-registry), a separate repo with its own CI. Kitty reads it from a pinned commit (tag `2026.11.29.1`) and checks the index and every download against its SHA-256. To add an entry, open an issue or pull request there; see [docs/REGISTRY.md](docs/REGISTRY.md).
 
-**Registry `2026.11.29`:** 15 consoles, 38 games, 14 controllers, 10 templates.
+**Registry `2026.11.29.1`:** 20 consoles, 46 games, 20 controllers, 10 templates.
 
 | Platform | Emulator (core) | Homebrew games |
 | --- | --- | --- |
@@ -224,10 +224,13 @@ Consoles, games, controllers and templates come from the public registry, [**gam
 | Game Boy Color | EmulatorJS gambatte and mGBA | 3 |
 | Game Boy Advance | EmulatorJS mGBA | 6 |
 | Atari 2600 | EmulatorJS Stella | 3 |
-| Master System | EmulatorJS SMS Plus | 1 |
+| Master System | EmulatorJS SMS Plus and PicoDrive | 4 |
+| Mega Drive / Genesis | EmulatorJS Genesis Plus GX and PicoDrive | 3 |
+| Atari Lynx | EmulatorJS Handy | 1 |
+| Atari 5200 | EmulatorJS a5200 | 1 |
 | Neo Geo Pocket, WonderSwan, Virtual Boy | EmulatorJS Mednafen and Beetle VB | bring your own |
 
-Controllers: a pad per platform, Xbox-style and PlayStation-style gamepads, a phone pad paired by QR, and the keyboard.
+Controllers: a pad per platform (including a Mega Drive 6-button pad, a Lynx pad and a 5200 controller), Xbox-style, PlayStation-style, 8BitDo-style and Switch Pro-style gamepads, an 8-button arcade stick, a phone pad paired by QR, and the keyboard.
 
 **Built in:** N64 through gopher64 1.2.4 (GPL-3.0) with *Tortimer* (MIT homebrew). Its image lives in [examples/n64](examples/n64), so the app adds it to the catalog itself. See [docs/N64-URL-SOURCES.md](docs/N64-URL-SOURCES.md).
 

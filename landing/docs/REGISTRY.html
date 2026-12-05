@@ -93,8 +93,8 @@ which is managed and released separately from this app. Everything is listed in 
 change.</p>
 <p>The app reads the index from a pinned commit:</p>
 <ul>
-<li>commit <code>ecdb90a49a0a7e5115421c53731a61543dde1f9a</code> (tag <code>2026.11.29</code>)</li>
-<li>index SHA-256 <code>75f02abd8e527f2c637a7f65f9105623c1cf71b4be41b9a446c9dcea62a2c830</code></li>
+<li>commit <code>12df9d4f888a24ed72b9be245baa1535f74d8f9a</code> (tag <code>2026.11.29.1</code>)</li>
+<li>index SHA-256 <code>5cff9d0bde961207dff53133eb3f8290e86eafd2fdd41ebd7c21aebe5e83b685</code></li>
 </ul>
 <p>What the registry holds at the pinned commit:</p>
 <p>Hosting rule for that repo only: a game binary is stored there only when its upstream license clearly allows<br />
@@ -117,18 +117,18 @@ commercial ROMs, BIOS files or firmware; you can load any game file from your ow
 </tr>
 <tr>
 <td>Consoles</td>
-<td>15</td>
-<td>JSNES (NES) and 13 EmulatorJS cores: NES (fceumm, nestopia), SNES (snes9x, plus the original EmulatorJS SNES entry), Game Boy and Game Boy Color (gambatte, mGBA), GBA (mGBA), Atari 2600 (Stella), Master System (SMS Plus), Neo Geo Pocket and WonderSwan (Mednafen), Virtual Boy (Beetle VB)</td>
+<td>20</td>
+<td>JSNES (NES) and 18 EmulatorJS cores: NES (fceumm, nestopia), SNES (snes9x, plus the original EmulatorJS SNES entry), Game Boy and Game Boy Color (gambatte, mGBA), GBA (mGBA), Mega Drive / Genesis (Genesis Plus GX, PicoDrive), Master System (SMS Plus, PicoDrive), Atari 2600 (Stella), Atari 5200 (a5200), Atari Lynx (Handy), Neo Geo Pocket and WonderSwan (Mednafen), Virtual Boy (Beetle VB)</td>
 </tr>
 <tr>
 <td>Games</td>
-<td>38</td>
+<td>46</td>
 <td>Open-licensed homebrew. Bundled only when the upstream license allows it, otherwise pinned by upstream URL and SHA-256</td>
 </tr>
 <tr>
 <td>Controllers</td>
-<td>14</td>
-<td>A pad per platform, Xbox-style and PlayStation-style gamepads, a phone pad (QR) and the keyboard</td>
+<td>20</td>
+<td>A pad per platform (including Mega Drive 6-button, Lynx and 5200 pads), Xbox-style, PlayStation-style, 8BitDo-style and Switch Pro-style gamepads, an 8-button arcade stick, a phone pad (QR) and the keyboard</td>
 </tr>
 </tbody>
 </table>
@@ -254,7 +254,7 @@ Cache: <code>GAMECOMPOSER_CACHE_DIR</code>, else the platform cache folder.</p>
 <code>tests/registry/test_registry_expanded.py</code> checks the expanded entry shapes and the CLI against<br />
 <code>tests/registry/fixtures/expanded-index.json</code>, a trimmed copy of the public index.<br />
 The <code>.log</code> files in <code>tests/registry/</code> are dated evidence from the earlier <code>v1.0.0</code> pin; a fresh<br />
-live check of the current <code>2026.11.29</code> pin is recorded in <a href="#">REPORT.md</a>.</p>
+live check of the <code>2026.11.29</code> pin is recorded in <a href="#">REPORT.md</a>; the <code>2026.11.29.1</code> pin was checked in the desktop app on 2026-12-05 (Discover counts plus a Mega Drive, Lynx and Atari 5200 world with input).</p>
 </div>
       <p class="doc-page__back"><a href="index.html">Back to all docs</a></p>
     </div>

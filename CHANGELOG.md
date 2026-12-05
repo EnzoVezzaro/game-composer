@@ -4,6 +4,16 @@ All notable changes to Kitty are recorded here. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+### Changed
+
+- The registry pin moves to `2026.11.29.1` (`12df9d4f`, index SHA-256 `5cff9d0b…`): 20 consoles, 46 games, 20 controllers, 10 templates. New: Mega Drive / Genesis (Genesis Plus GX, PicoDrive), a second Master System core (PicoDrive), Atari Lynx (Handy) and Atari 5200 (a5200). There are 8 homebrew games for these platforms, plus Mega Drive, Lynx, 5200, 8BitDo-style, Switch Pro-style and arcade-stick controllers.
+
+### Added
+
+- The `lynx` platform (Atari Lynx) in Discover filters, Controllers & input and the hardware art.
+- Native player window sizes for Mega Drive (320×224), Lynx (160×102), Atari 5200 (320×192) and Game Gear (160×144).
+- The ROM extensions `.smd`, `.bin` (pre-selects Mega Drive), `.lnx` and `.a52` for local games and folder import.
+
 ## [0.3.1] - 2026-12-01
 
 ### Changed

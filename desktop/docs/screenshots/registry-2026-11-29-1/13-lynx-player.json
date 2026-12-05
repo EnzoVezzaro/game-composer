@@ -1,0 +1,62 @@
+{
+ "url": "http://127.0.0.1:54209/",
+ "platform": "lynx",
+ "opened": true,
+ "size": {
+  "innerWidth": 1120,
+  "innerHeight": 714
+ },
+ "started": true,
+ "core": "handy",
+ "gamepadStatus": "Gamepad: connected",
+ "frames": {
+  "boot": "d28f2a39eaf849f1f9cb8309b2de444b56a479d9dd536902d2f595360154cb58",
+  "idle": "2a77e5b8bc448bd00a8e1d68a00ceb9f8762181eb80eac93cc2612f00cb70162",
+  "start": "0157f3b31e2588dbe739a0e77ff8f094052ada67671de89398cb8fc3f94f6aca",
+  "a": "f73ab8a4e14e7de9636519fb090bc1741e7dfd40f7bdab9dd8fe15c03214d1ed",
+  "start2": "cfa2af7ecdc8b9dc0643213197345a85304ab063da79d924660c6b1995c9bb3f",
+  "right": "cfa2af7ecdc8b9dc0643213197345a85304ab063da79d924660c6b1995c9bb3f",
+  "up": "cfa2af7ecdc8b9dc0643213197345a85304ab063da79d924660c6b1995c9bb3f",
+  "a2": "cfa2af7ecdc8b9dc0643213197345a85304ab063da79d924660c6b1995c9bb3f",
+  "b": "cfa2af7ecdc8b9dc0643213197345a85304ab063da79d924660c6b1995c9bb3f",
+  "left": "cfa2af7ecdc8b9dc0643213197345a85304ab063da79d924660c6b1995c9bb3f"
+ },
+ "distinct": 5,
+ "idleStatic": false,
+ "changedAfterInput": true,
+ "inputLogOk": 16,
+ "inputLogSample": [
+  {
+   "button": "START",
+   "index": 3,
+   "pressed": true,
+   "ok": true,
+   "t": 1796474377147,
+   "iso": "2026-12-05T12:39:37.147Z"
+  },
+  {
+   "button": "START",
+   "index": 3,
+   "pressed": false,
+   "ok": true,
+   "t": 1796474377349,
+   "iso": "2026-12-05T12:39:37.349Z"
+  },
+  {
+   "button": "BUTTON_2",
+   "index": 0,
+   "pressed": true,
+   "ok": true,
+   "t": 1796474378099,
+   "iso": "2026-12-05T12:39:38.099Z"
+  },
+  {
+   "button": "BUTTON_2",
+   "index": 0,
+   "pressed": false,
+   "ok": true,
+   "t": 1796474378297,
+   "iso": "2026-12-05T12:39:38.297Z"
+  }
+ ]
+}

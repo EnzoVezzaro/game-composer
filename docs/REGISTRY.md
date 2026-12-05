@@ -10,8 +10,8 @@ change.
 
 The app reads the index from a pinned commit:
 
-- commit `ecdb90a49a0a7e5115421c53731a61543dde1f9a` (tag `2026.11.29`)
-- index SHA-256 `75f02abd8e527f2c637a7f65f9105623c1cf71b4be41b9a446c9dcea62a2c830`
+- commit `12df9d4f888a24ed72b9be245baa1535f74d8f9a` (tag `2026.11.29.1`)
+- index SHA-256 `5cff9d0bde961207dff53133eb3f8290e86eafd2fdd41ebd7c21aebe5e83b685`
 
 What the registry holds at the pinned commit:
 
@@ -23,9 +23,9 @@ commercial ROMs, BIOS files or firmware; you can load any game file from your ow
 | Kind | Count | Notes |
 |---|---|---|
 | Templates | 10 | NES and SNES sandboxes |
-| Consoles | 15 | JSNES (NES) and 13 EmulatorJS cores: NES (fceumm, nestopia), SNES (snes9x, plus the original EmulatorJS SNES entry), Game Boy and Game Boy Color (gambatte, mGBA), GBA (mGBA), Atari 2600 (Stella), Master System (SMS Plus), Neo Geo Pocket and WonderSwan (Mednafen), Virtual Boy (Beetle VB) |
-| Games | 38 | Open-licensed homebrew. Bundled only when the upstream license allows it, otherwise pinned by upstream URL and SHA-256 |
-| Controllers | 14 | A pad per platform, Xbox-style and PlayStation-style gamepads, a phone pad (QR) and the keyboard |
+| Consoles | 20 | JSNES (NES) and 18 EmulatorJS cores: NES (fceumm, nestopia), SNES (snes9x, plus the original EmulatorJS SNES entry), Game Boy and Game Boy Color (gambatte, mGBA), GBA (mGBA), Mega Drive / Genesis (Genesis Plus GX, PicoDrive), Master System (SMS Plus, PicoDrive), Atari 2600 (Stella), Atari 5200 (a5200), Atari Lynx (Handy), Neo Geo Pocket and WonderSwan (Mednafen), Virtual Boy (Beetle VB) |
+| Games | 46 | Open-licensed homebrew. Bundled only when the upstream license allows it, otherwise pinned by upstream URL and SHA-256 |
+| Controllers | 20 | A pad per platform (including Mega Drive 6-button, Lynx and 5200 pads), Xbox-style, PlayStation-style, 8BitDo-style and Switch Pro-style gamepads, an 8-button arcade stick, a phone pad (QR) and the keyboard |
 
 Built in, not in the registry: the N64 console (gopher64 1.2.4), its pad and the example game *Tortimer*.
 The app adds them from `gamecomposer/local_catalog.py`, because the N64 image is built from
@@ -128,4 +128,5 @@ Tests: `tests/registry/test_registry.py` uses a fake in-memory registry and need
 `tests/registry/test_registry_expanded.py` checks the expanded entry shapes and the CLI against
 `tests/registry/fixtures/expanded-index.json`, a trimmed copy of the public index.
 The `.log` files in `tests/registry/` are dated evidence from the earlier `v1.0.0` pin; a fresh
-live check of the current `2026.11.29` pin is recorded in [REPORT.md](internal/REPORT.md).
+live check of the `2026.11.29` pin is recorded in [REPORT.md](internal/REPORT.md); the `2026.11.29.1` pin was checked in the desktop app on 2026-12-05 (Discover counts plus a Mega Drive, Lynx and Atari 5200 world with input), see [desktop/docs/screenshots/registry-2026-11-29-1](../desktop/docs/screenshots/registry-2026-11-29-1/README.md).
+`tests/registry/test_registry_pin.py` checks the pin against `tests/registry/fixtures/pinned-index-2026.11.29.1.json`, a byte-for-byte copy of the pinned index.
