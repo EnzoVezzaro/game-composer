@@ -257,7 +257,10 @@ function onClientText(client, text) {
     return broadcastText({ t: "status", paused, pausedReason });
   }
   if (msg.t === "reset") {
-    nes.reset();
+    if (nes.romData === null) return sendJson(client, { t: "error", message: "cartridge unavailable" });
+    // JSNES reset() recreates the mapper without loading the cartridge banks.
+    nes.reloadROM();
+    pausedReason = null;
     paused = false;
     return broadcastText({ t: "reset", frame });
   }

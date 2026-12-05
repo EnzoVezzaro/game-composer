@@ -1192,6 +1192,7 @@
     selectRow: (key) => setState({ selected: key }),
     openTemplate: (id) => openProject(() => desktop?.openTemplate(id), id),
     openProjectFile: () => openProject(() => desktop?.openProject(), null),
+    startCreatedProject: (configPath) => runAction('up', { configPath, instance: '1', services: [] }),
     // Create writes a sandbox on disk in this session; add the returned
     // project to the opened list at once so Worlds builds its rows from it
     // instead of leaving the new sandbox under "Other sandboxes" until restart.
@@ -1206,15 +1207,13 @@
         projectId: project.projectId || project.id || '',
         origin,
       };
-      // The main process keeps its own open-project map; without it every
-      // status poll, Logs, Stop and Down fail with "not open in this window".
-      // Listing first lets main accept the new manifest, then restore loads
-      // the manifest as written (with the sandbox's real name).
-      try {
-        await desktop.listSandboxes();
-        const restored = await desktop.restoreProject(configPath);
-        if (restored && typeof restored === 'object') opened = { ...opened, ...restored, configPath, origin };
-      } catch { /* the renderer copy still shows the rows; main-side actions report their own error */ }
+      if (!project.configPath || !project.projectId || !project.config) {
+        try {
+          await desktop.listSandboxes();
+          const restored = await desktop.restoreProject(configPath);
+          if (restored && typeof restored === 'object') opened = { ...opened, ...restored, configPath, origin };
+        } catch { /* The legacy create result may have no Kiri record. */ }
+      }
       await openProject(() => opened, opened.projectId || opened.id || 'file');
       await refresh({ quiet: true });
       return snapshot();

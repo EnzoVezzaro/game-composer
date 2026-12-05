@@ -9,11 +9,12 @@
 
 const os = require('node:os');
 const path = require('node:path');
-const { createPadSession } = require('../virtual-controller/pad-session.cjs');
-const { createPadServer, READY_PATH, READY_HEADER } = require('../virtual-controller/pad-server.cjs');
-const { profileFor } = require('../virtual-controller/pad-input.cjs');
-const { createQuickTunnel, findCloudflared, reapStaleTunnel } = require('../virtual-controller/tunnel.cjs');
-const qr = require('../virtual-controller/qr.cjs');
+const { resolveControllerModule } = require('./bundle-paths.cjs');
+const { createPadSession } = require(resolveControllerModule('pad-session.cjs'));
+const { createPadServer, READY_PATH, READY_HEADER } = require(resolveControllerModule('pad-server.cjs'));
+const { profileFor } = require(resolveControllerModule('pad-input.cjs'));
+const { createQuickTunnel, findCloudflared, reapStaleTunnel } = require(resolveControllerModule('tunnel.cjs'));
+const qr = require(resolveControllerModule('qr.cjs'));
 
 const TICK_MS = 1000;
 

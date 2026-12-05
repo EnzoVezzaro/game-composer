@@ -4,7 +4,8 @@
 'use strict';
 
 const { createRemotePad } = require('./remote-pad.cjs');
-const { injectionScript } = require('../virtual-controller/pad-input.cjs');
+const { resolveControllerModule } = require('./bundle-paths.cjs');
+const { injectionScript } = require(resolveControllerModule('pad-input.cjs'));
 
 // Runs in the player page after load: the overlay's existing Phone controller
 // button (hidden by default on most engines) now opens Kitty's dialog. The

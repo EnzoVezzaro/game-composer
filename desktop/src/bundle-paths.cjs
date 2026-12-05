@@ -3,6 +3,7 @@
 // From a checkout that is the repository itself. A packaged Kitty.app carries
 // the same files under Contents/Resources/repo (electron-builder extraResources).
 const path = require('node:path');
+const fs = require('node:fs');
 
 const PACKAGED_ROOT = 'repo';
 
@@ -14,4 +15,14 @@ function resolveRepositoryRoot({ isPackaged = false, resourcesPath = '', sourceD
   return path.resolve(sourceDirectory, '../..');
 }
 
-module.exports = { resolveRepositoryRoot, PACKAGED_ROOT };
+function resolveControllerModule(name, { resourcesPath = process.resourcesPath, platform = process.platform } = {}) {
+  if (platform === 'darwin' && resourcesPath) {
+    // electron-builder puts this directory in extraResources for the Node
+    // controller subprocess and omits those same files from app.asar.
+    const bundled = path.join(resourcesPath, PACKAGED_ROOT, 'desktop', 'virtual-controller');
+    if (fs.existsSync(bundled)) return path.join(bundled, name);
+  }
+  return path.join(__dirname, '..', 'virtual-controller', name);
+}
+
+module.exports = { resolveRepositoryRoot, resolveControllerModule, PACKAGED_ROOT };

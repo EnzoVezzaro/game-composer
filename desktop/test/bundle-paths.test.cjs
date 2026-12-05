@@ -1,8 +1,9 @@
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const fs = require('node:fs');
+const os = require('node:os');
 const test = require('node:test');
-const { resolveRepositoryRoot } = require('../src/bundle-paths.cjs');
+const { resolveRepositoryRoot, resolveControllerModule } = require('../src/bundle-paths.cjs');
 
 test('a checkout resolves to the repository two folders above desktop/src', () => {
   const root = resolveRepositoryRoot({ isPackaged: false, sourceDirectory: path.join('/work', 'repo', 'desktop', 'src') });
@@ -20,6 +21,20 @@ test('a packaged app resolves to Contents/Resources/repo', () => {
 
 test('a packaged app without resourcesPath fails loudly', () => {
   assert.throws(() => resolveRepositoryRoot({ isPackaged: true }), /resourcesPath/);
+});
+
+test('on macOS the main process can load controller modules outside app.asar', (t) => {
+  const resourcesPath = fs.mkdtempSync(path.join(os.tmpdir(), 'kitty-bundle-paths-'));
+  t.after(() => fs.rmSync(resourcesPath, { recursive: true, force: true }));
+  const options = { resourcesPath, platform: 'darwin' };
+  const moduleName = 'pad-input.cjs';
+  const source = path.resolve(__dirname, '../virtual-controller', moduleName);
+  assert.equal(resolveControllerModule(moduleName, options), source);
+
+  const bundled = path.join(resourcesPath, 'repo', 'desktop', 'virtual-controller');
+  fs.mkdirSync(bundled, { recursive: true });
+  fs.writeFileSync(path.join(bundled, moduleName), 'module.exports = "extraResources";');
+  assert.equal(require(resolveControllerModule(moduleName, options)), 'extraResources');
 });
 
 test('electron-builder config bundles every repository path the app reads', () => {

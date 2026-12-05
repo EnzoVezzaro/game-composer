@@ -72,6 +72,7 @@ function isLoopbackUrl(value) {
 // registry URL) can never be chosen by the page: they come from the environment.
 const REGISTRY_OPERATION = /^(registry|library|manifest|sandbox)\.[A-Za-z]{1,40}$/;
 const MAX_REGISTRY_PAYLOAD_BYTES = 256 * 1024;
+const CREATE_OPERATIONS = new Set(['sandbox.create', 'sandbox.createLocal', 'sandbox.createFromUrls', 'sandbox.createFromTemplateSource']);
 const RENDERER_FORBIDDEN_KEYS = Object.freeze(['dataDir', 'cacheDir', 'registryUrl']);
 function registryPayload(request) {
   if (!request || typeof request.operation !== 'string' || !REGISTRY_OPERATION.test(request.operation)
@@ -237,7 +238,12 @@ function createDesktopHandlers({
     const settings = storedSettings();
     if (payload.registryUrl === undefined && /^https:\/\//.test(settings.registry?.url || '')) payload.registryUrl = settings.registry.url;
     if (payload.dataDir === undefined && settings.library?.dataFolder) payload.dataDir = settings.library.dataFolder;
-    return createPythonRequestTransport({ repositoryRoot, pythonExecutable: python.executable, extraEnv: runtimeEnv(settings) }).invoke(request.operation, payload);
+    const result = await createPythonRequestTransport({ repositoryRoot, pythonExecutable: python.executable, extraEnv: runtimeEnv(settings) }).invoke(request.operation, payload);
+    if (!result.ok || !CREATE_OPERATIONS.has(request.operation)) return result;
+    // The new project can be opened before any Kiri container exists.
+    const project = result.data;
+    const origin = { kind: 'created', id: project.id };
+    return { ...result, data: { ...project, ...await loadProject(project.manifestPath, origin) } };
   });
   ipcMain.handle('manifest:schema', async () => JSON.parse(fs.readFileSync(path.join(repositoryRoot, 'specs/game-compose.schema.json'), 'utf8')));
   ipcMain.handle('file:pickRom', async () => {

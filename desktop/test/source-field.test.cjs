@@ -94,8 +94,19 @@ function harness(responses = {}) {
   };
   const find = (selector) => panel.querySelector(selector);
   const submit = async () => { await find('form').dispatch('submit'); await flush(); };
-  return { panel: createLibraryPanel(ctx), calls, picks, find, submit };
+  return { panel: createLibraryPanel(ctx), calls, picks, find, submit, ctx };
 }
+
+test('rebuilding the template source input publishes the saved path on initialization', () => {
+  const saved = { mode: 'path', path: '/fixtures/nes-homebrew', url: '', sha256: '' };
+  const updates = [];
+  const input = field.createSourceInput(harness().ctx, {
+    kind: 'template', mode: saved.mode, folder: 'only', values: saved,
+    onChange: values => updates.push(values),
+  });
+  assert.deepEqual(updates, [saved]);
+  assert.equal(input.inputs.path.value, saved.path);
+});
 
 test('Add console offers registry setup and URL or file', async () => {
   i18n.setLocale('en');

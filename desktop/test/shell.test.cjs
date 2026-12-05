@@ -74,7 +74,7 @@ test('shell exposes one navigation entry point and never simulates an assistant'
   assert.ok(shell.includes('Object.assign(studio, { navigate, back'));
   assert.ok(!/chatbot|assistant|simulated\s+ai|fake\s+ai/i.test(shell));
   assert.ok(!shell.includes('sandbox.create(')); // creation goes through validated IPC only
-  assert.ok(shell.includes("start: true"));
+  assert.ok(shell.includes("start: false"));
 });
 
 test('CSP stays strict and every script/style/font/3D asset is local', () => {

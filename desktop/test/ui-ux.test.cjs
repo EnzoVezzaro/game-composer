@@ -105,6 +105,12 @@ test('describeError hints: missing container, missing deps, unknown code fallbac
   });
 });
 
+test('a refused asset download points to the source, even when Kiri is ready', () => {
+  const error = core.describeError(new Error('up failed: could not download asset https://example.test/core.js: Connection refused'));
+  assert.equal(error.title, 'Could not download a required asset');
+  assert.match(error.next, /source URL.*Retry/);
+});
+
 // ---------- Renderer (mock DOM) ----------
 
 const TEMPLATES = [

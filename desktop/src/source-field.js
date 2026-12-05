@@ -72,7 +72,7 @@
   }
 
   // UI: a two-option toggle (URL / Path) with the matching fields.
-  // ctx: { node, button, t, desktop }. options: { kind, folder: 'allow'|'only'|'never', mode, onChange }.
+  // ctx: { node, button, t, desktop }. options: { kind, folder: 'allow'|'only'|'never', mode, values, onChange }.
   function createSourceInput(ctx, options = {}) {
     const { node, button, t, desktop } = ctx;
     const state = { mode: MODES.includes(options.mode) ? options.mode : 'path' };
@@ -80,6 +80,9 @@
     const url = node('input', { type: 'url', name: 'url', inputmode: 'url', 'aria-label': t('source.url'), placeholder: 'https://', autocomplete: 'off' });
     const sha256 = node('input', { type: 'text', name: 'sha256', 'aria-label': t('source.sha256'), placeholder: t('source.shaHint'), spellcheck: 'false', autocomplete: 'off' });
     const path = node('input', { type: 'text', name: 'source-path', 'aria-label': t('source.path'), placeholder: t('source.pathHint'), spellcheck: 'false' });
+    for (const [key, input] of Object.entries({ url, sha256, path })) {
+      input.value = options.values?.[key] || '';
+    }
     const pick = (folder) => async () => {
       try {
         const picked = await desktop.pickPath({ folder });

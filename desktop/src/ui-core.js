@@ -39,6 +39,11 @@
       next: 'Install and start Kiri, make sure the kiri command is on PATH, then press Refresh status.',
     },
     {
+      test: /could not download asset/i,
+      title: 'Could not download a required asset',
+      next: 'Check the source URL and network connection, then press Retry.',
+    },
+    {
       test: /cannot connect|connection refused|daemon (is )?not running|Kiri command timed out/i,
       title: 'Kiri is not responding',
       next: 'Open the Kiri app and wait until it reports ready, then press Refresh status.',

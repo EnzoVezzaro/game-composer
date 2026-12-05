@@ -44,12 +44,31 @@ function bridge() {
 const settle = async () => { for (let i = 0; i < 12; i += 1) await flush(); };
 
 test('shell opens the project returned by sandbox.create before navigating to Worlds', () => {
-  // The create result is captured (not discarded) and handed to the renderer,
-  // which is the only place that owns the opened-project list.
-  assert.match(shellSource, /const created = await request\(operation, payload\);/);
-  assert.match(shellSource, /await openCreatedSandbox\(created, w\);/);
-  assert.match(shellSource, /await studio\.openCreatedProject\(\{/);
-  assert.match(shellSource, /configPath = created\.manifestPath \|\| created\.configPath/);
+  assert.match(shellSource, /manifestText: w\.manifestText, start: false/);
+  assert.match(shellSource, /const created = await request\(operation, payload\);[\s\S]+await studio\.openCreatedProject\(created\);[\s\S]+await studio\.startCreatedProject\(created\.configPath\);/);
+});
+
+test('a launch failure can retry the same newly created project before Kiri lists it', async () => {
+  const desktop = bridge();
+  const calls = [];
+  desktop.runLifecycle = async (request) => {
+    if (request.operation !== 'up') return { output: '' };
+    calls.push(request);
+    if (calls.length === 1) throw new Error('emulator source unavailable');
+    desktop.kiri.push(record(NEW_PATH, 'new-project-id', 'nes'));
+    return { output: 'started' };
+  };
+  const { el, window } = loadRenderer(desktop);
+  await settle();
+  const studio = window.GCStudio;
+  await studio.openCreatedProject({ configPath: NEW_PATH, projectId: 'new-project-id', config: NEW_CONFIG });
+  await studio.startCreatedProject(NEW_PATH);
+  assert.match(el('sandbox-error-detail').textContent, /emulator source unavailable/);
+  await el('retry-action').click();
+  await settle();
+  assert.equal(calls.length, 2);
+  assert.deepEqual(calls[1], calls[0]);
+  assert.equal(studio.snapshot().instances.find(row => row.service === 'nes' && row.project === 'Created Sandbox')?.status, 'running');
 });
 
 test('a newly created sandbox joins opened projects and Worlds rows in the same session', async () => {

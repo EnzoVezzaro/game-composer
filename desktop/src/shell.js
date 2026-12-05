@@ -706,11 +706,10 @@
     const fields = root.GCSourceField;
     const saved = w.templateSource || { mode: 'url', url: '', sha256: '', path: '' };
     const input = fields.createSourceInput({ node, button, t, desktop: api }, {
-      kind: 'template', mode: saved.mode, folder: 'only',
+      kind: 'template', mode: saved.mode, folder: 'only', values: saved,
       onChange: (values) => { w.templateSource = values; },
       onError: (error) => showError(error),
     });
-    Object.entries({ url: saved.url, sha256: saved.sha256, path: saved.path }).forEach(([key, value]) => { input.inputs[key].value = value || ''; });
     const load = button(t('create.templateLoad'), async () => {
       w.templateSource = input.values();
       const problems = fields.validateSource(w.templateSource, t);
@@ -842,30 +841,10 @@
     input.setAttribute('aria-invalid', 'true');
     input.focus();
   }
-  // A successful create writes and starts the sandbox, but the renderer keeps
-  // its own opened-project list: refreshing Kiri alone leaves the new sandbox
-  // under "Other sandboxes". Open the project the create API returned so its
-  // Worlds rows appear in this session, without an app restart.
-  async function openCreatedSandbox(created, wizard) {
-    if (!created || typeof studio.openCreatedProject !== 'function') return;
-    const configPath = created.manifestPath || created.configPath;
-    if (typeof configPath !== 'string' || !configPath) return;
-    let config = wizard.document;
-    if (!config && wizard.manifestText) {
-      try { config = (await request('manifest.parse', { text: wizard.manifestText })).document; } catch { /* Kiri records still supply the rows */ }
-    }
-    await studio.openCreatedProject({
-      ...created,
-      configPath,
-      projectId: created.projectId || created.id,
-      config: config || {},
-      origin: { kind: 'created', id: created.id || configPath },
-    });
-  }
   async function createSandbox() {
     const w = state.wizard;
     const payload = {
-      name: w.name, description: w.description, manifestText: w.manifestText, start: true,
+      name: w.name, description: w.description, manifestText: w.manifestText, start: false,
     };
     let operation = 'sandbox.create';
     if (w.source.type === 'template') payload.templateId = w.source.id;
@@ -888,11 +867,12 @@
       Object.assign(payload, { gameId: w.source.id, consoleId: w.consoleId, controllerId: w.controllerId || undefined });
     }
     const created = await request(operation, payload);
-    try { await openCreatedSandbox(created, w); } catch { /* the sandbox exists; a UI-open failure must not hide success */ }
     state.wizard = null;
     setNotice(t('create.created'));
+    await studio.openCreatedProject(created);
     navigate('sandboxes', { keepNotice: true });
-    if (studio.refresh) await studio.refresh();
+    // A failed start stays in Worlds, where Retry targets the existing project.
+    await studio.startCreatedProject(created.configPath);
   }
 
   // ---------- Manifest split editor (shared with Configure) ----------

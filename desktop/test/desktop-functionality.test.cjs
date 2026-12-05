@@ -1,4 +1,6 @@
 const path = require('node:path');
+const fs = require('node:fs');
+const os = require('node:os');
 const assert = require('node:assert/strict');
 const test = require('node:test');
 const { createDesktopHandlers, LIFECYCLE_OPERATIONS } = require('../src/main.cjs');
@@ -40,6 +42,36 @@ test('bridge errors are surfaced with recovery guidance and operation detail', a
 test('invalid manifest is reported as an actionable project error', async () => {
   const { handlers } = harness({ invoke: async () => { throw new Error('Invalid YAML manifest: expected mapping'); } });
   await assert.rejects(handlers.get('project:open')(), /manifest is invalid.*Correct the reported manifest issue/);
+});
+
+test('a successful create reply registers the written manifest before its first Up', async (t) => {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'kitty-create-reply-'));
+  t.after(() => fs.rmSync(directory, { recursive: true, force: true }));
+  const manifestPath = path.join(directory, 'gamecomposer.yml');
+  const executable = path.join(directory, 'python');
+  const reply = path.join(directory, 'reply.json');
+  fs.writeFileSync(executable, '#!/bin/sh\ncat "$(dirname "$0")/reply.json"\n', { mode: 0o700 });
+  const handlers = new Map();
+  createDesktopHandlers({
+    ipcMain: { handle: (name, fn) => handlers.set(name, fn) },
+    dialog: {},
+    repositoryRoot: path.resolve(__dirname, '../..'),
+    pythonLocator: async () => ({ ok: true, executable }),
+    transportFactory: () => ({ invoke: async ({ operation }) => (
+      operation === 'config' ? JSON.stringify({ name: 'created', services: { nes: {} } }) : 'started'
+    ) }),
+  });
+  const call = () => handlers.get('registry:request')({}, { operation: 'sandbox.createFromTemplateSource', payload: { start: false } });
+  const failure = { ok: false, error: { message: 'invalid template' } };
+  fs.writeFileSync(reply, JSON.stringify(failure));
+  assert.deepEqual(await call(), failure);
+
+  fs.writeFileSync(reply, JSON.stringify({ ok: true, data: { id: 'created', manifestPath } }));
+  const created = await call();
+  assert.equal(created.data.configPath, manifestPath);
+  assert.equal(created.data.config.name, 'created');
+  const result = await handlers.get('lifecycle:run')({}, { operation: 'up', configPath: manifestPath, services: ['nes'] });
+  assert.equal(result.output, 'started');
 });
 
 test('active operations are aborted when desktop lifecycle cleanup runs', async () => {
