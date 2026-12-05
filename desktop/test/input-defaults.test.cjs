@@ -129,7 +129,7 @@ test('Test input panel: lights the pressed control, reports gamepads, stops once
     createElement: (tag) => element(tag),
   };
   function element(tag) {
-    const node = { tagName: tag.toUpperCase(), children: [], dataset: {}, textContent: '', classList: new Set(),
+    const node = { tagName: tag.toUpperCase(), children: [], dataset: {}, setAttribute() {}, textContent: '', classList: new Set(),
       append(...items) { this.children.push(...items); }, replaceChildren(...items) { this.children = items; } };
     node.classList.toggle = (name, on) => (on ? node.classList.add(name) : node.classList.delete(name));
     return node;
@@ -138,22 +138,44 @@ test('Test input panel: lights the pressed control, reports gamepads, stops once
   body.querySelector = (selector) => body.children.find((tr) => selector.includes(`"${tr.dataset.control}"`));
   const select = { value: 'n64', addEventListener() {} };
   const pads = element('output'); const last = element('output');
+  const fallback = { hidden: true };
+  const modelEvents = {};
+  const model = {
+    open: false, canvas: null,
+    addEventListener: (type, fn) => { modelEvents[type] = fn; },
+    removeEventListener: (type) => { delete modelEvents[type]; },
+    append(canvas) { this.canvas = canvas; canvas.remove = () => { this.canvas = null; }; },
+    querySelector: (selector) => selector === 'canvas' ? model.canvas : fallback,
+  };
   const panel = { isConnected: true, ownerDocument: doc, querySelector: (selector) => ({
-    '[data-input-test-platform]': select, '[data-input-map] tbody': body, '[data-input-gamepads]': pads, '[data-input-last]': last,
+    '[data-input-test-platform]': select, '[data-input-map] tbody': body, '[data-input-gamepads]': pads, '[data-input-last]': last, '[data-input-model]': model,
   })[selector] };
   let buttons = [];
   const frames = [];
   const win = { navigator: { getGamepads: () => [{ id: 'Test Pad', buttons }] }, requestAnimationFrame: (fn) => frames.push(fn), cancelAnimationFrame() {} };
+  let allocations = 0;
+  let disposals = 0;
+  let modelTargets;
+  win.GCInputController = { createControllerScene(canvas) {
+    assert.deepEqual([canvas.width, canvas.height], [320, 160]);
+    allocations++;
+    return { setPressed: (targets) => { modelTargets = [...targets]; }, dispose: () => { disposals++; } };
+  } };
   const catalog = [{ kind: 'controller', id: 'n64-pad', buttons: ['a', 'b', 'dpad'], defaultMapping: { n64: { a: 'south', b: 'east', dpad: 'dpad' } }, keyboardFallback: { a: 'X', b: 'Z', dpad: 'Arrow keys' } }];
   const rows = input.groupPlatforms([{ kind: 'console', id: 'c', platform: 'n64' }, ...catalog], {});
   const t = (key, params = {}) => `${key}${Object.values(params).length ? `:${Object.values(params).join('|')}` : ''}`;
   mount(panel, { rows, catalog, library: {}, defaults: {}, t, win, doc });
   assert.deepEqual(body.children.map((tr) => tr.dataset.control), ['a', 'b', 'dpad']);
   assert.equal(pads.textContent, 'settings.input.gamepadList:1|Test Pad');
+  assert.equal(allocations, 0, 'collapsed preview never creates a renderer');
+  model.open = true;
+  modelEvents.toggle();
+  assert.equal(allocations, 1);
   let prevented = false;
   listeners.keydown({ key: 'x', code: 'KeyX', target: {}, preventDefault: () => { prevented = true; } });
   assert.ok(body.children[0].classList.has('is-pressed') && prevented);
   assert.equal(last.textContent, 'settings.input.pressedKey:x|a');
+  assert.deepEqual(modelTargets, ['south']);
   frames.shift()();
   assert.ok(body.children[0].classList.has('is-pressed'), 'a held key stays lit while the gamepad poll runs');
   listeners.keyup({ key: 'x', code: 'KeyX', target: {} });
@@ -164,8 +186,17 @@ test('Test input panel: lights the pressed control, reports gamepads, stops once
   frames.shift()();
   assert.ok(body.children[1].classList.has('is-pressed'));
   assert.equal(last.textContent, 'settings.input.pressedPad:east|b');
+  assert.deepEqual(modelTargets, ['east']);
+  model.open = false;
+  modelEvents.toggle();
+  assert.equal(disposals, 1);
+  model.open = true;
+  modelEvents.toggle();
+  assert.equal(allocations, 2);
   panel.isConnected = false;
   frames.shift()();
   assert.equal(listeners.keydown, undefined, 'removed from the page: listeners are gone');
   assert.equal(frames.length, 0, 'and polling stopped');
+  assert.equal(disposals, 2);
+  assert.equal(model.canvas, null);
 });

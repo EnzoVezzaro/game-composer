@@ -190,6 +190,9 @@
       `<div class="settings-control"><output data-input-gamepads>${escape(t('settings.input.noGamepad'))}</output></div></div>` +
       `<div class="settings-row settings-fact"><span class="settings-label">${escape(t('settings.input.lastPress'))}</span>` +
       `<div class="settings-control"><output data-input-last aria-live="polite">${escape(t('settings.input.pressSomething'))}</output></div></div>` +
+      `<details class="input-model" data-input-model><summary>${escape(t('settings.input.model'))}</summary>` +
+      `<p class="settings-note">${escape(t('settings.input.modelNote'))}</p>` +
+      `<p class="settings-note" data-input-model-fallback hidden>${escape(t('settings.input.modelUnavailable'))}</p></details>` +
       `<table class="input-map" data-input-map><caption>${escape(t('settings.input.mapCaption'))}</caption>` +
       `<thead><tr><th scope="col">${escape(t('settings.input.colControl'))}</th><th scope="col">${escape(t('settings.input.colGamepad'))}</th><th scope="col">${escape(t('settings.input.colKeyboard'))}</th></tr></thead><tbody></tbody></table>` +
       `</div>`;

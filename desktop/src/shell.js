@@ -199,6 +199,8 @@
     const target = String(route || 'project');
     if (target !== state.route) nav.go(target);
     state.route = target;
+    stopInputTest?.();
+    stopInputTest = null;
     state.epoch = (state.epoch || 0) + 1;
     state.error = null;
     if (!options.keepNotice) { state.notice = ''; setNotice(''); }
@@ -1125,7 +1127,11 @@
     }
   }
 
+  let stopInputTest = null;
   function paintSettings(group, epoch, { keepFocus = false, status = '' } = {}) {
+    if (stale(epoch)) return;
+    stopInputTest?.();
+    stopInputTest = null;
     const settings = state.settings;
     const context = { detected: state.detected, registryStatus: registryStatusForSettings(), controllers: controllersForSettings() };
     const host = html(root.GCSettingsView.render(settings, t, group, context));
@@ -1204,7 +1210,7 @@
     }));
     const inputTest = host.querySelector('[data-input-test]');
     if (inputTest && root.GCInputTest) {
-      root.GCInputTest.mount(inputTest, {
+      stopInputTest = root.GCInputTest.mount(inputTest, {
         rows: controllersForSettings()?.platforms || [], catalog: state.catalog, library: state.library || {},
         defaults: settings.controllers?.defaults || {}, t, doc,
       });

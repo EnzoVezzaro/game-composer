@@ -298,3 +298,8 @@ input.switch:focus-visible { outline: 2px solid var(--focus); outline-offset: 2p
 .source-input .file-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .source-input .file-row input { flex: 1 1 220px; min-width: 0; }
 .source-fields[hidden] { display: none; }
+
+.input-model { margin-top: 8px; }
+.input-model summary { width: fit-content; cursor: pointer; font-weight: 600; }
+.input-model summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.input-model canvas { display: block; width: min(100%, 320px); height: auto; }

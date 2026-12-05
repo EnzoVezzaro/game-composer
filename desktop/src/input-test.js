@@ -4,7 +4,7 @@
 // saved. The panel stops itself once its markup leaves the document.
 (function (root, factory) { const value = factory(root); if (typeof module === 'object' && module.exports) module.exports = value; else root.GCInputTest = value; })(typeof window !== 'undefined' ? window : globalThis, function (root) {
   const INPUT = (root && root.GCInputDefaults) || (typeof require === 'function' ? require('./input-defaults.js') : null);
-  const FORM_TAGS = new Set(['INPUT', 'SELECT', 'TEXTAREA', 'BUTTON']);
+  const FORM_TAGS = new Set(['INPUT', 'SELECT', 'TEXTAREA', 'BUTTON', 'SUMMARY']);
 
   // options: { rows, catalog, library, defaults, t, win, doc }
   function mount(panel, options = {}) {
@@ -18,7 +18,33 @@
     const body = panel.querySelector('[data-input-map] tbody');
     const padsOut = panel.querySelector('[data-input-gamepads]');
     const lastOut = panel.querySelector('[data-input-last]');
+    const visual = panel.querySelector('[data-input-model]');
+    const fallback = visual?.querySelector('[data-input-model-fallback]');
+    let preview;
     let mapping = [];
+    const keysToTargets = new Map();
+    function updatePreview() {
+      preview?.setPressed(new Set([...previous, ...keysToTargets.values()]));
+    }
+    function disposePreview() {
+      preview?.dispose();
+      preview = null;
+      visual?.querySelector('canvas')?.remove();
+    }
+    function togglePreview() {
+      if (!visual.open) { disposePreview(); return; }
+      if (stopped || preview) return;
+      const canvas = doc.createElement('canvas');
+      canvas.width = 320;
+      canvas.height = 160;
+      canvas.setAttribute('aria-hidden', 'true');
+      preview = win.GCInputController?.createControllerScene(canvas, win.THREE, win.devicePixelRatio);
+      fallback.hidden = Boolean(preview);
+      if (preview) {
+        visual.append(canvas);
+        updatePreview();
+      }
+    }
     let previous = new Set();
     const keysHeld = new Set(); // controls held on the keyboard
     let padHeld = new Set(); // controls held on a gamepad
@@ -45,6 +71,8 @@
       const platform = select?.value || rows[0]?.platform || '';
       mapping = INPUT.mappingRows(profileFor(platform), platform, registryById);
       keysHeld.clear();
+      keysToTargets.clear();
+      updatePreview();
       if (!body) return;
       body.replaceChildren(...mapping.map((entry) => {
         const tr = doc.createElement('tr');
@@ -60,12 +88,21 @@
 
     function onKey(event, down) {
       if (stopped || !live()) return;
-      if (FORM_TAGS.has(event.target?.tagName)) return;
+      if (down && FORM_TAGS.has(event.target?.tagName)) return;
+      const code = event.code || event.key;
+      if (!down) keysToTargets.delete(code);
       const hit = mapping.find((entry) => entry.key && INPUT.keyMatches(entry.key, event));
       if (hit) {
-        if (down) { keysHeld.add(hit.control); event.preventDefault?.(); } else keysHeld.delete(hit.control);
+        if (down) {
+          keysHeld.add(hit.control);
+          if (hit.target === 'dpad' && /^Arrow(Up|Down|Left|Right)$/.test(event.key)) {
+            keysToTargets.set(code, event.key.slice(5).toLowerCase());
+          } else if (hit.target) keysToTargets.set(code, hit.target);
+          event.preventDefault?.();
+        } else keysHeld.delete(hit.control);
         flash(hit.control);
       }
+      updatePreview();
       if (!down) return;
       const key = event.key === ' ' ? 'Space' : event.key;
       say(hit ? t('settings.input.pressedKey', { key, control: hit.control }) : t('settings.input.pressedKeyUnmapped', { key }));
@@ -93,6 +130,7 @@
         say(hit ? t('settings.input.pressedPad', { target, control: hit.control }) : t('settings.input.pressedPadUnmapped', { target }));
       }
       previous = now;
+      updatePreview();
       frame = win.requestAnimationFrame ? win.requestAnimationFrame(poll) : 0;
     }
 
@@ -102,8 +140,24 @@
       if (frame && win.cancelAnimationFrame) win.cancelAnimationFrame(frame);
       doc.removeEventListener('keydown', keydown);
       doc.removeEventListener('keyup', keyup);
+      win.removeEventListener?.('blur', clearKeys);
+      visual?.removeEventListener('toggle', togglePreview);
+      select?.removeEventListener?.('change', paintMapping);
+
+      disposePreview();
     }
 
+    function clearKeys() {
+      for (const control of keysHeld) {
+        keysHeld.delete(control);
+        flash(control);
+      }
+      keysToTargets.clear();
+      updatePreview();
+    }
+
+    win.addEventListener?.('blur', clearKeys);
+    visual?.addEventListener('toggle', togglePreview);
     select?.addEventListener('change', paintMapping);
     doc.addEventListener('keydown', keydown);
     doc.addEventListener('keyup', keyup);
