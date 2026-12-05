@@ -50,6 +50,34 @@ to a new registry release:
 
 The SDK exposes the same rule as `registryIndexUrl(commit)`.
 
+### Refresh an existing EmulatorJS world copy
+
+A registry refresh updates the catalog used for new worlds. An existing world
+builds from the player files in its own manifest's `environment.build` folder.
+Update a copy when a newer registry version fixes that player.
+
+1. Stop the world and back up the entire world directory, including the manifest,
+   ROM, configured saves directory, and any `.gamecomposer/instances` data.
+   Work on a separate copy. Keep the original and backup until you have loaded
+   a checkpoint in the copy. If you use an absolute source path, check that the
+   copy still points to the intended file before starting it.
+2. Use the same console and core from the updated pinned index. Check the old
+   player files against their original pin. If those files were customized or
+   you cannot identify their original pin, review the differences before
+   replacing anything. Verify the new `player.html` and `serve.py` against
+   their SHA-256 values in the updated index, then replace those two files in
+   the copy's build folder. Keep the manifest, ROM and storage paths intact.
+3. Open the copy as a project in Kitty and start it. The changed build folder
+   triggers a rebuild. Play the game and load a known checkpoint. Once this
+   player supports checkpoints, a successful Save writes under
+   `emulatorjs/<core>/<ROM SHA-256>/slot-<n>.state` in the configured saves
+   directory. Take a fresh backup after saving. To roll back the player files,
+   stop the copy and put back its original `player.html` and `serve.py`.
+
+Browser-managed EmulatorJS states stay in the browser profile. Copying the
+world does not transfer them. A success message from a player that never wrote
+a checkpoint cannot be recovered as a save.
+
 ### Using another index
 
 Set `GAMECOMPOSER_REGISTRY_URL` to another index (`https://` or `file://`), for example a local checkout of the

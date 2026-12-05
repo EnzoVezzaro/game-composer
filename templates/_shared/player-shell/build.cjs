@@ -11,6 +11,7 @@ const HERE = __dirname;
 const ROOT = path.resolve(HERE, '..', '..', '..');
 const CSS = fs.readFileSync(path.join(HERE, 'shell.css'), 'utf8');
 const JS = fs.readFileSync(path.join(HERE, 'shell.js'), 'utf8');
+const EJS_SERVER = fs.readFileSync(path.join(HERE, 'emulatorjs-serve.py'), 'utf8');
 const MARKER = 'KITTY PLAYER SHELL v1';
 const PAGE_SPEC = JSON.parse(fs.readFileSync(path.join(HERE, 'pages.json'), 'utf8'));
 const PAGES = PAGE_SPEC.pages;
@@ -205,15 +206,21 @@ ${setupScript}${phone}${emulator}</body>
 
 function sha256(text) { return crypto.createHash('sha256').update(text).digest('hex'); }
 
+function writePage(root, output, html, engine, prefix = '') {
+  const full = path.join(root, output);
+  const folder = path.dirname(full);
+  fs.mkdirSync(folder, { recursive: true });
+  fs.writeFileSync(full, html);
+  console.log(`${prefix}${output} ${sha256(html).slice(0, 12)} ${Buffer.byteLength(html)} bytes`);
+  if (engine === 'emulatorjs') fs.writeFileSync(path.join(folder, 'serve.py'), EJS_SERVER);
+}
+
 function main() {
   for (const page of PAGES) {
     const html = render(page);
     // Mirrors reuse the rendered bytes, including the canonical page's config.
     for (const output of [page.path, ...(page.mirrors || [])]) {
-      const full = path.join(ROOT, output);
-      fs.mkdirSync(path.dirname(full), { recursive: true });
-      fs.writeFileSync(full, html);
-      console.log(`${output} ${sha256(html).slice(0, 12)} ${Buffer.byteLength(html)} bytes`);
+      writePage(ROOT, output, html, page.engine);
     }
   }
   // --registry-dir <checkout> also regenerates the registry repo's console players
@@ -223,11 +230,7 @@ function main() {
   if (flag > -1 && !registryDir) throw new Error('--registry-dir needs a path to a game-composer-registry checkout');
   if (registryDir) {
     for (const page of REGISTRY_PAGES) {
-      const full = path.join(path.resolve(registryDir), page.path);
-      const html = render(page);
-      fs.mkdirSync(path.dirname(full), { recursive: true });
-      fs.writeFileSync(full, html);
-      console.log(`registry ${page.path} ${sha256(html).slice(0, 12)} ${Buffer.byteLength(html)} bytes`);
+      writePage(path.resolve(registryDir), page.path, render(page), page.engine, 'registry ');
     }
   } else {
     console.log(`skipped ${REGISTRY_PAGES.length} registry console pages (pass --registry-dir <checkout> to write them)`);

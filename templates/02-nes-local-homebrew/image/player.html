@@ -665,11 +665,104 @@ window.__GC_PLAYER_CONFIG__ = {
     var EJS_POLL_MS = 100;
     var EJS_LOADER_WAIT_MS = 60000;
     var EJS_GAME_WAIT_MS = 120000;
+    var EJS_RESTORE_WAIT_MS = 2000;
     shell.engines.emulatorjs = function (docRef) {
+      var checkpointBusy = false;
+
       function call(name) {
         var emu = root.EJS_emulator;
         return emu && typeof emu[name] === 'function' ? emu[name] : null;
       }
+
+      async function checkpointRequest(emu, slot, body) {
+        var core = emu.getCore();
+        if (typeof core !== 'string' || !/^[a-z0-9_-]{1,40}$/.test(core)
+            || !Number.isInteger(slot) || slot < 1 || slot > 9) {
+          throw new Error('Invalid checkpoint core or slot');
+        }
+        var save = body !== undefined;
+        var headers = { 'X-Game-Composer': 'checkpoint' };
+        if (save) headers['Content-Type'] = 'application/octet-stream';
+        var response = await root.fetch('/checkpoint/' + core + '/' + slot, {
+          method: save ? 'POST' : 'GET', headers: headers, body: body,
+          cache: 'no-store', signal: AbortSignal.timeout(15000),
+        }).catch(function () { throw new Error('Could not reach checkpoint storage'); });
+        if (response.headers.get('X-Kitty-Checkpoint') !== '1' || response.status === 503) {
+          throw new Error('Checkpoint storage is unavailable. Refresh this world’s player files.');
+        }
+        if (!save && response.status === 404) throw new Error('No checkpoint in slot ' + slot);
+        if (!save && response.status === 422) throw new Error('Checkpoint in slot ' + slot + ' is damaged');
+        if ((save && response.status !== 204) || (!save && response.status !== 200)) {
+          throw new Error('Could not ' + (save ? 'save' : 'read') + ' checkpoint · slot ' + slot);
+        }
+        return response;
+      }
+
+      function sameState(current, target) {
+        if (current.length !== target.length) return false;
+        for (var i = 0; i < target.length; i++) if (current[i] !== target[i]) return false;
+        return true;
+      }
+
+      async function restoreCheckpoint(emu, manager, state, slot) {
+        try {
+          if (!state.length) throw new Error('Empty checkpoint');
+          if (sameState(manager.getState(), state)) {
+            shell.say('Already at checkpoint · slot ' + slot);
+            return;
+          }
+          var wasPaused = emu.paused;
+          try {
+            if (wasPaused) emu.play();
+            // 4.2.3 queues the restore and exposes no completion result.
+            // Read back the target before a later game frame can advance it.
+            manager.loadState(state);
+            var deadline = root.performance.now() + EJS_RESTORE_WAIT_MS;
+            while (!sameState(manager.getState(), state)) {
+              if (root.performance.now() >= deadline) throw new Error('Checkpoint was not confirmed');
+              await new Promise(function (resolve) { root.setTimeout(resolve, 4); });
+            }
+          } finally {
+            if (wasPaused) emu.pause();
+          }
+        } catch {
+          throw new Error('Could not confirm checkpoint restore · slot ' + slot);
+        }
+        shell.say('Restored · slot ' + slot);
+      }
+
+      async function checkpoint(slot, save) {
+        if (checkpointBusy) return;
+        var emu = root.EJS_emulator;
+        var manager = emu?.gameManager;
+        if (!emu?.started || typeof emu.getCore !== 'function' || typeof manager?.getState !== 'function'
+            || (!save && typeof manager.loadState !== 'function')) {
+          throw new Error('Checkpoints are unavailable for this core');
+        }
+        checkpointBusy = true;
+        try {
+          if (save) {
+            var state;
+            try {
+              state = manager.getState();
+              if (!(state instanceof Uint8Array) || !state.length) throw new Error('Empty checkpoint');
+            } catch {
+              throw new Error('Could not capture checkpoint · slot ' + slot);
+            }
+            await checkpointRequest(emu, slot, state);
+            shell.say('Saved · slot ' + slot);
+          } else {
+            var response = await checkpointRequest(emu, slot);
+            var data = await response.arrayBuffer().catch(function () {
+              throw new Error('Could not read checkpoint · slot ' + slot);
+            });
+            await restoreCheckpoint(emu, manager, new Uint8Array(data), slot);
+          }
+        } finally {
+          checkpointBusy = false;
+        }
+      }
+
       return {
         // Play can come before /emulator.js has loaded, and after EmulatorJS's
         // start button it still downloads the core. Resolve only once it
@@ -704,18 +797,8 @@ window.__GC_PLAYER_CONFIG__ = {
           if (typeof root.__GC_INPUT__ === 'function') root.__GC_INPUT__(code, down);
           else if (typeof root.__GC_SNES_INPUT__ === 'function') root.__GC_SNES_INPUT__(code, down);
         },
-        save: function (n) {
-          var emu = root.EJS_emulator;
-          if (emu?.statesManager?.saveState) emu.statesManager.saveState(n, true);
-          else call('saveState')?.();
-          shell.say('Saved · slot ' + n);
-        },
-        load: function (n) {
-          var emu = root.EJS_emulator;
-          if (emu?.statesManager?.loadState) emu.statesManager.loadState(n);
-          else call('loadState')?.();
-          shell.say('Restored · slot ' + n);
-        },
+        save: function (n) { return checkpoint(n, true); },
+        load: function (n) { return checkpoint(n, false); },
         setPaused: function (value) { var emu = root.EJS_emulator; if (value) emu?.pause?.(); else emu?.play?.(); },
         reset: function () { call('reset')?.(); },
         setSpeed: function (value) { var emu = root.EJS_emulator; if (emu) emu.isFastForward = value > 1; },
