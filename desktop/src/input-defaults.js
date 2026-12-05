@@ -11,7 +11,7 @@
   // Clean platform names, in display order. Unknown platforms follow, A to Z.
   const PLATFORM_NAMES = Object.freeze({
     nes: 'NES', snes: 'SNES', n64: 'Nintendo 64', gb: 'Game Boy', gbc: 'Game Boy Color', gba: 'Game Boy Advance',
-    vb: 'Virtual Boy', a2600: 'Atari 2600', a5200: 'Atari 5200', a7800: 'Atari 7800', sms: 'Master System',
+    vb: 'Virtual Boy', a2600: 'Atari 2600', a5200: 'Atari 5200', a7800: 'Atari 7800', lynx: 'Atari Lynx', sms: 'Master System',
     gg: 'Game Gear', md: 'Mega Drive', sega32x: 'Sega 32X', pce: 'PC Engine', ngp: 'Neo Geo Pocket', ws: 'WonderSwan',
   });
   const ORDER = Object.keys(PLATFORM_NAMES);

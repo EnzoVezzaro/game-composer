@@ -57,7 +57,9 @@ REGISTRY_OPERATIONS = (
 # wizard; the library accepts any file, including unknown extensions.
 LOCAL_GAME_PLATFORMS = {
     ".nes": "nes", ".fds": "nes", ".sfc": "snes", ".smc": "snes", ".gb": "gb",
-    ".gbc": "gbc", ".gba": "gba", ".md": "md", ".gen": "md",
+    ".gbc": "gbc", ".gba": "gba", ".md": "md", ".gen": "md", ".smd": "md",
+    # .bin is also used by Atari 2600 dumps; it only pre-selects, the user can change the console.
+    ".bin": "md", ".lnx": "lynx", ".a52": "a5200",
     ".sms": "sms", ".gg": "gg", ".n64": "n64", ".z64": "n64",
     ".v64": "n64", ".nds": "nds", ".pce": "pce", ".a26": "a2600",
     ".ngp": "ngp", ".ngc": "ngp", ".ws": "ws", ".wsc": "ws", ".vb": "vb",

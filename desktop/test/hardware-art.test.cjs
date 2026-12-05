@@ -19,7 +19,7 @@ test('consoles map by platform, unknown falls back to generic', () => {
   assert.equal(hw.consoleKey({ platform: 'nes' }), 'nes');
   assert.equal(hw.consoleKey({ platform: 'SNES' }), 'snes');
   assert.equal(hw.consoleKey({ platform: 'n64' }), 'n64');
-  for (const platform of ['gb', 'gbc', 'gba', 'ngp', 'ws']) assert.equal(hw.consoleKey({ platform }), 'handheld');
+  for (const platform of ['gb', 'gbc', 'gba', 'ngp', 'ws', 'lynx']) assert.equal(hw.consoleKey({ platform }), 'handheld');
   assert.equal(hw.consoleKey({ platform: 'a2600' }), 'generic');
   assert.equal(hw.consoleKey({}), 'generic');
 });
@@ -40,6 +40,8 @@ test('expanded registry pads: generic, phone and handheld pads get their own dra
   assert.equal(hw.controllerKey({ id: 'gba-pad', name: 'Game Boy Advance pad', defaultMapping: { gba: {} } }), 'handheld-pad');
   assert.equal(hw.controllerKey({ id: 'controller-9', baseId: 'gb-pad', name: 'Mine' }), 'handheld-pad');
   assert.equal(hw.controllerKey({ id: 'a2600-pad', name: 'Atari 2600 joystick', defaultMapping: { a2600: {} } }), 'gamepad');
+  assert.equal(hw.controllerKey({ id: 'lynx-pad', name: 'Atari Lynx pad', defaultMapping: { lynx: {} } }), 'handheld-pad');
+  assert.equal(hw.controllerKey({ id: 'md-pad', name: 'Mega Drive pad', defaultMapping: { md: {} } }), 'gamepad');
   assert.equal(hw.controllerKey({ id: 'mystery' }), 'nes-pad');
   assert.notEqual(hw.controllerSvg({ id: 'xbox-pad' }), hw.controllerSvg({ id: 'phone-virtual' }));
   assert.notEqual(hw.consoleSvg({ platform: 'gba' }), hw.consoleSvg({ platform: 'nes' }));

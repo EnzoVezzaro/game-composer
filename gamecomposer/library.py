@@ -37,7 +37,8 @@ EDITABLE_GAME_FIELDS = {"name", "consoleId", "favorite", "lastPlayedAt", "notes"
 # File types picked up when a whole folder is imported.
 GAME_SUFFIXES = {".nes", ".fds", ".sfc", ".smc", ".gb", ".gbc", ".gba", ".md", ".gen", ".sms", ".gg",
                  ".n64", ".z64", ".v64", ".nds", ".iso", ".cue", ".chd", ".pce", ".a26",
-                 ".ngp", ".ngc", ".ws", ".wsc", ".vb", ".zip", ".7z"}
+                 ".ngp", ".ngc", ".ws", ".wsc", ".vb", ".smd", ".bin", ".lnx", ".a52",
+                 ".zip", ".7z"}
 COVER_SUFFIXES = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg"}
 MEMORY = re.compile(r"^[1-9][0-9]*(Ki|Mi|Gi|Ti|K|M|G|T)?B?$")
 MAPPING_TARGET = re.compile(r"^[a-zA-Z0-9._-]{1,32}$")

@@ -76,7 +76,7 @@ def _parser(prog: str) -> argparse.ArgumentParser:
         p.add_argument("--json", action="store_true", help="print JSON for scripts")
         if filters:
             p.add_argument("--kind", choices=KINDS, help="only this kind of entry")
-            p.add_argument("--platform", help="only entries for this platform, e.g. nes, gba, a2600")
+            p.add_argument("--platform", help="only entries for this platform, e.g. nes, gba, a2600, md, lynx, a5200")
 
     common(sub.add_parser("ls", help="list registry entries"))
     search = sub.add_parser("search", help="search ids, names, descriptions, platforms and tags")

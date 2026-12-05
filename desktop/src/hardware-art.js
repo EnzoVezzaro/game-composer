@@ -29,7 +29,7 @@
     r(35, 21, 2, 2, '#b0306a'); r(38, 19, 2, 2, '#b0306a'); // B A
     r(30, 24, 2, 1, '#8c88a0'); r(33, 24, 2, 1, '#8c88a0'); // select / start
   }
-  const HANDHELD = new Set(['gb', 'gbc', 'gba', 'ngp', 'ws', 'gg']);
+  const HANDHELD = new Set(['gb', 'gbc', 'gba', 'ngp', 'ws', 'gg', 'lynx']);
 
   const CONSOLES = {
     nes(r) {
@@ -158,7 +158,7 @@
     if (/xbox|playstation|gamepad|dualshock/.test(text)) return 'gamepad';
     const platform = String(item?.platform || Object.keys(item?.defaultMapping || {})[0] || '').toLowerCase();
     if (CONTROLLERS[`${platform}-pad`]) return `${platform}-pad`;
-    if (HANDHELD.has(platform) || /(^|\s)(gb|gbc|gba|ngp|ws)-pad/.test(text)) return 'handheld-pad';
+    if (HANDHELD.has(platform) || /(^|\s)(gb|gbc|gba|ngp|ws|lynx)-pad/.test(text)) return 'handheld-pad';
     if (!platform || platform === 'nes') return 'nes-pad';
     return 'gamepad';
   }

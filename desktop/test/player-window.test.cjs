@@ -74,6 +74,7 @@ test('window sizing uses an integer multiple of each console resolution that fit
   const expected = {
     nes: [768, 720], snes: [768, 672], gb: [800, 720], gbc: [800, 720],
     gba: [1200, 800], n64: [960, 720], sms: [1024, 768],
+    md: [960, 672], lynx: [1120, 714], a5200: [1280, 768], gg: [800, 720],
   };
   for (const [platform, size] of Object.entries(expected)) {
     assert.deepEqual(Object.values({ w: playerWindowSize({ platform, workArea }).width, h: playerWindowSize({ platform, workArea }).height }), size, platform);
@@ -86,6 +87,9 @@ test('window sizing uses an integer multiple of each console resolution that fit
   assert.equal(playerWindowSize({ platform: 'NES', workArea }).width, 768);
   assert.equal(playerWindowSize({ platform: 'gameboy-advance' }).nativeWidth, 256, 'unknown default is NES');
   assert.deepEqual(displayForPlatform('gbc'), [160, 144]);
+  assert.deepEqual(displayForPlatform('md'), [320, 224]);
+  assert.deepEqual(displayForPlatform('lynx'), [160, 102]);
+  assert.deepEqual(displayForPlatform('a5200'), [320, 192]);
   assert.deepEqual(Object.keys(PLATFORM_DISPLAY).map(normalizePlatform), Object.keys(PLATFORM_DISPLAY));
   assert.equal(normalizePlatform('nonsense'), DEFAULT_PLATFORM);
   assert.equal(normalizePlatform(null), DEFAULT_PLATFORM);

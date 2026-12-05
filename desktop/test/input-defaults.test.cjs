@@ -43,6 +43,9 @@ test('groups by platform, not by core: every registry + Library platform once, c
   assert.deepEqual(nes.consoles.map((item) => item.id), ['jsnes-nes', 'ejs-nes-fceumm']);
   assert.deepEqual(rows[1].consoles, [{ id: 'console-1', name: 'My SNES', source: 'library' }]);
   assert.equal(input.platformName('ws'), 'WonderSwan');
+  assert.equal(input.platformName('lynx'), 'Atari Lynx');
+  assert.equal(input.platformName('a5200'), 'Atari 5200');
+  assert.equal(input.platformName('md'), 'Mega Drive');
 });
 
 test('options: Library first, then dedicated registry pads, generic pads, and virtual pads last', () => {

@@ -214,5 +214,5 @@ def test_local_rom_extension_uses_registry_platform_ids(tmp_path, suffix, platfo
 
 def test_extension_map_matches_platform_ids_used_by_the_registry():
     from gamecomposer.api import LOCAL_GAME_PLATFORMS
-    used = {"nes", "snes", "gb", "gbc", "gba", "n64", "sms", "a2600", "ngp", "ws", "vb", "gg", "md", "pce"}
+    used = {"nes", "snes", "gb", "gbc", "gba", "n64", "sms", "a2600", "ngp", "ws", "vb", "gg", "md", "pce", "lynx", "a5200"}
     assert used <= set(LOCAL_GAME_PLATFORMS.values()) | {"psx", "nds"}
