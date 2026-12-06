@@ -747,7 +747,7 @@
     ]) {
       const meta = w[metaKey];
       if (meta && meta.url === w[urlKey] && w[digestKey] === meta.sha256) continue;
-      const found = await request('library.inspectUrl', { url: w[urlKey], maxBytes });
+      const found = await request('library.inspectUrl', { url: w[urlKey], maxBytes, ...(urlKey === 'gameUrl' ? { kind: 'game' } : {}) });
       w[metaKey] = found;
       w[digestKey] = found.sha256;
     }
@@ -755,6 +755,7 @@
       name: w.name || 'new-sandbox', title: w.title || undefined,
       emulatorUrl: w.emulatorUrl, gameUrl: w.gameUrl,
       emulatorSha256: w.emulatorSha256, gameSha256: w.gameSha256,
+      gameRom: w.gameMeta?.rom,
       consoleId: w.consoleId || undefined, controllerId: w.controllerId || undefined,
     });
     w.manifestText = composed.manifestText;

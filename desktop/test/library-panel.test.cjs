@@ -152,6 +152,22 @@ test('Add game picks a file from this computer, detects the console, then hashes
   } });
 });
 
+test('A ZIP selects a compatible console for its inner ROM', async () => {
+  const SNES = { kind: 'console', id: 'snes-core', name: 'SNES core', platform: 'snes' };
+  const h = harness({ responses: { 'library.detectLocalGame': { title: 'Uwol', archive: true, consoles: [SNES] } } });
+  h.state.catalog.push(SNES);
+  await h.panel.openForm('games');
+  h.find('select').value = CONSOLE.id;
+  const input = h.find('[name="path"]');
+  input.value = '/home/me/roms/uwol.zip';
+  await input.dispatch('change');
+  await flush();
+  assert.equal(h.find('select').value, SNES.id);
+  assert.equal(h.find('[name="name"]').value, 'Uwol');
+  await h.submit();
+  assert.equal(h.calls.at(-1).payload.consoleId, SNES.id);
+});
+
 test('Add game without a file asks for one and sends nothing', async () => {
   const h = harness();
   await h.panel.openForm('games');

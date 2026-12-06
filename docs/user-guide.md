@@ -118,6 +118,8 @@ Every kind can come from this computer or from a pinned URL: the emulator core, 
 
 In the desktop app, **Library → Add console / Add controller → URL or file** and **Add game → URL** take a URL with its SHA-256 pin or a local path (with **Choose file…** / **Choose folder…**). A console from a URL or file replaces the emulator core of a registry console you pick (a folder replaces its build context). A controller from a URL or file is a JSON profile shaped like a registry controller (`name`, `gamepads`, `buttons`, `targets`, `defaultMapping`). **Create → Template URL or folder** starts a world from a template manifest at a pinned URL or a template folder on disk.
 
+The local game library and **Create** can import a ZIP from your computer or a direct, SHA-256-pinned HTTPS link. Kitty accepts one supported ROM per ZIP; readmes and other passive extras are ignored, not extracted. Kitty checks the ZIP and copies only the ROM into its library. Choose a compatible console before playing. For a multi-game pack or a disc that requires companion files, select the files separately instead.
+
 For public registry entries, a game must point to the ROM itself, not a project page or video. A console must name the exact emulator source it will load. Both can use a pinned HTTPS URL or a declared file bundled in the registry; personal filesystem paths belong in **Library**, not the public registry. **Add to library** reads the bytes and checks their SHA-256 and declared size, if present. That does not launch the game or emulator. To test whether the pair runs, use it in a world and start the sandbox.
 
 ### Config, resources, controls, storage, and outputs

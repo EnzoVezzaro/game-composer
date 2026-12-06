@@ -187,12 +187,15 @@ class Library:
         if not source.is_file():
             raise LibraryError(f"game file not found: {source}")
         console = self.console_entry(console_id, registry)
-        stored, digest, size = self._store_copy(source, MAX_GAME_BYTES)
+        from .rom_archive import game_file
+        with game_file(source, console["platform"]) as rom:
+            name = _title(title, rom)
+            stored, digest, size = self._store_copy(rom, MAX_GAME_BYTES)
+            provenance = "zip" if rom != source else "file"
         existing = self.catalog.find_by_sha256("game", digest)
         if existing:
             return existing
-        name = _title(title, source)
-        item = {"id": f"local-{digest[:12]}", "source": "local", "provenance": "file", "name": name,
+        item = {"id": f"local-{digest[:12]}", "source": "local", "provenance": provenance, "name": name,
                 "platform": console["platform"], "consoleId": console_id, "storedPath": str(stored),
                 "originalPath": str(source), "fileName": stored.name, "sha256": digest, "size": size,
                 "favorite": favorite, "notes": notes or "", "lastPlayedAt": None,
@@ -218,31 +221,49 @@ class Library:
         source = Path(file_path).expanduser().resolve(strict=False)
         if not source.is_file():
             raise LibraryError(f"uploaded file not found: {source}")
-        stored, digest, size = self._store_copy(source, MAX_GAME_BYTES)
+        platform = self.console_entry(console_id, registry)["platform"] if console_id and registry is not None else None
+        if kind == "game":
+            from .rom_archive import ROM_PLATFORMS, game_file
+            with game_file(source, platform) as rom:
+                stored, digest, size = self._store_copy(rom, MAX_GAME_BYTES)
+                provenance = "zip" if rom != source else "upload"
+                if provenance == "zip":
+                    platform = platform or ROM_PLATFORMS[rom.suffix]
+        else:
+            stored, digest, size = self._store_copy(source, MAX_GAME_BYTES)
+            provenance = "upload"
         existing = self.catalog.find_by_sha256(kind, digest)
         if existing:
             return existing
-        platform = None
-        if console_id and registry is not None:
-            platform = self.console_entry(console_id, registry)["platform"]
-        item = {"id": f"upload-{digest[:12]}", "source": "upload", "provenance": "upload",
-                "name": _title(name or title or source.name, None), "platform": platform,
+        item = {"id": f"upload-{digest[:12]}", "source": "upload", "provenance": provenance,
+                "name": _title(name or title or (stored.stem if provenance == "zip" else source.name), None), "platform": platform,
                 "consoleId": console_id, "storedPath": str(stored), "originalPath": str(source),
                 "fileName": stored.name, "sha256": digest, "size": size, "favorite": True,
                 "notes": notes, "lastPlayedAt": None, "addedAt": int(time.time()), "coverPath": None}
         return self._replace(SECTIONS[kind], item)
 
-    def inspect_url(self, url: str, *, max_bytes: int = MAX_EMULATOR_BYTES,
+    def inspect_url(self, url: str, *, kind: str | None = None, max_bytes: int = MAX_EMULATOR_BYTES,
                     fetcher: Fetcher | None = None) -> dict:
         """Fetch and hash an HTTPS asset without adding it to the catalog."""
         parsed = urlparse(url)
         if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
             raise LibraryError("source URL must use HTTPS without embedded credentials")
+        from .rom_archive import MAX_ZIP_BYTES, ROM_PLATFORMS, game_file, is_zip_game
         data = (fetcher or self.fetcher or fetch_url)(url)
         if not data or len(data) > max_bytes:
             raise LibraryError(f"{url}: asset must be between 1 byte and {max_bytes} bytes")
-        return {"url": url, "sha256": hashlib.sha256(data).hexdigest(), "size": len(data),
-                "fileName": Path(unquote(parsed.path)).name or "asset"}
+        filename = Path(unquote(parsed.path)).name or "asset"
+        metadata = {"url": url, "sha256": hashlib.sha256(data).hexdigest(), "size": len(data), "fileName": filename}
+        if kind == "game" and is_zip_game(filename, data[:4]):
+            if len(data) > MAX_ZIP_BYTES:
+                raise LibraryError("ZIP exceeds the compressed size limit.")
+            with tempfile.TemporaryDirectory(prefix=".url-") as staging:
+                archive = Path(staging) / "game.zip"
+                archive.write_bytes(data)
+                with game_file(archive) as rom:
+                    metadata["rom"] = {"fileName": rom.name, "sha256": file_sha256(rom),
+                                       "platform": ROM_PLATFORMS[rom.suffix]}
+        return metadata
 
     def add_from_url(self, url: str, *, kind: str = "game", name: str | None = None, title: str | None = None,
                      console_id: str | None = None, platform: str | None = None, registry: Registry | None = None,
@@ -259,7 +280,12 @@ class Library:
         parsed = urlparse(url)
         if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
             raise LibraryError("source URL must use HTTPS without embedded credentials")
+        from .rom_archive import MAX_ZIP_BYTES, ROM_PLATFORMS, game_file, is_zip_game
         limit = max_bytes or (MAX_GAME_BYTES if kind == "game" else MAX_EMULATOR_BYTES)
+        filename = Path(unquote(parsed.path)).name or ("game.bin" if kind == "game" else "emulator.bin")
+        expects_zip = kind == "game" and is_zip_game(filename, b"")
+        if expects_zip and not sha256:
+            raise LibraryError("A game ZIP URL requires its SHA-256 pin.")
         fetch = fetcher or self.fetcher or fetch_url
         data = fetch(url)
         if not isinstance(data, (bytes, bytearray)):
@@ -272,21 +298,37 @@ class Library:
             raise LibraryError(f"SHA-256 mismatch for {url}: expected {sha256.lower()}, got {digest}")
         if size is not None and len(data) != size:
             raise LibraryError(f"size mismatch for {url}: expected {size}, got {len(data)}")
-        existing = self.catalog.find_by_sha256(kind, digest)
-        if existing:
-            return existing
-        filename = Path(unquote(parsed.path)).name or ("game.bin" if kind == "game" else "emulator.bin")
-        filename = safe_file_name(filename)
-        # Stage under the URL's own file name: the store keeps the source name
-        # (and extension), not the temporary one.
-        with tempfile.TemporaryDirectory(prefix=".url-") as staging:
-            temporary = Path(staging) / filename
-            temporary.write_bytes(data)
-            stored, digest, stored_size = self._store_copy(temporary, limit)
+        zipped = kind == "game" and is_zip_game(filename, data[:4])
+        archive = {}
+        if zipped:
+            if not sha256:
+                raise LibraryError("A game ZIP URL requires its SHA-256 pin.")
+            if len(data) > MAX_ZIP_BYTES:
+                raise LibraryError("ZIP exceeds the compressed size limit.")
+            archive = {"archiveSha256": digest, "archiveSize": len(data)}
+        else:
+            existing = self.catalog.find_by_sha256(kind, digest)
+            if existing:
+                return existing
         if console_id and registry is not None:
             platform = self.console_entry(console_id, registry)["platform"]
+        # The store holds the extracted ROM's name and digest, never those of the ZIP.
+        with tempfile.TemporaryDirectory(prefix=".url-") as staging:
+            temporary = Path(staging) / ("game.zip" if zipped else safe_file_name(filename))
+            temporary.write_bytes(data)
+            if zipped:
+                with game_file(temporary, platform) as rom:
+                    stored, digest, stored_size = self._store_copy(rom, MAX_GAME_BYTES)
+                    filename = rom.name
+                    platform = platform or ROM_PLATFORMS[rom.suffix]
+                existing = self.catalog.find_by_sha256(kind, digest)
+                if existing:
+                    return existing
+            else:
+                stored, digest, stored_size = self._store_copy(temporary, limit)
+                filename = stored.name
         item_id = f"url-{digest[:12]}"
-        item = {"id": item_id, "source": "url", "provenance": "url", "url": url,
+        item = {"id": item_id, "source": "url", "provenance": "zip" if zipped else "url", "url": url, **archive,
                 "name": _title(name or title or filename, None), "platform": platform,
                 "consoleId": console_id, "storedPath": str(stored), "fileName": stored.name,
                 "sha256": digest, "size": stored_size, "license": license,
@@ -564,5 +606,9 @@ def game_source(item: dict, registry: Registry) -> Path | bytes:
             raise LibraryError(f"{item['name']}: the stored copy {path} is missing")
         if file_sha256(path) != item["sha256"]:
             raise LibraryError(f"{item['name']}: the stored copy changed (SHA-256 differs)")
+        from .rom_archive import is_zip_game
+        with path.open("rb") as handle:
+            if is_zip_game(path.name, handle.read(4)):
+                raise LibraryError(f"{item['name']}: import this ZIP again so Kitty can validate and store its ROM before play.")
         return path
     return registry.source_bytes(registry.entry("game", item["id"]))

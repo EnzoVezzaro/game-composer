@@ -141,8 +141,10 @@
           if (!name.value) name.value = found.title || '';
           // Python lists the consoles for this file's platform first (saved ones before registry ones).
           const detected = (found.consoles || []).map((entry) => ({ id: entry.id, name: entry.source === 'config' ? `${entry.name} · library` : entry.name }));
-          consoles = [...detected, ...consoles].filter((entry, index, all) => all.findIndex((other) => other.id === entry.id) === index);
-          const next = select('library.console', consoles, consoleSelect.value || found.consoles?.[0]?.id || '');
+          const available = found.archive ? detected : [...detected, ...consoleChoices(entries)];
+          consoles = available.filter((entry, index, all) => all.findIndex((other) => other.id === entry.id) === index);
+          const selection = consoles.some((entry) => entry.id === consoleSelect.value) ? consoleSelect.value : detected[0]?.id || '';
+          const next = select('library.console', consoles, selection);
           consoleSelect.replaceWith(next);
           consoleSelect = next;
           errors.show([]);
