@@ -30,6 +30,8 @@
   'registry.version':"Version",
   'registry.source':"Source",
   'registry.details':"Preview",
+  'registry.runtimeSourceNote':"Adding to your library checks the source file, not whether it runs. Launch a world to test it.",
+  'registry.addedSourceChecked':"{name} is in your library. The source file checked out; it hasn’t been launched.",
   'registry.added':"{name} is in your library.",
   'discover.anyConsole':"any console",
   'registry.add':"Add to library",

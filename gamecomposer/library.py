@@ -171,6 +171,7 @@ class Library:
                 "addedAt": int(time.time()), "favorite": favorite, "registryVersion": entry.get("version"),
                 "license": entry.get("license")}
         if kind == "game":
+            registry.source_bytes(entry)
             item.update({"platform": entry["platform"], "consoleId": (entry.get("consoles") or [None])[0],
                          "fileName": entry["rom"]["fileName"], "sha256": entry["rom"]["sha256"],
                          "size": entry["rom"].get("size"), "notes": "", "lastPlayedAt": None})
@@ -564,10 +565,4 @@ def game_source(item: dict, registry: Registry) -> Path | bytes:
         if file_sha256(path) != item["sha256"]:
             raise LibraryError(f"{item['name']}: the stored copy changed (SHA-256 differs)")
         return path
-    entry = registry.entry("game", item["id"])
-    rom = entry["rom"]
-    if rom.get("bundled") and rom.get("path"):
-        return registry.file({"path": rom["path"], "sha256": rom["sha256"], "size": rom.get("size")})
-    if not rom.get("url"):
-        raise RegistryError(f"{entry['name']} has no download source")
-    return registry.download(rom["url"], rom["sha256"], rom.get("size"))
+    return registry.source_bytes(registry.entry("game", item["id"]))

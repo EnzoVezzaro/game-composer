@@ -47,6 +47,8 @@
     return [...platforms, ...consoles];
   }
 
+  const hasRuntimeSource = e => e.kind === 'game' || e.kind === 'console';
+
   // kind filter chips + console filter + search input (labels localized)
   function chips(activeKind = '', activeConsole = '', consoles = [], t = k => k) {
     const kinds = ['', ...KINDS].map(k =>
@@ -70,7 +72,7 @@
     return list.map(e => `<article data-kind="${esc(e.kind)}" data-id="${esc(e.id)}">
   ${cover(e, t, coverFor)}<h2>${esc(e.name)}</h2>
   <p>${esc(e.publisher || '')} · ${esc(e.version || '')} · ${esc(e.license || '')}</p>
-  <p class="registry-badges">${e.verified ? `<span class="pill" data-verified>${esc(t('registry.verified'))}</span>` : ''}${e.kind ? `<span class="pill">${esc(t(`kind.${e.kind}`))}</span>` : ''}</p>
+  <p class="registry-badges">${e.verified && !hasRuntimeSource(e) ? `<span class="pill" data-verified>${esc(t('registry.verified'))}</span>` : ''}${e.kind ? `<span class="pill">${esc(t(`kind.${e.kind}`))}</span>` : ''}</p>
   <button type="button" data-action="detail" data-id="${esc(e.id)}">${esc(t('registry.details'))}</button>
 </article>`).join('');
   }
@@ -82,7 +84,8 @@
   <h2>${esc(e.name)}</h2>
   <p>${esc(e.description || '')}</p>
   <p>${esc(e.publisher || '')} · ${esc(t('registry.version'))} ${esc(e.version || '')} · ${esc(e.license || '')}</p>
-  ${e.verified ? `<p data-verified>${esc(t('registry.verified'))}</p>` : ''}
+  ${e.verified && !hasRuntimeSource(e) ? `<p data-verified>${esc(t('registry.verified'))}</p>` : ''}
+  ${hasRuntimeSource(e) ? `<p class="local-note">${esc(t('registry.runtimeSourceNote'))}</p>` : ''}
   ${e.sourceUrl ? `<p><a href="${esc(e.sourceUrl)}" rel="noreferrer noopener">${esc(t('registry.source'))}</a></p>` : ''}
   ${e.kind === 'template' ? '' : `<button type="button" data-action="add" data-id="${esc(e.id)}">${esc(t('registry.add'))}</button>`}
   <button type="button" class="primary" data-action="use" data-id="${esc(e.id)}">${esc(t('registry.use'))}</button>

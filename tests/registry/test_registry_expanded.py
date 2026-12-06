@@ -6,6 +6,7 @@ The fixture is a trimmed copy of the expanded public index; no network is used.
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 from pathlib import Path
 
@@ -13,7 +14,7 @@ import pytest
 
 from gamecomposer import cli, registry_cli
 from gamecomposer.registry import (
-    DEFAULT_INDEX_URL, REGISTRY_COMMIT, REGISTRY_REPO, Registry, RegistryError, RegistryUnavailable,
+    DEFAULT_INDEX_URL, REGISTRY_COMMIT, REGISTRY_INDEX_SHA256, REGISTRY_REPO, Registry, RegistryError, RegistryUnavailable,
     entry_platforms, validate_index,
 )
 
@@ -91,7 +92,7 @@ def test_find_across_kinds(tmp_path):
     with pytest.raises(RegistryError, match="not in the registry"):
         reg.find("missing")
     dup = copy.deepcopy(INDEX)
-    dup["entries"].append({**by_id("gba-pad"), "kind": "console", "platform": "gba"})
+    dup["entries"].append({**by_id("ejs-gba-mgba"), "id": "gba-pad"})
     with pytest.raises(RegistryError, match="pass a kind"):
         make_registry(tmp_path, dup).find("gba-pad")
     assert make_registry(tmp_path, dup).find("gba-pad", "controller")["kind"] == "controller"
@@ -116,13 +117,47 @@ def test_expanded_fields_are_validated(entry_id, mutate, message):
         validate_index(index)
 
 
-def test_old_shapes_without_new_fields_still_validate():
+def test_catalog_pin_still_validates_every_live_entry():
+    raw = (FIXTURE.parent / "pinned-index-2026.12.05.json").read_bytes()
+    assert hashlib.sha256(raw).hexdigest() == REGISTRY_INDEX_SHA256
+    entries = validate_index(json.loads(raw))["entries"]
+    assert sum(e["kind"] == "game" for e in entries) == 46
+    assert sum(e["kind"] == "console" for e in entries) == 20
+
+
+def test_metadata_only_controller_is_still_valid():
     minimal = {"schemaVersion": 1, "entries": [
-        {"kind": "console", "id": "c", "name": "C", "files": []},
-        {"kind": "game", "id": "g", "name": "G", "files": []},
         {"kind": "controller", "id": "p", "name": "P", "files": []},
     ]}
     assert validate_index(minimal) is minimal
+
+
+@pytest.mark.parametrize("entry_id,mutate,message", [
+    ("db-xniq", lambda e: e.pop("rom"), "rom needs a url or a path"),
+    ("db-xniq", lambda e: e["rom"].pop("size"), "size must be a positive integer"),
+    ("db-xniq", lambda e: e["rom"].update(bundled="false"), "bundled must be a boolean"),
+    ("db-xniq", lambda e: e["rom"].update(bundled=True), "path is required for a bundled ROM"),
+    ("db-xniq", lambda e: e["rom"].update(url="https:///a.gba"), "must be https with a host"),
+    ("db-xniq", lambda e: e["rom"].update(url="https://test:password@example.test/a.gba"), "no credentials"),
+    ("db-xniq", lambda e: e["rom"].update(url="file:///tmp/a.gba"), "must be https"),
+    ("db-xniq", lambda e: e["rom"].update(fileName="/tmp/a.gba"), "unsafe path"),
+    ("8bit-table-tennis", lambda e: e["rom"].update(path="games/%2e%2e/private.nes"), "unsafe path"),
+    ("8bit-table-tennis", lambda e: e["rom"].update(path="games/missing.nes"), "must match one non-empty bundled file"),
+    ("8bit-table-tennis", lambda e: e["rom"].update(size=e["rom"]["size"] + 1), "must match one non-empty bundled file"),
+    ("8bit-table-tennis", lambda e: (e["rom"].pop("url"), e["rom"].update(bundled=False)), "needs a url or a path"),
+    ("ejs-gba-mgba", lambda e: e.pop("manifest"), "manifest.emulator.source needs a url or a path"),
+    ("ejs-gba-mgba", lambda e: e["manifest"]["emulator"].pop("source"), "manifest.emulator.source needs a url or a path"),
+    ("ejs-gba-mgba", lambda e: e["manifest"]["emulator"]["source"].update(path="./image/core.js"), "exactly one"),
+    ("ejs-gba-mgba", lambda e: e["manifest"]["emulator"]["source"].update(maxBytes=True), "maxBytes must be a positive integer"),
+    ("ejs-gba-mgba", lambda e: e["manifest"]["emulator"].update(source={"path": "/tmp/core.js", "sha256": "a" * 64}), "unsafe path"),
+    ("ejs-gba-mgba", lambda e: e["manifest"]["emulator"].update(source={"path": "./image/missing.js", "sha256": "a" * 64}), "must match one non-empty bundled file"),
+])
+def test_runtime_sources_are_required_and_actionable(entry_id, mutate, message):
+    entry = by_id(entry_id)
+    mutate(entry)
+    with pytest.raises(RegistryError, match=message):
+        validate_index({"schemaVersion": 1, "entries": [entry]})
+
 
 
 # ------------------------------------------------------------------ CLI

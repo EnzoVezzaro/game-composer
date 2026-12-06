@@ -553,3 +553,84 @@ def test_detect_local_game_accepts_unknown_extensions(tmp_path, net, registry, m
     assert detected["ok"] and detected["data"]["platform"] is None
     assert {item["id"] for item in detected["data"]["consoles"]} >= {"jsnes-nes"}
     assert detected["data"]["controllers"]
+
+
+@pytest.mark.parametrize("kind,entry_id", [("game", "tt-remote"), ("console", "jsnes-nes")])
+@pytest.mark.parametrize("condition", ["good", "missing", "wrong-bytes", "wrong-size", "empty"])
+def test_add_from_registry_checks_the_actual_source_before_writing(kind, entry_id, condition, net, registry, tmp_path, monkeypatch):
+    index = json.loads(net.files[registry.index_url])
+    row = next(e for e in index["entries"] if e["id"] == entry_id)
+    source = row["rom"] if kind == "game" else row["manifest"]["emulator"]["source"]
+    data = net.files[UPSTREAM_ROM] if kind == "game" else b"synthetic emulator bytes (never executed)"
+    source.update(sha256=sha(data), size=len(data))
+    # Console runtime source must win; a descriptive URL is not the runtime source.
+    if kind == "console":
+        row["emulator"] = {"sourceUrl": "https://documentation.test/"}
+    if condition == "wrong-size":
+        source["size"] += 1
+    elif condition == "empty":
+        data = b""
+        source["sha256"] = sha(data)
+        # Games require exact positive size in the descriptor.
+        if kind == "console":
+            source.pop("size")
+    net.files[registry.index_url] = json.dumps(index).encode()
+    if condition == "missing":
+        net.files.pop(source["url"], None)
+    else:
+        net.files[source["url"]] = b"corrupted" if condition == "wrong-bytes" else data
+    lib = Library(tmp_path / "data")
+    boxes = Sandboxes(registry=registry, root=tmp_path / "data",
+                      runner=lambda *args: pytest.fail("adding a source must not launch a sandbox"))
+    monkeypatch.setattr(api, "_context", lambda p: (registry, lib, boxes))
+
+    response = api.request("library.add", {"kind": kind, "id": entry_id})
+    section = "games" if kind == "game" else "consoles"
+    assert source["url"] in net.calls
+    if condition == "good":
+        assert response["ok"], response
+        assert response["data"]["id"] == entry_id
+        assert "playable" not in response["data"] and "verified" not in response["data"]
+        assert [item["id"] for item in lib.load()[section]] == [entry_id]
+    else:
+        assert not response["ok"], response
+        assert not lib.load()[section]
+        assert response["error"]["type"] == {
+            "missing": "RegistryUnavailable", "wrong-bytes": "IntegrityError", "wrong-size": "IntegrityError",
+            "empty": "IntegrityError" if kind == "game" else "RegistryError",
+        }[condition]
+
+
+def test_console_bundled_path_uses_the_project_build_context(net, registry):
+    index = json.loads(net.files[registry.index_url])
+    console = next(e for e in index["entries"] if e["id"] == "jsnes-nes")
+    data = b"synthetic emulator bytes (never executed)"
+    file = net.put(console["buildContext"] + "/vendor/core.js", data)
+    console["files"].append(file)
+    console["manifest"]["emulator"]["source"] = {"path": "./image/vendor/core.js", "sha256": file["sha256"]}
+    net.files[registry.index_url] = json.dumps(index).encode()
+    entry = registry.entry("console", "jsnes-nes")
+    composition = compose(registry, name="Bundled core", console_id=entry["id"],
+                          game={"title": "Demo", "fileName": "demo.nes"}, controller_id="nes-pad")
+    assert any(f["target"] == "image/vendor/core.js" for f in composition["files"])
+    assert registry.source_bytes(entry) == data
+    console["buildContext"] = f"./{console['buildContext']}"
+    with pytest.raises(RegistryError, match="canonical registry path"):
+        validate_index(index)
+
+
+def test_rom_with_two_transports_prefers_the_declared_bundled_file(net, registry):
+    index = json.loads(net.files[registry.index_url])
+    game = next(e for e in index["entries"] if e["id"] == "tt")
+    game["rom"]["url"] = UPSTREAM_ROM
+    net.files[registry.index_url] = json.dumps(index).encode()
+    assert registry.source_bytes(registry.entry("game", "tt")) == net.files[BASE + game["rom"]["path"]]
+    assert BASE + game["rom"]["path"] in net.calls
+    assert UPSTREAM_ROM not in net.calls
+
+
+def test_integrity_cache_does_not_skip_an_expected_size(net, registry):
+    data = net.files[UPSTREAM_ROM]
+    assert registry.download(UPSTREAM_ROM, sha(data)) == data
+    with pytest.raises(IntegrityError):
+        registry.download(UPSTREAM_ROM, sha(data), len(data) + 1)
