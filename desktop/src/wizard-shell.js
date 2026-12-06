@@ -43,7 +43,7 @@
     const body=node('div',{class:'wizard-step'});panel.append(body);
     if(w.step===0){body.append(node('h2',{text:'Choose a source'}));if(w.source.type==='local'){
         const chooseRom=async(file)=>{if(!file)return;w.romPath=file;const found=await request('library.detectLocalGame',{path:file});w.title=found.title;w.consoleOptions=found.consoles||[];w.controllerOptions=found.controllers||[];if(w.consoleOptions.length===1)w.consoleId=w.consoleOptions[0].id;renderWizard();};
-        body.append(node('p',{text:'Choose a ROM file. Supported local files include NES, SNES, Game Boy, Mega Drive, and other console formats.'}),btn(w.romPath?`Selected: ${w.romPath.split(/[\\/]/).pop()}`:'Choose ROM from this computer',async()=>chooseRom(await api.pickRom())));
+        body.append(node('p',{text:'Choose a ROM file or a ZIP containing one ROM. Supported formats include NES, SNES, Game Boy, and Mega Drive.'}),btn(w.romPath?`Selected: ${w.romPath.split(/[\\/]/).pop()}`:'Choose ROM from this computer',async()=>chooseRom(await api.pickRom())));
         const drop=node('div',{class:'rom-drop-target',role:'button',tabindex:'0','aria-label':'Drop a ROM file here or choose one from this computer',text:'Drop a ROM file here'});
         drop.addEventListener('dragover',event=>{event.preventDefault();drop.classList.add('is-dragging');});drop.addEventListener('dragleave',()=>drop.classList.remove('is-dragging'));
         drop.addEventListener('drop',event=>{event.preventDefault();drop.classList.remove('is-dragging');const file=event.dataTransfer?.files?.[0];if(file?.path)chooseRom(file.path).catch(showError);else showError(new Error('Could not read the dropped file path. Use Choose ROM from this computer.'));});

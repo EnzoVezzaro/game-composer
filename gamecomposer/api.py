@@ -4,6 +4,7 @@ from urllib.request import urlopen
 from pathlib import Path
 
 from .core import load, order, resolved_sources, iter_local_references, resolve_local_path, _resolve_project_path
+from .rom_archive import ROM_PLATFORMS as LOCAL_GAME_PLATFORMS, game_file
 
 LIFECYCLE_ACTIONS = frozenset({"up", "ps", "status", "logs", "stop", "down", "instances"})
 
@@ -53,20 +54,6 @@ REGISTRY_OPERATIONS = (
     "library.cover", "library.addSource", "sandbox.planTemplateSource", "sandbox.createFromTemplateSource",
 )
 
-# ROM extension -> registry platform. Used only to pre-select a console in the
-# wizard; the library accepts any file, including unknown extensions.
-LOCAL_GAME_PLATFORMS = {
-    ".nes": "nes", ".fds": "nes", ".sfc": "snes", ".smc": "snes", ".gb": "gb",
-    ".gbc": "gbc", ".gba": "gba", ".md": "md", ".gen": "md", ".smd": "md",
-    # .bin is also used by Atari 2600 dumps; it only pre-selects, the user can change the console.
-    ".bin": "md", ".lnx": "lynx", ".a52": "a5200",
-    ".sms": "sms", ".gg": "gg", ".n64": "n64", ".z64": "n64",
-    ".v64": "n64", ".nds": "nds", ".pce": "pce", ".a26": "a2600",
-    ".ngp": "ngp", ".ngc": "ngp", ".ws": "ws", ".wsc": "ws", ".vb": "vb",
-    ".iso": "psx", ".cue": "psx", ".chd": "psx",
-}
-
-
 def _dedupe(items):
     seen, result = set(), []
     for item in items:
@@ -79,15 +66,16 @@ def _dedupe(items):
 
 
 def _local_game(path, title, console_id, registry, library):
-    """Describe a ROM on disk the way ``compose`` expects, without copying it."""
+    """Describe the ROM the sandbox will use, without writing to the library."""
     from .library import file_sha256, safe_file_name
     rom_path = Path(path).expanduser().resolve()
     if not rom_path.is_file():
         raise ValueError("Choose a ROM file from disk.")
     console = library.console_entry(console_id, registry)
-    return {"id": "local-preview", "source": "local", "title": title or rom_path.stem,
-            "platform": console["platform"], "fileName": safe_file_name(rom_path.name),
-            "sha256": file_sha256(rom_path), "path": str(rom_path)}
+    with game_file(rom_path, console["platform"]) as rom:
+        return {"id": "local-preview", "source": "local", "title": title or rom.stem,
+                "platform": console["platform"], "fileName": safe_file_name(rom.name),
+                "sha256": file_sha256(rom)}
 
 
 def _import_missing_files(document, base):
@@ -118,7 +106,8 @@ def _url_assets(payload, registry, library):
     """Fetch, verify and persist both URL assets before any sandbox is written."""
     from .local_catalog import N64_PLATFORM
     from .library import MAX_EMULATOR_BYTES
-    platform = payload.get("platform") or N64_PLATFORM
+    console_id = payload.get("consoleId")
+    platform = payload.get("platform") or (library.console_entry(console_id, registry)["platform"] if console_id else N64_PLATFORM)
     emulator = library.add_from_url(
         payload["emulatorUrl"], kind="console", name=payload.get("emulatorName") or "gopher64",
         platform=platform, console_id=payload.get("consoleId"), registry=None,
@@ -136,22 +125,31 @@ def _url_assets(payload, registry, library):
 
 
 def _compose_url_assets(payload, registry, library, emulator, game):
-    """Manifest preview with pinned URL sources; no project, no download."""
+    """Manifest preview from already inspected sources; no project is written."""
     from .local_catalog import N64_CONSOLE_ID, N64_CONTROLLER_ID
     from .preview import compose, validate_text
     from .sandboxes import _dump_yaml, slugify
     console_id = payload.get("consoleId") or N64_CONSOLE_ID
     controller_id = payload.get("controllerId") or N64_CONTROLLER_ID
     parts = library.resolve_parts(console_id, controller_id, payload.get("mapping"))
-    descriptor = {"id": "url-game", "title": payload.get("title") or "URL game",
-                  "platform": payload.get("platform") or "n64", "fileName": game["fileName"]}
+    from urllib.parse import urlsplit
+    rom = game.get("rom")
+    named_zip = urlsplit(game["url"]).path.lower().endswith(".zip")
+    if named_zip and not rom:
+        raise ValueError("Inspect the game ZIP before composing. The manifest must use its extracted ROM.")
+    platform = payload.get("platform") or library.console_entry(console_id, registry)["platform"]
+    descriptor = {"id": "url-game", "title": payload.get("title") or (rom and Path(rom["fileName"]).stem) or "URL game",
+                  "platform": rom["platform"] if rom else platform, "fileName": rom["fileName"] if rom else game["fileName"]}
     composed = compose(registry, name=slugify(payload.get("name") or "new-sandbox"), game=descriptor, **parts)
     service = composed["document"]["services"][composed["service"]]
     service["emulator"]["source"] = {"url": emulator["url"], "sha256": emulator["sha256"],
                                      "maxBytes": payload.get("emulatorMaxBytes") or 128 * 1024 ** 2}
-    service["game"]["source"] = {"url": game["url"], "sha256": game["sha256"],
-                                 "maxBytes": min(payload.get("gameMaxBytes") or 2 * 1024 ** 3,
-                                                 8 * 1024 ** 3 - 1)}
+    if rom:
+        service["game"]["source"] = {"path": f"./assets/{rom['fileName']}", "sha256": rom["sha256"]}
+    else:
+        service["game"]["source"] = {"url": game["url"], "sha256": game["sha256"],
+                                     "maxBytes": min(payload.get("gameMaxBytes") or 2 * 1024 ** 3,
+                                                     8 * 1024 ** 3 - 1)}
     text = _dump_yaml(composed["document"])
     checked = validate_text(text)
     return {"manifestText": text, "ok": checked["ok"], "errors": checked["errors"]}
@@ -213,7 +211,7 @@ def _dispatch(operation, p):
                                          console_id=p.get("consoleId"),
                                          registry=registry if p.get("consoleId") else None)
     if operation == "library.inspectUrl":
-        return library.inspect_url(p["url"], max_bytes=p.get("maxBytes") or 128 * 1024 ** 2)
+        return library.inspect_url(p["url"], kind=p.get("kind"), max_bytes=p.get("maxBytes") or 128 * 1024 ** 2)
     if operation == "library.findByUrl":
         return library.catalog.find_by_url(p.get("kind"), p["url"])
     if operation == "library.findBySha256":
@@ -225,18 +223,21 @@ def _dispatch(operation, p):
         candidate = Path(p["path"]).expanduser().resolve()
         if not candidate.is_file():
             raise ValueError("Choose a ROM file from disk.")
-        platform = LOCAL_GAME_PLATFORMS.get(candidate.suffix.lower())
+        with game_file(candidate) as rom:
+            title, extension, zipped = rom.stem, rom.suffix.lower(), rom != candidate
+        platform = LOCAL_GAME_PLATFORMS.get(extension)
         consoles = registry.entries("console")
         matching = [entry for entry in consoles if entry.get("platform") == platform] if platform else []
         controllers = [entry for entry in registry.entries("controller")
                        if platform in entry.get("defaultMapping", {})] if platform else []
         known_consoles = [entry for entry in library.load().get("consoles", [])
                           if entry.get("platform") == platform] if platform else []
-        # An unknown extension (or a platform with no registry console) still
-        # gets the full list: the library accepts any game.
+        if zipped and not matching and not known_consoles:
+            raise ValueError(f"No installed console supports this ZIP's {platform} ROM.")
+        # Preserve the full console list for plain files with no known extension.
         known_controllers = [entry for entry in library.load().get("controllers", [])
                              if entry.get("source") == "config" and platform in entry.get("platforms", [])] if platform else []
-        return {"path": str(candidate), "title": candidate.stem, "extension": candidate.suffix.lower(),
+        return {"path": str(candidate), "title": title, "extension": extension, "archive": zipped,
                 "platform": platform, "consoles": _dedupe(known_consoles + matching) or consoles,
                 "controllers": _dedupe(known_controllers + controllers) or registry.entries("controller")}
     if operation == "library.addLocalFolder":
@@ -315,6 +316,8 @@ def _dispatch(operation, p):
     if operation == "sandbox.composeFromUrls":
         emulator = {"url": p["emulatorUrl"], "sha256": p["emulatorSha256"], "fileName": "emulator"}
         game = {"url": p["gameUrl"], "sha256": p["gameSha256"], "fileName": "game"}
+        if p.get("gameRom"):
+            game["rom"] = p["gameRom"]
         return _compose_url_assets(p, registry, library, emulator, game)
     if operation == "sandbox.createFromUrls":
         emulator, game = _url_assets(p, registry, library)
