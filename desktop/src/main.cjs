@@ -32,6 +32,16 @@ function projectIdFor(configPath) {
   return crypto.createHash('sha256').update(resolved, 'utf8').digest('hex').slice(0, 12);
 }
 
+async function manifestIsMissing(configPath) {
+  try {
+    await fs.promises.stat(configPath);
+    return false;
+  } catch (error) {
+    // Keep inaccessible paths eligible for an explicit reopen and its error.
+    return error.code === 'ENOENT';
+  }
+}
+
 // Electron IPC keeps only `message`, so the bridge code travels as a "[CODE] " prefix.
 function actionableError(error, operation = 'desktop operation') {
   const message = error?.message ?? String(error);
@@ -353,10 +363,13 @@ function createDesktopHandlers({
     const raw = await transport.invoke({ operation: 'ls', configPath: '', projectDirectory: repositoryRoot, timeoutMs });
     const records = JSON.parse(String(raw || '[]'));
     if (!Array.isArray(records)) throw new Error('the instance list was not a JSON array');
-    knownManifests = new Set(records.map((record) => record && record.manifest).filter((value) => typeof value === 'string'));
+    const manifests = new Set(records.map((record) => record?.manifest).filter((value) => typeof value === 'string' && value));
+    const missingByPath = new Map(await Promise.all([...manifests].map(async (manifest) =>
+      [manifest, await manifestIsMissing(manifest)])));
+    knownManifests = manifests;
     knownSandboxes = new Set(records.filter((record) => record && typeof record.manifest === 'string' && typeof record.service === 'string')
       .map((record) => [record.manifest, record.instance ?? '1', record.service].join('\u0000')));
-    return records;
+    return records.map((record) => missingByPath.get(record?.manifest) ? { ...record, manifestMissing: true } : record);
   }
 
   ipcMain.handle('sandboxes:list', async () => {
@@ -373,7 +386,9 @@ function createDesktopHandlers({
       if (typeof configPath !== 'string' || !knownManifests.has(configPath)) {
         throw new Error('Only projects that own a listed sandbox can be reopened this way.');
       }
-      if (!fs.existsSync(configPath)) throw new Error(`The manifest no longer exists: ${configPath}`);
+      if (await manifestIsMissing(configPath)) {
+        throw Object.assign(new Error(`The manifest no longer exists: ${configPath}`), { code: 'PROJECT_MANIFEST_MISSING' });
+      }
       return await loadProject(configPath, originFor(configPath));
     } catch (error) {
       throw actionableError(error, 'Reopening project');

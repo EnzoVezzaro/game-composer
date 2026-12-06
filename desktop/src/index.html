@@ -128,6 +128,9 @@
             <h2 id="project-error-title">The project could not be opened</h2>
             <p id="project-error-next"></p>
             <p class="error-detail" id="project-error-detail"></p>
+            <div class="toolbar" id="project-error-recovery" hidden>
+              <button class="button small" type="button" id="dismiss-project-error" data-i18n="home.dismissProjectError">Dismiss</button>
+            </div>
           </div>
 
           <h2 class="section-label" id="quick-start-heading" data-i18n="home.quickStart">Quick start</h2>
@@ -263,6 +266,7 @@
           <section class="others" id="sandbox-others" aria-labelledby="others-heading" hidden>
             <h2 class="section-label" id="others-heading" data-i18n="worlds.others">Other Kitty sandboxes in Kiri</h2>
             <p class="lede" data-i18n="worlds.othersLede">Running from projects not open here. Open a project to manage its sandboxes; these are never changed from this list.</p>
+            <p class="lede" id="missing-manifest-help" data-i18n="home.missingManifestHelp" hidden>If the manifest moved, use Open file in Studio. If you restore it at the listed path, refresh Worlds.</p>
             <ul class="other-list" id="sandbox-others-list"></ul>
           </section>
         </section>

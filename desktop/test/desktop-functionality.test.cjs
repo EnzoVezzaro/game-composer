@@ -260,6 +260,43 @@ test('sandboxes:list reads Kiri, and only listed manifests can be restored', asy
   await assert.rejects(handlers.get('lifecycle:run')(event, 'status'), /Open a valid gamecomposer.yml/);
 });
 
+test('only missing manifests are flagged, and a returned manifest can be restored', async (t) => {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'kitty-stale-manifest-'));
+  t.after(() => fs.rmSync(directory, { recursive: true, force: true }));
+  const missing = path.join(directory, 'gamecomposer.yml');
+  const invalid = path.join(directory, 'invalid.yml');
+  fs.writeFileSync(invalid, 'broken: [');
+  // A non-directory parent is an example of a stat failure other than ENOENT.
+  const blocked = path.join(invalid, 'gamecomposer.yml');
+  const records = [missing, invalid, blocked].map((manifest) => ({ manifest, service: 'nes', instance: '1' }));
+  const calls = [];
+  const { handlers, event } = multiHarness(async (request) => {
+    calls.push(request.operation);
+    if (request.operation === 'ls') return JSON.stringify(records);
+    if (request.configPath === invalid) throw new Error('Invalid YAML manifest');
+    if (request.configPath === blocked) {
+      throw Object.assign(new Error('Cannot access this path'), { code: 'PYTHON_API_PERMISSION_DENIED' });
+    }
+    return SVC(request);
+  });
+
+  assert.deepEqual(await handlers.get('sandboxes:list')(), [{ ...records[0], manifestMissing: true }, ...records.slice(1)]);
+  await assert.rejects(handlers.get('project:restore')(event, missing), /\[PROJECT_MANIFEST_MISSING\].*no longer exists/);
+  assert.deepEqual(calls, ['ls'], 'a known missing path needs no manifest load');
+  await assert.rejects(handlers.get('project:restore')(event, invalid), /manifest is invalid/);
+  await assert.rejects(handlers.get('project:restore')(event, blocked), /\[PYTHON_API_PERMISSION_DENIED\]/);
+  assert.equal(fs.readFileSync(invalid, 'utf8'), 'broken: [');
+
+  fs.writeFileSync(missing, 'restored fixture');
+  assert.deepEqual(await handlers.get('sandboxes:list')(), records);
+  assert.equal((await handlers.get('project:restore')(event, missing)).configPath, missing);
+
+  fs.renameSync(missing, missing + '.moved');
+  await assert.rejects(handlers.get('project:restore')(event, missing), /\[PROJECT_MANIFEST_MISSING\]/);
+  assert.equal(fs.readFileSync(missing + '.moved', 'utf8'), 'restored fixture');
+  assert.ok(calls.every((operation) => operation === 'ls' || operation === 'config'));
+});
+
 test('tray lifecycle targets only the listed manifest instance and service', async () => {
   const manifest = path.resolve(__dirname, '../../templates/01-nes-url-homebrew/gamecomposer.yml');
   const calls = [];

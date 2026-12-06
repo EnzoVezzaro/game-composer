@@ -302,6 +302,60 @@ test('after a restart the app reopens every project that still has sandboxes in 
   assert.equal(el('sandbox-others-list').querySelectorAll('BUTTON').length, 0, 'no actions on sandboxes this app does not own');
 });
 
+test('a missing manifest stays listed with recovery instructions while valid projects reopen', async () => {
+  const desktop = bridge();
+  const stale = { ...record('duo000000000', '1', 'nes'), manifestMissing: true };
+  desktop.kiri.push(stale, record('nes000000000', '1', 'nes'));
+  const { el } = loadRenderer(desktop);
+  await settle();
+  assert.deepEqual(desktop.calls.filter(([op]) => op === 'restore'), [['restore', NES_PATH]]);
+  assert.equal(el('project-error').hidden, true);
+
+  await el('nav-sandboxes').click();
+  const other = el('sandbox-others-list');
+  assert.match(other.textContent, /gc-duo000000000-nes/);
+  assert.ok(other.textContent.includes(DUO_PATH));
+  assert.match(other.textContent, /Manifest missing/);
+  assert.equal(other.querySelectorAll('BUTTON').length, 0);
+  assert.equal(el('missing-manifest-help').hidden, false);
+
+  delete stale.manifestMissing;
+  await el('refresh-status').click();
+  await settle();
+  assert.equal(el('missing-manifest-help').hidden, true);
+  assert.equal(other.querySelectorAll('BUTTON').length, 1);
+  await other.querySelector('BUTTON').click();
+  await settle();
+  assert.deepEqual(desktop.calls.filter(([op]) => op === 'restore'), [['restore', NES_PATH], ['restore', DUO_PATH]]);
+  assert.equal(el('sandbox-others').hidden, true);
+  assert.ok(desktop.calls.every(([op]) => op === 'ls' || op === 'restore'));
+});
+
+test('a manifest removed after listing shows a dismissible recovery and refreshes the stale row', async () => {
+  const stale = record('duo000000000', '1', 'nes', 'exited');
+  const desktop = bridge({
+    restoreProject: async () => {
+      if (stale.manifestMissing) throw new Error('[PROJECT_MANIFEST_MISSING] The manifest no longer exists');
+      throw new Error('Invalid YAML manifest');
+    },
+  });
+  desktop.kiri.push(stale);
+  const { el } = loadRenderer(desktop);
+  await settle();
+  await el('nav-sandboxes').click();
+  stale.manifestMissing = true;
+  await el('sandbox-others-list').querySelector('BUTTON').click();
+  await settle();
+  assert.equal(el('view-project').hidden, false);
+  assert.equal(el('project-error').hidden, false);
+  assert.equal(el('project-error-title').textContent, 'Project manifest missing');
+  assert.match(el('project-error-next').textContent, /Open file in Studio/);
+  assert.equal(el('project-error-recovery').hidden, false);
+  assert.equal(el('sandbox-others-list').querySelectorAll('BUTTON').length, 0);
+  await el('dismiss-project-error').click();
+  assert.equal(el('project-error').hidden, true);
+});
+
 test('a project opened during Kiri restore is not overwritten by the older restore snapshot', async () => {
   const desktop = bridge();
   desktop.kiri.push(record('nes000000000', '1', 'nes'));

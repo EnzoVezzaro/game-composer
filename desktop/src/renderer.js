@@ -47,6 +47,8 @@
     projectErrorTitle: el('project-error-title'),
     projectErrorNext: el('project-error-next'),
     projectErrorDetail: el('project-error-detail'),
+    projectErrorRecovery: el('project-error-recovery'),
+    dismissProjectError: el('dismiss-project-error'),
     templateList: el('template-list'),
     templatesEmpty: el('templates-empty'),
     sandboxesSub: el('sandboxes-sub'),
@@ -68,6 +70,7 @@
     rows: el('sandbox-rows'),
     others: el('sandbox-others'),
     othersList: el('sandbox-others-list'),
+    missingManifestHelp: el('missing-manifest-help'),
     detailTitle: el('detail-title'),
     detailStatus: el('detail-status'),
     detailSub: el('detail-sub'),
@@ -236,7 +239,19 @@
       el('sandboxes-title').focus();
       refresh();
     } catch (error) {
-      setState({ openingId: null, projectError: describeError(error) });
+      const issue = describeError(error);
+      const missing = issue.code === 'PROJECT_MANIFEST_MISSING';
+      const projectError = missing ? {
+        ...issue,
+        title: tr('home.missingManifest', 'Project manifest missing'),
+        next: tr('home.missingManifestHelp', 'If the manifest moved, use Open file in Studio. If you restore it at the listed path, refresh Worlds.'),
+      } : issue;
+      setState({ openingId: null, projectError });
+      if (missing) {
+        if (state.view === 'sandboxes') goView('project');
+        if (state.view === 'project') ui.dismissProjectError.focus();
+        refresh({ quiet: true });
+      }
     }
   }
 
@@ -353,6 +368,7 @@
           : count === 1 ? tr('home.openPath', `Open: ${state.projects[0].configPath}`, { path: state.projects[0].configPath })
             : count > 1 ? tr('home.projectsOpen', `${count} projects open. Open more to run them side by side.`, { count }) : '';
     renderError(state.projectError, ui.projectError, ui.projectErrorTitle, ui.projectErrorNext, ui.projectErrorDetail);
+    ui.projectErrorRecovery.hidden = state.projectError?.code !== 'PROJECT_MANIFEST_MISSING';
     renderTemplates();
     renderStudioHome();
   }
@@ -498,7 +514,8 @@
     try {
       const records = await refresh({ quiet: true });
       if (!records) return;
-      const manifests = [...new Set(records.map((record) => record.manifest).filter(Boolean))];
+      const manifests = new Set(records.filter((record) => record?.manifest && !record.manifestMissing)
+        .map((record) => record.manifest));
       const initiallyOpenPaths = new Set(state.projects.map((project) => project.configPath));
       let projects = state.projects;
       const openedAt = { ...state.openedAt };
@@ -845,15 +862,17 @@
   function renderOthers() {
     const others = state.sandboxes.others;
     ui.others.hidden = others.length === 0;
+    ui.missingManifestHelp.hidden = !others.some((record) => record.manifestMissing);
     const items = others.map((record) => node('li', { className: 'other' }, [
       node('span', { className: 'mono', text: record.container }),
       pill(model.mapRuntimeState(record.state).status),
       node('span', { className: 'cell-sub', text: record.manifest || 'manifest unknown (made by an older version)' }),
-      record.manifest ? node('button', {
-        type: 'button', className: 'button small', text: tr('worlds.openProject', 'Open project'),
-        'aria-label': `Open the project that owns ${record.container}`,
-        onClick: () => openProject(() => desktop.restoreProject(record.manifest), null),
-      }) : node('span'),
+      record.manifestMissing ? node('span', { className: 'cell-sub', text: tr('worlds.manifestMissing', 'Manifest missing') })
+        : record.manifest ? node('button', {
+          type: 'button', className: 'button small', text: tr('worlds.openProject', 'Open project'),
+          'aria-label': `Open the project that owns ${record.container}`,
+          onClick: () => openProject(() => desktop.restoreProject(record.manifest), null),
+        }) : node('span'),
     ]));
     ui.othersList.replaceChildren(...items);
   }
@@ -1118,6 +1137,10 @@
     ui.recheckRuntime.addEventListener('click', () => checkRuntime(true).then(restoreFromKiri));
     ui.copyCommand.addEventListener('click', copyCommand);
     ui.openFile.addEventListener('click', () => openProject(() => desktop.openProject(), null));
+    ui.dismissProjectError.addEventListener('click', () => {
+      setState({ projectError: null });
+      ui.openFile.focus();
+    });
     ui.refreshStatus.addEventListener('click', () => refresh());
     ui.upAll.addEventListener('click', () => runEverywhere('up'));
     ui.stopAll.addEventListener('click', () => everywhere('stop'));
