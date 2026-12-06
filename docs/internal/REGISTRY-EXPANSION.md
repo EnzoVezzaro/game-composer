@@ -85,9 +85,8 @@ redistributing emulator bytes.
 
 `/Users/mac/Desktop/Github/awesome-homebrew-games/data/collection.json` was the
 first source: 70 entries, all hubs/scenes/tools/links; only 7 are named games,
-none has a license field, a direct ROM URL, a size or a digest. It is useful as
-a discovery index but cannot evidence redistribution rights, so no entry was
-taken from it.
+none provides a direct ROM URL, size or digest. It is useful for discovering
+titles, but does not provide actionable ROM sources, so no entry was taken from it.
 
 Licensed games were instead taken from three authoritative Homebrew Hub
 databases, whose `game.json` carries an explicit `gameLicense` and developer:

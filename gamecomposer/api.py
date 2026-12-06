@@ -186,6 +186,8 @@ def _dispatch(operation, p):
     if operation == "library.cover":
         return library.cover_data(p["id"])
     if operation == "library.add":
+        if p["kind"] == "console":
+            registry.source_bytes(registry.entry("console", p["id"]))
         return library.add_from_registry(registry, p["kind"], p["id"], favorite=p.get("favorite", True))
     if operation == "library.addFromUrl":
         return library.add_from_url(

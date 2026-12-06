@@ -30,6 +30,8 @@
   'registry.version':"Versión",
   'registry.source':"Fuente",
   'registry.details':"Vista previa",
+  'registry.runtimeSourceNote':"Al añadirlo a tu biblioteca se comprueba el archivo de origen, no su ejecución. Inicia un mundo para probarlo.",
+  'registry.addedSourceChecked':"{name} ya está en tu biblioteca. Se comprobó el archivo de origen, pero no se ha ejecutado.",
   'registry.added':"{name} ya está en tu biblioteca.",
   'discover.anyConsole':"cualquier consola",
   'registry.add':"Añadir a la biblioteca",

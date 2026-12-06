@@ -20,7 +20,7 @@ test('filter: kind chip, console, and case-insensitive query', () => {
   assert.equal(registry.filter(all, {}).length, 3);
 });
 
-test('cards show kind, name, publisher, version, license, verified badge; escape user strings', () => {
+test('cards show game metadata without suggesting a launch was verified and escape user strings', () => {
   const html = registry.cards([{ ...entry, name: '<img src=x onerror=alert(1)>' }], t);
   assert.ok(html.includes('&lt;img src=x onerror=alert(1)&gt;'));
   assert.ok(!html.includes('<img src=x'));
@@ -28,9 +28,9 @@ test('cards show kind, name, publisher, version, license, verified badge; escape
   assert.ok(html.includes('Carmelorczyk'));
   assert.ok(html.includes('1.0.0'));
   assert.ok(html.includes('MIT'));
-  assert.ok(html.includes('data-verified'));
+  assert.ok(!html.includes('data-verified'));
   assert.ok(html.includes('data-action="detail"'));
-  assert.ok(html.includes('Verified checksum'));
+  assert.ok(!html.includes('Verified checksum'));
 });
 
 test('empty registry is localized; nothing rendered for unknown data', () => {
@@ -43,6 +43,8 @@ test('detail page: description, version, license, source link, add + use actions
   assert.ok(html.includes('A tiny homebrew NES game.'));
   assert.ok(html.includes('https://example.test/source'));
   assert.ok(html.includes('rel="noreferrer noopener"'));
+  assert.ok(html.includes('checks the source file, not whether it runs'));
+  assert.ok(!html.includes('data-verified'));
   assert.ok(html.includes('Add to library'));
   assert.ok(html.includes('Use in new sandbox'));
   assert.ok(html.includes('MIT'));
@@ -103,4 +105,13 @@ test('platform filter spans consoles, games, templates and controller mappings',
   assert.deepEqual(registry.filter(all, { platform: 'nes', kind: 'controller' }).map((e) => e.id), ['xbox-pad']);
   assert.deepEqual(registry.filter(all, { query: 'game boy advance' }).map((e) => e.id), ['ejs-gba-mgba']);
   assert.deepEqual(registry.filter(all, { query: 'homebrew' }).map((e) => e.id), ['db-xniq']);
+});
+
+
+test('emulator previews distinguish source checks from launch; controller checksum badge stays', () => {
+  const consoleEntry = { kind: 'console', id: 'ines', name: 'NES', verified: true };
+  const controllerEntry = { kind: 'controller', id: 'pad', name: 'Pad', verified: true };
+  assert.ok(!registry.cards([consoleEntry], t).includes('data-verified'));
+  assert.ok(registry.detail(consoleEntry, t).includes('Launch a world to test it.'));
+  assert.ok(registry.cards([controllerEntry], t).includes('Verified checksum'));
 });

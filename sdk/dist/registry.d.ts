@@ -41,18 +41,26 @@ export interface TemplateEntry extends RegistryEntryBase {
     };
     readonly icon?: RegistryFile;
 }
+type EmulatorSource = {
+    readonly sha256: string;
+    readonly size?: number;
+} & ({
+    readonly url: string;
+    readonly maxBytes?: number;
+    readonly path?: never;
+} | {
+    readonly path: string;
+    readonly url?: never;
+});
 export interface ConsoleEntry extends RegistryEntryBase {
     readonly kind: "console";
     readonly platform: string;
     readonly model?: string;
-    readonly emulator: {
+    /** Optional metadata; the runtime reads manifest.emulator.source instead. */
+    readonly emulator?: {
         readonly name: string;
         readonly version: string;
-        readonly source: {
-            readonly url: string;
-            readonly sha256: string;
-            readonly maxBytes?: number;
-        };
+        readonly source?: EmulatorSource;
         readonly license?: string;
         readonly sourceUrl?: string;
     };
@@ -63,7 +71,11 @@ export interface ConsoleEntry extends RegistryEntryBase {
     readonly supportedControls: readonly string[];
     readonly buildContext: string;
     /** Service fragment merged into a composed manifest. */
-    readonly manifest?: Readonly<Record<string, unknown>>;
+    readonly manifest: Readonly<Record<string, unknown>> & {
+        readonly emulator: Readonly<Record<string, unknown>> & {
+            readonly source: EmulatorSource;
+        };
+    };
     readonly icon?: RegistryFile;
 }
 export interface GameEntry extends RegistryEntryBase {
@@ -77,14 +89,19 @@ export interface GameEntry extends RegistryEntryBase {
     /** Bundled ROMs have `path`; others are fetched from the pinned https `url`. */
     readonly rom: GameRom;
 }
-export interface GameRom {
+export type GameRom = {
     readonly fileName: string;
-    readonly bundled: boolean;
-    readonly path?: string;
-    readonly url?: string;
     readonly sha256: string;
-    readonly size?: number;
-}
+    readonly size: number;
+} & ({
+    readonly bundled: true;
+    readonly path: string;
+    readonly url?: string;
+} | {
+    readonly bundled?: false;
+    readonly url: string;
+    readonly path?: string;
+});
 export interface ControllerEntry extends RegistryEntryBase {
     readonly kind: "controller";
     readonly gamepads: number;

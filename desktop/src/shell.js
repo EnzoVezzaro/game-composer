@@ -381,11 +381,15 @@
       previewText = result?.manifestText || JSON.stringify(result?.entry || {}, null, 2);
     } catch (error) { state.error = describe(error); }
     const detail = html(root.GCRegistryView.detail(entry, t, coverFor));
-    detail.querySelector('[data-action="add"]')?.addEventListener('click', async () => {
+    detail.querySelector('[data-action="add"]')?.addEventListener('click', async (event) => {
+      const add = event.currentTarget;
+      add.disabled = true;
       try {
         await request('library.add', { kind: entry.kind, id: entry.id });
-        setNotice(t('registry.added', { name: entry.name }));
+        const sourceChecked = entry.kind === 'game' || entry.kind === 'console';
+        setNotice(t(sourceChecked ? 'registry.addedSourceChecked' : 'registry.added', { name: entry.name }));
       } catch (error) { state.error = describe(error); render(); }
+      finally { add.disabled = false; }
     });
     detail.querySelector('[data-action="use"]')?.addEventListener('click', () => {
       startWizard({ type: entry.kind === 'template' ? 'template' : 'library', id: entry.id, catalogId: entry.id });
