@@ -367,11 +367,17 @@ test('the same phone can reconnect with its session; the new socket replaces the
   second.socket.destroy();
 });
 
-test('flooding the socket is cut off', async (t) => {
-  const { port, sessionId } = await joined(t);
+test('flooding the socket is cut off', { timeout: 5000 }, async (t) => {
+  const { port, server, sessionId } = await joined(t);
   const phone = await wsConnect(port, { session: sessionId });
+  assert.equal(phone.ok, true);
+  // The server destroys the socket while the client may still have queued writes.
+  let socketError;
+  phone.socket.on('error', (error) => { socketError = error; });
   for (let i = 0; i < 200; i++) phone.send({ t: 'ping', id: i });
   await phone.closed;
+  if (socketError && socketError.code !== 'ECONNRESET') throw socketError;
+  assert.equal(server.guestConnected, false);
 });
 
 test('a closed session answers 410 and kick() ends the guest socket', async (t) => {
