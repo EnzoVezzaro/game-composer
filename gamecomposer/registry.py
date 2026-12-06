@@ -185,6 +185,8 @@ def _console_asset(entry: dict, label: str) -> tuple[str, dict]:
     if not source["path"].startswith("./image/") or not path.startswith("image/"):
         raise RegistryError(f"{label}.path must be under ./image")
     build_context = _asset_path(entry.get("buildContext"), f"{label} build context")
+    if build_context != entry["buildContext"].rstrip("/"):
+        raise RegistryError(f"{label} build context must be a canonical registry path")
     return "file", _declared_asset(entry, f"{build_context}/{path.removeprefix('image/')}", source, label)
 
 

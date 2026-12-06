@@ -614,6 +614,9 @@ def test_console_bundled_path_uses_the_project_build_context(net, registry):
                           game={"title": "Demo", "fileName": "demo.nes"}, controller_id="nes-pad")
     assert any(f["target"] == "image/vendor/core.js" for f in composition["files"])
     assert registry.source_bytes(entry) == data
+    console["buildContext"] = f"./{console['buildContext']}"
+    with pytest.raises(RegistryError, match="canonical registry path"):
+        validate_index(index)
 
 
 def test_rom_with_two_transports_prefers_the_declared_bundled_file(net, registry):
