@@ -290,6 +290,10 @@ Please report vulnerabilities privately through the repository's **Security** ta
 
 If Kitty is useful to you, you can support its development on [Ko-fi](https://ko-fi.com/enzojuniorvezzaro) or through [GitHub Sponsors](https://github.com/sponsors/EnzoVezzaro). Questions and bugs go to [issues](https://github.com/EnzoVezzaro/game-composer/issues).
 
+### Company sponsorship
+
+Want your company’s name or logo in this README? See the [monthly README sponsorship tier](https://github.com/sponsors/EnzoVezzaro).
+
 ## Credits
 
 Kitty runs its sandboxes on [Kiri](https://runkiri.com) and builds on open projects: [JSNES](https://github.com/bfirsh/jsnes), [EmulatorJS](https://github.com/EmulatorJS/EmulatorJS) and its libretro cores, [gopher64](https://github.com/gopher64/gopher64), [three.js](https://threejs.org), [Electron](https://www.electronjs.org), and the homebrew authors whose games make the examples playable, including Michael Billington (*8-Bit Table Tennis*), the OpenSNES and PVSnesLib contributors (*Kit's Rooftop Run*) and celerizer (*Tortimer*). Every bundled third-party file and its licence is listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
